@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import 'package:elize_app/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize_app/app/modules/widgets/my_button_widget.dart';
+
+import '../controllers/reset_password_controller.dart';
+
+class ResetPasswordView extends GetView<ResetPasswordController> {
+  final cedulaController = TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          appBar: PreferredSize(
+            preferredSize: Size.fromHeight(60),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.surface,
+                border: Border(
+                  bottom: BorderSide(
+                    color: Colors.black12,
+                    width: 1,
+                  ),
+                ),
+              ),
+              child: Stack(
+                children: [
+                  Container(
+                    height: double.infinity,
+                    child: IconButton(
+                      icon: Icon(
+                        Icons.arrow_back_ios,
+                        size: 25,
+                        color: Get.theme.colorScheme.primary,
+                      ),
+                      onPressed: () {
+                        Get.back();
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: const Text(
+                      'Restablecer Contraseña',
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          body: Container(
+            width: double.infinity,
+            // color: Get.theme.colorScheme.secondary,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Image.asset(
+                  'assets/images/elizelogo.png',
+                  // height: 250,
+                  width: 250,
+                  // color: Colors.red,
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
+                    style: TextStyle(
+                      fontSize: 14,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                InputWidget(
+                  hintText: "Cédula",
+                  controller: cedulaController,
+                  prefixicon: Icon(
+                    // person in circle,
+                    Icons.person,
+                    color: Get.theme.colorScheme.primary,
+                  ),
+                  typeKeyboard: TextInputType.number,
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                MyButtonWidget(
+                    onPressed: () {
+                      controller.resetPassword(cedulaController.text);
+                    },
+                    text: "Recuperar contraseña",
+                    isLoading: controller.isLoading)
+              ],
+            ),
+          )),
+    );
+  }
+}

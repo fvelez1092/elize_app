@@ -7,7 +7,7 @@ class ColorsApp {
   static const cyanStrong = Color(0xFF29C4F8);
   static const cyan = Color(0xFF4AF3F8);
   static const grey = Color(0xff212738);
-  static const lightGrey = Color(0xffbbbbbb);
+  static const lightGrey = Color(0xfff5f5f5);
   static const veryLigGray = Color(0xfff3f3f3);
   static const white = Color(0xffffffff);
   static const black = Color(0xff000000);
@@ -18,34 +18,32 @@ class ColorsApp {
   static const titles = Color(0xff4A4A4A);
   static const success = Color(0xff50CD89);
   static const orange = Color(0xFFFF7F00);
-
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
 // final gradiantColorsR = [ColorsApp.blue, ColorsApp.dark];
 
 final lightTheme = ThemeData(
-  textTheme: GoogleFonts.robotoTextTheme(
-
-      ),
-  fontFamily: GoogleFonts.roboto().fontFamily,
-  
+  textTheme: GoogleFonts.nunitoTextTheme(),
+  fontFamily: GoogleFonts.nunito().fontFamily,
   
   colorScheme: const ColorScheme(
-      primary: ColorsApp.orange  ,
-      primaryContainer: ColorsApp.blue,
-      secondary: ColorsApp.cyanStrong,
-      secondaryContainer: ColorsApp.cyan,
-      surface: Color(0XFFFFFFFF), //white
-      background: ColorsApp.background,
-      error: ColorsApp.red,
-      onPrimary: ColorsApp.titles, //letters
-      onSecondary: ColorsApp.cyanStrong,
-      onSurface: Color(0xff5F6368),
-      onBackground: ColorsApp.lightGrey,
-      onPrimaryContainer: Color(0xff0080F6),
-      onSecondaryContainer: ColorsApp.cyan,
-      onInverseSurface: ColorsApp.success,
-      onError: ColorsApp.red,
-      brightness: Brightness.light),
+    primary: ColorsApp.orange,
+    primaryContainer: ColorsApp.blue,
+    secondary: ColorsApp.cyanStrong,
+    secondaryContainer: ColorsApp.cyan,
+    surface: Color(0XFFFFFFFF), //white
+    background: ColorsApp.background,
+    error: ColorsApp.red,
+    onPrimary: ColorsApp.titles, //letters
+    onSecondary: ColorsApp.cyanStrong,
+    onSurface: Color(0xff5F6368),
+    onBackground: ColorsApp.lightGrey,
+    onPrimaryContainer: Color(0xff0080F6),
+    onSecondaryContainer: ColorsApp.cyan,
+    onInverseSurface: ColorsApp.success,
+    onError: ColorsApp.red,
+    brightness: Brightness.light,
+    
+  ),
 );

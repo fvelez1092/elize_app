@@ -6,17 +6,19 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final double? height;
   final Color? backgroundColor;
-  final bool isDrawer;
+  final bool canBack;
+
   final double? width;
 
   const MyAppBar(
-      {Key? key, 
+      {Key? key,
       this.title,
       this.actions,
       this.height = 50,
       this.width,
       this.backgroundColor,
-      this.isDrawer = false}) : super(key: key);
+      this.canBack = true})
+      : super(key: key);
 
   @override
   Size get preferredSize => Size.fromHeight(height!);
@@ -25,34 +27,38 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Container(
       height: height,
       width: width ?? MediaQuery.of(context).size.width,
-      color: backgroundColor,
+      // color: backgroundColor,
+      decoration: BoxDecoration(
+        // color: backgroundColor ?? Get.theme.colorScheme.primary,
+       border: Border(
+         bottom: BorderSide(
+           color: Get.theme.colorScheme.onPrimary,
+           width: 1
+         )
+       )
+      ),
       // color: Colors.red,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          IconButton(
+          canBack? IconButton(
             onPressed: () {
               //close keyboard if open
               // FocusScope.of(context).unfocus();
-              if (!isDrawer) {
-                Get.back();
-              } else {
-                // var index = Get.find<DashboardController>().tabIndex.value;
-                Scaffold.of(context).openDrawer();
-                // Get.find<DashboardController>().tabIndex.value = index;
-              }
+              Get.back();
+
               //open drawer
             },
             icon: Icon(
-              isDrawer ? Icons.menu : Icons.arrow_back,
+             Icons.arrow_back,
               size: Get.width < 370 ? 24 : 27,
               color: Get.theme.colorScheme.onPrimary,
             ),
-          ),
-          SizedBox(
+          ): SizedBox(),
+          canBack? SizedBox(
             width: Get.width < 370 ? 12 : 16,
-          ),
+          ): SizedBox(),
           Expanded(
             child: Text(
               title ?? "",

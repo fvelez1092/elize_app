@@ -1,5 +1,6 @@
 import 'package:elize_app/app/modules/login/controllers/login_controller.dart';
 import 'package:elize_app/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize_app/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,8 +16,8 @@ class CardFormWidget extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: width * 0.09,
-        vertical: height * 0.045,
+        horizontal: 30,
+        vertical: 20,
       ),
       margin: EdgeInsets.symmetric(horizontal: width * 0.08),
       decoration: BoxDecoration(
@@ -39,7 +40,7 @@ class CardFormWidget extends StatelessWidget {
               "Iniciar sesión en Elize",
               style: TextStyle(
                   fontSize: height < 850 ? 20 : 22,
-                  height: 1.5,
+                  // height: 1.5,
                   fontWeight: FontWeight.bold,
                   color: Get.theme.colorScheme.primary),
               textAlign: TextAlign.center,
@@ -50,7 +51,6 @@ class CardFormWidget extends StatelessWidget {
             InputWidget(
               onTap: () async => await controller.scroll(),
               border: true,
-              
               hintText: "Cédula",
               prefixicon: Icon(
                 Icons.person_4_rounded,
@@ -58,7 +58,8 @@ class CardFormWidget extends StatelessWidget {
               ),
               valiator: (value) {
                 //expression regular valiadate email
-                if (!value!.isEmpty && (value.length == 10 || value.length  == 13)) {
+                if (!value!.isEmpty &&
+                    (value.length == 10 || value.length == 13)) {
                   return null;
                 } else {
                   return "Ingrese una cedula";
@@ -67,7 +68,6 @@ class CardFormWidget extends StatelessWidget {
               controller: controller.emailLController,
               typeKeyboard: TextInputType.number,
             ),
-            
             Obx(
               () => TextFormField(
                 onFieldSubmitted: (value) {
@@ -99,23 +99,14 @@ class CardFormWidget extends StatelessWidget {
                           : const Icon(Icons.visibility),
                     ),
                   ),
-                  contentPadding: const EdgeInsets.all(18),
+                  // contentPadding: const EdgeInsets.all(18),
                 ),
               ),
             ),
             SizedBox(
               height: height * 0.03,
             ),
-            SizedBox(
-              width: width,
-              height: height * 0.06,
-              child: ElevatedButton(
-                // style: ElevatedButton.styleFrom(
-                //   primary: Get.theme.colorScheme.primary,
-                //   shape: RoundedRectangleBorder(
-                //     borderRadius: BorderRadius.circular(10),
-                //   ),
-                // ),
+            MyButtonWidget(
                 onPressed: () {
                   //validate form
                   if (!controller.isLoading.value) {
@@ -124,44 +115,24 @@ class CardFormWidget extends StatelessWidget {
                     }
                   }
                 },
-                style: ButtonStyle(
-                  backgroundColor: MaterialStateProperty.all(
-                    Get.theme.colorScheme.primary,
-                  ),
-                  shape: MaterialStateProperty.all(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
-                child: Obx(
-                  () => controller.isLoading.value
-                      ? const CircularProgressIndicator(
-                          color: Colors.white,
-                        )
-                      : Text(
-                          'Iniciar sesión',
-                          style: TextStyle(
-                              color: Get.theme.colorScheme.surface,
-                              fontSize: 16,
-                              fontFamily:
-                                  Get.theme.textTheme.bodyLarge!.fontFamily,
-                              fontWeight: FontWeight.bold),
-                        ),
-                ),
-              ),
-            ),
-            SizedBox(
-              height: height * 0.02,
-            ),
-            Text(
-              "¿Olvidaste tu contraseña?",
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
+                text: "Iniciar sesión",
+                isLoading: controller.isLoading),
+            // SizedBox(
+            //   height: height * 0.03,
+            // ),
+            TextButton(
+              onPressed: () {
+                controller.gotoResetPassword();
+              },
+              child: Text(
+                "¿Olvidaste tu contraseña?",
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
 
-                color: Get.theme.colorScheme.primary,
-                // letterSpacing: 1.8,
+                  color: Get.theme.colorScheme.primary,
+                  // letterSpacing: 1.8,
+                ),
               ),
             ),
           ],

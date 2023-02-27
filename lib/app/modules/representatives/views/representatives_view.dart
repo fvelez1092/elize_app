@@ -1,0 +1,68 @@
+import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/modules/representatives/widgets/card_representate_widget.dart';
+import 'package:elize_app/app/modules/widgets/my_app_bar.dart';
+import 'package:flutter/material.dart';
+
+import 'package:get/get.dart';
+
+import '../controllers/representatives_controller.dart';
+
+class RepresentativesView extends GetView<RepresentativesController> {
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.surface,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 20,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyAppBar(title: 'Representados', canBack: false),
+              // SizedBox(
+              //   height: 10,
+              // ),
+              Text(
+                'Por favor seleccione un representado/a',
+                style: TextStyle(
+                  // fontSize: 20,
+                  color: Get.theme.colorScheme.primary,
+
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.start,
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              if (GlobalMemory.to.tipoAcceso.datos.isNotEmpty)
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: GlobalMemory.to.tipoAcceso.datos.length,
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          controller.onTapCard(index);
+                        },
+                        child: CardRepresentateWidget(
+                          names:
+                              GlobalMemory.to.tipoAcceso.datos[index].estudiante,
+                          course: GlobalMemory.to.tipoAcceso.datos[index].curso,
+                        ),
+                      );
+                    },
+                  ),
+                )
+              else
+                Center(
+                  child: Text('No hay representantes'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

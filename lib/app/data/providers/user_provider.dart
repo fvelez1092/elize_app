@@ -1,48 +1,50 @@
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/data/models/user_model.dart';
+import 'package:crypto/crypto.dart';
 import 'package:get/get.dart';
+
+import 'package:elize_app/app/data/helper.dart';
+import 'package:elize_app/app/data/models/login_response_model.dart';
 
 class UserProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-      if (map['ok']) {
-          return User.fromJson(map['datos']);
-      }
-      return User.fromJson(map);
+      return LoginResponse.fromJson(map);
+
+      // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl  + userUrl;
+    httpClient.baseUrl = apiUrl + userUrl;
   }
 
-  Future<User> login({required email, required password}) async {
+  Future<LoginResponse> login({required email, required password}) async {
     final body = {
-      'correo': email,
-      'password': password,
+      'cedula': email,
+      // encrip password sha256
+      'contrasena': sha256.convert(password.codeUnits).toString(),
     };
     ////print(body);
-    final response = await post('/iniciar', body);
+    final response = await post('/acceder', body);
     // //print(response.body);
 
     return response.body;
   }
 
-  Future<User> register(
-      {required String email,
-      required String password,
-      required String name,
-      required String ruc,
-      required String phone}) async {
-    final body = {
-      'correo': email,
-      'password': password,
-      'nombres': name,
-      'ruc': ruc,
-      'telefono': phone
-    };
-    final response = await post('/registrar', body);
+  // Future<User> register(
+  //     {required String email,
+  //     required String password,
+  //     required String name,
+  //     required String ruc,
+  //     required String phone}) async {
+  //   final body = {
+  //     'correo': email,
+  //     'password': password,
+  //     'nombres': name,
+  //     'ruc': ruc,
+  //     'telefono': phone
+  //   };
+  //   final response = await post('/registrar', body);
 
-    return response.body;
-  }
+  //   return response.body;
+  // }
 
   Future<Map> getData({required String token}) async {
     final response = await get('/datos', headers: {

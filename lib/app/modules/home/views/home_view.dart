@@ -1,3 +1,4 @@
+import 'package:elize_app/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -14,7 +15,7 @@ class HomeView extends GetView<HomeController> {
       ),
       body: Center(
         child: Text(
-          'HomeView is working',
+          GlobalMemory.to.representative.estudiante,
           style: TextStyle(fontSize: 20),
         ),
       ),

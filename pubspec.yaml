@@ -2,28 +2,28 @@ name: elize_app
 version: 1.0.0+1
 publish_to: none
 description: A new Flutter project.
-environment: 
+environment:
   sdk: '>=2.19.2 <3.0.0'
 
-dependencies: 
+dependencies:
+  crypto: ^3.0.2
   cupertino_icons: ^1.0.2
+  flutter:
+    sdk: flutter
+  flutter_svg: 2.0.2
   get: 4.6.5
   get_storage: 2.0.3
-  flutter_svg: 2.0.2
   google_fonts: 4.0.3
-  flutter: 
-    sdk: flutter
 
-dev_dependencies: 
+dev_dependencies:
   flutter_lints: ^2.0.0
-  lints: 2.0.1
-  flutter_test: 
+  flutter_test:
     sdk: flutter
+  lints: 2.0.1
 
-flutter: 
+flutter:
   uses-material-design: true
 
-  assets: 
+  assets:
     - assets/svg/
     - assets/images/
-

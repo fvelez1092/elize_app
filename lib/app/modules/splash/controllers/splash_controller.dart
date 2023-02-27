@@ -4,23 +4,33 @@ import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
-  
   @override
   void onReady() async {
     super.onReady();
+    // GlobalMemory.to.box.erase();
     await fechData();
   }
 
   Future<void> fechData() async {
     // await 3 seconds
     // await 3.delay();
-    final user = GlobalMemory.to.init() ? GlobalMemory.to.user : null;
-    if (user == null) {
+    final institutions = GlobalMemory.to.haveInstitutions()
+        ? GlobalMemory.to.instituciones
+        : null;
+    if (institutions == null) {
       Get.offAndToNamed(Routes.LOGIN);
     } else {
-      GlobalMemory.to.user = user;
-      
-      Get.offAndToNamed(Routes.HOME);
+      if (institutions.length == 1) {
+        GlobalMemory.to.institutionSelected = 0;
+        if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
+          GlobalMemory.to.tipoAccesoSelected = 0;
+          Get.offAndToNamed(Routes.REPRESENTATIVES);
+        }else{
+          Get.offAndToNamed(Routes.ACCES_TIPES);
+        }
+      } else {
+        Get.offAndToNamed(Routes.INSTITUTIONS);
+      }
     }
   }
 }

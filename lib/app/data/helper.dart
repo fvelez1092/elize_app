@@ -1,3 +1,3 @@
-const String apiUrl = 'localhost:3000/api';
+const String apiUrl = 'https://api.elize.com.ec';
 
-const String userUrl = '/usuario';
+const String userUrl = '/usuarios';

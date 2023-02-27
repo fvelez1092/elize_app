@@ -1,3 +1,4 @@
+import 'package:elize_app/app/data/models/login_response_model.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:elize_app/app/data/models/user_model.dart';
@@ -6,9 +7,26 @@ import 'package:get_storage/get_storage.dart';
 class GlobalMemory {
   User? user;
 
+  List<Institution>? instituciones;
+  late int institutionSelected;
+
+  // List<TiposAcceso>? tiposAccesos;
+  late int tipoAccesoSelected;
+
+  late int representativeSelected;
+
   GetStorage box = GetStorage();
 
   static GlobalMemory get to => Get.find();
+
+  Institution get institution => instituciones![institutionSelected];
+
+  TiposAcceso get tipoAcceso => institution.tiposAccesos[tipoAccesoSelected];
+
+  Dato get representative => tipoAcceso.datos[representativeSelected];
+
+
+
 
   Future<void> logout() async {
     await box.remove("user");
@@ -27,5 +45,20 @@ class GlobalMemory {
   Future<void> saveUser(User user) async {
     this.user = user;
     await box.write("user", user.toJson());
+  }
+
+  Future<void> saveInstitutions(LoginResponse loginResponse) async {
+    instituciones = loginResponse.instituciones;
+    await box.write("instituciones", loginResponse.institutionsToJson());
+  }
+
+  // have institutions
+  bool haveInstitutions() {
+    if (box.hasData("instituciones")) {
+      var i = LoginResponse.institutionsFromJson(box.read("instituciones"));
+      instituciones = i;
+      return true;
+    }
+    return false;
   }
 }
