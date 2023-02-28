@@ -1,6 +1,6 @@
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/modules/representatives/widgets/card_representate_widget.dart';
-import 'package:elize_app/app/modules/widgets/my_app_bar.dart';
+import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -20,7 +20,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MyAppBar(title: 'Representados', canBack: false),
+              MyTitleBarWidget(title: 'Representados'),
               // SizedBox(
               //   height: 10,
               // ),

@@ -4,21 +4,23 @@ part of 'app_pages.dart';
 abstract class Routes {
   Routes._();
 
-  static const HOME = _Paths.HOME;
-  static const LOGIN = _Paths.LOGIN;
-  static const SPLASH = _Paths.SPLASH;
-  static const RESET_PASSWORD = _Paths.RESET_PASSWORD;
-  static const INSTITUTIONS = _Paths.INSTITUTIONS;
-  static const REPRESENTATIVES = _Paths.REPRESENTATIVES;
-  static const ACCES_TIPES = _Paths.ACCES_TIPES;
+  static const dashboard = _Paths.dashboard;
+  static const login = _Paths.login;
+  static const splash = _Paths.splash;
+  static const resetPassword = _Paths.resetPassword;
+  static const institutions = _Paths.institutions;
+  static const representatives = _Paths.representatives;
+  static const accessTypes = _Paths.accessTypes;
+  static const home = _Paths.home;
 }
 
 abstract class _Paths {
-  static const HOME = '/home';
-  static const LOGIN = '/login';
-  static const SPLASH = '/splash';
-  static const RESET_PASSWORD = '/reset-password';
-  static const INSTITUTIONS = '/institutions';
-  static const REPRESENTATIVES = '/representatives';
-  static const ACCES_TIPES = '/acces-tipes';
+  static const dashboard = '/';
+  static const login = '/login';
+  static const splash = '/splash';
+  static const resetPassword = '/reset-password';
+  static const institutions = '/institutions';
+  static const representatives = '/representatives';
+  static const accessTypes = '/acces-tipes';
+  static const home = '/home';
 }

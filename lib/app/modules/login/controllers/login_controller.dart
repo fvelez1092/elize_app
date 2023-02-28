@@ -46,7 +46,7 @@ class LoginController extends GetxController {
         formKey.currentState!.reset();
         isLoading.value = false;
         GlobalMemory.to.saveInstitutions(user);
-        Get.offAllNamed(Routes.SPLASH);
+        Get.offAllNamed(Routes.splash);
         // showSnackBar("Acceso correcto", "Bienvenido ${user}",
         //     type: "success");
       } else {
@@ -62,7 +62,7 @@ class LoginController extends GetxController {
     // quitar todos los focos y teclados
     Get.focusScope!.unfocus();
 
-    Get.toNamed(Routes.RESET_PASSWORD);
+    Get.toNamed(Routes.resetPassword);
   }
 
   // Future<bool> register() async {

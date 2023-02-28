@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
+import 'package:elize_app/app/modules/dashboard/bindings/dashboard_binding.dart';
+import 'package:elize_app/app/modules/dashboard/views/dashboard_view.dart';
 import 'package:elize_app/app/modules/home/bindings/home_binding.dart';
 import 'package:elize_app/app/modules/home/views/home_view.dart';
 import 'package:elize_app/app/modules/institutions/bindings/institutions_binding.dart';
@@ -20,43 +22,48 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const initial = Routes.SPLASH;
+  static const initial = Routes.splash;
 
   static final routes = [
     GetPage(
-      name: _Paths.HOME,
-      page: () => HomeView(),
-      binding: HomeBinding(),
+      name: _Paths.dashboard,
+      page: () => DashboardView(),
+      binding: DashboardBinding(),
     ),
     GetPage(
-      name: _Paths.LOGIN,
+      name: _Paths.login,
       page: () => LoginView(),
       binding: LoginBinding(),
     ),
     GetPage(
-      name: _Paths.SPLASH,
+      name: _Paths.splash,
       page: () => SplashView(),
       binding: SplashBinding(),
     ),
     GetPage(
-      name: _Paths.RESET_PASSWORD,
+      name: _Paths.resetPassword,
       page: () => ResetPasswordView(),
       binding: ResetPasswordBinding(),
     ),
     GetPage(
-      name: _Paths.INSTITUTIONS,
+      name: _Paths.institutions,
       page: () => InstitutionsView(),
       binding: InstitutionsBinding(),
     ),
     GetPage(
-      name: _Paths.REPRESENTATIVES,
+      name: _Paths.representatives,
       page: () => RepresentativesView(),
       binding: RepresentativesBinding(),
     ),
     GetPage(
-      name: _Paths.ACCES_TIPES,
+      name: _Paths.accessTypes,
       page: () => AccesTipesView(),
       binding: AccesTipesBinding(),
+    ),
+    GetPage(
+      name: _Paths.home,
+      page: () => HomeView(),
+      binding: HomeBinding(),
     ),
   ];
 }

@@ -18,18 +18,18 @@ class SplashController extends GetxController {
         ? GlobalMemory.to.instituciones
         : null;
     if (institutions == null) {
-      Get.offAndToNamed(Routes.LOGIN);
+      Get.offAndToNamed(Routes.login);
     } else {
       if (institutions.length == 1) {
         GlobalMemory.to.institutionSelected = 0;
         if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
           GlobalMemory.to.tipoAccesoSelected = 0;
-          Get.offAndToNamed(Routes.REPRESENTATIVES);
+          Get.offAndToNamed(Routes.representatives);
         }else{
-          Get.offAndToNamed(Routes.ACCES_TIPES);
+          Get.offAndToNamed(Routes.accessTypes);
         }
       } else {
-        Get.offAndToNamed(Routes.INSTITUTIONS);
+        Get.offAndToNamed(Routes.institutions);
       }
     }
   }

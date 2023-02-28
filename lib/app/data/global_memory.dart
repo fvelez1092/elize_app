@@ -31,7 +31,7 @@ class GlobalMemory {
   Future<void> logout() async {
     await box.remove("user");
     user = null;
-    Get.offAllNamed(Routes.LOGIN);
+    Get.offAllNamed(Routes.login);
   }
 
   bool init() {

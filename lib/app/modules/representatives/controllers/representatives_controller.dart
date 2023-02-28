@@ -5,6 +5,6 @@ import 'package:get/get.dart';
 class RepresentativesController extends GetxController {
   void onTapCard(int index) {
     GlobalMemory.to.representativeSelected = index;
-    Get.toNamed(Routes.HOME);
+    Get.offAllNamed(Routes.dashboard);
   }
 }
