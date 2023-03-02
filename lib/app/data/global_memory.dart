@@ -23,10 +23,10 @@ class GlobalMemory {
 
   TiposAcceso get tipoAcceso => institution.tiposAccesos[tipoAccesoSelected];
 
-  Dato get representative => tipoAcceso.datos[representativeSelected];
+  List<Representative> get representatives => tipoAcceso.representatives;
 
-
-
+  Representative get representative =>
+      tipoAcceso.representatives[representativeSelected];
 
   Future<void> logout() async {
     await box.remove("user");

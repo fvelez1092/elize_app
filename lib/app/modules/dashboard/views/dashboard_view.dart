@@ -1,3 +1,4 @@
+import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -35,7 +36,7 @@ class DashboardView extends StatelessWidget {
                   // alignment: Alignment.bottomCenter,
                   children: [
                     HomeView(),
-                    Text("mundo"),
+                    RoomClassView(),
                     Text("xd"),
                   ],
                 ),

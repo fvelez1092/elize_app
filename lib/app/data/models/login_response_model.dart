@@ -122,28 +122,29 @@ class TiposAcceso {
   TiposAcceso({
     required this.idtipoAcceso,
     required this.tipoAcceso,
-    required this.datos,
+    required this.representatives,
   });
 
   int idtipoAcceso;
   String tipoAcceso;
-  List<Dato> datos;
+  List<Representative> representatives;
 
   factory TiposAcceso.fromJson(Map<String, dynamic> json) => TiposAcceso(
         idtipoAcceso: json["idtipo_acceso"],
         tipoAcceso: json["tipo_acceso"],
-        datos: List<Dato>.from(json["datos"].map((x) => Dato.fromJson(x))),
+        representatives: List<Representative>.from(
+            json["datos"].map((x) => Representative.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "idtipo_acceso": idtipoAcceso,
         "tipo_acceso": tipoAcceso,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
+        "datos": List<dynamic>.from(representatives.map((x) => x.toJson())),
       };
 }
 
-class Dato {
-  Dato({
+class Representative {
+  Representative({
     required this.idpersonaEstudiante,
     required this.idestudiante,
     required this.estudiante,
@@ -167,7 +168,7 @@ class Dato {
   String sexo;
   String rutaFoto;
 
-  factory Dato.fromJson(Map<String, dynamic> json) => Dato(
+  factory Representative.fromJson(Map<String, dynamic> json) => Representative(
         idpersonaEstudiante: json["idpersona_estudiante"],
         idestudiante: json["idestudiante"],
         estudiante: json["estudiante"],

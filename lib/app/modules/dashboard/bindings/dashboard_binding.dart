@@ -1,7 +1,9 @@
 import 'package:elize_app/app/modules/home/controllers/home_controller.dart';
+import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:get/get.dart';
 
 import '../controllers/dashboard_controller.dart';
+import 'package:elize_app/app/data/providers/modules_provider.dart';
 
 class DashboardBinding extends Bindings {
   @override
@@ -9,8 +11,11 @@ class DashboardBinding extends Bindings {
     Get.lazyPut<DashboardController>(
       () => DashboardController(),
     );
-    Get.lazyPut<HomeController>(
-      () => HomeController(),
+    Get.put<HomeController>(HomeController(
+      modulesProvider: Get.find<ModulesProvider>(),
+    ));
+    Get.lazyPut<RoomClassController>(
+      () => RoomClassController(),
     );
   }
 }

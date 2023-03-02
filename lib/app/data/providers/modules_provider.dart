@@ -1,0 +1,43 @@
+import 'package:elize_app/app/data/models/modules_response_model.dart';
+import 'package:get/get.dart';
+
+import 'package:elize_app/app/data/helper.dart';
+
+class ModulesProvider extends GetConnect {
+  @override
+  void onInit() {
+    httpClient.defaultDecoder = (map) {
+      return ModulesResponse.fromJson(map);
+
+      // return User.fromJson(map);
+    };
+    httpClient.baseUrl = apiUrl + userUrl;
+  }
+
+  Future<ModulesResponse> getModules({
+    required int idinstitucion,
+    required int idtipoAcceso,
+    required String tipoAcceso,
+    required int idpersona,
+    required int idperiodo,
+    required int idpersonaEstudiante,
+    required String plataforma,
+    required String serie,
+  }) async {
+    var body = {
+      "idinstitucion": idinstitucion,
+      "idtipo_acceso": idtipoAcceso,
+      "tipo_acceso": tipoAcceso,
+      "idpersona": idpersona,
+      "idperiodo": idperiodo,
+      "idpersona_estudiante": idpersonaEstudiante,
+      "plataforma": plataforma,
+      "serie": serie,
+    };
+    ////print(body);
+    final response = await post('/iniciar_modulos', body);
+    // //print(response.body);
+
+    return response.body;
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/data/providers/modules_provider.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,7 @@ import 'app/routes/app_pages.dart';
 void main() async {
   await GetStorage.init();
   Get.put(GlobalMemory());
+  Get.put(ModulesProvider());
   runApp(
     GetMaterialApp(
       debugShowCheckedModeBanner: false,

@@ -14,6 +14,8 @@ import 'package:elize_app/app/modules/representatives/bindings/representatives_b
 import 'package:elize_app/app/modules/representatives/views/representatives_view.dart';
 import 'package:elize_app/app/modules/reset_password/bindings/reset_password_binding.dart';
 import 'package:elize_app/app/modules/reset_password/views/reset_password_view.dart';
+import 'package:elize_app/app/modules/room-class/bindings/room_class_binding.dart';
+import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize_app/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize_app/app/modules/splash/views/splash_view.dart';
 
@@ -64,6 +66,11 @@ class AppPages {
       name: _Paths.home,
       page: () => HomeView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.ROOM_CLASS,
+      page: () => RoomClassView(),
+      binding: RoomClassBinding(),
     ),
   ];
 }

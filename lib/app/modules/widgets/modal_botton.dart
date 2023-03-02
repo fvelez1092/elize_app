@@ -1,0 +1,84 @@
+import 'package:elize_app/app/data/models/login_response_model.dart';
+import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
+import 'package:get/get.dart';
+// import 'package:get/get.dart';
+
+modalBottomDocument(context, {required List<Representative> representatives}) {
+  showModalBottomSheet(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
+      context: context,
+      // height 50% screen
+
+      builder: (builder) {
+        return Container(
+          // height: Get.size.height * 0.75,
+          height: double.infinity,
+          padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Representados",
+                    style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xff494949)),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    icon: Icon(
+                      Icons.close,
+                      size: 20,
+                    ),
+                    color: Color(0xff464646),
+                  ),
+                ],
+              ),
+              Divider(
+                color: Color(0xff464646),
+                // thickness: 1,
+                height: 1,
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Text(
+                "Seleccione un representante",
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                textAlign: TextAlign.start,
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              Expanded(
+                child: ListView.builder(
+                    itemCount: representatives.length,
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          var dc = Get.find<DashboardController>();
+                          dc.onTapCardChangeRepresentative(index);
+                        },
+                        child: CardRepresentateWidget(
+                          names: representatives[index].estudiante,
+                          course: representatives[index].curso,
+                        ),
+                      );
+                    }),
+              )
+            ],
+          ),
+        );
+      });
+}

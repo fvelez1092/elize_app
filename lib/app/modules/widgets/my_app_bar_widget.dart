@@ -1,3 +1,5 @@
+import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,10 +20,16 @@ class MyAppBar extends StatelessWidget {
             height: 40,
           ),
           Spacer(),
-          Icon(
-            Icons.people,
+          IconButton(
+            onPressed: () {
+              modalBottomDocument(context,
+                  representatives: GlobalMemory.to.representatives);
+            },
+            icon: Icon(
+              Icons.people,
+              size: 25,
+            ),
             color: Get.theme.colorScheme.onSurface,
-            size: 25,
           ),
         ],
       ),

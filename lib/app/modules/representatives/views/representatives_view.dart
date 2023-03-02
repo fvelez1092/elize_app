@@ -1,5 +1,5 @@
 import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/modules/representatives/widgets/card_representate_widget.dart';
+import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -37,19 +37,21 @@ class RepresentativesView extends GetView<RepresentativesController> {
               SizedBox(
                 height: 15,
               ),
-              if (GlobalMemory.to.tipoAcceso.datos.isNotEmpty)
+              if (GlobalMemory.to.tipoAcceso.representatives.isNotEmpty)
                 Expanded(
                   child: ListView.builder(
-                    itemCount: GlobalMemory.to.tipoAcceso.datos.length,
+                    itemCount:
+                        GlobalMemory.to.tipoAcceso.representatives.length,
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
                           controller.onTapCard(index);
                         },
                         child: CardRepresentateWidget(
-                          names:
-                              GlobalMemory.to.tipoAcceso.datos[index].estudiante,
-                          course: GlobalMemory.to.tipoAcceso.datos[index].curso,
+                          names: GlobalMemory
+                              .to.tipoAcceso.representatives[index].estudiante,
+                          course: GlobalMemory
+                              .to.tipoAcceso.representatives[index].curso,
                         ),
                       );
                     },
