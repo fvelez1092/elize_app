@@ -22,12 +22,12 @@ class SplashController extends GetxController {
     } else {
       if (institutions.length == 1) {
         GlobalMemory.to.institutionSelected = 0;
-        if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
-          GlobalMemory.to.tipoAccesoSelected = 0;
-          Get.offAndToNamed(Routes.representatives);
-        }else{
-          Get.offAndToNamed(Routes.accessTypes);
-        }
+        // if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
+        GlobalMemory.to.tipoAccesoSelected = 1;
+        Get.offAndToNamed(Routes.representatives);
+        // }else{
+        //   Get.offAndToNamed(Routes.accessTypes);
+        // }
       } else {
         Get.offAndToNamed(Routes.institutions);
       }

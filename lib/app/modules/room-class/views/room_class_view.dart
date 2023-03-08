@@ -9,12 +9,14 @@ import 'package:get/get.dart';
 import '../controllers/room_class_controller.dart';
 
 class RoomClassView extends GetView<RoomClassController> {
+  const RoomClassView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           Text(GlobalMemory.to.institution.institucion,
@@ -23,10 +25,10 @@ class RoomClassView extends GetView<RoomClassController> {
                   fontWeight: FontWeight.w600,
                   color: Get.theme.colorScheme.onPrimary),
               textAlign: TextAlign.end),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
-          ContainerSectionWidget(
+          const ContainerSectionWidget(
             children: [
               MyTitleBarWidget(
                 title: "Aula de clases",

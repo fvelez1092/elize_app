@@ -1,18 +1,47 @@
 import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/data/helper.dart';
+import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
+  late ModulesResponse modules;
+
+  @override
+  void onInit() {
+    super.onInit();
+    modules = Get.arguments;
+  }
 
   void onItemTapped(int index) {
     selectedIndex.value = index;
   }
 
-  void onTapCardChangeRepresentative(int index) {
+  void onTapCardChangeRepresentative(int index) async {
     GlobalMemory.to.representativeSelected = index;
-    Get.offAllNamed(Routes.dashboard);
+    try {
+      var modules = await fetchInitialData(
+        idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        idperiodo: GlobalMemory.to.representative.idperiodo,
+        idpersona: GlobalMemory.to.institution.idpersona,
+        idpersonaEstudiante: GlobalMemory.to.representative.idpersonaEstudiante,
+        idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+        tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+        plataforma: "MÓVIL",
+        serie: "",
+      );
+      Get.offAllNamed(Routes.dashboard, arguments: modules);
+    } on Exception catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
   }
 
-
+  void logOut() {
+    GlobalMemory.to.box.erase();
+    Get.offAllNamed(Routes.login);
+  }
 }

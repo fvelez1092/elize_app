@@ -16,9 +16,9 @@ class CardRepresentateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         // width: 100,
-        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
         // height: 100,
-        margin: EdgeInsets.only(bottom: 15),
+        margin: const EdgeInsets.only(bottom: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           color: Get.theme.colorScheme.onBackground,
@@ -36,37 +36,37 @@ class CardRepresentateWidget extends StatelessWidget {
                 size: 30,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               width: 15,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Nombres:',
                   style: TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 13),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 4,
                 ),
-                Text(names, style: TextStyle(fontSize: 12)),
-                SizedBox(
+                Text(names, style: const TextStyle(fontSize: 12)),
+                const SizedBox(
                   height: 5,
                 ),
-                Text(
+                const Text(
                   'Curso:',
                   style: TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 13),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 4,
                 ),
-                Text(course, style: TextStyle(fontSize: 12)),
+                Text(course, style: const TextStyle(fontSize: 12)),
               ],
             )
           ],

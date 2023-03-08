@@ -1,0 +1,30 @@
+import 'package:elize_app/app/modules/home/views/home_view.dart';
+import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
+import 'package:flutter/material.dart';
+
+final Map<String, Widget> myWidgets = {
+  "home": const HomeView(),
+  "school": const RoomClassView(),
+  "list_alt": const Text('list_alt'),
+  "local_post_office": const Text('local_post_office'),
+  "account_balance_wallet": const Text('account_balance_wallet'),
+  "calendar_today": const Text('calendar_today'),
+};
+
+final Map<String, String> modulesString = {
+  "home": "Inicio",
+  "school": "Aula",
+  "list_alt": "Calificaciones",
+  "local_post_office": "Comunicaciones",
+  "account_balance_wallet": "account_balance_wallet",
+  "calendar_today": "Calendario",
+};
+
+final Map<String, IconData> myIconsModules = {
+  "home": Icons.home,
+  "school": Icons.school,
+  "list_alt": Icons.list_alt,
+  "local_post_office": Icons.local_post_office,
+  "account_balance_wallet": Icons.account_balance_wallet,
+  "calendar_today": Icons.calendar_today,
+};

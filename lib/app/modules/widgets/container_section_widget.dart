@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ContainerSectionWidget extends StatelessWidget {
-  ContainerSectionWidget({super.key, required this.children});
+  const ContainerSectionWidget({super.key, required this.children});
   final List<Widget> children;
 
   @override

@@ -9,7 +9,7 @@ class ComunicationsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ContainerSectionWidget(children: [
+    return const ContainerSectionWidget(children: [
       MyTitleBarWidget(
         title: "Comunicaciones no leídas",
         // height: 30,

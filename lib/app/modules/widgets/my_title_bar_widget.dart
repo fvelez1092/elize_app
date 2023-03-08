@@ -5,29 +5,37 @@ class MyTitleBarWidget extends StatelessWidget {
   final String? title;
   final List<Widget>? actions;
   // final double? height;
-  final Color? backgroundColor;
 
   final double? width;
+  final Color? textColor;
+  final double? paddingbottom;
+
+  final Color? lineColor;
 
   const MyTitleBarWidget({
     Key? key,
     this.title,
     this.actions,
     // this.height = 50,
+    this.textColor,
+    this.lineColor,
+    this.paddingbottom,
     this.width,
-    this.backgroundColor,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 25,
+      height: 25 + (paddingbottom ?? 0),
       width: width ?? MediaQuery.of(context).size.width,
-      // color: backgroundColor,
+
+      padding: EdgeInsets.only(bottom: paddingbottom ?? 0),
       decoration: BoxDecoration(
+        // color: Colors.red,
         // color: backgroundColor ?? Get.theme.colorScheme.primary,
         border: Border(
-          bottom: BorderSide(color: Get.theme.colorScheme.onSurface, width: 1),
+          bottom: BorderSide(
+              color: lineColor ?? Get.theme.colorScheme.onSurface, width: 1),
         ),
       ),
       // color: Colors.red,
@@ -40,7 +48,7 @@ class MyTitleBarWidget extends StatelessWidget {
               title ?? "",
               style: TextStyle(
                 // letterSpacing: 1.5,
-                color: Get.theme.colorScheme.onPrimary,
+                color: textColor ?? Get.theme.colorScheme.onPrimary,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),

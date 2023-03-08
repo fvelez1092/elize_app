@@ -9,23 +9,38 @@ class MyAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 15),
       height: 60,
       color: Get.theme.colorScheme.surface,
       child: Row(
         children: <Widget>[
           //  image from assets
-          Image(
+          // iconbutton without padding
+          InkWell(
+            onTap: () {
+              print("object");
+              // open the drawer
+              Scaffold.of(context).openDrawer();
+            },
+            child: const Icon(
+              Icons.menu,
+              size: 25,
+            ),
+          ),
+          const SizedBox(
+            width: 10,
+          ),
+          const Image(
             image: AssetImage('assets/images/elizelogo.png'),
             height: 40,
           ),
-          Spacer(),
+          const Spacer(),
           IconButton(
             onPressed: () {
               modalBottomDocument(context,
                   representatives: GlobalMemory.to.representatives);
             },
-            icon: Icon(
+            icon: const Icon(
               Icons.people,
               size: 25,
             ),

@@ -15,14 +15,14 @@ modalBottomDocument(context, {required List<Representative> representatives}) {
         return Container(
           // height: Get.size.height * 0.75,
           height: double.infinity,
-          padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text( 
                     "Representados",
                     style: TextStyle(
                         fontSize: 17,
@@ -33,20 +33,20 @@ modalBottomDocument(context, {required List<Representative> representatives}) {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.close,
                       size: 20,
                     ),
-                    color: Color(0xff464646),
+                    color: const Color(0xff464646),
                   ),
                 ],
               ),
-              Divider(
+              const Divider(
                 color: Color(0xff464646),
                 // thickness: 1,
                 height: 1,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               Text(
@@ -58,7 +58,7 @@ modalBottomDocument(context, {required List<Representative> representatives}) {
                 ),
                 textAlign: TextAlign.start,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 15,
               ),
               Expanded(

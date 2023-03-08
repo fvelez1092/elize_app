@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
 import 'package:elize_app/app/modules/dashboard/bindings/dashboard_binding.dart';
@@ -30,16 +31,17 @@ class AppPages {
     GetPage(
       name: _Paths.dashboard,
       page: () => DashboardView(),
+      arguments: ModulesResponse,
       binding: DashboardBinding(),
     ),
     GetPage(
       name: _Paths.login,
-      page: () => LoginView(),
+      page: () => const LoginView(),
       binding: LoginBinding(),
     ),
     GetPage(
       name: _Paths.splash,
-      page: () => SplashView(),
+      page: () => const SplashView(),
       binding: SplashBinding(),
     ),
     GetPage(
@@ -49,27 +51,27 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.institutions,
-      page: () => InstitutionsView(),
+      page: () => const InstitutionsView(),
       binding: InstitutionsBinding(),
     ),
     GetPage(
       name: _Paths.representatives,
-      page: () => RepresentativesView(),
+      page: () => const RepresentativesView(),
       binding: RepresentativesBinding(),
     ),
     GetPage(
       name: _Paths.accessTypes,
-      page: () => AccesTipesView(),
+      page: () => const AccesTipesView(),
       binding: AccesTipesBinding(),
     ),
     GetPage(
       name: _Paths.home,
-      page: () => HomeView(),
+      page: () => const HomeView(),
       binding: HomeBinding(),
     ),
     GetPage(
-      name: _Paths.ROOM_CLASS,
-      page: () => RoomClassView(),
+      name: _Paths.roomClass,
+      page: () => const RoomClassView(),
       binding: RoomClassBinding(),
     ),
   ];

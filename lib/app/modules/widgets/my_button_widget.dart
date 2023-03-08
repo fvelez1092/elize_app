@@ -55,7 +55,7 @@ class MyButtonWidget extends StatelessWidget {
                         children: [
                           if (icon != null) icon!,
                           if (icon != null)
-                            SizedBox(
+                            const SizedBox(
                               width: 10,
                             ),
                           Text(
@@ -75,7 +75,7 @@ class MyButtonWidget extends StatelessWidget {
                 children: [
                   if (icon != null) icon!,
                   if (icon != null)
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                   Text(

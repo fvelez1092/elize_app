@@ -1,13 +1,16 @@
-import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
+import 'package:elize_app/app/modules/utils/modules.dart';
+import 'package:elize_app/app/modules/widgets/my_drawer.dart';
+import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize_app/app/modules/home/views/home_view.dart';
 import 'package:elize_app/app/modules/widgets/my_app_bar_widget.dart';
 
 class DashboardView extends StatelessWidget {
   final DashboardController controller = Get.put(DashboardController());
+
+  DashboardView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,19 +28,28 @@ class DashboardView extends StatelessWidget {
             // calculate the height of the status bar
             height: MediaQuery.of(context).padding.top,
           ),
-          MyAppBar(),
+          const MyAppBar(),
           Expanded(
             child: Container(
               // color: Colors.blue.shade100,
-              padding: const EdgeInsets.symmetric(horizontal:20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Obx(
                 () => IndexedStack(
                   index: controller.selectedIndex.value,
                   // alignment: Alignment.bottomCenter,
                   children: [
-                    HomeView(),
-                    RoomClassView(),
-                    Text("xd"),
+                    // const HomeView(),
+                    // const RoomClassView(),
+                    // ElevatedButton(
+                    //     onPressed: () {
+                    //       controller.logOut();
+                    //     },
+                    //     child: const Text('deslogearse')),
+                    ...controller.modules.modulos
+                        .map((e) =>
+                            myWidgets[e.icono] ?? const Text('no hay widget'))
+                        .toList()
+                        .cast<Widget>(),
                   ],
                 ),
               ),
@@ -45,34 +57,34 @@ class DashboardView extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: Obx(() => BottomNavigationBar(
-            items: const <BottomNavigationBarItem>[
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home),
-                label: 'Página 1',
-              ),
-              BottomNavigationBarItem(
-                // icon: ,
-                // icon from png
-                // icon: Image.asset(
-                //   'assets/images/aula.png',
-                //   width: 30,
-                //   height: 30,
-                // ),
-                icon: Icon(Icons.school),
-
-                label: 'Página 2',
-              ),
-              BottomNavigationBarItem(
-                backgroundColor: Colors.red,
-                activeIcon: Icon(Icons.person),
-                icon: Icon(Icons.person),
-                label: 'Página 3',
-              ),
-            ],
-            currentIndex: controller.selectedIndex.value,
-            onTap: controller.onItemTapped,
-          )),
+      drawer: MyDrawer(),
+      bottomNavigationBar: Obx(
+        () => BottomNavigationBar(
+          items: controller.modules.modulos
+              .map(
+                (e) => BottomNavigationBarItem(
+                  icon: Icon(myIconsModules[e.icono],
+                      size: 30, color: ColorsApp.botonIcons),
+                  label: "a",
+                  backgroundColor: Get.theme.colorScheme.surface,
+                  activeIcon: Icon(myIconsModules[e.icono],
+                      size: 30, color: Get.theme.colorScheme.primary),
+                ),
+              )
+              .toList()
+              .cast<BottomNavigationBarItem>(),
+          currentIndex: controller.selectedIndex.value,
+          onTap: controller.onItemTapped,
+          // backgroundColor: Get.theme.colorScheme.primary,
+          // selectedItemColor: Get.theme.colorScheme.secondary,
+          // unselectedItemColor: Get.theme.colorScheme.primary,
+          elevation: 0,
+          showSelectedLabels: false,
+          showUnselectedLabels: false,
+          type: BottomNavigationBarType.fixed,
+          useLegacyColorScheme: true,
+        ),
+      ),
     );
   }
 }

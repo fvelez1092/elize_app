@@ -122,24 +122,42 @@ class TiposAcceso {
   TiposAcceso({
     required this.idtipoAcceso,
     required this.tipoAcceso,
-    required this.representatives,
+    this.representatives,
+    this.datosPersonal,
   });
+
+  // 1	EMPRESA
+  // 2	PERSONAL
+  // 3	REPRESENTANTE
+  // 4	ESTUDIANTE
+  // 5	SOPORTE
 
   int idtipoAcceso;
   String tipoAcceso;
-  List<Representative> representatives;
+  List<Representative>? representatives;
+  List<DatosPersonal>? datosPersonal;
 
   factory TiposAcceso.fromJson(Map<String, dynamic> json) => TiposAcceso(
         idtipoAcceso: json["idtipo_acceso"],
         tipoAcceso: json["tipo_acceso"],
-        representatives: List<Representative>.from(
-            json["datos"].map((x) => Representative.fromJson(x))),
+        representatives: json["idtipo_acceso"] == 3
+            ? List<Representative>.from(
+                json["datos"].map((x) => Representative.fromJson(x)))
+            : null,
+        datosPersonal: json["idtipo_acceso"] == 2
+            ? List<DatosPersonal>.from(
+                json["datos"].map((x) => DatosPersonal.fromJson(x)))
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
         "idtipo_acceso": idtipoAcceso,
         "tipo_acceso": tipoAcceso,
-        "datos": List<dynamic>.from(representatives.map((x) => x.toJson())),
+        "datos": idtipoAcceso == 3
+            ? List<dynamic>.from(representatives!.map((x) => x.toJson()))
+            : idtipoAcceso == 2
+                ? List<dynamic>.from(datosPersonal!.map((x) => x.toJson()))
+                : null,
       };
 }
 
@@ -192,5 +210,89 @@ class Representative {
         "foto": foto,
         "sexo": sexo,
         "ruta_foto": rutaFoto,
+      };
+}
+
+class DatosPersonal {
+  int idperiodo;
+  String periodo;
+  String anioEscolar;
+  String inicio;
+  String fin;
+  String logoPeriodo;
+  String logoMinisterio;
+  String logoPeriodoCorto;
+  String? logoReporte;
+  String slogan;
+  int decimales;
+  bool estado;
+  List<Rol> roles;
+
+  DatosPersonal({
+    required this.idperiodo,
+    required this.periodo,
+    required this.anioEscolar,
+    required this.inicio,
+    required this.fin,
+    required this.logoPeriodo,
+    required this.logoMinisterio,
+    required this.logoPeriodoCorto,
+    this.logoReporte,
+    required this.slogan,
+    required this.decimales,
+    required this.estado,
+    required this.roles,
+  });
+
+  factory DatosPersonal.fromJson(Map<String, dynamic> json) => DatosPersonal(
+        idperiodo: json["idperiodo"],
+        periodo: json["periodo"],
+        anioEscolar: json["anio_escolar"],
+        inicio: json["inicio"],
+        fin: json["fin"],
+        logoPeriodo: json["logo_periodo"],
+        logoMinisterio: json["logo_ministerio"],
+        logoPeriodoCorto: json["logo_periodo_corto"],
+        logoReporte: json["logo_reporte"],
+        slogan: json["slogan"],
+        decimales: json["decimales"],
+        estado: json["estado"],
+        roles: List<Rol>.from(json["roles"].map((x) => Rol.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "idperiodo": idperiodo,
+        "periodo": periodo,
+        "anio_escolar": anioEscolar,
+        "inicio": inicio,
+        "fin": fin,
+        "logo_periodo": logoPeriodo,
+        "logo_ministerio": logoMinisterio,
+        "logo_periodo_corto": logoPeriodoCorto,
+        "logo_reporte": logoReporte,
+        "slogan": slogan,
+        "decimales": decimales,
+        "estado": estado,
+        "roles": List<dynamic>.from(roles.map((x) => x.toJson())),
+      };
+}
+
+class Rol {
+  int idrol;
+  String rol;
+
+  Rol({
+    required this.idrol,
+    required this.rol,
+  });
+
+  factory Rol.fromJson(Map<String, dynamic> json) => Rol(
+        idrol: json["idrol"],
+        rol: json["rol"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "idrol": idrol,
+        "rol": rol,
       };
 }

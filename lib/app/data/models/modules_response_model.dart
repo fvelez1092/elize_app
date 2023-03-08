@@ -45,7 +45,7 @@ class ModulesResponse {
   bool puedemodificar;
   bool recuperacion;
   String version;
-  List<Modulo> modulos;
+  List<Module> modulos;
   String rutaFotoPerfil;
   String token;
 
@@ -66,8 +66,9 @@ class ModulesResponse {
         puedemodificar: json["puedemodificar"],
         recuperacion: json["recuperacion"],
         version: json["version"],
-        modulos:
-            List<Modulo>.from(json["modulos"].map((x) => Modulo.fromJson(x))),
+        modulos: json["modulos"] == null
+            ? []
+            : List<Module>.from(json["modulos"].map((x) => Module.fromJson(x))),
         rutaFotoPerfil: json["ruta_foto_perfil"],
         token: json["token"],
       );
@@ -94,8 +95,8 @@ class ModulesResponse {
       };
 }
 
-class Modulo {
-  Modulo({
+class Module {
+  Module({
     required this.id,
     required this.modulo,
     required this.icono,
@@ -115,7 +116,7 @@ class Modulo {
   String descripcion;
   List<ModulosDetalle> modulosDetalle;
 
-  factory Modulo.fromJson(Map<String, dynamic> json) => Modulo(
+  factory Module.fromJson(Map<String, dynamic> json) => Module(
         id: json["id"],
         modulo: json["modulo"],
         icono: json["icono"],

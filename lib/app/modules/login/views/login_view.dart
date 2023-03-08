@@ -18,7 +18,7 @@ class LoginView extends GetView<LoginController> {
         backgroundColor: Get.theme.colorScheme.background,
         // backgroundColor: Color(0xfff5f5f5),
         // backgroundColor: Color(0xfffff0f0),
-        body: Container(
+        body: SizedBox(
           height: double.infinity,
           width: width,
           // color: Colors.red,
@@ -32,46 +32,51 @@ class LoginView extends GetView<LoginController> {
                 // SizedBox(
                 //   height: height * 0.03,
                 // ),
-                Container(
-                    height: size.height > 850
-                        ? height * 0.30
-                        : size.height < 650
-                            ? height * 0.27
-                            : height * 0.28,
-                    // height: 600,
-                    width: width,
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                        height: size.height > 850
+                            ? height * 0.30
+                            : size.height < 650
+                                ? height * 0.27
+                                : height * 0.28,
+                        // height: 600,
+                        width: width * 2,
 
-                    // color: Get.theme.colorScheme.surface,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(50),
-                          bottomRight: Radius.circular(50)),
-                      color: Get.theme.colorScheme.surface,
-                      // boxShadow: [
-                      //   BoxShadow(
-                      //     color: Colors.black.withOpacity(0.1),
-                      //     spreadRadius: 5,
-                      //     blurRadius: 7,
-                      //     offset: const Offset(
-                      //         0, 3), // changes position of shadow
-                      //   ),
-                      // ],
-                    ),
-                    padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.08, vertical: height * 0.03),
-                    child: Image.asset(
-                      'assets/images/elizelogo.png',
-                      // fit: BoxFit.contain,
-                      width: 100,
-                      // height: 100,
-                      // color: Colors.red,
-                    )
-                    // SvgPicture.asset(
-                    //   'assets/svg/elizelogo.svg',
-                    //   fit: BoxFit.contain,
-                    // ),
+                        // color: Get.theme.colorScheme.surface,
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(50),
+                              bottomRight: Radius.circular(50)),
+                          color: Get.theme.colorScheme.surface,
+                          // boxShadow: [
+                          //   BoxShadow(
+                          //     color: Colors.black.withOpacity(0.1),
+                          //     spreadRadius: 5,
+                          //     blurRadius: 7,
+                          //     offset: const Offset(
+                          //         0, 3), // changes position of shadow
+                          //   ),
+                          // ],
+                        ),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.08, vertical: height * 0.03),
+                        child: Image.asset(
+                          'assets/images/elizelogo.png',
+                          // fit: BoxFit.contain,
+                          width: 100,
+                          // height: 100,
+                          // color: Colors.red,
+                        )
+                        // SvgPicture.asset(
+                        //   'assets/svg/elizelogo.svg',
+                        //   fit: BoxFit.contain,
+                        // ),
 
-                    ),
+                        ),
+                  ],
+                ),
                 Container(
                   // color:Colors.red,
                   height: size.height > 850 ? height * 0.05 : height * 0.04,

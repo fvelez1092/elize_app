@@ -19,7 +19,7 @@ class SubjectCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       width: double.infinity,
       // height: 100,
       decoration: BoxDecoration(
@@ -33,23 +33,23 @@ class SubjectCardWidget extends StatelessWidget {
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                   color: Get.theme.colorScheme.onPrimary)),
-          SizedBox(
+          const SizedBox(
             height: 4,
           ),
           Text(teacher,
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: Color(0xff969696))),
-          SizedBox(
+          const SizedBox(
             height: 4,
           ),
           Text("$countActivities Actividades",
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: Color(0xff494949))),
-          SizedBox(
+          const SizedBox(
             height: 4,
           ),
           rowActivities(),
@@ -63,7 +63,8 @@ class SubjectCardWidget extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-              color: Color(0xff1DD973), borderRadius: BorderRadius.circular(3)),
+              color: const Color(0xff1DD973),
+              borderRadius: BorderRadius.circular(3)),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
             child: Text(
@@ -75,12 +76,13 @@ class SubjectCardWidget extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: 7,
         ),
         Container(
           decoration: BoxDecoration(
-              color: Color(0xffF3C00A), borderRadius: BorderRadius.circular(3)),
+              color: const Color(0xffF3C00A),
+              borderRadius: BorderRadius.circular(3)),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
             child: Text(

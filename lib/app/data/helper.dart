@@ -1,3 +1,32 @@
+import 'package:elize_app/app/data/models/modules_response_model.dart';
+import 'package:elize_app/app/data/providers/modules_provider.dart';
+import 'package:get/get.dart';
+
 const String apiUrl = 'https://api.elize.com.ec';
 
 const String userUrl = '/usuarios';
+
+Future<ModulesResponse> fetchInitialData({
+  required int idinstitucion,
+  required int idtipoAcceso,
+  required String tipoAcceso,
+  required int idpersona,
+  required int idperiodo,
+  required int idpersonaEstudiante,
+  required String plataforma,
+  required String serie,
+}) async {
+  var respuesta = await Get.find<ModulesProvider>().getModules(
+    idinstitucion: idinstitucion,
+    idtipoAcceso: idtipoAcceso,
+    tipoAcceso: tipoAcceso,
+    idpersona: idpersona,
+    idperiodo: idperiodo,
+    idpersonaEstudiante: idpersonaEstudiante,
+    plataforma: plataforma,
+    serie: serie,
+  );
+  return respuesta;
+  // update();
+}
+

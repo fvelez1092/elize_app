@@ -36,22 +36,22 @@ class LoginController extends GetxController {
     Get.focusScope!.unfocus();
     isLoading.value = true;
     try {
-      LoginResponse  user = await userProvider.login(
+      LoginResponse loginresponse = await userProvider.login(
         email: emailLController.text,
         password: passwordLController.text,
       );
       // await 2.delay();
-      if (user.ok) {
+      if (loginresponse.ok) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         isLoading.value = false;
-        GlobalMemory.to.saveInstitutions(user);
+        GlobalMemory.to.saveInstitutions(loginresponse);
         Get.offAllNamed(Routes.splash);
         // showSnackBar("Acceso correcto", "Bienvenido ${user}",
         //     type: "success");
       } else {
         isLoading.value = false;
-        showSnackBar("Error", user.observacion);
+        showSnackBar("Error", loginresponse.observacion);
       }
     } catch (e) {
       isLoading.value = false;

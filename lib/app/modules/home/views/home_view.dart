@@ -9,13 +9,15 @@ import 'package:elize_app/app/modules/home/widgets/activities_widget.dart';
 import '../controllers/home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
+  const HomeView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         // crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           Text(GlobalMemory.to.institution.institucion,
@@ -24,18 +26,18 @@ class HomeView extends GetView<HomeController> {
                   fontWeight: FontWeight.w600,
                   color: Get.theme.colorScheme.onPrimary),
               textAlign: TextAlign.end),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
-          MyInfoWidget(),
-          SizedBox(
+          const MyInfoWidget(),
+          const SizedBox(
             height: 20,
           ),
           ActivitiesWidget(),
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
-          ComunicationsWidget()
+          const ComunicationsWidget()
         ],
       ),
     );

@@ -46,11 +46,11 @@ class ActivitiesWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ContainerSectionWidget(
       children: [
-        MyTitleBarWidget(
+        const MyTitleBarWidget(
           title: "Actividades pendientes",
           // height: 30,
         ),
-        SizedBox(
+        const SizedBox(
           height: 10,
         ),
         Text(
@@ -60,7 +60,7 @@ class ActivitiesWidget extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary),
         ),
-        SizedBox(
+        const SizedBox(
           height: 10,
         ),
         Stack(
@@ -82,7 +82,7 @@ class ActivitiesWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 activitiesCount("7"),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 ...listActivities()
@@ -103,11 +103,11 @@ class ActivitiesWidget extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  print("Actividad");
+                  // print("Actividad");
                 },
                 child: Row(
                   children: [
-                    Container(
+                    SizedBox(
                       width: 40,
                       height: 40,
                       // color: Colors.black,
@@ -123,7 +123,7 @@ class ActivitiesWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     Expanded(
@@ -137,7 +137,7 @@ class ActivitiesWidget extends StatelessWidget {
                                 fontWeight: FontWeight.w400,
                                 color: Get.theme.colorScheme.onPrimary),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Text(
@@ -158,7 +158,7 @@ class ActivitiesWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
             ],
@@ -180,12 +180,16 @@ class ActivitiesWidget extends StatelessWidget {
           height: 40,
           width: 150,
           alignment: Alignment.center,
-          child: Text(
+          child: const Text(
             "Actividades",
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
           ),
         ),
         Positioned(
+          left: 0,
+          // right: 0,
+          top: 0,
+          bottom: 0,
           child: Container(
             decoration: BoxDecoration(
               color: Get.theme.colorScheme.primary,
@@ -197,13 +201,9 @@ class ActivitiesWidget extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(
               count,
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
           ),
-          left: 0,
-          // right: 0,
-          top: 0,
-          bottom: 0,
         ),
       ],
     );

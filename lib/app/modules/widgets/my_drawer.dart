@@ -1,0 +1,198 @@
+import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize_app/app/modules/utils/modules.dart';
+import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class MyDrawer extends StatelessWidget {
+  MyDrawer({super.key});
+
+  final DashboardController dc = Get.find();
+  final heightAnimatedContainer = false.obs;
+
+  @override
+  Widget build(BuildContext context) {
+    heightAnimatedContainer.value = false;
+    return SafeArea(
+      child: Drawer(
+        child: ListView(
+          padding: const EdgeInsets.all(15),
+          children: <Widget>[
+            MyTitleBarWidget(
+              title: 'Perfil del representante',
+              textColor: Get.theme.colorScheme.primary,
+              lineColor: ColorsApp.lineDrawer,
+              paddingbottom: 8,
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                children: [
+                  const CircleAvatar(
+                    radius: 28,
+                    backgroundColor: Colors.transparent,
+                    backgroundImage: AssetImage('assets/images/boy 1.png'),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      GlobalMemory.to.representative.estudiante,
+                      // "Nombre del representante que es largo",
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: ColorsApp.titleDrawer,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.fade,
+                      softWrap: false,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Icon(Icons.edit, color: Get.theme.colorScheme.primary)
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            MyTitleBarWidget(
+              title: 'Representados',
+              textColor: Get.theme.colorScheme.primary,
+              lineColor: ColorsApp.lineDrawer,
+              paddingbottom: 8,
+              actions: [
+                IconButton(
+                  onPressed: () => heightAnimatedContainer.value =
+                      !heightAnimatedContainer.value,
+                  icon: Icon(Icons.keyboard_arrow_down,
+                      size: 20, color: Get.theme.colorScheme.onPrimary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            _animatedContainerRepresentatives(),
+            const SizedBox(height: 8),
+            MyTitleBarWidget(
+              title: 'Opciones',
+              textColor: Get.theme.colorScheme.primary,
+              lineColor: ColorsApp.lineDrawer,
+              paddingbottom: 8,
+            ),
+            ..._rowOptionModules(),
+            const SizedBox(height: 8),
+            MyTitleBarWidget(
+              title: 'Más',
+              textColor: Get.theme.colorScheme.primary,
+              lineColor: ColorsApp.lineDrawer,
+              paddingbottom: 8,
+            ),
+            const SizedBox(height: 8),
+            ..._rowOptionMore(),
+            const SizedBox(height: 8),
+            MyTitleBarWidget(
+              title: 'Elize C versión 1.0.0',
+              textColor: Get.theme.colorScheme.primary,
+              lineColor: ColorsApp.lineDrawer,
+              paddingbottom: 8,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _rowOptionModules() => dc.modules.modulos
+      .map((e) => GestureDetector(
+            onTap: () {
+              dc.onItemTapped(dc.modules.modulos.indexOf(e));
+              Get.back();
+            },
+            child: Container(
+                color: Colors.transparent,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                margin: const EdgeInsets.symmetric(vertical: 3),
+                child: _itemRow(
+                    icondata: myIconsModules[e.icono]!,
+                    text: modulesString[e.icono]!)),
+          ))
+      .toList();
+  List<Widget> _rowOptionMore() => [
+        _containerItem(
+          _itemRow(
+            icondata: Icons.help_outline,
+            text: 'Buzón de sugerencias',
+          ),
+        ),
+        _containerItem(
+          _itemRow(
+            icondata: Icons.privacy_tip_outlined,
+            text: 'Términos y condiciones',
+          ),
+        ),
+        _containerItem(
+          _itemRow(
+            icondata: Icons.code,
+            text: 'Registro de cambios',
+          ),
+        ),
+        _containerItem(
+          _itemRow(
+            icondata: Icons.logout_outlined,
+            text: 'Cerrar sesión',
+          ),
+        ),
+      ];
+
+  Container _containerItem(Widget child) => Container(
+      // color: Colors.red,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      margin: const EdgeInsets.symmetric(vertical: 3),
+      child: child);
+
+  Row _itemRow({required IconData icondata, required String text}) => Row(
+        children: [
+          Icon(icondata),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                  color: ColorsApp.titleDrawer, fontWeight: FontWeight.w700),
+            ),
+          ),
+          const Icon(
+            Icons.arrow_forward_ios_sharp,
+            size: 16,
+          )
+        ],
+      );
+
+  Widget _animatedContainerRepresentatives() {
+    return Obx(
+      () => AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        height: heightAnimatedContainer.value ? 250 : 0,
+        // width: 100,
+        // color: Colors.red,
+        child: ListView.builder(
+            itemCount: GlobalMemory.to.representatives.length,
+            itemBuilder: (context, index) {
+              return GestureDetector(
+                onTap: () {
+                  dc.onTapCardChangeRepresentative(index);
+                },
+                child: CardRepresentateWidget(
+                  names: GlobalMemory.to.representatives[index].estudiante,
+                  course: GlobalMemory.to.representatives[index].curso,
+                ),
+              );
+            }),
+      ),
+    );
+  }
+}

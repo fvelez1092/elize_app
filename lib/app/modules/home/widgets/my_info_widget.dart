@@ -39,11 +39,11 @@ class MyInfoWidget extends StatelessWidget {
                 color: Get.theme.colorScheme.primary,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             row(GlobalMemory.to.representative.estudiante, Icons.person),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Text(
@@ -54,11 +54,11 @@ class MyInfoWidget extends StatelessWidget {
                 color: Get.theme.colorScheme.primary,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             row(GlobalMemory.to.representative.curso, Icons.school),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Text(
@@ -69,7 +69,7 @@ class MyInfoWidget extends StatelessWidget {
                 color: Get.theme.colorScheme.primary,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             row(GlobalMemory.to.representative.periodo, Icons.calendar_today),
@@ -99,7 +99,7 @@ class MyInfoWidget extends StatelessWidget {
             height: 35,
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: 9,
         ),
         Expanded(
@@ -149,7 +149,7 @@ class MyInfoWidget extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: Color(0xff969696),

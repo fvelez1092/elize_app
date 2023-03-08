@@ -8,6 +8,8 @@ import 'package:get/get.dart';
 import '../controllers/representatives_controller.dart';
 
 class RepresentativesView extends GetView<RepresentativesController> {
+  const RepresentativesView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -20,7 +22,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MyTitleBarWidget(title: 'Representados'),
+              const MyTitleBarWidget(title: 'Representados'),
               // SizedBox(
               //   height: 10,
               // ),
@@ -34,14 +36,14 @@ class RepresentativesView extends GetView<RepresentativesController> {
                 ),
                 textAlign: TextAlign.start,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 15,
               ),
-              if (GlobalMemory.to.tipoAcceso.representatives.isNotEmpty)
+              if (GlobalMemory.to.accessType.representatives!.isNotEmpty)
                 Expanded(
                   child: ListView.builder(
                     itemCount:
-                        GlobalMemory.to.tipoAcceso.representatives.length,
+                        GlobalMemory.to.accessType.representatives!.length,
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
@@ -49,16 +51,16 @@ class RepresentativesView extends GetView<RepresentativesController> {
                         },
                         child: CardRepresentateWidget(
                           names: GlobalMemory
-                              .to.tipoAcceso.representatives[index].estudiante,
+                              .to.accessType.representatives![index].estudiante,
                           course: GlobalMemory
-                              .to.tipoAcceso.representatives[index].curso,
+                              .to.accessType.representatives![index].curso,
                         ),
                       );
                     },
                   ),
                 )
               else
-                Center(
+                const Center(
                   child: Text('No hay representantes'),
                 ),
             ],

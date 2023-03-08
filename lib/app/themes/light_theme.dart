@@ -18,6 +18,9 @@ class ColorsApp {
   static const titles = Color(0xff4A4A4A);
   static const success = Color(0xff50CD89);
   static const orange = Color(0xFFFF7F00);
+  static const botonIcons = Color(0xff969696);
+  static const titleDrawer = Color(0xff969696);
+  static const lineDrawer = Color(0xffCDCBCB);
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
@@ -26,7 +29,6 @@ class ColorsApp {
 final lightTheme = ThemeData(
   textTheme: GoogleFonts.nunitoTextTheme(),
   fontFamily: GoogleFonts.nunito().fontFamily,
-  
   colorScheme: const ColorScheme(
     primary: ColorsApp.orange,
     primaryContainer: ColorsApp.blue,
@@ -44,6 +46,5 @@ final lightTheme = ThemeData(
     onInverseSurface: ColorsApp.success,
     onError: ColorsApp.red,
     brightness: Brightness.light,
-    
   ),
 );

@@ -23,9 +23,9 @@ class ComunicationDontSeeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
       // height: 100,
-      margin: EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
         color: Get.theme.colorScheme.onBackground,
@@ -64,7 +64,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
       children: [
         Text(
           date1,
-          style: TextStyle(
+          style: const TextStyle(
             color: Color(0xff969696),
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -72,7 +72,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
         ),
         Text(
           date2,
-          style: TextStyle(
+          style: const TextStyle(
             color: Color(0xff969696),
             fontSize: 11,
             fontWeight: FontWeight.w700,

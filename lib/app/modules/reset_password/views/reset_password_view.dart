@@ -8,17 +8,19 @@ import '../controllers/reset_password_controller.dart';
 
 class ResetPasswordView extends GetView<ResetPasswordController> {
   final cedulaController = TextEditingController();
+
+  ResetPasswordView({super.key});
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           appBar: PreferredSize(
-            preferredSize: Size.fromHeight(60),
+            preferredSize: const Size.fromHeight(60),
             child: Container(
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.surface,
-                border: Border(
+                border: const Border(
                   bottom: BorderSide(
                     color: Colors.black12,
                     width: 1,
@@ -27,7 +29,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
               ),
               child: Stack(
                 children: [
-                  Container(
+                  SizedBox(
                     height: double.infinity,
                     child: IconButton(
                       icon: Icon(
@@ -40,8 +42,8 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                       },
                     ),
                   ),
-                  Center(
-                    child: const Text(
+                  const Center(
+                    child: Text(
                       'Restablecer Contraseña',
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -67,8 +69,8 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                 const SizedBox(
                   height: 20,
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
+                const Padding(
+                  padding: EdgeInsets.all(8.0),
                   child: Text(
                     'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
                     style: TextStyle(
