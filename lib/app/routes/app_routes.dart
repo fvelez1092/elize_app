@@ -13,6 +13,8 @@ abstract class Routes {
   static const accessTypes = _Paths.accessTypes;
   static const home = _Paths.home;
   static const roomClass = _Paths.roomClass;
+  static const classActivities = _Paths.classActivities;
+  static const classActivityDetail = _Paths.classActivityDetail;
 }
 
 abstract class _Paths {
@@ -25,4 +27,6 @@ abstract class _Paths {
   static const accessTypes = '/acces-tipes';
   static const home = '/home';
   static const roomClass = '/room-class';
+  static const classActivities = '/class-activities';
+  static const classActivityDetail = '/class-activities-detail';
 }

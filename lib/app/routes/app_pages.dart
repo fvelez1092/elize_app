@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
+import 'package:elize_app/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
+import 'package:elize_app/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
 import 'package:elize_app/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize_app/app/modules/dashboard/views/dashboard_view.dart';
 import 'package:elize_app/app/modules/home/bindings/home_binding.dart';
@@ -15,8 +17,6 @@ import 'package:elize_app/app/modules/representatives/bindings/representatives_b
 import 'package:elize_app/app/modules/representatives/views/representatives_view.dart';
 import 'package:elize_app/app/modules/reset_password/bindings/reset_password_binding.dart';
 import 'package:elize_app/app/modules/reset_password/views/reset_password_view.dart';
-import 'package:elize_app/app/modules/room-class/bindings/room_class_binding.dart';
-import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize_app/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize_app/app/modules/splash/views/splash_view.dart';
 
@@ -69,10 +69,21 @@ class AppPages {
       page: () => const HomeView(),
       binding: HomeBinding(),
     ),
+    // GetPage(
+    //   name: _Paths.roomClass,
+    //   page: () => const RoomClassView(),
+    //   binding: RoomClassBinding(),
+
+    // ),
+    // GetPage(
+    //   name: _Paths.CLASS_ACTIVITIES,
+    //   page: () => ClassActivitiesView(),
+    //   binding: ClassActivitiesBinding(),
+    // ),
     GetPage(
-      name: _Paths.roomClass,
-      page: () => const RoomClassView(),
-      binding: RoomClassBinding(),
+      name: _Paths.classActivityDetail,
+      page: () => ClassActivityDetailView(),
+      binding: ClassActivityDetailBinding(),
     ),
   ];
 }
