@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
+  // final printAppBar = true.obs;
   late ModulesResponse modules;
 
   @override

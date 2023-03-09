@@ -1,11 +1,11 @@
 import 'package:elize_app/app/modules/utils/modules.dart';
+import 'package:elize_app/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_drawer.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize_app/app/modules/widgets/my_app_bar_widget.dart';
 
 class DashboardView extends StatelessWidget {
   final DashboardController controller = Get.put(DashboardController());
@@ -32,7 +32,7 @@ class DashboardView extends StatelessWidget {
           Expanded(
             child: Container(
               // color: Colors.blue.shade100,
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              // padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Obx(
                 () => IndexedStack(
                   index: controller.selectedIndex.value,
