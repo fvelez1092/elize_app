@@ -1,9 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RoomClassController extends GetxController {
-  final count = 0.obs;
-
-  @override
-  void onClose() {}
-  void increment() => count.value++;
+  // navigator propio
+  final navigatorKey = GlobalKey<NavigatorState>();
+  
 }
