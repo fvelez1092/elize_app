@@ -13,32 +13,35 @@ class HomeView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        // crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          const SizedBox(
-            height: 10,
-          ),
-          Text(GlobalMemory.to.institution.institucion,
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onPrimary),
-              textAlign: TextAlign.end),
-          const SizedBox(
-            height: 10,
-          ),
-          const MyInfoWidget(),
-          const SizedBox(
-            height: 20,
-          ),
-          ActivitiesWidget(),
-          const SizedBox(
-            height: 20,
-          ),
-          const ComunicationsWidget()
-        ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: SingleChildScrollView(
+        child: Column(
+          // crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const SizedBox(
+              height: 10,
+            ),
+            Text(GlobalMemory.to.institution.institucion,
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Get.theme.colorScheme.onPrimary),
+                textAlign: TextAlign.end),
+            const SizedBox(
+              height: 10,
+            ),
+            const MyInfoWidget(),
+            const SizedBox(
+              height: 20,
+            ),
+            ActivitiesWidget(),
+            const SizedBox(
+              height: 20,
+            ),
+            const ComunicationsWidget()
+          ],
+        ),
       ),
     );
   }
