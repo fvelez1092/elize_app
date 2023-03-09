@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 
 class ContainerSectionWidget extends StatelessWidget {
-  const ContainerSectionWidget({super.key, required this.children});
+  const ContainerSectionWidget(
+      {super.key, required this.children, this.padding, this.margin});
   final List<Widget> children;
+  final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? margin;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      // margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      margin: margin,
+      padding:
+          padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(15),
