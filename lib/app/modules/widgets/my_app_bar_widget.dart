@@ -18,7 +18,6 @@ class MyAppBar extends StatelessWidget {
           // iconbutton without padding
           InkWell(
             onTap: () {
-              print("object");
               // open the drawer
               Scaffold.of(context).openDrawer();
             },

@@ -1,8 +1,10 @@
+import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyTitleBarWidget extends StatelessWidget {
   final String? title;
+  final double? sizeTitle;
   final List<Widget>? actions;
   // final double? height;
 
@@ -15,6 +17,7 @@ class MyTitleBarWidget extends StatelessWidget {
   const MyTitleBarWidget({
     Key? key,
     this.title,
+    this.sizeTitle,
     this.actions,
     // this.height = 50,
     this.textColor,
@@ -34,8 +37,8 @@ class MyTitleBarWidget extends StatelessWidget {
         // color: Colors.red,
         // color: backgroundColor ?? Get.theme.colorScheme.primary,
         border: Border(
-          bottom: BorderSide(
-              color: lineColor ?? Get.theme.colorScheme.onSurface, width: 1),
+          bottom:
+              BorderSide(color: lineColor ?? ColorsApp.lineDrawer, width: 1),
         ),
       ),
       // color: Colors.red,
@@ -49,7 +52,7 @@ class MyTitleBarWidget extends StatelessWidget {
               style: TextStyle(
                 // letterSpacing: 1.5,
                 color: textColor ?? Get.theme.colorScheme.onPrimary,
-                fontSize: 16,
+                fontSize: sizeTitle ?? 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
