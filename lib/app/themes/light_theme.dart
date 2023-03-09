@@ -21,6 +21,8 @@ class ColorsApp {
   static const botonIcons = Color(0xff969696);
   static const titleDrawer = Color(0xff969696);
   static const lineDrawer = Color(0xffCDCBCB);
+  static const textAppBarSection = Color(0xff464646);
+
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
