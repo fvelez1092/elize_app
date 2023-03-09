@@ -139,10 +139,13 @@ class MyDrawer extends StatelessWidget {
             text: 'Registro de cambios',
           ),
         ),
-        _containerItem(
-          _itemRow(
-            icondata: Icons.logout_outlined,
-            text: 'Cerrar sesión',
+        GestureDetector(
+          onTap: () => {GlobalMemory.to.logout()},
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.logout_outlined,
+              text: 'Cerrar sesión',
+            ),
           ),
         ),
       ];
