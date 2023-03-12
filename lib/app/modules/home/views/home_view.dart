@@ -1,9 +1,9 @@
+import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/modules/home/widgets/my_info_widget.dart';
-import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
 import 'package:elize_app/app/modules/home/widgets/activities_widget.dart';
 
 import '../controllers/home_controller.dart';
@@ -35,11 +35,13 @@ class HomeView extends GetView<HomeController> {
             const SizedBox(
               height: 20,
             ),
-            ActivitiesWidget(),
+            ComunicationsWidget(
+              title: "Comunicaciones no leidas",
+            ),
             const SizedBox(
               height: 20,
             ),
-            const ComunicationsWidget()
+            ActivitiesWidget(),
           ],
         ),
       ),

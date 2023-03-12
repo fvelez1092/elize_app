@@ -47,7 +47,7 @@ class DashboardView extends StatelessWidget {
                     //     child: const Text('deslogearse')),
                     ...controller.modules.modulos
                         .map((e) =>
-                            myWidgets[e.icono] ?? const Text('no hay widget'))
+                            myModules[e.icono] ?? const Text('no hay widget'))
                         .toList()
                         .cast<Widget>(),
                   ],
