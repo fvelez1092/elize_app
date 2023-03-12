@@ -1,4 +1,4 @@
-import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +42,8 @@ class MyInfoWidget extends StatelessWidget {
             const SizedBox(
               height: 10,
             ),
-            row(GlobalMemory.to.representative.estudiante, Icons.person),
+            row(dashboardController.representativeSelected.estudiante,
+                Icons.person),
             const SizedBox(
               height: 10,
             ),
@@ -57,7 +58,7 @@ class MyInfoWidget extends StatelessWidget {
             const SizedBox(
               height: 10,
             ),
-            row(GlobalMemory.to.representative.curso, Icons.school),
+            row(dashboardController.representativeSelected.curso, Icons.school),
             const SizedBox(
               height: 10,
             ),
@@ -72,7 +73,8 @@ class MyInfoWidget extends StatelessWidget {
             const SizedBox(
               height: 10,
             ),
-            row(GlobalMemory.to.representative.periodo, Icons.calendar_today),
+            row(dashboardController.representativeSelected.periodo,
+                Icons.calendar_today),
           ],
         ),
       ),

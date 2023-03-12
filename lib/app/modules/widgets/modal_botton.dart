@@ -1,11 +1,12 @@
-import 'package:elize_app/app/data/models/login_response_model.dart';
+import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
 import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
-modalBottomDocument(context, {required List<Representative> representatives}) {
+modalBottomDocument(context, {required List<Representado> representatives}) {
   showModalBottomSheet(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
       context: context,
@@ -22,7 +23,7 @@ modalBottomDocument(context, {required List<Representative> representatives}) {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text( 
+                  const Text(
                     "Representados",
                     style: TextStyle(
                         fontSize: 17,
@@ -67,8 +68,7 @@ modalBottomDocument(context, {required List<Representative> representatives}) {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          var dc = Get.find<DashboardController>();
-                          dc.onTapCardChangeRepresentative(index);
+                          dashboardController.onTapCardChangeRepresentative(index);
                         },
                         child: CardRepresentateWidget(
                           names: representatives[index].estudiante,

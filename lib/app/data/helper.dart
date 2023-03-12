@@ -1,3 +1,4 @@
+import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
@@ -5,6 +6,7 @@ import 'package:get/get.dart';
 const String apiUrl = 'https://api.elize.com.ec';
 
 const String userUrl = '/usuarios';
+const String comunicationUrl = '/comunicaciones';
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,
@@ -16,6 +18,7 @@ Future<ModulesResponse> fetchInitialData({
   required String plataforma,
   required String serie,
 }) async {
+  GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante);
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
     idtipoAcceso: idtipoAcceso,
@@ -26,7 +29,8 @@ Future<ModulesResponse> fetchInitialData({
     plataforma: plataforma,
     serie: serie,
   );
+  GlobalMemory.to.saveModulesFromRepresentative(
+      modules: respuesta, id: idpersonaEstudiante);
   return respuesta;
   // update();
 }
-

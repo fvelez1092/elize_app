@@ -9,11 +9,19 @@ class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
   // final printAppBar = true.obs;
   late ModulesResponse modules;
+  late List<Representado> representativesActives;
+  late Representado representativeSelected;
+
+
 
   @override
   void onInit() {
     super.onInit();
     modules = Get.arguments;
+    representativesActives = modules.representados;
+    representativeSelected = representativesActives.firstWhere(
+      (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
+    );
   }
 
   void onItemTapped(int index) {
@@ -21,13 +29,14 @@ class DashboardController extends GetxController {
   }
 
   void onTapCardChangeRepresentative(int index) async {
-    GlobalMemory.to.representativeSelected = index;
+    // GlobalMemory.to.representativeSelected = index;
     try {
       var modules = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        idperiodo: GlobalMemory.to.representative.idperiodo,
+        idperiodo: representativesActives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: GlobalMemory.to.representative.idpersonaEstudiante,
+        idpersonaEstudiante:
+           representativesActives[index].idpersonaEstudiante,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",

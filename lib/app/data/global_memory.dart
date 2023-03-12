@@ -1,4 +1,5 @@
 import 'package:elize_app/app/data/models/login_response_model.dart';
+import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:elize_app/app/data/models/user_model.dart';
@@ -13,8 +14,6 @@ class GlobalMemory {
   // List<TiposAcceso>? tiposAccesos;
   late int tipoAccesoSelected;
 
-  late int representativeSelected;
-
   GetStorage box = GetStorage();
 
   static GlobalMemory get to => Get.find();
@@ -24,17 +23,15 @@ class GlobalMemory {
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
   List<Representative> get representatives => accessType.representatives!;
-
-  Representative get representative =>
-      accessType.representatives![representativeSelected];
+  List<Representado> representatidesActivos = [];
 
   Future<void> logout() async {
-    await box.remove("user");
+    await box.erase();
     user = null;
     Get.offAllNamed(Routes.login);
   }
 
-  bool init() {
+  bool haveUser() {
     if (box.hasData("user")) {
       user = User.fromJson(box.read("user"));
       return true;
@@ -55,10 +52,31 @@ class GlobalMemory {
   // have institutions
   bool haveInstitutions() {
     if (box.hasData("instituciones")) {
-      var i = LoginResponse.institutionsFromJson(box.read("instituciones"));
-      instituciones = i;
+      instituciones =
+          LoginResponse.institutionsFromJson(box.read("instituciones"));
       return true;
     }
     return false;
+  }
+
+  Future<void> saveIdRepresentative({required int idRepresentante}) async {
+    await box.write("idRepresentante", idRepresentante);
+  }
+
+  int? haveIdRepresentative() {
+    if (box.hasData("idRepresentante")) {
+      return box.read("idRepresentante");
+    }
+    return null;
+  }
+
+  Future<void> saveModulesFromRepresentative(
+      {required ModulesResponse modules, required int id}) async {
+    await box.write("modules_$id", modules.toJson());
+  }
+
+  ModulesResponse haveModulesFromRepresentative(
+      {required int idPerosnaEstudiante}) {
+    return ModulesResponse.fromJson(box.read("modules_$idPerosnaEstudiante"));
   }
 }

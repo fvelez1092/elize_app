@@ -23,8 +23,15 @@ class SplashController extends GetxController {
       if (institutions.length == 1) {
         GlobalMemory.to.institutionSelected = 0;
         if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
+          var idRepresentative = GlobalMemory.to.haveIdRepresentative();
           GlobalMemory.to.tipoAccesoSelected = 0;
-          Get.offAndToNamed(Routes.representatives);
+          if (idRepresentative != null) {
+            var modules = GlobalMemory.to.haveModulesFromRepresentative(
+                idPerosnaEstudiante: idRepresentative);
+            Get.offAndToNamed(Routes.dashboard, arguments: modules);
+          } else {
+            Get.offAndToNamed(Routes.representatives);
+          }
         } else {
           Get.offAndToNamed(Routes.accessTypes);
         }

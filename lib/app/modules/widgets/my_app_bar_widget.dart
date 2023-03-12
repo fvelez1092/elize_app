@@ -1,4 +1,5 @@
-import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/data/helper.dart';
+import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:elize_app/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -26,18 +27,20 @@ class MyAppBar extends StatelessWidget {
               size: 25,
             ),
           ),
-          const SizedBox(
+        const SizedBox(
             width: 10,
           ),
-          const Image(
-            image: AssetImage('assets/images/elizelogo.png'),
-            height: 40,
-          ),
+          // image fron network,
+          // Image.network(
+          //   "$apiUrl/${dashboardController.representativeSelected.logoPeriodoCorto}",
+          //   width: 50,
+          //   height: 50,
+          // ),
           const Spacer(),
           IconButton(
             onPressed: () {
               modalBottomDocument(context,
-                  representatives: GlobalMemory.to.representatives);
+                  representatives: dashboardController.representativesActives);
             },
             icon: const Icon(
               Icons.people,
