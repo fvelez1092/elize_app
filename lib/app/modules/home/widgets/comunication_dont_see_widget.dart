@@ -1,24 +1,14 @@
+import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ComunicationDontSeeWidget extends StatelessWidget {
-  const ComunicationDontSeeWidget(
-      {super.key,
-      required this.date1,
-      required this.date2,
-      required this.subject,
-      required this.activity,
-      required this.type});
+  const ComunicationDontSeeWidget({
+    super.key,
+    required this.comunication,
+  });
 
-  final String date1;
-
-  final String date2;
-  // asignatura
-  final String subject;
-
-  final String activity;
-
-  final String type;
+  final Comunication comunication;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +26,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
         children: [
           _buildDate(),
           Text(
-            "$subject  $activity",
+            "${comunication.asunto}  ",
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -47,7 +37,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
             // textAlign: TextAlign.start,
           ),
           Text(
-            type,
+            comunication.tipoComunicacion.name,
             style: TextStyle(
                 color: Get.theme.colorScheme.primary,
                 fontSize: 12,
@@ -63,7 +53,8 @@ class ComunicationDontSeeWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          date1,
+          // datatime to string,
+          comunication.fechaComunicacion.toString(),
           style: const TextStyle(
             color: Color(0xff969696),
             fontSize: 11,
@@ -71,7 +62,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
           ),
         ),
         Text(
-          date2,
+          comunication.fechaComunicacion.timeZoneName,
           style: const TextStyle(
             color: Color(0xff969696),
             fontSize: 11,

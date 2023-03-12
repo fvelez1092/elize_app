@@ -1,6 +1,7 @@
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize_app/app/modules/utils/modules.dart';
+import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
@@ -40,7 +41,7 @@ class MyDrawer extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      GlobalMemory.to.representative.estudiante,
+                      dashboardController.representativeSelected.estudiante,
                       // "Nombre del representante que es largo",
                       style: const TextStyle(
                         fontSize: 12,
@@ -183,15 +184,17 @@ class MyDrawer extends StatelessWidget {
         // width: 100,
         // color: Colors.red,
         child: ListView.builder(
-            itemCount: GlobalMemory.to.representatives.length,
+            itemCount: dashboardController.representativesActives.length,
             itemBuilder: (context, index) {
               return GestureDetector(
                 onTap: () {
                   dc.onTapCardChangeRepresentative(index);
                 },
                 child: CardRepresentateWidget(
-                  names: GlobalMemory.to.representatives[index].estudiante,
-                  course: GlobalMemory.to.representatives[index].curso,
+                  names: dashboardController
+                      .representativesActives[index].estudiante,
+                  course:
+                      dashboardController.representativesActives[index].curso,
                 ),
               );
             }),
