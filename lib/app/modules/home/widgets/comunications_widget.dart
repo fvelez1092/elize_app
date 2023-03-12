@@ -1,43 +1,57 @@
+import 'package:elize_app/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize_app/app/modules/home/widgets/comunication_dont_see_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
+import 'package:get/get.dart';
 
 class ComunicationsWidget extends StatelessWidget {
-  const ComunicationsWidget({super.key});
+  ComunicationsWidget({
+    super.key,
+    required this.title,
+  });
+
+  final String title;
+  final ComunicationsController cc = Get.find<ComunicationsController>();
+
+  final dc = Get.find<DashboardController>();
+
+  final ccomC = Get.find<ComunicationsController>();
 
   @override
   Widget build(BuildContext context) {
-    return const ContainerSectionWidget(children: [
+    return ContainerSectionWidget(children: [
       MyTitleBarWidget(
-        title: "Comunicaciones no leídas",
+        title: title,
         // height: 30,
       ),
-      SizedBox(
+      const SizedBox(
         height: 10,
       ),
-      ComunicationDontSeeWidget(
-        date1: "JUEVES 13",
-        date2: "ENERO 2022",
-        subject: "[ANÁLISIS MATEMÁTICO I]]",
-        activity: "Actividad aula virtual",
-        type: "Comunicacion personalizada...",
-      ),
-      ComunicationDontSeeWidget(
-        date1: "JUEVES 13",
-        date2: "ENERO 2022",
-        subject: "Matemáticas",
-        activity: "Actividad 1",
-        type: "Tarea",
-      ),
-      ComunicationDontSeeWidget(
-        date1: "JUEVES 13",
-        date2: "ENERO 2022",
-        subject: "Matemáticas",
-        activity: "Actividad 1",
-        type: "Tarea",
-      ),
+      Obx(() => cc.isLoading.value
+          ? const Center(
+              child: Text("Cargando..."),
+            )
+          : Column(children: _buildComunications())),
     ]);
   }
+
+  List<Widget> _buildComunications() => cc.dontReadComunications
+      .map((e) => GestureDetector(
+            onTap: () {
+              if (dc.selectedIndex.value == 0) {
+                dc.selectedIndex.value = dc.modules.modulos.indexOf(
+                    dc.modules.modulos.firstWhere(
+                        (element) => element.icono == "local_post_office"));
+              }
+              ccomC.pushNamed(Routes.comunicationDetail);
+            },
+            child: ComunicationDontSeeWidget(
+              comunication: e,
+            ),
+          ))
+      .toList();
 }
