@@ -13,6 +13,7 @@ void main() async {
   await GetStorage.init();
   Get.put(GlobalMemory());
   Get.put(ModulesProvider());
+
   runApp(
     GetMaterialApp(
       debugShowCheckedModeBanner: false,
@@ -22,9 +23,9 @@ void main() async {
       getPages: AppPages.routes,
       defaultTransition: Transition.rightToLeft,
       transitionDuration: const Duration(milliseconds: 300),
-       builder: EasyLoading.init (
+      builder: EasyLoading.init(
           // builder: DevicePreview.appBuilder,
-        ),
+          ),
     ),
   );
   configLoading();

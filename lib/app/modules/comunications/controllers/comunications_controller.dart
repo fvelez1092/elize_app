@@ -1,7 +1,6 @@
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize_app/app/data/providers/comunication_provider.dart';
-import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -9,6 +8,8 @@ import 'package:get/get.dart';
 
 class ComunicationsController extends GetxController {
   ComunicationsController({required this.cp});
+
+  Comunication? comunicationSelected;
 
   final navigatorKey = GlobalKey<NavigatorState>();
   final isLoading = false.obs;
@@ -30,7 +31,7 @@ class ComunicationsController extends GetxController {
           idPersonaEstudiante:
               dashboardController.representativeSelected.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-          token: Get.find<DashboardController>().modules.token);
+          token: dashboardController.modules.token);
       dontReadComunications = response.datos;
     } catch (e) {
       if (kDebugMode) {
@@ -40,12 +41,14 @@ class ComunicationsController extends GetxController {
     isLoading.value = false;
   }
 
-  void pushNamed(String routeName) {
+  void pushNamed(
+      {required String routeName, required Comunication comunication}) {
     // if ya existe la ruta en el stack, eliminala y vuelve a agregarla
     // para que se muestre en la parte superior
     if (navigatorKey.currentState!.canPop()) {
       navigatorKey.currentState!.popUntil((route) => route.isFirst);
     }
-    navigatorKey.currentState!.pushNamed(routeName);
+    comunicationSelected = comunication;
+    navigatorKey.currentState!.pushNamed(routeName, arguments: comunication);
   }
 }

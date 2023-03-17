@@ -55,7 +55,7 @@ class Comunication {
 
   int id;
   String asunto;
-  TipoComunicacion tipoComunicacion;
+  String tipoComunicacion;
   String detalle;
   String comunicado;
   DateTime fechaComunicacion;
@@ -67,7 +67,7 @@ class Comunication {
         id: json["id"],
         asunto: json["asunto"],
         tipoComunicacion:
-            tipoComunicacionValues.map[json["tipo_comunicacion"]]!,
+            json["tipo_comunicacion"],
         detalle: json["detalle"],
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
@@ -80,7 +80,7 @@ class Comunication {
   Map<String, dynamic> toJson() => {
         "id": id,
         "asunto": asunto,
-        "tipo_comunicacion": tipoComunicacionValues.reverse[tipoComunicacion],
+        "tipo_comunicacion": tipoComunicacion,
         "detalle": detalle,
         "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
@@ -91,20 +91,24 @@ class Comunication {
       };
 }
 
-enum PrioridadComunicacion { NORMAL, PREOCUPANTE, URGENTE, }
+enum PrioridadComunicacion {
+  normal,
+  preocupante,
+  urgente,
+}
 
-final prioridadComunicacionValues =
-    EnumValues({"NORMAL": PrioridadComunicacion.NORMAL,
-    "PREOCUPANTE": PrioridadComunicacion.PREOCUPANTE,
-    "URGENTE": PrioridadComunicacion.URGENTE,
-    });
-
-enum TipoComunicacion { COMUNICACION_GENERAL, CALENDARIO_DE_ACTIVIDADES }
-
-final tipoComunicacionValues = EnumValues({
-  "Comunicación general": TipoComunicacion.COMUNICACION_GENERAL,
-  "Calendario de actividades": TipoComunicacion.CALENDARIO_DE_ACTIVIDADES
+final prioridadComunicacionValues = EnumValues({
+  "NORMAL": PrioridadComunicacion.normal,
+  "PREOCUPANTE": PrioridadComunicacion.preocupante,
+  "URGENTE": PrioridadComunicacion.urgente,
 });
+
+// enum TipoComunicacion { comunicacionGeneral, calendarioDeActividades }
+
+// final tipoComunicacionValues = EnumValues({
+//   "Comunicación general": TipoComunicacion.comunicacionGeneral,
+//   "Calendario de actividades": TipoComunicacion.calendarioDeActividades
+// });
 
 class EnumValues<T> {
   Map<String, T> map;

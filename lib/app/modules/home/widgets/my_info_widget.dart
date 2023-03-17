@@ -1,3 +1,4 @@
+import 'package:elize_app/app/data/helper.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_button_widget.dart';
@@ -14,8 +15,12 @@ class MyInfoWidget extends StatelessWidget {
         child: CircleAvatar(
           backgroundColor: Colors.transparent,
           radius: 45,
-          child: Image.asset(
-            'assets/images/boy 1.png',
+          child: Image.network(
+            "$imageUrl/${dashboardController.representativeSelected.rutaFoto}",
+            // width: 50,
+            // height: 50,
+            fit: BoxFit.contain,
+            // color: Get.theme.colorScheme.onSurface,
           ),
         ),
       ),

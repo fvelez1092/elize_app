@@ -21,6 +21,7 @@ class SubjectCardWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 15),
       // height: 100,
       decoration: BoxDecoration(
           color: Get.theme.colorScheme.onBackground,

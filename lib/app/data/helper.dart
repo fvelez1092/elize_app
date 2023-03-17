@@ -4,9 +4,12 @@ import 'package:elize_app/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
 
 const String apiUrl = 'https://api.elize.com.ec';
+const String imageUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
 const String comunicationUrl = '/comunicaciones';
+const String classRoomUrl = '/aula-virtual';
+const String activitieUrl = '/aula-virtual/mostrar-actividades';
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,

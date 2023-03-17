@@ -30,28 +30,24 @@ class DashboardView extends StatelessWidget {
           ),
           const MyAppBar(),
           Expanded(
-            child: Container(
-              // color: Colors.blue.shade100,
-              // padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Obx(
-                () => IndexedStack(
-                  index: controller.selectedIndex.value,
-                  // alignment: Alignment.bottomCenter,
-                  children: [
-                    // const HomeView(),
-                    // const RoomClassView(),
-                    // ElevatedButton(
-                    //     onPressed: () {
-                    //       controller.logOut();
-                    //     },
-                    //     child: const Text('deslogearse')),
-                    ...controller.modules.modulos
-                        .map((e) =>
-                            myModules[e.icono] ?? const Text('no hay widget'))
-                        .toList()
-                        .cast<Widget>(),
-                  ],
-                ),
+            child: Obx(
+              () => IndexedStack(
+                index: controller.selectedIndex.value,
+                // alignment: Alignment.bottomCenter,
+                children: [
+                  // const HomeView(),
+                  // const RoomClassView(),
+                  // ElevatedButton(
+                  //     onPressed: () {
+                  //       controller.logOut();
+                  //     },
+                  //     child: const Text('deslogearse')),
+                  ...controller.modules.modulos
+                      .map((e) =>
+                          myModules[e.icono] ?? const Text('no hay widget'))
+                      .toList()
+                      .cast<Widget>(),
+                ],
               ),
             ),
           ),

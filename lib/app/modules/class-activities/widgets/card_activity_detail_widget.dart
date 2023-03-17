@@ -4,8 +4,8 @@ import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CardActivityDetailWidget extends StatelessWidget {
-  const CardActivityDetailWidget(
+class CardActivityWidget extends StatelessWidget {
+  const CardActivityWidget(
       {super.key,
       required this.title,
       required this.description,

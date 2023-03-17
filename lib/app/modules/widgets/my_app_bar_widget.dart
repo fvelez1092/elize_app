@@ -1,4 +1,3 @@
-import 'package:elize_app/app/data/helper.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:elize_app/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
@@ -27,12 +26,12 @@ class MyAppBar extends StatelessWidget {
               size: 25,
             ),
           ),
-        const SizedBox(
+          const SizedBox(
             width: 10,
           ),
           // image fron network,
           // Image.network(
-          //   "$apiUrl/${dashboardController.representativeSelected.logoPeriodoCorto}",
+          //   "$imageUrl/${dashboardController.representativeSelected.logoPeriodo}",
           //   width: 50,
           //   height: 50,
           // ),

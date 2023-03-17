@@ -1,4 +1,5 @@
 import 'package:elize_app/app/data/global_memory.dart';
+import 'package:elize_app/app/data/helper.dart';
 import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize_app/app/modules/utils/modules.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
@@ -33,10 +34,16 @@ class MyDrawer extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  const CircleAvatar(
-                    radius: 28,
+                  CircleAvatar(
                     backgroundColor: Colors.transparent,
-                    backgroundImage: AssetImage('assets/images/boy 1.png'),
+                    radius: 23,
+                    child: Image.network(
+                      "$imageUrl/${dashboardController.representativeSelected.rutaFoto}",
+                      // width: 50,
+                      // height: 50,
+                      fit: BoxFit.contain,
+                      // color: Get.theme.colorScheme.onSurface,
+                    ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(

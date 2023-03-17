@@ -1,5 +1,6 @@
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/data/models/login_response_model.dart';
+import 'package:elize_app/app/data/providers/modules_provider.dart';
 import 'package:elize_app/app/data/providers/user_provider.dart';
 import 'package:elize_app/app/modules/widgets/alerts.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
@@ -46,6 +47,23 @@ class LoginController extends GetxController {
         formKey.currentState!.reset();
         isLoading.value = false;
         GlobalMemory.to.saveInstitutions(loginresponse);
+        var resetresponse = await Get.find<ModulesProvider>().getModules(
+          idinstitucion: loginresponse.instituciones![0].idinstitucion,
+          idtipoAcceso:
+              loginresponse.instituciones![0].tiposAccesos[0].idtipoAcceso,
+          tipoAcceso:
+              loginresponse.instituciones![0].tiposAccesos[0].tipoAcceso,
+          idpersona: loginresponse.instituciones![0].idpersona,
+          idperiodo: loginresponse
+              .instituciones![0].tiposAccesos[0].representatives![0].idperiodo,
+          idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0]
+              .representatives![0].idpersonaEstudiante,
+          plataforma: "MOVIL",
+          serie: "",
+        );
+        if (resetresponse.recuperacion) {
+          return Get.toNamed(Routes.confirmPassword);
+        }
         Get.offAllNamed(Routes.splash);
         // showSnackBar("Acceso correcto", "Bienvenido ${user}",
         //     type: "success");

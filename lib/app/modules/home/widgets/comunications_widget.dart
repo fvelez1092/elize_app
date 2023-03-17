@@ -47,7 +47,7 @@ class ComunicationsWidget extends StatelessWidget {
                     dc.modules.modulos.firstWhere(
                         (element) => element.icono == "local_post_office"));
               }
-              ccomC.pushNamed(Routes.comunicationDetail);
+              ccomC.pushNamed(routeName: Routes.comunicationDetail, comunication: e );
             },
             child: ComunicationDontSeeWidget(
               comunication: e,

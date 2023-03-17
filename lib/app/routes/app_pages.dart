@@ -3,12 +3,8 @@ import 'package:get/get.dart';
 import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
-import 'package:elize_app/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
-import 'package:elize_app/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
-import 'package:elize_app/app/modules/comunications-detail/bindings/comunications_detail_binding.dart';
-import 'package:elize_app/app/modules/comunications-detail/views/comunications_detail_view.dart';
-import 'package:elize_app/app/modules/comunications/bindings/comunications_binding.dart';
-import 'package:elize_app/app/modules/comunications/views/comunications_view.dart';
+import 'package:elize_app/app/modules/confirm-password/bindings/confirm_password_binding.dart';
+import 'package:elize_app/app/modules/confirm-password/views/confirm_password_view.dart';
 import 'package:elize_app/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize_app/app/modules/dashboard/views/dashboard_view.dart';
 import 'package:elize_app/app/modules/home/bindings/home_binding.dart';
@@ -99,5 +95,10 @@ class AppPages {
     //   page: () => const ComunicationsDetailView(),
     //   binding: ComunicationsDetailBinding(),
     // ),
+    GetPage(
+      name: _Paths.confirmPassword,
+      page: () => ConfirmPasswordView(),
+      binding: ConfirmPasswordBinding(),
+    ),
   ];
 }

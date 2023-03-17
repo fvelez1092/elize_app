@@ -1,6 +1,6 @@
 import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/modules/comunications-detail/bindings/comunications_detail_binding.dart';
-import 'package:elize_app/app/modules/comunications-detail/views/comunications_detail_view.dart';
+import 'package:elize_app/app/modules/comunications-detail/bindings/comunication_detail_binding.dart';
+import 'package:elize_app/app/modules/comunications-detail/views/comunication_detail_view.dart';
 import 'package:elize_app/app/modules/comunications/bindings/comunications_binding.dart';
 import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
@@ -30,8 +30,9 @@ class ComunicationsView extends GetView<ComunicationsController> {
             case Routes.comunicationDetail:
               builder = GetPage(
                 name: Routes.comunicationDetail,
-                page: () => const ComunicationsDetailView(),
-                binding: ComunicationsDetailBinding(),
+                page: () => const ComunicationDetailView(),
+                arguments: settings.arguments,
+                binding: ComunicationDetailBinding(),
               );
               break;
 
@@ -64,7 +65,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
             height: 10,
           ),
           ComunicationsWidget(
-            title: "Comunicaciones xd",
+            title: "Comunicaciones",
           )
         ],
       );

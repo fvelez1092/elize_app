@@ -1,3 +1,4 @@
+import 'package:elize_app/app/data/models/class_room_response_model.dart';
 import 'package:elize_app/app/modules/class-activities/widgets/card_activity_detail_widget.dart';
 import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
@@ -20,6 +21,8 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.classRoom =
+        ModalRoute.of(context)!.settings.arguments as ClassRoom;
     return Column(children: [
       HeaderSubSectionWidget(
         onTap: () {
@@ -61,32 +64,28 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
         const SizedBox(height: 15),
         Obx(
           () => isActive.value
-              ? Column(children: [
-                  CardActivityDetailWidget(
-                      title: "ACT/PART. EN CLASES",
-                      description:
-                          "Resolver ejercicios del algebra [Actividad 1]",
-                      period: "primer quimestre - 1 parcial",
-                      date: "03/06/2022",
-                      time: "hace 18 dias",
-                      onTap: () {
-                        roomController.navigatorKey.currentState!.pushNamed(
-                          Routes.classActivityDetail,
-                        );
-                      }),
-                  CardActivityDetailWidget(
-                      title: "ACT/PART. EN CLASES",
-                      description:
-                          "Resolver ejercicios del algebra [Actividad 1]",
-                      period: "primer quimestre - 1 parcial",
-                      date: "03/06/2022",
-                      time: "hace 18 dias",
-                      onTap: () {
-                        roomController.navigatorKey.currentState!.pushNamed(
-                          Routes.classActivityDetail,
-                        );
-                      }),
-                ])
+              ? controller.isLoading.value
+                  ? const Center(child: CircularProgressIndicator())
+                  : Column(children: [
+                      for (var item in controller.listActivities)
+                        CardActivityWidget(
+                            title: item.detalle.clase,
+                            description: item.detalle.alias,
+                            period: item.detalle.parcial,
+                            date: item.fechaEntrega.fechaEntrega
+                                .toLocal()
+                                .toIso8601String(),
+                            time: item.fechaEntrega.fechaEntrega
+                                .subtract(item
+                                    .fechaEntrega.fechaEntrega.timeZoneOffset)
+                                .toIso8601String(),
+                            onTap: () {
+                              roomController.navigatorKey.currentState!
+                                  .pushNamed(
+                                Routes.classActivityDetail,
+                              );
+                            }),
+                    ])
               : Column(children: [
                   Icon(Icons.school,
                       size: 85, color: Get.theme.colorScheme.primary),

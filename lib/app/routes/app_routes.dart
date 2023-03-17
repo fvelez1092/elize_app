@@ -17,6 +17,7 @@ abstract class Routes {
   static const classActivityDetail = _Paths.classActivityDetail;
   static const comunications = _Paths.comunications;
   static const comunicationDetail = _Paths.comunicationDetail;
+  static const confirmPassword = _Paths.confirmPassword;
 }
 
 abstract class _Paths {
@@ -33,4 +34,5 @@ abstract class _Paths {
   static const classActivityDetail = '/class-activities-detail';
   static const comunications = '/comunications';
   static const comunicationDetail = '/comunication-detail';
+  static const confirmPassword = '/confirm-password';
 }

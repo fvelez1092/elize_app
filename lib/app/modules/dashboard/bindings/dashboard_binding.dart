@@ -1,4 +1,7 @@
+import 'package:elize_app/app/data/providers/activitie_provider.dart';
+import 'package:elize_app/app/data/providers/class_room_provider.dart';
 import 'package:elize_app/app/data/providers/comunication_provider.dart';
+import 'package:elize_app/app/modules/class-activities/controllers/class_activities_controller.dart';
 import 'package:elize_app/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize_app/app/modules/home/controllers/home_controller.dart';
 import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
@@ -17,11 +20,13 @@ class DashboardBinding extends Bindings {
       modulesProvider: Get.find<ModulesProvider>(),
     ));
     Get.lazyPut<RoomClassController>(
-      () => RoomClassController(),
+      () => RoomClassController(cp: Get.put(ClassRoomProvider())),
     );
 
     Get.lazyPut<ComunicationsController>(
       () => ComunicationsController(cp: Get.put(ComunicationProvider())),
     );
+
+    
   }
 }

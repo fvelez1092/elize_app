@@ -38,6 +38,7 @@ class RoomClassView extends GetView<RoomClassController> {
               builder = GetPage(
                 name: Routes.classActivities,
                 page: () => ClassActivitiesView(),
+                arguments: settings.arguments,
                 binding: ClassActivitiesBinding(),
               );
               break;
@@ -57,6 +58,7 @@ class RoomClassView extends GetView<RoomClassController> {
             binding: builder.binding,
             // transition: Transition.zoom,
             transitionDuration: const Duration(milliseconds: 100),
+            
           );
         },
         navigatorKey: controller.navigatorKey);
@@ -76,81 +78,42 @@ class RoomClassView extends GetView<RoomClassController> {
           const SizedBox(
             height: 10,
           ),
-          ContainerSectionWidget(
-            children: [
-              const MyTitleBarWidget(
-                title: "Aula de clases",
-                // height: 30,
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              GestureDetector(
-                onTap: () {
-                  controller.navigatorKey.currentState!
-                      .pushNamed(Routes.classActivities);
-                },
-                child: const SubjectCardWidget(
-                  subject: "ANÁLISIS MATEMÁTICO I ",
-                  teacher: "MARTIN LUTHER KING",
-                  countActivities: "10",
-                  conutActivitiesActive: 5,
-                  countActivitiesPending: 1,
-                ),
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              const SubjectCardWidget(
-                subject: "Matemáticas",
-                teacher: "Juan Pérez",
-                countActivities: "10",
-                conutActivitiesActive: 5,
-                countActivitiesPending: 0,
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              const SubjectCardWidget(
-                subject: "Matemáticas",
-                teacher: "Juan Pérez",
-                countActivities: "10",
-                conutActivitiesActive: 5,
-                countActivitiesPending: 0,
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              const SubjectCardWidget(
-                subject: "Matemáticas",
-                teacher: "Juan Pérez",
-                countActivities: "10",
-                conutActivitiesActive: 5,
-                countActivitiesPending: 0,
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              const SubjectCardWidget(
-                subject: "Matemáticas",
-                teacher: "Juan Pérez",
-                countActivities: "10",
-                conutActivitiesActive: 5,
-                countActivitiesPending: 0,
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              const SubjectCardWidget(
-                subject: "Matemáticas",
-                teacher: "Juan Pérez",
-                countActivities: "10",
-                conutActivitiesActive: 5,
-                countActivitiesPending: 0,
-              ),
-            ],
+          Obx(
+            () => controller.isLoading.value
+                ? const Center(child: CircularProgressIndicator())
+                : ContainerSectionWidget(
+                    children: [
+                      const MyTitleBarWidget(
+                        title: "Aula de clases",
+                        // height: 30,
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      ..._list()
+                    ],
+                  ),
           ),
         ],
       );
 
+  List<Widget> _list() {
+    return controller.list
+        .map(
+          (e) => GestureDetector(
+            onTap: () {
+              controller.navigatorKey.currentState!
+                  .pushNamed(Routes.classActivities, arguments: e);
+            },
+            child: SubjectCardWidget(
+              subject: e.aliasAsignatura,
+              teacher: e.docente,
+              countActivities: e.actividades,
+              conutActivitiesActive: e.actividadesPendientes,
+              countActivitiesPending: e.correcionesPendientes,
+            ),
+          ),
+        )
+        .toList();
+  }
 }

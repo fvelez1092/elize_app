@@ -1,9 +1,7 @@
 import 'package:elize_app/app/data/models/modules_response_model.dart';
-import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
-import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
 modalBottomDocument(context, {required List<Representado> representatives}) {
@@ -68,7 +66,8 @@ modalBottomDocument(context, {required List<Representado> representatives}) {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          dashboardController.onTapCardChangeRepresentative(index);
+                          dashboardController
+                              .onTapCardChangeRepresentative(index);
                         },
                         child: CardRepresentateWidget(
                           names: representatives[index].estudiante,

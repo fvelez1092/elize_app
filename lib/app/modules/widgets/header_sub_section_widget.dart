@@ -7,17 +7,21 @@ class HeaderSubSectionWidget extends StatelessWidget {
   const HeaderSubSectionWidget(
       {super.key,
       required this.onTap,
-      required this.isFirstActivate,
+      this.isOnlyTilte = false,
+      this.isFirstActivate,
       required this.title,
-      required this.subTitle1,
-      required this.subTitle2});
+      this.subTitle1,
+      this.subTitle2});
 
   final Function onTap;
-  final RxBool isFirstActivate;
+
+  final bool isOnlyTilte;
+
+  final RxBool? isFirstActivate;
 
   final String title;
-  final String subTitle1;
-  final String subTitle2;
+  final String? subTitle1;
+  final String? subTitle2;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,12 @@ class HeaderSubSectionWidget extends StatelessWidget {
             text: title,
             onPressedBack: () => onTap(),
           ),
-          _rowTApAR()
+          if (!isOnlyTilte)
+            _rowTApAR()
+          else
+            const SizedBox(
+              height: 15,
+            ),
         ],
       ),
     );
@@ -45,14 +54,14 @@ class HeaderSubSectionWidget extends StatelessWidget {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              isFirstActivate.value = true;
+              isFirstActivate!.value = true;
             },
             child: Obx(
               () => Container(
                 decoration: BoxDecoration(
                   // color: Get.theme.colorScheme.primary,
                   // borderRadius: BorderRadius.circular(10),
-                  border: isFirstActivate.value
+                  border: isFirstActivate!.value
                       ? Border(
                           bottom: BorderSide(
                               color: Get.theme.colorScheme.primary, width: 4),
@@ -62,9 +71,9 @@ class HeaderSubSectionWidget extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Text(
-                    subTitle1,
+                    subTitle1!,
                     style: TextStyle(
-                      color: isFirstActivate.value
+                      color: isFirstActivate!.value
                           ? Get.theme.colorScheme.primary
                           : ColorsApp.textAppBarSection,
                       fontSize: 15,
@@ -80,14 +89,14 @@ class HeaderSubSectionWidget extends StatelessWidget {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              isFirstActivate.value = false;
+              isFirstActivate!.value = false;
             },
             child: Obx(
               () => Container(
                 decoration: BoxDecoration(
                   // color: Get.theme.colorScheme.primary,
                   // borderRadius: BorderRadius.circular(10),
-                  border: !isFirstActivate.value
+                  border: !isFirstActivate!.value
                       ? Border(
                           bottom: BorderSide(
                               color: Get.theme.colorScheme.primary, width: 4),
@@ -97,9 +106,9 @@ class HeaderSubSectionWidget extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Text(
-                    subTitle2,
+                    subTitle2!,
                     style: TextStyle(
-                      color: !isFirstActivate.value
+                      color: !isFirstActivate!.value
                           ? Get.theme.colorScheme.primary
                           : ColorsApp.textAppBarSection,
                       fontSize: 15,
