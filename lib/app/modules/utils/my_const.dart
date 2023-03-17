@@ -6,4 +6,30 @@ const double heightAppBar360w = 50;
 const double sizeIcons = 27;
 const double sizeIcons360w = 23;
 
+// map dias de la semana
+const Map<int, String> mapDays = {
+  1: 'Lunes',
+  2: 'Martes',
+  3: 'Miercoles',
+  4: 'Jueves',
+  5: 'Viernes',
+  6: 'Sabado',
+  7: 'Domingo',
+};
+// map to month
+const Map<int, String> mapMonths = {
+  1: 'Enero',
+  2: 'Febrero',
+  3: 'Marzo',
+  4: 'Abril',
+  5: 'Mayo',
+  6: 'Junio',
+  7: 'Julio',
+  8: 'Agosto',
+  9: 'Septiembre',
+  10: 'Octubre',
+  11: 'Noviembre',
+  12: 'Diciembre',
+};
+
 DashboardController get dashboardController => Get.find();
