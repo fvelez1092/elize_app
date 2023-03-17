@@ -28,6 +28,38 @@ class UserProvider extends GetConnect {
     return response.body;
   }
 
+  Future<LoginResponse> resetPassword({required email}) async {
+    final body = {
+      'cedula': email,
+    };
+    ////print(body);
+    final response = await post('/recuperar-contrasena', body);
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<LoginResponse> changePassword({
+    required int idpersona,
+    required String oldPassword,
+    required String newPassword,
+    required String repitaContrasena,
+    required int idinstitucion,
+  }) async {
+    final body = {
+      'idpersona': idpersona,
+      'contrasena_actual': sha256.convert(oldPassword.codeUnits).toString(),
+      'nueva_contrasena': sha256.convert(newPassword.codeUnits).toString(),
+      'repita_contrasena': sha256.convert(repitaContrasena.codeUnits).toString(),
+      'idinstitucion': idinstitucion,
+    };
+    ////print(body);
+    final response = await post('/cambiar_contrasena', body);
+    // //print(response.body);
+
+    return response.body;
+  }
+
   // Future<User> register(
   //     {required String email,
   //     required String password,
