@@ -1,3 +1,4 @@
+import 'package:elize_app/app/data/models/activitie_response_model.dart';
 import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
@@ -6,6 +7,7 @@ import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../controllers/class_activity_detail_controller.dart';
 
@@ -28,10 +30,11 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   final String dateActivity = "lunes 22 de enero del 2022";
   final String timeActivity = "finaliza en 2 dias";
 
-  final roomController = Get.find<RoomClassController>();
+  late Activitie activitie;
 
   @override
   Widget build(BuildContext context) {
+    activitie = ModalRoute.of(context)!.settings.arguments as Activitie;
     return Column(children: [
       HeaderSubSectionWidget(
         onTap: () {
@@ -51,7 +54,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
       const SizedBox(height: 15),
       ContainerSectionWidget(children: [
         Text(
-          subject.toUpperCase(),
+          activitie.detalle.clase,
           style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w800,
@@ -59,7 +62,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 3),
         Text(
-          name.toUpperCase(),
+          activitie.detalle.docente,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
@@ -67,7 +70,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 2),
         Text(
-          period.toUpperCase(),
+          activitie.detalle.parcial,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -75,7 +78,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 2),
         Text(
-          course.toUpperCase(),
+          activitie.detalle.cursoParalelo,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -93,12 +96,20 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
               width: 10,
               height: 10,
               decoration: BoxDecoration(
-                  color: ColorsApp.blue,
+                  color:
+                      // CONVERT '#696554' TO COLOR
+                      Color(
+                    int.parse(
+                          activitie.detalle.color.replaceAll('#', ''),
+                          radix: 16,
+                        ) +
+                        0xFF000000,
+                  ),
                   borderRadius: BorderRadius.circular(10)),
             ),
             const SizedBox(width: 4),
             Text(
-              nameActivity.toUpperCase(),
+              activitie.detalle.parametroCalificacion,
               style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -133,13 +144,17 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text("Título", style: style2),
-            Text(titleActivity, style: style),
+            Text("${activitie.detalle.nombre} (${activitie.detalle.alias})",
+                style: style),
             const SizedBox(height: 5),
             const Text("Descripción", style: style2),
-            Text(descriptionActivity, style: style),
+            Text(activitie.detalle.instrucciones, style: style),
             const SizedBox(height: 5),
             const Text("Fecha de entrega", style: style2),
-            Text(dateActivity, style: style),
+            Text(
+                DateFormat('dd/MM/yyyy')
+                    .format(activitie.fechaEntrega.fechaEntrega),
+                style: style),
             Text(timeActivity,
                 style: TextStyle(
                     fontSize: 11,

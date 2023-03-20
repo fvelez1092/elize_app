@@ -13,6 +13,7 @@ class MyTitleBarWidget extends StatelessWidget {
   final double? paddingbottom;
 
   final Color? lineColor;
+  final Widget? iconTitle;
 
   const MyTitleBarWidget({
     Key? key,
@@ -24,6 +25,7 @@ class MyTitleBarWidget extends StatelessWidget {
     this.lineColor,
     this.paddingbottom,
     this.width,
+    this.iconTitle,
   }) : super(key: key);
 
   @override
@@ -46,6 +48,8 @@ class MyTitleBarWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          if (iconTitle != null) iconTitle!,
+          if (iconTitle != null) const SizedBox(width: 5),
           Expanded(
             child: Text(
               title ?? "",
@@ -55,6 +59,9 @@ class MyTitleBarWidget extends StatelessWidget {
                 fontSize: sizeTitle ?? 16,
                 fontWeight: FontWeight.bold,
               ),
+              maxLines: 1,
+              overflow: TextOverflow.fade,
+              softWrap: false,
             ),
           ),
           Row(

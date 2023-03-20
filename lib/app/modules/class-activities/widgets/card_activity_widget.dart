@@ -12,11 +12,13 @@ class CardActivityWidget extends StatelessWidget {
       required this.period,
       required this.date,
       required this.time,
+      required this.color,
       required this.onTap});
   final String title;
   final String description;
   final String period;
   final String date;
+  final String color;
   final String time;
 
   final Function onTap;
@@ -31,6 +33,21 @@ class CardActivityWidget extends StatelessWidget {
             MyTitleBarWidget(
               title: title,
               sizeTitle: 14,
+              iconTitle: Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                  color:
+                      // CONVERT '#696554' TO COLOR
+                      Color(
+                    int.parse(
+                          color.replaceAll('#', ''),
+                          radix: 16,
+                        ) +
+                        0xFF000000,
+                  ),
+                  borderRadius: BorderRadius.circular(10)),
+            ),
             ),
             const SizedBox(height: 6),
             Text(

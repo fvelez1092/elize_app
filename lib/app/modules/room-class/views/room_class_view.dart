@@ -46,6 +46,7 @@ class RoomClassView extends GetView<RoomClassController> {
               builder = GetPage(
                 name: Routes.classActivityDetail,
                 page: () => ClassActivityDetailView(),
+                arguments: settings.arguments,
                 binding: ClassActivityDetailBinding(),
               );
               break;

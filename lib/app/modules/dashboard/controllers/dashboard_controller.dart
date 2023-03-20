@@ -4,6 +4,7 @@ import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
@@ -48,6 +49,11 @@ class DashboardController extends GetxController {
         print(e);
       }
     }
+  }
+
+  Future<void> refreshData()async{
+    // find controllers
+    
   }
 
   void logOut() {

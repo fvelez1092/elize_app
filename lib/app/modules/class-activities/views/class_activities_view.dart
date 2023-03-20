@@ -1,5 +1,6 @@
+import 'package:elize_app/app/data/models/activitie_response_model.dart';
 import 'package:elize_app/app/data/models/class_room_response_model.dart';
-import 'package:elize_app/app/modules/class-activities/widgets/card_activity_detail_widget.dart';
+import 'package:elize_app/app/modules/class-activities/widgets/card_activity_widget.dart';
 import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
@@ -9,6 +10,8 @@ import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+// import intl
+import 'package:intl/intl.dart';
 
 import '../controllers/class_activities_controller.dart';
 
@@ -43,6 +46,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
   }
 
   Widget _infoAtivities() {
+    final now = DateTime.now();
     return BodyWidget(
       children: [
         const SizedBox(height: 15),
@@ -62,45 +66,38 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           children: [_rowAtivityMode()],
         ),
         const SizedBox(height: 15),
-        Obx(
-          () => isActive.value
-              ? controller.isLoading.value
-                  ? const Center(child: CircularProgressIndicator())
-                  : Column(children: [
-                      for (var item in controller.listActivities)
-                        CardActivityWidget(
-                            title: item.detalle.clase,
-                            description: item.detalle.alias,
-                            period: item.detalle.parcial,
-                            date: item.fechaEntrega.fechaEntrega
-                                .toLocal()
-                                .toIso8601String(),
-                            time: item.fechaEntrega.fechaEntrega
-                                .subtract(item
-                                    .fechaEntrega.fechaEntrega.timeZoneOffset)
-                                .toIso8601String(),
-                            onTap: () {
-                              roomController.navigatorKey.currentState!
-                                  .pushNamed(
-                                Routes.classActivityDetail,
-                              );
-                            }),
-                    ])
-              : Column(children: [
-                  Icon(Icons.school,
-                      size: 85, color: Get.theme.colorScheme.primary),
-                  // const SizedBox(height: 5),
-                  Text(
-                    "Sin Actividades",
-                    style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: Get.theme.colorScheme.primary),
-                  ),
-                ]),
-        ),
+        Obx(() => controller.isLoading.value
+            ? const Center(child: CircularProgressIndicator())
+            : columActivities(now,
+                list: isActive.value
+                    ? controller.listActivitiesActives
+                    : controller.listActivitiesFinish,
+                isFinished: !isActive.value)),
       ],
     );
+  }
+
+  Column columActivities(DateTime now,
+      {required List<Activitie> list, required bool isFinished}) {
+    return Column(children: [
+      for (var item in list)
+        CardActivityWidget(
+            title: item.detalle.parametroCalificacion,
+            description: item.detalle.nombre,
+            period: item.detalle.parcial,
+            date:
+                DateFormat('dd/MM/yyyy').format(item.fechaEntrega.fechaEntrega),
+            time: isFinished
+                ? "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inDays} dias"
+                : "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inDays} dias",
+            color: item.detalle.color,
+            onTap: () {
+              roomController.navigatorKey.currentState!.pushNamed(
+                Routes.classActivityDetail,
+                arguments: item,
+              );
+            }),
+    ]);
   }
 
   Row _rowAtivityMode() {

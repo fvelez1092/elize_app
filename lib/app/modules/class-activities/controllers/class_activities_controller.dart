@@ -11,7 +11,9 @@ class ClassActivitiesController extends GetxController {
   late ClassRoom classRoom;
 
   final isLoading = false.obs;
-  List<Activitie> listActivities = <Activitie>[];
+  List<Activitie> listActivitiesActives = <Activitie>[];
+
+  List<Activitie> listActivitiesFinish = <Activitie>[];
 
   ClassActivitiesController({required this.ap});
 
@@ -34,7 +36,11 @@ class ClassActivitiesController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        listActivities = response.datos;
+        // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
+        listActivitiesActives = response.datos
+            .where((element) => element.aulaVirtual.botonTrabajar)
+            .toList();
+        listActivitiesFinish = response.datos.where((element) => !element.aulaVirtual.botonTrabajar).toList();
       }
     } catch (e) {
       if (kDebugMode) {

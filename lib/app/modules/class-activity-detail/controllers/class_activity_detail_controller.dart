@@ -1,5 +1,3 @@
 import 'package:get/get.dart';
 
-class ClassActivityDetailController extends GetxController {
-  
-}
+class ClassActivityDetailController extends GetxController {}
