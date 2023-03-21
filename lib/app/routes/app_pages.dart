@@ -1,3 +1,16 @@
+import 'package:elize_app/app/data/models/activitie_response_model.dart';
+import 'package:elize_app/app/data/models/class_room_response_model.dart';
+import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize_app/app/modules/class-activities/bindings/class_activities_binding.dart';
+import 'package:elize_app/app/modules/class-activities/views/class_activities_view.dart';
+import 'package:elize_app/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
+import 'package:elize_app/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
+import 'package:elize_app/app/modules/comunications-detail/bindings/comunication_detail_binding.dart';
+import 'package:elize_app/app/modules/comunications-detail/views/comunication_detail_view.dart';
+import 'package:elize_app/app/modules/comunications/bindings/comunications_binding.dart';
+import 'package:elize_app/app/modules/comunications/views/comunications_view.dart';
+import 'package:elize_app/app/modules/room-class/bindings/room_class_binding.dart';
+import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
 import 'package:get/get.dart';
 
 import 'package:elize_app/app/data/models/modules_response_model.dart';
@@ -69,32 +82,34 @@ class AppPages {
       page: () => const HomeView(),
       binding: HomeBinding(),
     ),
-    // GetPage(
-    //   name: _Paths.roomClass,
-    //   page: () => const RoomClassView(),
-    //   binding: RoomClassBinding(),
-
-    // ),
-    // GetPage(
-    //   name: _Paths.CLASS_ACTIVITIES,
-    //   page: () => ClassActivitiesView(),
-    //   binding: ClassActivitiesBinding(),
-    // ),
-    // GetPage(
-    //   name: _Paths.classActivityDetail,
-    //   page: () => ClassActivityDetailView(),
-    //   binding: ClassActivityDetailBinding(),
-    // ),
-    // GetPage(
-    //   name: _Paths.comunications,
-    //   page: () => const ComunicationsView(),
-    //   binding: ComunicationsBinding(),
-    // ),
-    // GetPage(
-    //   name: _Paths.comunicationDetail,
-    //   page: () => const ComunicationsDetailView(),
-    //   binding: ComunicationsDetailBinding(),
-    // ),
+    GetPage(
+      name: _Paths.roomClass,
+      page: () => const RoomClassView(),
+      binding: RoomClassBinding(),
+    ),
+    GetPage(
+      name: _Paths.classActivities,
+      page: () => ClassActivitiesView(),
+      arguments: ClassRoom,
+      binding: ClassActivitiesBinding(),
+    ),
+    GetPage(
+      name: _Paths.classActivityDetail,
+      page: () => ClassActivityDetailView(),
+      arguments: Activitie,
+      binding: ClassActivityDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.comunications,
+      page: () => const ComunicationsView(),
+      binding: ComunicationsBinding(),
+    ),
+    GetPage(
+      name: _Paths.comunicationDetail,
+      page: () => const ComunicationDetailView(),
+      arguments: Comunication,
+      binding: ComunicationDetailBinding(),
+    ),
     GetPage(
       name: _Paths.confirmPassword,
       page: () => ConfirmPasswordView(),
