@@ -53,7 +53,8 @@ class SubjectCardWidget extends StatelessWidget {
           const SizedBox(
             height: 4,
           ),
-          rowActivities(),
+          if (conutActivitiesActive != 0 || countActivitiesPending != 0)
+            rowActivities(),
         ],
       ),
     );
@@ -62,39 +63,41 @@ class SubjectCardWidget extends StatelessWidget {
   Widget rowActivities() {
     return Row(
       children: [
-        Container(
-          decoration: BoxDecoration(
-              color: const Color(0xff1DD973),
-              borderRadius: BorderRadius.circular(3)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
-            child: Text(
-              "$conutActivitiesActive activas",
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.surface),
+        if (conutActivitiesActive != 0)
+          Container(
+            decoration: BoxDecoration(
+                color: const Color(0xff1DD973),
+                borderRadius: BorderRadius.circular(3)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
+              child: Text(
+                "$conutActivitiesActive activas",
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: Get.theme.colorScheme.surface),
+              ),
             ),
           ),
-        ),
         const SizedBox(
           width: 7,
         ),
-        Container(
-          decoration: BoxDecoration(
-              color: const Color(0xffF3C00A),
-              borderRadius: BorderRadius.circular(3)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
-            child: Text(
-              "$countActivitiesPending corrección",
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.surface),
+        if (countActivitiesPending != 0)
+          Container(
+            decoration: BoxDecoration(
+                color: const Color(0xffF3C00A),
+                borderRadius: BorderRadius.circular(3)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
+              child: Text(
+                "$countActivitiesPending corrección",
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: Get.theme.colorScheme.surface),
+              ),
             ),
           ),
-        ),
       ],
     );
   }
