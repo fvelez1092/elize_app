@@ -17,24 +17,15 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   });
 
   final isActivities = true.obs;
-  final isActive = true.obs;
-
-  final String subject = "Analisis Matematico 1";
-  final String name = "Martin Luther king";
-  final String period = "Primer quimestre -1p";
-  final String course = "Octavo - a [matutino] basica superior";
-  final String nameActivity = "Act/part. en clases";
-  final String titleActivity = "resolver ejercisios de algebra en clases";
-  final String descriptionActivity =
-      "Realizar los ejercisios de la pagina 3 y 4 dek algebra y debe subir la tarea en archivo pdf";
-  final String dateActivity = "lunes 22 de enero del 2022";
-  final String timeActivity = "finaliza en 2 dias";
+  late bool isActive;
 
   late Activitie activitie;
 
   @override
   Widget build(BuildContext context) {
+    final DateTime now = DateTime.now();
     activitie = ModalRoute.of(context)!.settings.arguments as Activitie;
+    isActive = activitie.fechaEntrega.fechaEntrega.isAfter(now);
     return Column(children: [
       HeaderSubSectionWidget(
         onTap: () {
@@ -45,11 +36,11 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         subTitle1: "Detalles",
         subTitle2: "Mesa de trabajo",
       ),
-      Obx(() => isActivities.value ? _infoDetail() : _infoDesk())
+      Obx(() => isActivities.value ? _infoDetail(now) : _infoDesk())
     ]);
   }
 
-  Widget _infoDetail() {
+  Widget _infoDetail(now) {
     return BodyWidget(children: [
       const SizedBox(height: 15),
       ContainerSectionWidget(children: [
@@ -118,12 +109,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           ],
         ),
         const SizedBox(height: 10),
-        _subContainer(),
+        _subContainer(now),
       ]),
     ]);
   }
 
-  Widget _subContainer() {
+  Widget _subContainer(now) {
     const TextStyle style = TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
@@ -155,7 +146,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 DateFormat('dd/MM/yyyy')
                     .format(activitie.fechaEntrega.fechaEntrega),
                 style: style),
-            Text(timeActivity,
+            Text(
+                isActive
+                    ? "faltan ${activitie.fechaEntrega.fechaEntrega.difference(now).inDays} dias"
+                    : "finalizó hace ${now.difference(activitie.fechaEntrega.fechaEntrega).inDays} dias",
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -164,21 +158,23 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             const SizedBox(height: 5),
             const Text("Archivo adjunto", style: style2),
             const SizedBox(height: 3),
-            Container(
-              // width: double.infinity,
-              // height: 50,
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
-              decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.surface,
-                  borderRadius: BorderRadius.circular(25)),
-              child: const Text(
-                "archivo.pdf",
-                style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: ColorsApp.titleDrawer),
-              ),
-            )
+            if (activitie.detalle.archivos)
+              Container(
+                // width: double.infinity,
+                // height: 50,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+                decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.surface,
+                    borderRadius: BorderRadius.circular(25)),
+                child: const Text(
+                  "archivo.pdf",
+                  style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: ColorsApp.titleDrawer),
+                ),
+              )
           ],
         ),
       ),
