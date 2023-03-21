@@ -16,34 +16,17 @@ class DashboardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(
-      //   title: MyAppBar(),
-      //   // centerTitle: true,
-      //   backgroundColor: Get.theme.colorScheme.surface,
-      //   elevation: 0,
-      // ),
       backgroundColor: Get.theme.colorScheme.background,
       body: Column(
         children: [
-          SizedBox(
-            // calculate the height of the status bar
-            height: MediaQuery.of(context).padding.top,
-          ),
+          SizedBox(height: MediaQuery.of(context).padding.top,), // simulate safeArea
           const MyAppBar(),
           Expanded(
-            child: Obx(
+            child: Obx( //for repaint page of item bottom navigation bar selected
               () => IndexedStack(
                 index: controller.selectedIndex.value,
-                // alignment: Alignment.bottomCenter,
                 children: [
-                  // const HomeView(),
-                  // const RoomClassView(),
-                  // ElevatedButton(
-                  //     onPressed: () {
-                  //       controller.logOut();
-                  //     },
-                  //     child: const Text('deslogearse')),
-                  ...controller.modules.modulos
+                  ...controller.modules.modulos // call all my modules
                       .map((e) =>
                           myModules[e.icono] ?? const Text('no hay widget'))
                       .toList()
@@ -54,9 +37,7 @@ class DashboardView extends StatelessWidget {
           ),
         ],
       ),
-      drawer: MyDrawer(),
-      bottomNavigationBar: Obx(
-        () => BottomNavigationBar(
+      bottomNavigationBar: Obx(() => BottomNavigationBar(
           items: controller.modules.modulos
               .map(
                 (e) => BottomNavigationBarItem(
@@ -67,14 +48,9 @@ class DashboardView extends StatelessWidget {
                   activeIcon: Icon(myIconsModules[e.icono],
                       size: 30, color: Get.theme.colorScheme.primary),
                 ),
-              )
-              .toList()
-              .cast<BottomNavigationBarItem>(),
+              ).toList().cast<BottomNavigationBarItem>(),
           currentIndex: controller.selectedIndex.value,
           onTap: controller.onItemTapped,
-          // backgroundColor: Get.theme.colorScheme.primary,
-          // selectedItemColor: Get.theme.colorScheme.secondary,
-          // unselectedItemColor: Get.theme.colorScheme.primary,
           elevation: 0,
           showSelectedLabels: false,
           showUnselectedLabels: false,
@@ -82,6 +58,7 @@ class DashboardView extends StatelessWidget {
           useLegacyColorScheme: true,
         ),
       ),
+      drawer: MyDrawer(),
     );
   }
 }

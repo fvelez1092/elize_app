@@ -14,15 +14,12 @@ import 'package:elize_app/app/modules/room-class/widgets/subject_card_widget.dar
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
-
 import '../controllers/room_class_controller.dart';
 
 class RoomClassView extends GetView<RoomClassController> {
   const RoomClassView({super.key});
-
   @override
   Widget build(BuildContext context) {
-    // subnavegacion entre esta page y page2
     return HomeNavigatorMain(
         onGenerateRoute: (RouteSettings settings) {
           GetPage builder;
@@ -57,9 +54,7 @@ class RoomClassView extends GetView<RoomClassController> {
             settings: settings,
             page: () => builder.page(),
             binding: builder.binding,
-            // transition: Transition.zoom,
             transitionDuration: const Duration(milliseconds: 100),
-            
           );
         },
         navigatorKey: controller.navigatorKey);

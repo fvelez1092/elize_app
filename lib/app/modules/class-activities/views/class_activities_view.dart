@@ -36,7 +36,9 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
         subTitle1: "Actividades",
         subTitle2: "Recursos",
       ),
-      Obx(() => isActivities.value ? _infoAtivities() : _infoResources())
+      Expanded(
+          child: Obx(
+              () => isActivities.value ? _infoAtivities() : _infoResources()))
     ]);
   }
 
