@@ -48,6 +48,7 @@ class Comunication {
     required this.detalle,
     required this.comunicado,
     required this.fechaComunicacion,
+    required this.comunicado2,
     required this.prioridadComunicacion,
     required this.visto,
     required this.archivos,
@@ -58,19 +59,24 @@ class Comunication {
   String tipoComunicacion;
   String detalle;
   String comunicado;
-  DateTime fechaComunicacion;
+  DateTime? fechaComunicacion;
+  DateTime? comunicado2;
   PrioridadComunicacion prioridadComunicacion;
   bool visto;
   bool archivos;
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(
-        id: json["id"],
+        id: json["id"] is int ? json["id"] : int.parse(json["id"]),
         asunto: json["asunto"],
-        tipoComunicacion:
-            json["tipo_comunicacion"],
+        tipoComunicacion: json["tipo_comunicacion"],
         detalle: json["detalle"],
         comunicado: json["comunicado"],
-        fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
+        fechaComunicacion: json["fecha_comunicacion"] == null
+            ? null
+            : DateTime.parse(json["fecha_comunicacion"]),
+        comunicado2: json["comunicado2"] == null
+            ? null
+            : DateTime.parse(json["comunicado2"]),
         prioridadComunicacion:
             prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         visto: json["visto"],
@@ -83,7 +89,11 @@ class Comunication {
         "tipo_comunicacion": tipoComunicacion,
         "detalle": detalle,
         "comunicado": comunicado,
-        "fecha_comunicacion": fechaComunicacion.toIso8601String(),
+        "fecha_comunicacion": fechaComunicacion == null
+            ? null
+            : fechaComunicacion!.toIso8601String(),
+        "comunicado2":
+            comunicado2 == null ? null : comunicado2!.toIso8601String(),
         "prioridad_comunicacion":
             prioridadComunicacionValues.reverse[prioridadComunicacion],
         "visto": visto,
