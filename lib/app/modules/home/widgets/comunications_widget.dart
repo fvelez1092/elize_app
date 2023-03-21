@@ -19,8 +19,6 @@ class ComunicationsWidget extends StatelessWidget {
 
   final dc = Get.find<DashboardController>();
 
-  final ccomC = Get.find<ComunicationsController>();
-
   @override
   Widget build(BuildContext context) {
     return ContainerSectionWidget(children: [
@@ -40,18 +38,21 @@ class ComunicationsWidget extends StatelessWidget {
   }
 
   List<Widget> _buildComunications() => cc.dontReadComunications
-      .map((e) => GestureDetector(
-            onTap: () {
-              if (dc.selectedIndex.value == 0) {
-                dc.selectedIndex.value = dc.modules.modulos.indexOf(
-                    dc.modules.modulos.firstWhere(
-                        (element) => element.icono == "local_post_office"));
-              }
-              Get.toNamed(Routes.comunicationDetail, arguments: e);
-            },
-            child: ComunicationDontSeeWidget(
-              comunication: e,
-            ),
-          ))
+      .map(
+        (e) => GestureDetector(
+          onTap: () {
+            if (dc.selectedIndex.value == 0) {
+              dc.selectedIndex.value = dc.modules.modulos.indexOf(
+                dc.modules.modulos.firstWhere(
+                    (element) => element.icono == "local_post_office"),
+              );
+            }
+            Get.toNamed(Routes.comunicationDetail, arguments: e);
+          },
+          child: ComunicationDontSeeWidget(
+            comunication: e,
+          ),
+        ),
+      )
       .toList();
 }
