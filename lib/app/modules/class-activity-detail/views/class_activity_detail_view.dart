@@ -1,5 +1,4 @@
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
-import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
@@ -24,20 +23,24 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   @override
   Widget build(BuildContext context) {
     final DateTime now = DateTime.now();
-    activitie = ModalRoute.of(context)!.settings.arguments as Activitie;
+    activitie = Get.arguments;
     isActive = activitie.fechaEntrega.fechaEntrega.isAfter(now);
-    return Column(children: [
-      HeaderSubSectionWidget(
-        onTap: () {
-          Get.find<RoomClassController>().navigatorKey.currentState!.pop();
-        },
-        isFirstActivate: isActivities,
-        title: "Detalle de actividad",
-        subTitle1: "Detalles",
-        subTitle2: "Mesa de trabajo",
+    return SafeArea(
+      child: Scaffold(
+        body: Column(children: [
+          HeaderSubSectionWidget(
+            onTap: () {
+              Get.back();
+            },
+            isFirstActivate: isActivities,
+            title: "Detalle de actividad",
+            subTitle1: "Detalles",
+            subTitle2: "Mesa de trabajo",
+          ),
+          Obx(() => isActivities.value ? _infoDetail(now) : _infoDesk())
+        ]),
       ),
-      Obx(() => isActivities.value ? _infoDetail(now) : _infoDesk())
-    ]);
+    );
   }
 
   Widget _infoDetail(now) {
@@ -82,10 +85,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 3),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               width: 10,
               height: 10,
+              // padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                   color:
                       // CONVERT '#696554' TO COLOR
@@ -99,12 +104,17 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                   borderRadius: BorderRadius.circular(10)),
             ),
             const SizedBox(width: 4),
-            Text(
-              activitie.detalle.parametroCalificacion,
-              style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: ColorsApp.textAppBarSection),
+            Expanded(
+              child: Text(
+                activitie.detalle.parametroCalificacion,
+                style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: ColorsApp.textAppBarSection),
+                // maxLines: 1,
+                // overflow: TextOverflow.fade,
+                // softWrap: false,
+              ),
             ),
           ],
         ),

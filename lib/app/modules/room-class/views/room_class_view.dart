@@ -1,66 +1,34 @@
-import 'package:elize_app/app/modules/class-activities/bindings/class_activities_binding.dart';
-import 'package:elize_app/app/modules/class-activities/views/class_activities_view.dart';
-import 'package:elize_app/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
-import 'package:elize_app/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
-import 'package:elize_app/app/modules/room-class/bindings/room_class_binding.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-
-import 'package:elize_app/app/modules/widgets/home_navigator_main.dart';
 
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/modules/room-class/widgets/subject_card_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../controllers/room_class_controller.dart';
 
 class RoomClassView extends GetView<RoomClassController> {
   const RoomClassView({super.key});
   @override
   Widget build(BuildContext context) {
-    return HomeNavigatorMain(
-        onGenerateRoute: (RouteSettings settings) {
-          GetPage builder;
-          switch (settings.name) {
-            case '/':
-              builder = GetPage(
-                name: Routes.roomClass,
-                page: () => page(),
-                binding: RoomClassBinding(),
-              );
-              break;
-            case Routes.classActivities:
-              builder = GetPage(
-                name: Routes.classActivities,
-                page: () => ClassActivitiesView(),
-                arguments: settings.arguments,
-                binding: ClassActivitiesBinding(),
-              );
-              break;
-            case Routes.classActivityDetail:
-              builder = GetPage(
-                name: Routes.classActivityDetail,
-                page: () => ClassActivityDetailView(),
-                arguments: settings.arguments,
-                binding: ClassActivityDetailBinding(),
-              );
-              break;
-            default:
-              throw Exception('Invalid route: ${settings.name}');
-          }
-          return GetPageRoute(
-            settings: settings,
-            page: () => builder.page(),
-            binding: builder.binding,
-            transitionDuration: const Duration(milliseconds: 100),
-          );
-        },
-        navigatorKey: controller.navigatorKey);
-  }
-
-  Widget page() => BodyWidget(
+    return SmartRefresher(
+      controller: controller.refreshController,
+      enablePullDown: true,
+      enablePullUp: false,
+      header: WaterDropHeader(
+        complete: const Icon(Icons.check, color: Colors.green),
+        waterDropColor: Get.theme.colorScheme.primary,
+      ),
+      // footer: const ClassicFooter(
+      //   loadStyle: LoadStyle.ShowWhenLoading,
+      //   completeDuration: Duration(milliseconds: 500),
+      // ),
+      onRefresh: controller.fetchRoomClass,
+      onLoading: controller.fetchRoomClass,
+      child: BodyWidget(
         children: [
           const SizedBox(
             height: 10,
@@ -76,7 +44,9 @@ class RoomClassView extends GetView<RoomClassController> {
           ),
           Obx(
             () => controller.isLoading.value
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(
+                    child: CircularProgressIndicator(),
+                  )
                 : ContainerSectionWidget(
                     children: [
                       const MyTitleBarWidget(
@@ -91,15 +61,16 @@ class RoomClassView extends GetView<RoomClassController> {
                   ),
           ),
         ],
-      );
+      ),
+    );
+  }
 
   List<Widget> _list() {
     return controller.list
         .map(
           (e) => GestureDetector(
             onTap: () {
-              controller.navigatorKey.currentState!
-                  .pushNamed(Routes.classActivities, arguments: e);
+              Get.toNamed(Routes.classActivities, arguments: e);
             },
             child: SubjectCardWidget(
               subject: e.aliasAsignatura,

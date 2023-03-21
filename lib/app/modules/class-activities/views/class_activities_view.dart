@@ -1,5 +1,4 @@
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
-import 'package:elize_app/app/data/models/class_room_response_model.dart';
 import 'package:elize_app/app/modules/class-activities/widgets/card_activity_widget.dart';
 import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
@@ -12,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import intl
 import 'package:intl/intl.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../controllers/class_activities_controller.dart';
 
@@ -24,22 +24,24 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
 
   @override
   Widget build(BuildContext context) {
-    controller.classRoom =
-        ModalRoute.of(context)!.settings.arguments as ClassRoom;
-    return Column(children: [
-      HeaderSubSectionWidget(
-        onTap: () {
-          Get.find<RoomClassController>().navigatorKey.currentState!.pop();
-        },
-        isFirstActivate: isActivities,
-        title: "Analisis de datos",
-        subTitle1: "Actividades",
-        subTitle2: "Recursos",
+    return SafeArea(
+      child: Scaffold(
+        body: Column(children: [
+          HeaderSubSectionWidget(
+            onTap: () {
+              Get.back();
+            },
+            isFirstActivate: isActivities,
+            title: "Analisis de datos",
+            subTitle1: "Actividades",
+            subTitle2: "Recursos",
+          ),
+          Expanded(
+              child: Obx(() =>
+                  isActivities.value ? _infoAtivities() : _infoResources()))
+        ]),
       ),
-      Expanded(
-          child: Obx(
-              () => isActivities.value ? _infoAtivities() : _infoResources()))
-    ]);
+    );
   }
 
   BodyWidget _infoResources() {
@@ -49,33 +51,48 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
 
   Widget _infoAtivities() {
     final now = DateTime.now();
-    return BodyWidget(
-      children: [
-        const SizedBox(height: 15),
-        ContainerSectionWidget(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          children: [
-            Container(
-                alignment: Alignment.center,
-                child: const Text(
-                  "buscar",
-                )),
-          ],
-        ),
-        const SizedBox(height: 15),
-        ContainerSectionWidget(
-          padding: EdgeInsets.zero,
-          children: [_rowAtivityMode()],
-        ),
-        const SizedBox(height: 15),
-        Obx(() => controller.isLoading.value
-            ? const Center(child: CircularProgressIndicator())
-            : columActivities(now,
-                list: isActive.value
-                    ? controller.listActivitiesActives
-                    : controller.listActivitiesFinish,
-                isFinished: !isActive.value)),
-      ],
+    return SmartRefresher(
+      controller: controller.refreshController,
+      enablePullDown: true,
+      enablePullUp: true,
+      header: const WaterDropHeader(
+        complete: Icon(Icons.check, color: Colors.blue),
+        waterDropColor: Colors.blue,
+      ),
+      footer: const ClassicFooter(
+        loadStyle: LoadStyle.ShowWhenLoading,
+        completeDuration: Duration(milliseconds: 500),
+      ),
+      onRefresh: controller.fetchActivities,
+      onLoading: controller.fetchActivities,
+      child: BodyWidget(
+        children: [
+          const SizedBox(height: 15),
+          ContainerSectionWidget(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            children: [
+              Container(
+                  alignment: Alignment.center,
+                  child: const Text(
+                    "buscar",
+                  )),
+            ],
+          ),
+          const SizedBox(height: 15),
+          ContainerSectionWidget(
+            padding: EdgeInsets.zero,
+            children: [_rowAtivityMode()],
+          ),
+          const SizedBox(height: 15),
+          Obx(() => controller.isLoading.value
+              ? const Center(child: CircularProgressIndicator())
+              : columActivities(now,
+                  list: isActive.value
+                      ? controller.listActivitiesActives
+                      : controller.listActivitiesFinish,
+                  isFinished: !isActive.value)),
+        ],
+      ),
     );
   }
 
@@ -94,7 +111,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                 : "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inDays} dias",
             color: item.detalle.color,
             onTap: () {
-              roomController.navigatorKey.currentState!.pushNamed(
+              Get.toNamed(
                 Routes.classActivityDetail,
                 arguments: item,
               );
