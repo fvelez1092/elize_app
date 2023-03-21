@@ -124,8 +124,8 @@ class MyDrawer extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 margin: const EdgeInsets.symmetric(vertical: 3),
                 child: _itemRow(
-                    icondata: myIconsModules[e.icono]!,
-                    text: modulesString[e.icono]!)),
+                    icondata: myIconsModules[e.icono] ?? Icons.help_outline,
+                    text: modulesString[e.icono] ?? e.modulo)),
           ))
       .toList();
   List<Widget> _rowOptionMore() => [
