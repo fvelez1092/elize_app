@@ -1,4 +1,3 @@
-import 'package:elize_app/app/data/models/activitie_response_model.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
@@ -16,15 +15,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   });
 
   final isActivities = true.obs;
-  late bool isActive;
-
-  late Activitie activitie;
 
   @override
   Widget build(BuildContext context) {
     final DateTime now = DateTime.now();
-    activitie = Get.arguments;
-    isActive = activitie.fechaEntrega.fechaEntrega.isAfter(now);
+
+    bool isActive = controller.activitie.fechaEntrega.fechaEntrega.isAfter(now);
     return SafeArea(
       child: Scaffold(
         body: Column(children: [
@@ -37,7 +33,8 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             subTitle1: "Detalles",
             subTitle2: "Mesa de trabajo",
           ),
-          Obx(() => isActivities.value ? _infoDetail(now) : _infoDesk())
+          Obx(() =>
+              isActivities.value ? _infoDetail(now, isActive) : _infoDesk())
         ]),
         floatingActionButton: Obx(() => !isActivities.value
             ? FloatingActionButton(onPressed: () {})
@@ -46,12 +43,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
     );
   }
 
-  Widget _infoDetail(now) {
+  Widget _infoDetail(now, isActive) {
     return BodyWidget(children: [
       const SizedBox(height: 15),
       ContainerSectionWidget(children: [
         Text(
-          activitie.detalle.clase,
+          controller.activitie.detalle.clase,
           style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w800,
@@ -59,7 +56,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 3),
         Text(
-          activitie.detalle.docente,
+          controller.activitie.detalle.docente,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
@@ -67,7 +64,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 2),
         Text(
-          activitie.detalle.parcial,
+          controller.activitie.detalle.parcial,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -75,7 +72,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ),
         const SizedBox(height: 2),
         Text(
-          activitie.detalle.cursoParalelo,
+          controller.activitie.detalle.cursoParalelo,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -99,7 +96,8 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                       // CONVERT '#696554' TO COLOR
                       Color(
                     int.parse(
-                          activitie.detalle.color.replaceAll('#', ''),
+                          controller.activitie.detalle.color
+                              .replaceAll('#', ''),
                           radix: 16,
                         ) +
                         0xFF000000,
@@ -109,7 +107,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             const SizedBox(width: 4),
             Expanded(
               child: Text(
-                activitie.detalle.parametroCalificacion,
+                controller.activitie.detalle.parametroCalificacion,
                 style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -122,12 +120,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           ],
         ),
         const SizedBox(height: 10),
-        _subContainer(now),
+        _subContainer(now, isActive),
       ]),
     ]);
   }
 
-  Widget _subContainer(now) {
+  Widget _subContainer(now, isActive) {
     const TextStyle style = TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
@@ -148,21 +146,22 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text("Título", style: style2),
-            Text("${activitie.detalle.nombre} (${activitie.detalle.alias})",
+            Text(
+                "${controller.activitie.detalle.nombre} (${controller.activitie.detalle.alias})",
                 style: style),
             const SizedBox(height: 5),
             const Text("Descripción", style: style2),
-            Text(activitie.detalle.instrucciones, style: style),
+            Text(controller.activitie.detalle.instrucciones, style: style),
             const SizedBox(height: 5),
             const Text("Fecha de entrega", style: style2),
             Text(
                 DateFormat('dd/MM/yyyy')
-                    .format(activitie.fechaEntrega.fechaEntrega),
+                    .format(controller.activitie.fechaEntrega.fechaEntrega),
                 style: style),
             Text(
                 isActive
-                    ? "faltan ${activitie.fechaEntrega.fechaEntrega.difference(now).inDays} dias"
-                    : "finalizó hace ${now.difference(activitie.fechaEntrega.fechaEntrega).inDays} dias",
+                    ? "faltan ${controller.activitie.fechaEntrega.fechaEntrega.difference(now).inDays} dias"
+                    : "finalizó hace ${now.difference(controller.activitie.fechaEntrega.fechaEntrega).inDays} dias",
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -171,7 +170,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             const SizedBox(height: 5),
             const Text("Archivo adjunto", style: style2),
             const SizedBox(height: 3),
-            if (activitie.detalle.archivos)
+            if (controller.activitie.detalle.archivos)
               Container(
                 // width: double.infinity,
                 // height: 50,
