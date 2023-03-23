@@ -51,7 +51,18 @@ class ComunicationsWidget extends StatelessWidget {
   List<Widget> _buildComunications2(RxList<Comunication> mysComunications) {
     List<Widget> items = [];
     String fecha = "";
-    DateTime now = DateTime.now();
+    if (mysComunications.isEmpty) {
+      items.add(Center(
+        child: Text(
+          "No hay comunicados",
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: Get.theme.colorScheme.onSurface,
+          ),
+        ),
+      ));
+    }
     for (var item in mysComunications) {
       var thisDate = item.comunicado.split(".")[0].toLowerCase();
       if (fecha != thisDate) {
