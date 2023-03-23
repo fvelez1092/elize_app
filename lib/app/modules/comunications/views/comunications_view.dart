@@ -16,16 +16,27 @@ class ComunicationsView extends GetView<ComunicationsController> {
       controller: controller.refreshController,
       enablePullDown: true,
       enablePullUp: true,
-      header: const WaterDropHeader(
-        complete: Icon(Icons.check, color: Colors.blue),
-        waterDropColor: Colors.blue,
+      header: WaterDropHeader(
+        complete: const Icon(Icons.check, color: Colors.green),
+        waterDropColor: Get.theme.colorScheme.primary,
       ),
       footer: const ClassicFooter(
         loadStyle: LoadStyle.ShowWhenLoading,
-        completeDuration: Duration(milliseconds: 500),
+        noDataText: "No hay más comunicaciones",
+        loadingText: "Cargando...",
+        idleIcon: Icon(Icons.arrow_upward),
+        idleText: "Desliza para cargar más",
+        failedText: "Error al cargar",
+        failedIcon: Icon(Icons.error),
+        canLoadingIcon: Icon(Icons.arrow_downward),
+        canLoadingText: "Suelta para cargar más",
+        noMoreIcon: Icon(Icons.arrow_upward),
+        spacing: 20,
+        height: 60,
+        completeDuration: Duration(milliseconds: 800),
       ),
-      onRefresh: controller.fetchDontReadComunications,
-      onLoading: controller.fetchDontReadComunications,
+      onRefresh: controller.fetchComunications,
+      onLoading: controller.fetchComunications,
       child: BodyWidget(
         children: [
           const SizedBox(
@@ -42,6 +53,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
           ),
           ComunicationsWidget(
             title: "Comunicaciones",
+            all: true,
           )
         ],
       ),

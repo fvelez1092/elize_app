@@ -2,35 +2,39 @@ import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize_app/app/data/providers/comunication_provider.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
+import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ComunicationsController extends GetxController {
   ComunicationsController({required this.cp});
 
-  Comunication? comunicationSelected;
-
-  final navigatorKey = GlobalKey<NavigatorState>();
+  final isLoadingDR = false.obs;
   final isLoading = false.obs;
+
   ComunicationProvider cp;
 
   RxList<Comunication> dontReadComunications = <Comunication>[].obs;
+  RxList<Comunication> comunications = <Comunication>[].obs;
+
   final refreshController = RefreshController(initialRefresh: false);
+
+  int page = 1;
+
+  final TextEditingController searchController = TextEditingController();
 
   @override
   void onInit() async {
     super.onInit();
-    await fetchDontReadComunications(isFirst: true);
+    await fetchComunications(isFirst: true);
+    await fetchDontReadComunications();
   }
 
-  Future<void> fetchDontReadComunications({bool isFirst = false}) async {
+  Future<void> fetchDontReadComunications() async {
     try {
-      if (refreshController.isRefresh || isFirst) {
-        isLoading.value = true;
-        dontReadComunications.clear();
-      }
+      isLoadingDR.value = true;
       var response = await cp.getDontReadComunication(
           idPediodo: dashboardController.representativeSelected.idperiodo,
           idPersonaEstudiante:
@@ -38,6 +42,40 @@ class ComunicationsController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       dontReadComunications.value = response.datos;
+      // sort by date desc
+      dontReadComunications
+          .sort((a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
+    isLoadingDR.value = false;
+  }
+
+  Future<void> fetchComunications({bool isFirst = false}) async {
+    try {
+      if (refreshController.isRefresh || isFirst) {
+        page = 1;
+        isLoading.value = true;
+        comunications.clear();
+      }
+      var response = await cp.getComunication(
+        idPediodo: dashboardController.representativeSelected.idperiodo,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+        token: dashboardController.modules.token,
+        page: page,
+        search: searchController.text,
+      );
+      // sort by date desc
+      if (response.datos.isNotEmpty) {
+        response.datos.sort((a, b) => b.comunicado2!.compareTo(a.comunicado2!));
+        comunications.addAll(response.datos);
+      } else {
+        return refreshController.loadNoData();
+      }
     } catch (e) {
       if (kDebugMode) {
         print(e);
@@ -46,6 +84,7 @@ class ComunicationsController extends GetxController {
     isLoading.value = false;
     refreshController.refreshCompleted();
     refreshController.loadComplete();
+    page = page + 1;
   }
 
   // void pushNamed(
@@ -58,4 +97,23 @@ class ComunicationsController extends GetxController {
   //   comunicationSelected = comunication;
   //   navigatorKey.currentState!.pushNamed(routeName, arguments: comunication);
   // }
+
+  void onTapComunication(Comunication comunication, {bool fromHome = true}) {
+    // pushNamed(routeName: '/comunication', comunication: comunication);
+    comunication.visto = true;
+    if (fromHome) {
+      comunications
+          .firstWhereOrNull((element) => comunication.id == element.id)
+          ?.visto = true;
+    } else {
+      dontReadComunications
+          .firstWhereOrNull((element) => comunication.id == element.id)
+          ?.visto = true;
+    }
+    dontReadComunications
+        .removeWhere((element) => element.id == comunication.id);
+    comunications.refresh();
+    dontReadComunications.refresh();
+    Get.toNamed(Routes.comunicationDetail, arguments: comunication);
+  }
 }
