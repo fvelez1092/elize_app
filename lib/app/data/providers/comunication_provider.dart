@@ -9,6 +9,10 @@ class ComunicationProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       if (map['ok'] == true) {
+        // si contiene la clave emisor
+        // if (map['datos'].containsKey("emisor")) {
+        //   return DetalleComunicacion.fromJson(map['datos']);
+        // }
         return ComunicationResponse.fromJson(map);
       }
 
@@ -25,6 +29,47 @@ class ComunicationProvider extends GetConnect {
     ////print(body);
     final response = await get(
       '/no-leidas?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<ComunicationResponse> getComunication(
+      {required int idPediodo,
+      required int idPersonaEstudiante,
+      required int idPersonaRepresentante,
+      required int page,
+      String search = '',
+      required String token}) async {
+    ////print(body);
+    final response = await get(
+      '/todas?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&pagina=$page&dato=$search',
+
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<ComunicationResponse> getDetalle(
+      {required int idPediodo,
+      required int idPersonaEstudiante,
+      required int idPersonaRepresentante,
+      required int idcomunicacion,
+      required String token}) async {
+    ////print(body);
+    final response = await get(
+      '/ver-detalle-comunicacion?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion',
+
       headers: {
         "x-access-token": token,
       },
