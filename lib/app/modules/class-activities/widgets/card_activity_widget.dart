@@ -13,6 +13,7 @@ class CardActivityWidget extends StatelessWidget {
       required this.date,
       required this.time,
       required this.color,
+      required this.archivos,
       required this.onTap});
   final String title;
   final String description;
@@ -20,6 +21,7 @@ class CardActivityWidget extends StatelessWidget {
   final String date;
   final String color;
   final String time;
+  final bool archivos;
 
   final Function onTap;
 
@@ -34,20 +36,20 @@ class CardActivityWidget extends StatelessWidget {
               title: title,
               sizeTitle: 14,
               iconTitle: Container(
-              width: 10,
-              height: 10,
-              decoration: BoxDecoration(
-                  color:
-                      // CONVERT '#696554' TO COLOR
-                      Color(
-                    int.parse(
-                          color.replaceAll('#', ''),
-                          radix: 16,
-                        ) +
-                        0xFF000000,
-                  ),
-                  borderRadius: BorderRadius.circular(10)),
-            ),
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                    color:
+                        // CONVERT '#696554' TO COLOR
+                        Color(
+                      int.parse(
+                            color.replaceAll('#', ''),
+                            radix: 16,
+                          ) +
+                          0xFF000000,
+                    ),
+                    borderRadius: BorderRadius.circular(10)),
+              ),
             ),
             const SizedBox(height: 6),
             Text(
@@ -87,14 +89,30 @@ class CardActivityWidget extends StatelessWidget {
             const SizedBox(
               height: 5,
             ),
-            Text(
-              time,
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w900,
-                  // italics
-                  fontStyle: FontStyle.italic,
-                  color: Get.theme.colorScheme.primary),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    time,
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w900,
+                        // italics
+                        fontStyle: FontStyle.italic,
+                        color: Get.theme.colorScheme.primary),
+                  ),
+                ),
+                Row(
+                  children: [
+                    if (archivos)
+                      const Icon(
+                        Icons.attach_file,
+                        color: ColorsApp.black,
+                        size: 15,
+                      )
+                  ],
+                )
+              ],
             ),
           ]),
     );

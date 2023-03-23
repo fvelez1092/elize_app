@@ -99,6 +99,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                 ? "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inDays} dias"
                 : "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inDays} dias",
             color: item.detalle.color,
+            archivos: item.detalle.archivos,
             onTap: () {
               Get.toNamed(
                 Routes.classActivityDetail,
