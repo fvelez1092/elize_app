@@ -18,7 +18,6 @@ class HomeView extends GetView<HomeController> {
     return RefreshWidget(
       controller: controller.refreshController,
       onRefresh: controller.onRefreshData,
-
       child: BodyWidget(
         // crossAxisAlignment: CrossAxisAlignment.end,
         children: [
