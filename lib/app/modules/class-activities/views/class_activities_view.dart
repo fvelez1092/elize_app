@@ -4,6 +4,7 @@ import 'package:elize_app/app/modules/room-class/controllers/room_class_controll
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
+import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import intl
 import 'package:intl/intl.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../controllers/class_activities_controller.dart';
 
@@ -51,20 +51,9 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
 
   Widget _infoAtivities() {
     final now = DateTime.now();
-    return SmartRefresher(
+    return RefreshWidget(
       controller: controller.refreshController,
-      enablePullDown: true,
-      enablePullUp: true,
-      header: const WaterDropHeader(
-        complete: Icon(Icons.check, color: Colors.blue),
-        waterDropColor: Colors.blue,
-      ),
-      footer: const ClassicFooter(
-        loadStyle: LoadStyle.ShowWhenLoading,
-        completeDuration: Duration(milliseconds: 500),
-      ),
       onRefresh: controller.fetchActivities,
-      onLoading: controller.fetchActivities,
       child: BodyWidget(
         children: [
           const SizedBox(height: 15),

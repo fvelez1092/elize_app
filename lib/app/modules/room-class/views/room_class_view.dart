@@ -1,4 +1,5 @@
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
+import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -7,27 +8,15 @@ import 'package:elize_app/app/modules/room-class/widgets/subject_card_widget.dar
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../controllers/room_class_controller.dart';
 
 class RoomClassView extends GetView<RoomClassController> {
   const RoomClassView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SmartRefresher(
+    return RefreshWidget(
       controller: controller.refreshController,
-      enablePullDown: true,
-      enablePullUp: false,
-      header: WaterDropHeader(
-        complete: const Icon(Icons.check, color: Colors.green),
-        waterDropColor: Get.theme.colorScheme.primary,
-      ),
-      // footer: const ClassicFooter(
-      //   loadStyle: LoadStyle.ShowWhenLoading,
-      //   completeDuration: Duration(milliseconds: 500),
-      // ),
       onRefresh: controller.fetchRoomClass,
-      onLoading: controller.fetchRoomClass,
       child: BodyWidget(
         children: [
           const SizedBox(
