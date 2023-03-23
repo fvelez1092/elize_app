@@ -39,6 +39,9 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           ),
           Obx(() => isActivities.value ? _infoDetail(now) : _infoDesk())
         ]),
+        floatingActionButton: Obx(() => !isActivities.value
+            ? FloatingActionButton(onPressed: () {})
+            : const SizedBox.shrink()),
       ),
     );
   }
