@@ -1,4 +1,6 @@
 import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
+import 'package:elize_app/app/modules/widgets/body_widget.dart';
+import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -13,37 +15,38 @@ class HomeView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: SingleChildScrollView(
-        child: Column(
-          // crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            const SizedBox(
-              height: 10,
-            ),
-            Text(GlobalMemory.to.institution.institucion,
-                style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Get.theme.colorScheme.onPrimary),
-                textAlign: TextAlign.end),
-            const SizedBox(
-              height: 10,
-            ),
-            const MyInfoWidget(),
-            const SizedBox(
-              height: 20,
-            ),
-            ComunicationsWidget(
-              title: "Comunicaciones no leidas",
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            ActivitiesWidget(),
-          ],
-        ),
+    return RefreshWidget(
+      controller: controller.refreshController,
+      onRefresh: controller.onRefreshData,
+
+      child: BodyWidget(
+        // crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          const SizedBox(
+            height: 10,
+          ),
+          Text(GlobalMemory.to.institution.institucion,
+              style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: Get.theme.colorScheme.onPrimary),
+              textAlign: TextAlign.end),
+          const SizedBox(
+            height: 10,
+          ),
+          const MyInfoWidget(),
+          const SizedBox(
+            height: 20,
+          ),
+          ComunicationsWidget(
+            title: "Comunicaciones no leidas",
+            all: false,
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          ActivitiesWidget(),
+        ],
       ),
     );
   }
