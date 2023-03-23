@@ -4,7 +4,6 @@ import 'package:elize_app/app/modules/widgets/my_drawer.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
 
