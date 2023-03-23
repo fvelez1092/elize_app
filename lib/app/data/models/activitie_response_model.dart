@@ -152,7 +152,7 @@ class Calificacion {
     bool calificable;
     bool mostrarCalificacion;
     dynamic calificacion;
-    String modoCalificacion;
+    String? modoCalificacion;
     dynamic entregado;
 
     factory Calificacion.fromJson(Map<String, dynamic> json) => Calificacion(
