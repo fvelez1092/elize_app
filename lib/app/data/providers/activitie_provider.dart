@@ -16,7 +16,7 @@ class ActivitieProvider extends GetConnect {
     httpClient.baseUrl = apiUrl + activitieUrl;
   }
 
-  Future<ActivitieResponse>   getActivitiesClass(
+  Future<ActivitieResponse> getActivitiesClass(
       {required int idPediodo,
       required int idPersonaEstudiante,
       required int idEstudiante,
@@ -34,6 +34,4 @@ class ActivitieProvider extends GetConnect {
 
     return response.body;
   }
-
-  
 }
