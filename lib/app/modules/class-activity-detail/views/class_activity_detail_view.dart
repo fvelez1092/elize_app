@@ -1,8 +1,10 @@
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
+import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -36,10 +38,83 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           Obx(() =>
               isActivities.value ? _infoDetail(now, isActive) : _infoDesk())
         ]),
-        floatingActionButton: Obx(() => !isActivities.value
-            ? FloatingActionButton(onPressed: () {})
+        floatingActionButton: Obx(() => !isActivities.value &&
+                controller.activitie.aulaVirtual.botonTrabajar &&
+                isActive
+            ? myFloatingActionButton(
+                files: controller.activitie.detalle.archivos,
+                coment: controller.activitie.detalle.comentarios,
+              )
             : const SizedBox.shrink()),
       ),
+    );
+  }
+
+  Widget myFloatingActionButton({required bool files, required bool coment}) {
+    return SpeedDial(
+      // animatedIcon: AnimatedIcons.menu_close,
+      icon: Icons.add, // cambiar el icono de hamburguesa
+      activeIcon: Icons.close, // cambiar el icono de cerrar
+      animatedIconTheme: const IconThemeData(size: 22.0),
+      closeManually: false,
+      spacing: 15,
+      curve: Curves.bounceIn,
+      overlayColor: Colors.white,
+      overlayOpacity: 0.53,
+      onOpen: () {}, //print('OPENING DIAL'),
+      onClose: () {}, //print('DIAL CLOSED'),
+      tooltip: 'Speed Dial',
+      heroTag: 'speed-dial-hero-tag',
+      backgroundColor: Get.theme.colorScheme.primary,
+      foregroundColor: Colors.white,
+      elevation: 8.0,
+      // childPadding: const EdgeInsets.all(0),
+      // shape: const CircleBorder(),
+      children: [
+        if (coment)
+          SpeedDialChild(
+            child: const Icon(Icons.comment, size: 20),
+            backgroundColor: Get.theme.colorScheme.onBackground,
+            labelWidget: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              margin: const EdgeInsets.only(right: 15),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: Get.theme.colorScheme.background,
+              ),
+              child: const Text(
+                'Agregar comentario',
+                style: TextStyle(fontSize: 15.0),
+              ),
+            ),
+            // onTap: () => Get.toNamed(Routes.REFERALGUIDE),
+          ),
+        if (files)
+          SpeedDialChild(
+            child: Transform.rotate(
+              angle: 90 * 3.1416 / 180,
+              child: const Icon(Icons.attach_file, size: 20),
+            ),
+            backgroundColor: Get.theme.colorScheme.onBackground,
+            labelWidget: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              margin: const EdgeInsets.only(right: 15),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: Get.theme.colorScheme.background,
+              ),
+              child: const Text(
+                'Agregar archivos',
+                style: TextStyle(fontSize: 15.0),
+              ),
+            ),
+            // remove padding
+            // labelBackgroundColor: Colors.transparent,
+
+            onTap: () => Get.toNamed(Routes.addFiles),
+          ),
+      ],
+      child: const Icon(Icons.add),
     );
   }
 

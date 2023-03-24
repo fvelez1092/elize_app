@@ -30,10 +30,12 @@ environment:
 dependencies:
   crypto: ^3.0.2
   cupertino_icons: ^1.0.2
+  file_picker: ^5.2.6
   flutter:
     sdk: flutter
   flutter_easyloading: ^3.0.5
   flutter_html: ^2.2.1
+  flutter_speed_dial: ^6.2.0
   get: ^4.6.5
   get_storage: ^2.1.1
   google_fonts: ^4.0.3
