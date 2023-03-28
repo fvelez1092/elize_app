@@ -87,7 +87,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 style: TextStyle(fontSize: 15.0),
               ),
             ),
-            // onTap: () => Get.toNamed(Routes.REFERALGUIDE),
+            onTap: () => Get.toNamed(Routes.addFiles, arguments: false),
           ),
         if (files)
           SpeedDialChild(
@@ -111,7 +111,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             // remove padding
             // labelBackgroundColor: Colors.transparent,
 
-            onTap: () => Get.toNamed(Routes.addFiles),
+            onTap: () => Get.toNamed(
+              Routes.addFiles,
+              arguments: true,
+            ),
           ),
       ],
       child: const Icon(Icons.add),
