@@ -1,6 +1,13 @@
+import 'package:get/get.dart';
+
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
 import 'package:elize_app/app/data/models/class_room_response_model.dart';
 import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize_app/app/data/models/modules_response_model.dart';
+import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
+import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
+import 'package:elize_app/app/modules/add-files/bindings/add_files_binding.dart';
+import 'package:elize_app/app/modules/add-files/views/add_files_view.dart';
 import 'package:elize_app/app/modules/class-activities/bindings/class_activities_binding.dart';
 import 'package:elize_app/app/modules/class-activities/views/class_activities_view.dart';
 import 'package:elize_app/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
@@ -9,13 +16,6 @@ import 'package:elize_app/app/modules/comunications-detail/bindings/comunication
 import 'package:elize_app/app/modules/comunications-detail/views/comunication_detail_view.dart';
 import 'package:elize_app/app/modules/comunications/bindings/comunications_binding.dart';
 import 'package:elize_app/app/modules/comunications/views/comunications_view.dart';
-import 'package:elize_app/app/modules/room-class/bindings/room_class_binding.dart';
-import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
-import 'package:get/get.dart';
-
-import 'package:elize_app/app/data/models/modules_response_model.dart';
-import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
-import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
 import 'package:elize_app/app/modules/confirm-password/bindings/confirm_password_binding.dart';
 import 'package:elize_app/app/modules/confirm-password/views/confirm_password_view.dart';
 import 'package:elize_app/app/modules/dashboard/bindings/dashboard_binding.dart';
@@ -30,6 +30,8 @@ import 'package:elize_app/app/modules/representatives/bindings/representatives_b
 import 'package:elize_app/app/modules/representatives/views/representatives_view.dart';
 import 'package:elize_app/app/modules/reset_password/bindings/reset_password_binding.dart';
 import 'package:elize_app/app/modules/reset_password/views/reset_password_view.dart';
+import 'package:elize_app/app/modules/room-class/bindings/room_class_binding.dart';
+import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize_app/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize_app/app/modules/splash/views/splash_view.dart';
 
@@ -114,6 +116,11 @@ class AppPages {
       name: _Paths.confirmPassword,
       page: () => ConfirmPasswordView(),
       binding: ConfirmPasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.addFiles,
+      page: () => const AddFilesView(),
+      binding: AddFilesBinding(),
     ),
   ];
 }
