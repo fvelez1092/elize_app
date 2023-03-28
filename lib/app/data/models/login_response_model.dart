@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:elize_app/app/data/models/modules_response_model.dart';
+
 LoginResponse loginResponseFromJson(String str) =>
     LoginResponse.fromJson(json.decode(str));
 
@@ -69,8 +71,8 @@ class Institution {
   int idusuario;
   int idinstitucion;
   String institucion;
-  String ultimoLogo;
-  String ultimoLogoCorto;
+  Logo ultimoLogo;
+  Logo ultimoLogoCorto;
   String slogan;
   bool puedemodificar;
   bool recuperacion;
@@ -86,8 +88,8 @@ class Institution {
         idusuario: json["idusuario"],
         idinstitucion: json["idinstitucion"],
         institucion: json["institucion"],
-        ultimoLogo: json["ultimo_logo"],
-        ultimoLogoCorto: json["ultimo_logo_corto"],
+        ultimoLogo: Logo.fromJson(json["ultimo_logo"]),
+        ultimoLogoCorto: Logo.fromJson(json["ultimo_logo_corto"]),
         slogan: json["slogan"],
         puedemodificar: json["puedemodificar"],
         recuperacion: json["recuperacion"],
@@ -105,8 +107,8 @@ class Institution {
         "idusuario": idusuario,
         "idinstitucion": idinstitucion,
         "institucion": institucion,
-        "ultimo_logo": ultimoLogo,
-        "ultimo_logo_corto": ultimoLogoCorto,
+        "ultimo_logo": ultimoLogo.toJson(),
+        "ultimo_logo_corto": ultimoLogoCorto.toJson(),
         "slogan": slogan,
         "puedemodificar": puedemodificar,
         "recuperacion": recuperacion,
