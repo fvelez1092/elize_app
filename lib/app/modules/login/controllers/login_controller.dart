@@ -45,7 +45,6 @@ class LoginController extends GetxController {
       if (loginresponse.ok) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
-        isLoading.value = false;
         GlobalMemory.to.saveInstitutions(loginresponse);
         var resetresponse = await Get.find<ModulesProvider>().getModules(
           idinstitucion: loginresponse.instituciones![0].idinstitucion,
@@ -61,6 +60,7 @@ class LoginController extends GetxController {
           plataforma: "MOVIL",
           serie: "",
         );
+        isLoading.value = false;
         if (resetresponse.recuperacion) {
           return Get.toNamed(Routes.confirmPassword);
         }
