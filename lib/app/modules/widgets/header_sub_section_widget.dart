@@ -55,6 +55,8 @@ class HeaderSubSectionWidget extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               isFirstActivate!.value = true;
+              // clear focus and close keyboard
+              FocusScope.of(Get.context!).requestFocus(FocusNode());
             },
             child: Obx(
               () => Container(
@@ -90,6 +92,8 @@ class HeaderSubSectionWidget extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               isFirstActivate!.value = false;
+              // clear focus and close keyboard
+              FocusScope.of(Get.context!).requestFocus(FocusNode());
             },
             child: Obx(
               () => Container(
