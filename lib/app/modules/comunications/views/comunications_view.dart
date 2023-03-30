@@ -2,6 +2,7 @@ import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
+import 'package:elize_app/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -30,6 +31,11 @@ class ComunicationsView extends GetView<ComunicationsController> {
           const SizedBox(
             height: 10,
           ),
+          SearchWidget(
+              controller: controller.searchController,
+              onSearchChanged: controller.onSearchChanged,
+              clearSearch: controller.clearSearch),
+          const SizedBox(height: 10),
           ComunicationsWidget(
             title: "Comunicaciones",
             all: true,

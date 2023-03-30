@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize_app/app/data/providers/comunication_provider.dart';
@@ -23,11 +25,12 @@ class ComunicationsController extends GetxController {
 
   int page = 1;
 
-  final TextEditingController searchController = TextEditingController();
+  final searchController = TextEditingController();
+  Timer? _debounce;
 
   @override
-  void onInit() async {
-    super.onInit();
+  void onReady() async {
+    super.onReady();
     await fetchComunications(isFirst: true);
     await fetchDontReadComunications();
   }
@@ -74,6 +77,7 @@ class ComunicationsController extends GetxController {
         response.datos.sort((a, b) => b.comunicado2!.compareTo(a.comunicado2!));
         comunications.addAll(response.datos);
       } else {
+        isLoading.value = false;
         return refreshController.loadNoData();
       }
     } catch (e) {
@@ -87,16 +91,22 @@ class ComunicationsController extends GetxController {
     page = page + 1;
   }
 
-  // void pushNamed(
-  //     {required String routeName, required Comunication comunication}) {
-  //   // if ya existe la ruta en el stack, eliminala y vuelve a agregarla
-  //   // para que se muestre en la parte superior
-  //   if (navigatorKey.currentState!.canPop()) {
-  //     navigatorKey.currentState!.popUntil((route) => route.isFirst);
-  //   }
-  //   comunicationSelected = comunication;
-  //   navigatorKey.currentState!.pushNamed(routeName, arguments: comunication);
-  // }
+  void onSearchChanged() {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 1200), () {
+      // Hacer la petición de búsqueda aquí
+      fetchComunications(isFirst: true);
+    });
+  }
+
+  void clearSearch() {
+    searchController.clear();
+
+    // clear focus and close keyboard
+    FocusScope.of(Get.context!).requestFocus(FocusNode());
+
+    fetchComunications(isFirst: true);
+  }
 
   void onTapComunication(Comunication comunication, {bool fromHome = true}) {
     // pushNamed(routeName: '/comunication', comunication: comunication);
