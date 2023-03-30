@@ -1,13 +1,20 @@
+import 'package:elize_app/app/data/helper.dart';
+import 'package:elize_app/app/modules/widgets/alerts.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+// ignore: depend_on_referenced_packages
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../controllers/class_activity_detail_controller.dart';
 
@@ -28,6 +35,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         body: Column(children: [
           HeaderSubSectionWidget(
             onTap: () {
+              // showNotification();
               Get.back();
             },
             isFirstActivate: isActivities,
@@ -245,26 +253,36 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                     fontWeight: FontWeight.w700,
                     fontStyle: FontStyle.italic,
                     color: Get.theme.colorScheme.primary)),
-            const SizedBox(height: 5),
-            const Text("Archivo adjunto", style: style2),
-            const SizedBox(height: 3),
-            if (controller.activitie.detalle.archivos)
-              Container(
-                // width: double.infinity,
-                // height: 50,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
-                decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.surface,
-                    borderRadius: BorderRadius.circular(25)),
-                child: const Text(
-                  "archivo.pdf",
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: ColorsApp.titleDrawer),
+            if (controller.activitie.detalle.instruccionesArchivo != null)
+              const SizedBox(height: 5),
+            if (controller.activitie.detalle.instruccionesArchivo != null)
+              const Text("Archivo adjunto", style: style2),
+            if (controller.activitie.detalle.instruccionesArchivo != null)
+              const SizedBox(height: 3),
+            if (controller.activitie.detalle.instruccionesArchivo != null)
+              GestureDetector(
+                onTap: () async => _downloadFile(
+                    controller.activitie.detalle.instruccionesArchivo["path"],
+                    controller
+                        .activitie.detalle.instruccionesArchivo["nombre"]),
+                child: Container(
+                  // width: double.infinity,
+                  // height: 50,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+                  decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(25)),
+                  child: Text(
+                    controller.activitie.detalle.instruccionesArchivo["nombre"],
+                    style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: ColorsApp.titleDrawer),
+                  ),
                 ),
-              )
+              ),
+            // if (controller.activitie.detalle.instruccionesArchivo != null)
           ],
         ),
       ),
@@ -320,5 +338,29 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                   fontWeight: FontWeight.w600,
                   color: ColorsApp.titleDrawer),
         ));
+  }
+
+  Future<void> _downloadFile(String urlDown, String name) async {
+    final status = await Permission.storage.request();
+    // loading
+    showSnackBar("Descargando archivo", "cargando..", type: "normal");
+
+    if (status.isGranted) {
+      final externalDir = await getExternalStorageDirectory();
+      final id = await FlutterDownloader.enqueue(
+        url: '$filesUrl/$urlDown',
+        savedDir: externalDir!.path,
+        fileName: name,
+        showNotification: true,
+        openFileFromNotification: true,
+        timeout: 4000,
+        allowCellular: true,
+      );
+    } else {
+      if (kDebugMode) {
+        print("Permission deined");
+      }
+      // pedir permiso
+    }
   }
 }
