@@ -3,13 +3,14 @@ import 'package:elize_app/app/data/models/modules_response_model.dart';
 import 'package:elize_app/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
 
-const String apiUrl = 'https://api.elize.com.ec';
-const String imageUrl = 'https://storage.googleapis.com/elize-app';
+const String apiUrl = 'https://test.api.elize.com.ec';
+const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
 const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula-virtual';
 const String activitieUrl = '/aula-virtual/mostrar-actividades';
+const String resourseUrl = '/aula-virtual/mostrar-recursos';
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,
@@ -37,3 +38,4 @@ Future<ModulesResponse> fetchInitialData({
   return respuesta;
   // update();
 }
+
