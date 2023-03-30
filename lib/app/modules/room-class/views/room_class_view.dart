@@ -62,7 +62,7 @@ class RoomClassView extends GetView<RoomClassController> {
               Get.toNamed(Routes.classActivities, arguments: e);
             },
             child: SubjectCardWidget(
-              subject: e.aliasAsignatura,
+              subject: e.asignatura,
               teacher: e.docente,
               countActivities: e.actividades,
               conutActivitiesActive: e.actividadesPendientes,
