@@ -7,9 +7,9 @@ class ActivitieProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-      if (map['ok'] == true) {
-        return ActivitieResponse.fromJson(map);
-      }
+      // if (map['ok'] == true) {
+      return ActivitieResponse.fromJson(map);
+      // }
 
       // return User.fromJson(map);
     };
@@ -20,11 +20,13 @@ class ActivitieProvider extends GetConnect {
       {required int idPediodo,
       required int idPersonaEstudiante,
       required int idEstudiante,
+      int page = 1,
+      String search = '',
       required int idClase,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&idclase=$idClase',
+      '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&idclase=$idClase&dato=$search&pagina=$page',
       headers: {
         "x-access-token": token,
       },
