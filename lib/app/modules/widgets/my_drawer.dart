@@ -38,7 +38,7 @@ class MyDrawer extends StatelessWidget {
                     backgroundColor: Colors.transparent,
                     radius: 23,
                     child: Image.network(
-                      "$imageUrl/${dashboardController.representativeSelected.rutaFoto}",
+                      "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
                       // width: 50,
                       // height: 50,
                       fit: BoxFit.contain,

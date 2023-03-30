@@ -32,10 +32,11 @@ class MyAppBar extends StatelessWidget {
           ),
           // image fron network,
           Image.network(
-            "$imageUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
+            "$filesUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
             width: 100,
             // height: 20,
             fit: BoxFit.contain,
+            // cacheHeight: 20 ,
           ),
           const Spacer(),
           IconButton(
