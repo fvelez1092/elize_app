@@ -7,6 +7,7 @@ import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
+import 'package:elize_app/app/modules/widgets/search_widget.dart';
 import 'package:elize_app/app/routes/app_pages.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -58,30 +59,10 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           ContainerSectionWidget(
             padding: const EdgeInsets.symmetric(vertical: 0),
             children: [
-              SizedBox(
-                height: 45,
-                child: TextFormField(
+              SearchWidget(
                   controller: controller.searchControllerR,
-                  onChanged: (value) => controller.onSearchChangedR(),
-                  decoration: InputDecoration(
-                    hintText: "Buscar",
-                    hintStyle:
-                        const TextStyle(color: Colors.grey, fontSize: 15),
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon: IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: controller.clearSearchR),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide.none,
-                    ),
-                    filled: true,
-                    // fillColor: LightTheme.colorGrey,
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-                  ),
-                ),
-              ),
+                  onSearchChanged: controller.onSearchChangedR,
+                  clearSearch: controller.clearSearchR)
             ],
           ),
           const SizedBox(height: 15),
@@ -102,38 +83,10 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
       child: BodyWidget(
         children: [
           const SizedBox(height: 15),
-          ContainerSectionWidget(
-            padding: const EdgeInsets.symmetric(vertical: 0),
-            children: [
-              SizedBox(
-                height: 45,
-                child: TextFormField(
-                  controller: controller.searchController,
-                  onChanged: (value) {
-                    controller.onSearchChanged();
-                  },
-                  decoration: InputDecoration(
-                    hintText: "Buscar",
-                    hintStyle:
-                        const TextStyle(color: Colors.grey, fontSize: 15),
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon: IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: controller.clearSearch),
-
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide.none,
-                    ),
-                    filled: true,
-                    // fillColor: LightTheme.colorGrey,
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          SearchWidget(
+              controller: controller.searchController,
+              onSearchChanged: controller.onSearchChanged,
+              clearSearch: controller.clearSearch),
           const SizedBox(height: 15),
           ContainerSectionWidget(
             padding: EdgeInsets.zero,
