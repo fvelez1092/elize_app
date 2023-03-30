@@ -1,4 +1,4 @@
-import 'package:elize_app/app/data/models/resourse_response_model.dart';
+import 'package:elize_app/app/data/models/resource_response_model.dart';
 import 'package:get/get.dart';
 
 class ClassActivityResourseDetailController extends GetxController {

@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
+import 'package:elize_app/app/data/models/resource_response_model.dart';
+import 'package:elize_app/app/data/providers/resource_provider.dart';
 import 'package:elize_app/app/modules/utils/my_const.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import 'package:elize_app/app/data/providers/activitie_provider.dart';
@@ -8,17 +13,32 @@ import 'package:elize_app/app/data/models/class_room_response_model.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ClassActivitiesController extends GetxController {
+  ClassActivitiesController({required this.ap, required this.rp});
+
   ActivitieProvider ap;
+  ResourseProvider rp;
   late ClassRoom classRoom;
 
   final isLoading = false.obs;
+  final isLoadingR = false.obs;
   RxList<Activitie> listActivitiesActives = <Activitie>[].obs;
 
   RxList<Activitie> listActivitiesFinish = <Activitie>[].obs;
 
-  ClassActivitiesController({required this.ap});
+  RxList<Resource> listResourses = <Resource>[].obs;
 
   final refreshController = RefreshController(initialRefresh: false);
+  final refreshControllerR = RefreshController(initialRefresh: false);
+
+  int page = 1;
+  int pageR = 1;
+
+  final searchController = TextEditingController();
+  Timer? _debounce;
+  final searchControllerR = TextEditingController();
+  Timer? _debounceR;
+  // TIMER
+  // Timer? timer;
 
   @override
   void onInit() {
@@ -31,6 +51,7 @@ class ClassActivitiesController extends GetxController {
     super.onReady();
 
     fetchActivities(isFirst: true);
+    fetchResourses(isFirst: true);
   }
 
   Future<void> fetchActivities({bool isFirst = false}) async {
@@ -38,6 +59,7 @@ class ClassActivitiesController extends GetxController {
       // know if refrescontroller is refreshing or loading more
 
       if (refreshController.isRefresh || isFirst) {
+        page = 1;
         isLoading.value = true;
         listActivitiesActives.clear();
         listActivitiesFinish.clear();
@@ -49,16 +71,23 @@ class ClassActivitiesController extends GetxController {
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idClase: classRoom.id,
+        page: page,
+        search: searchController.text,
         token: dashboardController.modules.token,
       );
       if (response.ok) {
         // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
-        listActivitiesActives.value = response.datos
-            .where((element) => element.aulaVirtual.botonTrabajar)
-            .toList();
-        listActivitiesFinish.value = response.datos
-            .where((element) => !element.aulaVirtual.botonTrabajar)
-            .toList();
+        if (response.datos.isNotEmpty) {
+          listActivitiesActives.value = response.datos
+              .where((element) => element.aulaVirtual.botonTrabajar)
+              .toList();
+          listActivitiesFinish.value = response.datos
+              .where((element) => !element.aulaVirtual.botonTrabajar)
+              .toList();
+        } else {
+          isLoading.value = false;
+          return refreshController.loadNoData();
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -69,5 +98,76 @@ class ClassActivitiesController extends GetxController {
     isLoading.value = false;
     refreshController.refreshCompleted();
     refreshController.loadComplete();
+    page++;
+  }
+
+  Future<void> fetchResourses({bool isFirst = false}) async {
+    try {
+      if (refreshControllerR.isRefresh || isFirst) {
+        pageR = 1;
+        isLoadingR.value = true;
+        listResourses.clear();
+      }
+      var response = await rp.getResourses(
+        idPediodo: dashboardController.representativeSelected.idperiodo,
+        idEstudiante: dashboardController.representativeSelected.idestudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+        idClase: classRoom.id,
+        page: pageR,
+        search: searchControllerR.text,
+        token: dashboardController.modules.token,
+      );
+      if (response.ok) {
+        if (response.datos.isEmpty) {
+          isLoadingR.value = false;
+          return refreshControllerR.loadNoData();
+        }
+
+        listResourses.value = response.datos;
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
+    isLoadingR.value = false;
+    refreshControllerR.refreshCompleted();
+    refreshControllerR.loadComplete();
+    pageR++;
+  }
+
+  void onSearchChanged() {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 1200), () {
+      // Hacer la petición de búsqueda aquí
+      fetchActivities(isFirst: true);
+    });
+  }
+
+  void onSearchChangedR() {
+    if (_debounceR?.isActive ?? false) _debounceR!.cancel();
+    _debounceR = Timer(const Duration(milliseconds: 1200), () {
+      // Hacer la petición de búsqueda aquí
+      fetchResourses(isFirst: true);
+    });
+  }
+
+  void clearSearch() {
+    searchController.clear();
+
+    // clear focus and close keyboard
+    FocusScope.of(Get.context!).requestFocus(FocusNode());
+
+    fetchActivities(isFirst: true);
+  }
+
+  void clearSearchR() {
+    searchControllerR.clear();
+
+    // clear focus and close keyboard
+    FocusScope.of(Get.context!).requestFocus(FocusNode());
+
+    fetchResourses(isFirst: true);
   }
 }
