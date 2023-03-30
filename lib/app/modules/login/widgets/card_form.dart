@@ -58,12 +58,12 @@ class CardFormWidget extends StatelessWidget {
               ),
               valiator: (value) {
                 //expression regular valiadate email
-                if (!value!.isEmpty &&
-                    (value.length >= 10 && value.length <= 13)) {
-                  return null;
-                } else {
-                  return "Ingrese una cedula";
-                }
+                // if (!value!.isEmpty &&
+                //     (value.length >= 10 && value.length <= 13)) {
+                //   return null;
+                // } else {
+                //   return "Ingrese una cedula";
+                // }
               },
               controller: controller.emailLController,
               typeKeyboard: TextInputType.number,
