@@ -1,5 +1,7 @@
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
+import 'package:elize_app/app/data/models/resource_response_model.dart';
 import 'package:elize_app/app/modules/class-activities/widgets/card_activity_widget.dart';
+import 'package:elize_app/app/modules/class-activities/widgets/card_resurce_widget.dart';
 import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize_app/app/modules/widgets/body_widget.dart';
 import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
@@ -44,9 +46,51 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
     );
   }
 
-  BodyWidget _infoResources() {
-    return const BodyWidget(
-        children: [Text("resources", style: TextStyle(fontSize: 20))]);
+  Widget _infoResources() {
+    final now = DateTime.now();
+    return RefreshWidget(
+      controller: controller.refreshControllerR,
+      onRefresh: controller.fetchResourses,
+      onLoading: controller.fetchResourses,
+      child: BodyWidget(
+        children: [
+          const SizedBox(height: 15),
+          ContainerSectionWidget(
+            padding: const EdgeInsets.symmetric(vertical: 0),
+            children: [
+              SizedBox(
+                height: 45,
+                child: TextFormField(
+                  controller: controller.searchControllerR,
+                  onChanged: (value) => controller.onSearchChangedR(),
+                  decoration: InputDecoration(
+                    hintText: "Buscar",
+                    hintStyle:
+                        const TextStyle(color: Colors.grey, fontSize: 15),
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: controller.clearSearchR),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
+                    filled: true,
+                    // fillColor: LightTheme.colorGrey,
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Obx(() => controller.isLoadingR.value
+              ? const Center(child: CircularProgressIndicator())
+              : columResourses(now, list: controller.listResourses)),
+        ],
+      ),
+    );
   }
 
   Widget _infoAtivities() {
@@ -54,17 +98,40 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
     return RefreshWidget(
       controller: controller.refreshController,
       onRefresh: controller.fetchActivities,
+      onLoading: controller.fetchActivities,
       child: BodyWidget(
         children: [
           const SizedBox(height: 15),
           ContainerSectionWidget(
-            padding: const EdgeInsets.symmetric(vertical: 5),
+            padding: const EdgeInsets.symmetric(vertical: 0),
             children: [
-              Container(
-                  alignment: Alignment.center,
-                  child: const Text(
-                    "buscar",
-                  )),
+              SizedBox(
+                height: 45,
+                child: TextFormField(
+                  controller: controller.searchController,
+                  onChanged: (value) {
+                    controller.onSearchChanged();
+                  },
+                  decoration: InputDecoration(
+                    hintText: "Buscar",
+                    hintStyle:
+                        const TextStyle(color: Colors.grey, fontSize: 15),
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: controller.clearSearch),
+
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
+                    filled: true,
+                    // fillColor: LightTheme.colorGrey,
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 15),
@@ -83,6 +150,22 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
         ],
       ),
     );
+  }
+
+  Column columResourses(DateTime now, {required List<Resource> list}) {
+    return Column(children: [
+      for (var item in list)
+        CardResourseWidget(
+            title: item.nombre,
+            date: item.creado,
+            archivos: item.archivo,
+            onTap: () {
+              Get.toNamed(
+                Routes.classActivityResourceDetail,
+                arguments: item,
+              );
+            }),
+    ]);
   }
 
   Column columActivities(DateTime now,

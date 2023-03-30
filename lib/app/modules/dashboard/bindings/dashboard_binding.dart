@@ -26,8 +26,9 @@ class DashboardBinding extends Bindings {
       () => ComunicationsController(cp: Get.put(ComunicationProvider())),
     );
 
-    Get.put<ActivitieProvider>(
-      ActivitieProvider(),
+    Get.lazyPut<ActivitieProvider>(
+      () => ActivitieProvider(),
+      fenix: true,
     );
   }
 }

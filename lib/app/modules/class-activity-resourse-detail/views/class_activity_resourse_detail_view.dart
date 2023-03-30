@@ -1,0 +1,164 @@
+import 'package:path_provider/path_provider.dart';
+import 'package:elize_app/app/data/helper.dart';
+import 'package:elize_app/app/modules/class-activities/widgets/app_bar_widget.dart';
+import 'package:elize_app/app/modules/widgets/alerts.dart';
+import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
+import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+
+import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+import '../controllers/class_activity_resourse_detail_controller.dart';
+
+class ClassActivityResourseDetailView
+    extends GetView<ClassActivityResourseDetailController> {
+  const ClassActivityResourseDetailView({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppBarWidget(
+              onPressedBack: () => Get.back(),
+              text: "Detalle del recurso",
+            ),
+            // _infoDetail(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: _infoDetail(),
+            ),
+            // const Spacer()
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _infoDetail() {
+    return ContainerSectionWidget(
+      children: [
+        Text(
+          controller.resourse.clase,
+          style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: ColorsApp.textAppBarSection),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          controller.resourse.docente,
+          style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: ColorsApp.textAppBarSection),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          controller.resourse.parcial,
+          style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: ColorsApp.titleDrawer),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          controller.resourse.cursoParalelo,
+          style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: ColorsApp.titleDrawer),
+        ),
+        const SizedBox(height: 3),
+        const Divider(
+          color: ColorsApp.titleDrawer,
+          thickness: 1,
+        ),
+        const SizedBox(height: 3),
+        Text(
+          controller.resourse.nombre,
+          style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: ColorsApp.textAppBarSection),
+          // maxLines: 1,
+          // overflow: TextOverflow.fade,
+          // softWrap: false,
+        ),
+        // const SizedBox(height: 1),
+        Text(
+          controller.resourse.creado,
+          style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              fontStyle: FontStyle.italic,
+              color: ColorsApp.titleDrawer),
+        ),
+        const SizedBox(height: 5),
+        HtmlWidget(controller.resourse.detalles),
+        const SizedBox(height: 5),
+        if (controller.resourse.archivo)
+          ...controller.resourse.archivos
+              .map((element) => GestureDetector(
+                  onTap: () async =>
+                      _downloadFile(element["path"], element["nombre"]),
+                  child: shadeContainer(element["nombre"])))
+              .toList(),
+        // _subContainer(now, isActive),
+      ],
+    );
+  }
+
+  Future<void> _downloadFile(String urlDown, String name) async {
+    final status = await Permission.storage.request();
+    // loading
+    showSnackBar("Descargando archivo", "cargando..", type: "normal");
+
+    if (status.isGranted) {
+      final externalDir = await getExternalStorageDirectory();
+      final id = await FlutterDownloader.enqueue(
+        url: '$filesUrl/$urlDown',
+        savedDir: externalDir!.path,
+        fileName: name,
+        showNotification: true,
+        openFileFromNotification: true,
+        timeout: 4000,
+        allowCellular: true,
+      );
+    } else {
+      if (kDebugMode) {
+        print("Permission deined");
+      }
+      // pedir permiso
+    }
+  }
+
+  Container shadeContainer(String text, {TextStyle? style}) {
+    return Container(
+        // width: 10,
+        // height: 10,
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+        margin: const EdgeInsets.symmetric(
+          vertical: 5,
+        ),
+        decoration: BoxDecoration(
+            color: Get.theme.colorScheme.onBackground,
+            borderRadius: BorderRadius.circular(25)),
+        child: Text(
+          text,
+          style: style ??
+              const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: ColorsApp.titleDrawer),
+        ));
+  }
+}

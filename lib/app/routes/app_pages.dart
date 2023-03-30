@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
+import 'package:elize_app/app/data/models/resourse_response_model.dart';
 import 'package:elize_app/app/data/models/class_room_response_model.dart';
 import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize_app/app/data/models/modules_response_model.dart';
@@ -12,6 +13,8 @@ import 'package:elize_app/app/modules/class-activities/bindings/class_activities
 import 'package:elize_app/app/modules/class-activities/views/class_activities_view.dart';
 import 'package:elize_app/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
 import 'package:elize_app/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
+import 'package:elize_app/app/modules/class-activity-resourse-detail/bindings/class_activity_resourse_detail_binding.dart';
+import 'package:elize_app/app/modules/class-activity-resourse-detail/views/class_activity_resourse_detail_view.dart';
 import 'package:elize_app/app/modules/comunications-detail/bindings/comunication_detail_binding.dart';
 import 'package:elize_app/app/modules/comunications-detail/views/comunication_detail_view.dart';
 import 'package:elize_app/app/modules/comunications/bindings/comunications_binding.dart';
@@ -121,6 +124,12 @@ class AppPages {
       name: _Paths.addFiles,
       page: () => const AddFilesView(),
       binding: AddFilesBinding(),
+    ),
+    GetPage(
+      name: _Paths.classActivityResourceDetail,
+      page: () => const ClassActivityResourseDetailView(),
+      arguments: Resource,
+      binding: ClassActivityResourseDetailBinding(),
     ),
   ];
 }
