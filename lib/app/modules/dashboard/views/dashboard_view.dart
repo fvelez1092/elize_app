@@ -18,10 +18,13 @@ class DashboardView extends StatelessWidget {
       backgroundColor: Get.theme.colorScheme.background,
       body: Column(
         children: [
-          SizedBox(height: MediaQuery.of(context).padding.top,), // simulate safeArea
+          SizedBox(
+            height: MediaQuery.of(context).padding.top,
+          ), // simulate safeArea
           const MyAppBar(),
           Expanded(
-            child: Obx( //for repaint page of item bottom navigation bar selected
+            child: Obx(
+              //for repaint page of item bottom navigation bar selected
               () => IndexedStack(
                 index: controller.selectedIndex.value,
                 children: [
@@ -36,7 +39,8 @@ class DashboardView extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: Obx(() => BottomNavigationBar(
+      bottomNavigationBar: Obx(
+        () => BottomNavigationBar(
           items: controller.modules.modulos
               .map(
                 (e) => BottomNavigationBarItem(
@@ -47,7 +51,9 @@ class DashboardView extends StatelessWidget {
                   activeIcon: Icon(myIconsModules[e.icono],
                       size: 30, color: Get.theme.colorScheme.primary),
                 ),
-              ).toList().cast<BottomNavigationBarItem>(),
+              )
+              .toList()
+              .cast<BottomNavigationBarItem>(),
           currentIndex: controller.selectedIndex.value,
           onTap: controller.onItemTapped,
           elevation: 0,
