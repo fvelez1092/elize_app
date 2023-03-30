@@ -17,26 +17,26 @@ class ClassActivityDetailController extends GetxController {
 
     IsolateNameServer.registerPortWithName(
         _port.sendPort, 'downloader_send_port');
-    FlutterDownloader.registerCallback(downloadCallback);
-    // _port.listen(
-    //   (dynamic data) {
-    //     String id = data[0];
-    //     DownloadTaskStatus status = data[1];
-    //     // progressDownloader.value = data[2];
+    _port.listen(
+      (dynamic data) {
+        String id = data[0];
+        DownloadTaskStatus status = data[1];
+        // progressDownloader.value = data[2];
 
-    //     if (status == DownloadTaskStatus.complete) {
-    //     } else if (status == DownloadTaskStatus.failed) {}
-    //   },
-    // );
+        if (status == DownloadTaskStatus.complete) {
+        } else if (status == DownloadTaskStatus.failed) {}
+      },
+    );
+    FlutterDownloader.registerCallback(downloadCallback);
     super.onInit();
   }
 
   @override
-  void dispose() {
+  void onClose() {
     IsolateNameServer.removePortNameMapping('downloader_send_port');
-    super.dispose();
+    _port.close();
+    super.onClose();
   }
-
   @pragma('vm:entry-point')
   static void downloadCallback(
       String id, DownloadTaskStatus status, int progress) {
@@ -46,6 +46,6 @@ class ClassActivityDetailController extends GetxController {
     } else if (status == DownloadTaskStatus.failed) {
       print('Download failed');
     }
-    send?.send([id, status, progress]);
+    send!.send([id, status, progress]);
   }
 }

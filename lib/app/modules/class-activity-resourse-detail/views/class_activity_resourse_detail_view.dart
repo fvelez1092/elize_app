@@ -1,3 +1,4 @@
+// ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
 import 'package:elize_app/app/data/helper.dart';
 import 'package:elize_app/app/modules/class-activities/widgets/app_bar_widget.dart';
