@@ -4,6 +4,7 @@ import 'package:elize_app/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
 
 const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = '192.168.43.153:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -11,6 +12,8 @@ const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula-virtual';
 const String activitieUrl = '/aula-virtual/mostrar-actividades';
 const String resourseUrl = '/aula-virtual/mostrar-recursos';
+const String partialUrl = '/calificaciones/ver-parciales';
+const String noteUrl = '/calificaciones/ver-notas';
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,

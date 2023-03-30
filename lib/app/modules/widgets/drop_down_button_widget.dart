@@ -1,0 +1,96 @@
+import 'package:elize_app/app/data/models/partial_response_model.dart';
+import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class DropDownButtonWidget extends StatelessWidget {
+  DropDownButtonWidget(
+      {super.key, required this.list, required this.itemSelected});
+
+  final List<dynamic> list;
+  String itemSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return DropdownButtonFormField(
+      decoration: const InputDecoration(
+        // no border with radius
+        border: OutlineInputBorder(
+          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.all(
+            Radius.circular(10),
+          ),
+        ),
+        iconColor: Colors.red,
+        contentPadding: EdgeInsets.all(10),
+        // background color
+        filled: true,
+        // border radius
+      ),
+      borderRadius: BorderRadius.circular(10),
+      isExpanded: true,
+
+      alignment: Alignment.center,
+      iconEnabledColor: Get.theme.colorScheme.primary,
+      style: TextStyle(
+        color: Get.theme.colorScheme.primary,
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        // overflow: TextOverflow.ellipsis,
+      ),
+      selectedItemBuilder: (context) {
+        return list
+            .map((e) => Text(
+                  e is Map ? e['name'] : e.alias,
+
+                  // overflow: TextOverflow.visible,
+                  style: TextStyle(
+                      color: Get.theme.colorScheme.primary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      overflow: TextOverflow.fade
+
+                      // justificar texto
+                      ),
+                  maxLines: 2,
+                  softWrap: false,
+
+                  // textAlign: TextAlign.center,
+                ))
+            .toList();
+      },
+      // itemHeight: 10,
+      menuMaxHeight: 300,
+
+      value: itemSelected,
+      items: list
+          .map((e) => DropdownMenuItem(
+                value: e is Map ? e['id'] : e.id.toString(),
+                enabled: e is Map
+                    ? true
+                    : e.id < 0
+                        ? false
+                        : true,
+                // alignment: Alignment.center,
+                child: Text(
+                  e is Map ? e['name'] : e.alias,
+                  overflow: TextOverflow.visible,
+                  style: TextStyle(
+                    color: e is Partial && e.id < 0
+                        ? Get.theme.colorScheme.primary
+                        : ColorsApp.textAppBarSection,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  maxLines: 2,
+                  softWrap: true,
+                ),
+              ))
+          .toList(),
+      onChanged: (value) {
+        itemSelected = value.toString();
+      },
+    );
+  }
+}

@@ -1,0 +1,13 @@
+import 'package:elize_app/app/data/providers/partial_provider.dart';
+import 'package:get/get.dart';
+
+import '../controllers/qualification_controller.dart';
+
+class QualificationBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<QualificationController>(
+      () => QualificationController(pp: Get.put(PartialProvider())),
+    );
+  }
+}

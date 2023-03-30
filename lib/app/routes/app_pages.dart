@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 
 import 'package:elize_app/app/data/models/activitie_response_model.dart';
-import 'package:elize_app/app/data/models/resource_response_model.dart';
 import 'package:elize_app/app/data/models/class_room_response_model.dart';
 import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize_app/app/data/models/modules_response_model.dart';
+import 'package:elize_app/app/data/models/resource_response_model.dart';
 import 'package:elize_app/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize_app/app/modules/acces-tipes/views/acces_tipes_view.dart';
 import 'package:elize_app/app/modules/add-files/bindings/add_files_binding.dart';
@@ -29,6 +29,8 @@ import 'package:elize_app/app/modules/institutions/bindings/institutions_binding
 import 'package:elize_app/app/modules/institutions/views/institutions_view.dart';
 import 'package:elize_app/app/modules/login/bindings/login_binding.dart';
 import 'package:elize_app/app/modules/login/views/login_view.dart';
+import 'package:elize_app/app/modules/qualification/bindings/qualification_binding.dart';
+import 'package:elize_app/app/modules/qualification/views/qualification_view.dart';
 import 'package:elize_app/app/modules/representatives/bindings/representatives_binding.dart';
 import 'package:elize_app/app/modules/representatives/views/representatives_view.dart';
 import 'package:elize_app/app/modules/reset_password/bindings/reset_password_binding.dart';
@@ -130,6 +132,11 @@ class AppPages {
       page: () => const ClassActivityResourseDetailView(),
       arguments: Resource,
       binding: ClassActivityResourseDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.qualification,
+      page: () => QualificationView(),
+      binding: QualificationBinding(),
     ),
   ];
 }

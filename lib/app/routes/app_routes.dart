@@ -20,6 +20,7 @@ abstract class Routes {
   static const confirmPassword = _Paths.confirmPassword;
   static const addFiles = _Paths.addFiles;
   static const classActivityResourceDetail = _Paths.classActivityResourceDetail;
+  static const qualification = _Paths.qualification;
 }
 
 abstract class _Paths {
@@ -39,4 +40,5 @@ abstract class _Paths {
   static const confirmPassword = '/confirm-password';
   static const addFiles = '/add-files';
   static const classActivityResourceDetail = '/class-activity-resourse-detail';
+  static const qualification = '/qualification';
 }
