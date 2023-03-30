@@ -3,9 +3,10 @@ import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
 import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 import 'package:get/get.dart';
-import 'package:flutter_html/flutter_html.dart';
+// import 'package:flutter_html/flutter_html.dart';
 
 import '../controllers/comunication_detail_controller.dart';
 
@@ -107,7 +108,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   //   ),
                   // ),
                   // print html
-                  Html(data: controller.comunication.detalle),
+                  // Html(data: controller.comunication.detalle),
+                  HtmlWidget(controller.comunication.detalle)
                 ],
               ),
             ]),
