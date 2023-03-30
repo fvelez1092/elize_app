@@ -1,7 +1,9 @@
 import 'package:elize_app/app/data/global_memory.dart';
 import 'package:elize_app/app/data/providers/modules_provider.dart';
+import 'package:elize_app/app/services/local_notification.dart';
 import 'package:elize_app/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import 'package:get/get.dart';
@@ -10,6 +12,17 @@ import 'package:get_storage/get_storage.dart';
 import 'app/routes/app_pages.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initNotifications();
+
+  // Plugin must be initialized before using
+  await FlutterDownloader.initialize(
+      // debug:
+      //     true, // optional: set to false to disable printing logs to console (default: true)
+      // ignoreSsl:
+      //     true // option: set to false to disable working with http links (default: false)
+      );
   await GetStorage.init();
   Get.put(GlobalMemory());
   Get.put(ModulesProvider());
