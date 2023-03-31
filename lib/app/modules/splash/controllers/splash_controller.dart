@@ -7,6 +7,7 @@ class SplashController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
+
     // GlobalMemory.to.box.erase();
     await fechData();
   }
@@ -14,6 +15,8 @@ class SplashController extends GetxController {
   Future<void> fechData() async {
     // await 3 seconds
     // await 3.delay();
+    // clear representantes
+    // GlobalMemory.to.box.erase();
     final institutions = GlobalMemory.to.haveInstitutions()
         ? GlobalMemory.to.instituciones
         : null;
@@ -26,9 +29,13 @@ class SplashController extends GetxController {
           var idRepresentative = GlobalMemory.to.haveIdRepresentative();
           GlobalMemory.to.tipoAccesoSelected = 0;
           if (idRepresentative != null) {
-            var modules = GlobalMemory.to.haveModulesFromRepresentative(
-                idPerosnaEstudiante: idRepresentative);
-            Get.offAndToNamed(Routes.dashboard, arguments: modules);
+            try {
+              var modules = GlobalMemory.to.haveModulesFromRepresentative(
+                  idPerosnaEstudiante: idRepresentative);
+              Get.offAndToNamed(Routes.dashboard, arguments: modules);
+            } catch (e) {
+              Get.offAndToNamed(Routes.representatives);
+            }
           } else {
             Get.offAndToNamed(Routes.representatives);
           }

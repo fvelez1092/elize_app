@@ -5,10 +5,14 @@ import 'package:get/get.dart';
 
 class DropDownButtonWidget extends StatelessWidget {
   DropDownButtonWidget(
-      {super.key, required this.list, required this.itemSelected});
+      {super.key,
+      required this.list,
+      required this.itemSelected,
+      this.onChanged});
 
   final List<dynamic> list;
   String itemSelected;
+  final Function? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +94,9 @@ class DropDownButtonWidget extends StatelessWidget {
           .toList(),
       onChanged: (value) {
         itemSelected = value.toString();
+        if (onChanged != null) {
+          onChanged!(value);
+        }
       },
     );
   }
