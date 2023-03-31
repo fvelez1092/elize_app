@@ -31,6 +31,7 @@ dependencies:
   crypto: ^3.0.2
   cupertino_icons: ^1.0.2
   file_picker: ^5.2.6
+  fl_chart: ^0.36.2
   flutter:
     sdk: flutter
   flutter_downloader: ^1.10.2

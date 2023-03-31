@@ -1,6 +1,7 @@
 import 'package:elize_app/app/data/providers/activitie_provider.dart';
 import 'package:elize_app/app/data/providers/class_room_provider.dart';
 import 'package:elize_app/app/data/providers/comunication_provider.dart';
+import 'package:elize_app/app/data/providers/note_provider.dart';
 import 'package:elize_app/app/data/providers/partial_provider.dart';
 import 'package:elize_app/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize_app/app/modules/home/controllers/home_controller.dart';
@@ -24,8 +25,8 @@ class DashboardBinding extends Bindings {
       () => RoomClassController(cp: Get.put(ClassRoomProvider())),
     );
 
-    Get.lazyPut<QualificationController>(
-        () => QualificationController(pp: Get.put(PartialProvider())));
+    Get.lazyPut<QualificationController>(() => QualificationController(
+        pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
     Get.lazyPut<ComunicationsController>(
       () => ComunicationsController(cp: Get.put(ComunicationProvider())),

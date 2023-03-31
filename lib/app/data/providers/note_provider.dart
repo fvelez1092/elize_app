@@ -1,0 +1,42 @@
+import 'package:elize_app/app/data/models/note_response_model.dart';
+import 'package:get/get.dart';
+
+
+import 'package:elize_app/app/data/helper.dart';
+
+class NoteProvider extends GetConnect {
+  @override
+  void onInit() {
+    httpClient.defaultDecoder = (map) {
+        // si contiene la clave emisor
+        // if (map['datos'].containsKey("emisor")) {
+        //   return DetalleComunicacion.fromJson(map['datos']);
+        // }
+        return NoteResponseModel.fromJson(map);
+
+      // return User.fromJson(map);
+    };
+    httpClient.baseUrl = apiUrl + noteUrl;
+  }
+
+  Future<NoteResponseModel> getNotes(
+      {required int idPediodo,
+      required int idPersonaEstudiante,
+      required int idmatricula,
+      required String idparcial,
+      required int idmodalidadDetalle,
+      required String token}) async {
+    ////print(body);
+    final response = await get(
+      '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula&idparcial=$idparcial&idmodalidad_detalle=$idmodalidadDetalle',
+
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+}
