@@ -78,6 +78,7 @@ class ComunicationsController extends GetxController {
         comunications.addAll(response.datos);
       } else {
         isLoading.value = false;
+        refreshController.refreshCompleted();
         return refreshController.loadNoData();
       }
     } catch (e) {

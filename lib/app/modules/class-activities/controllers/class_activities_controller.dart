@@ -86,6 +86,7 @@ class ClassActivitiesController extends GetxController {
               .toList();
         } else {
           isLoading.value = false;
+          refreshController.refreshCompleted();
           return refreshController.loadNoData();
         }
       }
@@ -121,6 +122,7 @@ class ClassActivitiesController extends GetxController {
       if (response.ok) {
         if (response.datos.isEmpty) {
           isLoadingR.value = false;
+          refreshControllerR.refreshCompleted();
           return refreshControllerR.loadNoData();
         }
 

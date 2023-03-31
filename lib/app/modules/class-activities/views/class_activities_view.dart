@@ -123,26 +123,32 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
 
   Column columActivities(DateTime now,
       {required List<Activitie> list, required bool isFinished}) {
-    return Column(children: [
-      for (var item in list)
-        CardActivityWidget(
-            title: item.detalle.parametroCalificacion,
-            description: item.detalle.nombre,
-            period: item.detalle.parcial,
-            date:
-                DateFormat('dd/MM/yyyy').format(item.fechaEntrega.fechaEntrega),
-            time: isFinished
-                ? "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inDays} dias"
-                : "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inDays} dias",
-            color: item.detalle.color,
-            archivos: item.detalle.archivos,
-            onTap: () {
-              Get.toNamed(
-                Routes.classActivityDetail,
-                arguments: item,
-              );
-            }),
-    ]);
+    return Column(
+        children: list.map((item) {
+      final isToday = now.day == item.fechaEntrega.fechaEntrega.day &&
+          now.month == item.fechaEntrega.fechaEntrega.month &&
+          now.year == item.fechaEntrega.fechaEntrega.year;
+      return CardActivityWidget(
+          title: item.detalle.parametroCalificacion,
+          description: item.detalle.nombre,
+          period: item.detalle.parcial,
+          date: DateFormat('dd/MM/yyyy').format(item.fechaEntrega.fechaEntrega),
+          time: isFinished
+              ? isToday
+                  ? "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inHours} horas"
+                  : "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inDays} dias"
+              : isToday
+                  ? "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inHours} horas"
+                  : "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inDays} dias",
+          color: item.detalle.color,
+          archivos: item.detalle.archivos,
+          onTap: () {
+            Get.toNamed(
+              Routes.classActivityDetail,
+              arguments: item,
+            );
+          });
+    }).toList());
   }
 
   Row _rowAtivityMode() {
