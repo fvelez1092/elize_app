@@ -1,7 +1,7 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/data/providers/user_provider.dart';
-import 'package:elize_app/app/modules/widgets/alerts.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class ConfirmPasswordController extends GetxController {

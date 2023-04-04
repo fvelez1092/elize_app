@@ -1,7 +1,7 @@
-import 'package:elize_app/app/data/models/resource_response_model.dart';
+import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:get/get.dart';
 
-import 'package:elize_app/app/data/helper.dart';
+import 'package:elize/app/data/helper.dart';
 
 class ResourseProvider extends GetConnect {
   @override

@@ -1,11 +1,11 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize_app/app/modules/utils/modules.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
-import 'package:elize_app/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/utils/modules.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

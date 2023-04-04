@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
   @override

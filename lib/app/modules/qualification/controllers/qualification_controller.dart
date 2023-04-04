@@ -1,8 +1,8 @@
-import 'package:elize_app/app/data/models/note_response_model.dart';
-import 'package:elize_app/app/data/models/partial_response_model.dart';
-import 'package:elize_app/app/data/providers/note_provider.dart';
-import 'package:elize_app/app/data/providers/partial_provider.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
+import 'package:elize/app/data/models/note_response_model.dart';
+import 'package:elize/app/data/models/partial_response_model.dart';
+import 'package:elize/app/data/providers/note_provider.dart';
+import 'package:elize/app/data/providers/partial_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';

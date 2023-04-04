@@ -1,5 +1,5 @@
-import 'package:elize_app/app/data/providers/user_provider.dart';
-import 'package:elize_app/app/modules/widgets/alerts.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

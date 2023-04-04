@@ -1,16 +1,18 @@
-import 'package:elize_app/app/data/providers/activitie_provider.dart';
-import 'package:elize_app/app/data/providers/class_room_provider.dart';
-import 'package:elize_app/app/data/providers/comunication_provider.dart';
-import 'package:elize_app/app/data/providers/note_provider.dart';
-import 'package:elize_app/app/data/providers/partial_provider.dart';
-import 'package:elize_app/app/modules/comunications/controllers/comunications_controller.dart';
-import 'package:elize_app/app/modules/home/controllers/home_controller.dart';
-import 'package:elize_app/app/modules/qualification/controllers/qualification_controller.dart';
-import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
+import 'package:elize/app/data/providers/activitie_pending_provider.dart';
+import 'package:elize/app/data/providers/activitie_provider.dart';
+import 'package:elize/app/data/providers/class_room_provider.dart';
+import 'package:elize/app/data/providers/comunication_provider.dart';
+import 'package:elize/app/data/providers/note_provider.dart';
+import 'package:elize/app/data/providers/partial_provider.dart';
+import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
+import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
+import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:get/get.dart';
 
 import '../controllers/dashboard_controller.dart';
-import 'package:elize_app/app/data/providers/modules_provider.dart';
+import 'package:elize/app/data/providers/modules_provider.dart';
 
 class DashboardBinding extends Bindings {
   @override
@@ -20,6 +22,7 @@ class DashboardBinding extends Bindings {
     );
     Get.put<HomeController>(HomeController(
       modulesProvider: Get.find<ModulesProvider>(),
+      app: Get.put(ActivitiePendingProvider()),
     ));
     Get.lazyPut<RoomClassController>(
       () => RoomClassController(cp: Get.put(ClassRoomProvider())),
@@ -31,6 +34,8 @@ class DashboardBinding extends Bindings {
     Get.lazyPut<ComunicationsController>(
       () => ComunicationsController(cp: Get.put(ComunicationProvider())),
     );
+
+    Get.lazyPut<CalendarController>(() => CalendarController());
 
     Get.lazyPut<ActivitieProvider>(
       () => ActivitieProvider(),

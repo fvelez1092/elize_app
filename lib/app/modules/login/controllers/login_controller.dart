@@ -1,9 +1,9 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/data/models/login_response_model.dart';
-import 'package:elize_app/app/data/providers/modules_provider.dart';
-import 'package:elize_app/app/data/providers/user_provider.dart';
-import 'package:elize_app/app/modules/widgets/alerts.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/login_response_model.dart';
+import 'package:elize/app/data/providers/modules_provider.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

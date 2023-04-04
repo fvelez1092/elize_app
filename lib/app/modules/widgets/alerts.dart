@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:elize_app/app/modules/widgets/my_button_widget.dart';
+import 'package:elize/app/modules/widgets/my_button_widget.dart';
 
 void showModal(String title, String message) {
   Get.dialog(
@@ -38,7 +38,7 @@ void showSnackBar(String title, String message, {String type = "error"}) {
     backgroundColor: Colors.white,
     borderRadius: 10,
     margin: const EdgeInsets.all(10),
-    borderColor: type == "error"?Colors.red : Get.theme.colorScheme.primary,
+    borderColor: type == "error" ? Colors.red : Get.theme.colorScheme.primary,
     borderWidth: 2,
     // textStyle: TextStyle(color: Colors.white),
     icon: const Icon(

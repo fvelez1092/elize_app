@@ -1,4 +1,4 @@
-package com.example.elize_app
+package com.example.elize
 
 import io.flutter.embedding.android.FlutterActivity
 

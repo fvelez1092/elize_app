@@ -1,12 +1,12 @@
-import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
-import 'package:elize_app/app/modules/comunications/controllers/comunications_controller.dart';
-import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
+import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 
-import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
-import 'package:elize_app/app/modules/home/widgets/comunication_dont_see_widget.dart';
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/modules/home/widgets/comunication_dont_see_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:get/get.dart';
 
 class ComunicationsWidget extends StatelessWidget {

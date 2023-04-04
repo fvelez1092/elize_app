@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
-import 'package:elize_app/app/data/providers/comunication_provider.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/providers/comunication_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

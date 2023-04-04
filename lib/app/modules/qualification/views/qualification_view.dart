@@ -1,13 +1,13 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/modules/qualification/widgets/graphic_widget.dart';
-import 'package:elize_app/app/modules/qualification/widgets/table_stiky_widget.dart';
-import 'package:elize_app/app/modules/widgets/body_widget.dart';
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
-import 'package:elize_app/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize_app/app/modules/widgets/drop_down_button_widget.dart';
-import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
-import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/qualification/widgets/graphic_widget.dart';
+import 'package:elize/app/modules/qualification/widgets/table_stiky_widget.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:elize/app/modules/widgets/drop_down_button_widget.dart';
+import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/modules/widgets/refresh_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -100,7 +100,7 @@ class QualificationView extends GetView<QualificationController> {
           child: controller.isLoadingN.value &&
                   controller.idPartialSelected.value != "-1"
               ? const Center(child: CircularProgressIndicator())
-              : controller.notes == null &&
+              : controller.notes == null ||
                       controller.notes!.clases.detallado.cabecera.isEmpty
                   ? const Center(
                       child: DontDataWidget(),

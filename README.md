@@ -1,4 +1,4 @@
-# elize_app
+# elize
 
 A new Flutter project.
 

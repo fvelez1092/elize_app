@@ -1,18 +1,17 @@
-import 'package:elize_app/app/data/models/partial_response_model.dart';
+import 'package:elize/app/data/models/partial_response_model.dart';
 import 'package:get/get.dart';
 
-
-import 'package:elize_app/app/data/helper.dart';
+import 'package:elize/app/data/helper.dart';
 
 class PartialProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-        // si contiene la clave emisor
-        // if (map['datos'].containsKey("emisor")) {
-        //   return DetalleComunicacion.fromJson(map['datos']);
-        // }
-        return PartialResponseModel.fromJson(map);
+      // si contiene la clave emisor
+      // if (map['datos'].containsKey("emisor")) {
+      //   return DetalleComunicacion.fromJson(map['datos']);
+      // }
+      return PartialResponseModel.fromJson(map);
 
       // return User.fromJson(map);
     };

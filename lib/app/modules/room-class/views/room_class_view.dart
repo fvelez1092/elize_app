@@ -1,13 +1,13 @@
-import 'package:elize_app/app/modules/widgets/body_widget.dart';
-import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/modules/room-class/widgets/subject_card_widget.dart';
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
-import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/room-class/widgets/subject_card_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import '../controllers/room_class_controller.dart';
 
 class RoomClassView extends GetView<RoomClassController> {

@@ -1,7 +1,7 @@
 import 'dart:isolate';
 import 'dart:ui';
 
-import 'package:elize_app/app/data/models/activitie_response_model.dart';
+import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
 
@@ -37,6 +37,7 @@ class ClassActivityDetailController extends GetxController {
     _port.close();
     super.onClose();
   }
+
   @pragma('vm:entry-point')
   static void downloadCallback(
       String id, DownloadTaskStatus status, int progress) {

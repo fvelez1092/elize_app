@@ -1,7 +1,7 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/data/providers/modules_provider.dart';
-import 'package:elize_app/app/services/local_notification.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/providers/modules_provider.dart';
+import 'package:elize/app/services/local_notification.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';

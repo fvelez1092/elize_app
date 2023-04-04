@@ -1,8 +1,8 @@
 import 'package:crypto/crypto.dart';
 import 'package:get/get.dart';
 
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/data/models/login_response_model.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/login_response_model.dart';
 
 class UserProvider extends GetConnect {
   @override
@@ -50,7 +50,8 @@ class UserProvider extends GetConnect {
       'idpersona': idpersona,
       'contrasena_actual': sha256.convert(oldPassword.codeUnits).toString(),
       'nueva_contrasena': sha256.convert(newPassword.codeUnits).toString(),
-      'repita_contrasena': sha256.convert(repitaContrasena.codeUnits).toString(),
+      'repita_contrasena':
+          sha256.convert(repitaContrasena.codeUnits).toString(),
       'idinstitucion': idinstitucion,
     };
     ////print(body);

@@ -1,7 +1,7 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/data/models/modules_response_model.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -12,8 +12,6 @@ class DashboardController extends GetxController {
   late ModulesResponse modules;
   late List<Representado> representativesActives;
   late Representado representativeSelected;
-
-
 
   @override
   void onInit() {
@@ -36,8 +34,7 @@ class DashboardController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: representativesActives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:
-           representativesActives[index].idpersonaEstudiante,
+        idpersonaEstudiante: representativesActives[index].idpersonaEstudiante,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",
@@ -51,9 +48,8 @@ class DashboardController extends GetxController {
     }
   }
 
-  Future<void> refreshData()async{
+  Future<void> refreshData() async {
     // find controllers
-    
   }
 
   void logOut() {

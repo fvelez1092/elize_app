@@ -1,5 +1,5 @@
-import 'package:elize_app/app/data/models/partial_response_model.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/models/partial_response_model.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

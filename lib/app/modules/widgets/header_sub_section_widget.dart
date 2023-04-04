@@ -1,5 +1,5 @@
-import 'package:elize_app/app/modules/class-activities/widgets/app_bar_widget.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

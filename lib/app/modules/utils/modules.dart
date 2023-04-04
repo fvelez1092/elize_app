@@ -1,7 +1,8 @@
-import 'package:elize_app/app/modules/comunications/views/comunications_view.dart';
-import 'package:elize_app/app/modules/home/views/home_view.dart';
-import 'package:elize_app/app/modules/qualification/views/qualification_view.dart';
-import 'package:elize_app/app/modules/room-class/views/room_class_view.dart';
+import 'package:elize/app/modules/calendar/views/calendar_view.dart';
+import 'package:elize/app/modules/comunications/views/comunications_view.dart';
+import 'package:elize/app/modules/home/views/home_view.dart';
+import 'package:elize/app/modules/qualification/views/qualification_view.dart';
+import 'package:elize/app/modules/room-class/views/room_class_view.dart';
 import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModules = {
@@ -10,7 +11,7 @@ final Map<String, Widget> myModules = {
   "list_alt": const QualificationView(),
   "local_post_office": const ComunicationsView(),
   "account_balance_wallet": const Text('account_balance_wallet'),
-  "calendar_today": const Text('calendar_today'),
+  "calendar_today": CalendarView()
 };
 
 final Map<String, String> modulesString = {

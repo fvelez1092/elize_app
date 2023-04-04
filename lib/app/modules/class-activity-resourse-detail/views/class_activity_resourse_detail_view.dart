@@ -1,10 +1,10 @@
 // ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/modules/class-activities/widgets/app_bar_widget.dart';
-import 'package:elize_app/app/modules/widgets/alerts.dart';
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';

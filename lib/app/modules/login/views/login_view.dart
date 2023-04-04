@@ -1,10 +1,10 @@
-import 'package:elize_app/app/modules/login/widgets/card_form.dart';
+import 'package:elize/app/modules/login/widgets/card_form.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 
-import 'package:elize_app/app/modules/login/controllers/login_controller.dart';
+import 'package:elize/app/modules/login/controllers/login_controller.dart';
 
 class LoginView extends GetView<LoginController> {
   const LoginView({Key? key}) : super(key: key);

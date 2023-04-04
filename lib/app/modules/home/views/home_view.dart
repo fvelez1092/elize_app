@@ -1,12 +1,12 @@
-import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
-import 'package:elize_app/app/modules/widgets/body_widget.dart';
-import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
+import 'package:elize/app/modules/home/widgets/comunications_widget.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/modules/home/widgets/my_info_widget.dart';
-import 'package:elize_app/app/modules/home/widgets/activities_widget.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/home/widgets/my_info_widget.dart';
+import 'package:elize/app/modules/home/widgets/activities_widget.dart';
 
 import '../controllers/home_controller.dart';
 
@@ -37,6 +37,15 @@ class HomeView extends GetView<HomeController> {
           const SizedBox(
             height: 20,
           ),
+          Obx(
+            () => ActivitiesWidget(
+              datos: controller.datos,
+              loading: controller.loadingActivities.value,
+            ),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
           ComunicationsWidget(
             title: "Comunicaciones no leidas",
             all: false,
@@ -44,7 +53,6 @@ class HomeView extends GetView<HomeController> {
           const SizedBox(
             height: 20,
           ),
-          ActivitiesWidget(),
         ],
       ),
     );

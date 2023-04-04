@@ -1,6 +1,6 @@
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
-import 'package:elize_app/app/modules/widgets/modal_botton.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

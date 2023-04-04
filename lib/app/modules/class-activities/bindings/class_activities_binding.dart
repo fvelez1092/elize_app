@@ -1,4 +1,4 @@
-import 'package:elize_app/app/data/providers/resource_provider.dart';
+import 'package:elize/app/data/providers/resource_provider.dart';
 import 'package:get/get.dart';
 
 import '../controllers/class_activities_controller.dart';

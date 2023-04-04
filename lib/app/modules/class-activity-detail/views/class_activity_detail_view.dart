@@ -1,10 +1,10 @@
-import 'package:elize_app/app/data/helper.dart';
-import 'package:elize_app/app/modules/widgets/alerts.dart';
-import 'package:elize_app/app/modules/widgets/body_widget.dart';
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
-import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';

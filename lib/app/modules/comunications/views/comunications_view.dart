@@ -1,8 +1,8 @@
-import 'package:elize_app/app/data/global_memory.dart';
-import 'package:elize_app/app/modules/home/widgets/comunications_widget.dart';
-import 'package:elize_app/app/modules/widgets/body_widget.dart';
-import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
-import 'package:elize_app/app/modules/widgets/search_widget.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/home/widgets/comunications_widget.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/refresh_widget.dart';
+import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

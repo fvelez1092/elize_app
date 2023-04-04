@@ -1,8 +1,8 @@
-import 'package:elize_app/app/data/models/login_response_model.dart';
-import 'package:elize_app/app/data/models/modules_response_model.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
+import 'package:elize/app/data/models/login_response_model.dart';
+import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
-import 'package:elize_app/app/data/models/user_model.dart';
+import 'package:elize/app/data/models/user_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 class GlobalMemory {

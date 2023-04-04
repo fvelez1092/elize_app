@@ -1,6 +1,6 @@
-import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

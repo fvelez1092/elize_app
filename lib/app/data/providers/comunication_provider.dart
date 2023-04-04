@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 
-import 'package:elize_app/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
 
-import 'package:elize_app/app/data/helper.dart';
+import 'package:elize/app/data/helper.dart';
 
 class ComunicationProvider extends GetConnect {
   @override

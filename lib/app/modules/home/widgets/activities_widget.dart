@@ -1,46 +1,15 @@
-import 'package:elize_app/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/data/models/activitie_pending_response_model.dart';
+import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:flutter/material.dart';
 
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:get/get.dart';
 
 class ActivitiesWidget extends StatelessWidget {
-  ActivitiesWidget({super.key});
-
-  final List<Map<String, String>> activities = [
-    {
-      "title": "Actividad 1",
-      "description": "Descripción de la actividad 1",
-    },
-    {
-      "title": "Actividad 2",
-      "description": "Descripción de la actividad 2",
-    },
-    {
-      "title": "Actividad 3",
-      "description": "Descripción de la actividad 3",
-    },
-    {
-      "title": "Actividad 4",
-      "description": "Descripción de la actividad 4",
-    },
-    {
-      "title": "Actividad 5",
-      "description": "Descripción de la actividad 5",
-    },
-    {
-      "title": "Actividad 6",
-      "description": "Descripción de la actividad 6",
-    },
-    {
-      "title": "Actividad 7",
-      "description": "Descripción de la actividad 7",
-    },
-    {
-      "title": "Actividad 8",
-      "description": "Descripción de la actividad 8",
-    },
-  ];
+  const ActivitiesWidget(
+      {super.key, required this.datos, required this.loading});
+  final List<ActivitiesPending> datos;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
@@ -53,48 +22,53 @@ class ActivitiesWidget extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-        Text(
-          "Actividades pendientes para el día de hoy",
-          style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Get.theme.colorScheme.onPrimary),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Stack(
-          children: [
-            Positioned(
-              top: 0,
-              bottom: 0,
-              left: 20,
-              // right: 0,
-              child: VerticalDivider(
-                color: Get.theme.colorScheme.onSurface,
-                width: 1,
-                // thickness: 10,
-                endIndent: 25,
-                indent: 25,
+        // Text(
+        //   "Actividades pendientes para el día de hoy",
+        //   style: TextStyle(
+        //       fontSize: 14,
+        //       fontWeight: FontWeight.w700,
+        //       color: Get.theme.colorScheme.onPrimary),
+        // ),
+        // const SizedBox(
+        //   height: 10,
+        // ),
+        loading
+            ? const Center(
+                child: CircularProgressIndicator(),
+              )
+            : Stack(
+                children: [
+                  Positioned(
+                    top: 0,
+                    // bottom depending on the height of the container
+                    bottom: 20,
+                    left: 20,
+                    // right: 0,
+                    child: VerticalDivider(
+                      color: Get.theme.colorScheme.onSurface,
+                      width: 1,
+                      // thickness: 10,
+                      endIndent: 25,
+                      indent: 25,
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      activitiesCount(datos.length.toString()),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      ...listActivities()
+                    ],
+                  ),
+                ],
               ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                activitiesCount("7"),
-                const SizedBox(
-                  height: 10,
-                ),
-                ...listActivities()
-              ],
-            ),
-          ],
-        ),
       ],
     );
   }
 
-  List<Widget> listActivities() => activities
+  List<Widget> listActivities() => datos
       .map(
         (activity) => Container(
           // color: Colors.transparent,
@@ -131,7 +105,7 @@ class ActivitiesWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            activity["title"]!,
+                            activity.parametroCalificacion,
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
@@ -141,7 +115,8 @@ class ActivitiesWidget extends StatelessWidget {
                             height: 5,
                           ),
                           Text(
-                            activity["description"]!,
+                            activity.nombre,
+                            // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

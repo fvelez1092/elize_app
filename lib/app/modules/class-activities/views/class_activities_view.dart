@@ -1,15 +1,15 @@
-import 'package:elize_app/app/data/models/activitie_response_model.dart';
-import 'package:elize_app/app/data/models/resource_response_model.dart';
-import 'package:elize_app/app/modules/class-activities/widgets/card_activity_widget.dart';
-import 'package:elize_app/app/modules/class-activities/widgets/card_resurce_widget.dart';
-import 'package:elize_app/app/modules/room-class/controllers/room_class_controller.dart';
-import 'package:elize_app/app/modules/widgets/body_widget.dart';
-import 'package:elize_app/app/modules/widgets/container_section_widget.dart';
-import 'package:elize_app/app/modules/widgets/header_sub_section_widget.dart';
-import 'package:elize_app/app/modules/widgets/refresh_widget.dart';
-import 'package:elize_app/app/modules/widgets/search_widget.dart';
-import 'package:elize_app/app/routes/app_pages.dart';
-import 'package:elize_app/app/themes/light_theme.dart';
+import 'package:elize/app/data/models/activitie_response_model.dart';
+import 'package:elize/app/data/models/resource_response_model.dart';
+import 'package:elize/app/modules/class-activities/widgets/card_activity_widget.dart';
+import 'package:elize/app/modules/class-activities/widgets/card_resurce_widget.dart';
+import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
+import 'package:elize/app/modules/widgets/refresh_widget.dart';
+import 'package:elize/app/modules/widgets/search_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';

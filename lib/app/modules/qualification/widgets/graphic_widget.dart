@@ -1,4 +1,4 @@
-import 'package:elize_app/app/data/models/note_response_model.dart';
+import 'package:elize/app/data/models/note_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -11,7 +11,7 @@ class GraphicWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     // graphic bar
     return Transform.rotate(
-      angle: 1.5708,
+      angle: 90 * 3.1415927 / 180,
       child: BarChart(
         BarChartData(
           maxY: 10,
@@ -19,20 +19,24 @@ class GraphicWidget extends StatelessWidget {
           alignment: BarChartAlignment.spaceAround,
           // backgroundColor: Colors.red,
           titlesData: FlTitlesData(
+            rightTitles: SideTitles(showTitles: true, rotateAngle: -90),
             bottomTitles: SideTitles(
               showTitles: true,
               // textStyle: TextStyle(color: Colors.black),
               margin: 10,
               getTitles: (double value) {
-                return data.alias[value.toInt()];
+                // return data.alias[value.toInt()] but length is > 4 then return data.alias[value.toInt()].substring(0, 4);
+                return data.alias[value.toInt()].length > 4
+                    ? ".${data.alias[value.toInt()].substring(0, 4)}"
+                    : data.alias[value.toInt()];
               },
-              rotateAngle: -160,
+              rotateAngle: -90,
               textDirection: TextDirection.rtl,
             ),
             leftTitles: SideTitles(
-              showTitles: true,
+              showTitles: false,
               // textStyle: TextStyle(color: Colors.black),
-              margin: 10,
+              // margin: 10,
             ),
           ),
         ),

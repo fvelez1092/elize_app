@@ -1,5 +1,5 @@
-import 'package:elize_app/app/modules/widgets/input_form_field_1.dart';
-import 'package:elize_app/app/modules/widgets/my_button_widget.dart';
+import 'package:elize/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';

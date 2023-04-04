@@ -1,4 +1,4 @@
-import 'package:elize_app/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:get/get.dart';
 
 const double heightAppBar = 70;

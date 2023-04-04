@@ -21,6 +21,7 @@ abstract class Routes {
   static const addFiles = _Paths.addFiles;
   static const classActivityResourceDetail = _Paths.classActivityResourceDetail;
   static const qualification = _Paths.qualification;
+  static const CALENDAR = _Paths.CALENDAR;
 }
 
 abstract class _Paths {
@@ -41,4 +42,5 @@ abstract class _Paths {
   static const addFiles = '/add-files';
   static const classActivityResourceDetail = '/class-activity-resourse-detail';
   static const qualification = '/qualification';
+  static const CALENDAR = '/calendar';
 }

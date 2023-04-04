@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:elize_app/app/data/models/activitie_response_model.dart';
-import 'package:elize_app/app/data/models/resource_response_model.dart';
-import 'package:elize_app/app/data/providers/resource_provider.dart';
-import 'package:elize_app/app/modules/utils/my_const.dart';
+import 'package:elize/app/data/models/activitie_response_model.dart';
+import 'package:elize/app/data/models/resource_response_model.dart';
+import 'package:elize/app/data/providers/resource_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
-import 'package:elize_app/app/data/providers/activitie_provider.dart';
-import 'package:elize_app/app/data/models/class_room_response_model.dart';
+import 'package:elize/app/data/providers/activitie_provider.dart';
+import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ClassActivitiesController extends GetxController {
