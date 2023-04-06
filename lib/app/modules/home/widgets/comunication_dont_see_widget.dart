@@ -24,9 +24,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: comunication.visto
-            ? Get.theme.colorScheme.surface
-            : Get.theme.colorScheme.onBackground,
+        color: Get.theme.colorScheme.onBackground,
         // color: Get.theme.colorScheme.onBackground,
         // border onley left
       ),
