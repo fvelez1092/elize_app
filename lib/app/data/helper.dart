@@ -1,4 +1,4 @@
-  import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
@@ -11,10 +11,12 @@ const String userUrl = '/usuarios';
 const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula-virtual';
 const String activitieUrl = '/aula-virtual/mostrar-actividades';
-const String activitiePendingUrl = '/aula-virtual/mostrar-actividades-pendientes';
+const String activitiePendingUrl =
+    '/aula-virtual/mostrar-actividades-pendientes';
 const String resourseUrl = '/aula-virtual/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
+const String calendarUrl = '/calendario/ver-eventos';
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,

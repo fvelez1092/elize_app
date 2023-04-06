@@ -73,6 +73,7 @@ class LoginController extends GetxController {
       }
     } catch (e) {
       isLoading.value = false;
+      showSnackBar("Error", "Error al iniciar sesión");
     }
   }
 

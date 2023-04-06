@@ -39,7 +39,7 @@ class HomeView extends GetView<HomeController> {
           ),
           Obx(
             () => ActivitiesWidget(
-              datos: controller.datos,
+              activities: controller.datos,
               loading: controller.loadingActivities.value,
             ),
           ),

@@ -6,7 +6,7 @@ class CalendarBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<CalendarController>(
-      () => CalendarController(),
+      () => CalendarController(cp: Get.find()),
     );
   }
 }

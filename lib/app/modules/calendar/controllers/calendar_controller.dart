@@ -1,20 +1,43 @@
+import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/data/providers/calendar_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class CalendarController extends GetxController {
-  //TODO: Implement CalendarController
+  // refres controlller
+  final refreshController = RefreshController(initialRefresh: false);
+  final isLoading = false.obs;
+  CalendarProvider cp;
+  List<Event> events = [];
 
-  final count = 0.obs;
+  CalendarController({required this.cp});
+
   @override
   void onInit() {
     super.onInit();
+    fetchEvents();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
+  Future<void> fetchEvents() async {
+    try {
+      isLoading.value = true;
+      var response = await cp.getEvents(
+          idPediodo: dashboardController.representativeSelected.idperiodo,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected.idpersonaEstudiante,
+          token: dashboardController.modules.token);
+      if (response.ok == true) {
+        events = response.datos;
+      }
+      // events = [];
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
+    isLoading.value = false;
+    refreshController.refreshCompleted();
   }
-
-  @override
-  void onClose() {}
-  void increment() => count.value++;
 }

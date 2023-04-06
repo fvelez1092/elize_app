@@ -1,5 +1,6 @@
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/activitie_provider.dart';
+import 'package:elize/app/data/providers/calendar_provider.dart';
 import 'package:elize/app/data/providers/class_room_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
@@ -35,7 +36,8 @@ class DashboardBinding extends Bindings {
       () => ComunicationsController(cp: Get.put(ComunicationProvider())),
     );
 
-    Get.lazyPut<CalendarController>(() => CalendarController());
+    Get.lazyPut<CalendarController>(
+        () => CalendarController(cp: Get.put(CalendarProvider())));
 
     Get.lazyPut<ActivitieProvider>(
       () => ActivitieProvider(),

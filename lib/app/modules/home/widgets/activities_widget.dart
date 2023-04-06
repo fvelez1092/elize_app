@@ -1,37 +1,32 @@
 import 'package:elize/app/data/models/activitie_pending_response_model.dart';
+import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 
 class ActivitiesWidget extends StatelessWidget {
   const ActivitiesWidget(
-      {super.key, required this.datos, required this.loading});
-  final List<ActivitiesPending> datos;
+      {super.key, this.activities, this.events, required this.loading});
+  final List<ActivitiesPending>? activities;
+  final List<Event>? events;
   final bool loading;
 
   @override
   Widget build(BuildContext context) {
     return ContainerSectionWidget(
       children: [
-        const MyTitleBarWidget(
-          title: "Actividades pendientes",
+        MyTitleBarWidget(
+          title:
+              activities != null ? "Actividades pendientes" : "Eventos del día",
           // height: 30,
         ),
         const SizedBox(
           height: 10,
         ),
-        // Text(
-        //   "Actividades pendientes para el día de hoy",
-        //   style: TextStyle(
-        //       fontSize: 14,
-        //       fontWeight: FontWeight.w700,
-        //       color: Get.theme.colorScheme.onPrimary),
-        // ),
-        // const SizedBox(
-        //   height: 10,
-        // ),
         loading
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -55,11 +50,13 @@ class ActivitiesWidget extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      activitiesCount(datos.length.toString()),
+                      activitiesCount(activities != null
+                          ? activities!.length.toString()
+                          : events!.length.toString()),
                       const SizedBox(
                         height: 10,
                       ),
-                      ...listActivities()
+                      ...listActivities(activities != null)
                     ],
                   ),
                 ],
@@ -68,79 +65,154 @@ class ActivitiesWidget extends StatelessWidget {
     );
   }
 
-  List<Widget> listActivities() => datos
-      .map(
-        (activity) => Container(
-          // color: Colors.transparent,
-          margin: const EdgeInsets.only(bottom: 10),
-          child: Column(
-            children: [
-              GestureDetector(
-                onTap: () {
-                  // print("Actividad");
-                },
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 40,
-                      height: 40,
-                      // color: Colors.black,
-                      child: Center(
-                        child: Container(
-                          width: 16,
-                          height: 16,
-                          // color: Colors.red,
-                          decoration: BoxDecoration(
-                            color: Get.theme.colorScheme.primary,
-                            borderRadius: BorderRadius.circular(500),
+  List<Widget> listActivities(bool isActivities) => isActivities
+      ? activities!
+          .map(
+            (activity) => Container(
+              // color: Colors.transparent,
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Column(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      // print("Actividad");
+                    },
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 40,
+                          height: 40,
+                          // color: Colors.black,
+                          child: Center(
+                            child: Container(
+                              width: 16,
+                              height: 16,
+                              // color: Colors.red,
+                              decoration: BoxDecoration(
+                                color: Get.theme.colorScheme.primary,
+                                borderRadius: BorderRadius.circular(500),
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                activity.parametroCalificacion,
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Get.theme.colorScheme.onPrimary),
+                              ),
+                              const SizedBox(
+                                height: 5,
+                              ),
+                              Text(
+                                activity.nombre,
+                                // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: Get.theme.colorScheme.onPrimary),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios,
+                          size: 15,
+                          color: Get.theme.colorScheme.onPrimary,
+                        )
+                      ],
                     ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                ],
+              ),
+            ),
+          )
+          .toList()
+      : events!
+          .map(
+            (event) => Container(
+              // color: Colors.transparent,
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Column(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      showModal(event.nombre, event.descripcion);
+                    },
+                    child: Container(
+                      color: Colors.transparent,
+                      child: Row(
                         children: [
-                          Text(
-                            activity.parametroCalificacion,
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                                color: Get.theme.colorScheme.onPrimary),
+                          SizedBox(
+                            width: 40,
+                            height: 40,
+                            // color: Colors.black,
+                            child: Center(
+                              child: Container(
+                                width: 16,
+                                height: 16,
+                                // color: Colors.red,
+                                decoration: BoxDecoration(
+                                  color: Get.theme.colorScheme.primary,
+                                  borderRadius: BorderRadius.circular(500),
+                                ),
+                              ),
+                            ),
                           ),
                           const SizedBox(
-                            height: 5,
+                            width: 10,
                           ),
-                          Text(
-                            activity.nombre,
-                            // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: Get.theme.colorScheme.onPrimary),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  event.nombre,
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w400,
+                                      color: Get.theme.colorScheme.onPrimary),
+                                ),
+                                const SizedBox(
+                                  height: 5,
+                                ),
+                                HtmlWidget(event.descripcion,
+                                    textStyle: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                        color:
+                                            Get.theme.colorScheme.onPrimary)),
+                              ],
+                            ),
                           ),
+                          Icon(
+                            Icons.arrow_forward_ios,
+                            size: 15,
+                            color: Get.theme.colorScheme.onPrimary,
+                          )
                         ],
                       ),
                     ),
-                    Icon(
-                      Icons.arrow_forward_ios,
-                      size: 15,
-                      color: Get.theme.colorScheme.onPrimary,
-                    )
-                  ],
-                ),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
-            ],
-          ),
-        ),
-      )
-      .toList();
+            ),
+          )
+          .toList();
 
   Stack activitiesCount(String count) {
     return Stack(
@@ -155,9 +227,15 @@ class ActivitiesWidget extends StatelessWidget {
           height: 40,
           width: 150,
           alignment: Alignment.center,
-          child: const Text(
-            "Actividades",
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+          child: Text(
+            activities != null
+                ? activities!.length > 1
+                    ? "Actividades"
+                    : "Actividad"
+                : events!.length > 1
+                    ? "Eventos"
+                    : "Evento",
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
           ),
         ),
         Positioned(
