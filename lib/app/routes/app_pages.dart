@@ -17,6 +17,8 @@ import 'package:elize/app/modules/class-activity-detail/bindings/class_activity_
 import 'package:elize/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
 import 'package:elize/app/modules/class-activity-resourse-detail/bindings/class_activity_resourse_detail_binding.dart';
 import 'package:elize/app/modules/class-activity-resourse-detail/views/class_activity_resourse_detail_view.dart';
+import 'package:elize/app/modules/collecting/bindings/collecting_binding.dart';
+import 'package:elize/app/modules/collecting/views/collecting_view.dart';
 import 'package:elize/app/modules/comunications-detail/bindings/comunication_detail_binding.dart';
 import 'package:elize/app/modules/comunications-detail/views/comunication_detail_view.dart';
 import 'package:elize/app/modules/comunications/bindings/comunications_binding.dart';
@@ -47,7 +49,7 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const initial = Routes.splash;
+  static const initial = Routes.collecting;
 
   static final routes = [
     GetPage(
@@ -141,9 +143,14 @@ class AppPages {
       binding: QualificationBinding(),
     ),
     GetPage(
-      name: _Paths.CALENDAR,
+      name: _Paths.calendar,
       page: () => CalendarView(),
       binding: CalendarBinding(),
+    ),
+    GetPage(
+      name: _Paths.collecting,
+      page: () => CollectingView(),
+      binding: CollectingBinding(),
     ),
   ];
 }

@@ -60,7 +60,7 @@ class MyTitleBarWidget extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
               maxLines: 1,
-              overflow: TextOverflow.fade,
+              overflow: TextOverflow.visible,
               softWrap: false,
             ),
           ),
