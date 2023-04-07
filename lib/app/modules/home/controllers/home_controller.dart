@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
@@ -33,15 +34,23 @@ class HomeController extends GetxController {
 
   Future<void> fetchActivitiesPending() async {
     loadingActivities.value = true;
-    var response = await app.getActivitiesPending(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
-        idMatricula: dashboardController.representativeSelected.idmatricula,
-        token: dashboardController.modules.token);
-    if (response.ok == true) {
-      datos = response.datos;
-    }
+    try {
+      var response = await app.getActivitiesPending(
+          idPediodo: dashboardController.representativeSelected.idperiodo,
+          idestudiante: dashboardController.representativeSelected.idestudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected.idpersonaEstudiante,
+          idMatricula: dashboardController.representativeSelected.idmatricula,
+          token: dashboardController.modules.token);
+      if (response.ok == true) {
+        datos = response.datos;
+      } else {
+        // logout
+        GlobalMemory.to.logout();
+        Get.snackbar('Error', response.observacion);
+      }
+    } catch (e) {}
+
     loadingActivities.value = false;
   }
 }

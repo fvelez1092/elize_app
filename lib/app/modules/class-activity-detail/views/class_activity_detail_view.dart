@@ -95,7 +95,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 style: TextStyle(fontSize: 15.0),
               ),
             ),
-            onTap: () => Get.toNamed(Routes.addFiles, arguments: false),
+            onTap: () => Get.toNamed(Routes.addFiles, arguments: {"isFile":false, "activitie": controller.activitie}),
           ),
         if (files)
           SpeedDialChild(
@@ -121,7 +121,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
             onTap: () => Get.toNamed(
               Routes.addFiles,
-              arguments: true,
+              arguments: {"isFile":true, "activitie": controller.activitie},
             ),
           ),
       ],
@@ -307,13 +307,24 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             ],
           ),
           const SizedBox(height: 10),
-          const Text("Mis archivos", style: style),
+          const Text("Mis comentarios", style: style),
           const SizedBox(height: 10),
-          shadeContainer("trabajo de investigacion.pdf".toUpperCase(),
+          shadeContainer(controller.activitie.detalle.comentarios? controller.activitie.detalle.comentario.toUpperCase(): "Esta actividad no permite comentarios".toUpperCase(),
               style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: ColorsApp.titleDrawer)),
+
+          const SizedBox(height: 10),
+          const Text("Mis archivos", style: style),
+          const SizedBox(height: 10),
+          controller.activitie.detalle.archivos?
+          shadeContainer("mi archivo subido".toUpperCase(),
+              style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: ColorsApp.titleDrawer))
+                  : shadeContainer("Esta actividad no permite archivos".toUpperCase()),
           const SizedBox(height: 10),
           const Text("Observaciones establecidas:", style: style),
           const SizedBox(height: 10),

@@ -32,9 +32,11 @@ class AddFilesView extends GetView<AddFilesController> {
                   SizedBox(
                     width: 150,
                     child: MyButtonWidget(
-                      onPressed: () {},
+                      onPressed:!controller.isLoading.value? controller.sendFiles: null,
                       text: "Guardar",
                       height: 50,
+                      
+                      isLoading: controller.isLoading,
                     ),
                   )
                 ],
@@ -73,9 +75,20 @@ class AddFilesView extends GetView<AddFilesController> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          controller.files[index].path.split("/").last,
-                          style: const TextStyle(fontSize: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              controller.files[index].path.split("/").last,
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                            Text(
+                              // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
+                              // rount 4 decimales
+                              "${(controller.files[index].lengthSync() / 1024 / 1024).toStringAsFixed(4)} MB",
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ],
                         ),
                       ),
                       IconButton(

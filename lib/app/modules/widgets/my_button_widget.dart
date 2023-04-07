@@ -11,7 +11,7 @@ class MyButtonWidget extends StatelessWidget {
       this.height,
       this.fontSize = 16});
 
-  final Function onPressed;
+  final Function? onPressed;
   final String text;
   final RxBool? isLoading;
   final Icon? icon;

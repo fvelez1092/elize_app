@@ -3,14 +3,15 @@ import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
 
-const String apiUrl = 'https://test.api.elize.com.ec';
-// const String apiUrl = '192.168.43.153:3001';
+// const String apiUrl = 'https://test.api.elize.com.ec';
+const String apiUrl = 'http://192.168.0.103:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
 const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula-virtual';
 const String activitieUrl = '/aula-virtual/mostrar-actividades';
+const String refreshActivitieUrl = '/aula-virtual/actualizar-actividad';
 const String activitiePendingUrl =
     '/aula-virtual/mostrar-actividades-pendientes';
 const String resourseUrl = '/aula-virtual/mostrar-recursos';

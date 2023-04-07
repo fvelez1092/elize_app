@@ -49,7 +49,7 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const initial = Routes.collecting;
+  static const initial = Routes.splash;
 
   static final routes = [
     GetPage(
@@ -129,6 +129,7 @@ class AppPages {
     GetPage(
       name: _Paths.addFiles,
       page: () => const AddFilesView(),
+      arguments: {},
       binding: AddFilesBinding(),
     ),
     GetPage(

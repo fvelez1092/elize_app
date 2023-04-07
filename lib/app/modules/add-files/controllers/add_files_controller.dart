@@ -1,21 +1,38 @@
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/activitie_response_model.dart';
+import 'package:elize/app/data/providers/refres_activitie_provider.dart';
+import 'package:elize/app/modules/class-activities/controllers/class_activities_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddFilesController extends GetxController {
   bool isFile = false;
+  late Activitie activitie;
   RxList<File> files = <File>[].obs;
-  int maxFiles = 10;
+  // int maxFiles = 10;
   // peso maximo en MB
   int maxWeight = 10 * 1024 * 1024;
+  // weight total of files
+  int totalWeight = 0;
   final TextEditingController comentController = TextEditingController();
+
+  RefreshActivitieProvider refreshActivitieProvider;
+
+  final isLoading = false.obs;
+
+  AddFilesController({required this.refreshActivitieProvider});
 
   @override
   void onInit() {
-    isFile = Get.arguments;
+    isFile = Get.arguments["isFile"];
+    activitie = Get.arguments["activitie"];
+
     super.onInit();
   }
 
@@ -25,32 +42,88 @@ class AddFilesController extends GetxController {
 
     if (result != null) {
       var listFiles = result.paths.map((path) => File(path!)).toList();
-      if (files.length + listFiles.length > maxFiles) {
-        // Si se ha superado el número máximo de archivos permitidos,
+      // if (files.length + listFiles.length > maxFiles) {
+      //   // Si se ha superado el número máximo de archivos permitidos,
+      //   // muestra un mensaje de error
+      //   showModal(
+      //       "Error",
+      //       "No puedes agregar más de $maxFiles archivos. "
+      //           "Elimina algunos archivos para poder agregar más.");
+      // }
+      //  else {
+      // Si el peso total de los archivos no supera el peso máximo permitido,
+      // List<String> fileDontAdd = [];
+      for (final file in listFiles) {
+        // if (file.lengthSync() > maxWeight) {
+        // Si el peso de un archivo supera el peso máximo permitido,
+        // muestra un mensaje de error
+        // fileDontAdd.add(file.path);
+        // } else {
+        files.add(file);
+        totalWeight += file.lengthSync();
+        // }
+      }
+      // if (fileDontAdd.isNotEmpty) {
+      //   showModal(
+      //       "Error",
+      //       "Algunos archivos no se pudieron agregar porque superan el peso "
+      //           "máximo permitido de ${maxWeight / 1024 ~/ 1024} MB.");
+      // }
+      // }
+      if (totalWeight > maxWeight) {
+        // Si el peso total de los archivos supera el peso máximo permitido,
         // muestra un mensaje de error
         showModal(
             "Error",
-            "No puedes agregar más de $maxFiles archivos. "
-                "Elimina algunos archivos para poder agregar más.");
-      } else {
-        // Si el peso total de los archivos no supera el peso máximo permitido,
-        List<String> fileDontAdd = [];
-        for (final file in listFiles) {
-          if (file.lengthSync() > maxWeight) {
-            // Si el peso de un archivo supera el peso máximo permitido,
-            // muestra un mensaje de error
-            fileDontAdd.add(file.path);
-          } else {
-            files.add(file);
-          }
-        }
-        if (fileDontAdd.isNotEmpty) {
-          showModal(
-              "Error",
-              "Algunos archivos no se pudieron agregar porque superan el peso "
-                  "máximo permitido de ${maxWeight / 1024 ~/ 1024} MB.");
-        }
+            "has superado el peso máximo permitido de $maxWeight MB. "
+                "Elimina algunos archivos porfavor.");
       }
     }
+  }
+
+  Future<void> sendFiles() async {
+    try {
+      if (isFile) {
+        if (files.isEmpty) {
+          showModal("Error", "Debes agregar al menos un archivo.");
+          return;
+        }
+      } else {
+        if (comentController.text.isEmpty) {
+          showModal("Error", "Debes agregar un comentario.");
+          return;
+        }
+      }
+      isLoading.value = true;
+      final response = await refreshActivitieProvider.postActivitieFile(
+        comentario: !isFile ? comentController.text : null,
+        files: files,
+        idPediodo: dashboardController.representativeSelected.idperiodo,
+        idestudiante: dashboardController.representativeSelected.idestudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+        idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        idclase: activitie.detalle.idclase,
+        idparcial: activitie.detalle.idparcial,
+        idactividad: activitie.detalle.idactividad,
+        idusuario: GlobalMemory.to.accessType.idtipoAcceso,
+        token: dashboardController.modules.token,
+      );
+      if (response.ok == true) {
+        Get.back();
+        Get.back();
+        Get.find<ClassActivitiesController>()
+            .refreshController
+            .requestRefresh();
+      } else {
+        // logout
+        // GlobalMemory.to.logout();
+        showSnackBar("ERROR", response.observacion);
+      }
+    } catch (e) {
+      if (kDebugMode) print(e);
+    }
+
+    isLoading.value = false;
   }
 }
