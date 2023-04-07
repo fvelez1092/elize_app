@@ -148,7 +148,7 @@ class ActivitiesWidget extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      showModal(event.nombre, event.descripcion);
+                      showModalEvent(event);
                     },
                     child: Container(
                       color: Colors.transparent,

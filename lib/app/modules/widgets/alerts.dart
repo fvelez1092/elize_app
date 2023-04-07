@@ -1,6 +1,9 @@
+import 'package:elize/app/data/models/calendar_model_response.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
+import 'package:intl/intl.dart';
 
 void showModal(String title, String message) {
   Get.dialog(
@@ -22,6 +25,47 @@ void showModal(String title, String message) {
             onPressed: () {
               Get.back();
             },
+            text: "Entendido",
+          )
+        ],
+      ),
+    ),
+  );
+}
+void showModalEvent(Event event) {
+  Get.dialog(
+    AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      elevation: 0,
+      contentPadding: const EdgeInsets.all(30),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(event.nombre , style: const TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 10),
+          HtmlWidget(event.descripcion),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const Text("Fecha de inicio: ", style:  TextStyle(fontWeight: FontWeight.bold)),
+              Text(DateFormat('dd/MM/yyyy').format(event.fechaInicio)),
+            ],
+          ),
+          Row(
+            children: [
+              const Text("Fecha de fin: ", style:  TextStyle(fontWeight: FontWeight.bold)),
+              Text(DateFormat('dd/MM/yyyy').format(event.fechaFin)),
+            ],
+          ),
+          const SizedBox(height: 20),
+          MyButtonWidget(
+            onPressed: () {
+              Get.back();
+            },
+            
             text: "Entendido",
           )
         ],
