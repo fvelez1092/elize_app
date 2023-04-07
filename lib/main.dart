@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/services/local_notification.dart';
+import 'package:elize/app/services/one_signal.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
@@ -15,6 +16,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await initNotifications();
+  inicializeOneSignal("NjE2YjZlMjMtYTU2Zi00YjU4LThhZWEtZWZmZjEzMGMyZTQ1");
 
   // Plugin must be initialized before using
   await FlutterDownloader.initialize(
