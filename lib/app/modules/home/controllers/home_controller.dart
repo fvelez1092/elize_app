@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/activitie_pending_response_model.dart';
+import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -11,7 +12,7 @@ class HomeController extends GetxController {
   ModulesProvider modulesProvider;
   ActivitiePendingProvider app;
   final refreshController = RefreshController(initialRefresh: false);
-  List<ActivitiesPending> datos = [];
+  List<Activitie> datos = [];
   final loadingActivities = true.obs;
 
   HomeController({
@@ -26,6 +27,7 @@ class HomeController extends GetxController {
 
   Future<void> onRefreshData() async {
     await Get.find<ComunicationsController>().fetchDontReadComunications();
+    await fetchActivitiesPending();
 
     refreshController.refreshCompleted();
   }

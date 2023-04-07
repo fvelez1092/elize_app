@@ -95,14 +95,23 @@ class MyInfoWidget extends StatelessWidget {
       children: [
         Expanded(
           child: MyButtonWidget(
-            onPressed: () {},
+            onPressed: () {
+              if (dashboardController.modules.modulos
+                  .contains(dashboardController.modules.modulos.firstWhere(
+                      (element) => element.id == 22))) {
+                dashboardController.onItemTapped(dashboardController
+                    .modules.modulos
+                    .indexOf(dashboardController.modules.modulos.firstWhere(
+                        (element) => element.id == 22)));
+              } 
+            },
             text: "Aula de clases",
             icon: Icon(
               Icons.school,
               color: Get.theme.colorScheme.surface,
-              size: 17,
+              size: Get.width<370? 15: 17,
             ),
-            fontSize: 13,
+            fontSize: Get.width<370? 11:13,
             height: 35,
           ),
         ),
@@ -111,15 +120,24 @@ class MyInfoWidget extends StatelessWidget {
         ),
         Expanded(
           child: MyButtonWidget(
-            onPressed: () {},
+            onPressed: () {
+              if (dashboardController.modules.modulos
+                  .contains(dashboardController.modules.modulos.firstWhere(
+                      (element) => element.id == 18))) {
+                dashboardController.onItemTapped(dashboardController
+                    .modules.modulos
+                    .indexOf(dashboardController.modules.modulos.firstWhere(
+                        (element) => element.id == 18)));
+              }
+            },
             text: "Calificaciones",
             icon: Icon(
               // icon papel
               Icons.article,
               color: Get.theme.colorScheme.surface,
-              size: 17,
+              size: Get.width<370? 15 : 17,
             ),
-            fontSize: 13,
+            fontSize:  Get.width<370? 11:13,
             height: 35,
           ),
         ),

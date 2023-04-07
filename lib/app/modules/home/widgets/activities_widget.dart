@@ -1,7 +1,10 @@
 import 'package:elize/app/data/models/activitie_pending_response_model.dart';
+import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -11,7 +14,7 @@ import 'package:get/get.dart';
 class ActivitiesWidget extends StatelessWidget {
   const ActivitiesWidget(
       {super.key, this.activities, this.events, required this.loading});
-  final List<ActivitiesPending>? activities;
+  final List<Activitie>? activities;
   final List<Event>? events;
   final bool loading;
 
@@ -76,6 +79,7 @@ class ActivitiesWidget extends StatelessWidget {
                   GestureDetector(
                     onTap: () {
                       // print("Actividad");
+                      Get.toNamed(Routes.classActivityDetail, arguments: activity);
                     },
                     child: Row(
                       children: [
@@ -103,7 +107,7 @@ class ActivitiesWidget extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                activity.parametroCalificacion,
+                                activity.detalle.parametroCalificacion,
                                 style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -113,7 +117,7 @@ class ActivitiesWidget extends StatelessWidget {
                                 height: 5,
                               ),
                               Text(
-                                activity.nombre,
+                                activity.detalle.nombre,
                                 // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                                 style: TextStyle(
                                     fontSize: 14,

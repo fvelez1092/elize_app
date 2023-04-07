@@ -18,7 +18,7 @@ void showModal(String title, String message) {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 10),
+          const SizedBox(height: 10), 
           Text(message),
           const SizedBox(height: 20),
           MyButtonWidget(

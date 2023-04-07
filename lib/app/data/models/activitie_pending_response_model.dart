@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/models/activitie_response_model.dart';
+
 ActivitiePendingResponseModel activitiePendingResponseModelFromJson(String str) => ActivitiePendingResponseModel.fromJson(json.decode(str));
 
 String activitiePendingResponseModelToJson(ActivitiePendingResponseModel data) => json.encode(data.toJson());
@@ -18,13 +20,13 @@ class ActivitiePendingResponseModel {
 
     bool ok;
     dynamic observacion;
-    List<ActivitiesPending> datos;
+    List<Activitie> datos;
     bool verNotas;
 
     factory ActivitiePendingResponseModel.fromJson(Map<String, dynamic> json) => ActivitiePendingResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<ActivitiesPending>.from(json["datos"].map((x) => ActivitiesPending.fromJson(x))),
+        datos: List<Activitie>.from(json["datos"].map((x) => Activitie.fromJson(x))),
         verNotas: json["ver_notas"],
     );
 
