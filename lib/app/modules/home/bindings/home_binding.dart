@@ -1,4 +1,3 @@
-import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:get/get.dart';
 
 import '../controllers/home_controller.dart';

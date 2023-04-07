@@ -1,4 +1,3 @@
-import 'package:elize/app/data/models/activitie_pending_response_model.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';

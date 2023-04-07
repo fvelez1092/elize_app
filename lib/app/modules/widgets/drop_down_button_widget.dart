@@ -3,6 +3,7 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+// ignore: must_be_immutable
 class DropDownButtonWidget extends StatelessWidget {
   DropDownButtonWidget(
       {super.key,

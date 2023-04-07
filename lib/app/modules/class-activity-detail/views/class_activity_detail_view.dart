@@ -347,7 +347,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
     if (status.isGranted) {
       final externalDir = await getExternalStorageDirectory();
-      final id = await FlutterDownloader.enqueue(
+       await FlutterDownloader.enqueue(
         url: '$filesUrl/$urlDown',
         savedDir: externalDir!.path,
         fileName: name,

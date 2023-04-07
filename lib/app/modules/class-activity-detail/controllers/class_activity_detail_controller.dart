@@ -19,7 +19,7 @@ class ClassActivityDetailController extends GetxController {
         _port.sendPort, 'downloader_send_port');
     _port.listen(
       (dynamic data) {
-        String id = data[0];
+        // String id = data[0];
         DownloadTaskStatus status = data[1];
         // progressDownloader.value = data[2];
 
@@ -45,7 +45,7 @@ class ClassActivityDetailController extends GetxController {
         IsolateNameServer.lookupPortByName('downloader_send_port');
     if (status == DownloadTaskStatus.complete) {
     } else if (status == DownloadTaskStatus.failed) {
-      print('Download failed');
+      // print('Download failed');
     }
     send!.send([id, status, progress]);
   }

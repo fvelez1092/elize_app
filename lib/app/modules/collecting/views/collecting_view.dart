@@ -28,7 +28,7 @@ class CollectingView extends GetView<CollectingController> {
             subTitle1: "Pagos pendientes",
             subTitle2: "Pagos realizados",
           ),
-          Obx(() => isActivities.value ? _payP() : SizedBox())
+          Obx(() => isActivities.value ? _payP() : const SizedBox())
         ]),
         // floatingActionButton: Obx(() => !isActivities.value &&
         //         controller.activitie.aulaVirtual.botonTrabajar &&
