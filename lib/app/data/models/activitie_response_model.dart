@@ -235,7 +235,7 @@ class Detalle {
         comentarios: json["comentarios"],
         comentario: json["comentario"],
         archivos: json["archivos"],
-        archivo: json["archivos"]  ? jsonDecode(json["archivo"]) : null,
+        archivo: json["archivos"]  && json["archivo"].isNotEmpty? jsonDecode(json["archivo"]) : null,
         instrucciones: json["instrucciones"],
         instruccionesArchivo: json["instrucciones_archivo"] == null
             ? null
