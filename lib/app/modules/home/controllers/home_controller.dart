@@ -3,6 +3,7 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/providers/modules_provider.dart';
@@ -49,7 +50,11 @@ class HomeController extends GetxController {
         GlobalMemory.to.logout();
         Get.snackbar('Error', response.observacion);
       }
-    } catch (e) {}
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
 
     loadingActivities.value = false;
   }

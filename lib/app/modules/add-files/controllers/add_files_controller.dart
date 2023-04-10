@@ -4,6 +4,8 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/refres_activitie_provider.dart';
 import 'package:elize/app/modules/class-activities/controllers/class_activities_controller.dart';
+import 'package:elize/app/modules/class-activity-detail/controllers/class_activity_detail_controller.dart';
+import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
@@ -32,6 +34,7 @@ class AddFilesController extends GetxController {
   void onInit() {
     isFile = Get.arguments["isFile"];
     activitie = Get.arguments["activitie"];
+    comentController.text = activitie.detalle.comentario;
 
     super.onInit();
   }
@@ -110,11 +113,18 @@ class AddFilesController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok == true) {
-        Get.back();
-        Get.back();
-        Get.find<ClassActivitiesController>()
-            .refreshController
-            .requestRefresh();
+        // if have push activity detail
+          Get.back();
+          Get.back();
+        if (Get.isRegistered<ClassActivitiesController>()) {
+          Get.find<ClassActivitiesController>()
+              .refreshController
+              .requestRefresh();
+        }else{
+          // i here from home
+          Get.find<HomeController>().fetchActivitiesPending();
+          
+        }
       } else {
         // logout
         // GlobalMemory.to.logout();

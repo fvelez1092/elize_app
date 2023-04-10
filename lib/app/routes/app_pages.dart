@@ -129,7 +129,7 @@ class AppPages {
     GetPage(
       name: _Paths.addFiles,
       page: () => const AddFilesView(),
-      arguments: {},
+      arguments: const {},
       binding: AddFilesBinding(),
     ),
     GetPage(

@@ -318,13 +318,16 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           const SizedBox(height: 10),
           const Text("Mis archivos", style: style),
           const SizedBox(height: 10),
-          controller.activitie.detalle.archivos?
-          shadeContainer("mi archivo subido".toUpperCase(),
-              style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: ColorsApp.titleDrawer))
-                  : shadeContainer("Esta actividad no permite archivos".toUpperCase()),
+          if (controller.activitie.detalle.archivos)
+
+          ...controller.activitie.detalle.archivo!
+              .map((element) => GestureDetector(
+                  onTap: () async =>
+                      _downloadFile(element["path"], element["nombre"]),
+                  child: shadeContainer(element["nombre"])))
+              .toList(),
+         
+                  if(!controller.activitie.detalle.archivos)  shadeContainer("Esta actividad no permite archivos".toUpperCase()),
           const SizedBox(height: 10),
           const Text("Observaciones establecidas:", style: style),
           const SizedBox(height: 10),
