@@ -215,7 +215,7 @@ class Detalle {
   bool comentarios;
   String comentario;
   bool archivos;
-  String archivo;
+  List? archivo;
   String instrucciones;
   dynamic instruccionesArchivo;
   String observacion;
@@ -235,7 +235,7 @@ class Detalle {
         comentarios: json["comentarios"],
         comentario: json["comentario"],
         archivos: json["archivos"],
-        archivo: json["archivo"],
+        archivo: json["archivos"]  ? jsonDecode(json["archivo"]) : null,
         instrucciones: json["instrucciones"],
         instruccionesArchivo: json["instrucciones_archivo"] == null
             ? null

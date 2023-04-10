@@ -3,8 +3,8 @@ import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:get/get.dart';
 
-// const String apiUrl = 'https://test.api.elize.com.ec';
-const String apiUrl = 'http://192.168.0.103:3001';
+const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'http://192.168.0.103:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
