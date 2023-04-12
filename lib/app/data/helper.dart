@@ -12,12 +12,12 @@ const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula-virtual';
 const String activitieUrl = '/aula-virtual/mostrar-actividades';
 const String refreshActivitieUrl = '/aula-virtual/actualizar-actividad';
-const String activitiePendingUrl =
-    '/aula-virtual/mostrar-actividades-pendientes';
+const String activitiePendingUrl = '/aula-virtual/mostrar-actividades-pendientes';
 const String resourseUrl = '/aula-virtual/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
+const String collectingUrl = '/colecturia/mostrar-productos';
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,

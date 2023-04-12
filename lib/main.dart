@@ -16,7 +16,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await initNotifications();
-  inicializeOneSignal("NjE2YjZlMjMtYTU2Zi00YjU4LThhZWEtZWZmZjEzMGMyZTQ1");
+  inicializeOneSignal("a11e7c78-5215-4447-b597-bfca883a5752");
+  setNotificationWillShowInForegroundHandler();
+  openNotification();
+  initNotifications();
 
   // Plugin must be initialized before using
   await FlutterDownloader.initialize(
