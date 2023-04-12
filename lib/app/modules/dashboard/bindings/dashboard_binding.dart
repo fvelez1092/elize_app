@@ -2,10 +2,12 @@ import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/activitie_provider.dart';
 import 'package:elize/app/data/providers/calendar_provider.dart';
 import 'package:elize/app/data/providers/class_room_provider.dart';
+import 'package:elize/app/data/providers/collecting_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
 import 'package:elize/app/data/providers/partial_provider.dart';
 import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
+import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
@@ -39,6 +41,9 @@ class DashboardBinding extends Bindings {
     Get.lazyPut<CalendarController>(
         () => CalendarController(cp: Get.put(CalendarProvider())));
 
+    Get.lazyPut<CollectingController>(
+        () => CollectingController(cp: Get.put(CollectingProvider())));
+        
     Get.lazyPut<ActivitieProvider>(
       () => ActivitieProvider(),
       fenix: true,

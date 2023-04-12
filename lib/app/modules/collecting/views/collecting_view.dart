@@ -15,31 +15,19 @@ class CollectingView extends GetView<CollectingController> {
   CollectingView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Column(children: [
-          HeaderSubSectionWidget(
-            onTap: () {
-              // showNotification();
-              Get.back();
-            },
-            isFirstActivate: isActivities,
-            title: "Colecturia",
-            subTitle1: "Pagos pendientes",
-            subTitle2: "Pagos realizados",
-          ),
-          Obx(() => isActivities.value ? _payP() : const SizedBox())
-        ]),
-        // floatingActionButton: Obx(() => !isActivities.value &&
-        //         controller.activitie.aulaVirtual.botonTrabajar &&
-        //         isActive
-        //     ? myFloatingActionButton(
-        //         files: controller.activitie.detalle.archivos,
-        //         coment: controller.activitie.detalle.comentarios,
-        //       )
-        //     : const SizedBox.shrink()),
+    return Column(children: [
+      HeaderSubSectionWidget(
+        onTap: () {
+          // showNotification();
+          Get.back();
+        },
+        isFirstActivate: isActivities,
+        title: "Colecturia",
+        subTitle1: "Pagos pendientes",
+        subTitle2: "Pagos realizados",
       ),
-    );
+      Obx(() => isActivities.value ? _payP() : const SizedBox())
+    ]);
   }
 
   Widget _payP() {

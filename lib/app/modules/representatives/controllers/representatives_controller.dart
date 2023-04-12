@@ -9,6 +9,7 @@ class RepresentativesController extends GetxController {
     int index,
   ) async {
     // GlobalMemory.to.representativeSelected = index;
+    
 
     try {
       var modules = await fetchInitialData(
@@ -20,7 +21,7 @@ class RepresentativesController extends GetxController {
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",
-        serie: "",
+        serie: GlobalMemory.to.userIdDevice!,
       );
       // var representatives = modules.representados; no tiene
       // update the list of representatives

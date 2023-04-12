@@ -58,7 +58,7 @@ class LoginController extends GetxController {
           idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0]
               .representatives![0].idpersonaEstudiante,
           plataforma: "MOVIL",
-          serie: "",
+          serie: GlobalMemory.to.userIdDevice!,
         );
         isLoading.value = false;
         if (resetresponse.recuperacion) {

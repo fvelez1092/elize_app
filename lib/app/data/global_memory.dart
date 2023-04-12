@@ -8,6 +8,8 @@ import 'package:get_storage/get_storage.dart';
 class GlobalMemory {
   User? user;
 
+  String? userIdDevice;
+
   List<Institution>? instituciones;
   late int institutionSelected;
 

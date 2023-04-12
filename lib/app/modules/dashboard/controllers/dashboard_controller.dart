@@ -38,7 +38,7 @@ class DashboardController extends GetxController {
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",
-        serie: "",
+        serie: GlobalMemory.to.userIdDevice!,
       );
       Get.offAllNamed(Routes.dashboard, arguments: modules);
     } on Exception catch (e) {

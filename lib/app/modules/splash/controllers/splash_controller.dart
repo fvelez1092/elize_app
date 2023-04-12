@@ -1,3 +1,4 @@
+import 'package:elize/app/services/one_signal.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/global_memory.dart';
@@ -20,6 +21,10 @@ class SplashController extends GetxController {
     final institutions = GlobalMemory.to.haveInstitutions()
         ? GlobalMemory.to.instituciones
         : null;
+
+    while (GlobalMemory.to.userIdDevice == null) {
+      await setDeviceId();
+    }
     if (institutions == null) {
       Get.offAndToNamed(Routes.login);
     } else {

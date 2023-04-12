@@ -1,4 +1,5 @@
 import 'package:elize/app/modules/calendar/views/calendar_view.dart';
+import 'package:elize/app/modules/collecting/views/collecting_view.dart';
 import 'package:elize/app/modules/comunications/views/comunications_view.dart';
 import 'package:elize/app/modules/home/views/home_view.dart';
 import 'package:elize/app/modules/qualification/views/qualification_view.dart';
@@ -10,7 +11,7 @@ final Map<String, Widget> myModules = {
   "school": const RoomClassView(),
   "list_alt": const QualificationView(),
   "local_post_office": const ComunicationsView(),
-  "account_balance_wallet": const Text('account_balance_wallet'),
+  "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView()
 };
 
