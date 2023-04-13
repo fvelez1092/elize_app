@@ -10,11 +10,11 @@ class ConfirmPasswordController extends GetxController {
       String oldPassword, String newPassword, String repitPassword) async {
     isLoading(true);
     final response = await Get.find<UserProvider>().changePassword(
-      idpersona: GlobalMemory.to.instituciones![0].idpersona,
+      idpersona: GlobalMemory.to.institutions![0].idpersona,
       oldPassword: oldPassword,
       newPassword: newPassword,
       repitaContrasena: repitPassword,
-      idinstitucion: GlobalMemory.to.instituciones![0].idinstitucion,
+      idinstitucion: GlobalMemory.to.institutions![0].idinstitucion,
     );
     if (response.ok) {
       Get.offAllNamed(Routes.splash);

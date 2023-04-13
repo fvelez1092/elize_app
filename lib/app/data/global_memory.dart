@@ -6,11 +6,12 @@ import 'package:elize/app/data/models/user_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 class GlobalMemory {
+  final debugLabelString = "Waiting for token...".obs;
   User? user;
 
   String? userIdDevice;
 
-  List<Institution>? instituciones;
+  List<Institution>? institutions;
   late int institutionSelected;
 
   // List<TiposAcceso>? tiposAccesos;
@@ -20,7 +21,7 @@ class GlobalMemory {
 
   static GlobalMemory get to => Get.find();
 
-  Institution get institution => instituciones![institutionSelected];
+  Institution get institution => institutions![institutionSelected];
 
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
@@ -47,14 +48,46 @@ class GlobalMemory {
   }
 
   Future<void> saveInstitutions(LoginResponse loginResponse) async {
-    instituciones = loginResponse.instituciones;
+    institutions = loginResponse.instituciones;
     await box.write("instituciones", loginResponse.institutionsToJson());
   }
+
+  // save institution selected
+  Future<void> saveInstitutionSelected(int index) async {
+    institutionSelected = index;
+    await box.write("institutionSelected", index);
+  }
+
+  // get institution selected
+  int? haveInstitutionSelected() {
+    if (box.hasData("institutionSelected")) {
+      institutionSelected = box.read("institutionSelected");
+      return institutionSelected;
+    }
+    return null;
+  }
+
+  // SAVE ACCESS TYPE SELECTED
+  Future<void> saveAccessTypeSelected(int index) async {
+    tipoAccesoSelected = index;
+    await box.write("tipoAccesoSelected", index);
+  }
+
+  // GET TIPO ACCESO SELECTED
+  int? haveAccessTypeSelected() {
+    if (box.hasData("tipoAccesoSelected")) {
+      tipoAccesoSelected = box.read("tipoAccesoSelected");
+      return tipoAccesoSelected;
+    }
+    return null;
+  }
+
+
 
   // have institutions
   bool haveInstitutions() {
     if (box.hasData("instituciones")) {
-      instituciones =
+      institutions =
           LoginResponse.institutionsFromJson(box.read("instituciones"));
       return true;
     }

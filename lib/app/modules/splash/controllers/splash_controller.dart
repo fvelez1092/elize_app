@@ -19,17 +19,18 @@ class SplashController extends GetxController {
     // clear representantes
     // GlobalMemory.to.box.erase();
     final institutions = GlobalMemory.to.haveInstitutions()
-        ? GlobalMemory.to.instituciones
+        ? GlobalMemory.to.institutions
         : null;
 
-    while (GlobalMemory.to.userIdDevice == null) {
-      await setDeviceId();
-    }
     if (institutions == null) {
       Get.offAndToNamed(Routes.login);
     } else {
+      while (GlobalMemory.to.userIdDevice == null) {
+        await setDeviceId();
+      }
       if (institutions.length == 1) {
         GlobalMemory.to.institutionSelected = 0;
+        await GlobalMemory.to.saveInstitutionSelected(0);
         if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
           var idRepresentative = GlobalMemory.to.haveIdRepresentative();
           GlobalMemory.to.tipoAccesoSelected = 0;

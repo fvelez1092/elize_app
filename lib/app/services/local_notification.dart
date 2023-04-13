@@ -1,3 +1,4 @@
+import "package:flutter/material.dart";
 import "package:flutter_local_notifications/flutter_local_notifications.dart";
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -27,7 +28,25 @@ Future<void> showNotification(
     channelDescription: 'your channel description',
     importance: Importance.max,
     priority: Priority.high,
+    category: AndroidNotificationCategory.system,
     ticker: 'ticker',
+    color: Colors.red,
+    // colorized: false,
+    fullScreenIntent: true,
+    // actions: <AndroidNotificationAction>[
+    //   AndroidNotificationAction(
+    //     "id",
+    //     "ok",
+    //     titleColor: Colors.blue,
+    //     cancelNotification: true,
+    //     inputs: <AndroidNotificationActionInput>[
+    //       AndroidNotificationActionInput(
+    //         label: "prueba",
+
+    //       ),
+    //     ],
+    //   ),
+    // ],
   );
 
   const DarwinNotificationDetails iOSPlatformChannelSpecifics =

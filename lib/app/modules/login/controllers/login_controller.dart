@@ -4,6 +4,8 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/services/local_notification.dart';
+import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -46,6 +48,12 @@ class LoginController extends GetxController {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         GlobalMemory.to.saveInstitutions(loginresponse);
+        while (GlobalMemory.to.userIdDevice == null) {
+          await setDeviceId();
+        }
+        // if (GlobalMemory.to.userIdDevice== null){
+        //   await setDeviceId();
+        // }
         var resetresponse = await Get.find<ModulesProvider>().getModules(
           idinstitucion: loginresponse.instituciones![0].idinstitucion,
           idtipoAcceso:

@@ -5,11 +5,11 @@ class CardRepresentateWidget extends StatelessWidget {
   const CardRepresentateWidget({
     super.key,
     required this.names,
-    required this.course,
+    this.course,
     // required this.onTap,
   });
   final String names;
-  final String course;
+  final String? course;
   // final Function onTap ;
 
   @override
@@ -66,7 +66,8 @@ class CardRepresentateWidget extends StatelessWidget {
                 const SizedBox(
                   height: 4,
                 ),
-                Text(course, style: const TextStyle(fontSize: 12)),
+                if (course != null)
+                Text(course!, style: const TextStyle(fontSize: 12)),
               ],
             )
           ],

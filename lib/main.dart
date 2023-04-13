@@ -13,13 +13,13 @@ import 'package:get_storage/get_storage.dart';
 import 'app/routes/app_pages.dart';
 
 void main() async {
+  await GetStorage.init();
+  Get.put(GlobalMemory());
+  Get.put(ModulesProvider());
   WidgetsFlutterBinding.ensureInitialized();
 
-  await initNotifications();
-  inicializeOneSignal("a11e7c78-5215-4447-b597-bfca883a5752");
-  setNotificationWillShowInForegroundHandler();
-  openNotification();
-  initNotifications();
+  // await initNotifications();
+  await inicializeOneSignal("a11e7c78-5215-4447-b597-bfca883a5752");
 
   // Plugin must be initialized before using
   await FlutterDownloader.initialize(
@@ -28,9 +28,6 @@ void main() async {
       // ignoreSsl:
       //     true // option: set to false to disable working with http links (default: false)
       );
-  await GetStorage.init();
-  Get.put(GlobalMemory());
-  Get.put(ModulesProvider());
 
   runApp(
     GetMaterialApp(
