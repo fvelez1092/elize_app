@@ -16,8 +16,9 @@ class CollectingController extends GetxController {
   CollectingController({required this.cp});
 
   @override
-  void onInit() {
+  void onInit()async {
     super.onInit();
+    await fetchProducts(isFirst: true);
   }
 
   Future<void> fetchProducts({bool isFirst = false}) async {

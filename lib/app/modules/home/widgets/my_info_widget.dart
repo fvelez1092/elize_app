@@ -4,6 +4,8 @@ import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+// import encrypt
+import 'package:encrypt/encrypt.dart';
 
 class MyInfoWidget extends StatelessWidget {
   const MyInfoWidget({super.key});
@@ -96,22 +98,23 @@ class MyInfoWidget extends StatelessWidget {
         Expanded(
           child: MyButtonWidget(
             onPressed: () {
-              if (dashboardController.modules.modulos
-                  .contains(dashboardController.modules.modulos.firstWhere(
-                      (element) => element.id == 22))) {
+              if (dashboardController.modules.modulos.contains(
+                  dashboardController.modules.modulos
+                      .firstWhere((element) => element.id == 22))) {
                 dashboardController.onItemTapped(dashboardController
                     .modules.modulos
-                    .indexOf(dashboardController.modules.modulos.firstWhere(
-                        (element) => element.id == 22)));
-              } 
+                    .indexOf(dashboardController.modules.modulos
+                        .firstWhere((element) => element.id == 22)));
+               
+              }
             },
             text: "Aula de clases",
             icon: Icon(
               Icons.school,
               color: Get.theme.colorScheme.surface,
-              size: Get.width<370? 15: 17,
+              size: Get.width < 370 ? 15 : 17,
             ),
-            fontSize: Get.width<370? 11:13,
+            fontSize: Get.width < 370 ? 11 : 13,
             height: 35,
           ),
         ),
@@ -121,13 +124,13 @@ class MyInfoWidget extends StatelessWidget {
         Expanded(
           child: MyButtonWidget(
             onPressed: () {
-              if (dashboardController.modules.modulos
-                  .contains(dashboardController.modules.modulos.firstWhere(
-                      (element) => element.id == 18))) {
+              if (dashboardController.modules.modulos.contains(
+                  dashboardController.modules.modulos
+                      .firstWhere((element) => element.id == 18))) {
                 dashboardController.onItemTapped(dashboardController
                     .modules.modulos
-                    .indexOf(dashboardController.modules.modulos.firstWhere(
-                        (element) => element.id == 18)));
+                    .indexOf(dashboardController.modules.modulos
+                        .firstWhere((element) => element.id == 18)));
               }
             },
             text: "Calificaciones",
@@ -135,9 +138,9 @@ class MyInfoWidget extends StatelessWidget {
               // icon papel
               Icons.article,
               color: Get.theme.colorScheme.surface,
-              size: Get.width<370? 15 : 17,
+              size: Get.width < 370 ? 15 : 17,
             ),
-            fontSize:  Get.width<370? 11:13,
+            fontSize: Get.width < 370 ? 11 : 13,
             height: 35,
           ),
         ),

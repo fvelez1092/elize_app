@@ -1,3 +1,4 @@
+import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:get/get.dart';
 
@@ -5,6 +6,13 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
+  NotificationResponseModel? notificationResponseModel;
+
+  @override
+  void onInit() {
+    super.onInit();
+    notificationResponseModel = Get.arguments;
+  } 
   @override
   void onReady() async {
     super.onReady();
@@ -36,6 +44,9 @@ class SplashController extends GetxController {
           GlobalMemory.to.tipoAccesoSelected = 0;
           if (idRepresentative != null) {
             try {
+              if(notificationResponseModel != null){
+                
+              }
               var modules = GlobalMemory.to.haveModulesFromRepresentative(
                   idPerosnaEstudiante: idRepresentative);
               Get.offAndToNamed(Routes.dashboard, arguments: modules);

@@ -1,11 +1,15 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
-import 'package:blowfish_ecb/blowfish_ecb.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
+
+import 'package:encrypt/encrypt.dart' as aes;
+import 'package:hex/hex.dart';
+import 'package:password_hash_plus/password_hash_plus.dart';
 
 Future<void> inicializeOneSignal(String apiKey) async {
   //Remove this method to stop OneSignal Debugging
@@ -20,7 +24,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
     var id = GlobalMemory.to.haveInstitutionSelected();
     var idInstitution =
         id != null ? GlobalMemory.to.institutions![id].idinstitucion : 0;
-    var key = "di_que_eres_mi_perra$idInstitution";
+    var mykey = "\$\$elize_es_el_camino\$\$$idInstitution";
     // // decode whit blowfish key di_que_eres_mi_perra
     // var blowfish = BlowfishECB(
     //      Uint8List.fromList(key.codeUnits));
@@ -33,12 +37,32 @@ Future<void> inicializeOneSignal(String apiKey) async {
     // // uint8list to map
     // var map = json.decode(utf8.decode(decoded));
 
-    Uint8List claveSecretaBytes = Uint8List.fromList(key.codeUnits);
-    List<int> mensajeCifradoBytes =
-        base64.decode(result.notification.additionalData!["abc"]);
-    final blowfish = BlowfishECB(Uint8List.fromList(utf8.encode(key)));
-    var decryptedData =
-        blowfish.decode(result.notification.additionalData!["abc"]);
+    // Crear una instancia de AES
+    // Clave de cifrado
+
+    final generator = PBKDF2(hashAlgorithm: sha1);
+    final key = aes.Key.fromBase16(
+        HEX.encode(generator.generateKey(mykey, mykey, 1, 32)));
+    final iv = aes.IV
+        .fromBase16(HEX.encode(generator.generateKey(mykey, mykey, 1, 16)));
+
+    final encrypter =
+        aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
+
+    final decrypted =
+        encrypter.decrypt64(result.notification.additionalData!["abc"], iv: iv);
+    
+
+    // string to map
+    var map = json.decode(decrypted);
+
+
+
+    // ir a una pagina
+    Get.offAllNamed(
+      Routes.splash,
+      arguments: NotificationResponseModel.fromJson(map),
+    );
 
     GlobalMemory.to.debugLabelString.value =
         "Opened notification: \n${result.notification.jsonRepresentation().replaceAll("\\n", "\n")}";

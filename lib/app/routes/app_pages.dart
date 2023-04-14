@@ -43,6 +43,7 @@ import 'package:elize/app/modules/room-class/bindings/room_class_binding.dart';
 import 'package:elize/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize/app/modules/splash/views/splash_view.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
 
 part 'app_routes.dart';
 
@@ -66,6 +67,7 @@ class AppPages {
     GetPage(
       name: _Paths.splash,
       page: () => const SplashView(),
+      arguments: NotificationResponseModel,
       binding: SplashBinding(),
     ),
     GetPage(
