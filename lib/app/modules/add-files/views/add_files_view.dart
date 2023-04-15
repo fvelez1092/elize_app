@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -32,10 +35,11 @@ class AddFilesView extends GetView<AddFilesController> {
                   SizedBox(
                     width: 150,
                     child: MyButtonWidget(
-                      onPressed:!controller.isLoading.value? controller.sendFiles: null,
+                      onPressed: !controller.isLoading.value
+                          ? controller.sendFiles
+                          : null,
                       text: "Guardar",
                       height: 50,
-                      
                       isLoading: controller.isLoading,
                     ),
                   )
@@ -64,44 +68,93 @@ class AddFilesView extends GetView<AddFilesController> {
         ),
       ),
       const SizedBox(height: 15),
-      Obx(() => controller.files.isNotEmpty
-          ? ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: controller.files.length,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 5),
-                  child: Row(
+      Obx(() =>
+          controller.files.isNotEmpty || controller.filesOldView.isNotEmpty
+              ? SingleChildScrollView(
+                  child: Column(
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              controller.files[index].path.split("/").last,
-                              style: const TextStyle(fontSize: 16),
-                            ),
-                            Text(
-                              // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
-                              // rount 4 decimales
-                              "${(controller.files[index].lengthSync() / 1024 / 1024).toStringAsFixed(4)} MB",
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: () => controller.files.removeAt(index),
-                        icon: const Icon(Icons.delete, color: Colors.red),
-                      )
+                      ...controller.filesOldView
+                          .map((file) => itemFileOld(
+                              file, controller.filesOldView.indexOf(file)))
+                          .toList(),
+                      ...controller.files
+                          .map((file) =>
+                              itemFileNew(file, controller.files.indexOf(file)))
+                          .toList(),
                     ],
                   ),
-                );
-              },
-            )
-          : const Text("No hay archivos")),
+                )
+              : const Text("No hay archivos")),
     ];
+  }
+
+  Padding itemFileNew(File file, int index) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  file.path.split("/").last,
+                  style: const TextStyle(fontSize: 16),
+                ),
+                Text(
+                  // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
+                  // rount 4 decimales
+                  "${(file.lengthSync() / 1024 / 1024).toStringAsFixed(4)} MB",
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: () {
+              controller.files.removeAt(index);
+              controller.totalWeight = controller.totalWeight - file.lengthSync();
+            },
+            icon: const Icon(Icons.delete, color: Colors.red),
+          )
+        ],
+      ),
+    );
+  }
+
+  Padding itemFileOld(MyFiles file, int index) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  file.nombre,
+                  style: const TextStyle(fontSize: 16),
+                ),
+                Text(
+                  // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
+                  // rount 4 decimales
+                  "${(file.size / 1024 / 1024).toStringAsFixed(4)} MB",
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: () {
+              controller.filesOldView.removeAt(index);
+              controller.filesOld[ controller.filesOld.indexOf(file)].eliminado = true;
+              controller.totalWeight = controller.totalWeight - file.size;
+            },
+            icon: const Icon(Icons.delete, color: Colors.red),
+          )
+        ],
+      ),
+    );
   }
 
   List<Widget> _addComent() {

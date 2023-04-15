@@ -149,7 +149,7 @@ class ProductosCliente {
   dynamic precioPostulacion;
   int cantidad;
   int? pagado;
-  List<TotalPago> totalPago;
+  List<TotalPago>? totalPago;
   dynamic iddescuento;
   int descuento;
   dynamic productosClienteNombreDescuento;
@@ -194,7 +194,8 @@ class ProductosCliente {
         precioPostulacion: json["precio_postulacion"],
         cantidad: json["cantidad"],
         pagado: json["pagado"],
-        totalPago: List<TotalPago>.from(
+        totalPago:json["total_pago"] == null ? null :
+         List<TotalPago>.from(
             json["total_pago"].map((x) => TotalPago.fromJson(x))),
         iddescuento: json["iddescuento"],
         descuento: json["descuento"],
@@ -240,7 +241,8 @@ class ProductosCliente {
         "precio_postulacion": precioPostulacion,
         "cantidad": cantidad,
         "pagado": pagado,
-        "total_pago": List<dynamic>.from(totalPago.map((x) => x.toJson())),
+        "total_pago":  totalPago == null ? null :
+         List<dynamic>.from(totalPago!.map((x) => x.toJson())),
         "iddescuento": iddescuento,
         "descuento": descuento,
         "nombre_descuento": productosClienteNombreDescuento,

@@ -215,7 +215,7 @@ class Detalle {
   bool comentarios;
   String comentario;
   bool archivos;
-  List? archivo;
+  List<MyFiles>? archivo;
   String instrucciones;
   dynamic instruccionesArchivo;
   String observacion;
@@ -235,7 +235,13 @@ class Detalle {
         comentarios: json["comentarios"],
         comentario: json["comentario"],
         archivos: json["archivos"],
-        archivo: json["archivos"]  && json["archivo"].isNotEmpty? jsonDecode(json["archivo"]) : [],
+        archivo: json["archivos"]  && json["archivo"].isNotEmpty?
+          // List<myfiles>.from(
+          //   jsonDecode(json["archivo"]).map((x) => myfiles.fromJson(x)))
+          // list<map> to list<myfiles>
+          filesFromJson(json["archivo"])
+           
+         : [],
         instrucciones: json["instrucciones"],
         instruccionesArchivo: json["instrucciones_archivo"] == null
             ? null
@@ -291,5 +297,43 @@ class FechaEntrega {
         "fecha_entrega": fechaEntrega.toIso8601String(),
         "fecha_subir": fechaSubir,
         "fecha_actual": fechaActual.toIso8601String(),
+      };
+}
+
+
+List<MyFiles> filesFromJson(String str) =>
+    List<MyFiles>.from(json.decode(str).map(
+      (x) => 
+    MyFiles.fromJson(x)
+    ));
+
+class MyFiles {
+  MyFiles({
+    required this.nombre,
+    required this.nuevoNombre,
+    required this.path,
+    required this.size,
+  });
+
+  String nombre;
+  String nuevoNombre;
+  String path;
+  bool eliminado = false;
+  int size;
+  
+
+  factory MyFiles.fromJson(Map<String, dynamic> json) => MyFiles(
+        nombre: json["nombre"],
+        nuevoNombre: json["nuevo_nombre"]?? "",
+        path: json["path"],
+        size: json["size"]?? json["tamano"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "nombre": nombre,
+        "nuevo_nombre": nuevoNombre,
+        "path": path,
+        "eliminado": eliminado,
+        "size": size,
       };
 }

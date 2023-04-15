@@ -7,7 +7,7 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 const String apiUrl = 'https://test.api.elize.com.ec';
-// const String apiUrl = 'http://192.168.0.103:3001';
+// const String apiUrl = 'http://192.168.0.105:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';

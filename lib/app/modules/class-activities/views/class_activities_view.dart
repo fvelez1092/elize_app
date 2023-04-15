@@ -66,9 +66,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             ],
           ),
           const SizedBox(height: 15),
-          Obx(() => controller.isLoadingR.value
-              ? const Center(child: CircularProgressIndicator())
-              : columResourses(now, list: controller.listResourses)),
+           columResourses(now, list: controller.listResourses),
         ],
       ),
     );
@@ -93,13 +91,11 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             children: [_rowAtivityMode()],
           ),
           const SizedBox(height: 15),
-          Obx(() => controller.isLoading.value
-              ? const Center(child: CircularProgressIndicator())
-              : columActivities(now,
-                  list: isActive.value
-                      ? controller.listActivitiesActives
-                      : controller.listActivitiesFinish,
-                  isFinished: !isActive.value)),
+          columActivities(now,
+              list: isActive.value
+                  ? controller.listActivitiesActives
+                  : controller.listActivitiesFinish,
+              isFinished: !isActive.value),
         ],
       ),
     );
@@ -113,6 +109,9 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             date: item.creado,
             archivos: item.archivo,
             onTap: () {
+              if(controller.isLoadingR.value){
+                return;
+              }
               Get.toNamed(
                 Routes.classActivityResourceDetail,
                 arguments: item,
@@ -129,24 +128,15 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           now.month == item.fechaEntrega.fechaEntrega.month &&
           now.year == item.fechaEntrega.fechaEntrega.year;
       return CardActivityWidget(
-          title: item.detalle.parametroCalificacion,
-          description: item.detalle.nombre,
-          period: item.detalle.parcial,
-          date: DateFormat('dd/MM/yyyy').format(item.fechaEntrega.fechaEntrega),
-          time: isFinished
-              ? isToday
-                  ? "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inHours} horas"
-                  : "finalizada hace ${now.difference(item.fechaEntrega.fechaEntrega).inDays} dias"
-              : isToday
-                  ? "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inHours} horas"
-                  : "faltan ${item.fechaEntrega.fechaEntrega.difference(now).inDays} dias",
-          color: item.detalle.color,
-          archivos: item.detalle.archivos,
+          activitie: item,
           onTap: () {
+            if(!controller.isLoading.value){
             Get.toNamed(
               Routes.classActivityDetail,
               arguments: item,
             );
+
+            }
           });
     }).toList());
   }

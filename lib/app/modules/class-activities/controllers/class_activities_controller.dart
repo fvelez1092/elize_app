@@ -27,7 +27,7 @@ class ClassActivitiesController extends GetxController {
 
   RxList<Resource> listResourses = <Resource>[].obs;
 
-  final refreshController = RefreshController(initialRefresh: false);
+  final refreshController = RefreshController(initialRefresh: true);
   final refreshControllerR = RefreshController(initialRefresh: false);
 
   int page = 1;
@@ -61,8 +61,8 @@ class ClassActivitiesController extends GetxController {
       if (refreshController.isRefresh || isFirst) {
         page = 1;
         isLoading.value = true;
-        listActivitiesActives.clear();
-        listActivitiesFinish.clear();
+        // listActivitiesActives.clear();
+        // listActivitiesFinish.clear();
       }
       // isLoading.value = true;
       var response = await ap.getActivitiesClass(

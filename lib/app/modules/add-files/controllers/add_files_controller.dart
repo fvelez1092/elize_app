@@ -4,7 +4,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/refres_activitie_provider.dart';
 import 'package:elize/app/modules/class-activities/controllers/class_activities_controller.dart';
-import 'package:elize/app/modules/class-activity-detail/controllers/class_activity_detail_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -15,6 +14,9 @@ import 'package:get/get.dart';
 
 class AddFilesController extends GetxController {
   bool isFile = false;
+  RxList filesOldView = <MyFiles>[].obs;
+  var filesOld = <MyFiles>[];
+
   late Activitie activitie;
   RxList<File> files = <File>[].obs;
   // int maxFiles = 10;
@@ -34,6 +36,16 @@ class AddFilesController extends GetxController {
   void onInit() {
     isFile = Get.arguments["isFile"];
     activitie = Get.arguments["activitie"];
+    if(isFile) {
+      
+      filesOld.addAll(Get.arguments["files"]) ;
+      for (var element in filesOld) {
+        filesOldView.add(element);
+        totalWeight += element.size;
+      }
+    //  CREATE FILE from path url
+    
+    }
     comentController.text = activitie.detalle.comentario;
 
     super.onInit();
@@ -78,7 +90,7 @@ class AddFilesController extends GetxController {
         // muestra un mensaje de error
         showModal(
             "Error",
-            "has superado el peso máximo permitido de $maxWeight MB. "
+            "has superado el peso máximo permitido de ${maxWeight/1024 /1024} MB. "
                 "Elimina algunos archivos porfavor.");
       }
     }
@@ -87,8 +99,15 @@ class AddFilesController extends GetxController {
   Future<void> sendFiles() async {
     try {
       if (isFile) {
-        if (files.isEmpty) {
+        if (filesOldView.length == filesOld.length &&  files.isEmpty) {
           showModal("Error", "Debes agregar al menos un archivo.");
+          return;
+        }
+        if(maxWeight < totalWeight) {
+          showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight/1024 /1024} MB. "
+                "Elimina algunos archivos porfavor.");
           return;
         }
       } else {
@@ -101,6 +120,7 @@ class AddFilesController extends GetxController {
       final response = await refreshActivitieProvider.postActivitieFile(
         comentario: !isFile ? comentController.text : null,
         files: files,
+        filesOld: filesOld,
         idPediodo: dashboardController.representativeSelected.idperiodo,
         idestudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
@@ -114,16 +134,15 @@ class AddFilesController extends GetxController {
       );
       if (response.ok == true) {
         // if have push activity detail
-          Get.back();
-          Get.back();
+        Get.back();
+        Get.back();
         if (Get.isRegistered<ClassActivitiesController>()) {
           Get.find<ClassActivitiesController>()
               .refreshController
               .requestRefresh();
-        }else{
+        } else {
           // i here from home
           Get.find<HomeController>().fetchActivitiesPending();
-          
         }
       } else {
         // logout

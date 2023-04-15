@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/refresh_activitie_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
@@ -27,22 +28,11 @@ class RefreshActivitieProvider extends GetConnect {
       required int idclase,
       required int idparcial,
       required String? comentario,
-      required List<File>? files,
+      required List<File> files,
+      required List<MyFiles> filesOld,
       required int idusuario,
       required int idinstitucion,
       required String token}) async {
-    List<MultipartFile> multipartImageList = <MultipartFile>[];
-    if (files != null) {
-      for (var i = 0; i < files.length; i++) {
-        multipartImageList.add(
-          MultipartFile(files[i],
-              filename: files[i].path,
-              contentType: lookupMimeType(files[i]
-                  .path)!), //mapa que te devuelve el mimetype corresponddiente
-        );
-      }
-    }
-
     final data = jsonEncode({
       "idperiodo": idPediodo,
       "idpersona_estudiante": idPersonaEstudiante,
@@ -53,7 +43,22 @@ class RefreshActivitieProvider extends GetConnect {
       "comentario": comentario,
       "idusuario": idusuario,
       "idinstitucion": idinstitucion,
+      "archivos_anteriores": filesOld
     });
+
+    List<MultipartFile> multipartImageList = <MultipartFile>[];
+    if (files.isNotEmpty) {
+      for (var i = 0; i < files.length; i++) {
+        multipartImageList.add(
+          MultipartFile(
+            files[i],
+            filename: files[i].path,
+            contentType: lookupMimeType(files[i].path)!,
+          ), //mapa que te devuelve el mimetype corresponddiente
+        );
+      }
+    }
+
     FormData form = FormData({});
     form.fields.add(MapEntry("data", data));
     for (var element in multipartImageList) {

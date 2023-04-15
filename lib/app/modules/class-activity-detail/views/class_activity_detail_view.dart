@@ -121,7 +121,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
             onTap: () => Get.toNamed(
               Routes.addFiles,
-              arguments: {"isFile":true, "activitie": controller.activitie},
+              arguments: {"isFile":true, "activitie": controller.activitie, "files": controller.activitie.detalle.archivo},
             ),
           ),
       ],
@@ -323,8 +323,8 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           ...controller.activitie.detalle.archivo!
               .map((element) => GestureDetector(
                   onTap: () async =>
-                      _downloadFile(element["path"], element["nombre"]),
-                  child: shadeContainer(element["nombre"])))
+                      _downloadFile(element.path, element.nombre),
+                  child: shadeContainer(element.nombre)))
               .toList(),
          
                   if(!controller.activitie.detalle.archivos)  shadeContainer("Esta actividad no permite archivos".toUpperCase()),
@@ -340,6 +340,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
     return Container(
         // width: 10,
         // height: 10,
+        margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
         decoration: BoxDecoration(
             color: Get.theme.colorScheme.onBackground,
