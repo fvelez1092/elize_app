@@ -1,6 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 const String apiUrl = 'https://test.api.elize.com.ec';
@@ -12,7 +15,8 @@ const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula-virtual';
 const String activitieUrl = '/aula-virtual/mostrar-actividades';
 const String refreshActivitieUrl = '/aula-virtual/actualizar-actividad';
-const String activitiePendingUrl = '/aula-virtual/mostrar-actividades-pendientes';
+const String activitiePendingUrl =
+    '/aula-virtual/mostrar-actividades-pendientes';
 const String resourseUrl = '/aula-virtual/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
@@ -44,4 +48,26 @@ Future<ModulesResponse> fetchInitialData({
       modules: respuesta, id: idpersonaEstudiante);
   return respuesta;
   // update();
+}
+
+void gotoNotification({
+  required NotificationResponseModel dataNotification,
+}) {
+  switch (dataNotification.tab) {
+    case Tab.COMUNICACION:
+      Get.toNamed(Routes.comunicationDetail,
+          arguments: Comunication(
+            id: dataNotification.datos.id,
+            asunto: dataNotification.datos.asunto,
+            tipoComunicacion: dataNotification.datos.tipoComunicacion,
+            comunicado: dataNotification.datos.comunicado,
+            fechaComunicacion: dataNotification.datos.fechaComunicacion,
+            comunicado2: null,
+            prioridadComunicacion: dataNotification.datos.prioridadComunicacion,
+            visto: true,
+          ));
+      break;
+
+    default:
+  }
 }

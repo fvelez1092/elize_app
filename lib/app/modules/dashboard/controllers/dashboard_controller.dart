@@ -14,13 +14,28 @@ class DashboardController extends GetxController {
   late Representado representativeSelected;
 
   @override
-  void onInit() {
+  void onInit()async {
     super.onInit();
     modules = Get.arguments;
     representativesActives = modules.representados;
     representativeSelected = representativesActives.firstWhere(
       (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
     );
+    
+  }
+  @override
+  void onReady() {
+    super.onReady();
+    2.5.delay(() => checkNotification());
+   
+  }
+  void checkNotification() {
+    if (GlobalMemory.to.haveNotification()) {
+       gotoNotification(
+        dataNotification: GlobalMemory.to.dataNotification!,
+      );
+
+    }
   }
 
   void onItemTapped(int index) {

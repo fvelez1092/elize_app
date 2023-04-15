@@ -46,26 +46,26 @@ class Comunication {
       required this.asunto,
       this.emisor,
       required this.tipoComunicacion,
-      required this.detalle,
+      this.detalle,
       required this.comunicado,
       required this.fechaComunicacion,
       required this.comunicado2,
       required this.prioridadComunicacion,
       required this.visto,
-      required this.archivos,
+      this.archivos,
       this.archivosUrl});
 
   int id;
   String asunto;
   String? emisor;
   String tipoComunicacion;
-  String detalle;
+  String? detalle;
   String comunicado;
   DateTime? fechaComunicacion;
   DateTime? comunicado2;
   PrioridadComunicacion prioridadComunicacion;
   bool visto;
-  bool archivos;
+  bool? archivos;
   String? archivosUrl;
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(

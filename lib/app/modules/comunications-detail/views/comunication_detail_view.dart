@@ -109,7 +109,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   // ),
                   // print html
                   // Html(data: controller.comunication.detalle),
-                  HtmlWidget(controller.comunication.detalle)
+                  Obx(()=>controller.isLoading.value ? 
+                  const Center(child: CircularProgressIndicator()) 
+                  : HtmlWidget(controller.comunication.detalle ??""))
                 ],
               ),
             ]),

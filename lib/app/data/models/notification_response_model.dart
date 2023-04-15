@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:elize/app/data/models/collecting_response_model.dart';
+import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
     NotificationResponseModel.fromJson(json.decode(str));
@@ -14,6 +14,31 @@ String notificationResponseModelToJson(NotificationResponseModel data) =>
 
 class NotificationResponseModel {
   NotificationResponseModel({
+    required this.ok,
+    required this.tab,
+    required this.datos,
+  });
+
+  bool ok;
+  Tab tab;
+  Datos datos;
+
+  factory NotificationResponseModel.fromJson(Map<String, dynamic> json) =>
+      NotificationResponseModel(
+        ok: json["ok"],
+        tab: tapValues.map[json["tab"]]!,
+        datos: Datos.fromJson(json["datos"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "ok": ok,
+        "tab": tapValues.reverse[tab],
+        "datos": datos.toJson(),
+      };
+}
+
+class Datos {
+  Datos({
     required this.id,
     required this.idpersonaEstudiante,
     required this.asunto,
@@ -30,22 +55,22 @@ class NotificationResponseModel {
   String asunto;
   String contenido;
   String tipoComunicacion;
-  String prioridadComunicacion;
+  PrioridadComunicacion prioridadComunicacion;
   String comunicado;
   DateTime fechaComunicacion;
-  Tab tab;
+  String tab;
 
-  factory NotificationResponseModel.fromJson(Map<String, dynamic> json) =>
-      NotificationResponseModel(
+  factory Datos.fromJson(Map<String, dynamic> json) => Datos(
         id: json["id"],
         idpersonaEstudiante: json["idpersona_estudiante"],
         asunto: json["asunto"],
         contenido: json["contenido"],
         tipoComunicacion: json["tipo_comunicacion"],
-        prioridadComunicacion: json["prioridad_comunicacion"],
+        prioridadComunicacion:
+            prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
-        tab: tapValues.map[json["prioridad_comunicacion"]]!,
+        tab: json["tab"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -54,10 +79,11 @@ class NotificationResponseModel {
         "asunto": asunto,
         "contenido": contenido,
         "tipo_comunicacion": tipoComunicacion,
-        "prioridad_comunicacion": prioridadComunicacion,
+        "prioridad_comunicacion":
+            prioridadComunicacionValues.reverse[prioridadComunicacion],
         "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
-        "tab": tapValues.reverse[tab],
+        "tab": tab,
       };
 }
 

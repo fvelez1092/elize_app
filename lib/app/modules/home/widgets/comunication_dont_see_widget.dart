@@ -80,7 +80,7 @@ class ComunicationDontSeeWidget extends StatelessWidget {
                             size: 15,
                           )
                         : const SizedBox.shrink(),
-                    if (comunication.archivos)
+                    if (comunication.archivos!)
                       const Icon(
                         Icons.attach_file,
                         color: ColorsApp.black,

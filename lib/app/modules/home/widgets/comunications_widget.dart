@@ -40,11 +40,7 @@ class ComunicationsWidget extends StatelessWidget {
                   child: Text("Cargando..."),
                 )
               : Column(children: _buildComunications2(mysComunications)))
-          : Obx(() => cc.isLoadingDR.value
-              ? const Center(
-                  child: Text("Cargando..."),
-                )
-              : Column(children: _buildComunications2(mysComunications))),
+          : Obx(() => Column(children: _buildComunications2(mysComunications))),
     ]);
   }
 

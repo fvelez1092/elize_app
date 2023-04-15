@@ -7,18 +7,20 @@ import 'package:get/get.dart';
 class ComunicationDetailController extends GetxController {
   late Comunication comunication;
   late ComunicationProvider cp;
+  final isLoading = true.obs;
   @override
   void onInit() async {
+    super.onInit();
     cp = Get.find();
 
     comunication = Get.arguments;
 
     await getDetail();
 
-    super.onInit();
   }
 
   Future<void> getDetail() async {
+   await  GlobalMemory.to.removeNotification();
     var detail = await cp.getDetalle(
         idPediodo: dashboardController.representativeSelected.idperiodo,
         idPersonaEstudiante:
@@ -29,5 +31,8 @@ class ComunicationDetailController extends GetxController {
 
     comunication.archivosUrl = detail.datos[0].archivosUrl;
     comunication.emisor = detail.datos[0].emisor;
+    comunication.detalle = detail.datos[0].detalle;
+    comunication.archivos = detail.datos[0].archivos;
+    isLoading.value = false;
   }
 }

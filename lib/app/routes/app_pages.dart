@@ -67,7 +67,6 @@ class AppPages {
     GetPage(
       name: _Paths.splash,
       page: () => const SplashView(),
-      arguments: NotificationResponseModel,
       binding: SplashBinding(),
     ),
     GetPage(

@@ -1,13 +1,15 @@
 import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:elize/app/data/models/user_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 class GlobalMemory {
-  final debugLabelString = "Waiting for token...".obs;
   User? user;
+
+  NotificationResponseModel? dataNotification;
 
   String? userIdDevice;
 
@@ -27,6 +29,21 @@ class GlobalMemory {
 
   List<Representative> get representatives => accessType.representatives!;
   List<Representado> representatidesActivos = [];
+
+  // HAVE NOTIFICATION
+  bool haveNotification() {
+    if (box.hasData("notification")) {
+      dataNotification =
+          NotificationResponseModel.fromJson(box.read("notification"));
+      return true;
+    }
+    return false;
+  }
+
+  // remove notification
+  Future<void> removeNotification() async {
+    await box.remove("notification");
+  }
 
   Future<void> logout() async {
     await box.erase();
