@@ -6,6 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+enum time { dias, horas, minutos }
+
+// time values
+const Map<time, String> timeValues = {
+  time.dias: 'dias',
+  time.horas: 'horas',
+  time.minutos: 'minutos',
+};
+
 class CardActivityWidget extends StatelessWidget {
   const CardActivityWidget(
       {super.key, required this.activitie, required this.onTap});
@@ -15,40 +24,7 @@ class CardActivityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String tipoTiempo = "dias";
-    String strTime = "finaliza en";
-    var timeActivitie = activitie.fechaEntrega.fechaEntrega
-        .difference(activitie.fechaEntrega.fechaActual)
-        .inDays;
-    if (timeActivitie >= 1) {
-    } else if (timeActivitie < 1 && timeActivitie > 0) {
-      timeActivitie = activitie.fechaEntrega.fechaEntrega
-          .difference(activitie.fechaEntrega.fechaActual)
-          .inHours;
-      tipoTiempo = "horas";
-    } else if (timeActivitie < 1 && timeActivitie > 0) {
-      timeActivitie = activitie.fechaEntrega.fechaEntrega
-          .difference(activitie.fechaEntrega.fechaActual)
-          .inMinutes;
-      tipoTiempo = "minutos";
-    } else {
-      strTime = "finalizo hace";
-      timeActivitie = activitie.fechaEntrega.fechaActual
-          .difference(activitie.fechaEntrega.fechaEntrega)
-          .inDays;
-      if (timeActivitie < 1 && timeActivitie > 0) {
-        timeActivitie = activitie.fechaEntrega.fechaActual
-            .difference(activitie.fechaEntrega.fechaEntrega)
-            .inHours;
-        tipoTiempo = "horas";
-      }
-      if (timeActivitie < 1 && timeActivitie > 0) {
-        timeActivitie = activitie.fechaEntrega.fechaActual
-            .difference(activitie.fechaEntrega.fechaEntrega)
-            .inMinutes;
-        tipoTiempo = "minutos";
-      }
-    }
+    var tiempo = getTiempo();
 
     return GestureDetector(
       onTap: () => onTap(),
@@ -94,8 +70,8 @@ class CardActivityWidget extends StatelessWidget {
                             color: Get.theme.colorScheme.onBackground,
                           ),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                        child: Icon(
+                              horizontal: 10, vertical: 2),
+                          child: Icon(
                             activitie.calificacion.calificacion
                                 ? Icons.check
                                 : Icons.close,
@@ -103,7 +79,7 @@ class CardActivityWidget extends StatelessWidget {
                                 ? Colors.green
                                 : Colors.red,
                           ),
-                      )
+                        )
                       : Container(
                           decoration: BoxDecoration(
                             borderRadius:
@@ -111,15 +87,15 @@ class CardActivityWidget extends StatelessWidget {
                             color: Get.theme.colorScheme.onBackground,
                           ),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                        child: Text(
+                              horizontal: 10, vertical: 2),
+                          child: Text(
                             activitie.calificacion.calificacion ?? "",
                             style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: ColorsApp.titleDrawer),
                           ),
-                      ),
+                        ),
               ],
             ),
             const SizedBox(
@@ -197,7 +173,8 @@ class CardActivityWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "$strTime ${timeActivitie}  $tipoTiempo",
+                    // "$strTime ${timeActivitie}  $tipoTiempo",
+                    "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? 1 : 0))}",
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w900,
@@ -208,6 +185,12 @@ class CardActivityWidget extends StatelessWidget {
                 ),
                 Row(
                   children: [
+                    if (activitie.detalle.comentarios)
+                      const Icon(
+                        Icons.comment_outlined,
+                        color: ColorsApp.black,
+                        size: 15,
+                      ),
                     if (activitie.detalle.archivos)
                       const Icon(
                         Icons.attach_file,
@@ -220,5 +203,74 @@ class CardActivityWidget extends StatelessWidget {
             ),
           ]),
     );
+  }
+
+  Map<String, dynamic> getTiempo() {
+    if (activitie.fechaEntrega.fechaEntrega
+            .difference(activitie.fechaEntrega.fechaActual)
+            .inDays >
+        0) {
+      return <String, dynamic>{
+        "strTime": "finaliza en",
+        "time": activitie.fechaEntrega.fechaEntrega
+            .difference(activitie.fechaEntrega.fechaActual)
+            .inDays,
+        "type": time.dias
+      };
+    } else if (activitie.fechaEntrega.fechaEntrega
+            .difference(activitie.fechaEntrega.fechaActual)
+            .inHours >
+        0) {
+      return <String, dynamic>{
+        "strTime": "finaliza en",
+        "time": activitie.fechaEntrega.fechaEntrega
+            .difference(activitie.fechaEntrega.fechaActual)
+            .inHours,
+        "type": time.horas
+      };
+    } else if (activitie.fechaEntrega.fechaEntrega
+            .difference(activitie.fechaEntrega.fechaActual)
+            .inMinutes >
+        0) {
+      return <String, dynamic>{
+        "strTime": "finaliza en",
+        "time": activitie.fechaEntrega.fechaEntrega
+            .difference(activitie.fechaEntrega.fechaActual)
+            .inMinutes,
+        "type": time.minutos
+      };
+    } else {
+      if (activitie.fechaEntrega.fechaActual
+              .difference(activitie.fechaEntrega.fechaEntrega)
+              .inDays >
+          0) {
+        return <String, dynamic>{
+          "strTime": "finalizó hace",
+          "time": activitie.fechaEntrega.fechaActual
+              .difference(activitie.fechaEntrega.fechaEntrega)
+              .inDays,
+          "type": time.dias
+        };
+      } else if (activitie.fechaEntrega.fechaActual
+              .difference(activitie.fechaEntrega.fechaEntrega)
+              .inHours >
+          0) {
+        return <String, dynamic>{
+          "strTime": "finalizó hace",
+          "time": activitie.fechaEntrega.fechaActual
+              .difference(activitie.fechaEntrega.fechaEntrega)
+              .inHours,
+          "type": time.horas
+        };
+      } else {
+        return <String, dynamic>{
+          "strTime": "finalizó hace",
+          "time": activitie.fechaEntrega.fechaActual
+              .difference(activitie.fechaEntrega.fechaEntrega)
+              .inMinutes,
+          "type": time.minutos
+        };
+      }
+    }
   }
 }
