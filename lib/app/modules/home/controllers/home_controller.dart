@@ -50,7 +50,7 @@ class HomeController extends GetxController {
         GlobalMemory.to.logout();
         Get.snackbar('Error', response.observacion);
       }
-    } catch (e) {
+    } catch  ( e ) {
       if (kDebugMode) {
         print(e);
       }

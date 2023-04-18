@@ -48,6 +48,7 @@ class HomeView extends GetView<HomeController> {
           ),
           ComunicationsWidget(
             title: "Comunicaciones no leidas",
+            
             all: false,
           ),
           const SizedBox(

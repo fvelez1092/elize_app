@@ -32,22 +32,18 @@ class RoomClassView extends GetView<RoomClassController> {
             height: 10,
           ),
           Obx(
-            () => controller.isLoading.value
-                ? const Center(
-                    child: CircularProgressIndicator(),
-                  )
-                : ContainerSectionWidget(
-                    children: [
-                      const MyTitleBarWidget(
-                        title: "Aula de clases",
-                        // height: 30,
-                      ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      ..._list()
-                    ],
-                  ),
+            ()=> ContainerSectionWidget(
+              children: [
+                const MyTitleBarWidget(
+                  title: "Aula de clases",
+                  // height: 30,
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                ..._list()
+              ],
+            ),
           ),
         ],
       ),
@@ -59,7 +55,8 @@ class RoomClassView extends GetView<RoomClassController> {
         .map(
           (e) => GestureDetector(
             onTap: () {
-              Get.toNamed(Routes.classActivities, arguments: e);
+              if (controller.isLoading.value) return; 
+                Get.toNamed(Routes.classActivities, arguments: e);
             },
             child: SubjectCardWidget(
               subject: e.asignatura,

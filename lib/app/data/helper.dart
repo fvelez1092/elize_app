@@ -23,6 +23,8 @@ const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/colecturia/mostrar-productos';
 
+const int timeout = 10;
+
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,
   required int idtipoAcceso,
@@ -71,3 +73,79 @@ void gotoNotification({
     default:
   }
 }
+enum time { dias, horas, minutos }
+const Map<time, String> timeValues = {
+  time.dias: 'dias',
+  time.horas: 'horas',
+  time.minutos: 'minutos',
+};
+
+
+Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
+    if (fechaEntrega
+            .difference(fechaActual)
+            .inDays >
+        0) {
+      return <String, dynamic>{
+        "strTime": "finaliza en",
+        "time": fechaEntrega
+            .difference(fechaActual)
+            .inDays,
+        "type": time.dias
+      };
+    } else if (fechaEntrega
+            .difference(fechaActual)
+            .inHours >
+        0) {
+      return <String, dynamic>{
+        "strTime": "finaliza en",
+        "time": fechaEntrega
+            .difference(fechaActual)
+            .inHours,
+        "type": time.horas
+      };
+    } else if (fechaEntrega
+            .difference(fechaActual)
+            .inMinutes >
+        0) {
+      return <String, dynamic>{
+        "strTime": "finaliza en",
+        "time": fechaEntrega
+            .difference(fechaActual)
+            .inMinutes,
+        "type": time.minutos
+      };
+    } else {
+      if (fechaActual
+              .difference(fechaEntrega)
+              .inDays >
+          0) {
+        return <String, dynamic>{
+          "strTime": "finalizó hace",
+          "time": fechaActual
+              .difference(fechaEntrega)
+              .inDays,
+          "type": time.dias
+        };
+      } else if (fechaActual
+              .difference(fechaEntrega)
+              .inHours >
+          0) {
+        return <String, dynamic>{
+          "strTime": "finalizó hace",
+          "time": fechaActual
+              .difference(fechaEntrega)
+              .inHours,
+          "type": time.horas
+        };
+      } else {
+        return <String, dynamic>{
+          "strTime": "finalizó hace",
+          "time": fechaActual
+              .difference(fechaEntrega)
+              .inMinutes,
+          "type": time.minutos
+        };
+      }
+    }
+  }

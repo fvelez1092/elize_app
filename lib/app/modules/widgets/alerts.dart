@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:intl/intl.dart';
 
-void showModal(String title, String message) {
+void showModal(String title, String message, {TextStyle? styleTilte, TextStyle? styleMessage}) {
   Get.dialog(
     AlertDialog(
       shape: RoundedRectangleBorder(
@@ -17,9 +17,9 @@ void showModal(String title, String message) {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(title, style:styleTilte ?? const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 10), 
-          Text(message),
+          Text(message , style: styleMessage ?? const TextStyle(fontWeight: FontWeight.normal)),
           const SizedBox(height: 20),
           MyButtonWidget(
             onPressed: () {

@@ -4,9 +4,12 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize/app/modules/acces-tipes/views/acces_tipes_view.dart';
+import 'package:elize/app/modules/activity-history/bindings/activity_history_binding.dart';
+import 'package:elize/app/modules/activity-history/views/activity_history_view.dart';
 import 'package:elize/app/modules/add-files/bindings/add_files_binding.dart';
 import 'package:elize/app/modules/add-files/views/add_files_view.dart';
 import 'package:elize/app/modules/calendar/bindings/calendar_binding.dart';
@@ -43,7 +46,6 @@ import 'package:elize/app/modules/room-class/bindings/room_class_binding.dart';
 import 'package:elize/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize/app/modules/splash/views/splash_view.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
 
 part 'app_routes.dart';
 
@@ -153,6 +155,12 @@ class AppPages {
       name: _Paths.collecting,
       page: () => CollectingView(),
       binding: CollectingBinding(),
+    ),
+    GetPage(
+      name: _Paths.ACTIVITY_HISTORY,
+      page: () => ActivityHistoryView(),
+      arguments: Activitie,
+      binding: ActivityHistoryBinding(),
     ),
   ];
 }

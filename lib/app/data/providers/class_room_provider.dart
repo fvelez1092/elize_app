@@ -14,6 +14,8 @@ class ClassRoomProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + classRoomUrl;
+    // timeout
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ClassRoomResponse> getClassRooms(

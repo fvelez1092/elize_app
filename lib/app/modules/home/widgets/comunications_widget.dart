@@ -34,13 +34,7 @@ class ComunicationsWidget extends StatelessWidget {
       const SizedBox(
         height: 10,
       ),
-      all
-          ? Obx(() => cc.isLoading.value
-              ? const Center(
-                  child: Text("Cargando..."),
-                )
-              : Column(children: _buildComunications2(mysComunications)))
-          : Obx(() => Column(children: _buildComunications2(mysComunications))),
+      Obx(() => Column(children: _buildComunications2(mysComunications))),
     ]);
   }
 
@@ -64,10 +58,8 @@ class ComunicationsWidget extends StatelessWidget {
       if (fecha != thisDate) {
         items.add(MyTitleBarWidget(
           title: item.fechaComunicacion != null
-              ? 
-              item.fechaComunicacion!.day == DateTime.now().day &&
+              ? item.fechaComunicacion!.day == DateTime.now().day &&
                       item.fechaComunicacion!.month == DateTime.now().month
-
                   ? "Hoy"
                   : '${item.fechaComunicacion!.day} de ${mapMonths[item.fechaComunicacion!.month]!.toLowerCase()}'
               : '${item.comunicado2!.day} de ${mapMonths[item.comunicado2!.month]!.toLowerCase()}',

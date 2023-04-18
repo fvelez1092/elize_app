@@ -23,6 +23,7 @@ abstract class Routes {
   static const qualification = _Paths.qualification;
   static const calendar = _Paths.calendar;
   static const collecting = _Paths.collecting;
+  static const ACTIVITY_HISTORY = _Paths.ACTIVITY_HISTORY;
 }
 
 abstract class _Paths {
@@ -45,4 +46,5 @@ abstract class _Paths {
   static const qualification = '/qualification';
   static const calendar = '/calendar';
   static const collecting = '/collecting';
+  static const ACTIVITY_HISTORY = '/activity-history';
 }

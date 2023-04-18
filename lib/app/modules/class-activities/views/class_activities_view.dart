@@ -5,6 +5,7 @@ import 'package:elize/app/modules/class-activities/widgets/card_resurce_widget.d
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
@@ -66,7 +67,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             ],
           ),
           const SizedBox(height: 15),
-           columResourses(now, list: controller.listResourses),
+          columResourses(now, list: controller.listResourses),
         ],
       ),
     );
@@ -102,14 +103,21 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
   }
 
   Column columResourses(DateTime now, {required List<Resource> list}) {
-    return Column(children: [
+    return list.isEmpty?
+    Column(
+      children: const[
+         SizedBox(height: 50),
+         DontDataWidget(),
+      ],
+    ):
+    Column(children: [
       for (var item in list)
         CardResourseWidget(
             title: item.nombre,
             date: item.creado,
             archivos: item.archivo,
             onTap: () {
-              if(controller.isLoadingR.value){
+              if (controller.isLoadingR.value) {
                 return;
               }
               Get.toNamed(
@@ -122,7 +130,14 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
 
   Column columActivities(DateTime now,
       {required List<Activitie> list, required bool isFinished}) {
-    return Column(
+    return list.isEmpty?
+    Column(
+      children: const[
+         SizedBox(height: 50),
+         DontDataWidget(),
+      ],
+    )
+    : Column(
         children: list.map((item) {
       final isToday = now.day == item.fechaEntrega.fechaEntrega.day &&
           now.month == item.fechaEntrega.fechaEntrega.month &&
@@ -130,12 +145,11 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
       return CardActivityWidget(
           activitie: item,
           onTap: () {
-            if(!controller.isLoading.value){
-            Get.toNamed(
-              Routes.classActivityDetail,
-              arguments: item,
-            );
-
+            if (!controller.isLoading.value) {
+              Get.toNamed(
+                Routes.classActivityDetail,
+                arguments: item,
+              );
             }
           });
     }).toList());
@@ -181,27 +195,25 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             onTap: () {
               isActive.value = false;
             },
-            child: Obx(
-              () => Container(
-                decoration: BoxDecoration(
-                  color: !isActive.value
-                      ? Get.theme.colorScheme.primary
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(6.0),
-                  child: Text(
-                    'Finalizadas',
-                    style: TextStyle(
-                      color: !isActive.value
-                          ? Get.theme.colorScheme.surface
-                          : ColorsApp.titleDrawer,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    textAlign: TextAlign.center,
+            child: Container(
+              decoration: BoxDecoration(
+                color: !isActive.value
+                    ? Get.theme.colorScheme.primary
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(6.0),
+                child: Text(
+                  'Finalizadas',
+                  style: TextStyle(
+                    color: !isActive.value
+                        ? Get.theme.colorScheme.surface
+                        : ColorsApp.titleDrawer,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
                   ),
+                  textAlign: TextAlign.center,
                 ),
               ),
             ),

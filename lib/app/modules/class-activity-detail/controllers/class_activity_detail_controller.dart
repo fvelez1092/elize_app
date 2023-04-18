@@ -1,6 +1,7 @@
 import 'dart:isolate';
 import 'dart:ui';
 
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
@@ -9,10 +10,15 @@ class ClassActivityDetailController extends GetxController {
   late Activitie activitie;
 
   late final ReceivePort _port;
+  late Map<String, dynamic> tiempo;
 
   @override
   void onInit() {
     activitie = Get.arguments;
+    tiempo = getTiempo( activitie.aulaVirtual.correccion >= 1
+            ? activitie.aulaVirtual.fechaDeberExtendido!
+            : activitie.fechaEntrega.fechaEntrega,
+        activitie.fechaEntrega.fechaActual);
     _port = ReceivePort();
 
     IsolateNameServer.registerPortWithName(

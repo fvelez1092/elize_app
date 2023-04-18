@@ -61,7 +61,7 @@ class ComunicationsController extends GetxController {
       if (refreshController.isRefresh || isFirst) {
         page = 1;
         isLoading.value = true;
-        comunications.clear();
+        // comunications.clear();
       }
       var response = await cp.getComunication(
         idPediodo: dashboardController.representativeSelected.idperiodo,
@@ -111,6 +111,7 @@ class ComunicationsController extends GetxController {
 
   void onTapComunication(Comunication comunication, {bool fromHome = true}) {
     // pushNamed(routeName: '/comunication', comunication: comunication);
+     if (fromHome && isLoadingDR.value ) return; 
     comunication.visto = true;
     if (fromHome) {
       comunications

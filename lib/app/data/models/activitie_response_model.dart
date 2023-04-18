@@ -83,7 +83,7 @@ class AulaVirtual {
     required this.archivoEntregado,
     required this.habilitarDeber,
     required this.habilitarPlazoExtendido,
-    required this.fechaDeberExtendido,
+    this.fechaDeberExtendido,
     required this.correccion,
     required this.fechaArchivoCorreccion,
   });
@@ -94,18 +94,20 @@ class AulaVirtual {
   bool entregado;
   bool calificado;
   String fechaComentarioSubida;
-  String fechaComentarioSubidaModificacion;
+  List<String> fechaComentarioSubidaModificacion;
   String fechaArchivoSubida;
-  String fechaArchivoSubidaModificacion;
+  List<String> fechaArchivoSubidaModificacion;
   bool comentarioEntregado;
   bool archivoEntregado;
   bool habilitarDeber;
   bool habilitarPlazoExtendido;
-  String fechaDeberExtendido;
+  DateTime? fechaDeberExtendido;
   int correccion;
   String fechaArchivoCorreccion;
 
-  factory AulaVirtual.fromJson(Map<String, dynamic> json) => AulaVirtual(
+  factory AulaVirtual.fromJson(Map<String, dynamic> json) {
+
+    return AulaVirtual(
         fechaDeberCalificado: json["fecha_deber_calificado"],
         fechaDeberModificado: json["fecha_deber_modificado"],
         botonTrabajar: json["botonTrabajar"],
@@ -113,19 +115,48 @@ class AulaVirtual {
         calificado: json["calificado"],
         fechaComentarioSubida: json["fecha_comentario_subida"],
         fechaComentarioSubidaModificacion:
-            json["fecha_comentario_subida_modificacion"],
+            json["fecha_comentario_subida_modificacion"].toString().isNotEmpty
+                ? List<String>.from(
+                    json["fecha_comentario_subida_modificacion"]
+                        .toString()
+                        .substring(
+                            1,
+                            json["fecha_comentario_subida_modificacion"]
+                                    .toString()
+                                    .length -
+                                1)
+                        .split(",")
+                        // .map((x) => DateTime.parse(
+                        //       x,
+                        //     )),
+                  )
+                : [],
         fechaArchivoSubida: json["fecha_archivo_subida"],
         fechaArchivoSubidaModificacion:
-            json["fecha_archivo_subida_modificacion"],
+            json["fecha_archivo_subida_modificacion"].toString().isNotEmpty
+            ? List<String>.from(
+                json["fecha_archivo_subida_modificacion"]
+                    .toString()
+                    .substring(
+                        1,
+                        json["fecha_archivo_subida_modificacion"]
+                                .toString()
+                                .length -
+                            1)
+                    .split(","))
+            : [],
         comentarioEntregado: json["comentario_entregado"],
         archivoEntregado: json["archivo_entregado"],
         habilitarDeber: json["habilitar_deber"],
         habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
-        fechaDeberExtendido: json["fecha_deber_extendido"],
+        fechaDeberExtendido: json["fecha_deber_extendido"].toString().isNotEmpty
+            ? DateTime.parse(json["fecha_deber_extendido"])
+            : null,
         correccion: json["correccion"],
         fechaArchivoCorreccion: json["fecha_archivo_correccion"],
       );
-
+    
+  }
   Map<String, dynamic> toJson() => {
         "fecha_deber_calificado": fechaDeberCalificado,
         "fecha_deber_modificado": fechaDeberModificado,
@@ -235,18 +266,17 @@ class Detalle {
         comentarios: json["comentarios"],
         comentario: json["comentario"],
         archivos: json["archivos"],
-        archivo: json["archivos"]  && json["archivo"].isNotEmpty?
-          // List<myfiles>.from(
-          //   jsonDecode(json["archivo"]).map((x) => myfiles.fromJson(x)))
-          // list<map> to list<myfiles>
-          filesFromJson(json["archivo"])
-           
-         : [],
+        archivo: json["archivos"] && json["archivo"].isNotEmpty
+            ?
+            // List<myfiles>.from(
+            //   jsonDecode(json["archivo"]).map((x) => myfiles.fromJson(x)))
+            // list<map> to list<myfiles>
+            filesFromJson(json["archivo"])
+            : [],
         instrucciones: json["instrucciones"],
         instruccionesArchivo: json["instrucciones_archivo"] == null
             ? null
-            :
-            jsonDecode(json["instrucciones_archivo"]),
+            : jsonDecode(json["instrucciones_archivo"]),
         observacion: json["observacion"],
       );
 
@@ -300,33 +330,34 @@ class FechaEntrega {
       };
 }
 
-
 List<MyFiles> filesFromJson(String str) =>
-    List<MyFiles>.from(json.decode(str).map(
-      (x) => 
-    MyFiles.fromJson(x)
-    ));
+    List<MyFiles>.from(json.decode(str).map((x) => MyFiles.fromJson(x)));
 
 class MyFiles {
   MyFiles({
     required this.nombre,
     required this.nuevoNombre,
     required this.path,
+    this.correccion,
+    this.comentario,
     required this.size,
   });
 
   String nombre;
   String nuevoNombre;
   String path;
+  int? correccion;
+  String? comentario;
   bool eliminado = false;
   int size;
-  
 
   factory MyFiles.fromJson(Map<String, dynamic> json) => MyFiles(
         nombre: json["nombre"],
-        nuevoNombre: json["nuevo_nombre"]?? "",
+        nuevoNombre: json["nuevo_nombre"] ?? "",
         path: json["path"],
-        size: json["size"]?? json["tamano"],
+        correccion: json["correccion"],
+        comentario: json["comentario"],
+        size: json["size"] ?? json["tamano"],
       );
 
   Map<String, dynamic> toJson() => {

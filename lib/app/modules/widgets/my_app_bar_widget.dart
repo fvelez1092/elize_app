@@ -10,8 +10,9 @@ class MyAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      height: 60,
+      padding:  const EdgeInsets.only(right: 15, left: 15, ),
+      height: 50+MediaQuery.of(context).padding.top,
+      alignment: Alignment.bottomCenter,
       color: Get.theme.colorScheme.surface,
       child: Row(
         children: <Widget>[

@@ -27,9 +27,6 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    final DateTime now = DateTime.now();
-
-    bool isActive = controller.activitie.fechaEntrega.fechaEntrega.isAfter(now);
     return SafeArea(
       child: Scaffold(
         body: Column(children: [
@@ -43,12 +40,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             subTitle1: "Detalles",
             subTitle2: "Mesa de trabajo",
           ),
-          Obx(() =>
-              isActivities.value ? _infoDetail(now, isActive) : _infoDesk())
+          Obx(() => isActivities.value ? _infoDetail() : _infoDesk())
         ]),
         floatingActionButton: Obx(() => !isActivities.value &&
-                controller.activitie.aulaVirtual.botonTrabajar &&
-                isActive
+                controller.activitie.aulaVirtual.botonTrabajar
             ? myFloatingActionButton(
                 files: controller.activitie.detalle.archivos,
                 coment: controller.activitie.detalle.comentarios,
@@ -95,7 +90,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 style: TextStyle(fontSize: 15.0),
               ),
             ),
-            onTap: () => Get.toNamed(Routes.addFiles, arguments: {"isFile":false, "activitie": controller.activitie}),
+            onTap: () => Get.toNamed(Routes.addFiles, arguments: {
+              "isFile": false,
+              "activitie": controller.activitie
+            }),
           ),
         if (files)
           SpeedDialChild(
@@ -121,7 +119,11 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
             onTap: () => Get.toNamed(
               Routes.addFiles,
-              arguments: {"isFile":true, "activitie": controller.activitie, "files": controller.activitie.detalle.archivo},
+              arguments: {
+                "isFile": true,
+                "activitie": controller.activitie,
+                "files": controller.activitie.detalle.archivo
+              },
             ),
           ),
       ],
@@ -129,7 +131,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
     );
   }
 
-  Widget _infoDetail(now, isActive) {
+  Widget _infoDetail() {
     return BodyWidget(children: [
       const SizedBox(height: 15),
       ContainerSectionWidget(children: [
@@ -206,12 +208,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           ],
         ),
         const SizedBox(height: 10),
-        _subContainer(now, isActive),
+        _subContainer(),
       ]),
     ]);
   }
 
-  Widget _subContainer(now, isActive) {
+  Widget _subContainer() {
     const TextStyle style = TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
@@ -245,9 +247,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                     .format(controller.activitie.fechaEntrega.fechaEntrega),
                 style: style),
             Text(
-                isActive
-                    ? "faltan ${controller.activitie.fechaEntrega.fechaEntrega.difference(now).inDays} dias"
-                    : "finalizó hace ${now.difference(controller.activitie.fechaEntrega.fechaEntrega).inDays} dias",
+                "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? 1 : 0))}",
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -303,31 +303,77 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             children: [
               const Text("ACTIVIDAD", style: style),
               const SizedBox(width: 4),
-              shadeContainer("Ver historial"),
+              GestureDetector(
+                onTap: () => Get.toNamed(Routes.ACTIVITY_HISTORY, arguments: controller.activitie),
+                child: shadeContainer("Ver historial"),
+              ),
             ],
           ),
           const SizedBox(height: 10),
           const Text("Mis comentarios", style: style),
           const SizedBox(height: 10),
-          shadeContainer(controller.activitie.detalle.comentarios? controller.activitie.detalle.comentario.toUpperCase(): "Esta actividad no permite comentarios".toUpperCase(),
+          shadeContainer(
+              controller.activitie.detalle.comentarios
+                  ? controller.activitie.detalle.comentario.toUpperCase()
+                  : "Esta actividad no permite comentarios".toUpperCase(),
               style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: ColorsApp.titleDrawer)),
-
           const SizedBox(height: 10),
           const Text("Mis archivos", style: style),
           const SizedBox(height: 10),
           if (controller.activitie.detalle.archivos)
-
-          ...controller.activitie.detalle.archivo!
-              .map((element) => GestureDetector(
-                  onTap: () async =>
-                      _downloadFile(element.path, element.nombre),
-                  child: shadeContainer(element.nombre)))
-              .toList(),
-         
-                  if(!controller.activitie.detalle.archivos)  shadeContainer("Esta actividad no permite archivos".toUpperCase()),
+            ...controller.activitie.detalle.archivo!
+                .map((element) => GestureDetector(
+                    onTap: () async {
+                      try {
+                        _downloadFile(element.path, element.nombre);
+                      } catch (e) {
+                        print(e);
+                      }
+                    },
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        shadeContainer(
+                          element.nombre,
+                          correction: element.correccion != null &&
+                              element.correccion != 0,
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: element.correccion != null &&
+                                      element.correccion != 0
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.titleDrawer),
+                        ),
+                        const SizedBox(width: 10),
+                        if (element.correccion != null &&
+                            element.correccion != 0 &&
+                            element.comentario != null &&
+                            element.comentario != "")
+                          IconButton(
+                            onPressed: () => showModal(
+                              "Comentario",
+                              element.comentario!,
+                              styleTilte: const TextStyle(
+                                fontSize: 25,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              styleMessage: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.normal,
+                              ),
+                            ),
+                            icon: const Icon(Icons.info_outline),
+                            // Icons.info_outline,
+                          )
+                      ],
+                    )))
+                .toList(),
+          if (!controller.activitie.detalle.archivos)
+            shadeContainer("Esta actividad no permite archivos".toUpperCase()),
           const SizedBox(height: 10),
           const Text("Observaciones establecidas:", style: style),
           const SizedBox(height: 10),
@@ -336,14 +382,17 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
     ]);
   }
 
-  Container shadeContainer(String text, {TextStyle? style}) {
+  Container shadeContainer(String text,
+      {TextStyle? style, correction = false}) {
     return Container(
         // width: 10,
         // height: 10,
         margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         decoration: BoxDecoration(
-            color: Get.theme.colorScheme.onBackground,
+            color: correction
+                ? Get.theme.colorScheme.primary
+                : Get.theme.colorScheme.onBackground,
             borderRadius: BorderRadius.circular(25)),
         child: Text(
           text,
@@ -362,7 +411,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
     if (status.isGranted) {
       final externalDir = await getExternalStorageDirectory();
-       await FlutterDownloader.enqueue(
+      await FlutterDownloader.enqueue(
         url: '$filesUrl/$urlDown',
         savedDir: externalDir!.path,
         fileName: name,

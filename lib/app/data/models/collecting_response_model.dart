@@ -113,10 +113,10 @@ class ProductosCliente {
     required this.estado,
     required this.archivo,
     required this.observacion,
-    required this.fechaCreacion,
-    required this.fechaMovimiento,
-    required this.creado,
-    required this.modificado,
+    this.fechaCreacion,
+    this.fechaMovimiento,
+    this.creado,
+    this.modificado,
     required this.cantidadOriginal,
     required this.nuevo,
     required this.caso,
@@ -157,10 +157,10 @@ class ProductosCliente {
   Estado estado;
   dynamic archivo;
   dynamic observacion;
-  DateTime fechaCreacion;
-  String fechaMovimiento;
-  String creado;
-  String modificado;
+  DateTime? fechaCreacion;
+  String? fechaMovimiento;
+  String? creado;
+  String? modificado;
   int cantidadOriginal;
   bool nuevo;
   Caso caso;
@@ -194,9 +194,10 @@ class ProductosCliente {
         precioPostulacion: json["precio_postulacion"],
         cantidad: json["cantidad"],
         pagado: json["pagado"],
-        totalPago:json["total_pago"] == null ? null :
-         List<TotalPago>.from(
-            json["total_pago"].map((x) => TotalPago.fromJson(x))),
+        totalPago: json["total_pago"] == null
+            ? null
+            : List<TotalPago>.from(
+                json["total_pago"].map((x) => TotalPago.fromJson(x))),
         iddescuento: json["iddescuento"],
         descuento: json["descuento"],
         productosClienteNombreDescuento: json["nombre_descuento"],
@@ -204,7 +205,9 @@ class ProductosCliente {
         estado: estadoValues.map[json["estado"]]!,
         archivo: json["archivo"],
         observacion: json["observacion"],
-        fechaCreacion: DateTime.parse(json["fecha_creacion"]),
+        fechaCreacion: json["fecha_creacion"] == null
+            ? null
+            : DateTime.parse(json["fecha_creacion"]),
         fechaMovimiento: json["fecha_movimiento"],
         creado: json["creado"],
         modificado: json["modificado"],
@@ -241,8 +244,9 @@ class ProductosCliente {
         "precio_postulacion": precioPostulacion,
         "cantidad": cantidad,
         "pagado": pagado,
-        "total_pago":  totalPago == null ? null :
-         List<dynamic>.from(totalPago!.map((x) => x.toJson())),
+        "total_pago": totalPago == null
+            ? null
+            : List<dynamic>.from(totalPago!.map((x) => x.toJson())),
         "iddescuento": iddescuento,
         "descuento": descuento,
         "nombre_descuento": productosClienteNombreDescuento,
@@ -250,7 +254,7 @@ class ProductosCliente {
         "estado": estadoValues.reverse[estado],
         "archivo": archivo,
         "observacion": observacion,
-        "fecha_creacion": fechaCreacion.toIso8601String(),
+        "fecha_creacion": fechaCreacion?.toIso8601String(),
         "fecha_movimiento": fechaMovimiento,
         "creado": creado,
         "modificado": modificado,

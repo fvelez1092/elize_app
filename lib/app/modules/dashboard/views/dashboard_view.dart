@@ -16,12 +16,19 @@ class DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.background,
+      appBar:  PreferredSize(
+        preferredSize: Size.fromHeight(50 + MediaQuery.of(context).padding.top),
+
+        child: const MyAppBar(),
+      ),
       body: Column(
         children: [
-          SizedBox(
-            height: MediaQuery.of(context).padding.top,
-          ), // simulate safeArea
-          const MyAppBar(),
+          // simulate safeArea
+          // Container(
+          //   height: MediaQuery.of(context).padding.top,
+          //   color: Get.theme.colorScheme.surface,
+          // ),
+          // const MyAppBar(),
           Expanded(
             child: Obx(
               //for repaint page of item bottom navigation bar selected
