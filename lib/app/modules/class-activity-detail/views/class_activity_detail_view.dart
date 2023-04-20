@@ -1,4 +1,5 @@
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -330,7 +331,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                       try {
                         _downloadFile(element.path, element.nombre);
                       } catch (e) {
-                        print(e);
+                        if (kDebugMode) {
+                          print(e);
+                        }
+                        showSnackBar("ups", dontEthernet);
                       }
                     },
                     child: Row(

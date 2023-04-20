@@ -39,8 +39,10 @@ class HomeView extends GetView<HomeController> {
           ),
           Obx(
             () => ActivitiesWidget(
-              activities: controller.datos,
-              loading: controller.loadingActivities.value,
+              // ignore: invalid_use_of_protected_member
+              activities: controller.pendingActivity,
+              more5Activities: controller.more5,
+              isLoading: controller.loadingActivities.value,
             ),
           ),
           const SizedBox(
@@ -48,9 +50,9 @@ class HomeView extends GetView<HomeController> {
           ),
           ComunicationsWidget(
             title: "Comunicaciones no leidas",
-            
             all: false,
           ),
+          
           const SizedBox(
             height: 20,
           ),

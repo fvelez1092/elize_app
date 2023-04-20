@@ -26,6 +26,7 @@ class DashboardBinding extends Bindings {
     Get.put<HomeController>(HomeController(
       modulesProvider: Get.find<ModulesProvider>(),
       app: Get.put(ActivitiePendingProvider()),
+      cp: Get.put(ComunicationProvider()),
     ));
     Get.lazyPut<RoomClassController>(
       () => RoomClassController(cp: Get.put(ClassRoomProvider())),
@@ -35,7 +36,7 @@ class DashboardBinding extends Bindings {
         pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
     Get.lazyPut<ComunicationsController>(
-      () => ComunicationsController(cp: Get.put(ComunicationProvider())),
+      () => ComunicationsController(cp: Get.find()),
     );
 
     Get.lazyPut<CalendarController>(

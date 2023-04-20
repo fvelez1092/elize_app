@@ -37,10 +37,10 @@ class LoginView extends GetView<LoginController> {
                   children: [
                     Container(
                         height: size.height > 850
-                            ? height * 0.30
+                            ? height * 0.29
                             : size.height < 650
-                                ? height * 0.27
-                                : height * 0.28,
+                                ? height * 0.26
+                                : height * 0.27,
                         // height: 600,
                         width: width * 2,
 

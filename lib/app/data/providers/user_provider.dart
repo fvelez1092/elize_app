@@ -1,8 +1,8 @@
-import 'package:crypto/crypto.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/login_response_model.dart';
+import 'package:password_hash_plus/password_hash_plus.dart';
 
 class UserProvider extends GetConnect {
   @override
@@ -26,6 +26,21 @@ class UserProvider extends GetConnect {
     // //print(response.body);
 
     return response.body;
+  }
+
+  Future<void> logout({
+    required int idinstitucion,
+    required int idpersona,
+    required String serie,
+    required String token,
+  }) async {
+    var response =await post('/salir', {
+      'idinstitucion': idinstitucion,
+      'idpersona': idpersona,
+      'serie': serie,
+    }, headers: {
+      "x-access-token": token,
+    });
   }
 
   Future<LoginResponse> resetPassword({required email}) async {

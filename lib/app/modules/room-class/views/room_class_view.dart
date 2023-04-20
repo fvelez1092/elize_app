@@ -41,7 +41,12 @@ class RoomClassView extends GetView<RoomClassController> {
                 const SizedBox(
                   height: 15,
                 ),
-                ..._list()
+                if (controller.isLoading.value && controller.list.isEmpty)
+                  const Center(
+                    child: CircularProgressIndicator(),
+                  )
+                else
+                  ..._list()
               ],
             ),
           ),

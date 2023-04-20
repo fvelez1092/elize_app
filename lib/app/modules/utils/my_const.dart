@@ -6,6 +6,9 @@ const double heightAppBar360w = 50;
 const double sizeIcons = 27;
 const double sizeIcons360w = 23;
 
+
+const String dontEthernet = 'tardo mucho en conectarse, verifique su conexión a internet';
+
 // map dias de la semana
 const Map<int, String> mapDays = {
   1: 'Lunes',

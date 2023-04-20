@@ -128,20 +128,30 @@ class AddFilesView extends GetView<AddFilesController> {
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  file.nombre,
-                  style: const TextStyle(fontSize: 16),
-                ),
-                Text(
-                  // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
-                  // rount 4 decimales
-                  "${(file.size / 1024 / 1024).toStringAsFixed(4)} MB",
-                  style: const TextStyle(fontSize: 12),
-                ),
-              ],
+            child: Container(
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                color: file.correccion != null && file.correccion==1?
+                    Get.theme.colorScheme.primary : Colors.transparent,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    file.nombre,
+                    style:  TextStyle(fontSize: 16, color:file.correccion != null && file.correccion==1?
+                    Get.theme.colorScheme.surface : Colors.black),
+                  ),
+                  Text(
+                    // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
+                    // rount 4 decimales
+                    "${(file.size / 1024 / 1024).toStringAsFixed(4)} MB",
+                    style:  TextStyle(fontSize: 12, color:file.correccion != null && file.correccion==1?
+                    Get.theme.colorScheme.surface : Colors.black),
+                  ),
+                ],
+              ),
             ),
           ),
           IconButton(

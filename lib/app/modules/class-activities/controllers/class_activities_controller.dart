@@ -4,6 +4,8 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/data/providers/resource_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -27,7 +29,7 @@ class ClassActivitiesController extends GetxController {
 
   RxList<Resource> listResourses = <Resource>[].obs;
 
-  final refreshController = RefreshController(initialRefresh: true);
+  final refreshController = RefreshController(initialRefresh: false);
   final refreshControllerR = RefreshController(initialRefresh: false);
 
   int page = 1;
@@ -56,6 +58,14 @@ class ClassActivitiesController extends GetxController {
 
   Future<void> fetchActivities({bool isFirst = false}) async {
     try {
+      if (!isFirst) {
+        final conecction = ConnectionSubscriptionController.to.status.value;
+        if (conecction == ConnecctionStatus.offline) {
+          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          refreshController.refreshCompleted();
+          return;
+        }
+      }
       // know if refrescontroller is refreshing or loading more
 
       if (refreshController.isRefresh || isFirst) {
@@ -65,6 +75,7 @@ class ClassActivitiesController extends GetxController {
         // listActivitiesFinish.clear();
       }
       // isLoading.value = true;
+      isLoading.value = true;
       var response = await ap.getActivitiesClass(
         idPediodo: dashboardController.representativeSelected.idperiodo,
         idEstudiante: dashboardController.representativeSelected.idestudiante,
@@ -94,6 +105,9 @@ class ClassActivitiesController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
+      if (!isFirst) {
+        showSnackBar("ups", dontEthernet);
+      }
     }
 
     isLoading.value = false;
@@ -104,11 +118,20 @@ class ClassActivitiesController extends GetxController {
 
   Future<void> fetchResourses({bool isFirst = false}) async {
     try {
+      if (!isFirst) {
+        final conecction = ConnectionSubscriptionController.to.status.value;
+        if (conecction == ConnecctionStatus.offline) {
+          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          refreshControllerR.refreshCompleted();
+          return;
+        }
+      }
       if (refreshControllerR.isRefresh || isFirst) {
         pageR = 1;
         isLoadingR.value = true;
         listResourses.clear();
       }
+      isLoadingR.value = true;
       var response = await rp.getResourses(
         idPediodo: dashboardController.representativeSelected.idperiodo,
         idEstudiante: dashboardController.representativeSelected.idestudiante,
@@ -131,6 +154,9 @@ class ClassActivitiesController extends GetxController {
     } catch (e) {
       if (kDebugMode) {
         print(e);
+      }
+      if (!isFirst) {
+        showSnackBar("ups", dontEthernet);
       }
     }
     isLoadingR.value = false;

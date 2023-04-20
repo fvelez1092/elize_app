@@ -39,6 +39,9 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             title: "Analisis de datos",
             subTitle1: "Actividades",
             subTitle2: "Recursos",
+            isLoading1: controller.isLoading,
+            isLoading2: controller.isLoadingR,
+
           ),
           Expanded(
               child: Obx(() =>
@@ -49,7 +52,6 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
   }
 
   Widget _infoResources() {
-    final now = DateTime.now();
     return RefreshWidget(
       controller: controller.refreshControllerR,
       onRefresh: controller.fetchResourses,
@@ -67,14 +69,13 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             ],
           ),
           const SizedBox(height: 15),
-          columResourses(now, list: controller.listResourses),
+          columResourses(list: controller.listResourses),
         ],
       ),
     );
   }
 
   Widget _infoAtivities() {
-    final now = DateTime.now();
     return RefreshWidget(
       controller: controller.refreshController,
       onRefresh: controller.fetchActivities,
@@ -92,7 +93,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             children: [_rowAtivityMode()],
           ),
           const SizedBox(height: 15),
-          columActivities(now,
+          columActivities(
               list: isActive.value
                   ? controller.listActivitiesActives
                   : controller.listActivitiesFinish,
@@ -102,57 +103,58 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
     );
   }
 
-  Column columResourses(DateTime now, {required List<Resource> list}) {
-    return list.isEmpty?
-    Column(
-      children: const[
-         SizedBox(height: 50),
-         DontDataWidget(),
-      ],
-    ):
-    Column(children: [
-      for (var item in list)
-        CardResourseWidget(
-            title: item.nombre,
-            date: item.creado,
-            archivos: item.archivo,
-            onTap: () {
-              if (controller.isLoadingR.value) {
-                return;
-              }
-              Get.toNamed(
-                Routes.classActivityResourceDetail,
-                arguments: item,
-              );
-            }),
-    ]);
+  Column columResourses({required List<Resource> list}) {
+    return list.isEmpty
+        ? Column(
+            children: const [
+              SizedBox(height: 50),
+              DontDataWidget(),
+            ],
+          )
+        : Column(children: [
+            for (var item in list)
+              CardResourseWidget(
+                  title: item.nombre,
+                  date: item.creado,
+                  archivos: item.archivo,
+                  onTap: () {
+                    if (controller.isLoadingR.value) {
+                      return;
+                    }
+                    Get.toNamed(
+                      Routes.classActivityResourceDetail,
+                      arguments: item,
+                    );
+                  }),
+          ]);
   }
 
-  Column columActivities(DateTime now,
+  Widget columActivities(
       {required List<Activitie> list, required bool isFinished}) {
-    return list.isEmpty?
-    Column(
-      children: const[
-         SizedBox(height: 50),
-         DontDataWidget(),
-      ],
-    )
-    : Column(
-        children: list.map((item) {
-      final isToday = now.day == item.fechaEntrega.fechaEntrega.day &&
-          now.month == item.fechaEntrega.fechaEntrega.month &&
-          now.year == item.fechaEntrega.fechaEntrega.year;
-      return CardActivityWidget(
-          activitie: item,
-          onTap: () {
-            if (!controller.isLoading.value) {
-              Get.toNamed(
-                Routes.classActivityDetail,
-                arguments: item,
-              );
-            }
-          });
-    }).toList());
+    return list.isEmpty && controller.isLoading.value
+        ? Column(
+            children: const [SizedBox(height: 50), CircularProgressIndicator()],
+          )
+        : list.isEmpty
+            ? Column(
+                children: const [
+                  SizedBox(height: 50),
+                  DontDataWidget(),
+                ],
+              )
+            : Column(
+                children: list.map((item) {
+                return CardActivityWidget(
+                    activitie: item,
+                    onTap: () {
+                      if (!controller.isLoading.value) {
+                        Get.toNamed(
+                          Routes.classActivityDetail,
+                          arguments: item,
+                        );
+                      }
+                    });
+              }).toList());
   }
 
   Row _rowAtivityMode() {

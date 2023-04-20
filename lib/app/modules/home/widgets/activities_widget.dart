@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -10,14 +13,39 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 
 class ActivitiesWidget extends StatelessWidget {
-  const ActivitiesWidget(
-      {super.key, this.activities, this.events, required this.loading});
+  ActivitiesWidget(
+      {super.key,
+      this.activities,
+      this.events,
+      this.more5Activities,
+      required this.isLoading});
   final List<Activitie>? activities;
+  final bool? more5Activities;
+  final bool isLoading;
   final List<Event>? events;
-  final bool loading;
+  final List<Color> colors = [
+    Colors.green,
+    Colors.blue,
+    Colors.yellow,
+    Colors.purple,
+    Colors.orange,
+    Colors.pink,
+    Colors.teal,
+    Colors.cyan,
+    Colors.lime,
+    Colors.indigo,
+    Colors.brown,
+    Colors.grey,
+  ];
+  final Random random = Random();
 
   @override
   Widget build(BuildContext context) {
+    List<Activitie>? activitisView = activities != null
+        ? activities!.length > 5
+            ? activities!.sublist(0, 5)
+            : activities
+        : null;
     return ContainerSectionWidget(
       children: [
         MyTitleBarWidget(
@@ -28,7 +56,9 @@ class ActivitiesWidget extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-        loading
+        isLoading &&
+                (activities != null && activities!.isEmpty ||
+                    events != null && events!.isEmpty)
             ? const Center(
                 child: CircularProgressIndicator(),
               )
@@ -57,7 +87,33 @@ class ActivitiesWidget extends StatelessWidget {
                       const SizedBox(
                         height: 10,
                       ),
-                      ...listActivities(activities != null)
+                      ...listActivities(activities != null, activities: activitisView ),
+                      if (activities!=null && activities!.length > 5)
+                        GestureDetector(
+                          onTap: () {
+                            Get.find<DashboardController>()
+                                .selectedIndex
+                                .value = 1;
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.all(10),
+                            margin: const EdgeInsets.symmetric(horizontal: 20),
+                            decoration: BoxDecoration(
+                              color: Get.theme.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              "Ver todas las comunicaciones",
+                              style: TextStyle(
+                                color: Get.theme.colorScheme.onPrimary,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        )
                     ],
                   ),
                 ],
@@ -66,7 +122,7 @@ class ActivitiesWidget extends StatelessWidget {
     );
   }
 
-  List<Widget> listActivities(bool isActivities) => isActivities
+  List<Widget> listActivities(bool isActivities, {List<Activitie>? activities}) => isActivities
       ? activities!
           .map(
             (activity) => Container(
@@ -77,7 +133,9 @@ class ActivitiesWidget extends StatelessWidget {
                   GestureDetector(
                     onTap: () {
                       // print("Actividad");
-                      Get.toNamed(Routes.classActivityDetail, arguments: activity);
+                      if (isLoading) return;
+                      Get.toNamed(Routes.classActivityDetail,
+                          arguments: activity);
                     },
                     child: Row(
                       children: [
@@ -91,7 +149,7 @@ class ActivitiesWidget extends StatelessWidget {
                               height: 16,
                               // color: Colors.red,
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.primary,
+                                color: colors[random.nextInt(colors.length)],
                                 borderRadius: BorderRadius.circular(500),
                               ),
                             ),

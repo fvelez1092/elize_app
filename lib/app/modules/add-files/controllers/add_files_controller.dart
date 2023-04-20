@@ -36,15 +36,13 @@ class AddFilesController extends GetxController {
   void onInit() {
     isFile = Get.arguments["isFile"];
     activitie = Get.arguments["activitie"];
-    if(isFile) {
-      
-      filesOld.addAll(Get.arguments["files"]) ;
+    if (isFile) {
+      filesOld.addAll(Get.arguments["files"]);
       for (var element in filesOld) {
         filesOldView.add(element);
         totalWeight += element.size;
       }
-    //  CREATE FILE from path url
-    
+      //  CREATE FILE from path url
     }
     comentController.text = activitie.detalle.comentario;
 
@@ -52,8 +50,10 @@ class AddFilesController extends GetxController {
   }
 
   void pickFiles() async {
-    FilePickerResult? result =
-        await FilePicker.platform.pickFiles(allowMultiple: true);
+    FilePickerResult? result;
+    try {
+      result = await FilePicker.platform.pickFiles(allowMultiple: true);
+    } catch (e) {}
 
     if (result != null) {
       var listFiles = result.paths.map((path) => File(path!)).toList();
@@ -90,7 +90,7 @@ class AddFilesController extends GetxController {
         // muestra un mensaje de error
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight/1024 /1024} MB. "
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
                 "Elimina algunos archivos porfavor.");
       }
     }
@@ -99,15 +99,15 @@ class AddFilesController extends GetxController {
   Future<void> sendFiles() async {
     try {
       if (isFile) {
-        if (filesOldView.length == filesOld.length &&  files.isEmpty) {
+        if (filesOldView.length == filesOld.length && files.isEmpty) {
           showModal("Error", "Debes agregar al menos un archivo.");
           return;
         }
-        if(maxWeight < totalWeight) {
+        if (maxWeight < totalWeight) {
           showModal(
-            "Error",
-            "has superado el peso máximo permitido de ${maxWeight/1024 /1024} MB. "
-                "Elimina algunos archivos porfavor.");
+              "Error",
+              "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                  "Elimina algunos archivos porfavor.");
           return;
         }
       } else {
@@ -151,6 +151,7 @@ class AddFilesController extends GetxController {
       }
     } catch (e) {
       if (kDebugMode) print(e);
+      showSnackBar("ups", dontEthernet);
     }
 
     isLoading.value = false;

@@ -7,7 +7,7 @@ class HomeBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<HomeController>(
-      () => HomeController(modulesProvider: ModulesProvider(), app: Get.find()),
+      () => HomeController(modulesProvider: ModulesProvider(), app: Get.find() , cp: Get.find()),
     );
   }
 }

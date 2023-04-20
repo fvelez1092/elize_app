@@ -1,6 +1,7 @@
 import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 
@@ -19,13 +20,12 @@ class ComunicationsWidget extends StatelessWidget {
   final String title;
   final bool all;
   final ComunicationsController cc = Get.find<ComunicationsController>();
+  final HomeController hc = Get.find<HomeController>();
 
   final dc = Get.find<DashboardController>();
 
   @override
   Widget build(BuildContext context) {
-    final RxList<Comunication> mysComunications =
-        all ? cc.comunications : cc.dontReadComunications;
     return ContainerSectionWidget(children: [
       MyTitleBarWidget(
         title: title,
@@ -34,25 +34,32 @@ class ComunicationsWidget extends StatelessWidget {
       const SizedBox(
         height: 10,
       ),
-      Obx(() => Column(children: _buildComunications2(mysComunications))),
+      Obx(() => (all &&
+                  cc.isLoading.value &&
+                  cc.comunications.isEmpty &&
+                  !cc.refreshController.isRefresh) ||
+              (!all &&
+                  hc.loadingADrComunications.value &&
+                  hc.dontReadComunications.isEmpty &&
+                  hc.loadingADrComunications.value)
+          ? const Center(
+              child: CircularProgressIndicator(),
+            )
+          : Column(
+              children: _buildComunications2(
+                  all ? cc.comunications : hc.dontReadComunications))),
     ]);
   }
 
-  List<Widget> _buildComunications2(RxList<Comunication> mysComunications) {
+  List<Widget> _buildComunications2(List<Comunication> mysComunications) {
     List<Widget> items = [];
     String fecha = "";
-    if (mysComunications.isEmpty) {
-      items.add(Center(
-        child: Text(
-          "No hay comunicados",
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: Get.theme.colorScheme.onSurface,
-          ),
-        ),
-      ));
+    if (!all) {
+      // sub list limit 5
+      mysComunications = mysComunications.sublist(
+          0, mysComunications.length > 5 ? 5 : mysComunications.length);
     }
+
     for (var item in mysComunications) {
       var thisDate = item.comunicado.split(".")[0].toLowerCase();
       if (fecha != thisDate) {
@@ -82,6 +89,7 @@ class ComunicationsWidget extends StatelessWidget {
           //         (element) => element.icono == "local_post_office"),
           //   );
           // }
+          
           cc.onTapComunication(item, fromHome: !all);
         },
         child: ComunicationDontSeeWidget(
@@ -89,6 +97,33 @@ class ComunicationsWidget extends StatelessWidget {
         ),
       ));
     }
+
+    if (!all && hc.dontReadComunications.length > 5) {
+      items.add(GestureDetector(
+        onTap: () {
+          Get.find<DashboardController>().selectedIndex.value = 3;
+        },
+        child: Container(
+          width: double.infinity,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(10),
+          margin: const EdgeInsets.symmetric(horizontal: 20),
+          decoration: BoxDecoration(
+            color: Get.theme.colorScheme.primary,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            "Ver todas las comunicaciones",
+            style: TextStyle(
+              color: Get.theme.colorScheme.onPrimary,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ));
+    }
+
     return items;
   }
 }

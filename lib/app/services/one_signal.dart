@@ -48,15 +48,15 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
     // // string to map
     // var map = json.decode(decrypted);
-    var map = decript(result.notification);
+    // var map = decript(result.notification);
 
     // GlobalMemory.to.dataNotification =
     //     NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
     // print(GlobalMemory.to.dataNotification!.toJson());
 
-    await GlobalMemory.to.box
-        .write('notification', map["notificacion_encriptada"]);
+    // await GetStorage()
+    //     .write('notification', map["notificacion_encriptada"]);
   });
 
   OneSignal.shared.setNotificationWillShowInForegroundHandler(
@@ -66,7 +66,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
     /// Display Notification, send null to not display
     event.complete(event.notification);
 
-    var map = decript(event.notification);
+    // var map = decript(event.notification);
     // var notification =
     //     NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
     // if (notification.tab == Tab.COMUNICACION) {

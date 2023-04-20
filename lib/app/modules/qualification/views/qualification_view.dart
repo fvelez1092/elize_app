@@ -37,7 +37,7 @@ class QualificationView extends GetView<QualificationController> {
             height: 10,
           ),
           Obx(
-            () => controller.isLoading.value
+            () => controller.isLoading.value && controller.partials.isEmpty
                 ? const Center(
                     child: CircularProgressIndicator(),
                   )

@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -148,7 +149,14 @@ class MyDrawer extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () => {GlobalMemory.to.logout()},
+          onTap: () async {
+            await Get.find<UserProvider>().logout(
+                idpersona: GlobalMemory.to.institution.idpersona,
+                token: dashboardController.modules.token,
+                idinstitucion: GlobalMemory.to.institution.idinstitucion,
+                serie: GlobalMemory.to.userIdDevice!);
+            GlobalMemory.to.logout();
+          },
           child: _containerItem(
             _itemRow(
               icondata: Icons.logout_outlined,

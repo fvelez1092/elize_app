@@ -3,6 +3,8 @@ import 'package:elize/app/data/models/partial_response_model.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
 import 'package:elize/app/data/providers/partial_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -18,7 +20,7 @@ class QualificationController extends GetxController {
     ['20', '5', '8'],
     ['3', '6', '9'],
   ];
-  late List<Partial> partials;
+  final partials = <Partial>[].obs;
   late List<Map<String, String>> modes;
   final modeSelected = "1".obs;
   final idPartialSelected = "-1".obs;
@@ -43,9 +45,16 @@ class QualificationController extends GetxController {
 
   Future<void> fetchPartials({bool isFirst = false}) async {
     try {
+      if (!isFirst) {
+        final conecction = ConnectionSubscriptionController.to.status.value;
+        if (conecction == ConnecctionStatus.offline) {
+          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          refreshController.refreshCompleted();
+          return;
+        }
+      }
       if (refreshController.isRefresh || isFirst) {
         isLoading.value = true;
-        partials = [];
       }
       var response = await pp.getPartials(
         idPediodo: dashboardController.representativeSelected.idperiodo,
@@ -54,6 +63,7 @@ class QualificationController extends GetxController {
         token: dashboardController.modules.token,
       );
       // sort by date desc
+      partials.value = [];
       if (response.ok) {
         int i = -1;
         response.datos.sectiones.forEach((key, value) {
@@ -99,6 +109,9 @@ class QualificationController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
+      if (!isFirst) {
+        showSnackBar("ups", dontEthernet);
+      }
     }
     isLoading.value = false;
     refreshController.refreshCompleted();
@@ -121,6 +134,13 @@ class QualificationController extends GetxController {
 
   Future<void> fetchNotes() async {
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('ups!', 'No Tienes Conexión a Internet');
+        refreshController.refreshCompleted();
+        return;
+      }
+
       isLoadingN.value = true;
       notes = null;
       var response = await np.getNotes(
@@ -140,6 +160,7 @@ class QualificationController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
+      showSnackBar("ups", dontEthernet);
     }
     isLoadingN.value = false;
   }

@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/notification_response_model.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:get/get.dart';
 
@@ -27,7 +28,6 @@ class SplashController extends GetxController {
     final institutions = GlobalMemory.to.haveInstitutions()
         ? GlobalMemory.to.institutions
         : null;
-
     if (institutions == null) {
       Get.offAndToNamed(Routes.login);
     } else {

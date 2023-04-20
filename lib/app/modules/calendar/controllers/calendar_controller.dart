@@ -1,6 +1,8 @@
 import 'package:elize/app/data/models/calendar_model_response.dart';
 import 'package:elize/app/data/providers/calendar_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -10,18 +12,26 @@ class CalendarController extends GetxController {
   final refreshController = RefreshController(initialRefresh: false);
   final isLoading = false.obs;
   CalendarProvider cp;
-  List<Event> events = [];
+  final events = <Event>[].obs;
 
   CalendarController({required this.cp});
 
   @override
   void onInit() {
     super.onInit();
-    fetchEvents();
+    fetchEvents(isFirst: true);
   }
 
-  Future<void> fetchEvents() async {
+  Future<void> fetchEvents({bool isFirst = false}) async {
     try {
+      if (!isFirst) {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('ups!', 'No Tienes Conexión a Internet');
+        refreshController.refreshCompleted();
+        return;
+      }
+    }
       isLoading.value = true;
       var response = await cp.getEvents(
           idPediodo: dashboardController.representativeSelected.idperiodo,
@@ -29,12 +39,16 @@ class CalendarController extends GetxController {
               dashboardController.representativeSelected.idpersonaEstudiante,
           token: dashboardController.modules.token);
       if (response.ok == true) {
-        events = response.datos;
+        events.value = response.datos;
+        // events.value = [];
       }
       // events = [];
     } catch (e) {
       if (kDebugMode) {
         print(e);
+      }
+      if (!isFirst) {
+        showSnackBar("ups", dontEthernet);
       }
     }
     isLoading.value = false;

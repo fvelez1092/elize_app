@@ -2,10 +2,10 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import encrypt
-import 'package:encrypt/encrypt.dart';
 
 class MyInfoWidget extends StatelessWidget {
   const MyInfoWidget({super.key});
@@ -15,16 +15,27 @@ class MyInfoWidget extends StatelessWidget {
     return ContainerSectionWidget(children: [
       Center(
         child: CircleAvatar(
-          backgroundColor: Colors.transparent,
-          radius: 45,
-          child: Image.network(
-            "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
-            // width: 50,
-            // height: 50,
-            fit: BoxFit.contain,
-            // color: Get.theme.colorScheme.onSurface,
-          ),
-        ),
+            backgroundColor: Colors.transparent,
+            radius: 45,
+            child: Obx(
+              () => ConnectionSubscriptionController.to.status ==
+                      ConnecctionStatus.online
+                  ? Image.network(
+                      "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
+
+                      // width: 50,
+                      // height: 50,
+                      fit: BoxFit.contain,
+                      // color: Get.theme.colorScheme.onSurface,
+                    )
+                  : Image.asset(
+                      "assets/images/boy 1.png",
+                      width: 80,
+                      height: 80,
+                      fit: BoxFit.contain,
+                      // color: Get.theme.colorScheme.onSurface,
+                    ),
+            )),
       ),
       const SizedBox(
         height: 10,
@@ -105,7 +116,6 @@ class MyInfoWidget extends StatelessWidget {
                     .modules.modulos
                     .indexOf(dashboardController.modules.modulos
                         .firstWhere((element) => element.id == 22)));
-               
               }
             },
             text: "Aula de clases",

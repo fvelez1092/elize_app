@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
-import 'package:elize/app/services/local_notification.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -14,8 +15,10 @@ import 'app/routes/app_pages.dart';
 
 void main() async {
   await GetStorage.init();
+  Get.put(UserProvider());
   Get.put(GlobalMemory());
   Get.put(ModulesProvider());
+  Get.put(ConnectionSubscriptionController());
   WidgetsFlutterBinding.ensureInitialized();
 
   // await initNotifications();
@@ -24,7 +27,7 @@ void main() async {
   // Plugin must be initialized before using
   await FlutterDownloader.initialize(
       // debug:
-      //     true, // optional: set to false to disable printing logs to console (default: true)
+      //     true, // optionaphomel: set to false to disable printing logs to console (default: true)
       // ignoreSsl:
       //     true // option: set to false to disable working with http links (default: false)
       );
@@ -33,7 +36,7 @@ void main() async {
     GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: "Elize",
-      theme: lightTheme,
+      theme: lightTheme,      
       initialRoute: AppPages.initial,
       getPages: AppPages.routes,
       defaultTransition: Transition.rightToLeft,
