@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';

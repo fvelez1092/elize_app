@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';

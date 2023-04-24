@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
-import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
@@ -30,10 +30,21 @@ class HomeController extends GetxController {
     required this.cp,
   });
 
-  @override 
-  void onReady() {
+  @override
+  void onReady() async{
     super.onReady();
     onRefreshData();
+    var notification = GlobalMemory.to.haveNotification();
+    if (GlobalMemory.to.dataNotification != null) {
+        showModal("title", "message");
+        // remove notification
+        await GlobalMemory.to.removeNotification();
+      // if (notification.type == 'comunicacion') {
+      //   // Get.toNamed(Routes.COMUNICATIONS);
+      // } else if (notification.type == 'actividad') {
+      //   // Get.toNamed(Routes.ACTIVITIES);
+      // }
+    }
   }
 
   Future<void> onRefreshData() async {
@@ -104,5 +115,23 @@ class HomeController extends GetxController {
     }
 
     loadingActivities.value = false;
+  }
+
+  void addComunication(Comunication comunication) {
+    // recorrer comunicaciones para meterla antes de que la fecha sea mayor
+    // bool bandera = false;
+    // for (var i = 0; i < dontReadComunications.length; i++) {
+    //   if (comunication.fechaComunicacion!
+    //       .isBefore(dontReadComunications[i].fechaComunicacion!)) {
+    //     dontReadComunications.insert(i, comunication);
+    //     bandera = true;
+    //     return;
+    //   }
+    // }
+    // if (!bandera) {
+    //   dontReadComunications.add(comunication);
+    // }
+    // only push home becose is rigth now
+    dontReadComunications.insert(0, comunication);
   }
 }

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
 
 import 'package:elize/app/data/helper.dart';
 

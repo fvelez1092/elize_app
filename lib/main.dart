@@ -14,12 +14,12 @@ import 'package:get_storage/get_storage.dart';
 import 'app/routes/app_pages.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   Get.put(UserProvider());
   Get.put(GlobalMemory());
   Get.put(ModulesProvider());
   Get.put(ConnectionSubscriptionController());
-  WidgetsFlutterBinding.ensureInitialized();
 
   // await initNotifications();
   await inicializeOneSignal("a11e7c78-5215-4447-b597-bfca883a5752");

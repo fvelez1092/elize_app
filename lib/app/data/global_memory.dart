@@ -42,7 +42,15 @@ class GlobalMemory {
 
   // remove notification
   Future<void> removeNotification() async {
+    dataNotification = null;
     await box.remove("notification");
+  }
+
+  // save notification
+  Future<void> saveNotification(NotificationResponseModel notification) async {
+    dataNotification = notification;
+    var json  = notification.toJson();
+    await box.write("notification", json);
   }
 
   Future<void> logout() async {

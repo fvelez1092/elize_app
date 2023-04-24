@@ -5,7 +5,7 @@
 import 'dart:convert';
 
 
-import 'package:elize/app/data/models/comunication_dont_read_response_model.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
     NotificationResponseModel.fromJson(json.decode(str));
@@ -59,7 +59,8 @@ class Datos {
   PrioridadComunicacion prioridadComunicacion;
   String comunicado;
   DateTime fechaComunicacion;
-  String tab;
+  Tab tab;
+  
 
   factory Datos.fromJson(Map<String, dynamic> json) => Datos(
         id: json["id"],
@@ -71,7 +72,7 @@ class Datos {
             prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
-        tab: json["tab"],
+        tab: tapValues.map[json["tab"]]!,
       );
 
   Map<String, dynamic> toJson() => {
@@ -84,7 +85,7 @@ class Datos {
             prioridadComunicacionValues.reverse[prioridadComunicacion],
         "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
-        "tab": tab,
+        "tab": tapValues.reverse[tab],
       };
 }
 
