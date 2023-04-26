@@ -52,27 +52,27 @@ Future<ModulesResponse> fetchInitialData({
   // update();
 }
 
-void gotoNotification({
-  required NotificationResponseModel dataNotification,
-}) {
-  switch (dataNotification.tab) {
-    case Tab.COMUNICACION:
-      Get.toNamed(Routes.comunicationDetail,
-          arguments: Comunication(
-            id: dataNotification.datos.id,
-            asunto: dataNotification.datos.asunto,
-            tipoComunicacion: dataNotification.datos.tipoComunicacion,
-            comunicado: dataNotification.datos.comunicado,
-            fechaComunicacion: dataNotification.datos.fechaComunicacion,
-            comunicado2: null,
-            prioridadComunicacion: dataNotification.datos.prioridadComunicacion,
-            visto: true,
-          ));
-      break;
+// void gotoNotification({
+//   required NotificationResponseModel dataNotification,
+// }) {
+//   switch (dataNotification.tab) {
+//     case Tab.COMUNICACION:
+//       Get.toNamed(Routes.comunicationDetail,
+//           arguments: Comunication(
+//             id: dataNotification.datos.id,
+//             asunto: dataNotification.datos.asunto,
+//             tipoComunicacion: dataNotification.datos.tipoComunicacion,
+//             comunicado: dataNotification.datos.comunicado,
+//             fechaComunicacion: dataNotification.datos.fechaComunicacion,
+//             comunicado2: null,
+//             prioridadComunicacion: dataNotification.datos.prioridadComunicacion,
+//             visto: true,
+//           ));
+//       break;
 
-    default:
-  }
-}
+//     default:
+//   }
+// }
 enum time { dias, horas, minutos }
 const Map<time, String> timeValues = {
   time.dias: 'dias',

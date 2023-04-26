@@ -1,12 +1,15 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
@@ -29,23 +32,30 @@ class HomeController extends GetxController {
     required this.app,
     required this.cp,
   });
+  
 
   @override
-  void onReady() async{
+  void onReady() async {
     super.onReady();
     onRefreshData();
-    var notification = GlobalMemory.to.haveNotification();
-    if (GlobalMemory.to.dataNotification != null) {
-        showModal("title", "message");
-        // remove notification
-        await GlobalMemory.to.removeNotification();
-      // if (notification.type == 'comunicacion') {
-      //   // Get.toNamed(Routes.COMUNICATIONS);
-      // } else if (notification.type == 'actividad') {
-      //   // Get.toNamed(Routes.ACTIVITIES);
-      // }
-    }
+    // 2.delay(()async {
+    //   var notification = GlobalMemory.to.haveNotification();
+    // if (notification != null) {
+    //   // remove notification
+    //   gotoNotification(
+    //       c: Comunication.fromJson(notification.datos.toJson()),tab: notification.tab,idRepresentative: notification.datos.idpersonaEstudiante);
+    //   await GlobalMemory.to.removeNotification();
+    //   // if (notification.type == 'comunicacion') {
+    //   //   // Get.toNamed(Routes.COMUNICATIONS);
+    //   // } else if (notification.type == 'actividad') {
+    //   //   // Get.toNamed(Routes.ACTIVITIES);
+    //   // }
+    // }
+    // });
+    
   }
+
+ 
 
   Future<void> onRefreshData() async {
     final conecction = ConnectionSubscriptionController.to.status.value;

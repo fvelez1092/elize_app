@@ -15,48 +15,50 @@ class HomeView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshWidget(
-      controller: controller.refreshController,
-      onRefresh: controller.onRefreshData,
-      child: BodyWidget(
-        // crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          const SizedBox(
-            height: 10,
-          ),
-          Text(GlobalMemory.to.institution.institucion,
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onPrimary),
-              textAlign: TextAlign.end),
-          const SizedBox(
-            height: 10,
-          ),
-          const MyInfoWidget(),
-          const SizedBox(
-            height: 20,
-          ),
-          Obx(
-            () => ActivitiesWidget(
-              // ignore: invalid_use_of_protected_member
-              activities: controller.pendingActivity,
-              more5Activities: controller.more5,
-              isLoading: controller.loadingActivities.value,
+    return GetBuilder<HomeController>(
+      builder: (_)=> RefreshWidget(
+        controller: controller.refreshController,
+        onRefresh: controller.onRefreshData,
+        child: BodyWidget(
+          // crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const SizedBox(
+              height: 10,
             ),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          ComunicationsWidget(
-            title: "Comunicaciones no leidas",
-            all: false,
-          ),
-          
-          const SizedBox(
-            height: 20,
-          ),
-        ],
+            Text(GlobalMemory.to.institution.institucion,
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Get.theme.colorScheme.onPrimary),
+                textAlign: TextAlign.end),
+            const SizedBox(
+              height: 10,
+            ),
+            const MyInfoWidget(),
+            const SizedBox(
+              height: 20,
+            ),
+            Obx(
+              () => ActivitiesWidget(
+                // ignore: invalid_use_of_protected_member
+                activities: controller.pendingActivity,
+                more5Activities: controller.more5,
+                isLoading: controller.loadingActivities.value,
+              ),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            ComunicationsWidget(
+              title: "Comunicaciones no leidas",
+              all: false,
+            ),
+            
+            const SizedBox(
+              height: 20,
+            ),
+          ],
+        ),
       ),
     );
   }

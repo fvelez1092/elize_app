@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
@@ -7,6 +9,9 @@ import 'package:elize/app/data/models/user_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 class GlobalMemory {
+ 
+  // final streamController = StreamController<bool>.broadcast();
+  // Stream get stream => streamController.stream;
   User? user;
 
   NotificationResponseModel? dataNotification;
@@ -31,20 +36,20 @@ class GlobalMemory {
   List<Representado> representatidesActivos = [];
 
   // HAVE NOTIFICATION
-  bool haveNotification() {
-    if (box.hasData("notification")) {
-      dataNotification =
-          NotificationResponseModel.fromJson(box.read("notification"));
-      return true;
-    }
-    return false;
-  }
+  // NotificationResponseModel? haveNotification() {
+  //   if (box.hasData("notification")) {
+  //     dataNotification =
+  //         NotificationResponseModel.fromJson(box.read("notification"));
+  //     return dataNotification;
+  //   }
+  //   return null;
+  // }
 
-  // remove notification
-  Future<void> removeNotification() async {
-    dataNotification = null;
-    await box.remove("notification");
-  }
+  // // remove notification
+  // Future<void> removeNotification() async {
+  //   dataNotification = null;
+  //   await box.remove("notification");
+  // }
 
   // save notification
   Future<void> saveNotification(NotificationResponseModel notification) async {

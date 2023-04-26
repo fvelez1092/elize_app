@@ -1,6 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/notification_response_model.dart';
+import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -14,27 +18,52 @@ class DashboardController extends GetxController {
   late Representado representativeSelected;
 
   @override
-  void onInit()async {
-    super.onInit();
+  void onInit() async {
     modules = Get.arguments;
     representativesActives = modules.representados;
     representativeSelected = representativesActives.firstWhere(
       (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
     );
-    
+    super.onInit();
   }
+
   @override
   void onReady() {
-    super.onReady();
-    2.5.delay(() => checkNotification());
-   
-  }
-  void checkNotification() {
-    if (GlobalMemory.to.haveNotification()) {
-       gotoNotification(
-        dataNotification: GlobalMemory.to.dataNotification!,
+    // GlobalMemory.to.streamController.sink.add(true);
+    // 2.5.delay(() => checkNotification());
+    if (GlobalMemory.to.dataNotification != null) {
+      // showModal("title", "message");
+      gotoNotification(
+        c: Comunication.fromJson(
+            GlobalMemory.to.dataNotification!.datos.toJson()),
+        tab: Tab.COMUNICACION,
+        idRepresentative: GlobalMemory.to.haveIdRepresentative()!,
       );
+    }
+    super.onReady();
+  }
+  // void checkNotification() {
+  //   if (GlobalMemory.to.haveNotification()!=null) {
+  //      gotoNotification(
+  //       dataNotification: GlobalMemory.to.dataNotification!,
+  //     );
 
+  //   }
+  // }
+
+  gotoNotification(
+      {required Comunication c,
+      required Tab tab,
+      required int idRepresentative}) async {
+    //  showModal("title", "message");
+    
+    if (tab == Tab.COMUNICACION) {
+      
+        Get.find<ComunicationsController>()
+            .onTapComunication(c, fromHome: true);
+      
+      // remove notification
+      GlobalMemory.to.dataNotification = null;
     }
   }
 

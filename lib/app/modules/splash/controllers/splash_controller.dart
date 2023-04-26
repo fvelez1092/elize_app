@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
@@ -7,11 +10,11 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
-
   @override
   void onInit() {
     super.onInit();
-  } 
+  }
+
   @override
   void onReady() async {
     super.onReady();
@@ -28,6 +31,8 @@ class SplashController extends GetxController {
     final institutions = GlobalMemory.to.haveInstitutions()
         ? GlobalMemory.to.institutions
         : null;
+
+   
     if (institutions == null) {
       Get.offAndToNamed(Routes.login);
     } else {
@@ -42,9 +47,21 @@ class SplashController extends GetxController {
           GlobalMemory.to.tipoAccesoSelected = 0;
           if (idRepresentative != null) {
             try {
-              
-              var modules = GlobalMemory.to.haveModulesFromRepresentative(
-                  idPerosnaEstudiante: idRepresentative);
+              var representative = GlobalMemory.to.representatives.firstWhere(
+                  (element) => element.idpersonaEstudiante == idRepresentative);
+
+              // var modules = GlobalMemory.to.haveModulesFromRepresentative(
+              //     idPerosnaEstudiante: idRepresentative);
+              var modules = await fetchInitialData(
+                idinstitucion: GlobalMemory.to.institution.idinstitucion,
+                idperiodo: representative.idperiodo,
+                idpersona: GlobalMemory.to.institution.idpersona,
+                idpersonaEstudiante: representative.idpersonaEstudiante,
+                idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+                tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+                plataforma: "MÓVIL",
+                serie: GlobalMemory.to.userIdDevice!,
+              );
               Get.offAndToNamed(Routes.dashboard, arguments: modules);
             } catch (e) {
               Get.offAndToNamed(Routes.representatives);
@@ -60,4 +77,5 @@ class SplashController extends GetxController {
       }
     }
   }
+
 }

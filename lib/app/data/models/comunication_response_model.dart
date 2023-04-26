@@ -83,7 +83,7 @@ class Comunication {
           : DateTime.parse(json["comunicado2"]),
       prioridadComunicacion:
           prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
-      visto: json["visto"],
+      visto: json["visto"]?? false,
       archivos: json["archivos"] is String
           ? json["archivos"].toString().length > 4
               ? true

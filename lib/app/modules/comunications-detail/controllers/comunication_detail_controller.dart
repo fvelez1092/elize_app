@@ -21,7 +21,7 @@ class ComunicationDetailController extends GetxController {
   }
 
   Future<void> getDetail() async {
-    await GlobalMemory.to.removeNotification();
+    // await GlobalMemory.to.removeNotification();
     try {
       var detail = await cp.getDetalle(
           idPediodo: dashboardController.representativeSelected.idperiodo,
