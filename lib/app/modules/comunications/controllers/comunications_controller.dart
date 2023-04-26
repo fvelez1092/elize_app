@@ -121,7 +121,7 @@ class ComunicationsController extends GetxController {
     comunications.removeLast();
   }
 
-  void onTapComunication(Comunication comunication, {bool fromHome = true}) {
+  void onTapComunication(Comunication comunication, {bool fromHome = true, }) {
     // pushNamed(routeName: '/comunication', comunication: comunication);
 
     if (isLoading.value) return;

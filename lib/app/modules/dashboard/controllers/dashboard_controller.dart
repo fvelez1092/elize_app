@@ -37,7 +37,7 @@ class DashboardController extends GetxController {
         c: Comunication.fromJson(
             GlobalMemory.to.dataNotification!.datos.toJson()),
         tab: Tab.COMUNICACION,
-        idRepresentative: GlobalMemory.to.haveIdRepresentative()!,
+        idRepresentative: GlobalMemory.to.dataNotification!.datos.idpersonaEstudiante,
       );
     }
     super.onReady();
@@ -56,12 +56,29 @@ class DashboardController extends GetxController {
       required Tab tab,
       required int idRepresentative}) async {
     //  showModal("title", "message");
-    
+
     if (tab == Tab.COMUNICACION) {
-      
-        Get.find<ComunicationsController>()
-            .onTapComunication(c, fromHome: true);
-      
+      int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+      if (idRepresentative == null || idRepresentative != idRepresentativeActual) {
+        var representative = GlobalMemory.to.representatives.firstWhere(
+            (element) => element.idpersonaEstudiante == idRepresentative);
+
+        // var modules = GlobalMemory.to.haveModulesFromRepresentative(
+        //     idPerosnaEstudiante: idRepresentative);
+        var modules = await fetchInitialData(
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idperiodo: representative.idperiodo,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante: representative.idpersonaEstudiante,
+          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+          plataforma: "MÓVIL",
+          serie: GlobalMemory.to.userIdDevice!,
+        );
+        return Get.offAllNamed(Routes.dashboard, arguments: modules);
+      }
+      Get.find<ComunicationsController>().onTapComunication(c, fromHome: true);
+
       // remove notification
       GlobalMemory.to.dataNotification = null;
     }

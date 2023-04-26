@@ -52,21 +52,23 @@ Future<void> inicializeOneSignal(String apiKey) async {
     // while (!Get.isRegistered<DashboardController>()) {}
     // var dashboardController = Get.find<DashboardController>();
     // try {
+       GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
       Get.find<DashboardController>().gotoNotification(
         c: Comunication.fromJson(notification.datos.toJson()),
         tab: notification.tab,
-        idRepresentative: GlobalMemory.to.haveIdRepresentative()!,
+        idRepresentative: notification.datos.idpersonaEstudiante,
       );
-    } else {
-      GlobalMemory.to.dataNotification = notification;
+    } 
+    // else {
+     
       // int? idRepresentative = GlobalMemory.to.haveIdRepresentative();
       // if (idRepresentative != notification.datos.idpersonaEstudiante){
 
 
       // }
      
-    }
+    // }
     // } catch (e) {
 
     // }
@@ -78,7 +80,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
     /// Display Notification, send null to not display
     event.complete(event.notification);
-
+ 
     var map =
         decript(event.notification, GlobalMemory.to.institution.idinstitucion);
     var notification =
