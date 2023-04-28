@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-
+import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
@@ -49,6 +49,8 @@ class Datos {
     required this.comunicado,
     required this.fechaComunicacion,
     required this.tab,
+    this.archivos,
+    this.archivosUrl,
   });
 
   int id;
@@ -60,7 +62,8 @@ class Datos {
   String comunicado;
   DateTime fechaComunicacion;
   Tab tab;
-  
+  bool? archivos;
+  List<MyFiles>? archivosUrl;
 
   factory Datos.fromJson(Map<String, dynamic> json) => Datos(
         id: json["id"],
@@ -73,6 +76,10 @@ class Datos {
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
         tab: tapValues.map[json["tab"]]!,
+        archivos: json["archivos"],
+        archivosUrl: json["archivosUrl"] && json["archivosUrl"].isNotEmpty
+            ? filesFromJson(json["archivosUrl"])
+            : [],
       );
 
   Map<String, dynamic> toJson() => {

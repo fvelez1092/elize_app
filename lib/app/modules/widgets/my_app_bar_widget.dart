@@ -22,6 +22,7 @@ class MyAppBar extends StatelessWidget {
           InkWell(
             onTap: () {
               // open the drawer
+              Get.focusScope!.unfocus();
               Scaffold.of(context).openDrawer();
             },
             child: const Icon(
@@ -53,8 +54,9 @@ class MyAppBar extends StatelessWidget {
           const Spacer(),
           IconButton(
             onPressed: () {
-              modalBottomDocument(context,
+              modalBottomRepresentatives(context,
                   representatives: dashboardController.representativesActives);
+              // showBottomPerfil(context);
             },
             icon: const Icon(
               Icons.people,

@@ -49,6 +49,7 @@ class ComunicationsController extends GetxController {
       if (refreshController.isRefresh || isFirst) {
         page = 1;
         isLoading.value = true;
+        // comunications.clear();
       }
       isLoading.value = true;
       var response = await cp.getComunication(
@@ -69,6 +70,7 @@ class ComunicationsController extends GetxController {
         comunications.addAll(response.datos);
       } else {
         isLoading.value = false;
+        comunications.value = [];
         refreshController.refreshCompleted();
         return refreshController.loadNoData();
       }
@@ -98,7 +100,7 @@ class ComunicationsController extends GetxController {
     searchController.clear();
 
     // clear focus and close keyboard
-    FocusScope.of(Get.context!).requestFocus(FocusNode());
+    Get.focusScope!.unfocus();
 
     fetchComunications(isFirst: true);
   }

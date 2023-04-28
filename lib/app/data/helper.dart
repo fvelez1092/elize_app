@@ -1,9 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
-import 'package:elize/app/routes/app_pages.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 const String apiUrl = 'http://test.api.elize.com.ec';
@@ -34,7 +32,16 @@ Future<ModulesResponse> fetchInitialData({
   required int idpersonaEstudiante,
   required String plataforma,
   required String serie,
+  bool showLoading = true,
 }) async {
+  // isLoading = true;
+  if (showLoading) {
+    await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando Modulos ...',
+        maskType: EasyLoadingMaskType.black,
+      );
+  }
   GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante);
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
@@ -46,6 +53,9 @@ Future<ModulesResponse> fetchInitialData({
     plataforma: plataforma,
     serie: serie,
   );
+  if (showLoading) {
+    await EasyLoading.dismiss();
+  }
   GlobalMemory.to.saveModulesFromRepresentative(
       modules: respuesta, id: idpersonaEstudiante);
   return respuesta;

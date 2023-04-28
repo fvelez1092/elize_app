@@ -62,7 +62,8 @@ class HeaderSubSectionWidget extends StatelessWidget {
                 if (isLoading2 != null && isLoading2!.value) return;
                 isFirstActivate!.value = true;
                 // clear focus and close keyboard
-                FocusScope.of(Get.context!).requestFocus(FocusNode());
+                Get.focusScope!.unfocus();
+
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -100,7 +101,7 @@ class HeaderSubSectionWidget extends StatelessWidget {
                 if (isLoading1 != null && isLoading1!.value) return;
                 isFirstActivate!.value = false;
                 // clear focus and close keyboard
-                FocusScope.of(Get.context!).requestFocus(FocusNode());
+                Get.focusScope!.unfocus();
               },
               child: Container(
                 decoration: BoxDecoration(

@@ -71,8 +71,8 @@ class ClassActivitiesController extends GetxController {
       if (refreshController.isRefresh || isFirst) {
         page = 1;
         isLoading.value = true;
-        // listActivitiesActives.clear();
-        // listActivitiesFinish.clear();
+        listActivitiesActives.clear();
+        listActivitiesFinish.clear();
       }
       // isLoading.value = true;
       isLoading.value = true;
@@ -88,18 +88,17 @@ class ClassActivitiesController extends GetxController {
       );
       if (response.ok) {
         // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
-        if (response.datos.isNotEmpty) {
+        if (response.datos.isEmpty) {
+          isLoading.value = false;
+          refreshController.refreshCompleted();
+          return refreshController.loadNoData();
+        }
           listActivitiesActives.value = response.datos
               .where((element) => element.aulaVirtual.botonTrabajar)
               .toList();
           listActivitiesFinish.value = response.datos
               .where((element) => !element.aulaVirtual.botonTrabajar)
               .toList();
-        } else {
-          isLoading.value = false;
-          refreshController.refreshCompleted();
-          return refreshController.loadNoData();
-        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -185,7 +184,7 @@ class ClassActivitiesController extends GetxController {
     searchController.clear();
 
     // clear focus and close keyboard
-    FocusScope.of(Get.context!).requestFocus(FocusNode());
+    Get.focusScope!.unfocus();
 
     fetchActivities(isFirst: true);
   }
@@ -194,7 +193,7 @@ class ClassActivitiesController extends GetxController {
     searchControllerR.clear();
 
     // clear focus and close keyboard
-    FocusScope.of(Get.context!).requestFocus(FocusNode());
+    Get.focusScope!.unfocus();
 
     fetchResourses(isFirst: true);
   }

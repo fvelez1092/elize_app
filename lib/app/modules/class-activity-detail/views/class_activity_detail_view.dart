@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
+// import 'package:permission_handler/permission_handler.dart';
 
 import '../controllers/class_activity_detail_controller.dart';
 
@@ -409,11 +409,11 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   }
 
   Future<void> _downloadFile(String urlDown, String name) async {
-    final status = await Permission.storage.request();
+    // final status = await Permission.storage.request();
     // loading
     showSnackBar("Descargando archivo", "cargando..", type: "normal");
 
-    if (status.isGranted) {
+    // if (status.isGranted) {
       final externalDir = await getExternalStorageDirectory();
       await FlutterDownloader.enqueue(
         url: '$filesUrl/$urlDown',
@@ -424,11 +424,11 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         timeout: 4000,
         allowCellular: true,
       );
-    } else {
-      if (kDebugMode) {
-        print("Permission deined");
-      }
-      // pedir permiso
-    }
+    // } else {
+    //   if (kDebugMode) {
+    //     print("Permission deined");
+    //   }
+    //   // pedir permiso
+    // }
   }
 }

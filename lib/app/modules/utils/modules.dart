@@ -20,7 +20,7 @@ final Map<String, String> modulesString = {
   "school": "Aula",
   "list_alt": "Calificaciones",
   "local_post_office": "Comunicaciones",
-  "account_balance_wallet": "account_balance_wallet",
+  "account_balance_wallet": "Colecturía",
   "calendar_today": "Calendario",
 };
 

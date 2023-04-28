@@ -61,6 +61,7 @@ class SplashController extends GetxController {
                 tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
                 plataforma: "MÓVIL",
                 serie: GlobalMemory.to.userIdDevice!,
+                showLoading: false
               );
               Get.offAndToNamed(Routes.dashboard, arguments: modules);
             } catch (e) {

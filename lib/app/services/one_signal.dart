@@ -28,16 +28,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
   OneSignal.shared
       .setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
-    // this will be called whenever a notification is opened/button pressed.
-    // try {
-    // print('NOTIFICATION OPENED HANDLER CALLED WITH: ${result}');
-    // forsar error
-    // throw Exception("error");
-    // Get.offAllNamed(Routes.splash);
-    // showModal("title", "message");
-    // while (!Get.isRegistered<DashboardController>()) {}
-    // esperate hasta que se registre el controlador
-    var haveinstitutions = GlobalMemory.to.haveInstitutions();
+    // var haveinstitutions = GlobalMemory.to.haveInstitutions();
     int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
     if (intitutionSelected == null) {
       Get.offAllNamed(Routes.splash);
@@ -47,40 +38,23 @@ Future<void> inicializeOneSignal(String apiKey) async {
         decript(result.notification, GlobalMemory.to.institution.idinstitucion);
     var notification =
         NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
-
-    // await GlobalMemory.to.saveNotification(notification);
-    // while (!Get.isRegistered<DashboardController>()) {}
-    // var dashboardController = Get.find<DashboardController>();
-    // try {
-       GlobalMemory.to.dataNotification = notification;
+    GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
       Get.find<DashboardController>().gotoNotification(
         c: Comunication.fromJson(notification.datos.toJson()),
         tab: notification.tab,
         idRepresentative: notification.datos.idpersonaEstudiante,
       );
-    } 
-    // else {
-     
-      // int? idRepresentative = GlobalMemory.to.haveIdRepresentative();
-      // if (idRepresentative != notification.datos.idpersonaEstudiante){
-
-
-      // }
-     
-    // }
-    // } catch (e) {
-
-    // }
+    }
   });
 
   OneSignal.shared.setNotificationWillShowInForegroundHandler(
       (OSNotificationReceivedEvent event) {
-    print('FOREGROUND HANDLER CALLED WITH: ${event}');
+    // print('FOREGROUND HANDLER CALLED WITH: ${event}');
 
     /// Display Notification, send null to not display
     event.complete(event.notification);
- 
+
     var map =
         decript(event.notification, GlobalMemory.to.institution.idinstitucion);
     var notification =
@@ -107,34 +81,8 @@ Future<void> inicializeOneSignal(String apiKey) async {
           // Get.find<ComunicationsController>().comunications.insert(0, nueva);
           // add to list por fecha
         }
-        // Get.find<ComunicationsController>().comunications.refresh();
-
-        // listcomunication.refresh();
       }
     }
-    // if (notification.tab == Tab.COMUNICACION) {
-    //   var listcomunication =
-    //       Get.find<ComunicationsController>().dontReadComunications;
-    //   listcomunication.add(Comunication(
-    //     id: notification.datos.id,
-    //     asunto: notification.datos.asunto,
-    //     tipoComunicacion: notification.datos.tipoComunicacion,
-    //     comunicado: notification.datos.comunicado,
-    //     fechaComunicacion: notification.datos.fechaComunicacion,
-    //     comunicado2: null,
-    //     prioridadComunicacion: notification.datos.prioridadComunicacion,
-    //     visto: true,
-    //     archivos: false
-    //   ));
-    //   listcomunication.refresh();
-    // }
-
-    //  var complete = (OSNotification notification) => notification;
-
-    //  save notification in global memory
-    //  GlobalMemory.to.box.write( 'notification', event.notification);
-    //      this.setState(() {
-    // });
   });
 
   OneSignal.shared.setInAppMessageClickedHandler((OSInAppMessageAction action) {

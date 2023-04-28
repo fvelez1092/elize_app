@@ -106,56 +106,51 @@ class AulaVirtual {
   String fechaArchivoCorreccion;
 
   factory AulaVirtual.fromJson(Map<String, dynamic> json) {
-
     return AulaVirtual(
-        fechaDeberCalificado: json["fecha_deber_calificado"],
-        fechaDeberModificado: json["fecha_deber_modificado"],
-        botonTrabajar: json["botonTrabajar"],
-        entregado: json["entregado"],
-        calificado: json["calificado"],
-        fechaComentarioSubida: json["fecha_comentario_subida"],
-        fechaComentarioSubidaModificacion:
-            json["fecha_comentario_subida_modificacion"].toString().isNotEmpty
-                ? List<String>.from(
-                    json["fecha_comentario_subida_modificacion"]
-                        .toString()
-                        .substring(
-                            1,
-                            json["fecha_comentario_subida_modificacion"]
-                                    .toString()
-                                    .length -
-                                1)
-                        .split(",")
-                        // .map((x) => DateTime.parse(
-                        //       x,
-                        //     )),
+      fechaDeberCalificado: json["fecha_deber_calificado"],
+      fechaDeberModificado: json["fecha_deber_modificado"],
+      botonTrabajar: json["botonTrabajar"],
+      entregado: json["entregado"],
+      calificado: json["calificado"],
+      fechaComentarioSubida: json["fecha_comentario_subida"],
+      fechaComentarioSubidaModificacion:
+          json["fecha_comentario_subida_modificacion"].toString().isNotEmpty
+              ? List<String>.from(json["fecha_comentario_subida_modificacion"]
+                      .toString()
+                      .substring(
+                          1,
+                          json["fecha_comentario_subida_modificacion"]
+                                  .toString()
+                                  .length -
+                              1)
+                      .split(",")
+                  // .map((x) => DateTime.parse(
+                  //       x,
+                  //     )),
                   )
-                : [],
-        fechaArchivoSubida: json["fecha_archivo_subida"],
-        fechaArchivoSubidaModificacion:
-            json["fecha_archivo_subida_modificacion"].toString().isNotEmpty
-            ? List<String>.from(
-                json["fecha_archivo_subida_modificacion"]
-                    .toString()
-                    .substring(
-                        1,
-                        json["fecha_archivo_subida_modificacion"]
-                                .toString()
-                                .length -
-                            1)
-                    .split(","))
-            : [],
-        comentarioEntregado: json["comentario_entregado"],
-        archivoEntregado: json["archivo_entregado"],
-        habilitarDeber: json["habilitar_deber"],
-        habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
-        fechaDeberExtendido: json["fecha_deber_extendido"].toString().isNotEmpty
-            ? DateTime.parse(json["fecha_deber_extendido"])
-            : null,
-        correccion: json["correccion"],
-        fechaArchivoCorreccion: json["fecha_archivo_correccion"],
-      );
-    
+              : [],
+      fechaArchivoSubida: json["fecha_archivo_subida"],
+      fechaArchivoSubidaModificacion: json["fecha_archivo_subida_modificacion"]
+              .toString()
+              .isNotEmpty
+          ? List<String>.from(json["fecha_archivo_subida_modificacion"]
+              .toString()
+              .substring(
+                  1,
+                  json["fecha_archivo_subida_modificacion"].toString().length -
+                      1)
+              .split(","))
+          : [],
+      comentarioEntregado: json["comentario_entregado"],
+      archivoEntregado: json["archivo_entregado"],
+      habilitarDeber: json["habilitar_deber"],
+      habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
+      fechaDeberExtendido: json["fecha_deber_extendido"].toString().isNotEmpty
+          ? DateTime.parse(json["fecha_deber_extendido"])
+          : null,
+      correccion: json["correccion"],
+      fechaArchivoCorreccion: json["fecha_archivo_correccion"],
+    );
   }
   Map<String, dynamic> toJson() => {
         "fecha_deber_calificado": fechaDeberCalificado,
@@ -267,11 +262,7 @@ class Detalle {
         comentario: json["comentario"],
         archivos: json["archivos"],
         archivo: json["archivos"] && json["archivo"].isNotEmpty
-            ?
-            // List<myfiles>.from(
-            //   jsonDecode(json["archivo"]).map((x) => myfiles.fromJson(x)))
-            // list<map> to list<myfiles>
-            filesFromJson(json["archivo"])
+            ? filesFromJson(json["archivo"])
             : [],
         instrucciones: json["instrucciones"],
         instruccionesArchivo: json["instrucciones_archivo"] == null

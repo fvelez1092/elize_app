@@ -3,10 +3,11 @@ import 'package:elize/app/modules/comunications/controllers/comunications_contro
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
-import 'package:elize/app/modules/home/widgets/comunication_dont_see_widget.dart';
+import 'package:elize/app/modules/home/widgets/comunication_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:get/get.dart';
 
@@ -42,7 +43,7 @@ class ComunicationsWidget extends StatelessWidget {
                   hc.loadingADrComunications.value &&
                   hc.dontReadComunications.isEmpty &&
                   hc.loadingADrComunications.value)
-          ? const Center(
+          ? const Center( 
               child: CircularProgressIndicator(),
             )
           : Column(
@@ -54,6 +55,14 @@ class ComunicationsWidget extends StatelessWidget {
   List<Widget> _buildComunications2(List<Comunication> mysComunications) {
     List<Widget> items = [];
     String fecha = "";
+
+    if (mysComunications.isEmpty) {
+      items.add(const Center(
+        child: DontDataWidget(),
+      ));
+      return items;
+    }
+    
     if (!all) {
       // sub list limit 5
       mysComunications = mysComunications.sublist(
@@ -92,7 +101,7 @@ class ComunicationsWidget extends StatelessWidget {
           
           cc.onTapComunication(item, fromHome: !all);
         },
-        child: ComunicationDontSeeWidget(
+        child: ComunicationWidget(
           comunication: item,
         ),
       ));

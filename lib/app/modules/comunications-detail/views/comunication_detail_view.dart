@@ -1,11 +1,17 @@
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 // import 'package:flutter_html/flutter_html.dart';
 
 import '../controllers/comunication_detail_controller.dart';
@@ -28,7 +34,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             onTap: () {
               Get.back();
             },
-            title: "Comunicacion detalle",
+            title: "Comunicación",
             isOnlyTilte: true,
           ),
           const SizedBox(height: 15),
@@ -109,9 +115,38 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   // ),
                   // print html
                   // Html(data: controller.comunication.detalle),
-                  Obx(()=>controller.isLoading.value ? 
-                  const Center(child: CircularProgressIndicator()) 
-                  : HtmlWidget(controller.comunication.detalle ??""))
+                  Obx(() => controller.isLoading.value
+                      ? const Center(child: CircularProgressIndicator())
+                      : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            HtmlWidget(controller.comunication.detalle ?? ""),
+                            const SizedBox(
+                              height: 5,
+                            ),
+                            ...controller.files
+                                .map((element) => GestureDetector(
+                                    onTap: () async {
+                                      try {
+                                        _downloadFile(
+                                            element["path"], element["nombre"]);
+                                      } catch (e) {
+                                        if (kDebugMode) {
+                                          print(e);
+                                        }
+                                        showSnackBar("ups", dontEthernet);
+                                      }
+                                    },
+                                    child: shadeContainer(
+                                      element["nombre"],
+                                      style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          color: ColorsApp.titleDrawer),
+                                    )))
+                                .toList(),
+                          ],
+                        )),
                 ],
               ),
             ]),
@@ -119,5 +154,51 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         ]),
       ),
     );
+  }
+
+  Container shadeContainer(String text,
+      {TextStyle? style, correction = false}) {
+    return Container(
+        // width: 10,
+        // height: 10,
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        decoration: BoxDecoration(
+            color: correction
+                ? Get.theme.colorScheme.primary
+                : Get.theme.colorScheme.onBackground,
+            borderRadius: BorderRadius.circular(25)),
+        child: Text(
+          text,
+          style: style ??
+              const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: ColorsApp.titleDrawer),
+        ));
+  }
+
+  Future<void> _downloadFile(String urlDown, String name) async {
+    // final status = await Permission.storage.request();
+    // loading
+    showSnackBar("Descargando archivo", "cargando..", type: "normal");
+
+    // if (status.isGranted) {
+    final externalDir = await getExternalStorageDirectory();
+    await FlutterDownloader.enqueue(
+      url: '$filesUrl/$urlDown',
+      savedDir: externalDir!.path,
+      fileName: name,
+      showNotification: true,
+      openFileFromNotification: true,
+      timeout: 4000,
+      allowCellular: true,
+    );
+    // } else {
+    //   if (kDebugMode) {
+    //     print("Permission deined");
+    //   }
+    //   // pedir permiso
+    // }
   }
 }

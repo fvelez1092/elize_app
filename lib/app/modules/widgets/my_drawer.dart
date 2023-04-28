@@ -5,9 +5,11 @@ import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dar
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class MyDrawer extends StatelessWidget {
@@ -49,7 +51,7 @@ class MyDrawer extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      dashboardController.representativeSelected.estudiante,
+                      dashboardController.modules.nombresUsuario,
                       // "Nombre del representante que es largo",
                       style: const TextStyle(
                         fontSize: 12,
@@ -62,7 +64,15 @@ class MyDrawer extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Icon(Icons.edit, color: Get.theme.colorScheme.primary)
+                  IconButton(
+                    onPressed: () {
+                      dashboardController.getPerfil();
+                    },
+                    icon: Icon(
+                      Icons.edit,
+                      color: Get.theme.colorScheme.primary,
+                    ),
+                  )
                 ],
               ),
             ),
@@ -120,13 +130,16 @@ class MyDrawer extends StatelessWidget {
               Get.back();
             },
             child: Container(
-                color: Colors.transparent,
+                // sombra si esta seleccionado
+                color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                    ? Get.theme.colorScheme.primary.withOpacity(0.2)
+                    : Colors.transparent,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 margin: const EdgeInsets.symmetric(vertical: 3),
                 child: _itemRow(
                     icondata: myIconsModules[e.icono] ?? Icons.help_outline,
-                    text: modulesString[e.icono] ?? e.modulo)),
+                    text: e.modulo)),
           ))
       .toList();
   List<Widget> _rowOptionMore() => [
@@ -150,11 +163,17 @@ class MyDrawer extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () async {
+            await EasyLoading.show(
+              dismissOnTap: false,
+              status: 'Cerrando sesión ...',
+              maskType: EasyLoadingMaskType.black,
+            );
             await Get.find<UserProvider>().logout(
                 idpersona: GlobalMemory.to.institution.idpersona,
                 token: dashboardController.modules.token,
                 idinstitucion: GlobalMemory.to.institution.idinstitucion,
                 serie: GlobalMemory.to.userIdDevice!);
+            await EasyLoading.dismiss();
             GlobalMemory.to.logout();
           },
           child: _containerItem(
