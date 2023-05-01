@@ -36,7 +36,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
               Get.back();
             },
             isFirstActivate: isActivities,
-            title: "Analisis de datos",
+            title: controller.classRoom.asignatura,
             subTitle1: "Actividades",
             subTitle2: "Recursos",
             isLoading1: controller.isLoading,
