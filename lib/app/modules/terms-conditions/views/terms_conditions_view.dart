@@ -17,7 +17,7 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
           body: Column(
         children: [
           AppBarWidget(
-              text: "Buzón de sugerencias", onPressedBack: () => Get.back()),
+              text: "Términos y condiciones", onPressedBack: () => Get.back()),
           const SizedBox(height: 15),
           Expanded(
               child: BodyWidget(

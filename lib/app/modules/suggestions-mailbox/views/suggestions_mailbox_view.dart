@@ -72,7 +72,7 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                   const SizedBox(height: 15),
                   MyButtonWidget(
                       onPressed: () {
-                        if (textcontroller.text.isNotEmpty ) {
+                        if (textcontroller.text.isNotEmpty) {
                           controller.sendSuggestions(text: textcontroller.text);
                         }
                       },

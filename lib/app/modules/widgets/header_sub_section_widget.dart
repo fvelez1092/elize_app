@@ -42,10 +42,10 @@ class HeaderSubSectionWidget extends StatelessWidget {
           ),
           if (!isOnlyTilte)
             _rowTApAR()
-          else
-            const SizedBox(
-              height: 15,
-            ),
+          // else
+          //   const SizedBox(
+          //     height: 15,
+          //   ),
         ],
       ),
     );

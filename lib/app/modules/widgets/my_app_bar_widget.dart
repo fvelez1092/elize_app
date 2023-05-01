@@ -1,5 +1,6 @@
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +12,11 @@ class MyAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding:  const EdgeInsets.only(right: 15, left: 15, ),
-      height: 50+MediaQuery.of(context).padding.top,
+      padding: const EdgeInsets.only(
+        right: 15,
+        left: 15,
+      ),
+      height: 50 + MediaQuery.of(context).padding.top,
       alignment: Alignment.bottomCenter,
       color: Get.theme.colorScheme.surface,
       child: Row(
@@ -34,22 +38,23 @@ class MyAppBar extends StatelessWidget {
             width: 10,
           ),
           // image fron network,
-          Obx(() => 
-          ConnectionSubscriptionController.to.status == ConnecctionStatus.online? 
-          Image.network(
-            "$filesUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
-            width: 100,
-            // height: 20,
-            fit: BoxFit.contain,
-            // cacheHeight: 20 ,
-          ):
-          Image.asset(
-                      "assets/images/elizelogo.png",
-                      width: 100,
-                      // height: 50,
-                      fit: BoxFit.contain,
-                      // color: Get.theme.colorScheme.onSurface,
-                    ),
+          Obx(
+            () => ConnectionSubscriptionController.to.status ==
+                    ConnecctionStatus.online
+                ? Image.network(
+                    "$filesUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
+                    width: 100,
+                    // height: 20,
+                    fit: BoxFit.contain,
+                    // cacheHeight: 20 ,
+                  )
+                : Image.asset(
+                    "assets/images/elizelogo.png",
+                    width: 100,
+                    // height: 50,
+                    fit: BoxFit.contain,
+                    // color: Get.theme.colorScheme.onSurface,
+                  ),
           ),
           const Spacer(),
           IconButton(
