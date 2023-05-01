@@ -14,6 +14,8 @@ import 'package:elize/app/modules/add-files/bindings/add_files_binding.dart';
 import 'package:elize/app/modules/add-files/views/add_files_view.dart';
 import 'package:elize/app/modules/calendar/bindings/calendar_binding.dart';
 import 'package:elize/app/modules/calendar/views/calendar_view.dart';
+import 'package:elize/app/modules/change-registers/bindings/change_registers_binding.dart';
+import 'package:elize/app/modules/change-registers/views/change_registers_view.dart';
 import 'package:elize/app/modules/class-activities/bindings/class_activities_binding.dart';
 import 'package:elize/app/modules/class-activities/views/class_activities_view.dart';
 import 'package:elize/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
@@ -36,6 +38,8 @@ import 'package:elize/app/modules/institutions/bindings/institutions_binding.dar
 import 'package:elize/app/modules/institutions/views/institutions_view.dart';
 import 'package:elize/app/modules/login/bindings/login_binding.dart';
 import 'package:elize/app/modules/login/views/login_view.dart';
+import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
+import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
 import 'package:elize/app/modules/qualification/views/qualification_view.dart';
 import 'package:elize/app/modules/representatives/bindings/representatives_binding.dart';
@@ -46,6 +50,10 @@ import 'package:elize/app/modules/room-class/bindings/room_class_binding.dart';
 import 'package:elize/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize/app/modules/splash/views/splash_view.dart';
+import 'package:elize/app/modules/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
+import 'package:elize/app/modules/suggestions-mailbox/views/suggestions_mailbox_view.dart';
+import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
+import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
 
 part 'app_routes.dart';
 
@@ -161,6 +169,26 @@ class AppPages {
       page: () => ActivityHistoryView(),
       arguments: Activitie,
       binding: ActivityHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.PROFILE,
+      page: () => ProfileView(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.SUGGESTIONS_MAILBOX,
+      page: () => SuggestionsMailboxView(),
+      binding: SuggestionsMailboxBinding(),
+    ),
+    GetPage(
+      name: _Paths.TERMS_CONDITIONS,
+      page: () => TermsConditionsView(),
+      binding: TermsConditionsBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHANGE_REGISTERS,
+      page: () => ChangeRegistersView(),
+      binding: ChangeRegistersBinding(),
     ),
   ];
 }
