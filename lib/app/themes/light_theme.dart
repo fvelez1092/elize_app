@@ -24,19 +24,21 @@ class ColorsApp {
   static const textAppBarSection = Color(0xff464646);
   static const negroTitles = Color(0xff494949);
   static const green = Colors.green;
+  static const backsnack = Color(0xff231F1F);
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
 // final gradiantColorsR = [ColorsApp.blue, ColorsApp.dark];
 
 final lightTheme = ThemeData(
-  textTheme: GoogleFonts.nunitoTextTheme(),
-  fontFamily: GoogleFonts.nunito().fontFamily,
+  textTheme: GoogleFonts.interTextTheme(),
+  fontFamily: GoogleFonts.inter().fontFamily,
+  
   colorScheme: const ColorScheme(
     primary: ColorsApp.orange,
     primaryContainer: ColorsApp.blue,
     secondary: ColorsApp.cyanStrong,
-    secondaryContainer: ColorsApp.cyan,
+    secondaryContainer: ColorsApp.backsnack,
     surface: Color(0XFFFFFFFF), //white
     background: ColorsApp.background,
     error: ColorsApp.red,
