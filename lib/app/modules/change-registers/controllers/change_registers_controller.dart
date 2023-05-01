@@ -23,7 +23,7 @@ class ChangeRegistersController extends GetxController {
   Future<void> getVersions() async {
     await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Enviando sugerencia ...',
+      status: 'Cargando versiones...',
       maskType: EasyLoadingMaskType.black,
     );
     // await 2.delay();
