@@ -7,6 +7,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -65,9 +66,7 @@ class MyDrawer extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   IconButton(
-                    onPressed: () {
-                      dashboardController.getPerfil();
-                    },
+                    onPressed: () => Get.toNamed(Routes.PROFILE),
                     icon: Icon(
                       Icons.edit,
                       color: Get.theme.colorScheme.primary,
@@ -94,25 +93,30 @@ class MyDrawer extends StatelessWidget {
             const SizedBox(height: 8),
             _animatedContainerRepresentatives(),
             const SizedBox(height: 8),
-            MyTitleBarWidget(
-              title: 'Opciones',
-              textColor: Get.theme.colorScheme.primary,
-              lineColor: ColorsApp.lineDrawer,
-              paddingbottom: 8,
-            ),
+            // MyTitleBarWidget(
+            //   title: 'Opciones',
+            //   textColor: Get.theme.colorScheme.primary,
+            //   lineColor: ColorsApp.lineDrawer,
+            //   paddingbottom: 8,
+            // ),
             ..._rowOptionModules(),
             const SizedBox(height: 8),
-            MyTitleBarWidget(
-              title: 'Más',
-              textColor: Get.theme.colorScheme.primary,
-              lineColor: ColorsApp.lineDrawer,
-              paddingbottom: 8,
+            // MyTitleBarWidget(
+            //   title: 'Más',
+            //   textColor: Get.theme.colorScheme.primary,
+            //   lineColor: ColorsApp.lineDrawer,
+            //   paddingbottom: 8,
+            // ),
+            const Divider(
+              color: ColorsApp.lineDrawer,
+              height: 1,
+              thickness: 1,
             ),
             const SizedBox(height: 8),
             ..._rowOptionMore(),
             const SizedBox(height: 8),
             MyTitleBarWidget(
-              title: 'Elize C versión 1.0.0',
+              title: 'Elize C.L versión ${dashboardController.modules.version}',
               textColor: Get.theme.colorScheme.primary,
               lineColor: ColorsApp.lineDrawer,
               paddingbottom: 8,
@@ -131,34 +135,46 @@ class MyDrawer extends StatelessWidget {
             },
             child: Container(
                 // sombra si esta seleccionado
-                color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
-                    ? Get.theme.colorScheme.primary.withOpacity(0.2)
-                    : Colors.transparent,
+                // color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                //     ? Get.theme.colorScheme.primary.withOpacity(0.2)
+                //     : Colors.transparent,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 margin: const EdgeInsets.symmetric(vertical: 3),
                 child: _itemRow(
-                    icondata: myIconsModules[e.icono] ?? Icons.help_outline,
-                    text: e.modulo)),
+                  isSelected:
+                      dc.modules.modulos.indexOf(e) == dc.selectedIndex.value,
+                  icondata: myIconsModules[e.icono] ?? Icons.help_outline,
+                  text: e.modulo,
+                )),
           ))
       .toList();
   List<Widget> _rowOptionMore() => [
-        _containerItem(
-          _itemRow(
-            icondata: Icons.help_outline,
-            text: 'Buzón de sugerencias',
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.SUGGESTIONS_MAILBOX),
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.inbox,
+              text: 'Buzón de sugerencias',
+            ),
           ),
         ),
-        _containerItem(
-          _itemRow(
-            icondata: Icons.privacy_tip_outlined,
-            text: 'Términos y condiciones',
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.TERMS_CONDITIONS),
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.info,
+              text: 'Términos y condiciones',
+            ),
           ),
         ),
-        _containerItem(
-          _itemRow(
-            icondata: Icons.code,
-            text: 'Registro de cambios',
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.CHANGE_REGISTERS),
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.code,
+              text: 'Registro de cambios',
+            ),
           ),
         ),
         GestureDetector(
@@ -178,7 +194,7 @@ class MyDrawer extends StatelessWidget {
           },
           child: _containerItem(
             _itemRow(
-              icondata: Icons.logout_outlined,
+              icondata: Icons.logout,
               text: 'Cerrar sesión',
             ),
           ),
@@ -191,21 +207,31 @@ class MyDrawer extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 3),
       child: child);
 
-  Row _itemRow({required IconData icondata, required String text}) => Row(
+  Row _itemRow(
+          {required IconData icondata,
+          required String text,
+          bool isSelected = false}) =>
+      Row(
         children: [
-          Icon(icondata),
+          Icon(icondata,
+              color: isSelected
+                  ? Get.theme.colorScheme.primary
+                  : ColorsApp.botonIcons),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                  color: ColorsApp.titleDrawer, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                  color: isSelected
+                      ? Get.theme.colorScheme.primary
+                      : ColorsApp.titleDrawer,
+                  fontWeight: FontWeight.w700),
             ),
           ),
-          const Icon(
-            Icons.arrow_forward_ios_sharp,
-            size: 16,
-          )
+          // const Icon(
+          //   Icons.arrow_forward_ios_sharp,
+          //   size: 16,
+          // )
         ],
       );
 
