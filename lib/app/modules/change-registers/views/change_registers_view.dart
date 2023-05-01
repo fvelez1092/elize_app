@@ -1,7 +1,9 @@
+import 'package:elize/app/data/models/version_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 import 'package:get/get.dart';
 
@@ -22,7 +24,7 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
             children: [
               ContainerSectionWidget(
                 children: [
-                  Container(
+                  SizedBox(
                     width: double.infinity,
                     height: 50,
                     // color: Colors.red,
@@ -48,42 +50,31 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
                   const SizedBox(height: 15),
                   Obx(() => Column(
                         children: controller.versions
-                            .map((e) => Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const Text("Versión: ",
-                                            style: TextStyle(fontSize: 13)),
-                                        Text(e.version,
-                                            style: const TextStyle(
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.bold)),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 5),
-                                    Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        const Text("Publicada el ",
-                                            style: TextStyle(fontSize: 13)),
-                                        Expanded(
-                                          child: Text(
-                                            e.fechaProduccion2,
-                                            style: const TextStyle(
-                                                fontSize: 13,
-                                                
-                                                fontWeight: FontWeight.bold),
-                                            // overflow: TextOverflow.ellipsis,
-                                            // softWrap: false,
-                                            maxLines: 2,
+                            .map(
+                              (e) => ExpansionTile(
+                                title: versionMain(e),
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Text("Descripción: ",
+                                          style: TextStyle(fontSize: 13)),
+                                      Expanded(
+                                        child: HtmlWidget(
+                                          e.descripcion,
+                                          textStyle: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold,
                                           ),
+                                          // overflow: TextOverflow.ellipsis,
+                                          // softWrap: false,
+                                          // maxLines: 2,
                                         ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 20),
-                                  ],
-                                ))
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            )
                             .toList(),
                       ))
                 ],
@@ -92,6 +83,40 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
           ))
         ],
       )),
+    );
+  }
+
+  Column versionMain(VersionResponseModel e) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Text("Versión: ", style: TextStyle(fontSize: 13)),
+            Text(e.version,
+                style:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 5),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text("Publicada el ", style: TextStyle(fontSize: 13)),
+            Expanded(
+              child: Text(
+                e.fechaProduccion2,
+                style:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                // overflow: TextOverflow.ellipsis,
+                // softWrap: false,
+                maxLines: 2,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+      ],
     );
   }
 }
