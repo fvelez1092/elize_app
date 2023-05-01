@@ -16,7 +16,7 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(
-      builder: (_)=> RefreshWidget(
+      builder: (_) => RefreshWidget(
         controller: controller.refreshController,
         onRefresh: controller.onRefreshData,
         child: BodyWidget(
@@ -40,7 +40,6 @@ class HomeView extends GetView<HomeController> {
             ),
             Obx(
               () => ActivitiesWidget(
-                // ignore: invalid_use_of_protected_member
                 activities: controller.pendingActivity,
                 more5Activities: controller.more5,
                 isLoading: controller.loadingActivities.value,
@@ -53,7 +52,6 @@ class HomeView extends GetView<HomeController> {
               title: "Comunicaciones no leidas",
               all: false,
             ),
-            
             const SizedBox(
               height: 20,
             ),

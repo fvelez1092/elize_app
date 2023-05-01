@@ -289,12 +289,12 @@ class ActivitiesWidget extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             activities != null
-                ? activities!.length > 1
-                    ? "Actividades"
-                    : "Actividad"
-                : events!.length > 1
-                    ? "Eventos"
-                    : "Evento",
+                ? activities!.length == 1
+                    ? "Actividad"
+                    : "Actividades"
+                : events!.length == 1
+                    ? "Evento"
+                    : "Eventos",
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
           ),
         ),

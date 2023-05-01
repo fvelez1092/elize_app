@@ -4,6 +4,7 @@ import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dar
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
@@ -43,7 +44,7 @@ class ComunicationsWidget extends StatelessWidget {
                   hc.loadingADrComunications.value &&
                   hc.dontReadComunications.isEmpty &&
                   hc.loadingADrComunications.value)
-          ? const Center( 
+          ? const Center(
               child: CircularProgressIndicator(),
             )
           : Column(
@@ -57,12 +58,47 @@ class ComunicationsWidget extends StatelessWidget {
     String fecha = "";
 
     if (mysComunications.isEmpty) {
-      items.add(const Center(
-        child: DontDataWidget(),
+      items.add(Center(
+        child: !all
+            ? Container(
+                margin: const EdgeInsets.symmetric(vertical: 10),
+                child: const Text(
+                  "Nada en comunicaciones no leídas",
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: ColorsApp.titleDrawer,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              )
+            : const DontDataWidget(),
+      ));
+      items.add(GestureDetector(
+        onTap: () {
+          Get.find<DashboardController>().selectedIndex.value = 3;
+        },
+        child: Container(
+          width: double.infinity,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(10),
+          margin: const EdgeInsets.symmetric(horizontal: 20),
+          decoration: BoxDecoration(
+            color: Get.theme.colorScheme.primary,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            "Ver todas las comunicaciones",
+            style: TextStyle(
+              color: Get.theme.colorScheme.surface,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
       ));
       return items;
     }
-    
+
     if (!all) {
       // sub list limit 5
       mysComunications = mysComunications.sublist(
@@ -78,11 +114,15 @@ class ComunicationsWidget extends StatelessWidget {
                       item.fechaComunicacion!.month == DateTime.now().month
                   ? "Hoy"
                   : '${item.fechaComunicacion!.day} de ${mapMonths[item.fechaComunicacion!.month]!.toLowerCase()}'
-              : '${item.comunicado2!.day} de ${mapMonths[item.comunicado2!.month]!.toLowerCase()}',
+              : item.comunicado2!.day == DateTime.now().day &&
+                      item.comunicado2!.month == DateTime.now().month
+                  ? "Hoy"
+                  : '${item.comunicado2!.day} de ${mapMonths[item.comunicado2!.month]!.toLowerCase()}',
           textColor: const Color(0xff656464),
           // sizeTitle: 18,
 
           // paddingbottom: 10,
+          
         ));
         items.add(const SizedBox(
           height: 12,
@@ -98,7 +138,7 @@ class ComunicationsWidget extends StatelessWidget {
           //         (element) => element.icono == "local_post_office"),
           //   );
           // }
-          
+
           cc.onTapComunication(item, fromHome: !all);
         },
         child: ComunicationWidget(
