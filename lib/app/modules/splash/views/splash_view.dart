@@ -9,12 +9,12 @@ class SplashView extends GetView<SplashController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          'estoy cargando ....',
-          style: TextStyle(fontSize: 20),
-        ),
+    return  Scaffold(
+      body: SizedBox(
+        height: Get.height,
+        width: Get.width,
+        // color: Colors.red.shade100,
+        child: Image.asset('assets/images/inicio.jpg', fit: BoxFit.cover),
       ),
     );
   }
