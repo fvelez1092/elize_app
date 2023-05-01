@@ -1,4 +1,5 @@
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 // import 'package:flutter_html/flutter_html.dart';
 
@@ -30,58 +32,77 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           //     Get.find<ComunicationsController>().navigatorKey.currentState!.pop();
           //   },
           // ),
-          HeaderSubSectionWidget(
-            onTap: () {
-              Get.back();
-            },
-            title: "Comunicación",
-            isOnlyTilte: true,
+          AppBarWidget(
+            onPressedBack: () => Get.back(),
+            text: "Comunicación",
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 10),
           Expanded(
             child: BodyWidget(children: [
               ContainerSectionWidget(
                 children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
                   Text(
                     controller.comunication.tipoComunicacion,
                     style: const TextStyle(
-                      fontSize: 17,
-                      color: ColorsApp.negroTitles,
-                      fontWeight: FontWeight.bold,
-                    ),
+                        fontSize: 16,
+                        color: ColorsApp.negroTitles,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1),
+                  ),
+                  const SizedBox(
+                    height: 3,
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "Remitente: ",
+                        style: TextStyle(
+                            fontSize: 13,
+                            color: ColorsApp.negroTitles,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1),
+                      ),
+                      Expanded(
+                        child: Text(
+                          controller.comunication.emisor ?? '',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            letterSpacing: 1,
+                            color: ColorsApp.titleDrawer,
+                            // fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(
                     height: 5,
                   ),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.check_box_outlined,
-                        size: 20,
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      Text(
-                        controller.comunication.comunicado,
-                        style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: ColorsApp.titleDrawer),
-                      ),
-                    ],
+
+                  Text(
+                    "${mapDays[controller.comunication.comunicado2!.weekday]} ${controller.comunication.comunicado2!.day} de ${mapMonths[controller.comunication.comunicado2!.month]} del ${controller.comunication.comunicado2!.year}, ${controller.comunication.comunicado2!.hour}:${controller.comunication.comunicado2!.minute}:${controller.comunication.comunicado2!.second}",
+                    style: const TextStyle(
+                        fontSize: 13,
+                        letterSpacing: 1,
+                        // fontWeight: FontWeight.w600,
+                        color: ColorsApp.titleDrawer),
                   ),
                   Divider(
                     color: Get.theme.colorScheme.onSurface,
                     thickness: 1,
                   ),
                   const SizedBox(
-                    height: 10,
+                    height: 5,
                   ),
                   const Text(
-                    "Asunto",
+                    "Asunto:",
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 16,
+                      letterSpacing: 1,
                       color: ColorsApp.negroTitles,
                       fontWeight: FontWeight.w700,
                     ),
@@ -89,18 +110,20 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   Text(
                     controller.comunication.asunto,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 14,
+                      letterSpacing: 1,
                       color: ColorsApp.titleDrawer,
-                      fontWeight: FontWeight.w600,
+                      // fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(
                     height: 15,
                   ),
                   const Text(
-                    "Detalle",
+                    "Detalle:",
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 16,
+                      letterSpacing: 1,
                       color: ColorsApp.negroTitles,
                       fontWeight: FontWeight.w700,
                     ),
@@ -118,9 +141,15 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   Obx(() => controller.isLoading.value
                       ? const Center(child: CircularProgressIndicator())
                       : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            HtmlWidget(controller.comunication.detalle ?? ""),
+                            HtmlWidget(controller.comunication.detalle ?? "",
+                                textStyle: const TextStyle(
+                                  fontSize: 14,
+                                  letterSpacing: 1,
+                                  color: ColorsApp.titleDrawer,
+                                  // fontWeight: FontWeight.w600,
+                                )),
                             const SizedBox(
                               height: 5,
                             ),
@@ -134,7 +163,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                                         if (kDebugMode) {
                                           print(e);
                                         }
-                                        showSnackBar("ups", dontEthernet);
+                                        showSnackBar(dontEthernet,
+                                            type: TypeSnackBar.warning);
                                       }
                                     },
                                     child: shadeContainer(
@@ -147,6 +177,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                                 .toList(),
                           ],
                         )),
+                  const SizedBox(
+                    height: 10,
+                  ),
                 ],
               ),
             ]),
@@ -181,7 +214,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
   Future<void> _downloadFile(String urlDown, String name) async {
     // final status = await Permission.storage.request();
     // loading
-    showSnackBar("Descargando archivo", "cargando..", type: "normal");
+    showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
     // if (status.isGranted) {
     final externalDir = await getExternalStorageDirectory();
