@@ -10,10 +10,14 @@ import 'package:get/get.dart';
 import '../controllers/activity_history_controller.dart';
 
 class ActivityHistoryView extends GetView<ActivityHistoryController> {
-  const ActivityHistoryView({super.key});
+  ActivityHistoryView({super.key});
 
+  TextStyle style = const TextStyle(fontSize: 12);
   @override
   Widget build(BuildContext context) {
+    style = MediaQuery.of(context).size.width > 375
+        ? const TextStyle(fontSize: 14)
+        : const TextStyle(fontSize: 12);
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(50 + MediaQuery.of(context).padding.top),
@@ -42,7 +46,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Habilitado para corregir"),
+              Text("Habilitado para corregir", style: style),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(5)),
@@ -61,13 +65,12 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             ],
           ),
           const SizedBox(
-            height:10,
-          
+            height: 10,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Habilitado con plazo"),
+              Text("Habilitado con plazo", style: style),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(5)),
@@ -106,7 +109,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(text),
+              Text(text, style: style),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(5)),
@@ -141,8 +144,8 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(text),
-              Text(value),
+              Text(text, style: style),
+              Text(value, style: style),
             ],
           ),
         ],
@@ -158,8 +161,10 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Calificación"),
-              if (controller.activitie.calificacion.mostrarCalificacion && !controller.activitie.aulaVirtual.habilitarPlazoExtendido && controller.activitie.aulaVirtual.entregado) 
+              Text("Calificación", style: style),
+              if (controller.activitie.calificacion.mostrarCalificacion &&
+                  !controller.activitie.aulaVirtual.habilitarPlazoExtendido &&
+                  controller.activitie.aulaVirtual.entregado)
                 controller.activitie.calificacion.modoCalificacion ==
                         "CUMPLIMIENTO"
                     ? Container(
@@ -190,7 +195,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                         child: Text(
                           controller.activitie.calificacion.calificacion ?? "",
                           style: const TextStyle(
-                              fontSize: 14,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: ColorsApp.titleDrawer),
                         ),
@@ -203,10 +208,11 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("calificado el"),
-               if (controller.activitie.calificacion.mostrarCalificacion && !controller.activitie.aulaVirtual.habilitarPlazoExtendido && controller.activitie.aulaVirtual.entregado) 
-            
-              Text(controller.activitie.aulaVirtual.fechaDeberCalificado),
+              Text("calificado el", style: style),
+              if (controller.activitie.calificacion.mostrarCalificacion &&
+                  !controller.activitie.aulaVirtual.habilitarPlazoExtendido &&
+                  controller.activitie.aulaVirtual.entregado)
+                Text(controller.activitie.aulaVirtual.fechaDeberCalificado),
             ],
           ),
         ],
@@ -222,8 +228,9 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Archivo enviado"),
-              Text(controller.activitie.aulaVirtual.fechaArchivoSubida),
+              Text("Archivo enviado", style: style),
+              Text(controller.activitie.aulaVirtual.fechaArchivoSubida,
+                  style: style),
             ],
           ),
           const SizedBox(
@@ -233,7 +240,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Correcciones realizadas"),
+              Text("Correcciones realizadas", style: style),
               // split controller.activitie.aulaVirtual.fechaArchivoSubidaModificacion ","
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,7 +248,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                 children: [
                   for (var item in controller
                       .activitie.aulaVirtual.fechaArchivoSubidaModificacion)
-                    Text(item),
+                    Text(item, style: style),
                 ],
               ),
             ],
@@ -259,8 +266,9 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Comentario enviado"),
-              Text(controller.activitie.aulaVirtual.fechaComentarioSubida),
+              Text("Comentario enviado", style: style),
+              Text(controller.activitie.aulaVirtual.fechaComentarioSubida,
+                  style: style),
             ],
           ),
           const SizedBox(
@@ -270,7 +278,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Correcciones realizadas"),
+              Text("Correcciones realizadas", style: style),
               // split controller.activitie.aulaVirtual.fechaComentarioSubidaModificacion ","
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +286,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                 children: [
                   for (var item in controller
                       .activitie.aulaVirtual.fechaComentarioSubidaModificacion)
-                    Text(item),
+                    Text(item, style: style),
                 ],
               )
             ],
