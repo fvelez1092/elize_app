@@ -125,6 +125,8 @@ class ComunicationsController extends GetxController {
 
   void onTapComunication(Comunication comunication, {bool fromHome = true, }) {
     // pushNamed(routeName: '/comunication', comunication: comunication);
+    // remove focus and close keyboard
+    Get.focusScope!.unfocus();
 
     if (isLoading.value) return;
     comunication.visto = true;
