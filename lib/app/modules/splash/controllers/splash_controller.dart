@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
-import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:get/get.dart';
 
@@ -10,10 +8,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
-  @override
-  void onInit() {
-    super.onInit();
-  }
+ 
 
   @override
   void onReady() async {
