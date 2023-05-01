@@ -1,0 +1,66 @@
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/profile/widgets/form_profile_widget.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/material.dart';
+
+import 'package:get/get.dart';
+
+import '../controllers/profile_controller.dart';
+
+class ProfileView extends GetView<ProfileController> {
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+          body: Column(
+        children: [
+          AppBarWidget(
+              text: "Perfil del representante",
+              onPressedBack: () => Get.back()),
+          const SizedBox(height: 15),
+          Expanded(
+              child: BodyWidget(
+            children: [
+              ContainerSectionWidget(
+                children: [
+                  Center(
+                    child: CircleAvatar(
+                        backgroundColor: Colors.transparent,
+                        radius: 26,
+                        child: Obx(
+                          // ignore: unrelated_type_equality_checks
+                          () => ConnectionSubscriptionController.to.status ==
+                                  ConnecctionStatus.online
+                              ? Image.network(
+                                  "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
+
+                                  // width: 50,
+                                  // height: 50,
+                                  fit: BoxFit.contain,
+                                  // color: Get.theme.colorScheme.onSurface,
+                                )
+                              : Image.asset(
+                                  "assets/images/boy 1.png",
+                                  width: 80,
+                                  height: 80,
+                                  fit: BoxFit.contain,
+                                  // color: Get.theme.colorScheme.onSurface,
+                                ),
+                        )),
+                  ),
+                  Obx(() => controller.isloading.value
+                      ? const SizedBox.shrink()
+                      : FormProfileWidget()),
+                ],
+              )
+            ],
+          ))
+        ],
+      )),
+    );
+  }
+}

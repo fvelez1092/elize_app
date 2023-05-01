@@ -1,0 +1,118 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/perfil_response_model.dart';
+import 'package:elize/app/data/providers/perfil_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+
+class ProfileController extends GetxController {
+  Perfil? profile;
+  late TextEditingController ciController;
+  late TextEditingController namesController;
+  late TextEditingController lastNameMotherController;
+  late TextEditingController lastNamepatherController;
+  late TextEditingController emailController;
+  late TextEditingController phoneController;
+  late TextEditingController addressController;
+
+  final isloading = false.obs;
+
+  PerfilProvider provider;
+
+  ProfileController({required this.provider});
+
+  @override
+  void onInit() async {
+    await getProfile();
+    ciController = TextEditingController(text: profile?.cedula ?? "");
+    namesController = TextEditingController(text: profile?.nombres ?? "");
+    lastNameMotherController =
+        TextEditingController(text: profile?.apellidoMaterno ?? "");
+    lastNamepatherController =
+        TextEditingController(text: profile?.apellidoPaterno ?? "");
+    emailController = TextEditingController(text: profile?.correo ?? "");
+    phoneController = TextEditingController(text: profile?.celular ?? "");
+    addressController = TextEditingController(text: profile?.direccion ?? "");
+
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+  }
+
+  Future<void> getProfile() async {
+    isloading.value = true;
+    await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Cargando Perfil ...',
+      maskType: EasyLoadingMaskType.black,
+    );
+    int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+
+    var representative = GlobalMemory.to.representatives.firstWhere(
+        (element) => element.idpersonaEstudiante == idRepresentativeActual);
+
+    var response = await provider.getPerfil(
+        idpersona: GlobalMemory.to.institution.idpersona,
+        idpersonaEstudiante: representative.idpersonaEstudiante,
+        token: dashboardController.modules.token);
+    await EasyLoading.dismiss();
+    if (response.ok) {
+      profile = response.datos![0];
+
+      // showBottomPerfil(Get.context!, profile);
+    } else {
+      showSnackBar("Error", response.observacion);
+    }
+    isloading.value = false;
+  }
+
+  Future<void> setProfile() async {
+    final conecction = ConnectionSubscriptionController.to.status.value;
+    if (conecction == ConnecctionStatus.offline) {
+      showSnackBar('ups!', 'No Tienes Conexión a Internet');
+      return;
+    }
+    // isloading.value = true;
+    await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Actualizando Perfil ...',
+      maskType: EasyLoadingMaskType.black,
+    );
+    int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+
+    var representative = GlobalMemory.to.representatives.firstWhere(
+        (element) => element.idpersonaEstudiante == idRepresentativeActual);
+    var profileToSend = Perfil.fromJson(profile!.toJson());
+    profileToSend.nombres = namesController.text;
+    profileToSend.apellidoMaterno = lastNameMotherController.text;
+    profileToSend.apellidoPaterno = lastNamepatherController.text;
+    profileToSend.correo = emailController.text;
+    profileToSend.celular = phoneController.text;
+    profileToSend.direccion = addressController.text;
+
+    var response = await provider.setPerfil(
+        perfil: profileToSend,
+        idpersona: GlobalMemory.to.institution.idpersona,
+        idpersonaEstudiante: representative.idpersonaEstudiante,
+        token: dashboardController.modules.token);
+    await EasyLoading.dismiss();
+    if (response.ok) {
+      showSnackBar("Exito", response.observacion, type: "success");
+
+      // showBottomPerfil(Get.context!, profile);
+    } else {
+      showSnackBar("Error", response.observacion);
+    }
+    // isloading.value = false;
+  }
+
+  @override
+  void onClose() {}
+  // void increment() => count.value++;
+}

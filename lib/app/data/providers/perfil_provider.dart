@@ -30,14 +30,14 @@ class PerfilProvider extends GetConnect {
     return response.body;
   }
 
-  Future<void> setPerfil({
+  Future<PerfilResponseModel> setPerfil({
     required Perfil perfil,
     required String token,
     required int idpersona,
     required int idpersonaEstudiante,
   }) async {
     var response = await post(
-      '/perfil?idpersonaEstudiante=$idpersonaEstudiante&idpersona=$idpersona',
+      '/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
       perfil.toJson(),
       headers: {
         "x-access-token": token,
