@@ -34,7 +34,7 @@ class UserProvider extends GetConnect {
     required String serie,
     required String token,
   }) async {
-    var response =await post('/salir', {
+    var response = await post('/salir', {
       'idinstitucion': idinstitucion,
       'idpersona': idpersona,
       'serie': serie,
@@ -76,23 +76,30 @@ class UserProvider extends GetConnect {
     return response.body;
   }
 
-  // Future<User> register(
-  //     {required String email,
-  //     required String password,
-  //     required String name,
-  //     required String ruc,
-  //     required String phone}) async {
-  //   final body = {
-  //     'correo': email,
-  //     'password': password,
-  //     'nombres': name,
-  //     'ruc': ruc,
-  //     'telefono': phone
-  //   };
-  //   final response = await post('/registrar', body);
-
-  //   return response.body;
-  // }
+  Future<LoginResponse> setSuggesst({
+    required int idpersona,
+    required int idpersonaEstudiante,
+    required int idUsuario,
+    required int idPeriodo,
+    required String sugerencia,
+    required String token,
+  }) async {
+    var response = await post(
+      '/sugerencias',
+      {
+        'sugerencia': sugerencia,
+        'idpersona': idpersona,
+        'idpersona_estudiante': idpersonaEstudiante,
+        'idusuario': idUsuario,
+        'idperiodo': idPeriodo,
+      },
+      headers: {
+        "x-access-token": token,
+      },
+    );
+    print(response);
+    return response.body;
+  }
 
   Future<Map> getData({required String token}) async {
     final response = await get('/datos', headers: {
