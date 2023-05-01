@@ -45,11 +45,6 @@ class DashboardBinding extends Bindings {
 
     Get.lazyPut<CollectingController>(
         () => CollectingController(cp: Get.put(CollectingProvider())));
-
-    Get.lazyPut<PerfilProvider>(
-      () => PerfilProvider(),
-    );
-        
     Get.lazyPut<ActivitieProvider>(
       () => ActivitieProvider(),
       fenix: true,
