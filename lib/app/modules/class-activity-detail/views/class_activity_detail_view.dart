@@ -305,7 +305,8 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
               const Text("ACTIVIDAD", style: style),
               const SizedBox(width: 4),
               GestureDetector(
-                onTap: () => Get.toNamed(Routes.ACTIVITY_HISTORY, arguments: controller.activitie),
+                onTap: () => Get.toNamed(Routes.ACTIVITY_HISTORY,
+                    arguments: controller.activitie),
                 child: shadeContainer("Ver historial"),
               ),
             ],
@@ -334,7 +335,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                         if (kDebugMode) {
                           print(e);
                         }
-                        showSnackBar("ups", dontEthernet);
+                        showSnackBar(dontEthernet,  type: TypeSnackBar.warning);
                       }
                     },
                     child: Row(
@@ -411,19 +412,19 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   Future<void> _downloadFile(String urlDown, String name) async {
     // final status = await Permission.storage.request();
     // loading
-    showSnackBar("Descargando archivo", "cargando..", type: "normal");
+    showSnackBar("Descargando archivo",  type: TypeSnackBar.info);
 
     // if (status.isGranted) {
-      final externalDir = await getExternalStorageDirectory();
-      await FlutterDownloader.enqueue(
-        url: '$filesUrl/$urlDown',
-        savedDir: externalDir!.path,
-        fileName: name,
-        showNotification: true,
-        openFileFromNotification: true,
-        timeout: 4000,
-        allowCellular: true,
-      );
+    final externalDir = await getExternalStorageDirectory();
+    await FlutterDownloader.enqueue(
+      url: '$filesUrl/$urlDown',
+      savedDir: externalDir!.path,
+      fileName: name,
+      showNotification: true,
+      openFileFromNotification: true,
+      timeout: 4000,
+      allowCellular: true,
+    );
     // } else {
     //   if (kDebugMode) {
     //     print("Permission deined");
