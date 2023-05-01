@@ -27,10 +27,12 @@ class SuggestionsMailboxController extends GetxController {
         idUsuario: GlobalMemory.to.institution.idusuario,
         token: dashboardController.modules.token,
         sugerencia: text);
-    if(respuesta.ok){
+    if (respuesta.ok) {
       Get.back();
       Get.back();
-      showSnackBar("ok", respuesta.observacion, type: "success");
+      showSnackBar(
+        respuesta.observacion, type: TypeSnackBar.info
+      );
     }
     await EasyLoading.dismiss();
   }

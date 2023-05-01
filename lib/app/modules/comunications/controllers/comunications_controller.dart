@@ -41,7 +41,7 @@ class ComunicationsController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          showSnackBar( 'No Tienes Conexión a Internet', type: TypeSnackBar.warning);
           refreshController.refreshCompleted();
           return;
         }
@@ -70,7 +70,7 @@ class ComunicationsController extends GetxController {
         comunications.addAll(response.datos);
       } else {
         isLoading.value = false;
-        comunications.value = [];
+        // comunications.value = [];
         refreshController.refreshCompleted();
         return refreshController.loadNoData();
       }
@@ -79,7 +79,7 @@ class ComunicationsController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar("ups", dontEthernet);
+        showSnackBar( dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoading.value = false;
@@ -106,17 +106,6 @@ class ComunicationsController extends GetxController {
   }
 
   void addComunication(Comunication comunication) {
-    // recorrer comunicaciones para meterla antes de que la fecha sea mayor
-
-    // for (var i = 0; i < comunications.length; i++) {
-    //   if (comunication.fechaComunicacion!
-    //       .isBefore(comunications[i].fechaComunicacion!)) {
-    //     comunications.insert(i, comunication);
-    //     // delete last element
-    //     comunications.removeLast();
-    //     return;
-    //   }
-    // }
     // only push home becose is rigth now 
     comunications.insert(0, comunication);
     // delete last element

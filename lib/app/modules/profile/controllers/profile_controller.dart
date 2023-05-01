@@ -67,7 +67,7 @@ class ProfileController extends GetxController {
 
       // showBottomPerfil(Get.context!, profile);
     } else {
-      showSnackBar("Error", response.observacion);
+      showSnackBar(response.observacion, type: TypeSnackBar.error);
     }
     isloading.value = false;
   }
@@ -75,7 +75,7 @@ class ProfileController extends GetxController {
   Future<void> setProfile() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('ups!', 'No Tienes Conexión a Internet');
+      showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
       return;
     }
     // isloading.value = true;
@@ -103,11 +103,11 @@ class ProfileController extends GetxController {
         token: dashboardController.modules.token);
     await EasyLoading.dismiss();
     if (response.ok) {
-      showSnackBar("Exito", response.observacion, type: "success");
+      showSnackBar(response.observacion, type: TypeSnackBar.info);
 
       // showBottomPerfil(Get.context!, profile);
     } else {
-      showSnackBar("Error", response.observacion);
+      showSnackBar(response.observacion, type: TypeSnackBar.error);
     }
     // isloading.value = false;
   }

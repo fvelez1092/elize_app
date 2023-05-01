@@ -61,7 +61,8 @@ class ClassActivitiesController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          showSnackBar('No Tienes Conexión a Internet',
+              type: TypeSnackBar.warning);
           refreshController.refreshCompleted();
           return;
         }
@@ -93,19 +94,19 @@ class ClassActivitiesController extends GetxController {
           refreshController.refreshCompleted();
           return refreshController.loadNoData();
         }
-          listActivitiesActives.value = response.datos
-              .where((element) => element.aulaVirtual.botonTrabajar)
-              .toList();
-          listActivitiesFinish.value = response.datos
-              .where((element) => !element.aulaVirtual.botonTrabajar)
-              .toList();
+        listActivitiesActives.value = response.datos
+            .where((element) => element.aulaVirtual.botonTrabajar)
+            .toList();
+        listActivitiesFinish.value = response.datos
+            .where((element) => !element.aulaVirtual.botonTrabajar)
+            .toList();
       }
     } catch (e) {
       if (kDebugMode) {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar("ups", dontEthernet);
+        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
       }
     }
 
@@ -120,7 +121,7 @@ class ClassActivitiesController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          showSnackBar('No Tienes Conexión a Internet',  type: TypeSnackBar.warning);
           refreshControllerR.refreshCompleted();
           return;
         }
@@ -155,7 +156,7 @@ class ClassActivitiesController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar("ups", dontEthernet);
+        showSnackBar(dontEthernet,  type: TypeSnackBar.warning);
       }
     }
     isLoadingR.value = false;

@@ -60,7 +60,7 @@ class ComunicationDetailController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar('ups!', dontEthernet);
+      showSnackBar( dontEthernet, type: TypeSnackBar.warning);
     }
   }
 

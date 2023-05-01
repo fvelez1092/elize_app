@@ -121,11 +121,11 @@ class ClassActivityResourseDetailView
   Future<void> _downloadFile(String urlDown, String name) async {
     final status = await Permission.storage.request();
     // loading
-    showSnackBar("Descargando archivo", "cargando..", type: "normal");
+    showSnackBar("Descargando archivo",  type: TypeSnackBar.info);
 
     if (status.isGranted) {
       final externalDir = await getExternalStorageDirectory();
-       await FlutterDownloader.enqueue(
+      await FlutterDownloader.enqueue(
         url: '$filesUrl/$urlDown',
         savedDir: externalDir!.path,
         fileName: name,

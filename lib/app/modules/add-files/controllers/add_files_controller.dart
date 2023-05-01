@@ -147,11 +147,11 @@ class AddFilesController extends GetxController {
       } else {
         // logout
         // GlobalMemory.to.logout();
-        showSnackBar("ERROR", response.observacion);
+        showSnackBar(response.observacion,  type: TypeSnackBar.error);
       }
     } catch (e) {
       if (kDebugMode) print(e);
-      showSnackBar("ups", dontEthernet);
+      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
     }
 
     isLoading.value = false;

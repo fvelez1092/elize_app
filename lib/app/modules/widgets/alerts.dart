@@ -5,7 +5,8 @@ import 'package:get/get.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:intl/intl.dart';
 
-void showModal(String title, String message, {TextStyle? styleTilte, TextStyle? styleMessage}) {
+void showModal(String title, String message,
+    {TextStyle? styleTilte, TextStyle? styleMessage}) {
   Get.dialog(
     AlertDialog(
       shape: RoundedRectangleBorder(
@@ -17,9 +18,13 @@ void showModal(String title, String message, {TextStyle? styleTilte, TextStyle? 
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(title, style:styleTilte ?? const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 10), 
-          Text(message , style: styleMessage ?? const TextStyle(fontWeight: FontWeight.normal)),
+          Text(title,
+              style:
+                  styleTilte ?? const TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 10),
+          Text(message,
+              style: styleMessage ??
+                  const TextStyle(fontWeight: FontWeight.normal)),
           const SizedBox(height: 20),
           MyButtonWidget(
             onPressed: () {
@@ -32,6 +37,9 @@ void showModal(String title, String message, {TextStyle? styleTilte, TextStyle? 
     ),
   );
 }
+
+enum TypeSnackBar { error, success, warning, info }
+
 void showModalEvent(Event event) {
   Get.dialog(
     AlertDialog(
@@ -44,19 +52,22 @@ void showModalEvent(Event event) {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(event.nombre , style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(event.nombre,
+              style: const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 10),
           HtmlWidget(event.descripcion),
           const SizedBox(height: 10),
           Row(
             children: [
-              const Text("Fecha de inicio: ", style:  TextStyle(fontWeight: FontWeight.bold)),
+              const Text("Fecha de inicio: ",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               Text(DateFormat('dd/MM/yyyy').format(event.fechaInicio)),
             ],
           ),
           Row(
             children: [
-              const Text("Fecha de fin: ", style:  TextStyle(fontWeight: FontWeight.bold)),
+              const Text("Fecha de fin: ",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               Text(DateFormat('dd/MM/yyyy').format(event.fechaFin)),
             ],
           ),
@@ -65,7 +76,6 @@ void showModalEvent(Event event) {
             onPressed: () {
               Get.back();
             },
-            
             text: "Entendido",
           )
         ],
@@ -74,20 +84,61 @@ void showModalEvent(Event event) {
   );
 }
 
-void showSnackBar(String title, String message, {String type = "error"}) {
-  Get.snackbar(
-    title,
-    message,
-    snackPosition: SnackPosition.BOTTOM,
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-    margin: const EdgeInsets.all(10),
-    borderColor: type == "error" ? Colors.red : Get.theme.colorScheme.primary,
-    borderWidth: 2,
-    // textStyle: TextStyle(color: Colors.white),
-    icon: const Icon(
-      Icons.error,
-      color: Colors.white,
+void showSnackBar(String message, {required TypeSnackBar type}) {
+  // Get.snackbar(
+  //   title,
+
+  //   message,
+  //   snackStyle: SnackStyle.FLOATING,
+  //   snackPosition: SnackPosition.BOTTOM,
+  //   backgroundColor: Get.theme.colorScheme.secondaryContainer,
+  //   borderRadius: 10,
+  //   margin: const EdgeInsets.all(10),
+  //   colorText:  Get.theme.colorScheme.surface,
+  // );
+
+  // snackBar border redondeados y con margin without Get
+  ScaffoldMessenger.of(Get.context!).showSnackBar(
+    SnackBar(
+      content: Row(
+        children: [
+          Expanded(
+              child: Text(
+            message,
+            style: const TextStyle( fontSize: 12),
+          )),
+          if (type != TypeSnackBar.info)
+            const SizedBox(
+              width: 10,
+            ),
+          if (type != TypeSnackBar.info)
+            GestureDetector(
+              onTap: () {
+                ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+              },
+              child: Text(
+                "Entendido",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: type == TypeSnackBar.error
+                      ? Colors.red
+                      : type == TypeSnackBar.success
+                          ? Colors.green
+                          : type == TypeSnackBar.warning
+                              ? Colors.orange
+                              : Colors.blue,
+                ),
+              ),
+            )
+        ],
+      ),
+      backgroundColor: Get.theme.colorScheme.secondaryContainer,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      margin: const EdgeInsets.all(10),
+      duration: const Duration(seconds: 3),
     ),
   );
 }

@@ -48,7 +48,7 @@ class QualificationController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('ups!', 'No Tienes Conexión a Internet');
+          showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
           refreshController.refreshCompleted();
           return;
         }
@@ -110,7 +110,7 @@ class QualificationController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar("ups", dontEthernet);
+        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoading.value = false;
@@ -136,7 +136,7 @@ class QualificationController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('ups!', 'No Tienes Conexión a Internet');
+        showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
         refreshController.refreshCompleted();
         return;
       }
@@ -160,7 +160,7 @@ class QualificationController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar("ups", dontEthernet);
+      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
     }
     isLoadingN.value = false;
   }

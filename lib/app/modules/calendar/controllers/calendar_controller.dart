@@ -27,7 +27,7 @@ class CalendarController extends GetxController {
       if (!isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('ups!', 'No Tienes Conexión a Internet');
+        showSnackBar( 'No Tienes Conexión a Internet',  type: TypeSnackBar.warning);
         refreshController.refreshCompleted();
         return;
       }
@@ -48,7 +48,7 @@ class CalendarController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar("ups", dontEthernet);
+        showSnackBar( dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoading.value = false;

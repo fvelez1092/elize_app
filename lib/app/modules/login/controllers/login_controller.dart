@@ -77,11 +77,11 @@ class LoginController extends GetxController {
         //     type: "success");
       } else {
         isLoading.value = false;
-        showSnackBar("Error", loginresponse.observacion);
+        showSnackBar(loginresponse.observacion, type: TypeSnackBar.error);
       }
     } catch (e) {
       isLoading.value = false;
-      showSnackBar("Error", "Error al iniciar sesión");
+      showSnackBar("Error al iniciar sesión", type: TypeSnackBar.warning);
     }
   }
 

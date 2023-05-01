@@ -1,15 +1,11 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
-import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
@@ -32,7 +28,6 @@ class HomeController extends GetxController {
     required this.app,
     required this.cp,
   });
-  
 
   @override
   void onReady() async {
@@ -52,15 +47,12 @@ class HomeController extends GetxController {
     //   // }
     // }
     // });
-    
   }
-
- 
 
   Future<void> onRefreshData() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('ups!', 'No Tienes Conexión a Internet');
+      showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
       refreshController.refreshCompleted();
       return;
     }
@@ -87,7 +79,7 @@ class HomeController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar("ups", dontEthernet);
+      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
     }
     loadingADrComunications.value = false;
   }
@@ -114,14 +106,14 @@ class HomeController extends GetxController {
         // pendingActivity.value = [];
       } else {
         // logout
-        GlobalMemory.to.logout();
-        Get.snackbar('Error', response.observacion);
+        // GlobalMemory.to.logout();
+        showSnackBar(response.observacion, type: TypeSnackBar.error);
       }
     } catch (e) {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar("ups", dontEthernet);
+      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
     }
 
     loadingActivities.value = false;

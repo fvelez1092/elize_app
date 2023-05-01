@@ -42,7 +42,7 @@ class CollectingController extends GetxController {
         print(e);
       }
        if (!isFirst) {
-        showSnackBar("ups", dontEthernet);
+        showSnackBar( dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoading.value = false;
