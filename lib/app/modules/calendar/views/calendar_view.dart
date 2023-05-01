@@ -46,6 +46,7 @@ class CalendarView extends GetView<CalendarController> {
             :
             
              TableCalendar(
+              locale: 'es_ES',
               // cancelar scroll vertical
               availableGestures: AvailableGestures.horizontalSwipe,
               firstDay: DateTime.utc(2016, 10, 16),

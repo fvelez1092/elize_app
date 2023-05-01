@@ -38,7 +38,7 @@ class QualificationController extends GetxController {
     super.onInit();
     modes = [
       {"id": "1", "name": "Detallado"},
-      {"id": "2", "name": "Grafico"},
+      {"id": "2", "name": "Gráfico"},
     ];
     await fetchPartials(isFirst: true);
   }

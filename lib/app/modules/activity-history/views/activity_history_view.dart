@@ -29,7 +29,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
       ),
       body: BodyWidget(children: [
         myRow("Enviado", controller.activitie.aulaVirtual.entregado),
-        myRow("calificado", controller.activitie.aulaVirtual.calificado),
+        myRow("Calificado", controller.activitie.aulaVirtual.calificado),
         myRowCalificated(),
         myRowCorreccion(),
         myRowFileSendFileCorrections(),
@@ -208,7 +208,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("calificado el", style: style),
+              Text("Calificado el", style: style),
               if (controller.activitie.calificacion.mostrarCalificacion &&
                   !controller.activitie.aulaVirtual.habilitarPlazoExtendido &&
                   controller.activitie.aulaVirtual.entregado)

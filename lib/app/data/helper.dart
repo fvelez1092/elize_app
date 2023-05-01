@@ -85,7 +85,7 @@ Future<ModulesResponse> fetchInitialData({
 // }
 enum time { dias, horas, minutos }
 const Map<time, String> timeValues = {
-  time.dias: 'dias',
+  time.dias: 'días',
   time.horas: 'horas',
   time.minutos: 'minutos',
 };

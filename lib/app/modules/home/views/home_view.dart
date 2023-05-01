@@ -49,7 +49,7 @@ class HomeView extends GetView<HomeController> {
               height: 20,
             ),
             ComunicationsWidget(
-              title: "Comunicaciones no leidas",
+              title: "Comunicaciones no leídas",
               all: false,
             ),
             const SizedBox(

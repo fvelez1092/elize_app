@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
+import 'package:intl/date_symbol_data_local.dart';
+
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -31,21 +33,30 @@ void main() async {
       // ignoreSsl:
       //     true // option: set to false to disable working with http links (default: false)
       );
+  initializeDateFormatting().then((_) => (runApp(
+        GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: "Elize",
+          // locale: const Locale('es', 'ES'),
+          // localizationsDelegates: const [
+          //   // ... app-specific localization delegate[s] here
+          //   // AppLocalizations.delegate,
+          //   // GlobalMaterialLocalizations.delegate,
+          //   // GlobalWidgetsLocalizations.delegate,
+          //   // GlobalCupertinoLocalizations.delegate,
+          // ],
 
-  runApp(
-    GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: "Elize",
-      theme: lightTheme,      
-      initialRoute: AppPages.initial,
-      getPages: AppPages.routes,
-      defaultTransition: Transition.rightToLeft,
-      transitionDuration: const Duration(milliseconds: 300),
-      builder: EasyLoading.init(
-          // builder: DevicePreview.appBuilder,
-          ),
-    ),
-  );
+          theme: lightTheme,
+          initialRoute: AppPages.initial,
+          getPages: AppPages.routes,
+          defaultTransition: Transition.rightToLeft,
+          transitionDuration: const Duration(milliseconds: 300),
+          builder: EasyLoading.init(
+              // builder: DevicePreview.appBuilder,
+              ),
+        ),
+      )));
+
   configLoading();
 }
 
