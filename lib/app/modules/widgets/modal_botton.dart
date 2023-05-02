@@ -78,6 +78,7 @@ modalBottomRepresentatives(context,
                         child: CardRepresentateWidget(
                           names: representatives[index].estudiante,
                           course: representatives[index].curso,
+                          paralelo: representatives[index].paralelo,
                         ),
                       );
                     }),
