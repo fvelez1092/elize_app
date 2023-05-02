@@ -47,7 +47,6 @@ class ComunicationWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildDate(),
             Text(
               comunication.tipoComunicacion,
               maxLines: 2,
@@ -59,6 +58,9 @@ class ComunicationWidget extends StatelessWidget {
               ),
               // textAlign: TextAlign.start,
             ),
+            const SizedBox(height: 5),
+            _buildDate(),
+            const SizedBox(height: 5),
             Row(
               children: [
                 Expanded(
@@ -107,18 +109,19 @@ class ComunicationWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          // datatime to string,
-          "${mapDays[date.weekday]!.toUpperCase()} ${date.day}",
-          style: const TextStyle(
-            color: Color(0xff969696),
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        // Text(
+        //   // datatime to string,
+        //   "${mapDays[date.weekday]!.toUpperCase()} ${date.day}",
+        //   style: const TextStyle(
+        //     color: Color(0xff969696),
+        //     fontSize: 11,
+        //     fontWeight: FontWeight.w700,
+        //   ),
+        // ),
         Text(
           // month to string
-          "${mapMonths[date.month]!.toUpperCase()} ${date.year}",
+          // "${mapMonths[date.month]!.toUpperCase()} ${date.year}",
+          comunication.comunicado,
           style: const TextStyle(
             color: Color(0xff969696),
             fontSize: 11,
