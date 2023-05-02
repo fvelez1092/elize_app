@@ -37,11 +37,12 @@ Future<ModulesResponse> fetchInitialData({
   // isLoading = true;
   if (showLoading) {
     await EasyLoading.show(
-        dismissOnTap: false,
-        status: 'Cargando Modulos ...',
-        maskType: EasyLoadingMaskType.black,
-      );
+      dismissOnTap: false,
+      status: 'Cargando ...',
+      maskType: EasyLoadingMaskType.black,
+    );
   }
+  
   GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante);
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
@@ -84,78 +85,51 @@ Future<ModulesResponse> fetchInitialData({
 //   }
 // }
 enum time { dias, horas, minutos }
+
 const Map<time, String> timeValues = {
   time.dias: 'días',
   time.horas: 'horas',
   time.minutos: 'minutos',
 };
 
-
 Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
-    if (fechaEntrega
-            .difference(fechaActual)
-            .inDays >
-        0) {
+  if (fechaEntrega.difference(fechaActual).inDays > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "time": fechaEntrega.difference(fechaActual).inDays,
+      "type": time.dias
+    };
+  } else if (fechaEntrega.difference(fechaActual).inHours > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "time": fechaEntrega.difference(fechaActual).inHours,
+      "type": time.horas
+    };
+  } else if (fechaEntrega.difference(fechaActual).inMinutes > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "time": fechaEntrega.difference(fechaActual).inMinutes,
+      "type": time.minutos
+    };
+  } else {
+    if (fechaActual.difference(fechaEntrega).inDays > 0) {
       return <String, dynamic>{
-        "strTime": "finaliza en",
-        "time": fechaEntrega
-            .difference(fechaActual)
-            .inDays,
+        "strTime": "finalizó hace",
+        "time": fechaActual.difference(fechaEntrega).inDays,
         "type": time.dias
       };
-    } else if (fechaEntrega
-            .difference(fechaActual)
-            .inHours >
-        0) {
+    } else if (fechaActual.difference(fechaEntrega).inHours > 0) {
       return <String, dynamic>{
-        "strTime": "finaliza en",
-        "time": fechaEntrega
-            .difference(fechaActual)
-            .inHours,
+        "strTime": "finalizó hace",
+        "time": fechaActual.difference(fechaEntrega).inHours,
         "type": time.horas
       };
-    } else if (fechaEntrega
-            .difference(fechaActual)
-            .inMinutes >
-        0) {
+    } else {
       return <String, dynamic>{
-        "strTime": "finaliza en",
-        "time": fechaEntrega
-            .difference(fechaActual)
-            .inMinutes,
+        "strTime": "finalizó hace",
+        "time": fechaActual.difference(fechaEntrega).inMinutes,
         "type": time.minutos
       };
-    } else {
-      if (fechaActual
-              .difference(fechaEntrega)
-              .inDays >
-          0) {
-        return <String, dynamic>{
-          "strTime": "finalizó hace",
-          "time": fechaActual
-              .difference(fechaEntrega)
-              .inDays,
-          "type": time.dias
-        };
-      } else if (fechaActual
-              .difference(fechaEntrega)
-              .inHours >
-          0) {
-        return <String, dynamic>{
-          "strTime": "finalizó hace",
-          "time": fechaActual
-              .difference(fechaEntrega)
-              .inHours,
-          "type": time.horas
-        };
-      } else {
-        return <String, dynamic>{
-          "strTime": "finalizó hace",
-          "time": fechaActual
-              .difference(fechaEntrega)
-              .inMinutes,
-          "type": time.minutos
-        };
-      }
     }
   }
+}
