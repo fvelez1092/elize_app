@@ -77,7 +77,7 @@ class Datos {
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
         tab: tapValues.map[json["tab"]]!,
         archivos: json["archivos"],
-        archivosUrl: json["archivosUrl"] && json["archivosUrl"].isNotEmpty
+        archivosUrl: json["archivosUrl"]!=null && json["archivosUrl"].isNotEmpty
             ? filesFromJson(json["archivosUrl"])
             : [],
       );
