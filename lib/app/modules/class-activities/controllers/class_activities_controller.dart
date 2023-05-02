@@ -72,8 +72,8 @@ class ClassActivitiesController extends GetxController {
       if (refreshController.isRefresh || isFirst) {
         page = 1;
         isLoading.value = true;
-        listActivitiesActives.clear();
-        listActivitiesFinish.clear();
+        // listActivitiesActives.clear();
+        // listActivitiesFinish.clear();
       }
       // isLoading.value = true;
       isLoading.value = true;
