@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 
@@ -9,10 +8,8 @@ import 'package:elize/app/modules/comunications/controllers/comunications_contro
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
@@ -57,31 +54,35 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
     var map =
         decript(event.notification, GlobalMemory.to.institution.idinstitucion);
-    var notification =
-        NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+    try {
+      var notification =
+          NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
-    if (Get.isRegistered<HomeController>()) {
-      if (notification.datos.idpersonaEstudiante ==
-          dashboardController.representativeSelected.idpersonaEstudiante) {
-        var hc = Get.find<HomeController>();
-        var cc = Get.find<ComunicationsController>();
-        if (notification.tab == Tab.COMUNICACION) {
-          Comunication nueva = Comunication(
-              id: notification.datos.id,
-              asunto: notification.datos.asunto,
-              tipoComunicacion: notification.datos.tipoComunicacion,
-              comunicado: notification.datos.comunicado,
-              fechaComunicacion: notification.datos.fechaComunicacion,
-              comunicado2: null,
-              prioridadComunicacion: notification.datos.prioridadComunicacion,
-              visto: false,
-              archivos: false);
-          hc.addComunication(nueva);
-          cc.addComunication(nueva);
-          // Get.find<ComunicationsController>().comunications.insert(0, nueva);
-          // add to list por fecha
+      if (Get.isRegistered<HomeController>()) {
+        if (notification.datos.idpersonaEstudiante ==
+            dashboardController.representativeSelected.idpersonaEstudiante) {
+          var hc = Get.find<HomeController>();
+          var cc = Get.find<ComunicationsController>();
+          if (notification.tab == Tab.COMUNICACION) {
+            Comunication nueva = Comunication(
+                id: notification.datos.id,
+                asunto: notification.datos.asunto,
+                tipoComunicacion: notification.datos.tipoComunicacion,
+                comunicado: notification.datos.comunicado,
+                fechaComunicacion: notification.datos.fechaComunicacion,
+                comunicado2: null,
+                prioridadComunicacion: notification.datos.prioridadComunicacion,
+                visto: false,
+                archivos: false);
+            hc.addComunication(nueva);
+            cc.addComunication(nueva);
+            // Get.find<ComunicationsController>().comunications.insert(0, nueva);
+            // add to list por fecha
+          }
         }
       }
+    } catch (e) {
+      print(e);
     }
   });
 
