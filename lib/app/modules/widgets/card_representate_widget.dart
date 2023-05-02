@@ -1,3 +1,4 @@
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -6,10 +7,12 @@ class CardRepresentateWidget extends StatelessWidget {
     super.key,
     required this.names,
     this.course,
+    this.paralelo,
     // required this.onTap,
   });
   final String names;
   final String? course;
+  final String? paralelo;
   // final Function onTap ;
 
   @override
@@ -28,46 +31,50 @@ class CardRepresentateWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             CircleAvatar(
-              backgroundColor: Colors.blue.shade100,
-              radius: 25,
-              child: Icon(
-                Icons.person,
-                color: Get.theme.colorScheme.primary,
-                size: 30,
-              ),
+              backgroundColor: Colors.transparent,
+              radius: 22,
+              child:Image.asset('assets/images/boy 1.png', )
             ),
             const SizedBox(
-              width: 15,
+              width: 10,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Nombres:',
-                  style: TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13),
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                Text(names, style: const TextStyle(fontSize: 12)),
+                // const Text(
+                //   'Nombres:',
+                //   style: TextStyle(
+                //       color: Colors.black,
+                //       fontWeight: FontWeight.bold,
+                //       fontSize: 13),
+                // ),
+                // const SizedBox(
+                //   height: 4,
+                // ),
+                Text(names, style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.secondaryContainer, fontWeight: FontWeight.bold)),
                 const SizedBox(
                   height: 5,
                 ),
-                const Text(
-                  'Curso:',
-                  style: TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13),
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
+                // const Text(
+                //   'Curso:',
+                //   style: TextStyle(
+                //       color: Colors.black,
+                //       fontWeight: FontWeight.bold,
+                //       fontSize: 13),
+                // ),
+                // const SizedBox(
+                //   height: 4,
+                // ),
                 if (course != null)
-                Text(course!, style: const TextStyle(fontSize: 12)),
+                  Row(
+                    children: [
+                      Text(course!, style: const TextStyle(fontSize: 12, color: ColorsApp.titleDrawer)),
+                      if (paralelo != null)
+                        const Text(" - ", style: TextStyle(fontSize: 12, color: ColorsApp.titleDrawer)),
+                      Text(paralelo ?? "",
+                          style: const TextStyle(fontSize: 12, color: ColorsApp.titleDrawer)),
+                    ],
+                  ),
               ],
             )
           ],

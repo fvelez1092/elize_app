@@ -1,6 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
@@ -9,9 +11,14 @@ class RepresentativesController extends GetxController {
     int index,
   ) async {
     // GlobalMemory.to.representativeSelected = index;
-    
 
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('No Tienes Conexión a Internet',
+            type: TypeSnackBar.warning);
+        return;
+      }
       var modules = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.representatives[index].idperiodo,
