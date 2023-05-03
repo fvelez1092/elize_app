@@ -131,7 +131,7 @@ class ClassActivitiesController extends GetxController {
       if (refreshControllerR.isRefresh || isFirst) {
         pageR = 1;
         isLoadingR.value = true;
-        listResourses.clear();
+        // listResourses.clear();
       }
       isLoadingR.value = true;
       var response = await rp.getResourses(
@@ -147,6 +147,7 @@ class ClassActivitiesController extends GetxController {
       if (response.ok) {
         if (response.datos.isEmpty) {
           isLoadingR.value = false;
+          listResourses.clear();
           refreshControllerR.refreshCompleted();
           return refreshControllerR.loadNoData();
         }

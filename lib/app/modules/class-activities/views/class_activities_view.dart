@@ -104,14 +104,22 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
   }
 
   Column columResourses({required List<Resource> list}) {
-    return list.isEmpty
+    return list.isEmpty && controller.isLoadingR.value
         ? Column(
             children: const [
               SizedBox(height: 50),
               DontDataWidget(),
             ],
           )
-        : Column(children: [
+        : list.isEmpty
+            ? Column(
+                children: const [
+                  SizedBox(height: 50),
+                  DontDataWidget(),
+                ],
+              )
+            : 
+         Column(children: [
             for (var item in list)
               CardResourseWidget(
                   title: item.nombre,
