@@ -45,7 +45,9 @@ class SubjectCardWidget extends StatelessWidget {
           const SizedBox(
             height: 4,
           ),
-          Text("$countActivities Actividades",
+          Text(countActivities + (int.parse(countActivities) == 1
+                    ? " Actividad"
+                    : " Actividades"),
               style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,

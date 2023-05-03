@@ -72,8 +72,6 @@ class ClassActivitiesController extends GetxController {
       if (refreshController.isRefresh || isFirst) {
         page = 1;
         isLoading.value = true;
-        // listActivitiesActives.clear();
-        // listActivitiesFinish.clear();
       }
       // isLoading.value = true;
       isLoading.value = true;
@@ -91,6 +89,9 @@ class ClassActivitiesController extends GetxController {
         // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isEmpty) {
           isLoading.value = false;
+
+          listActivitiesActives.clear();
+          listActivitiesFinish.clear();
           refreshController.refreshCompleted();
           return refreshController.loadNoData();
         }
@@ -121,7 +122,8 @@ class ClassActivitiesController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('No Tienes Conexión a Internet',  type: TypeSnackBar.warning);
+          showSnackBar('No Tienes Conexión a Internet',
+              type: TypeSnackBar.warning);
           refreshControllerR.refreshCompleted();
           return;
         }
@@ -156,7 +158,7 @@ class ClassActivitiesController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar(dontEthernet,  type: TypeSnackBar.warning);
+        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoadingR.value = false;

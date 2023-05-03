@@ -93,32 +93,41 @@ class ComunicationsWidget extends StatelessWidget {
                     ],
                   ),
                 )
-              : const DontDataWidget(),
+              : Column(
+                  children: const [
+                    DontDataWidget(),
+                    SizedBox(
+                      height: 10,
+                    ),
+                  ],
+                ),
         ),
       );
-      items.add(GestureDetector(
-        onTap: () {
-          Get.find<DashboardController>().selectedIndex.value = 3;
-        },
-        child: Container(
-          width: double.infinity,
-          alignment: Alignment.center,
-          padding: const EdgeInsets.all(10),
-          margin: const EdgeInsets.symmetric(horizontal: 20),
-          decoration: BoxDecoration(
-            color: Get.theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            "Ver todas las comunicaciones",
-            style: TextStyle(
-              color: Get.theme.colorScheme.surface,
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
+      if (!all) {
+        items.add(GestureDetector(
+          onTap: () {
+            Get.find<DashboardController>().selectedIndex.value = 3;
+          },
+          child: Container(
+            width: double.infinity,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(10),
+            margin: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: BoxDecoration(
+              color: Get.theme.colorScheme.primary,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              "Ver todas las comunicaciones",
+              style: TextStyle(
+                color: Get.theme.colorScheme.surface,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-        ),
-      ));
+        ));
+      }
       return items;
     }
 
