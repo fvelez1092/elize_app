@@ -22,12 +22,12 @@ class RepresentativesView extends GetView<RepresentativesController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const MyTitleBarWidget(title: 'Representados'),
+              const MyTitleBarWidget(title: 'Estudiantes'),
               // SizedBox(
               //   height: 10,
               // ),
               Text(
-                'Por favor seleccione un representado/a',
+                'Por favor seleccione un estudiante',
                 style: TextStyle(
                   // fontSize: 20,
                   color: Get.theme.colorScheme.primary,
@@ -54,6 +54,8 @@ class RepresentativesView extends GetView<RepresentativesController> {
                               .to.accessType.representatives![index].estudiante,
                           course: GlobalMemory
                               .to.accessType.representatives![index].curso,
+                              urlImage: GlobalMemory
+                              .to.accessType.representatives![index].rutaFoto,
                         ),
                       );
                     },

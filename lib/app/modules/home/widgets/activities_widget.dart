@@ -115,7 +115,7 @@ class ActivitiesWidget extends StatelessWidget {
                   height: 10,
                 ),
                 Text(
-                  "Parece vacio por aquí",
+                  "Parece vacío por aquí",
                   style: TextStyle(
                     fontSize: 15,
                     color: ColorsApp.titleDrawer,

@@ -52,6 +52,8 @@ class AccesTipesView extends GetView<AccesTipesController> {
                         child: CardRepresentateWidget(
                           names: GlobalMemory
                               .to.institution.tiposAccesos[index].tipoAcceso,
+                          urlImage: GlobalMemory
+                              .to.institution.ultimoLogo.path,
                           
                         ),
                       );

@@ -55,7 +55,7 @@ modalBottomRepresentatives(context,
                 height: 10,
               ),
               Text(
-                "Seleccione un representante",
+                "Seleccione un estudiante",
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -79,6 +79,7 @@ modalBottomRepresentatives(context,
                           names: representatives[index].estudiante,
                           course: representatives[index].curso,
                           paralelo: representatives[index].paralelo,
+                          urlImage: representatives[index].rutaFoto,
                         ),
                       );
                     }),

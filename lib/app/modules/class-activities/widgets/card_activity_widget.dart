@@ -158,7 +158,7 @@ class CardActivityWidget extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     child: Text(
-                      DateFormat('dd/MM/yyyy')
+                      DateFormat('dd/MM/yyyy, hh:mm a')
                           .format(activitie.fechaEntrega.fechaEntrega),
                       style: const TextStyle(
                           fontSize: 12,

@@ -54,6 +54,9 @@ class InstitutionsView extends GetView<InstitutionsController> {
                               .to.institutions![index].institucion,
                           course: GlobalMemory
                               .to.institutions![index].nombresUsuario,
+                              urlImage: GlobalMemory
+                              .to.institutions![index].ultimoLogo.path,
+                          
                         ),
                       );
                     },

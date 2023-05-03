@@ -240,7 +240,7 @@ class MyDrawer extends StatelessWidget {
       () => AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
-        height: heightAnimatedContainer.value ? 250 : 0,
+        height: heightAnimatedContainer.value ? 200 : 0,
         // width: 100,
         // color: Colors.red,
         child: ListView.builder(
@@ -255,6 +255,10 @@ class MyDrawer extends StatelessWidget {
                       .representativesActives[index].estudiante,
                   course:
                       dashboardController.representativesActives[index].curso,
+                  urlImage: dashboardController
+                      .representativesActives[index].rutaFoto,
+                  paralelo: dashboardController
+                      .representativesActives[index].paralelo,
                 ),
               );
             }),

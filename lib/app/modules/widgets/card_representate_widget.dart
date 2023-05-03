@@ -1,3 +1,5 @@
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,11 +10,13 @@ class CardRepresentateWidget extends StatelessWidget {
     required this.names,
     this.course,
     this.paralelo,
+    this.urlImage,
     // required this.onTap,
   });
   final String names;
   final String? course;
   final String? paralelo;
+  final String? urlImage;
   // final Function onTap ;
 
   @override
@@ -31,10 +35,31 @@ class CardRepresentateWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             CircleAvatar(
-              backgroundColor: Colors.transparent,
-              radius: 22,
-              child:Image.asset('assets/images/boy 1.png', )
-            ),
+                backgroundColor: Colors.transparent,
+                radius: 22,
+                child: urlImage != null
+                    ? Obx(
+                        () => ConnectionSubscriptionController.to.status ==
+                                ConnecctionStatus.online
+                            ? Image.network(
+                                "$filesUrl/$urlImage",
+
+                                // width: 50,
+                                // height: 50,
+                                fit: BoxFit.contain,
+                                // color: Get.theme.colorScheme.onSurface,
+                              )
+                            : Image.asset(
+                                "assets/images/boy 1.png",
+                                width: 80,
+                                height: 80,
+                                fit: BoxFit.contain,
+                                // color: Get.theme.colorScheme.onSurface,
+                              ),
+                      )
+                    : Image.asset(
+                        'assets/images/perfil 3.png',
+                      )),
             const SizedBox(
               width: 10,
             ),
@@ -51,7 +76,11 @@ class CardRepresentateWidget extends StatelessWidget {
                 // const SizedBox(
                 //   height: 4,
                 // ),
-                Text(names, style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.secondaryContainer, fontWeight: FontWeight.bold)),
+                Text(names,
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: Get.theme.colorScheme.secondaryContainer,
+                        fontWeight: FontWeight.bold)),
                 const SizedBox(
                   height: 5,
                 ),
@@ -68,11 +97,16 @@ class CardRepresentateWidget extends StatelessWidget {
                 if (course != null)
                   Row(
                     children: [
-                      Text(course!, style: const TextStyle(fontSize: 12, color: ColorsApp.titleDrawer)),
+                      Text(course!,
+                          style: const TextStyle(
+                              fontSize: 12, color: ColorsApp.titleDrawer)),
                       if (paralelo != null)
-                        const Text(" - ", style: TextStyle(fontSize: 12, color: ColorsApp.titleDrawer)),
+                        const Text(" - ",
+                            style: TextStyle(
+                                fontSize: 12, color: ColorsApp.titleDrawer)),
                       Text(paralelo ?? "",
-                          style: const TextStyle(fontSize: 12, color: ColorsApp.titleDrawer)),
+                          style: const TextStyle(
+                              fontSize: 12, color: ColorsApp.titleDrawer)),
                     ],
                   ),
               ],
