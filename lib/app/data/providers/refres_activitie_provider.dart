@@ -18,6 +18,7 @@ class RefreshActivitieProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + refreshActivitieUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<RefreshActivitieResponseModel> postActivitieFile(

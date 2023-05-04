@@ -16,6 +16,7 @@ class NoteProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + noteUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<NoteResponseModel> getNotes(

@@ -14,6 +14,7 @@ class CollectingProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + collectingUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<CollectingResponseModel> getProducts(

@@ -14,6 +14,7 @@ class ActivitiePendingProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + activitiePendingUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ActivitiePendingResponseModel> getActivitiesPending(

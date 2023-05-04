@@ -16,6 +16,7 @@ class PartialProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + partialUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<PartialResponseModel> getPartials(

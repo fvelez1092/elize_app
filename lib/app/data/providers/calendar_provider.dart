@@ -14,6 +14,7 @@ class CalendarProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + calendarUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<CalendarResponseModel> getEvents(

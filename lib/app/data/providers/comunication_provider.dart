@@ -19,6 +19,7 @@ class ComunicationProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + comunicationUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ComunicationResponse> getDontReadComunication(

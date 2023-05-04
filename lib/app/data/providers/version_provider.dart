@@ -17,6 +17,7 @@ class VersionProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + userUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<List<VersionResponseModel>> getVersions({

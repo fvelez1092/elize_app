@@ -13,6 +13,7 @@ class UserProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + userUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<LoginResponse> login({required email, required password}) async {

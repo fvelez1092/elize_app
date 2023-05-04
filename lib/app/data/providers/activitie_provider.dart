@@ -14,6 +14,7 @@ class ActivitieProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + activitieUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ActivitieResponse> getActivitiesClass(

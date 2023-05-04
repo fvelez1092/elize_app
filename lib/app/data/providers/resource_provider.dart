@@ -12,6 +12,7 @@ class ResourseProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = apiUrl + resourseUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ResourseResponse> getResourses(

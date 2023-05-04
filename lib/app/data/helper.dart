@@ -21,7 +21,7 @@ const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/colecturia/mostrar-productos';
 
-const int timeout = 15;
+const int timeout = 30;
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,
