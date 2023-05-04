@@ -36,12 +36,14 @@ class ComunicationsController extends GetxController {
     await fetchComunications(isFirst: true);
   }
 
-  Future<void> fetchComunications({bool isFirst = false}) async {
+  Future<void> fetchComunications(
+      {bool isFirst = false, bool search = false}) async {
     try {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar( 'No Tienes Conexión a Internet', type: TypeSnackBar.warning);
+          showSnackBar('No Tienes Conexión a Internet',
+              type: TypeSnackBar.warning);
           refreshController.refreshCompleted();
           return;
         }
@@ -70,8 +72,11 @@ class ComunicationsController extends GetxController {
         comunications.addAll(response.datos);
       } else {
         isLoading.value = false;
-        comunications.value = [];
-        refreshController.refreshCompleted();
+        if (search) {
+          comunications.value = [];
+        } else {
+          refreshController.refreshCompleted();
+        }
         return refreshController.loadNoData();
       }
     } catch (e) {
@@ -79,7 +84,7 @@ class ComunicationsController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar( dontEthernet, type: TypeSnackBar.warning);
+        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoading.value = false;
@@ -92,7 +97,7 @@ class ComunicationsController extends GetxController {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1200), () {
       // Hacer la petición de búsqueda aquí
-      fetchComunications(isFirst: true);
+      fetchComunications(isFirst: true, search: true);
     });
   }
 
@@ -106,13 +111,16 @@ class ComunicationsController extends GetxController {
   }
 
   void addComunication(Comunication comunication) {
-    // only push home becose is rigth now 
+    // only push home becose is rigth now
     comunications.insert(0, comunication);
     // delete last element
     comunications.removeLast();
   }
 
-  void onTapComunication(Comunication comunication, {bool fromHome = true, }) {
+  void onTapComunication(
+    Comunication comunication, {
+    bool fromHome = true,
+  }) {
     // pushNamed(routeName: '/comunication', comunication: comunication);
     // remove focus and close keyboard
     Get.focusScope!.unfocus();

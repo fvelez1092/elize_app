@@ -47,30 +47,24 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
                           fontWeight: FontWeight.w900),
                     ),
                   ),
-                  const SizedBox(height: 15),
+                  const SizedBox(height: 10),
                   Obx(() => Column(
                         children: controller.versions
                             .map(
                               (e) => ExpansionTile(
                                 title: versionMain(e),
+                                tilePadding: const EdgeInsets.all(0),
+                                childrenPadding: const EdgeInsets.all(0),
                                 children: [
-                                  Row(
-                                    children: [
-                                      const Text("Descripción: ",
-                                          style: TextStyle(fontSize: 13)),
-                                      Expanded(
-                                        child: HtmlWidget(
-                                          e.descripcion,
-                                          textStyle: const TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                          // overflow: TextOverflow.ellipsis,
-                                          // softWrap: false,
-                                          // maxLines: 2,
-                                        ),
-                                      ),
-                                    ],
+                                  HtmlWidget(
+                                    e.descripcion,
+                                    textStyle: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    // overflow: TextOverflow.ellipsis,
+                                    // softWrap: false,
+                                    // maxLines: 2,
                                   )
                                 ],
                               ),

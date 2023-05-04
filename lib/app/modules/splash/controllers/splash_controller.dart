@@ -8,8 +8,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
- 
-
   @override
   void onReady() async {
     super.onReady();
@@ -27,7 +25,6 @@ class SplashController extends GetxController {
         ? GlobalMemory.to.institutions
         : null;
 
-   
     if (institutions == null) {
       Get.offAndToNamed(Routes.login);
     } else {
@@ -38,8 +35,9 @@ class SplashController extends GetxController {
         GlobalMemory.to.institutionSelected = 0;
         await GlobalMemory.to.saveInstitutionSelected(0);
         if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
-          var idRepresentative = GlobalMemory.to.haveIdRepresentative();
           GlobalMemory.to.tipoAccesoSelected = 0;
+
+          var idRepresentative = GlobalMemory.to.haveIdRepresentative();
           if (idRepresentative != null) {
             try {
               var representative = GlobalMemory.to.representatives.firstWhere(
@@ -48,16 +46,15 @@ class SplashController extends GetxController {
               // var modules = GlobalMemory.to.haveModulesFromRepresentative(
               //     idPerosnaEstudiante: idRepresentative);
               var modules = await fetchInitialData(
-                idinstitucion: GlobalMemory.to.institution.idinstitucion,
-                idperiodo: representative.idperiodo,
-                idpersona: GlobalMemory.to.institution.idpersona,
-                idpersonaEstudiante: representative.idpersonaEstudiante,
-                idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-                tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-                plataforma: "MÓVIL",
-                serie: GlobalMemory.to.userIdDevice!,
-                showLoading: false
-              );
+                  idinstitucion: GlobalMemory.to.institution.idinstitucion,
+                  idperiodo: representative.idperiodo,
+                  idpersona: GlobalMemory.to.institution.idpersona,
+                  idpersonaEstudiante: representative.idpersonaEstudiante,
+                  idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+                  tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+                  plataforma: "MÓVIL",
+                  serie: GlobalMemory.to.userIdDevice!,
+                  showLoading: false);
               Get.offAndToNamed(Routes.dashboard, arguments: modules);
             } catch (e) {
               Get.offAndToNamed(Routes.representatives);
@@ -73,5 +70,4 @@ class SplashController extends GetxController {
       }
     }
   }
-
 }

@@ -3,6 +3,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class ComunicationWidget extends StatelessWidget {
   const ComunicationWidget({
@@ -16,21 +17,21 @@ class ComunicationWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(
-        top: 10,
-        bottom: 10,
-        right: 10,
+        top: 12,
+        bottom: 12,
+        right: 12,
       ),
       // height: 100,
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(10),
         color: Get.theme.colorScheme.onBackground,
         // color: Get.theme.colorScheme.onBackground,
         // border onley left
       ),
       child: Container(
         padding: const EdgeInsets.only(
-          left: 5,
+          left: 7,
         ),
         decoration: BoxDecoration(
           // borderRadius: BorderRadius.circular(15),
@@ -66,34 +67,45 @@ class ComunicationWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     comunication.asunto,
-                    style: TextStyle(
-                        color: Get.theme.colorScheme.primary,
+                    style: const TextStyle(
+                        color: Color(0xff9C9898),
                         fontSize: 12,
-                        fontWeight: FontWeight.w600),
+                        fontWeight: FontWeight.w400),
                   ),
                 ),
                 Row(
                   children: [
+                    if (comunication.archivos!)
+
+                      // rotate 90 degree
+                      Transform.rotate(
+                        angle: 215 * 3.14 / 180,
+                        child: const Icon(
+                          Icons.attach_file,
+                          color: ColorsApp.black,
+                          size: 15,
+                          // bold
+                          // fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    if (comunication.prioridadComunicacion !=
+                        PrioridadComunicacion.normal)
+                      const SizedBox(width: 5),
+                    // const SizedBox(width: 5),
                     comunication.prioridadComunicacion !=
                             PrioridadComunicacion.normal
                         ? Icon(
                             comunication.prioridadComunicacion ==
                                     PrioridadComunicacion.urgente
-                                ? Icons.warning_rounded
-                                : Icons.warning_amber_rounded,
+                                ? Icons.error
+                                : Icons.warning,
                             color: comunication.prioridadComunicacion ==
                                     PrioridadComunicacion.urgente
                                 ? ColorsApp.red
-                                : ColorsApp.orange,
+                                : const Color(0xffF3C00A),
                             size: 15,
                           )
                         : const SizedBox.shrink(),
-                    if (comunication.archivos!)
-                      const Icon(
-                        Icons.attach_file,
-                        color: ColorsApp.black,
-                        size: 15,
-                      )
                   ],
                 )
               ],
@@ -104,31 +116,17 @@ class ComunicationWidget extends StatelessWidget {
     );
   }
 
-  Row _buildDate() {
+  Widget _buildDate() {
     DateTime date = comunication.fechaComunicacion ?? comunication.comunicado2!;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        // Text(
-        //   // datatime to string,
-        //   "${mapDays[date.weekday]!.toUpperCase()} ${date.day}",
-        //   style: const TextStyle(
-        //     color: Color(0xff969696),
-        //     fontSize: 11,
-        //     fontWeight: FontWeight.w700,
-        //   ),
-        // ),
-        Text(
-          // month to string
-          // "${mapMonths[date.month]!.toUpperCase()} ${date.year}",
-          comunication.comunicado,
-          style: const TextStyle(
-            color: Color(0xff969696),
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
+    return Text(
+      // month to string
+      // "${mapMonths[date.month]!.toUpperCase()} ${date.year}",
+      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('hh:mm').format(date)}",
+      style: const TextStyle(
+        color: Color(0xff4A4A4A),
+        fontSize: 11,
+        fontWeight: FontWeight.w400,
+      ),
     );
   }
 }

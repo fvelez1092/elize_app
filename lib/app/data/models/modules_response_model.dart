@@ -239,7 +239,7 @@ class Representado {
     required this.estudiante,
     required this.sexo,
     required this.codigo,
-    required this.foto,
+    // required this.foto,
     required this.idcursoparalelo,
     required this.curso,
     required this.paralelo,
@@ -260,7 +260,7 @@ class Representado {
   String estudiante;
   String sexo;
   String codigo;
-  String foto;
+  // String foto;
   int idcursoparalelo;
   String curso;
   String paralelo;
@@ -281,7 +281,7 @@ class Representado {
         estudiante: json["estudiante"],
         sexo: json["sexo"],
         codigo: json["codigo"],
-        foto: json["foto"],
+        // foto: json["foto"],
         idcursoparalelo: json["idcursoparalelo"],
         curso: json["curso"],
         paralelo: json["paralelo"],
@@ -303,7 +303,7 @@ class Representado {
         "estudiante": estudiante,
         "sexo": sexo,
         "codigo": codigo,
-        "foto": foto,
+        // "foto": foto,
         "idcursoparalelo": idcursoparalelo,
         "curso": curso,
         "paralelo": paralelo,

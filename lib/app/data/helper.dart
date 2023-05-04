@@ -4,7 +4,7 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'https://test.api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.105:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
@@ -21,7 +21,7 @@ const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/colecturia/mostrar-productos';
 
-const int timeout = 10;
+const int timeout = 15;
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,
@@ -42,7 +42,7 @@ Future<ModulesResponse> fetchInitialData({
       maskType: EasyLoadingMaskType.black,
     );
   }
-  
+
   GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante);
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
@@ -84,51 +84,91 @@ Future<ModulesResponse> fetchInitialData({
 //     default:
 //   }
 // }
-enum time { dias, horas, minutos }
+enum time {
+  months,
+  weeks,
+  days,
+  hours,
+  minuts,
+}
 
 const Map<time, String> timeValues = {
-  time.dias: 'días',
-  time.horas: 'horas',
-  time.minutos: 'minutos',
+  time.months: 'meses',
+  time.weeks: 'semanas',
+  time.days: 'días',
+  time.hours: 'horas',
+  time.minuts: 'minutos',
 };
 
 Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
+  // en meses
+  if (fechaEntrega.difference(fechaActual).inDays > 30) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "time": (fechaEntrega.difference(fechaActual).inDays / 30 ).round(),
+      "type": time.months
+    };
+  }
+  // en semanas
+  if (fechaEntrega.difference(fechaActual).inDays >= 7) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "time": (fechaEntrega.difference(fechaActual).inDays / 7).round(),
+      "type": time.weeks
+    };
+  }
   if (fechaEntrega.difference(fechaActual).inDays > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inDays,
-      "type": time.dias
+      "type": time.days
     };
   } else if (fechaEntrega.difference(fechaActual).inHours > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inHours,
-      "type": time.horas
+      "type": time.hours
     };
   } else if (fechaEntrega.difference(fechaActual).inMinutes > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inMinutes,
-      "type": time.minutos
+      "type": time.minuts
     };
   } else {
+    // meses
+    if (fechaActual.difference(fechaEntrega).inDays > 30) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "time": (fechaActual.difference(fechaEntrega).inDays / 30).round(),
+        "type": time.months
+      };
+    }
+    if (fechaActual.difference(fechaEntrega).inDays >= 7) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        // semanas redondeada a este numero
+        "time": (fechaActual.difference(fechaEntrega).inDays / 7).round(),
+        "type": time.weeks
+      };
+    } else
     if (fechaActual.difference(fechaEntrega).inDays > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inDays,
-        "type": time.dias
+        "type": time.days
       };
     } else if (fechaActual.difference(fechaEntrega).inHours > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inHours,
-        "type": time.horas
+        "type": time.hours
       };
     } else {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inMinutes,
-        "type": time.minutos
+        "type": time.minuts
       };
     }
   }

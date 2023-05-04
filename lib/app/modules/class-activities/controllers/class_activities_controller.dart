@@ -56,7 +56,8 @@ class ClassActivitiesController extends GetxController {
     fetchResourses(isFirst: true);
   }
 
-  Future<void> fetchActivities({bool isFirst = false}) async {
+  Future<void> fetchActivities(
+      {bool isFirst = false, bool search = false}) async {
     try {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
@@ -89,11 +90,13 @@ class ClassActivitiesController extends GetxController {
         // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isEmpty) {
           isLoading.value = false;
-
-          listActivitiesActives.clear();
-          listActivitiesFinish.clear();
+          if (search) {
+            listActivitiesActives.clear();
+            listActivitiesFinish.clear();
+          } else {
+            return refreshController.loadNoData();
+          }
           refreshController.refreshCompleted();
-          return refreshController.loadNoData();
         }
         listActivitiesActives.value = response.datos
             .where((element) => element.aulaVirtual.botonTrabajar)
@@ -117,7 +120,8 @@ class ClassActivitiesController extends GetxController {
     page++;
   }
 
-  Future<void> fetchResourses({bool isFirst = false}) async {
+  Future<void> fetchResourses(
+      {bool isFirst = false, bool search = false}) async {
     try {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
@@ -147,8 +151,11 @@ class ClassActivitiesController extends GetxController {
       if (response.ok) {
         if (response.datos.isEmpty) {
           isLoadingR.value = false;
-          listResourses.clear();
-          refreshControllerR.refreshCompleted();
+          if (search) {
+            listResourses.clear();
+          } else {
+            refreshControllerR.refreshCompleted();
+          }
           return refreshControllerR.loadNoData();
         }
 
@@ -172,7 +179,7 @@ class ClassActivitiesController extends GetxController {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1200), () {
       // Hacer la petición de búsqueda aquí
-      fetchActivities(isFirst: true);
+      fetchActivities(isFirst: true, search: true);
     });
   }
 
@@ -180,7 +187,7 @@ class ClassActivitiesController extends GetxController {
     if (_debounceR?.isActive ?? false) _debounceR!.cancel();
     _debounceR = Timer(const Duration(milliseconds: 1200), () {
       // Hacer la petición de búsqueda aquí
-      fetchResourses(isFirst: true);
+      fetchResourses(isFirst: true, search: true);
     });
   }
 

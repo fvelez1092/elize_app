@@ -302,7 +302,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("ACTIVIDAD", style: style),
+              const Text("Mis Respuestas", style: style),
               const SizedBox(width: 4),
               GestureDetector(
                 onTap: () => Get.toNamed(Routes.ACTIVITY_HISTORY,
@@ -312,18 +312,24 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             ],
           ),
           const SizedBox(height: 10),
-          const Text("Mis comentarios", style: style),
+          const Text("Mis comentarios:", style: style),
           const SizedBox(height: 10),
-          shadeContainer(
-              controller.activitie.detalle.comentarios
-                  ? controller.activitie.detalle.comentario.toUpperCase()
-                  : "Esta actividad no permite comentarios".toUpperCase(),
-              style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: ColorsApp.titleDrawer)),
+          controller.activitie.detalle.comentarios &&
+                  controller.activitie.detalle.comentario.isNotEmpty
+              ? shadeContainer(
+                  controller.activitie.detalle.comentario.toUpperCase(),
+                  style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: ColorsApp.titleDrawer))
+              : !controller.activitie.detalle.comentarios? shadeContainer(
+                  "Esta actividad no permite comentarios".toUpperCase(),
+                  style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: ColorsApp.titleDrawer)): const SizedBox(),
           const SizedBox(height: 10),
-          const Text("Mis archivos", style: style),
+          const Text("Mis archivos:", style: style),
           const SizedBox(height: 10),
           if (controller.activitie.detalle.archivos)
             ...controller.activitie.detalle.archivo!
@@ -335,7 +341,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                         if (kDebugMode) {
                           print(e);
                         }
-                        showSnackBar(dontEthernet,  type: TypeSnackBar.warning);
+                        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
                       }
                     },
                     child: Row(
@@ -412,7 +418,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   Future<void> _downloadFile(String urlDown, String name) async {
     // final status = await Permission.storage.request();
     // loading
-    showSnackBar("Descargando archivo",  type: TypeSnackBar.info);
+    showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
     // if (status.isGranted) {
     final externalDir = await getExternalStorageDirectory();

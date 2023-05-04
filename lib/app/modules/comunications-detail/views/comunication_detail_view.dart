@@ -66,16 +66,20 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                           // letterSpacing: 1,
                         ),
                       ),
-                      Expanded(
-                        child: Text(
-                          controller.comunication.emisor ?? '',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            // letterSpacing: 1,
-                            color: ColorsApp.titleDrawer,
-                            // fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                      Obx(
+                        () => !controller.isLoading.value
+                            ? Expanded(
+                                child: Text(
+                                  controller.comunication.emisor ?? '',
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    // letterSpacing: 1,
+                                    color: ColorsApp.titleDrawer,
+                                    // fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              )
+                            : const SizedBox.shrink(),
                       ),
                     ],
                   ),
@@ -153,7 +157,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   // print html
                   // Html(data: controller.comunication.detalle),
                   Obx(() => controller.isLoading.value
-                      ? const Center(child: CircularProgressIndicator())
+                      ? const SizedBox.shrink()
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

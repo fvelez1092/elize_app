@@ -54,12 +54,16 @@ class CardActivityWidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  activitie.detalle.nombre,
-                  style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black),
+                Expanded(
+                  child: Text(
+                    activitie.detalle.nombre,
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 if (activitie.calificacion.mostrarCalificacion && !activitie.aulaVirtual.habilitarPlazoExtendido && activitie.aulaVirtual.entregado)
                   activitie.calificacion.modoCalificacion == "CUMPLIMIENTO"

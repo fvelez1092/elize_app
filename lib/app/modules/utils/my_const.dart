@@ -7,7 +7,7 @@ const double sizeIcons = 27;
 const double sizeIcons360w = 23;
 
 
-const String dontEthernet = 'Tardo mucho en conectarse, verifique su conexión a internet';
+const String dontEthernet = 'Tardó mucho en hacer la petición, verifica tu conexión a internet por favor';
 
 // map dias de la semana
 const Map<int, String> mapDays = {

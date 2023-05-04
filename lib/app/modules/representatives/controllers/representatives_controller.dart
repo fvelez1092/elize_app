@@ -19,6 +19,7 @@ class RepresentativesController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
+      GlobalMemory.to.representativeSelected = index;
       var modules = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.representatives[index].idperiodo,

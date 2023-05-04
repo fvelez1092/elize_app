@@ -6,7 +6,6 @@ import 'package:elize/app/data/providers/collecting_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
 import 'package:elize/app/data/providers/partial_provider.dart';
-import 'package:elize/app/data/providers/perfil_provider.dart';
 import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
 import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
