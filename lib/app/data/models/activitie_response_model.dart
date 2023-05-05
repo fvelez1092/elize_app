@@ -105,8 +105,7 @@ class AulaVirtual {
   int correccion;
   String fechaArchivoCorreccion;
 
-  factory AulaVirtual.fromJson(Map<String, dynamic> json) {
-    return AulaVirtual(
+  factory AulaVirtual.fromJson(Map<String, dynamic> json) => AulaVirtual(
       fechaDeberCalificado: json["fecha_deber_calificado"],
       fechaDeberModificado: json["fecha_deber_modificado"],
       botonTrabajar: json["botonTrabajar"],
@@ -151,7 +150,7 @@ class AulaVirtual {
       correccion: json["correccion"],
       fechaArchivoCorreccion: json["fecha_archivo_correccion"],
     );
-  }
+  
   Map<String, dynamic> toJson() => {
         "fecha_deber_calificado": fechaDeberCalificado,
         "fecha_deber_modificado": fechaDeberModificado,
@@ -265,7 +264,7 @@ class Detalle {
             ? filesFromJson(json["archivo"])
             : [],
         instrucciones: json["instrucciones"],
-        instruccionesArchivo: json["instrucciones_archivo"] == null
+        instruccionesArchivo: json["instrucciones_archivo"] == null || json["instrucciones_archivo"] == ""
             ? null
             : jsonDecode(json["instrucciones_archivo"]),
         observacion: json["observacion"],

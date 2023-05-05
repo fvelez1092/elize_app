@@ -7,8 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-
-
 // time values
 
 class CardActivityWidget extends StatelessWidget {
@@ -61,11 +59,14 @@ class CardActivityWidget extends StatelessWidget {
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: Colors.black),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                if (activitie.calificacion.mostrarCalificacion && !activitie.aulaVirtual.habilitarPlazoExtendido && activitie.aulaVirtual.entregado)
+                if (activitie.calificacion.mostrarCalificacion &&
+                    !activitie.aulaVirtual.habilitarPlazoExtendido &&
+                    activitie.aulaVirtual.entregado &&
+                    activitie.calificacion.calificacion != null)
                   activitie.calificacion.modoCalificacion == "CUMPLIMIENTO"
                       ? Container(
                           decoration: BoxDecoration(
@@ -119,7 +120,7 @@ class CardActivityWidget extends StatelessWidget {
                     activitie.aulaVirtual.entregado
                 ? Row(
                     children: [
-                      if (activitie.aulaVirtual.entregado )
+                      if (activitie.aulaVirtual.entregado)
                         Container(
                           decoration: const BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -162,7 +163,7 @@ class CardActivityWidget extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     child: Text(
-                      DateFormat('dd/MM/yyyy, hh:mm a')
+                      DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es')
                           .format(activitie.fechaEntrega.fechaEntrega),
                       style: const TextStyle(
                           fontSize: 12,
@@ -178,7 +179,7 @@ class CardActivityWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     // "$strTime ${timeActivitie}  $tipoTiempo",
-                    "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? 1 : 0))}",
+                    "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == time.months ? 2 : 1 : 0))}",
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w900,
@@ -187,28 +188,26 @@ class CardActivityWidget extends StatelessWidget {
                         color: Get.theme.colorScheme.primary),
                   ),
                 ),
-                if(activitie.aulaVirtual.entregado)
-                Row(
-                  children: [
-                    if (activitie.detalle.comentarios)
-                      const Icon(
-                        Icons.comment_outlined,
-                        color: ColorsApp.black,
-                        size: 15,
-                      ),
-                    if (activitie.detalle.archivos)
-                      const Icon(
-                        Icons.attach_file,
-                        color: ColorsApp.black,
-                        size: 15,
-                      )
-                  ],
-                )
+                if (activitie.aulaVirtual.entregado)
+                  Row(
+                    children: [
+                      if (activitie.detalle.comentario.isNotEmpty)
+                        const Icon(
+                          Icons.comment_outlined,
+                          color: ColorsApp.black,
+                          size: 15,
+                        ),
+                      if (activitie.detalle.archivo?.isNotEmpty ?? false)
+                        const Icon(
+                          Icons.attach_file,
+                          color: ColorsApp.black,
+                          size: 15,
+                        )
+                    ],
+                  )
               ],
             ),
           ]),
     );
   }
-
-  
 }

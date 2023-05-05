@@ -4,7 +4,7 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:elize/app/services/local_notification.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,8 +37,14 @@ class LoginController extends GetxController {
 
   void login() async {
     Get.focusScope!.unfocus();
-    isLoading.value = true;
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('No Tienes Conexión a Internet',
+            type: TypeSnackBar.warning);
+        return;
+      }
+      isLoading.value = true;
       LoginResponse loginresponse = await userProvider.login(
         email: emailLController.text,
         password: passwordLController.text,

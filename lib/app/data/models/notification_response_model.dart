@@ -76,10 +76,10 @@ class Datos {
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
         tab: tapValues.map[json["tab"]]!,
-        archivos: json["archivos"],
-        archivosUrl: json["archivosUrl"]!=null && json["archivosUrl"].isNotEmpty
-            ? filesFromJson(json["archivosUrl"])
-            : [],
+        archivos: json["archivo"],
+        // archivosUrl: json["archivosUrl"]!=null && json["archivosUrl"].isNotEmpty
+        //     ? filesFromJson(json["archivosUrl"])
+        //     : [],
       );
 
   Map<String, dynamic> toJson() => {
@@ -93,6 +93,10 @@ class Datos {
         "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
         "tab": tapValues.reverse[tab],
+        "archivos": archivos,
+        // "archivosUrl": archivosUrl!=null && archivosUrl!.isNotEmpty
+        //     ? List<dynamic>.from(archivosUrl!.map((x) => x.toJson()))
+        //     : [],
       };
 }
 

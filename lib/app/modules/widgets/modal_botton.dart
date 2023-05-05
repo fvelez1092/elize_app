@@ -79,6 +79,7 @@ modalBottomRepresentatives(context,
                           names: representatives[index].estudiante,
                           course: representatives[index].curso,
                           paralelo: representatives[index].paralelo,
+                          modality: "[${representatives[index].seccion}]",
                           urlImage: representatives[index].rutaFoto,
                         ),
                       );

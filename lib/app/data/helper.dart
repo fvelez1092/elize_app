@@ -5,7 +5,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 const String apiUrl = 'https://test.api.elize.com.ec';
-// const String apiUrl = 'http://192.168.0.105:3001';
+// const String apiUrl = 'http://192.168.0.103:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -90,6 +90,7 @@ enum time {
   days,
   hours,
   minuts,
+  seconds,
 }
 
 const Map<time, String> timeValues = {
@@ -98,6 +99,7 @@ const Map<time, String> timeValues = {
   time.days: 'días',
   time.hours: 'horas',
   time.minuts: 'minutos',
+  time.seconds: 'segundos',
 };
 
 Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
@@ -105,7 +107,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
   if (fechaEntrega.difference(fechaActual).inDays > 30) {
     return <String, dynamic>{
       "strTime": "finaliza en",
-      "time": (fechaEntrega.difference(fechaActual).inDays / 30 ).round(),
+      "time": (fechaEntrega.difference(fechaActual).inDays / 30).round(),
       "type": time.months
     };
   }
@@ -135,6 +137,12 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
       "time": fechaEntrega.difference(fechaActual).inMinutes,
       "type": time.minuts
     };
+  } else if (fechaEntrega.difference(fechaActual).inSeconds > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "time": fechaEntrega.difference(fechaActual).inSeconds,
+      "type": time.seconds
+    };
   } else {
     // meses
     if (fechaActual.difference(fechaEntrega).inDays > 30) {
@@ -151,8 +159,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
         "time": (fechaActual.difference(fechaEntrega).inDays / 7).round(),
         "type": time.weeks
       };
-    } else
-    if (fechaActual.difference(fechaEntrega).inDays > 0) {
+    } else if (fechaActual.difference(fechaEntrega).inDays > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inDays,
@@ -164,11 +171,23 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
         "time": fechaActual.difference(fechaEntrega).inHours,
         "type": time.hours
       };
-    } else {
+    } else if (fechaActual.difference(fechaEntrega).inMinutes > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inMinutes,
         "type": time.minuts
+      };
+    } else if (fechaActual.difference(fechaEntrega).inSeconds > 0) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "time": fechaActual.difference(fechaEntrega).inSeconds,
+        "type": time.seconds
+      };
+    } else {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "time": 0,
+        "type": time.seconds
       };
     }
   }

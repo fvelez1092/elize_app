@@ -41,7 +41,6 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             subTitle2: "Recursos",
             isLoading1: controller.isLoading,
             isLoading2: controller.isLoadingR,
-
           ),
           Expanded(
               child: Obx(() =>
@@ -118,23 +117,22 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                   DontDataWidget(),
                 ],
               )
-            : 
-         Column(children: [
-            for (var item in list)
-              CardResourseWidget(
-                  title: item.nombre,
-                  date: item.creado,
-                  archivos: item.archivo,
-                  onTap: () {
-                    if (controller.isLoadingR.value) {
-                      return;
-                    }
-                    Get.toNamed(
-                      Routes.classActivityResourceDetail,
-                      arguments: item,
-                    );
-                  }),
-          ]);
+            : Column(children: [
+                for (var item in list)
+                  CardResourseWidget(
+                      title: item.nombre,
+                      date: item.creado,
+                      archivos: item.archivo,
+                      onTap: () {
+                        if (controller.isLoadingR.value) {
+                          return;
+                        }
+                        Get.toNamed(
+                          Routes.classActivityResourceDetail,
+                          arguments: item,
+                        );
+                      }),
+              ]);
   }
 
   Widget columActivities(
@@ -156,6 +154,8 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                     activitie: item,
                     onTap: () {
                       if (!controller.isLoading.value) {
+                        // clear foclus and keyboard
+                        Get.focusScope!.unfocus();
                         Get.toNamed(
                           Routes.classActivityDetail,
                           arguments: item,

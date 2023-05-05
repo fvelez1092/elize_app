@@ -28,13 +28,13 @@ class AppBarWidget extends StatelessWidget {
             left: 0,
             top: 0,
             bottom: 0,
-            child: GestureDetector(
-              onTap: onPressedBack,
-              child: Icon(
+            child: IconButton(
+              onPressed: onPressedBack,
+              icon: Icon(
                 // remove padding
                 // splashColor: Colors.transparent,
                 // focusColor: Colors.transparent,
-
+            
                 // onPressed: onPressedBack,
                 // icon: Icon(
                 Icons.arrow_back_ios_new_rounded,

@@ -90,13 +90,13 @@ class ClassActivitiesController extends GetxController {
         // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isEmpty) {
           isLoading.value = false;
+          refreshController.refreshCompleted();
           if (search) {
             listActivitiesActives.clear();
             listActivitiesFinish.clear();
           } else {
             return refreshController.loadNoData();
           }
-          refreshController.refreshCompleted();
         }
         listActivitiesActives.value = response.datos
             .where((element) => element.aulaVirtual.botonTrabajar)

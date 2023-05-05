@@ -144,10 +144,11 @@ class AddFilesController extends GetxController {
           // i here from home
           Get.find<HomeController>().fetchActivitiesPending();
         }
+        showSnackBar(response.observacion, type: TypeSnackBar.success);
       } else {
         // logout
         // GlobalMemory.to.logout();
-        showSnackBar(response.observacion,  type: TypeSnackBar.error);
+        showSnackBar(response.observacion, type: TypeSnackBar.error);
       }
     } catch (e) {
       if (kDebugMode) print(e);

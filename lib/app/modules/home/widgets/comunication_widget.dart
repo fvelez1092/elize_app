@@ -71,6 +71,8 @@ class ComunicationWidget extends StatelessWidget {
                         color: Color(0xff9C9898),
                         fontSize: 12,
                         fontWeight: FontWeight.w400),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 Row(
@@ -90,22 +92,18 @@ class ComunicationWidget extends StatelessWidget {
                       ),
                     if (comunication.prioridadComunicacion !=
                         PrioridadComunicacion.normal)
-                      const SizedBox(width: 5),
                     // const SizedBox(width: 5),
-                    comunication.prioridadComunicacion !=
-                            PrioridadComunicacion.normal
-                        ? Icon(
-                            comunication.prioridadComunicacion ==
-                                    PrioridadComunicacion.urgente
-                                ? Icons.error
-                                : Icons.warning,
-                            color: comunication.prioridadComunicacion ==
-                                    PrioridadComunicacion.urgente
-                                ? ColorsApp.red
-                                : const Color(0xffF3C00A),
-                            size: 15,
-                          )
-                        : const SizedBox.shrink(),
+                    Icon(
+                      comunication.prioridadComunicacion ==
+                              PrioridadComunicacion.urgente
+                          ? Icons.error
+                          : Icons.warning,
+                      color: comunication.prioridadComunicacion ==
+                              PrioridadComunicacion.urgente
+                          ? ColorsApp.red
+                          : const Color(0xffF3C00A),
+                      size: 15,
+                    )
                   ],
                 )
               ],

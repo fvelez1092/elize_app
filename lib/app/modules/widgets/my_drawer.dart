@@ -259,6 +259,8 @@ class MyDrawer extends StatelessWidget {
                       .representativesActives[index].rutaFoto,
                   paralelo: dashboardController
                       .representativesActives[index].paralelo,
+                  modality:
+                      "[${dashboardController.representativesActives[index].seccion}]",
                 ),
               );
             }),

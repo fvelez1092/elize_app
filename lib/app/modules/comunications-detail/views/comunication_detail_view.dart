@@ -54,34 +54,27 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   const SizedBox(
                     height: 3,
                   ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        "REMITENTE: ",
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: ColorsApp.negroTitles,
-                          fontWeight: FontWeight.bold,
-                          // letterSpacing: 1,
-                        ),
-                      ),
-                      Obx(
-                        () => !controller.isLoading.value
-                            ? Expanded(
-                                child: Text(
-                                  controller.comunication.emisor ?? '',
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    // letterSpacing: 1,
-                                    color: ColorsApp.titleDrawer,
-                                    // fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                    ],
+                  const Text(
+                    "REMITENTE: ",
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: ColorsApp.negroTitles,
+                      fontWeight: FontWeight.bold,
+                      // letterSpacing: 1,
+                    ),
+                  ),
+                  Obx(
+                    () => !controller.isLoading.value
+                        ? Text(
+                            controller.comunication.emisor ?? '',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              // letterSpacing: 1,
+                              color: ColorsApp.titleDrawer,
+                              // fontWeight: FontWeight.w600,
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                   const SizedBox(
                     height: 5,
@@ -146,6 +139,10 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+
+                  const SizedBox(
+                    height: 5,
+                  ),
                   // Text(
                   //   controller.comunication.detalle,
                   //   style: TextStyle(
@@ -162,6 +159,12 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             HtmlWidget(controller.comunication.detalle ?? "",
+                                //     onTapUrl: (url) async {
+                                //   if (!await launchUrl(Uri.parse(url))) {
+                                //     throw Exception('Could not launch $url');
+                                //   }
+                                //   return true;
+                                // },
                                 textStyle: const TextStyle(
                                   fontSize: 14,
                                   // letterSpacing: 1,
@@ -213,7 +216,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     return Container(
         // width: 10,
         // height: 10,
-        // margin: const EdgeInsets.only(bottom: 10),
+        margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
             color: correction

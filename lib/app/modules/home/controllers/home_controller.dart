@@ -57,7 +57,7 @@ class HomeController extends GetxController {
       return;
     }
     await fetchDontReadComunications();
-    // await fetchActivitiesPending();
+    await fetchActivitiesPending();
     refreshController.refreshCompleted();
   }
 

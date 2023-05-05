@@ -22,7 +22,7 @@ class ClassActivityDetailController extends GetxController {
     _port = ReceivePort();
 
     IsolateNameServer.registerPortWithName(
-        _port.sendPort, 'downloader_send_port');
+        _port.sendPort, 'downloader_send_port2');
     _port.listen(
       (dynamic data) {
         // String id = data[0];
@@ -39,7 +39,7 @@ class ClassActivityDetailController extends GetxController {
 
   @override
   void onClose() {
-    IsolateNameServer.removePortNameMapping('downloader_send_port');
+    IsolateNameServer.removePortNameMapping('downloader_send_port2');
     _port.close();
     super.onClose();
   }
@@ -48,7 +48,7 @@ class ClassActivityDetailController extends GetxController {
   static void downloadCallback(
       String id, DownloadTaskStatus status, int progress) {
     final SendPort? send =
-        IsolateNameServer.lookupPortByName('downloader_send_port');
+        IsolateNameServer.lookupPortByName('downloader_send_port2');
     if (status == DownloadTaskStatus.complete) {
     } else if (status == DownloadTaskStatus.failed) {
       // print('Download failed');

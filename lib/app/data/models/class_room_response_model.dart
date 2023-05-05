@@ -65,7 +65,7 @@ class ClassRoom {
         required this.descripcionClase,
         required this.fotoClase,
         required this.modo,
-        required this.orden,
+        // required this.orden,
         required this.carga,
         required this.areaasignatura,
         required this.actividades,
@@ -100,7 +100,7 @@ class ClassRoom {
     dynamic descripcionClase;
     dynamic fotoClase;
     int modo;
-    int orden;
+    // int orden;
     String carga;
     String areaasignatura;
     String actividades;
@@ -135,7 +135,7 @@ class ClassRoom {
         descripcionClase: json["descripcion_clase"],
         fotoClase: json["foto_clase"],
         modo: json["modo"],
-        orden: json["orden"],
+        // orden: json["orden"],
         carga: json["carga"],
         areaasignatura: json["areaasignatura"],
         actividades: json["actividades"],
@@ -171,7 +171,7 @@ class ClassRoom {
         "descripcion_clase": descripcionClase,
         "foto_clase": fotoClase,
         "modo": modo,
-        "orden": orden,
+        // "orden": orden,
         "carga": carga,
         "areaasignatura": areaasignatura,
         "actividades": actividades,

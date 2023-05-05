@@ -41,7 +41,9 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             subTitle1: "Detalles",
             subTitle2: "Mesa de trabajo",
           ),
-          Obx(() => isActivities.value ? _infoDetail() : _infoDesk())
+          Expanded(
+              child:
+                  Obx(() => isActivities.value ? _infoDetail() : _infoDesk()))
         ]),
         floatingActionButton: Obx(() => !isActivities.value &&
                 controller.activitie.aulaVirtual.botonTrabajar
@@ -235,20 +237,25 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text("Título", style: style2),
+            const SizedBox(height: 2),
             Text(
                 "${controller.activitie.detalle.nombre} (${controller.activitie.detalle.alias})",
                 style: style),
             const SizedBox(height: 5),
             const Text("Descripción", style: style2),
+            const SizedBox(height: 2),
             Text(controller.activitie.detalle.instrucciones, style: style),
             const SizedBox(height: 5),
             const Text("Fecha de entrega", style: style2),
+            const SizedBox(height: 2),
+
             Text(
-                DateFormat('dd/MM/yyyy')
+                DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es')
                     .format(controller.activitie.fechaEntrega.fechaEntrega),
                 style: style),
+            const SizedBox(height: 2),
             Text(
-                "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? 1 : 0))}",
+                "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == time.months ? 2 : 1 : 0))}",
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -322,12 +329,14 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: ColorsApp.titleDrawer))
-              : !controller.activitie.detalle.comentarios? shadeContainer(
-                  "Esta actividad no permite comentarios".toUpperCase(),
-                  style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: ColorsApp.titleDrawer)): const SizedBox(),
+              : !controller.activitie.detalle.comentarios
+                  ? shadeContainer(
+                      "Esta actividad no permite comentarios".toUpperCase(),
+                      style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: ColorsApp.titleDrawer))
+                  : const SizedBox(),
           const SizedBox(height: 10),
           const Text("Mis archivos:", style: style),
           const SizedBox(height: 10),

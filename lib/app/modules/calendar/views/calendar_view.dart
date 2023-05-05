@@ -81,8 +81,10 @@ class CalendarView extends GetView<CalendarController> {
               eventLoader: (day) {
                 return controller.events
                     .where((e) =>
-                        isSameDay(e.fechaInicio, day) ||
-                        isSameDay(e.fechaFin, day))
+                        isSameDay(e.fechaInicio, day) 
+                        // ||
+                        // isSameDay(e.fechaFin, day)
+                        )
                     .toList();
               },
               // decorate days of the week
@@ -156,8 +158,10 @@ class CalendarView extends GetView<CalendarController> {
             // loading: controller.isLoading.value,
             events: controller.events
                 .where((e) =>
-                    isSameDay(e.fechaInicio, _selectedDay.value) ||
-                    isSameDay(e.fechaFin, _selectedDay.value))
+                    isSameDay(e.fechaInicio, _selectedDay.value) 
+                    // ||
+                    // isSameDay(e.fechaFin, _selectedDay.value)
+                    )
                 .toList(),
             isLoading: controller.isLoading.value,
           ),

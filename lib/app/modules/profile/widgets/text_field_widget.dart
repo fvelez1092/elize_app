@@ -26,12 +26,12 @@ class InputFormWidget extends StatelessWidget {
         contentPadding: const EdgeInsets.all(0),
       ),
       maxLines: label == "Dirección:" ? 3 : 1,
-    
+
       // remove underline
       controller: controller,
       validator: (value) {
         if (value!.isEmpty) {
-          return 'Por favor, ingrese un nombre';
+          return 'Por favor, ingrese ${label.toLowerCase().substring(0, label.length - 1)}';
         }
         return null;
       },

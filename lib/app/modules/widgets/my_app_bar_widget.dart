@@ -23,13 +23,15 @@ class MyAppBar extends StatelessWidget {
         children: <Widget>[
           //  image from assets
           // iconbutton without padding
-          InkWell(
-            onTap: () {
+          IconButton(
+            // materialTapTargetSize: MaterialTapTargetSize.padded,
+            visualDensity: VisualDensity.compact,
+            onPressed: () {
               // open the drawer
               Get.focusScope!.unfocus();
               Scaffold.of(context).openDrawer();
             },
-            child: const Icon(
+            icon: const Icon(
               Icons.menu,
               size: 25,
             ),

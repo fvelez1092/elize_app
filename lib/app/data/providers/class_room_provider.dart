@@ -7,9 +7,9 @@ class ClassRoomProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-      if (map['ok'] == true) {
-        return ClassRoomResponse.fromJson(map);
-      }
+      // if (map['ok'] == true) {
+      return ClassRoomResponse.fromJson(map);
+      // }
 
       // return User.fromJson(map);
     };
@@ -35,6 +35,4 @@ class ClassRoomProvider extends GetConnect {
 
     return response.body;
   }
-
-  
 }

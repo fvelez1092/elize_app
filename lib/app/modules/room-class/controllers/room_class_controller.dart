@@ -45,6 +45,9 @@ class RoomClassController extends GetxController {
       if (response.ok) {
         list.value = response.datos;
       }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
     } catch (e) {
       if (kDebugMode) {
         print(e);

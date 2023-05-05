@@ -10,12 +10,14 @@ class CardRepresentateWidget extends StatelessWidget {
     required this.names,
     this.course,
     this.paralelo,
+    this.modality,
     this.urlImage,
     // required this.onTap,
   });
   final String names;
   final String? course;
   final String? paralelo;
+  final String? modality;
   final String? urlImage;
   // final Function onTap ;
 
@@ -104,7 +106,7 @@ class CardRepresentateWidget extends StatelessWidget {
                         const Text(" - ",
                             style: TextStyle(
                                 fontSize: 12, color: ColorsApp.titleDrawer)),
-                      Text(paralelo ?? "",
+                      Text("${paralelo?? ""} ${modality??""} "  ,
                           style: const TextStyle(
                               fontSize: 12, color: ColorsApp.titleDrawer)),
                     ],

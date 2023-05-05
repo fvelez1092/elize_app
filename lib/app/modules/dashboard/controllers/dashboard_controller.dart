@@ -37,7 +37,7 @@ class DashboardController extends GetxController {
       gotoNotification(
         c: Comunication.fromJson(
             GlobalMemory.to.dataNotification!.datos.toJson()),
-        tab: Tab.COMUNICACION,
+        tab: GlobalMemory.to.dataNotification!.tab,
         idRepresentative:
             GlobalMemory.to.dataNotification!.datos.idpersonaEstudiante,
       );

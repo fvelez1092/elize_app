@@ -25,7 +25,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
   OneSignal.shared
       .setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
-    // var haveinstitutions = GlobalMemory.to.haveInstitutions();
+    var haveinstitutions = GlobalMemory.to.haveInstitutions();
     int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
     if (intitutionSelected == null) {
       Get.offAllNamed(Routes.splash);

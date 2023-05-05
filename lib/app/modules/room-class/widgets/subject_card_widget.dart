@@ -73,7 +73,7 @@ class SubjectCardWidget extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
               child: Text(
-                "$conutActivitiesActive activas",
+                "$conutActivitiesActive ${conutActivitiesActive==1? "activa": "activas"}",
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
