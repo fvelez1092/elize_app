@@ -15,7 +15,7 @@ class ClassActivityDetailController extends GetxController {
   @override
   void onInit() {
     activitie = Get.arguments;
-    tiempo = getTiempo( activitie.aulaVirtual.correccion >= 1
+    tiempo = getTiempo( activitie.aulaVirtual.habilitarPlazoExtendido
             ? activitie.aulaVirtual.fechaDeberExtendido!
             : activitie.fechaEntrega.fechaEntrega,
         activitie.fechaEntrega.fechaActual);

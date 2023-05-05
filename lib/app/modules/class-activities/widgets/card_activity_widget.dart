@@ -19,7 +19,7 @@ class CardActivityWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var tiempo = getTiempo(
-        activitie.aulaVirtual.correccion >= 1
+        activitie.aulaVirtual.habilitarPlazoExtendido
             ? activitie.aulaVirtual.fechaDeberExtendido!
             : activitie.fechaEntrega.fechaEntrega,
         activitie.fechaEntrega.fechaActual);
@@ -137,7 +137,7 @@ class CardActivityWidget extends StatelessWidget {
                           ),
                         ),
                       const SizedBox(width: 15),
-                      if (activitie.aulaVirtual.correccion == 1)
+                      if (activitie.aulaVirtual.correccion >0)
                         Container(
                           decoration: const BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(5)),

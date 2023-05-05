@@ -251,7 +251,9 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
             Text(
                 DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es')
-                    .format(controller.activitie.fechaEntrega.fechaEntrega),
+                    .format( controller.activitie.aulaVirtual.habilitarPlazoExtendido
+            ? controller.activitie.aulaVirtual.fechaDeberExtendido!
+            : controller.activitie.fechaEntrega.fechaEntrega),
                 style: style),
             const SizedBox(height: 2),
             Text(
@@ -356,17 +358,19 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        shadeContainer(
-                          element.nombre,
-                          correction: element.correccion != null &&
-                              element.correccion != 0,
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: element.correccion != null &&
-                                      element.correccion != 0
-                                  ? Get.theme.colorScheme.surface
-                                  : ColorsApp.titleDrawer),
+                        Expanded(
+                          child: shadeContainer(
+                            element.nombre,
+                            correction: element.correccion != null &&
+                                element.correccion != 0,
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: element.correccion != null &&
+                                        element.correccion != 0
+                                    ? Get.theme.colorScheme.surface
+                                    : ColorsApp.titleDrawer),
+                          ),
                         ),
                         const SizedBox(width: 10),
                         if (element.correccion != null &&
