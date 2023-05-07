@@ -32,6 +32,9 @@ class SplashController extends GetxController {
         await setDeviceId();
       }
       if (institutions.length == 1) {
+        if (institutions[0].recuperacion) {
+          return Get.offAndToNamed(Routes.confirmPassword);
+        }
         GlobalMemory.to.institutionSelected = 0;
         await GlobalMemory.to.saveInstitutionSelected(0);
         if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
@@ -45,6 +48,9 @@ class SplashController extends GetxController {
 
               // var modules = GlobalMemory.to.haveModulesFromRepresentative(
               //     idPerosnaEstudiante: idRepresentative);
+              var index = GlobalMemory.to.representatives.indexWhere(
+                  (element) => element.idpersonaEstudiante == idRepresentative);
+              GlobalMemory.to.representativeSelected = index;
               var modules = await fetchInitialData(
                   idinstitucion: GlobalMemory.to.institution.idinstitucion,
                   idperiodo: representative.idperiodo,
@@ -55,6 +61,9 @@ class SplashController extends GetxController {
                   plataforma: "MÓVIL",
                   serie: GlobalMemory.to.userIdDevice!,
                   showLoading: false);
+              if (modules.recuperacion) {
+                return Get.offAndToNamed(Routes.confirmPassword);
+              }
               Get.offAndToNamed(Routes.dashboard, arguments: modules);
             } catch (e) {
               Get.offAndToNamed(Routes.representatives);

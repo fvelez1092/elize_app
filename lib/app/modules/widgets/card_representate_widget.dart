@@ -12,6 +12,7 @@ class CardRepresentateWidget extends StatelessWidget {
     this.paralelo,
     this.modality,
     this.urlImage,
+    this.isSelected,
     // required this.onTap,
   });
   final String names;
@@ -19,6 +20,7 @@ class CardRepresentateWidget extends StatelessWidget {
   final String? paralelo;
   final String? modality;
   final String? urlImage;
+  final bool? isSelected;
   // final Function onTap ;
 
   @override
@@ -30,7 +32,9 @@ class CardRepresentateWidget extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: Get.theme.colorScheme.onBackground,
+          color: isSelected != null && isSelected!
+              ? Get.theme.colorScheme.primary
+              : Get.theme.colorScheme.onBackground,
           // color: Get.theme.colorScheme.onBackground,
         ),
         child: Row(
@@ -41,23 +45,20 @@ class CardRepresentateWidget extends StatelessWidget {
                 radius: 22,
                 child: urlImage != null
                     ? Obx(
-                        () => ConnectionSubscriptionController.to.status ==
-                                ConnecctionStatus.online
-                            ? Image.network(
-                                "$filesUrl/$urlImage",
-
-                                // width: 50,
-                                // height: 50,
-                                fit: BoxFit.contain,
-                                // color: Get.theme.colorScheme.onSurface,
-                              )
-                            : Image.asset(
-                                "assets/images/boy 1.png",
-                                width: 80,
-                                height: 80,
-                                fit: BoxFit.contain,
-                                // color: Get.theme.colorScheme.onSurface,
-                              ),
+                        () =>
+                            ConnectionSubscriptionController.to.status.value ==
+                                    ConnecctionStatus.online
+                                ? Image.network(
+                                    "$filesUrl/$urlImage",
+                                    fit: BoxFit.contain,
+                                  )
+                                : Image.asset(
+                                    "assets/images/boy 1.png",
+                                    width: 80,
+                                    height: 80,
+                                    fit: BoxFit.contain,
+                                    // color: Get.theme.colorScheme.onSurface,
+                                  ),
                       )
                     : Image.asset(
                         'assets/images/perfil 3.png',
@@ -65,53 +66,68 @@ class CardRepresentateWidget extends StatelessWidget {
             const SizedBox(
               width: 10,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // const Text(
-                //   'Nombres:',
-                //   style: TextStyle(
-                //       color: Colors.black,
-                //       fontWeight: FontWeight.bold,
-                //       fontSize: 13),
-                // ),
-                // const SizedBox(
-                //   height: 4,
-                // ),
-                Text(names,
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: Get.theme.colorScheme.secondaryContainer,
-                        fontWeight: FontWeight.bold)),
-                const SizedBox(
-                  height: 5,
-                ),
-                // const Text(
-                //   'Curso:',
-                //   style: TextStyle(
-                //       color: Colors.black,
-                //       fontWeight: FontWeight.bold,
-                //       fontSize: 13),
-                // ),
-                // const SizedBox(
-                //   height: 4,
-                // ),
-                if (course != null)
-                  Row(
-                    children: [
-                      Text(course!,
-                          style: const TextStyle(
-                              fontSize: 12, color: ColorsApp.titleDrawer)),
-                      if (paralelo != null)
-                        const Text(" - ",
-                            style: TextStyle(
-                                fontSize: 12, color: ColorsApp.titleDrawer)),
-                      Text("${paralelo?? ""} ${modality??""} "  ,
-                          style: const TextStyle(
-                              fontSize: 12, color: ColorsApp.titleDrawer)),
-                    ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(names,
+                      style: TextStyle(
+                          fontSize: 12,
+                          color:isSelected != null && isSelected!
+                                ? Get.theme.colorScheme.surface
+                                : Get.theme.colorScheme.secondaryContainer,
+                          fontWeight: FontWeight.w900)),
+                  const SizedBox(
+                    height: 5,
                   ),
-              ],
+                  // const Text(
+                  //   'Curso:',
+                  //   style: TextStyle(
+                  //       color: Colors.black,
+                  //       fontWeight: FontWeight.bold,
+                  //       fontSize: 13),
+                  // ),
+                  // const SizedBox(
+                  //   height: 4,
+                  // ),
+                  if (course != null)
+                    Row(
+                      children: [
+                        Text(
+                          course!,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: isSelected != null && isSelected!
+                                ? Get.theme.colorScheme.surface
+                                : ColorsApp.titleDrawer,
+                                fontWeight: isSelected!=null && isSelected!?FontWeight.w400:FontWeight.normal
+                          ),
+                        ),
+                        if (paralelo != null)
+                          Text(
+                            " - ",
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: isSelected != null && isSelected!
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.titleDrawer,
+                                  fontWeight: isSelected!=null && isSelected!?FontWeight.w400:FontWeight.normal
+                            ),
+                          ),
+                        Text(
+                          "${paralelo ?? ""} ${modality ?? ""} ",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: isSelected != null && isSelected!
+                                ? Get.theme.colorScheme.surface
+                                : ColorsApp.titleDrawer,
+                                fontWeight: isSelected!=null && isSelected!?FontWeight.w400:FontWeight.normal
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
             )
           ],
         ));

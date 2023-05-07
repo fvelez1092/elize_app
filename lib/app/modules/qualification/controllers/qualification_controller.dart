@@ -150,6 +150,7 @@ class QualificationController extends GetxController {
         idmatricula: dashboardController.representativeSelected.idmatricula,
         idmodalidadDetalle: partialSelected.idmodalidadDetalle,
         idparcial: idPartialSelected.value,
+        evaluacion: partialSelected.evaluacion,
         token: dashboardController.modules.token,
       );
       // sort by date desc

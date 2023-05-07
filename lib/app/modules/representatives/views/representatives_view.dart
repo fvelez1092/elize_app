@@ -56,6 +56,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
                               .to.accessType.representatives![index].curso,
                               urlImage: GlobalMemory
                               .to.accessType.representatives![index].rutaFoto,
+
                         ),
                       );
                     },

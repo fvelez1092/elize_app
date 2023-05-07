@@ -129,7 +129,7 @@ class CardActivityWidget extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           child: const Text(
-                            "ENTREGADO",
+                            "entregado",
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -146,7 +146,7 @@ class CardActivityWidget extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           child: const Text(
-                            "CORRECCION PENDIENTE",
+                            "correción pendiente",
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,

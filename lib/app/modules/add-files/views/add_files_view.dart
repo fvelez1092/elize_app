@@ -113,7 +113,8 @@ class AddFilesView extends GetView<AddFilesController> {
           IconButton(
             onPressed: () {
               controller.files.removeAt(index);
-              controller.totalWeight = controller.totalWeight - file.lengthSync();
+              controller.totalWeight =
+                  controller.totalWeight - file.lengthSync();
             },
             icon: const Icon(Icons.delete, color: Colors.red),
           )
@@ -132,36 +133,45 @@ class AddFilesView extends GetView<AddFilesController> {
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
-                color: file.correccion != null && file.correccion==1?
-                    Get.theme.colorScheme.primary : Colors.transparent,
+                color: file.correccion != null && file.correccion == 1
+                    ? Get.theme.colorScheme.primary
+                    : Colors.transparent,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     file.nombre,
-                    style:  TextStyle(fontSize: 16, color:file.correccion != null && file.correccion==1?
-                    Get.theme.colorScheme.surface : Colors.black),
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: file.correccion != null && file.correccion! > 0
+                            ? Get.theme.colorScheme.surface
+                            : Colors.black),
                   ),
                   Text(
                     // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
                     // rount 4 decimales
                     "${(file.size / 1024 / 1024).toStringAsFixed(4)} MB",
-                    style:  TextStyle(fontSize: 12, color:file.correccion != null && file.correccion==1?
-                    Get.theme.colorScheme.surface : Colors.black),
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: file.correccion != null && file.correccion! > 0
+                            ? Get.theme.colorScheme.surface
+                            : Colors.black),
                   ),
                 ],
               ),
             ),
           ),
-          IconButton(
-            onPressed: () {
-              controller.filesOldView.removeAt(index);
-              controller.filesOld[ controller.filesOld.indexOf(file)].eliminado = true;
-              controller.totalWeight = controller.totalWeight - file.size;
-            },
-            icon: const Icon(Icons.delete, color: Colors.red),
-          )
+          if (file.correccion == null )
+            IconButton(
+              onPressed: () {
+                controller.filesOldView.removeAt(index);
+                controller.filesOld[controller.filesOld.indexOf(file)]
+                    .eliminado = true;
+                controller.totalWeight = controller.totalWeight - file.size;
+              },
+              icon: const Icon(Icons.delete, color: Colors.red),
+            )
         ],
       ),
     );

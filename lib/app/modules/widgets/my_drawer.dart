@@ -5,10 +5,11 @@ import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dar
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -24,102 +25,160 @@ class MyDrawer extends StatelessWidget {
     heightAnimatedContainer.value = false;
     return SafeArea(
       child: Drawer(
-        child: ListView(
-          padding: const EdgeInsets.all(15),
-          children: <Widget>[
-            MyTitleBarWidget(
-              title: 'Perfil del representante',
-              textColor: Get.theme.colorScheme.primary,
-              lineColor: ColorsApp.lineDrawer,
-              paddingbottom: 8,
-            ),
-            const SizedBox(height: 8),
+        width: Get.width * 0.73,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topRight: Radius.circular(15),
+            bottomRight: Radius.circular(15),
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(height: 10),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    backgroundColor: Colors.transparent,
-                    radius: 23,
-                    child: Image.network(
-                      "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
-                      // width: 50,
-                      // height: 50,
-                      fit: BoxFit.contain,
-                      // color: Get.theme.colorScheme.onSurface,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      dashboardController.modules.nombresUsuario,
-                      // "Nombre del representante que es largo",
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: ColorsApp.titleDrawer,
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Obx(
+                () => ConnectionSubscriptionController.to.status.value ==
+                        ConnecctionStatus.online
+                    ? Image.network(
+                        "$filesUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
+                        width: double.infinity,
+                        height: Get.height * 0.08,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        // cacheHeight: 20 ,
+                      )
+                    : Image.asset(
+                        "assets/images/elizelogo.png",
+                        // width: double.infinity,
+                        // height: 50,
+                        fit: BoxFit.contain,
+                        // color: Get.theme.colorScheme.onSurface,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.fade,
-                      softWrap: false,
-                    ),
+              ),
+            ),
+            const SizedBox(height: 5),
+            Text(dashboardController.modules.institucion,
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Get.theme.colorScheme.onPrimary),
+                textAlign: TextAlign.center),
+            const SizedBox(height: 10),
+            const Divider(
+              color: ColorsApp.lineDrawer,
+              thickness: 0.4,
+              height: 1,
+            ),
+
+            // const SizedBox(height: 8),
+            Container(
+              // color: Colors.red.shade100,
+              padding: const EdgeInsets.only(left: 15),
+              height: 35,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Text(
+                    "Mi perfil",
+                    style: TextStyle(
+                        fontSize: Get.width > 375 ? 14 : 12,
+                        fontWeight: FontWeight.w600,
+                        color: ColorsApp.titleDrawer),
                   ),
-                  const SizedBox(width: 10),
                   IconButton(
                     onPressed: () => Get.toNamed(Routes.PROFILE),
                     icon: Icon(
+                      size: 18,
                       Icons.edit,
-                      color: Get.theme.colorScheme.primary,
+                      color: Get.theme.colorScheme.onSurface,
                     ),
+                    // constraints: const BoxConstraints(
+                    //   minHeight: 10,
+                    //   minWidth: 10,
+                    // ),
                   )
                 ],
               ),
             ),
-            const SizedBox(height: 8),
-            MyTitleBarWidget(
-              title: 'Representados',
-              textColor: Get.theme.colorScheme.primary,
-              lineColor: ColorsApp.lineDrawer,
-              paddingbottom: 8,
-              actions: [
-                IconButton(
-                  onPressed: () => heightAnimatedContainer.value =
-                      !heightAnimatedContainer.value,
-                  icon: Icon(Icons.keyboard_arrow_down,
-                      size: 20, color: Get.theme.colorScheme.onPrimary),
-                ),
-              ],
+            // const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 15,
+              ),
+              child: reprentante(dashboardController.modules.nombresUsuario),
             ),
             const SizedBox(height: 8),
-            _animatedContainerRepresentatives(),
-            const SizedBox(height: 8),
-            // MyTitleBarWidget(
-            //   title: 'Opciones',
-            //   textColor: Get.theme.colorScheme.primary,
-            //   lineColor: ColorsApp.lineDrawer,
-            //   paddingbottom: 8,
-            // ),
-            ..._rowOptionModules(),
-            const SizedBox(height: 8),
-            // MyTitleBarWidget(
-            //   title: 'Más',
-            //   textColor: Get.theme.colorScheme.primary,
-            //   lineColor: ColorsApp.lineDrawer,
-            //   paddingbottom: 8,
-            // ),
             const Divider(
               color: ColorsApp.lineDrawer,
+              thickness: 0.4,
               height: 1,
-              thickness: 1,
             ),
-            const SizedBox(height: 8),
-            ..._rowOptionMore(),
-            const SizedBox(height: 8),
-            MyTitleBarWidget(
-              title: 'Elize C.L versión ${dashboardController.modules.version}',
-              textColor: Get.theme.colorScheme.primary,
-              lineColor: ColorsApp.lineDrawer,
-              paddingbottom: 8,
+
+            Expanded(
+              child: ListView(
+                children: <Widget>[
+                  const SizedBox(height: 8),
+                  // MyTitleBarWidget(
+                  //   title: 'Opciones',
+                  //   textColor: Get.theme.colorScheme.primary,
+                  //   lineColor: ColorsApp.lineDrawer,
+                  //   paddingbottom: 8,
+                  // ),
+                  ..._rowOptionModules(),
+                  const SizedBox(height: 8),
+                  // MyTitleBarWidget(
+                  //   title: 'Más',
+                  //   textColor: Get.theme.colorScheme.primary,
+                  //   lineColor: ColorsApp.lineDrawer,
+                  //   paddingbottom: 8,
+                  // ),
+                  const Divider(
+                    color: ColorsApp.lineDrawer,
+                    height: 1,
+                    thickness: 1,
+                  ),
+                  const SizedBox(height: 8),
+                  ..._rowOptionMore(),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+              child: Row(
+                children: [
+                  Text(
+                    'Elize C.L ',
+                    style: TextStyle(
+                      color: Get.theme.colorScheme.primary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.left,
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: ColorsApp.background,
+                    ),
+                    child: Text(
+                      'versión ${dashboardController.modules.version}',
+                      style: const TextStyle(
+                        color: ColorsApp.success,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      textAlign: TextAlign.left,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -134,13 +193,16 @@ class MyDrawer extends StatelessWidget {
               Get.back();
             },
             child: Container(
-                // sombra si esta seleccionado
-                // color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
-                //     ? Get.theme.colorScheme.primary.withOpacity(0.2)
-                //     : Colors.transparent,
+                margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                      ? ColorsApp.background
+                      : Colors.transparent,
+                ),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                margin: const EdgeInsets.symmetric(vertical: 3),
+                // margin: const EdgeInsets.symmetric(vertical: 3),
                 child: _itemRow(
                   isSelected:
                       dc.modules.modulos.indexOf(e) == dc.selectedIndex.value,
@@ -149,6 +211,7 @@ class MyDrawer extends StatelessWidget {
                 )),
           ))
       .toList();
+
   List<Widget> _rowOptionMore() => [
         GestureDetector(
           onTap: () => Get.toNamed(Routes.SUGGESTIONS_MAILBOX),
@@ -178,33 +241,90 @@ class MyDrawer extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () async {
-            await EasyLoading.show(
-              dismissOnTap: false,
-              status: 'Cerrando sesión ...',
-              maskType: EasyLoadingMaskType.black,
-            );
-            await Get.find<UserProvider>().logout(
-                idpersona: GlobalMemory.to.institution.idpersona,
-                token: dashboardController.modules.token,
-                idinstitucion: GlobalMemory.to.institution.idinstitucion,
-                serie: GlobalMemory.to.userIdDevice!);
-            await EasyLoading.dismiss();
-            GlobalMemory.to.logout();
-          },
-          child: _containerItem(
-            _itemRow(
-              icondata: Icons.logout,
-              text: 'Cerrar sesión',
-            ),
-          ),
-        ),
+            onTap: () async {
+              await EasyLoading.show(
+                dismissOnTap: false,
+                status: 'Cerrando sesión ...',
+                maskType: EasyLoadingMaskType.black,
+              );
+              await Get.find<UserProvider>().logout(
+                  idpersona: GlobalMemory.to.institution.idpersona,
+                  token: dashboardController.modules.token,
+                  idinstitucion: GlobalMemory.to.institution.idinstitucion,
+                  serie: GlobalMemory.to.userIdDevice!);
+              await EasyLoading.dismiss();
+              GlobalMemory.to.logout();
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 3),
+              child: Row(
+                children: const [
+                  Icon(Icons.logout, color: ColorsApp.red),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Cerrar sesión',
+                      style: TextStyle(
+                          color: ColorsApp.red, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+            )),
       ];
+
+  Container reprentante(String name) => Container(
+        padding: EdgeInsets.symmetric(
+            vertical: Get.width > 375 ? 5 : 5, horizontal: 10),
+        // margin: const EdgeInsets.symmetric(vertical: 3),
+        decoration: BoxDecoration(
+          color: ColorsApp.background,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Obx(
+              () => ConnectionSubscriptionController.to.status.value ==
+                      ConnecctionStatus.online
+                  ? Image.network(
+                      "$filesUrl/${GlobalMemory.to.representative.rutaFoto}",
+                      width: 30,
+                      height: 30,
+                      fit: BoxFit.contain,
+                    )
+                  : Image.asset(
+                      "assets/images/boy 1.png",
+                      width: 30,
+                      height: 30,
+                      fit: BoxFit.contain,
+                      // color: Get.theme.colorScheme.onSurface,
+                    ),
+            ),
+            const SizedBox(width: 5),
+            Expanded(
+              child: Text(
+                name,
+                // "alejandro maximiliano zambrano zambrano",
+                style: TextStyle(
+                  color: ColorsApp.titleDrawer,
+                  fontSize: Get.width > 375 ? 14 : 12,
+                  fontWeight: FontWeight.w700,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                // maxLines: 1,
+                softWrap: false,
+              ),
+            ),
+          ],
+        ),
+      );
 
   Container _containerItem(Widget child) => Container(
       // color: Colors.red,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      margin: const EdgeInsets.symmetric(vertical: 3),
+      margin: const EdgeInsets.symmetric(vertical: 3, horizontal: 15),
       child: child);
 
   Row _itemRow(
@@ -228,43 +348,40 @@ class MyDrawer extends StatelessWidget {
                   fontWeight: FontWeight.w700),
             ),
           ),
-          // const Icon(
-          //   Icons.arrow_forward_ios_sharp,
-          //   size: 16,
-          // )
         ],
       );
 
-  Widget _animatedContainerRepresentatives() {
-    return Obx(
-      () => AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeInOut,
-        height: heightAnimatedContainer.value ? 200 : 0,
-        // width: 100,
-        // color: Colors.red,
-        child: ListView.builder(
-            itemCount: dashboardController.representativesActives.length,
-            itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {
-                  dc.onTapCardChangeRepresentative(index);
-                },
-                child: CardRepresentateWidget(
-                  names: dashboardController
-                      .representativesActives[index].estudiante,
-                  course:
-                      dashboardController.representativesActives[index].curso,
-                  urlImage: dashboardController
-                      .representativesActives[index].rutaFoto,
-                  paralelo: dashboardController
-                      .representativesActives[index].paralelo,
-                  modality:
-                      "[${dashboardController.representativesActives[index].seccion}]",
-                ),
-              );
-            }),
-      ),
-    );
-  }
+  // Widget _animatedContainerRepresentatives() {
+  //   return Obx(
+  //     () => AnimatedContainer(
+  //       duration: const Duration(milliseconds: 200),
+  //       curve: Curves.easeInOut,
+  //       height: heightAnimatedContainer.value ? 200 : 0,
+  //       // width: 100,
+  //       // color: Colors.red,
+  //       child: ListView.builder(
+  //           itemCount: dashboardController.representativesActives.length,
+  //           itemBuilder: (context, index) {
+  //             return GestureDetector(
+  //               onTap: () {
+  //                 dc.onTapCardChangeRepresentative(index);
+  //               },
+  //               child: CardRepresentateWidget(
+  //                 names: dashboardController
+  //                     .representativesActives[index].estudiante,
+  //                 course:
+  //                     dashboardController.representativesActives[index].curso,
+  //                 urlImage: dashboardController
+  //                     .representativesActives[index].rutaFoto,
+  //                 paralelo: dashboardController
+  //                     .representativesActives[index].paralelo,
+  //                 modality:
+  //                     "[${dashboardController.representativesActives[index].seccion}]",
+  //                 isSelected: GlobalMemory.to.representativeSelected == index
+  //               ),
+  //             );
+  //           }),
+  //     ),
+  //   );
+  // }
 }

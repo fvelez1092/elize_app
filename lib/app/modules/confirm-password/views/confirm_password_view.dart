@@ -1,5 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -30,6 +32,19 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  Container(
+                      // color: Get.theme.colorScheme.secondary,
+                      height: 30,
+                      alignment: Alignment.centerLeft,
+                      child: IconButton(
+                          onPressed: () async {
+                            await GlobalMemory.to.logout();
+                          },
+                          icon: const Icon(
+                            Icons.arrow_back_ios,
+                            size: 20,
+                            color: ColorsApp.titleDrawer,
+                          ))),
                   const SizedBox(
                     height: 20,
                   ),
@@ -76,9 +91,9 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                       if (value!.isEmpty) {
                         return "Campo requerido";
                       }
-                      if (value.length < 6) {
-                        return "La contraseña debe tener al menos 6 caracteres";
-                      }
+                      // if (value.length < 3) {
+                      //   return "La contraseña debe tener al menos 3 caracteres";
+                      // }
                       return null;
                     },
                   ),
@@ -145,7 +160,7 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                       if (value!.isEmpty) {
                         return "Campo requerido";
                       }
-                      if (value.length < 6) {
+                      if (value.length < 3) {
                         return "La contraseña debe tener al menos 6 caracteres";
                       }
                       if (value != passwordController.text) {

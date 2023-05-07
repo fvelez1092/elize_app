@@ -16,9 +16,9 @@ class MyInfoWidget extends StatelessWidget {
       Center(
         child: CircleAvatar(
             backgroundColor: Colors.transparent,
-            radius: 45,
+            radius: Get.width > 375 ? 45 : 40,
             child: Obx(
-              () => ConnectionSubscriptionController.to.status ==
+              () => ConnectionSubscriptionController.to.status.value ==
                       ConnecctionStatus.online
                   ? Image.network(
                       "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",

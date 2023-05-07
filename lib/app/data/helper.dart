@@ -38,7 +38,7 @@ Future<ModulesResponse> fetchInitialData({
   if (showLoading) {
     await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Cargando ...',
+      status: 'Cargando',
       maskType: EasyLoadingMaskType.black,
     );
   }
@@ -57,6 +57,7 @@ Future<ModulesResponse> fetchInitialData({
   if (showLoading) {
     await EasyLoading.dismiss();
   }
+  
   GlobalMemory.to.saveModulesFromRepresentative(
       modules: respuesta, id: idpersonaEstudiante);
   return respuesta;

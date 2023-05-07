@@ -18,7 +18,7 @@
         </intent>
     </queries>
    <application
-        android:label="elize"
+        android:label="Elize"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

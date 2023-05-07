@@ -16,7 +16,6 @@ class DashboardController extends GetxController {
   late List<Representado> representativesActives;
   late Representado representativeSelected;
 // profile
- 
 
   @override
   void onInit() async {
@@ -68,6 +67,9 @@ class DashboardController extends GetxController {
 
         // var modules = GlobalMemory.to.haveModulesFromRepresentative(
         //     idPerosnaEstudiante: idRepresentative);
+        var index = GlobalMemory.to.representatives
+            .indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        GlobalMemory.to.representativeSelected = index;
         var modules = await fetchInitialData(
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
           idperiodo: representative.idperiodo,
@@ -94,6 +96,7 @@ class DashboardController extends GetxController {
   void onTapCardChangeRepresentative(int index) async {
     // GlobalMemory.to.representativeSelected = index;
     try {
+      GlobalMemory.to.representativeSelected = index;
       var modules = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: representativesActives[index].idperiodo,
@@ -111,8 +114,6 @@ class DashboardController extends GetxController {
       }
     }
   }
-
- 
 
   void logOut() {
     GlobalMemory.to.box.erase();

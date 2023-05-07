@@ -41,24 +41,17 @@ class MyAppBar extends StatelessWidget {
           ),
           // image fron network,
           Obx(
-            () => ConnectionSubscriptionController.to.status ==
-                    ConnecctionStatus.online
-                ? Image.network(
-                    "$filesUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
-                    width: 100,
-                    // height: 20,
-                    fit: BoxFit.contain,
-                    // cacheHeight: 20 ,
-                  )
-                : Image.asset(
-                    "assets/images/elizelogo.png",
-                    width: 100,
-                    // height: 50,
-                    fit: BoxFit.contain,
-                    // color: Get.theme.colorScheme.onSurface,
-                  ),
+            ()=> Expanded(
+              child: Text(
+                dashboardController.modules.modulos[dashboardController.selectedIndex.value].modulo,
+                style: Get.textTheme.titleMedium!.copyWith(
+                  color: Get.theme.colorScheme.onSurface,
+                  fontWeight: FontWeight.w700,
+                ),
+                maxLines: 2,
+              ),
+            ),
           ),
-          const Spacer(),
           IconButton(
             onPressed: () {
               modalBottomRepresentatives(context,

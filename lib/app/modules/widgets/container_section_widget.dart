@@ -13,7 +13,7 @@ class ContainerSectionWidget extends StatelessWidget {
       width: double.infinity,
       margin: margin,
       padding:
-          padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(15),

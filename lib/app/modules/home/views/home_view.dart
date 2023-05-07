@@ -4,7 +4,6 @@ import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/home/widgets/my_info_widget.dart';
 import 'package:elize/app/modules/home/widgets/activities_widget.dart';
 
@@ -25,15 +24,7 @@ class HomeView extends GetView<HomeController> {
             const SizedBox(
               height: 10,
             ),
-            Text(GlobalMemory.to.institution.institucion,
-                style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Get.theme.colorScheme.onPrimary),
-                textAlign: TextAlign.end),
-            const SizedBox(
-              height: 10,
-            ),
+           
             const MyInfoWidget(),
             const SizedBox(
               height: 20,

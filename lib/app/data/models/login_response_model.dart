@@ -46,6 +46,11 @@ class LoginResponse {
       List<Institution>.from(json.map((x) => Institution.fromJson(x)));
 }
 
+// institutions to json
+List institutionsToJson(List<Institution> data) =>
+    List<dynamic>.from(data.map((x) => x.toJson()));
+
+
 class Institution {
   Institution({
     required this.cedula,

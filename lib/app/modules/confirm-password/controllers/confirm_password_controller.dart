@@ -17,8 +17,12 @@ class ConfirmPasswordController extends GetxController {
       idinstitucion: GlobalMemory.to.institutions![0].idinstitucion,
     );
     if (response.ok) {
+      GlobalMemory.to.institutionSelected = 0;
+      GlobalMemory.to.updateRestablecer();
       Get.offAllNamed(Routes.splash);
       showModal("Bien", "Contraseña cambiada con exito");
+    }{
+      showSnackBar(response.observacion, type: TypeSnackBar.error);
     }
     isLoading(false);
   }

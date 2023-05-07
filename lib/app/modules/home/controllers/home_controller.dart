@@ -33,20 +33,6 @@ class HomeController extends GetxController {
   void onReady() async {
     super.onReady();
     onRefreshData();
-    // 2.delay(()async {
-    //   var notification = GlobalMemory.to.haveNotification();
-    // if (notification != null) {
-    //   // remove notification
-    //   gotoNotification(
-    //       c: Comunication.fromJson(notification.datos.toJson()),tab: notification.tab,idRepresentative: notification.datos.idpersonaEstudiante);
-    //   await GlobalMemory.to.removeNotification();
-    //   // if (notification.type == 'comunicacion') {
-    //   //   // Get.toNamed(Routes.COMUNICATIONS);
-    //   // } else if (notification.type == 'actividad') {
-    //   //   // Get.toNamed(Routes.ACTIVITIES);
-    //   // }
-    // }
-    // });
   }
 
   Future<void> onRefreshData() async {
@@ -56,8 +42,8 @@ class HomeController extends GetxController {
       refreshController.refreshCompleted();
       return;
     }
-    await fetchDontReadComunications();
     await fetchActivitiesPending();
+    await fetchDontReadComunications();
     refreshController.refreshCompleted();
   }
 

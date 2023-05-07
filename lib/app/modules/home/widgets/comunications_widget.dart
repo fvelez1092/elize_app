@@ -29,10 +29,13 @@ class ComunicationsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ContainerSectionWidget(children: [
+      if (!all)
       MyTitleBarWidget(
         title: title,
         // height: 30,
       ),
+
+      if (!all)
       const SizedBox(
         height: 10,
       ),

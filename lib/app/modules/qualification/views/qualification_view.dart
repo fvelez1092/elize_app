@@ -1,11 +1,9 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/qualification/widgets/graphic_widget.dart';
 import 'package:elize/app/modules/qualification/widgets/table_stiky_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/drop_down_button_widget.dart';
-import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -27,15 +25,7 @@ class QualificationView extends GetView<QualificationController> {
           const SizedBox(
             height: 10,
           ),
-          Text(GlobalMemory.to.institution.institucion,
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onPrimary),
-              textAlign: TextAlign.end),
-          const SizedBox(
-            height: 10,
-          ),
+         
           Obx(
             () => controller.isLoading.value && controller.partials.isEmpty
                 ? const Center(
@@ -51,13 +41,13 @@ class QualificationView extends GetView<QualificationController> {
   }
 
   List<Widget> widgets() => [
-        const MyTitleBarWidget(
-          title: "Calificaciones",
-          // height: 30,
-        ),
-        const SizedBox(
-          height: 15,
-        ),
+        // const MyTitleBarWidget(
+        //   title: "Calificaciones",
+        //   // height: 30,
+        // ),
+        // const SizedBox(
+        //   height: 15,
+        // ),
         const Text(
           "Seleccionar filtro:",
           style: TextStyle(

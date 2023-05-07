@@ -63,6 +63,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             children: [
               SearchWidget(
                   controller: controller.searchControllerR,
+                  isSearching: controller.isLoadingR,
                   onSearchChanged: controller.onSearchChangedR,
                   clearSearch: controller.clearSearchR)
             ],
@@ -84,6 +85,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           const SizedBox(height: 15),
           SearchWidget(
               controller: controller.searchController,
+              isSearching: controller.isLoading,
               onSearchChanged: controller.onSearchChanged,
               clearSearch: controller.clearSearch),
           const SizedBox(height: 15),

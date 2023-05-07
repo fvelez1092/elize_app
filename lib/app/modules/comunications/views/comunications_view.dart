@@ -22,19 +22,13 @@ class ComunicationsView extends GetView<ComunicationsController> {
           const SizedBox(
             height: 10,
           ),
-          Text(GlobalMemory.to.institution.institucion,
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onPrimary),
-              textAlign: TextAlign.end),
-          const SizedBox(
-            height: 10,
-          ),
+        
           SearchWidget(
-              controller: controller.searchController,
-              onSearchChanged: controller.onSearchChanged,
-              clearSearch: controller.clearSearch),
+            controller: controller.searchController,
+            isSearching: controller.isLoading,
+            onSearchChanged: controller.onSearchChanged,
+            clearSearch: controller.clearSearch,
+          ),
           const SizedBox(height: 10),
           ComunicationsWidget(
             title: "Comunicaciones",

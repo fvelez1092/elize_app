@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
@@ -81,6 +82,7 @@ modalBottomRepresentatives(context,
                           paralelo: representatives[index].paralelo,
                           modality: "[${representatives[index].seccion}]",
                           urlImage: representatives[index].rutaFoto,
+                          isSelected: GlobalMemory.to.representativeSelected == index
                         ),
                       );
                     }),

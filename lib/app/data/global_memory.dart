@@ -9,7 +9,6 @@ import 'package:elize/app/data/models/user_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 class GlobalMemory {
- 
   // final streamController = StreamController<bool>.broadcast();
   // Stream get stream => streamController.stream;
   User? user;
@@ -57,7 +56,7 @@ class GlobalMemory {
   // save notification
   Future<void> saveNotification(NotificationResponseModel notification) async {
     dataNotification = notification;
-    var json  = notification.toJson();
+    var json = notification.toJson();
     await box.write("notification", json);
   }
 
@@ -83,6 +82,11 @@ class GlobalMemory {
   Future<void> saveInstitutions(LoginResponse loginResponse) async {
     institutions = loginResponse.instituciones;
     await box.write("instituciones", loginResponse.institutionsToJson());
+  }
+
+  void updateRestablecer() async {
+    institution.recuperacion = false;
+    await box.write("instituciones", institutionsToJson(institutions!));
   }
 
   // save institution selected
@@ -114,8 +118,6 @@ class GlobalMemory {
     }
     return null;
   }
-
-
 
   // have institutions
   bool haveInstitutions() {

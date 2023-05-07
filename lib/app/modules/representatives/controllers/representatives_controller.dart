@@ -31,6 +31,9 @@ class RepresentativesController extends GetxController {
         plataforma: "MÓVIL",
         serie: GlobalMemory.to.userIdDevice!,
       );
+      if (modules.recuperacion) {
+        return Get.offAndToNamed(Routes.confirmPassword);
+      }
       // var representatives = modules.representados; no tiene
       // update the list of representatives
       // GlobalMemory.to.accessType.representatives = representatives;

@@ -33,7 +33,7 @@ class ProfileView extends GetView<ProfileController> {
                         radius: 26,
                         child: Obx(
                           // ignore: unrelated_type_equality_checks
-                          () => ConnectionSubscriptionController.to.status ==
+                          () => ConnectionSubscriptionController.to.status.value ==
                                   ConnecctionStatus.online
                               ? Image.network(
                                   "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",

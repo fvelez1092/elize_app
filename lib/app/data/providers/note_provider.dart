@@ -25,10 +25,11 @@ class NoteProvider extends GetConnect {
       required int idmatricula,
       required String idparcial,
       required int idmodalidadDetalle,
+      required bool evaluacion,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula&idparcial=$idparcial&idmodalidad_detalle=$idmodalidadDetalle',
+      '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula&idparcial=$idparcial&idmodalidad_detalle=$idmodalidadDetalle, evaluacion=$evaluacion',
 
       headers: {
         "x-access-token": token,

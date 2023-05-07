@@ -23,6 +23,7 @@ class TableStikyWidget extends StatelessWidget {
         if (key != "Asignatura") {
           rowData.add(value.toString());
         }
+        
       });
       dataReady.add(rowData);
     }
@@ -37,7 +38,9 @@ class TableStikyWidget extends StatelessWidget {
           fontSize: 14,
         ),
       ),
-      contentCellBuilder: (i, j) => HtmlWidget(dataReady[j][i]),
+      contentCellBuilder: (i, j) => HtmlWidget(
+        dataReady[j][i],
+      ),
       legendCell: Text(mydata.cabecera[0]),
       cellAlignments: const CellAlignments.fixed(
         contentCellAlignment: Alignment.center,

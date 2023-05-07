@@ -57,51 +57,53 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
             width: double.infinity,
             // color: Get.theme.colorScheme.secondary,
             padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Image.asset(
-                  'assets/images/elizelogo.png',
-                  // height: 250,
-                  width: 250,
-                  // color: Colors.red,
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Text(
-                    'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
-                    style: TextStyle(
-                      fontSize: 14,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/elizelogo.png',
+                    // height: 250,
+                    width: 250,
+                    // color: Colors.red,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Text(
+                      'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
+                      style: TextStyle(
+                        fontSize: 14,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
                   ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                InputWidget(
-                  hintText: "Cédula",
-                  controller: cedulaController,
-                  prefixicon: Icon(
-                    // person in circle,
-                    Icons.person,
-                    color: Get.theme.colorScheme.primary,
+                  const SizedBox(
+                    height: 20,
                   ),
-                  typeKeyboard: TextInputType.number,
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                MyButtonWidget(
-                    onPressed: () {
-                      controller.resetPassword(cedulaController.text);
-                    },
-                    text: "Recuperar contraseña",
-                    isLoading: controller.isLoading)
-              ],
+                  InputWidget(
+                    hintText: "Cédula",
+                    controller: cedulaController,
+                    prefixicon: Icon(
+                      // person in circle,
+                      Icons.person,
+                      color: Get.theme.colorScheme.primary,
+                    ),
+                    typeKeyboard: TextInputType.number,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  MyButtonWidget(
+                      onPressed: () {
+                        controller.resetPassword(cedulaController.text);
+                      },
+                      text: "Recuperar contraseña",
+                      isLoading: controller.isLoading)
+                ],
+              ),
             ),
           )),
     );

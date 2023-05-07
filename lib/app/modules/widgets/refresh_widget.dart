@@ -27,7 +27,7 @@ class RefreshWidget extends StatelessWidget {
       footer: const ClassicFooter(
         loadStyle: LoadStyle.ShowWhenLoading,
         noDataText: "No hay más datos",
-        loadingText: "Cargando...",
+        loadingText: "Cargando",
         idleIcon: Icon(Icons.arrow_upward),
         idleText: "Desliza para cargar más",
         failedText: "Error al cargar",

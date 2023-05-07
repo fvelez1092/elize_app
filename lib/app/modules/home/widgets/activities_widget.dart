@@ -24,20 +24,7 @@ class ActivitiesWidget extends StatelessWidget {
   final bool? more5Activities;
   final bool isLoading;
   final List<Event>? events;
-  final List<Color> colors = [
-    Colors.green,
-    Colors.blue,
-    Colors.yellow,
-    Colors.purple,
-    Colors.orange,
-    Colors.pink,
-    Colors.teal,
-    Colors.cyan,
-    Colors.lime,
-    Colors.indigo,
-    Colors.brown,
-    Colors.grey,
-  ];
+
   final Random random = Random();
 
   @override
@@ -90,9 +77,11 @@ class ActivitiesWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        activitiesCount(activities != null
-            ? activities!.length.toString()
-            : events!.length.toString()),
+        if (activities != null && activities!.isNotEmpty ||
+            events != null && events!.isNotEmpty)
+          activitiesCount(activities != null
+              ? activities!.length.toString()
+              : events!.length.toString()),
         const SizedBox(
           height: 10,
         ),
@@ -132,7 +121,9 @@ class ActivitiesWidget extends StatelessWidget {
           const Center(
             child: Text("No hay eventos para hoy"),
           ),
+
         ...listActivities(activities != null, activities: activitisView),
+        // ...listActivities(activities != null, activities: activitisView),
         if (activities != null && activities!.length > 5)
           GestureDetector(
             onTap: () {
@@ -191,7 +182,15 @@ class ActivitiesWidget extends StatelessWidget {
                                   // color: Colors.red,
                                   decoration: BoxDecoration(
                                     color:
-                                        colors[random.nextInt(colors.length)],
+                                        // color form string #4576a1,
+                                        Color(int.parse(
+                                              activity.detalle.color.substring(
+                                                1,
+                                                7,
+                                              ),
+                                              radix: 16,
+                                            ) +
+                                            0xFF000000),
                                     borderRadius: BorderRadius.circular(500),
                                   ),
                                 ),
@@ -266,7 +265,16 @@ class ActivitiesWidget extends StatelessWidget {
                                     height: 16,
                                     // color: Colors.red,
                                     decoration: BoxDecoration(
-                                      color: Get.theme.colorScheme.primary,
+                                      color: Color(
+                                        int.parse(
+                                              event.color.substring(
+                                                1,
+                                                7,
+                                              ),
+                                              radix: 16,
+                                            ) +
+                                            0xFF000000,
+                                      ),
                                       borderRadius: BorderRadius.circular(500),
                                     ),
                                   ),

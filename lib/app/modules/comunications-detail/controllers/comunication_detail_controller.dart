@@ -54,7 +54,7 @@ class ComunicationDetailController extends GetxController {
       // isloading.value = true;
       await EasyLoading.show(
         dismissOnTap: false,
-        status: 'Cargando...',
+        status: 'Cargando',
         maskType: EasyLoadingMaskType.black,
       );
       var detail = await cp.getDetalle(

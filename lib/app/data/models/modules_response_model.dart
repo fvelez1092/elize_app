@@ -329,7 +329,7 @@ class Logo {
 
     String nombre;
     String nuevoNombre;
-    String thumbnail;
+    String? thumbnail;
     String path;
 
     factory Logo.fromJson(Map<String, dynamic> json) => Logo(
