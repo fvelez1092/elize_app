@@ -25,7 +25,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
   OneSignal.shared
       .setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
-    var haveinstitutions = GlobalMemory.to.haveInstitutions();
+    GlobalMemory.to.haveInstitutions();
     int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
     if (intitutionSelected == null) {
       Get.offAllNamed(Routes.splash);
@@ -63,7 +63,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
             dashboardController.representativeSelected.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
           var cc = Get.find<ComunicationsController>();
-          if (notification.tab == Tab.COMUNICACION) {
+          if (notification.tab == Tab.comunicacion) {
             Comunication nueva = Comunication(
                 id: notification.datos.id,
                 asunto: notification.datos.asunto,
@@ -82,7 +82,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
         }
       }
     } catch (e) {
-      print(e);
+      // print(e);
     }
   });
 

@@ -4,7 +4,6 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
 import 'package:elize/app/modules/acces-tipes/views/acces_tipes_view.dart';
@@ -165,29 +164,29 @@ class AppPages {
       binding: CollectingBinding(),
     ),
     GetPage(
-      name: _Paths.ACTIVITY_HISTORY,
+      name: _Paths.activityHistory,
       page: () => ActivityHistoryView(),
       arguments: Activitie,
       binding: ActivityHistoryBinding(),
     ),
     GetPage(
-      name: _Paths.PROFILE,
-      page: () => ProfileView(),
+      name: _Paths.profile,
+      page: () => const ProfileView(),
       binding: ProfileBinding(),
     ),
     GetPage(
-      name: _Paths.SUGGESTIONS_MAILBOX,
+      name: _Paths.suggestionsMailbox,
       page: () => SuggestionsMailboxView(),
       binding: SuggestionsMailboxBinding(),
     ),
     GetPage(
-      name: _Paths.TERMS_CONDITIONS,
-      page: () => TermsConditionsView(),
+      name: _Paths.termsConditions,
+      page: () => const TermsConditionsView(),
       binding: TermsConditionsBinding(),
     ),
     GetPage(
-      name: _Paths.CHANGE_REGISTERS,
-      page: () => ChangeRegistersView(),
+      name: _Paths.changeResgiters,
+      page: () => const ChangeRegistersView(),
       binding: ChangeRegistersBinding(),
     ),
   ];

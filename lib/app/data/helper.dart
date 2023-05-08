@@ -4,7 +4,7 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-const String apiUrl = 'https://test.api.elize.com.ec';
+const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.103:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 

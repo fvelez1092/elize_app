@@ -4,7 +4,6 @@
 
 import 'dart:convert';
 
-import 'package:elize/app/data/models/activitie_response_model.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));

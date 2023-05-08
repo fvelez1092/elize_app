@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/home/widgets/comunications_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';

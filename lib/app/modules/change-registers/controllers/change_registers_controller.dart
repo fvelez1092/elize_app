@@ -1,8 +1,6 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/version_response_model.dart';
 import 'package:elize/app/data/providers/version_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 

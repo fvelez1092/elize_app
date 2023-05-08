@@ -157,19 +157,19 @@ class ActivitiesWidget extends StatelessWidget {
       isActivities
           ? activities!
               .map(
-                (activity) => Container(
-                  // color: Colors.transparent,
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: Column(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          // print("Actividad");
-                          if (isLoading) return;
-                          Get.toNamed(Routes.classActivityDetail,
-                              arguments: activity);
-                        },
-                        child: Row(
+                (activity) => GestureDetector(
+                  onTap: () {
+                    // print("Actividad");
+                    if (isLoading) return;
+                    Get.toNamed(Routes.classActivityDetail,
+                        arguments: activity);
+                  },
+                  child: Container(
+                    color: Colors.transparent,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      children: [
+                        Row(
                           children: [
                             SizedBox(
                               width: 40,
@@ -231,27 +231,27 @@ class ActivitiesWidget extends StatelessWidget {
                             )
                           ],
                         ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                    ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               )
               .toList()
           : events!
               .map(
-                (event) => Container(
-                  // color: Colors.transparent,
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: Column(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          showModalEvent(event);
-                        },
-                        child: Container(
+                (event) => GestureDetector(
+                  onTap: () {
+                    showModalEvent(event);
+                  },
+                  child: Container(
+                    color: Colors.transparent,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      children: [
+                        Container(
                           color: Colors.transparent,
                           child: Row(
                             children: [
@@ -315,11 +315,11 @@ class ActivitiesWidget extends StatelessWidget {
                             ],
                           ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                    ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               )

@@ -53,7 +53,11 @@ class AddFilesController extends GetxController {
     FilePickerResult? result;
     try {
       result = await FilePicker.platform.pickFiles(allowMultiple: true);
-    } catch (e) {}
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
 
     if (result != null) {
       var listFiles = result.paths.map((path) => File(path!)).toList();

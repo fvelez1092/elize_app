@@ -8,12 +8,11 @@ class ActivitieProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
-        try {
-      return ActivitieResponse.fromJson(map);
-          
-        } catch (e) {
-          print(e);
-        }
+      try {
+        return ActivitieResponse.fromJson(map);
+      } catch (e) {
+        // print(e);
+      }
       // }
 
       // return User.fromJson(map);

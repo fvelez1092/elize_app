@@ -10,6 +10,8 @@ import 'package:get/get.dart';
 import '../controllers/terms_conditions_controller.dart';
 
 class TermsConditionsView extends GetView<TermsConditionsController> {
+  const TermsConditionsView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -24,12 +26,12 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
             children: [
               ContainerSectionWidget(
                 children: [
-                  Container(
+                  SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 75,
                     // color: Colors.red,
                     child: Image.asset(
-                      'assets/images/elizelogo.png',
+                      'assets/images/elize_logo.png',
                       // fit: BoxFit.contain,
                       // width: 100,
                       // height: 100,

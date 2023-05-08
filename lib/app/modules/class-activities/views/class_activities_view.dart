@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 // import intl
-import 'package:intl/intl.dart';
+// import 'package:intl/intl.dart';
 
 import '../controllers/class_activities_controller.dart';
 

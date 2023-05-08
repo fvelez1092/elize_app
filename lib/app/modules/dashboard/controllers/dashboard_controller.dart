@@ -58,10 +58,9 @@ class DashboardController extends GetxController {
       required int idRepresentative}) async {
     //  showModal("title", "message");
 
-    if (tab == Tab.COMUNICACION) {
+    if (tab == Tab.comunicacion) {
       int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
-      if (idRepresentative == null ||
-          idRepresentative != idRepresentativeActual) {
+      if (idRepresentative != idRepresentativeActual) {
         var representative = GlobalMemory.to.representatives.firstWhere(
             (element) => element.idpersonaEstudiante == idRepresentative);
 

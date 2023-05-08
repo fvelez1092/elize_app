@@ -61,16 +61,16 @@ class LoginView extends GetView<LoginController> {
                           // ],
                         ),
                         padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.08, vertical: height * 0.03),
+                            horizontal: width * 0.12, ),
                         child: Image.asset(
-                          'assets/images/elizelogo.png',
+                          'assets/images/elize_logo.png',
                           // fit: BoxFit.contain,
                           width: 100,
-                          // height: 100,
-                          // color: Colors.red,
+                          height: 100,
+                          // color: Colors.white,
                         )
                         // SvgPicture.asset(
-                        //   'assets/svg/elizelogo.svg',
+                        //   'assets/svg/elize_logo.svg',
                         //   fit: BoxFit.contain,
                         // ),
 

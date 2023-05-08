@@ -12,6 +12,7 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:intl/intl.dart';
 // import 'package:flutter_html/flutter_html.dart';
 
 import '../controllers/comunication_detail_controller.dart';
@@ -81,7 +82,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   ),
 
                   Text(
-                    "${mapDays[controller.comunication.comunicado2?.weekday ?? controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.comunicado2?.day ?? controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.comunicado2?.month ?? controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.comunicado2?.year ?? controller.comunication.fechaComunicacion!.year}, ${controller.comunication.comunicado2?.hour ?? controller.comunication.fechaComunicacion!.hour}:${controller.comunication.comunicado2?.minute ?? controller.comunication.fechaComunicacion!.minute}:${controller.comunication.comunicado2?.second ?? controller.comunication.fechaComunicacion!.second}",
+                    "${mapDays[controller.comunication.comunicado2?.weekday ?? controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.comunicado2?.day ?? controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.comunicado2?.month ?? controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.comunicado2?.year ?? controller.comunication.fechaComunicacion!.year}, ${DateFormat("hh:mm a").format(controller.comunication.comunicado2 ?? controller.comunication.fechaComunicacion!)}",
                     style: const TextStyle(
                         fontSize: 13,
                         // letterSpacing: 1,

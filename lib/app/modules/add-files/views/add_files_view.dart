@@ -21,7 +21,7 @@ class AddFilesView extends GetView<AddFilesController> {
         body: Column(
           children: [
             AppBarWidget(
-                text: "Actualicacion de archivos",
+                text: "Actualicación de archivos",
                 onPressedBack: () => Get.back()),
             const SizedBox(height: 15),
             Expanded(

@@ -10,6 +10,8 @@ import '../controllers/suggestions_mailbox_controller.dart';
 
 class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
   final textcontroller = TextEditingController();
+
+  SuggestionsMailboxView({super.key});
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -24,12 +26,12 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
             children: [
               ContainerSectionWidget(
                 children: [
-                  Container(
+                  SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 75,
                     // color: Colors.red,
                     child: Image.asset(
-                      'assets/images/elizelogo.png',
+                      'assets/images/elize_logo.png',
                       // fit: BoxFit.contain,
                       // width: 100,
                       // height: 100,
@@ -61,7 +63,7 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                       maxLines: 5,
                       decoration: const InputDecoration(
                           border: InputBorder.none,
-                          contentPadding: const EdgeInsets.all(10)),
+                          contentPadding: EdgeInsets.all(10)),
                     ),
                   ),
                   const SizedBox(height: 15),

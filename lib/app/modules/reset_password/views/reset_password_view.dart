@@ -62,7 +62,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Image.asset(
-                    'assets/images/elizelogo.png',
+                    'assets/images/elize_logo.png',
                     // height: 250,
                     width: 250,
                     // color: Colors.red,

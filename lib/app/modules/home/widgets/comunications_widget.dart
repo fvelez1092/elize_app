@@ -177,7 +177,7 @@ class ComunicationsWidget extends StatelessWidget {
                 // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
                 item.comunicado.split(",")[0],
                 style: TextStyle(
-                  color: Color(0xff969696),
+                  color: const Color(0xff969696),
                   fontSize: Get.size.width > 360 ? 16 : 14,
                   fontWeight: FontWeight.w700,
                 ),

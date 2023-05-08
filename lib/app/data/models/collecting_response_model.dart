@@ -270,29 +270,29 @@ class ProductosCliente {
       };
 }
 
-enum Caso { CLIENTES }
+enum Caso { clientes }
 
-final casoValues = EnumValues({"clientes": Caso.CLIENTES});
+final casoValues = EnumValues({"clientes": Caso.clientes});
 
-enum Estado { PENDIENTE_POR_APROBAR, PENDIENTE }
+enum Estado { pendientePorAprobar, pendiente }
 
 final estadoValues = EnumValues({
-  "PENDIENTE": Estado.PENDIENTE,
-  "PENDIENTE POR APROBAR": Estado.PENDIENTE_POR_APROBAR
+  "PENDIENTE": Estado.pendiente,
+  "PENDIENTE POR APROBAR": Estado.pendientePorAprobar
 });
 
-enum NombreImpuesto { IMPUESTO_IVA_0 }
+enum NombreImpuesto { impuestoIva }
 
 final nombreImpuestoValues =
-    EnumValues({"Impuesto Iva 0%": NombreImpuesto.IMPUESTO_IVA_0});
+    EnumValues({"Impuesto Iva 0%": NombreImpuesto.impuestoIva});
 
-enum TipoAccion { REGISTRAR }
+enum TipoAccion { registrar }
 
-final tipoAccionValues = EnumValues({"registrar": TipoAccion.REGISTRAR});
+final tipoAccionValues = EnumValues({"registrar": TipoAccion.registrar});
 
-enum TipoProducto { SERVICIO }
+enum TipoProducto { servicio }
 
-final tipoProductoValues = EnumValues({"SERVICIO": TipoProducto.SERVICIO});
+final tipoProductoValues = EnumValues({"SERVICIO": TipoProducto.servicio});
 
 class TotalPago {
   TotalPago({

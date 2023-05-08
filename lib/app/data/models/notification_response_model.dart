@@ -100,11 +100,11 @@ class Datos {
       };
 }
 
-enum Tab { COLECTURIA, COMUNICACION, ACTIVIDAD, CALENDARIO }
+enum Tab { colecturia, comunicacion, actividad, calendario }
 
 final tapValues = EnumValues({
-  "ver_comunicacion": Tab.COMUNICACION,
-  "ver_colecturia": Tab.COLECTURIA,
-  "ver_actividad": Tab.ACTIVIDAD,
-  "ver_calendario": Tab.CALENDARIO
+  "ver_comunicacion": Tab.comunicacion,
+  "ver_colecturia": Tab.colecturia,
+  "ver_actividad": Tab.actividad,
+  "ver_calendario": Tab.calendario
 });

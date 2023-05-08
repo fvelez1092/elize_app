@@ -23,11 +23,11 @@ abstract class Routes {
   static const qualification = _Paths.qualification;
   static const calendar = _Paths.calendar;
   static const collecting = _Paths.collecting;
-  static const ACTIVITY_HISTORY = _Paths.ACTIVITY_HISTORY;
-  static const PROFILE = _Paths.PROFILE;
-  static const SUGGESTIONS_MAILBOX = _Paths.SUGGESTIONS_MAILBOX;
-  static const TERMS_CONDITIONS = _Paths.TERMS_CONDITIONS;
-  static const CHANGE_REGISTERS = _Paths.CHANGE_REGISTERS;
+  static const activityHistory = _Paths.activityHistory;
+  static const profile = _Paths.profile;
+  static const suggestionMailbox = _Paths.suggestionsMailbox;
+  static const termsConditions = _Paths.termsConditions;
+  static const changeRegisters = _Paths.changeResgiters;
 }
 
 abstract class _Paths {
@@ -50,9 +50,9 @@ abstract class _Paths {
   static const qualification = '/qualification';
   static const calendar = '/calendar';
   static const collecting = '/collecting';
-  static const ACTIVITY_HISTORY = '/activity-history';
-  static const PROFILE = '/profile';
-  static const SUGGESTIONS_MAILBOX = '/suggestions-mailbox';
-  static const TERMS_CONDITIONS = '/terms-conditions';
-  static const CHANGE_REGISTERS = '/change-registers';
+  static const activityHistory = '/activity-history';
+  static const profile = '/profile';
+  static const suggestionsMailbox = '/suggestions-mailbox';
+  static const termsConditions = '/terms-conditions';
+  static const changeResgiters = '/change-registers';
 }

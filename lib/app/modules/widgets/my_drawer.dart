@@ -4,12 +4,9 @@ import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -51,7 +48,7 @@ class MyDrawer extends StatelessWidget {
                         // cacheHeight: 20 ,
                       )
                     : Image.asset(
-                        "assets/images/elizelogo.png",
+                        "assets/images/elize_logo.png",
                         // width: double.infinity,
                         // height: 50,
                         fit: BoxFit.contain,
@@ -68,9 +65,7 @@ class MyDrawer extends StatelessWidget {
                 textAlign: TextAlign.center),
             const SizedBox(height: 10),
             const Divider(
-              color: ColorsApp.lineDrawer,
-              thickness: 0.4,
-              height: 1,
+             
             ),
 
             // const SizedBox(height: 8),
@@ -90,7 +85,7 @@ class MyDrawer extends StatelessWidget {
                         color: ColorsApp.titleDrawer),
                   ),
                   IconButton(
-                    onPressed: () => Get.toNamed(Routes.PROFILE),
+                    onPressed: () => Get.toNamed(Routes.profile),
                     icon: Icon(
                       size: 18,
                       Icons.edit,
@@ -113,9 +108,6 @@ class MyDrawer extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Divider(
-              color: ColorsApp.lineDrawer,
-              thickness: 0.4,
-              height: 1,
             ),
 
             Expanded(
@@ -137,9 +129,7 @@ class MyDrawer extends StatelessWidget {
                   //   paddingbottom: 8,
                   // ),
                   const Divider(
-                    color: ColorsApp.lineDrawer,
-                    height: 1,
-                    thickness: 1,
+                  
                   ),
                   const SizedBox(height: 8),
                   ..._rowOptionMore(),
@@ -214,7 +204,7 @@ class MyDrawer extends StatelessWidget {
 
   List<Widget> _rowOptionMore() => [
         GestureDetector(
-          onTap: () => Get.toNamed(Routes.SUGGESTIONS_MAILBOX),
+          onTap: () => Get.toNamed(Routes.suggestionMailbox),
           child: _containerItem(
             _itemRow(
               icondata: Icons.inbox,
@@ -223,7 +213,7 @@ class MyDrawer extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () => Get.toNamed(Routes.TERMS_CONDITIONS),
+          onTap: () => Get.toNamed(Routes.termsConditions),
           child: _containerItem(
             _itemRow(
               icondata: Icons.info,
@@ -232,7 +222,7 @@ class MyDrawer extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () => Get.toNamed(Routes.CHANGE_REGISTERS),
+          onTap: () => Get.toNamed(Routes.changeRegisters),
           child: _containerItem(
             _itemRow(
               icondata: Icons.code,
@@ -240,6 +230,7 @@ class MyDrawer extends StatelessWidget {
             ),
           ),
         ),
+        const Divider(),
         GestureDetector(
             onTap: () async {
               await EasyLoading.show(

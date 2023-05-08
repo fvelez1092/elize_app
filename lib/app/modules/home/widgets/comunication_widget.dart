@@ -119,7 +119,7 @@ class ComunicationWidget extends StatelessWidget {
     return Text(
       // month to string
       // "${mapMonths[date.month]!.toUpperCase()} ${date.year}",
-      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('hh:mm').format(date)}",
+      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('hh:mm a').format(date)}",
       style: const TextStyle(
         color: Color(0xff4A4A4A),
         fontSize: 11,

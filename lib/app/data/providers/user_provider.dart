@@ -35,7 +35,7 @@ class UserProvider extends GetConnect {
     required String serie,
     required String token,
   }) async {
-    var response = await post('/salir', {
+    await post('/salir', {
       'idinstitucion': idinstitucion,
       'idpersona': idpersona,
       'serie': serie,
@@ -98,7 +98,7 @@ class UserProvider extends GetConnect {
         "x-access-token": token,
       },
     );
-    print(response);
+    // print(response);
     return response.body;
   }
 

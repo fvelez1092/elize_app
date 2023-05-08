@@ -53,7 +53,7 @@ class CardFormWidget extends StatelessWidget {
               border: true,
               hintText: "Cédula",
               prefixicon: Icon(
-                Icons.person_4_rounded,
+                Icons.person,
                 color: Get.theme.colorScheme.onPrimary,
               ),
               valiator: (value) {
@@ -99,7 +99,7 @@ class CardFormWidget extends StatelessWidget {
                           : const Icon(Icons.visibility),
                     ),
                   ),
-                  // contentPadding: const EdgeInsets.all(18),
+                  contentPadding: const EdgeInsets.all(18),
                 ),
               ),
             ),

@@ -314,7 +314,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
               const Text("Mis Respuestas", style: style),
               const SizedBox(width: 4),
               GestureDetector(
-                onTap: () => Get.toNamed(Routes.ACTIVITY_HISTORY,
+                onTap: () => Get.toNamed(Routes.activityHistory,
                     arguments: controller.activitie),
                 child: shadeContainer("Ver historial"),
               ),

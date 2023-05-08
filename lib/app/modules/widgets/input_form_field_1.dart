@@ -105,7 +105,7 @@ class InputWidget extends StatelessWidget {
                       icon: suffixicon!,
                     )
                   : null,
-          
+          contentPadding: const EdgeInsets.all(18),
         ),
       );
 }

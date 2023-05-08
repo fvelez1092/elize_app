@@ -10,6 +10,8 @@ import 'package:get/get.dart';
 import '../controllers/change_registers_controller.dart';
 
 class ChangeRegistersView extends GetView<ChangeRegistersController> {
+  const ChangeRegistersView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -26,10 +28,10 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
                 children: [
                   SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 75,
                     // color: Colors.red,
                     child: Image.asset(
-                      'assets/images/elizelogo.png',
+                      'assets/images/elize_logo.png',
                       // fit: BoxFit.contain,
                       // width: 100,
                       // height: 100,

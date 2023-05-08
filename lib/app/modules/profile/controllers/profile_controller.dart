@@ -40,11 +40,6 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
   Future<void> getProfile() async {
     isloading.value = true;
     await EasyLoading.show(
