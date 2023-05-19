@@ -4,7 +4,7 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'https://test.api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.103:3001';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
@@ -64,28 +64,8 @@ Future<ModulesResponse> fetchInitialData({
   // update();
 }
 
-// void gotoNotification({
-//   required NotificationResponseModel dataNotification,
-// }) {
-//   switch (dataNotification.tab) {
-//     case Tab.COMUNICACION:
-//       Get.toNamed(Routes.comunicationDetail,
-//           arguments: Comunication(
-//             id: dataNotification.datos.id,
-//             asunto: dataNotification.datos.asunto,
-//             tipoComunicacion: dataNotification.datos.tipoComunicacion,
-//             comunicado: dataNotification.datos.comunicado,
-//             fechaComunicacion: dataNotification.datos.fechaComunicacion,
-//             comunicado2: null,
-//             prioridadComunicacion: dataNotification.datos.prioridadComunicacion,
-//             visto: true,
-//           ));
-//       break;
 
-//     default:
-//   }
-// }
-enum time {
+enum MyTime {
   months,
   weeks,
   days,
@@ -94,13 +74,13 @@ enum time {
   seconds,
 }
 
-const Map<time, String> timeValues = {
-  time.months: 'meses',
-  time.weeks: 'semanas',
-  time.days: 'días',
-  time.hours: 'horas',
-  time.minuts: 'minutos',
-  time.seconds: 'segundos',
+const Map<MyTime, String> timeValues = {
+  MyTime.months: 'meses',
+  MyTime.weeks: 'semanas',
+  MyTime.days: 'días',
+  MyTime.hours: 'horas',
+  MyTime.minuts: 'minutos',
+  MyTime.seconds: 'segundos',
 };
 
 Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
@@ -109,7 +89,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": (fechaEntrega.difference(fechaActual).inDays / 30).round(),
-      "type": time.months
+      "type": MyTime.months
     };
   }
   // en semanas
@@ -117,32 +97,32 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": (fechaEntrega.difference(fechaActual).inDays / 7).round(),
-      "type": time.weeks
+      "type": MyTime.weeks
     };
   }
   if (fechaEntrega.difference(fechaActual).inDays > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inDays,
-      "type": time.days
+      "type": MyTime.days
     };
   } else if (fechaEntrega.difference(fechaActual).inHours > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inHours,
-      "type": time.hours
+      "type": MyTime.hours
     };
   } else if (fechaEntrega.difference(fechaActual).inMinutes > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inMinutes,
-      "type": time.minuts
+      "type": MyTime.minuts
     };
   } else if (fechaEntrega.difference(fechaActual).inSeconds > 0) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "time": fechaEntrega.difference(fechaActual).inSeconds,
-      "type": time.seconds
+      "type": MyTime.seconds
     };
   } else {
     // meses
@@ -150,7 +130,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": (fechaActual.difference(fechaEntrega).inDays / 30).round(),
-        "type": time.months
+        "type": MyTime.months
       };
     }
     if (fechaActual.difference(fechaEntrega).inDays >= 7) {
@@ -158,37 +138,37 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
         "strTime": "finalizó hace",
         // semanas redondeada a este numero
         "time": (fechaActual.difference(fechaEntrega).inDays / 7).round(),
-        "type": time.weeks
+        "type": MyTime.weeks
       };
     } else if (fechaActual.difference(fechaEntrega).inDays > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inDays,
-        "type": time.days
+        "type": MyTime.days
       };
     } else if (fechaActual.difference(fechaEntrega).inHours > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inHours,
-        "type": time.hours
+        "type": MyTime.hours
       };
     } else if (fechaActual.difference(fechaEntrega).inMinutes > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inMinutes,
-        "type": time.minuts
+        "type": MyTime.minuts
       };
     } else if (fechaActual.difference(fechaEntrega).inSeconds > 0) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": fechaActual.difference(fechaEntrega).inSeconds,
-        "type": time.seconds
+        "type": MyTime.seconds
       };
     } else {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "time": 0,
-        "type": time.seconds
+        "type": MyTime.seconds
       };
     }
   }

@@ -257,7 +257,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 style: style),
             const SizedBox(height: 2),
             Text(
-                "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == time.months ? 2 : 1 : 0))}",
+                "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
