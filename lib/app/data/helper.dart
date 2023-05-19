@@ -4,8 +4,8 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-const String apiUrl = 'https://test.api.elize.com.ec';
-// const String apiUrl = 'http://192.168.0.103:3001';
+// const String apiUrl = 'https://test.api.elize.com.ec';
+const String apiUrl = 'http://192.168.0.108:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -22,6 +22,16 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/colecturia/mostrar-productos';
 
 const int timeout = 30;
+
+String valorParseado(double number) {
+  // split the number into two parts
+  final intPart = number.toInt();
+  final doublePart = number - intPart;
+  if (doublePart == 0.0) {
+    return intPart.toString();
+  }
+  return number.toString();
+}
 
 Future<ModulesResponse> fetchInitialData({
   required int idinstitucion,

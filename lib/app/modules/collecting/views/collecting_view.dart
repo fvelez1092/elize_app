@@ -1,8 +1,11 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/collecting/widgets/card_pay_widget.dart';
 import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -11,83 +14,130 @@ import 'package:get/get.dart';
 import '../controllers/collecting_controller.dart';
 
 class CollectingView extends GetView<CollectingController> {
-  final payPending = 1.obs;
+  final indexTAb = 0.obs;
 
   CollectingView({super.key});
   @override
   Widget build(BuildContext context) {
-    return RefreshWidget(
-      controller: controller.refreshController,
-      onRefresh: controller.fetchProducts,
-      child: BodyWidget(children: [
-        const SizedBox(height: 10),
-        const Text(
-          "Deuda con retraso de pago",
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+    return Stack(children: [
+      SizedBox(
+        height: double.infinity,
+        child: RefreshWidget(
+          controller: controller.refreshController,
+          onRefresh: controller.fetchProducts,
+          child: BodyWidget(children: [
+            const SizedBox(height: 10),
+            const Text(
+              "Deuda con retraso de pago",
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            ),
+            const SizedBox(height: 5),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text("\$90.00",
+                    style: TextStyle(
+                        fontSize: 35,
+                        fontWeight: FontWeight.w800,
+                        color: ColorsApp.negroTitles)),
+                // usd
+                Padding(
+                  padding: EdgeInsets.only(top: 8.0, left: 5),
+                  child: Text("USD",
+                      style: TextStyle(
+                          fontSize: 8,
+                          fontWeight: FontWeight.w800,
+                          color: ColorsApp.negroTitles)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SelectTabWidget(
+              isFirstActivate: indexTAb,
+              items: const ["Rubros pendientes", "Pagos realizados"],
+            ),
+            const SizedBox(height: 5),
+            Obx(() => indexTAb.value == 0
+                ? controller.isLoading.value && controller.data == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : controller.data == null
+                        ? const DontDataWidget()
+                        : _payP()
+                : const SizedBox()),
+          ]),
         ),
-        const SizedBox(height: 5),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            Text("\$90.00",
+      ),
+      Positioned(
+        bottom: 5,
+        right: 15,
+        left: 15,
+        child: Obx(
+          () => controller.pays.isNotEmpty && indexTAb.value == 0
+              ? myFloatinButton()
+              : const SizedBox.shrink(),
+        ),
+      ),
+    ]);
+  }
+
+  SizedBox myFloatinButton() {
+    return SizedBox(
+      height: 50,
+      child: ElevatedButton(
+        style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.all(
+            Get.theme.colorScheme.primary,
+          ),
+          shape: MaterialStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+        onPressed: () {
+          Get.toNamed(Routes.PAY_DETAIL);
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Text(
+                "${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))} USD",
                 style: TextStyle(
-                    fontSize: 35,
-                    fontWeight: FontWeight.w800,
-                    color: ColorsApp.negroTitles)),
-            // usd
-            Padding(
-              padding: EdgeInsets.only(top: 8.0, left: 5),
-              child: Text("USD",
-                  style: TextStyle(
-                      fontSize: 8,
-                      fontWeight: FontWeight.w800,
-                      color: ColorsApp.negroTitles)),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    color: Get.theme.colorScheme.surface)),
+            Text(
+              "Registrar",
+              style: TextStyle(
+                  color: Get.theme.colorScheme.surface,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),
-        const SizedBox(height: 10),
-        SelectTabWidget(
-          isFirstActivate: payPending,
-          items: const ["Pendientes", "Pagados"],
-        ),
-        const SizedBox(height: 5),
-        Obx(() => payPending.value == 0
-            ? controller.data == null
-                ? const Center(child: CircularProgressIndicator())
-                : _payP()
-            : const SizedBox())
-      ]),
+      ),
     );
   }
 
   Column _payP() {
     return Column(
       children: [
-        ...controller.data!.productosCliente.map((e) {
+        ...controller.data!.productos
+            .where((element) =>
+                element.estado == "PENDIENTE" || element.estado == "ABONADO")
+            .map((e) {
           return ContainerSectionWidget(
               margin: const EdgeInsets.symmetric(vertical: 5),
               padding: const EdgeInsets.all(0),
               children: [
                 CardPayWidget(
-                  totalPay: controller.totalPay,
+                  totalPay: controller.pays,
                   producto: e,
                 ),
               ]);
         }).toList(),
-        // ContainerSectionWidget(children: [
-
-        //   // const SizedBox(height: 10),
-        //   if (controller.isLoading.value)
-        //     const Center(child: CircularProgressIndicator())
-        //   else
-        //     ...controller.data!.productosCliente.map((e) {
-        //       return CardPayWidget(
-        //         totalPay: controller.totalPay,
-        //         producto: e,
-        //       );
-        //     }).toList(),
-        // ]),
+        const SizedBox(height: 55),
       ],
     );
   }

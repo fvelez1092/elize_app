@@ -37,6 +37,8 @@ import 'package:elize/app/modules/institutions/bindings/institutions_binding.dar
 import 'package:elize/app/modules/institutions/views/institutions_view.dart';
 import 'package:elize/app/modules/login/bindings/login_binding.dart';
 import 'package:elize/app/modules/login/views/login_view.dart';
+import 'package:elize/app/modules/pay-detail/bindings/pay_detail_binding.dart';
+import 'package:elize/app/modules/pay-detail/views/pay_detail_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -188,6 +190,11 @@ class AppPages {
       name: _Paths.changeResgiters,
       page: () => const ChangeRegistersView(),
       binding: ChangeRegistersBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAY_DETAIL,
+      page: () => PayDetailView(),
+      binding: PayDetailBinding(),
     ),
   ];
 }

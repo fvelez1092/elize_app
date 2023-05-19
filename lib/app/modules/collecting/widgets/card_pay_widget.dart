@@ -1,33 +1,25 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class CardPayWidget extends StatelessWidget {
   CardPayWidget({super.key, required this.totalPay, required this.producto});
   final selected = false.obs;
-  final RxDouble totalPay;
-  final ProductosCliente producto;
+  final RxMap<int, double> totalPay;
+  final Producto producto;
   final TextEditingController controller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    controller.text = producto.deudaReal!.toString();
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        // color: Get.theme.colorScheme.background,
-        // boxShadow: [
-        //   BoxShadow(
-        //     color: Colors.grey.withOpacity(0.5),
-        //     spreadRadius: 1,
-        //     blurRadius: 7,
-        //     offset: const Offset(0, 3), // changes position of shadow
-        //   ),
-        // ],
       ),
-      // padding: const  EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-      // margin: const EdgeInsets.symmetric(vertical: 5),
       child: Column(
         children: [
           Padding(
@@ -48,35 +40,48 @@ class CardPayWidget extends StatelessWidget {
   }
 
   Row headInfo() {
+    var finish = producto.fechaFin.isBefore(DateTime.now());
+    var time = getTiempo(producto.fechaFin, DateTime.now());
     return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Matricula",
-                  style: TextStyle(
+              Text(producto.producto,
+                  style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: ColorsApp.negroTitles)),
               const SizedBox(height: 3),
               Row(
                 children: [
-                  Text(producto.fechaMovimiento ?? "1 abr. al 31 abr. 2021",
+                  // 1 de abr al 31 de abr
+                  Text(
+                      "${DateFormat('dd MMM').format(producto.fechaInicio)} al ${DateFormat('dd MMM').format(producto.fechaFin)}",
                       style: const TextStyle(
                           fontSize: 14,
                           color: ColorsApp.titleDrawer,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(width: 5),
-                  disscount("10%"),
+                  if (producto.aplicaDescuento &&
+                      producto.descuentoMostrarEtiqueta)
+                    disscount("-${producto.porcentajeDescuento}%"),
                 ],
               ),
               const SizedBox(height: 3),
-              const Text("Con retraso desde hace 41 das",
-                  style: TextStyle(
-                      fontSize: 11,
-                      color: ColorsApp.red,
-                      fontWeight: FontWeight.w400)),
+              if (!producto.recurrente && finish)
+                // const Text("Con retraso desde hace 41 das",
+                //     style: TextStyle(
+                //         fontSize: 11,
+                //         color: ColorsApp.red,
+                //         fontWeight: FontWeight.w400)),
+                Text(
+                    "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
+                    style: const TextStyle(
+                        fontSize: 11,
+                        color: ColorsApp.red,
+                        fontWeight: FontWeight.w400)),
             ],
           ),
         ),
@@ -96,11 +101,12 @@ class CardPayWidget extends StatelessWidget {
               onChanged: (value) {
                 selected.value = value!;
                 if (value) {
-                  totalPay.value += producto.precio;
-                  controller.text = producto.precio.toString();
+                  // totalPay.value += producto.precio;
+                  controller.text = producto.deudaReal.toString();
+                  totalPay[producto.idproducto] =
+                      producto.deudaReal!.toDouble();
                 } else {
-                  totalPay.value -= producto.precio;
-                  controller.text = "";
+                  totalPay.remove(producto.idproducto);
                 }
               },
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -137,12 +143,14 @@ class CardPayWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-         Expanded(
-          child: Text("\$${producto.precio}",
-              style:const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: ColorsApp.negroTitles)),
+        Expanded(
+          child: Text(
+            "\$${producto.deudaReal}",
+            style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: ColorsApp.negroTitles),
+          ),
         ),
         //  text field to amount abone to price total
         Expanded(
@@ -156,7 +164,7 @@ class CardPayWidget extends StatelessWidget {
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children:  [
+              children: [
                 // icon dolar
                 const Padding(
                   padding: EdgeInsets.all(8.0),
@@ -167,30 +175,53 @@ class CardPayWidget extends StatelessWidget {
                   thickness: 2,
                 ),
                 Expanded(
-                  child: TextField(
-                    controller: controller,
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  child: Obx(
+                    () => TextField(
+                      enabled: selected.value,
+                      controller: controller,
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      ),
+                      // que permita ingresar una cantidad menor o igual a 100.54 centavos
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d+\.?\d{0,2}')),
+                        // que sea menor o igual a producto.deudareal
+                      ],
+                      onChanged: (value) {
+                        if (value.isEmpty) {
+                          totalPay.remove(producto.idproducto);
+                          return;
+                        }
+                        if (double.parse(value) > producto.deudaReal!) {
+                          controller.text = producto.deudaReal.toString();
+                          // focus al final
+                          controller.selection = TextSelection.fromPosition(
+                              TextPosition(offset: controller.text.length));
+                          totalPay[producto.idproducto] =
+                              producto.deudaReal!.toDouble();
+                          return;
+                        }
+                        totalPay[producto.idproducto] = double.parse(value);
+                      },
+                      onSubmitted: (value) {
+                        if (value.isEmpty) {
+                          selected.value = false;
+                          return;
+                        }
+                      },
+
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: !selected.value
+                              ? ColorsApp.negroTitles.withOpacity(0.2)
+                              : ColorsApp.negroTitles),
                     ),
-                    // que permita ingresar una cantidad menor o igual a 100.54 centavos
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
-                    ],
-                    onChanged: 
-                    // que no permita ingresar una cantidad mayor al precio total
-                    (value) => totalPay.value = double.parse(value)
-                        .clamp(0.0, producto.precio)
-                        .toDouble()
-                        .roundToDouble(),
-                        
-                    keyboardType: TextInputType.number,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: ColorsApp.negroTitles),
                   ),
                 ),
               ],

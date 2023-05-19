@@ -28,6 +28,7 @@ abstract class Routes {
   static const suggestionMailbox = _Paths.suggestionsMailbox;
   static const termsConditions = _Paths.termsConditions;
   static const changeRegisters = _Paths.changeResgiters;
+  static const PAY_DETAIL = _Paths.PAY_DETAIL;
 }
 
 abstract class _Paths {
@@ -55,4 +56,5 @@ abstract class _Paths {
   static const suggestionsMailbox = '/suggestions-mailbox';
   static const termsConditions = '/terms-conditions';
   static const changeResgiters = '/change-registers';
+  static const PAY_DETAIL = '/pay-detail';
 }

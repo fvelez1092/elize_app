@@ -1,178 +1,327 @@
 // To parse this JSON data, do
 //
-//     final colecturiaResponseModel = colecturiaResponseModelFromJson(jsonString);
+//     final collectingResponseModel = collectingResponseModelFromJson(jsonString);
 
 import 'dart:convert';
 
-CollectingResponseModel colecturiaResponseModelFromJson(String str) =>
-    CollectingResponseModel.fromJson(json.decode(str));
+CollectingResponseModel collectingResponseModelFromJson(String str) => CollectingResponseModel.fromJson(json.decode(str));
 
-String colecturiaResponseModelToJson(CollectingResponseModel data) =>
-    json.encode(data.toJson());
 
 class CollectingResponseModel {
-  CollectingResponseModel({
-    required this.ok,
-    required this.observacion,
-    required this.datos,
-    required this.verNotas,
-  });
+    bool ok;
+    dynamic observacion;
+    List<DataCollecting>? datos;
+    bool? verNotas;
 
-  bool ok;
-  dynamic observacion;
-  ProductsCollecting datos;
-  bool verNotas;
+    CollectingResponseModel({
+        required this.ok,
+        this.observacion,
+        required this.datos,
+        required this.verNotas,
+    });
 
-  factory CollectingResponseModel.fromJson(Map<String, dynamic> json) =>
-      CollectingResponseModel(
+    factory CollectingResponseModel.fromJson(Map<String, dynamic> json) => CollectingResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: ProductsCollecting.fromJson(json["datos"]),
+        datos: List<DataCollecting>.from(json["datos"].map((x) => DataCollecting.fromJson(x))),
         verNotas: json["ver_notas"],
-      );
+    );
 
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": datos.toJson(),
-        "ver_notas": verNotas,
-      };
 }
 
-class ProductsCollecting {
-  ProductsCollecting({
-    required this.idpersona,
-    required this.idperiodo,
-    required this.idmatricula,
-    required this.idCliente,
-    required this.idCurso,
-    required this.productos,
-    required this.productosCliente,
-  });
+class DataCollecting {
+    int id;
+    int idpersona;
+    int idperiodo;
+    int idmatricula;
+    String codigoMatricula;
+    String cliente;
+    dynamic datosFacturacion;
+    Foto foto;
+    int idcurso;
+    int idcursoparalelo;
+    String curso;
+    String paralelo;
+    String seccion;
+    String especialidad;
+    String ordenCurso;
+    dynamic postulacion;
+    String deudaTotal;
+    String deudaPagada;
+    String descuentoTotal;
+    String deudaPendiente;
+    List<Producto> productos;
+    String observacion;
+    String creado;
+    String modificado;
+    bool estado;
+    List<ReglasDescuento> reglasDescuentos;
+    String representante;
 
-  int idpersona;
-  int idperiodo;
-  int idmatricula;
-  int idCliente;
-  int idCurso;
-  List<dynamic> productos;
-  List<ProductosCliente> productosCliente;
+    DataCollecting({
+        required this.id,
+        required this.idpersona,
+        required this.idperiodo,
+        required this.idmatricula,
+        required this.codigoMatricula,
+        required this.cliente,
+        this.datosFacturacion,
+        required this.foto,
+        required this.idcurso,
+        required this.idcursoparalelo,
+        required this.curso,
+        required this.paralelo,
+        required this.seccion,
+        required this.especialidad,
+        required this.ordenCurso,
+        this.postulacion,
+        required this.deudaTotal,
+        required this.deudaPagada,
+        required this.descuentoTotal,
+        required this.deudaPendiente,
+        required this.productos,
+        required this.observacion,
+        required this.creado,
+        required this.modificado,
+        required this.estado,
+        required this.reglasDescuentos,
+        required this.representante,
+    });
 
-  factory ProductsCollecting.fromJson(Map<String, dynamic> json) =>
-      ProductsCollecting(
+    factory DataCollecting.fromJson(Map<String, dynamic> json) => DataCollecting(
+        id: json["id"],
         idpersona: json["idpersona"],
         idperiodo: json["idperiodo"],
         idmatricula: json["idmatricula"],
-        idCliente: json["idCliente"],
-        idCurso: json["idCurso"],
-        productos: List<dynamic>.from(json["productos"].map((x) => x)),
-        productosCliente: List<ProductosCliente>.from(
-            json["productosCliente"].map((x) => ProductosCliente.fromJson(x))),
-      );
+        codigoMatricula: json["codigo_matricula"],
+        cliente: json["cliente"],
+        datosFacturacion: DataFacturacion.fromJson(json["datos_facturacion"]),
+        foto: Foto.fromJson(json["foto"]),
+        idcurso: json["idcurso"],
+        idcursoparalelo: json["idcursoparalelo"],
+        curso: json["curso"],
+        paralelo: json["paralelo"],
+        seccion: json["seccion"],
+        especialidad: json["especialidad"],
+        ordenCurso: json["orden_curso"],
+        postulacion: json["postulacion"],
+        deudaTotal: json["deuda_total"],
+        deudaPagada: json["deuda_pagada"],
+        descuentoTotal: json["descuento_total"],
+        deudaPendiente: json["deuda_pendiente"],
+        productos: List<Producto>.from(json["productos"].map((x) => Producto.fromJson(x))),
+        observacion: json["observacion"],
+        creado: json["creado"],
+        modificado: json["modificado"],
+        estado: json["estado"],
+        reglasDescuentos: List<ReglasDescuento>.from(json["reglas_descuentos"].map((x) => ReglasDescuento.fromJson(x))),
+        representante: json["representante"],
+    );
 
-  Map<String, dynamic> toJson() => {
+}
+// To parse this JSON data, do
+//
+//     final dataFacturacion = dataFacturacionFromJson(jsonString);
+
+class DataFacturacion {
+    int facturarA;
+    String relacion;
+    int idpersona;
+    int idtipoIdentidad;
+    String tipoIdentidad;
+    int idestadoCivil;
+    String estadoCivil;
+    String identidad;
+    String apellidoPaterno;
+    String apellidoMaterno;
+    String nombres;
+    String celular;
+    String correo;
+    String direccionTrabajo;
+    String direccionVivienda;
+
+    DataFacturacion({
+        required this.facturarA,
+        required this.relacion,
+        required this.idpersona,
+        required this.idtipoIdentidad,
+        required this.tipoIdentidad,
+        required this.idestadoCivil,
+        required this.estadoCivil,
+        required this.identidad,
+        required this.apellidoPaterno,
+        required this.apellidoMaterno,
+        required this.nombres,
+        required this.celular,
+        required this.correo,
+        required this.direccionTrabajo,
+        required this.direccionVivienda,
+    });
+
+    factory DataFacturacion.fromJson(Map<String, dynamic> json) => DataFacturacion(
+        facturarA: json["facturar_a"],
+        relacion: json["relacion"],
+        idpersona: json["idpersona"],
+        idtipoIdentidad: json["idtipo_identidad"],
+        tipoIdentidad: json["tipo_identidad"],
+        idestadoCivil: json["idestado_civil"],
+        estadoCivil: json["estado_civil"],
+        identidad: json["identidad"],
+        apellidoPaterno: json["apellido_paterno"],
+        apellidoMaterno: json["apellido_materno"],
+        nombres: json["nombres"],
+        celular: json["celular"],
+        correo: json["correo"],
+        direccionTrabajo: json["direccion_trabajo"],
+        direccionVivienda: json["direccion_vivienda"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "facturar_a": facturarA,
+        "relacion": relacion,
         "idpersona": idpersona,
-        "idperiodo": idperiodo,
-        "idmatricula": idmatricula,
-        "idCliente": idCliente,
-        "idCurso": idCurso,
-        "productos": List<dynamic>.from(productos.map((x) => x)),
-        "productosCliente":
-            List<dynamic>.from(productosCliente.map((x) => x.toJson())),
-      };
+        "idtipo_identidad": idtipoIdentidad,
+        "tipo_identidad": tipoIdentidad,
+        "idestado_civil": idestadoCivil,
+        "estado_civil": estadoCivil,
+        "identidad": identidad,
+        "apellido_paterno": apellidoPaterno,
+        "apellido_materno": apellidoMaterno,
+        "nombres": nombres,
+        "celular": celular,
+        "correo": correo,
+        "direccion_trabajo": direccionTrabajo,
+        "direccion_vivienda": direccionVivienda,
+    };
 }
 
-class ProductosCliente {
-  ProductosCliente({
-    required this.iddeuda,
-    this.idmovimiento,
-    this.idmovimientoDetalle,
-    this.numero,
-    required this.idproducto,
-    required this.producto,
-    required this.recurrente,
-    required this.obligatorio,
-    required this.aplicaDescuento,
-    required this.idimpuesto,
-    required this.codigoImpuesto,
-    required this.nombreImpuesto,
-    required this.valorImpuesto,
-    required this.fechaInicio,
-    required this.fechaFin,
-    required this.idtipoProducto,
-    required this.tipoProducto,
-    required this.precio,
-    required this.precioPostulacion,
-    required this.cantidad,
-    this.pagado,
-    required this.totalPago,
-    required this.iddescuento,
-    required this.descuento,
-    required this.productosClienteNombreDescuento,
-    required this.productosClientePorcentajeDescuento,
-    required this.estado,
-    required this.archivo,
-    required this.observacion,
-    this.fechaCreacion,
-    this.fechaMovimiento,
-    this.creado,
-    this.modificado,
-    required this.cantidadOriginal,
-    required this.nuevo,
-    required this.caso,
-    required this.tipoAccion,
-    required this.nombreDescuento,
-    required this.porcentajeDescuento,
-    required this.descuentoMostrarEtiqueta,
-    required this.descuentoEtiqueta,
-    required this.descuentoOriginal,
-  });
 
-  int iddeuda;
-  int? idmovimiento;
-  int? idmovimientoDetalle;
-  String? numero;
-  int idproducto;
-  String producto;
-  bool recurrente;
-  bool obligatorio;
-  bool aplicaDescuento;
-  int idimpuesto;
-  String codigoImpuesto;
-  NombreImpuesto nombreImpuesto;
-  int valorImpuesto;
-  DateTime fechaInicio;
-  DateTime fechaFin;
-  int idtipoProducto;
-  TipoProducto tipoProducto;
-  int precio;
-  dynamic precioPostulacion;
-  int cantidad;
-  int? pagado;
-  List<TotalPago>? totalPago;
-  dynamic iddescuento;
-  dynamic descuento;
-  dynamic productosClienteNombreDescuento;
-  dynamic productosClientePorcentajeDescuento;
-  Estado estado;
-  dynamic archivo;
-  dynamic observacion;
-  DateTime? fechaCreacion;
-  String? fechaMovimiento;
-  String? creado;
-  String? modificado;
-  int cantidadOriginal;
-  bool nuevo;
-  Caso caso;
-  TipoAccion tipoAccion;
-  String nombreDescuento;
-  String porcentajeDescuento;
-  bool descuentoMostrarEtiqueta;
-  String descuentoEtiqueta;
-  int descuentoOriginal;
+class Foto {
+    String nombre;
+    String nuevoNombre;
+    String thumbnail;
+    String path;
 
-  factory ProductosCliente.fromJson(Map<String, dynamic> json) =>
-      ProductosCliente(
+    Foto({
+        required this.nombre,
+        required this.nuevoNombre,
+        required this.thumbnail,
+        required this.path,
+    });
+
+    factory Foto.fromJson(Map<String, dynamic> json) => Foto(
+        nombre: json["nombre"],
+        nuevoNombre: json["nuevo_nombre"],
+        thumbnail: json["thumbnail"],
+        path: json["path"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "nombre": nombre,
+        "nuevo_nombre": nuevoNombre,
+        "thumbnail": thumbnail,
+        "path": path,
+    };
+}
+
+class Producto {
+    int iddeuda;
+    int? idmovimiento;
+    int? idmovimientoDetalle;
+    String? numero;
+    int idproducto;
+    String producto;
+    bool recurrente;
+    bool obligatorio;
+    bool aplicaDescuento;
+    int idimpuesto;
+    String codigoImpuesto;
+    NombreImpuesto nombreImpuesto;
+    int valorImpuesto;
+    DateTime fechaInicio;
+    DateTime fechaFin;
+    int idtipoProducto;
+    TipoProducto tipoProducto;
+    int precio;
+    dynamic precioPostulacion;
+    int cantidad;
+    int deuda;
+    int pago;
+    int deudaRestante;
+    int? pagoReal;
+    List<TotalPago>? totalPago;
+    dynamic iddescuento;
+    dynamic descuento;
+    dynamic productoNombreDescuento;
+    dynamic productoPorcentajeDescuento;
+    String estado;
+    String? archivo;
+    String? observacion;
+    String? fechaCreacion;
+    String? fechaMovimiento;
+    String? creado;
+    dynamic modificado;
+    int? cantidadOriginal;
+    bool? nuevo;
+    String? caso;
+    String? tipoAccion;
+    String? nombreDescuento;
+    dynamic porcentajeDescuento;
+    bool descuentoMostrarEtiqueta;
+    String? descuentoEtiqueta;
+    int? descuentoOriginal;
+    int? deudaReal;
+
+    Producto({
+        required this.iddeuda,
+        this.idmovimiento,
+        this.idmovimientoDetalle,
+        this.numero,
+        required this.idproducto,
+        required this.producto,
+        required this.recurrente,
+        required this.obligatorio,
+        required this.aplicaDescuento,
+        required this.idimpuesto,
+        required this.codigoImpuesto,
+        required this.nombreImpuesto,
+        required this.valorImpuesto,
+        required this.fechaInicio,
+        required this.fechaFin,
+        required this.idtipoProducto,
+        required this.tipoProducto,
+        required this.precio,
+        this.precioPostulacion,
+        required this.cantidad,
+        required this.deuda,
+        required this.pago,
+        required this.deudaRestante,
+        this.pagoReal,
+        this.totalPago,
+        this.iddescuento,
+        required this.descuento,
+        this.productoNombreDescuento,
+        this.productoPorcentajeDescuento,
+        required this.estado,
+        this.archivo,
+        this.observacion,
+        this.fechaCreacion,
+        this.fechaMovimiento,
+        this.creado,
+        this.modificado,
+        this.cantidadOriginal,
+        this.nuevo,
+        this.caso,
+        this.tipoAccion,
+        this.nombreDescuento,
+        this.porcentajeDescuento,
+        required this.descuentoMostrarEtiqueta,
+        this.descuentoEtiqueta,
+        this.descuentoOriginal,
+        this.deudaReal,
+    });
+
+    factory Producto.fromJson(Map<String, dynamic> json) => Producto(
         iddeuda: json["iddeuda"],
         idmovimiento: json["idmovimiento"],
         idmovimientoDetalle: json["idmovimiento_detalle"],
@@ -193,36 +342,35 @@ class ProductosCliente {
         precio: json["precio"],
         precioPostulacion: json["precio_postulacion"],
         cantidad: json["cantidad"],
-        pagado: json["pagado"],
-        totalPago: json["total_pago"] == null
-            ? null
-            : List<TotalPago>.from(
-                json["total_pago"].map((x) => TotalPago.fromJson(x))),
+        deuda: json["deuda"],
+        pago: json["pago"],
+        deudaRestante: json["deuda_restante"],
+        pagoReal: json["pago_real"],
+        totalPago: json["total_pago"] == null ? [] : List<TotalPago>.from(json["total_pago"]!.map((x) => TotalPago.fromJson(x))),
         iddescuento: json["iddescuento"],
         descuento: json["descuento"],
-        productosClienteNombreDescuento: json["nombre_descuento"],
-        productosClientePorcentajeDescuento: json["porcentaje_descuento"],
-        estado: estadoValues.map[json["estado"]]!,
+        productoNombreDescuento: json["nombre_descuento"],
+        productoPorcentajeDescuento: json["porcentaje_descuento"],
+        estado: json["estado"],
         archivo: json["archivo"],
         observacion: json["observacion"],
-        fechaCreacion: json["fecha_creacion"] == null
-            ? null
-            : DateTime.parse(json["fecha_creacion"]),
+        fechaCreacion: json["fecha_creacion"],
         fechaMovimiento: json["fecha_movimiento"],
         creado: json["creado"],
         modificado: json["modificado"],
         cantidadOriginal: json["cantidadOriginal"],
         nuevo: json["nuevo"],
-        caso: casoValues.map[json["caso"]]!,
-        tipoAccion: tipoAccionValues.map[json["tipoAccion"]]!,
+        caso: json["caso"],
+        tipoAccion: json["tipoAccion"],
         nombreDescuento: json["nombreDescuento"],
         porcentajeDescuento: json["porcentajeDescuento"],
-        descuentoMostrarEtiqueta: json["descuentoMostrarEtiqueta"],
+        descuentoMostrarEtiqueta: json["descuentoMostrarEtiqueta"]?? false,
         descuentoEtiqueta: json["descuentoEtiqueta"],
         descuentoOriginal: json["descuentoOriginal"],
-      );
+        deudaReal: json["deudaReal"],
+    );
 
-  Map<String, dynamic> toJson() => {
+    Map<String, dynamic> toJson() => {
         "iddeuda": iddeuda,
         "idmovimiento": idmovimiento,
         "idmovimiento_detalle": idmovimientoDetalle,
@@ -243,85 +391,126 @@ class ProductosCliente {
         "precio": precio,
         "precio_postulacion": precioPostulacion,
         "cantidad": cantidad,
-        "pagado": pagado,
-        "total_pago": totalPago == null
-            ? null
-            : List<dynamic>.from(totalPago!.map((x) => x.toJson())),
+        "deuda": deuda,
+        "pago": pago,
+        "deuda_restante": deudaRestante,
+        "pago_real": pagoReal,
+        "total_pago": totalPago == null ? [] : List<dynamic>.from(totalPago!.map((x) => x.toJson())),
         "iddescuento": iddescuento,
         "descuento": descuento,
-        "nombre_descuento": productosClienteNombreDescuento,
-        "porcentaje_descuento": productosClientePorcentajeDescuento,
+        "nombre_descuento": productoNombreDescuento,
+        "porcentaje_descuento": productoPorcentajeDescuento,
         "estado": estadoValues.reverse[estado],
         "archivo": archivo,
         "observacion": observacion,
-        "fecha_creacion": fechaCreacion?.toIso8601String(),
+        "fecha_creacion": fechaCreacion,
         "fecha_movimiento": fechaMovimiento,
         "creado": creado,
         "modificado": modificado,
         "cantidadOriginal": cantidadOriginal,
         "nuevo": nuevo,
-        "caso": casoValues.reverse[caso],
-        "tipoAccion": tipoAccionValues.reverse[tipoAccion],
+        "caso": caso,
+        "tipoAccion": tipoAccion,
         "nombreDescuento": nombreDescuento,
         "porcentajeDescuento": porcentajeDescuento,
         "descuentoMostrarEtiqueta": descuentoMostrarEtiqueta,
         "descuentoEtiqueta": descuentoEtiqueta,
         "descuentoOriginal": descuentoOriginal,
-      };
+        "deudaReal": deudaReal,
+    };
 }
 
-enum Caso { clientes }
-
-final casoValues = EnumValues({"clientes": Caso.clientes});
-
-enum Estado { pendientePorAprobar, pendiente }
+enum Estado { PENDIENTE, PENDIENTE_POR_APROBAR }
 
 final estadoValues = EnumValues({
-  "PENDIENTE": Estado.pendiente,
-  "PENDIENTE POR APROBAR": Estado.pendientePorAprobar
+    "PENDIENTE": Estado.PENDIENTE,
+    "PENDIENTE POR APROBAR": Estado.PENDIENTE_POR_APROBAR
 });
 
-enum NombreImpuesto { impuestoIva }
+enum NombreImpuesto { IMPUESTO_IVA_0 }
 
-final nombreImpuestoValues =
-    EnumValues({"Impuesto Iva 0%": NombreImpuesto.impuestoIva});
+final nombreImpuestoValues = EnumValues({
+    "Impuesto Iva 0%": NombreImpuesto.IMPUESTO_IVA_0
+});
 
-enum TipoAccion { registrar }
+enum TipoProducto { SERVICIO }
 
-final tipoAccionValues = EnumValues({"registrar": TipoAccion.registrar});
-
-enum TipoProducto { servicio }
-
-final tipoProductoValues = EnumValues({"SERVICIO": TipoProducto.servicio});
+final tipoProductoValues = EnumValues({
+    "SERVICIO": TipoProducto.SERVICIO
+});
 
 class TotalPago {
-  TotalPago({
-    required this.valor,
-    required this.fecha,
-  });
+    String valor;
+    DateTime fecha;
 
-  dynamic valor;
-  DateTime fecha;
+    TotalPago({
+        required this.valor,
+        required this.fecha,
+    });
 
-  factory TotalPago.fromJson(Map<String, dynamic> json) => TotalPago(
+    factory TotalPago.fromJson(Map<String, dynamic> json) => TotalPago(
         valor: json["valor"],
         fecha: DateTime.parse(json["fecha"]),
-      );
+    );
 
-  Map<String, dynamic> toJson() => {
+    Map<String, dynamic> toJson() => {
         "valor": valor,
         "fecha": fecha.toIso8601String(),
-      };
+    };
+}
+
+class ReglasDescuento {
+    String iddescuento;
+    String nombre;
+    String valor;
+    bool checked;
+    String? diaInicio;
+    String? horaInicio;
+    String? diaFin;
+    String? horaFin;
+
+    ReglasDescuento({
+        required this.iddescuento,
+        required this.nombre,
+        required this.valor,
+        required this.checked,
+        this.diaInicio,
+        this.horaInicio,
+        this.diaFin,
+        this.horaFin,
+    });
+
+    factory ReglasDescuento.fromJson(Map<String, dynamic> json) => ReglasDescuento(
+        iddescuento: json["iddescuento"],
+        nombre: json["nombre"],
+        valor: json["valor"],
+        checked: json["checked"],
+        diaInicio: json["dia_inicio"],
+        horaInicio: json["hora_inicio"],
+        diaFin: json["dia_fin"],
+        horaFin: json["hora_fin"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "iddescuento": iddescuento,
+        "nombre": nombre,
+        "valor": valor,
+        "checked": checked,
+        "dia_inicio": diaInicio,
+        "hora_inicio": horaInicio,
+        "dia_fin": diaFin,
+        "hora_fin": horaFin,
+    };
 }
 
 class EnumValues<T> {
-  Map<String, T> map;
-  late Map<T, String> reverseMap;
+    Map<String, T> map;
+    late Map<T, String> reverseMap;
 
-  EnumValues(this.map);
+    EnumValues(this.map);
 
-  Map<T, String> get reverse {
-    reverseMap = map.map((k, v) => MapEntry(v, k));
-    return reverseMap;
-  }
+    Map<T, String> get reverse {
+        reverseMap = map.map((k, v) => MapEntry(v, k));
+        return reverseMap;
+    }
 }

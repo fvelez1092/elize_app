@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class DashboardController extends GetxController {
-  final selectedIndex = 0.obs;
+  final selectedIndex = 4.obs;
   // final printAppBar = true.obs;
   late ModulesResponse modules;
   late List<Representado> representativesActives;
