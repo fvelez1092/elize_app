@@ -8,8 +8,8 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class CollectingController extends GetxController {
   final isLoading = false.obs;
-
-  final products = <ProductsCollecting>[].obs;
+  final totalPay = 0.0.obs;
+  ProductsCollecting? data;
   final refreshController = RefreshController(initialRefresh: false);
 
   CollectingProvider cp;
@@ -24,9 +24,10 @@ class CollectingController extends GetxController {
 
   Future<void> fetchProducts({bool isFirst = false}) async {
     try {
+      totalPay.value = 0;
       if (refreshController.isRefresh || isFirst) {
         isLoading.value = true;
-        products.clear();
+        data = null;
       }
       var response = await cp.getProducts(
         idPersonaEstudiante:
@@ -35,7 +36,7 @@ class CollectingController extends GetxController {
       );
       // sort by date desc
       if (response.ok) {
-        // products.value = response.datos;
+        data =response.datos;
       } 
     } catch (e) {
       if (kDebugMode) {

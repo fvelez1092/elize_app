@@ -1,0 +1,73 @@
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class SelectTabWidget extends StatelessWidget {
+  const SelectTabWidget(
+      {super.key,
+      required this.isFirstActivate,
+      this.isExpand = true,
+      this.width,
+      required this.items});
+  final RxInt isFirstActivate;
+  final bool isExpand;
+  final double? width;
+  final List<String> items;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xFFEBECF0),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+          // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            ...items.map((e) {
+              final index = items.indexOf(e);
+              return wrapExpanded(
+                child: Obx(
+                  () => GestureDetector(
+                    onTap: () {
+                      // if (isLoading2 != null && isLoading2!.value) return;
+                      isFirstActivate.value = index;
+                      // clear focus and close keyboard
+                      Get.focusScope!.unfocus();
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.all(8.0),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: isFirstActivate.value == index
+                            ? Get.theme.colorScheme.surface
+                            : Colors.transparent,
+                      ),
+                      child: Text(
+                        e,
+                        style: const TextStyle(
+                          color: ColorsApp.negroTitles,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ]),
+    );
+  }
+
+  Widget wrapExpanded({required Widget child}) {
+    if (isExpand) {
+      return Expanded(child: child);
+    }
+    return SizedBox(
+      width: width,
+      child: child,
+    );
+  }
+}

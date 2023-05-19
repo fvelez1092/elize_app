@@ -1,66 +1,203 @@
+import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class CardPayWidget extends StatelessWidget {
-  const CardPayWidget({super.key});
+  CardPayWidget({super.key, required this.totalPay, required this.producto});
+  final selected = false.obs;
+  final RxDouble totalPay;
+  final ProductosCliente producto;
+  final TextEditingController controller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: Get.theme.colorScheme.background,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.5),
-            spreadRadius: 1,
-            blurRadius: 7,
-            offset: const Offset(0, 3), // changes position of shadow
+        // color: Get.theme.colorScheme.background,
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: Colors.grey.withOpacity(0.5),
+        //     spreadRadius: 1,
+        //     blurRadius: 7,
+        //     offset: const Offset(0, 3), // changes position of shadow
+        //   ),
+        // ],
+      ),
+      // padding: const  EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      // margin: const EdgeInsets.symmetric(vertical: 5),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: headInfo(),
           ),
+          const Divider(
+            height: 2,
+            thickness: 2,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: botPrice(),
+          )
         ],
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text("Matricula",
-                    style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: ColorsApp.negroTitles)),
-                const Text("01/01/2021",
-                    style: TextStyle(
-                        fontSize: 13,
-                        color: ColorsApp.titleDrawer,
-                        fontWeight: FontWeight.w600)),
-                Text("\$ 76.00",
-                    style: TextStyle(
-                        fontSize: 19,
-                        color: Get.theme.colorScheme.primary,
-                        fontWeight: FontWeight.w800)),
-              ],
-            ),
+    );
+  }
+
+  Row headInfo() {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text("Matricula",
+                  style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: ColorsApp.negroTitles)),
+              const SizedBox(height: 3),
+              Row(
+                children: [
+                  Text(producto.fechaMovimiento ?? "1 abr. al 31 abr. 2021",
+                      style: const TextStyle(
+                          fontSize: 14,
+                          color: ColorsApp.titleDrawer,
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(width: 5),
+                  disscount("10%"),
+                ],
+              ),
+              const SizedBox(height: 3),
+              const Text("Con retraso desde hace 41 das",
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: ColorsApp.red,
+                      fontWeight: FontWeight.w400)),
+            ],
           ),
-          // check box
-          Transform.scale(
-            scale: 1.5,
-            child: Checkbox(
-              value: true,
+        ),
+        // check box
+        Transform.scale(
+          scale: 1.4,
+          child: Obx(
+            () => Checkbox(
+              value: selected.value,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(5)),
               ),
-              fillColor: MaterialStateProperty.all(Get.theme.colorScheme.primary),
+              fillColor:
+                  MaterialStateProperty.all(Get.theme.colorScheme.primary),
               // hoverColor: Get.theme.colorScheme.primary,
-              onChanged: (value) {},
+
+              onChanged: (value) {
+                selected.value = value!;
+                if (value) {
+                  totalPay.value += producto.precio;
+                  controller.text = producto.precio.toString();
+                } else {
+                  totalPay.value -= producto.precio;
+                  controller.text = "";
+                }
+              },
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
+    );
+  }
+
+// descuento
+  Widget disscount(String discount) => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Get.theme.colorScheme.onBackground,
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: Colors.grey.withOpacity(0.5),
+          //     spreadRadius: 1,
+          //     blurRadius: 7,
+          //     offset: const Offset(0, 3), // changes position of shadow
+          //   ),
+          // ],
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        child: Text(discount,
+            style: const TextStyle(
+                fontSize: 10,
+                color: Color(0xff009EF7),
+                fontWeight: FontWeight.w600)),
+      );
+
+  Row botPrice() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+         Expanded(
+          child: Text("\$${producto.precio}",
+              style:const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: ColorsApp.negroTitles)),
+        ),
+        //  text field to amount abone to price total
+        Expanded(
+          child: Container(
+            // width: 100,
+            height: 45,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: Get.theme.colorScheme.onBackground,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children:  [
+                // icon dolar
+                const Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Icon(Icons.attach_money, size: 25),
+                ),
+                const VerticalDivider(
+                  width: 2,
+                  thickness: 2,
+                ),
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    decoration: const InputDecoration(
+                      border: InputBorder.none,
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    ),
+                    // que permita ingresar una cantidad menor o igual a 100.54 centavos
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
+                    ],
+                    onChanged: 
+                    // que no permita ingresar una cantidad mayor al precio total
+                    (value) => totalPay.value = double.parse(value)
+                        .clamp(0.0, producto.precio)
+                        .toDouble()
+                        .roundToDouble(),
+                        
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: ColorsApp.negroTitles),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -165,7 +165,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.activityHistory,
-      page: () => ActivityHistoryView(),
+      page: () => const ActivityHistoryView(),
       arguments: Activitie,
       binding: ActivityHistoryBinding(),
     ),

@@ -151,7 +151,7 @@ class ProductosCliente {
   int? pagado;
   List<TotalPago>? totalPago;
   dynamic iddescuento;
-  int descuento;
+  dynamic descuento;
   dynamic productosClienteNombreDescuento;
   dynamic productosClientePorcentajeDescuento;
   Estado estado;
@@ -300,7 +300,7 @@ class TotalPago {
     required this.fecha,
   });
 
-  int valor;
+  dynamic valor;
   DateTime fecha;
 
   factory TotalPago.fromJson(Map<String, dynamic> json) => TotalPago(

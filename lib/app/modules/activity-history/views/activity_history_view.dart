@@ -10,11 +10,10 @@ import 'package:get/get.dart';
 import '../controllers/activity_history_controller.dart';
 
 class ActivityHistoryView extends GetView<ActivityHistoryController> {
-  ActivityHistoryView({super.key});
-
-  TextStyle style = const TextStyle(fontSize: 12);
+  const ActivityHistoryView({super.key});
   @override
   Widget build(BuildContext context) {
+    TextStyle style = const TextStyle(fontSize: 12);
     style = MediaQuery.of(context).size.width > 375
         ? const TextStyle(fontSize: 14)
         : const TextStyle(fontSize: 12);
@@ -28,17 +27,17 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                 text: "Historial", onPressedBack: () => Get.back())),
       ),
       body: BodyWidget(children: [
-        myRow("Enviado", controller.activitie.aulaVirtual.entregado),
-        myRow("Calificado", controller.activitie.aulaVirtual.calificado),
-        myRowCalificated(),
-        myRowCorreccion(),
-        myRowFileSendFileCorrections(),
-        myRowComentSendComentCorrections()
+        myRow("Enviado", controller.activitie.aulaVirtual.entregado, style: style),
+        myRow("Calificado", controller.activitie.aulaVirtual.calificado, style: style),
+        myRowCalificated(style: style),
+        myRowCorreccion(style: style),
+        myRowFileSendFileCorrections(style: style),
+        myRowComentSendComentCorrections(style: style)
       ]),
     );
   }
 
-  Widget myRowCorreccion() {
+  Widget myRowCorreccion({TextStyle? style}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(
@@ -101,7 +100,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
     );
   }
 
-  Widget myRow(String text, bool value) {
+  Widget myRow(String text, bool value, {TextStyle? style}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(
@@ -136,7 +135,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
     );
   }
 
-  Widget myRowDate(String text, String value) {
+  Widget myRowDate(String text, String value, {TextStyle? style}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(
@@ -153,7 +152,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
     );
   }
 
-  Widget myRowCalificated() {
+  Widget myRowCalificated({TextStyle? style}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(
@@ -220,7 +219,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
     );
   }
 
-  Widget myRowFileSendFileCorrections() {
+  Widget myRowFileSendFileCorrections({TextStyle? style}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(
@@ -258,7 +257,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
     );
   }
 
-  Widget myRowComentSendComentCorrections() {
+  Widget myRowComentSendComentCorrections({TextStyle? style}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(

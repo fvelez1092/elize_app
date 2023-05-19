@@ -179,7 +179,7 @@ class CardActivityWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     // "$strTime ${timeActivitie}  $tipoTiempo",
-                    "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == time.months ? 2 : 1 : 0))}",
+                    "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w900,
