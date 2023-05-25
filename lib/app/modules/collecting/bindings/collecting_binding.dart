@@ -6,7 +6,7 @@ class CollectingBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<CollectingController>(
-      () => CollectingController( cp: Get.find()),
+      () => CollectingController( cp: Get.find(), ewp: Get.find(), mpp: Get.find()),
     );
   }
 }

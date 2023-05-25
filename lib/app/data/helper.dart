@@ -4,8 +4,8 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-// const String apiUrl = 'https://test.api.elize.com.ec';
-const String apiUrl = 'http://192.168.0.108:3100';
+const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'http://192.168.0.108:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -19,7 +19,7 @@ const String resourseUrl = '/aula-virtual/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
-const String collectingUrl = '/colecturia/mostrar-productos';
+const String collectingUrl = '/colecturia';
 
 const int timeout = 30;
 

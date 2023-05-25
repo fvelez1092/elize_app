@@ -1,7 +1,8 @@
-import 'dart:convert';
-
 import 'package:elize/app/data/models/collecting_response_model.dart';
+import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/data/providers/collecting_provider.dart';
+import 'package:elize/app/data/providers/expired_wallet_provider.dart';
+import 'package:elize/app/data/providers/made_payments_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart';
@@ -10,18 +11,69 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class CollectingController extends GetxController {
   final isLoading = false.obs;
+  final isLoading2 = false.obs;
   DataCollecting? data;
   final refreshController = RefreshController(initialRefresh: false);
-  final pays = <int,double>{}.obs;
+  final pays = <int, double>{}.obs;
+
+  final totalExpiredWallet = "0.00".obs;
+  final totalPayMade = "0.00".obs;
+
+  List<MadePayment>? madePayment;
 
   CollectingProvider cp;
+  ExpiredWalletProvider ewp;
+  MadePaymentsProvider mpp;
 
-  CollectingController({required this.cp});
+  CollectingController({required this.cp, required this.ewp, required this.mpp});
 
   @override
   void onInit() async {
+    // llamar varias peticones al mismo tiempo
+    await refresPage();
     super.onInit();
-    await fetchProducts(isFirst: true);
+  }
+  Future<void> refresPage()async {
+    await Future.wait([
+      fetchProducts(isFirst: true),
+      fetchExpiredWallet(),
+      fetchMoviments(),
+    ]);
+  }
+
+  Future<void> fetchMoviments() async {
+    try {
+      isLoading2.value = true;
+      var response = await mpp.getMoviments(
+        token: dashboardController.modules.token,
+      );
+      if (response.ok) {
+        madePayment = response.datos!;
+        madePayment!.forEach((element) { 
+          totalPayMade.value = (double.parse(totalPayMade.value) +double.parse( element.total)).toString();});
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      // showSnackBar("", type: TypeSnackBar.warning);
+      isLoading2.value = false;
+    }
+  }
+  Future<void> fetchExpiredWallet() async {
+    try {
+      var response = await ewp.getExpiredWallet(
+        token: dashboardController.modules.token,
+      );
+      if (response.ok) {
+        totalExpiredWallet.value = response.datos![0].total;
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      // showSnackBar("", type: TypeSnackBar.warning);
+    }
   }
 
   Future<void> fetchProducts({bool isFirst = false}) async {
@@ -32,8 +84,8 @@ class CollectingController extends GetxController {
       }
       pays.clear();
       var response = await cp.getProducts(
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        // idPersonaEstudiante:
+        //     dashboardController.representativeSelected.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       // sort by date desc

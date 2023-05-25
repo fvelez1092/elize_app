@@ -36,7 +36,7 @@ class DataCollecting {
     int idmatricula;
     String codigoMatricula;
     String cliente;
-    dynamic datosFacturacion;
+    DataFacturacion datosFacturacion;
     Foto foto;
     int idcurso;
     int idcursoparalelo;
@@ -65,7 +65,7 @@ class DataCollecting {
         required this.idmatricula,
         required this.codigoMatricula,
         required this.cliente,
-        this.datosFacturacion,
+        required this.datosFacturacion,
         required this.foto,
         required this.idcurso,
         required this.idcursoparalelo,

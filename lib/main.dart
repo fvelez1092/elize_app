@@ -39,12 +39,11 @@ void main() async {
           title: "Elize",
           // locale: const Locale('es', 'ES'),
           // localizationsDelegates: const [
-          //   // ... app-specific localization delegate[s] here
-          //   // AppLocalizations.delegate,
-          //   // GlobalMaterialLocalizations.delegate,
-          //   // GlobalWidgetsLocalizations.delegate,
-          //   // GlobalCupertinoLocalizations.delegate,
+          //   DefaultMaterialLocalizations.delegate,
+          //   DefaultWidgetsLocalizations.delegate,
           // ],
+          // locale: Get.deviceLocale,
+          // fallbackLocale: const Locale('es', 'ES'),
 
           theme: lightTheme,
           initialRoute: AppPages.initial,

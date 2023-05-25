@@ -1,4 +1,5 @@
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/collecting/widgets/card_made_pay_widget.dart';
 import 'package:elize/app/modules/collecting/widgets/card_pay_widget.dart';
 import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -24,25 +25,29 @@ class CollectingView extends GetView<CollectingController> {
         height: double.infinity,
         child: RefreshWidget(
           controller: controller.refreshController,
-          onRefresh: controller.fetchProducts,
+          onRefresh: controller.refresPage,
           child: BodyWidget(children: [
             const SizedBox(height: 10),
-            const Text(
-              "Deuda con retraso de pago",
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            Obx(
+              ()=> Text(
+                indexTAb.value==0? "Deuda con retraso de pago": "Total pagado",
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+              ),
             ),
             const SizedBox(height: 5),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text("\$90.00",
-                    style: TextStyle(
-                        fontSize: 35,
-                        fontWeight: FontWeight.w800,
-                        color: ColorsApp.negroTitles)),
+              children: [
+                Obx(
+                  () => Text(indexTAb.value ==0?"\$${controller.totalExpiredWallet}": "\$${controller.totalPayMade}",
+                      style: const TextStyle(
+                          fontSize: 35,
+                          fontWeight: FontWeight.w800,
+                          color: ColorsApp.negroTitles)),
+                ),
                 // usd
-                Padding(
+                const Padding(
                   padding: EdgeInsets.only(top: 8.0, left: 5),
                   child: Text("USD",
                       style: TextStyle(
@@ -64,7 +69,11 @@ class CollectingView extends GetView<CollectingController> {
                     : controller.data == null
                         ? const DontDataWidget()
                         : _payP()
-                : const SizedBox()),
+                : controller.isLoading2.value && controller.madePayment == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : controller.madePayment == null
+                        ? const DontDataWidget()
+                        : _payR()),
           ]),
         ),
       ),
@@ -79,6 +88,27 @@ class CollectingView extends GetView<CollectingController> {
         ),
       ),
     ]);
+  }
+
+  Widget _payR() {
+    return Column(
+      children: [
+        ...controller.madePayment!.map((e) {
+          return ContainerSectionWidget(
+              margin: const EdgeInsets.symmetric(vertical: 5),
+              padding: const EdgeInsets.all(0),
+              children: [
+                GestureDetector(
+                   onTap: (){
+                    Get.toNamed(Routes.PAY_MADE_REGISTER, arguments: e);
+                  },
+                  child: CardMadePayWidget(madePayment: e),
+                ),
+              ]);
+        }).toList(),
+        const SizedBox(height: 55),
+      ],
+    );
   }
 
   SizedBox myFloatinButton() {
@@ -96,6 +126,8 @@ class CollectingView extends GetView<CollectingController> {
           ),
         ),
         onPressed: () {
+          // quita el focus de los textfield
+          Get.focusScope!.unfocus();
           Get.toNamed(Routes.PAY_DETAIL);
         },
         child: Row(

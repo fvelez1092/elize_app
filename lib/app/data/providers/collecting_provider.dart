@@ -18,10 +18,10 @@ class CollectingProvider extends GetConnect {
   }
 
   Future<CollectingResponseModel> getProducts(
-      {required int idPersonaEstudiante, required String token}) async {
+      { required String token}) async {
     ////print(body);
     final response = await get(
-      '?idpersona_estudiante=$idPersonaEstudiante',
+      '/mostrar-deudas',
       headers: {
         "x-access-token": token,
       },
@@ -31,4 +31,5 @@ class CollectingProvider extends GetConnect {
 
     return response.body;
   }
+  
 }

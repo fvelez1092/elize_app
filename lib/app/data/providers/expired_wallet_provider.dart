@@ -1,0 +1,36 @@
+import 'package:elize/app/data/models/collecting_response_model.dart';
+import 'package:elize/app/data/models/expired_wallet_response_model.dart';
+import 'package:get/get.dart';
+
+import 'package:elize/app/data/helper.dart';
+
+class ExpiredWalletProvider extends GetConnect {
+  @override
+  void onInit() {
+    httpClient.defaultDecoder = (map) {
+      // if (map['ok'] == true) {
+      return ExpiredWalletResponseModel.fromJson(map);
+      // }
+
+      // return User.fromJson(map);
+    };
+    httpClient.baseUrl = apiUrl + collectingUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
+  }
+
+ Future<ExpiredWalletResponseModel> getExpiredWallet(
+      {required String token}) async {
+    ////print(body);
+    final response = await get(
+      '/mostrar-cartera-vencida',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+  
+}

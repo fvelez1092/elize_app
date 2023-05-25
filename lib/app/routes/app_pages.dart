@@ -1,3 +1,4 @@
+import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/models/activitie_response_model.dart';
@@ -39,6 +40,10 @@ import 'package:elize/app/modules/login/bindings/login_binding.dart';
 import 'package:elize/app/modules/login/views/login_view.dart';
 import 'package:elize/app/modules/pay-detail/bindings/pay_detail_binding.dart';
 import 'package:elize/app/modules/pay-detail/views/pay_detail_view.dart';
+import 'package:elize/app/modules/pay-made-register/bindings/pay_made_register_binding.dart';
+import 'package:elize/app/modules/pay-made-register/views/pay_made_register_view.dart';
+import 'package:elize/app/modules/pay-register/bindings/pay_register_binding.dart';
+import 'package:elize/app/modules/pay-register/views/pay_register_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -195,6 +200,17 @@ class AppPages {
       name: _Paths.PAY_DETAIL,
       page: () => PayDetailView(),
       binding: PayDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAY_REGISTER,
+      page: () => PayRegisterView(),
+      binding: PayRegisterBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAY_MADE_REGISTER,
+      page: () => PayMadeRegisterView(),
+      arguments: MadePayment,
+      binding: PayMadeRegisterBinding(),
     ),
   ];
 }

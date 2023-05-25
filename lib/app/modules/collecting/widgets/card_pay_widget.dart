@@ -15,7 +15,7 @@ class CardPayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    controller.text = producto.deudaReal!.toString();
+    controller.text = producto.deudaReal?.toString() ?? "";
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -57,16 +57,22 @@ class CardPayWidget extends StatelessWidget {
               Row(
                 children: [
                   // 1 de abr al 31 de abr
-                  Text(
-                      "${DateFormat('dd MMM').format(producto.fechaInicio)} al ${DateFormat('dd MMM').format(producto.fechaFin)}",
-                      style: const TextStyle(
-                          fontSize: 14,
-                          color: ColorsApp.titleDrawer,
-                          fontWeight: FontWeight.w600)),
+                  producto.recurrente
+                      ? const Text("Recurrente",
+                          style: TextStyle(
+                              fontSize: 14,
+                              color: ColorsApp.titleDrawer,
+                              fontWeight: FontWeight.w600))
+                      : Text(
+                          "${DateFormat('dd MMM').format(producto.fechaInicio)} al ${DateFormat('dd MMM').format(producto.fechaFin)}",
+                          style: const TextStyle(
+                              fontSize: 14,
+                              color: ColorsApp.titleDrawer,
+                              fontWeight: FontWeight.w600)),
                   const SizedBox(width: 5),
                   if (producto.aplicaDescuento &&
                       producto.descuentoMostrarEtiqueta)
-                    disscount("-${producto.porcentajeDescuento}%"),
+                    disscount("${producto.porcentajeDescuento}%"),
                 ],
               ),
               const SizedBox(height: 3),

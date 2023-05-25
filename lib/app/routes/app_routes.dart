@@ -29,6 +29,8 @@ abstract class Routes {
   static const termsConditions = _Paths.termsConditions;
   static const changeRegisters = _Paths.changeResgiters;
   static const PAY_DETAIL = _Paths.PAY_DETAIL;
+  static const PAY_REGISTER = _Paths.PAY_REGISTER;
+  static const PAY_MADE_REGISTER = _Paths.PAY_MADE_REGISTER;
 }
 
 abstract class _Paths {
@@ -57,4 +59,6 @@ abstract class _Paths {
   static const termsConditions = '/terms-conditions';
   static const changeResgiters = '/change-registers';
   static const PAY_DETAIL = '/pay-detail';
+  static const PAY_REGISTER = '/pay-register';
+  static const PAY_MADE_REGISTER = '/pay-made-register';
 }
