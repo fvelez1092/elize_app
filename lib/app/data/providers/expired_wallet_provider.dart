@@ -32,5 +32,19 @@ class ExpiredWalletProvider extends GetConnect {
 
     return response.body;
   }
+ Future<ExpiredWalletResponseModel> getTotalPay(
+      {required String token}) async {
+    ////print(body);
+    final response = await get(
+      '/mostrar-pago-total',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
   
 }

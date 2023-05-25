@@ -29,9 +29,12 @@ class CollectingView extends GetView<CollectingController> {
           child: BodyWidget(children: [
             const SizedBox(height: 10),
             Obx(
-              ()=> Text(
-                indexTAb.value==0? "Deuda con retraso de pago": "Total pagado",
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+              () => Text(
+                indexTAb.value == 0
+                    ? "Deuda con retraso de pago"
+                    : "Total pagado",
+                style:
+                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
               ),
             ),
             const SizedBox(height: 5),
@@ -40,7 +43,10 @@ class CollectingView extends GetView<CollectingController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Obx(
-                  () => Text(indexTAb.value ==0?"\$${controller.totalExpiredWallet}": "\$${controller.totalPayMade}",
+                  () => Text(
+                      indexTAb.value == 0
+                          ? "\$${controller.totalExpiredWallet}"
+                          : "\$${controller.totalPayMade}",
                       style: const TextStyle(
                           fontSize: 35,
                           fontWeight: FontWeight.w800,
@@ -99,7 +105,7 @@ class CollectingView extends GetView<CollectingController> {
               padding: const EdgeInsets.all(0),
               children: [
                 GestureDetector(
-                   onTap: (){
+                  onTap: () {
                     Get.toNamed(Routes.PAY_MADE_REGISTER, arguments: e);
                   },
                   child: CardMadePayWidget(madePayment: e),

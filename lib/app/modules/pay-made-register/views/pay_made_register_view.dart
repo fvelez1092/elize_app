@@ -3,6 +3,7 @@ import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -28,21 +29,32 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
               child: BodyWidget(
                 children: [
                   ContainerSectionWidget(children: [
+                    rowEstate(),
+                    const SizedBox(
+                      height: 10,
+                    ),
                     Text(
-                      controller.madePayment.cliente,
+                      "Movimiento #${controller.madePayment.numero}",
                       style: stileTextBasic.copyWith(
                           fontWeight: FontWeight.w800, fontSize: 17),
                     ),
                     const SizedBox(
                       height: 4,
+                    ),
+                    Text(
+                      DateFormat('dd/MM/yyyy hh:mm')
+                          .format(controller.madePayment.fechaMovimiento),
+                      style: stileTextBasic,
+                    ),
+                    const SizedBox(
+                      height: 8,
                     ),
                     Text(
                       "Cliente:",
                       style: stileTextBasic,
                     ),
-                   
                     const SizedBox(
-                      height: 8,
+                      height: 4,
                     ),
                     Text(
                       controller.madePayment.cliente,
@@ -51,6 +63,13 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     ),
                     const SizedBox(
                       height: 4,
+                    ),
+                    Text(
+                      dashboardController.representativeSelected.periodo,
+                      style: stileTextBasic,
+                    ),
+                    const SizedBox(
+                      height: 8,
                     ),
                     Text(
                       "Realizado por:",
@@ -65,11 +84,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                           fontWeight: FontWeight.w800, fontSize: 17),
                     ),
                     const SizedBox(
-                      height: 4,
-                    ),
-                    Text(dashboardController.representativeSelected.periodo),
-                    const SizedBox(
-                      height: 10,
+                      height: 8,
                     ),
                     Text(
                       "Datos de facturacion:",
@@ -122,6 +137,62 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
     );
   }
 
+  Row rowEstate() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(50),
+              border: Border.all(
+                color: controller.madePayment.idestadoMovimiento == 2
+                    ? ColorsApp.green
+                    : Get.theme.colorScheme.onSurface,
+                width: 2,
+              )),
+          child: Text(
+            controller.madePayment.estadoMovimiento,
+            style: TextStyle(
+              color: controller.madePayment.idestadoMovimiento == 2
+                  ? ColorsApp.green
+                  : Get.theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xffF0F3FC),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.file_download_outlined,
+                size: 25,
+              ),
+            ),
+            const SizedBox(width: 15),
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xffF0F3FC),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.share_outlined,
+                size: 25,
+              ),
+            ),
+          ],
+        )
+      ],
+    );
+  }
+
   Container main() {
     return Container(
       // height: 100,
@@ -135,41 +206,40 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Productos"),
+          Text("Productos", style: stileTextBasic.copyWith(fontSize: 16)),
           const SizedBox(height: 8),
           // linea entrecortada de izq a derecha
-          const SizedBox(
-            height: 0.5,
+          SizedBox(
+            height: 1,
             width: double.infinity,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: Colors.black,
+                color: Get.theme.colorScheme.onSurface.withOpacity(0.5),
               ),
             ),
           ),
           const SizedBox(height: 8),
           ...products(),
-
           Text(
             "Detalle de pago",
             style: stileTextBasic.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          const SizedBox(
-            height: 0.5,
+          SizedBox(
+            height: 1,
             width: double.infinity,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: Colors.black,
+                color: Get.theme.colorScheme.onSurface.withOpacity(0.5),
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           otherItems("Subtotal", "\$${controller.subTotal.toStringAsFixed(2)}"),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           otherItems("Iva", "\$${0.0.toStringAsFixed(2)}"),
 
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           otherItems(
               "Descuento", "\$${controller.disscount.toStringAsFixed(2)}"),
         ],
@@ -189,34 +259,37 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
   }
 
   List<Padding> products() {
-    return controller.madePayment.movimientoDetalle.map((e) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return controller.madePayment.movimientoDetalle
+        .map(
+          (e) => Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  e.producto,
-                  style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      e.producto,
+                      style:
+                          stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      "\$${e.deuda.toStringAsFixed(2)}",
+                      style:
+                          stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 2),
                 Text(
-                  "\$${e.deuda.toStringAsFixed(2)}",
-                  style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                  "${DateFormat('dd MMM').format(e.fechaInicio)} al ${DateFormat('dd MMM').format(e.fechaFin)}",
+                  style: stileTextBasic.copyWith(fontSize: 14),
                 ),
               ],
             ),
-            const SizedBox(height: 1),
-            const SizedBox(height: 1),
-            Text(
-              "${DateFormat('dd MMM').format(e.fechaInicio)} al ${DateFormat('dd MMM').format(e.fechaFin)}",
-              style: stileTextBasic,
-            ),
-          ],
-        ),
-      );
-    }).toList();
+          ),
+        )
+        .toList();
   }
 }

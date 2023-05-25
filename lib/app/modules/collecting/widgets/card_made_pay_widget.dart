@@ -1,6 +1,7 @@
 import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class CardMadePayWidget extends StatelessWidget {
   const CardMadePayWidget({super.key, required this.madePayment});
@@ -8,6 +9,20 @@ class CardMadePayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double total = 0;
+    int complete = 0;
+    int abonado = 0;
+
+    madePayment.movimientoDetalle.forEach((element) {
+      total += element.pagoReal;
+      if (element.idestadoMovimiento == 2) {
+        complete++;
+      } else if (element.idestadoMovimiento == 3) {
+        abonado++;
+      }
+    });
+    String productos =
+        "${complete > 0 ? "$complete producto${complete > 1 ? "s" : ""} completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -16,38 +31,38 @@ class CardMadePayWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "matricula",
-            style: TextStyle(
+          Text(
+            "Movimiento #${madePayment.numero}",
+            style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 color: ColorsApp.negroTitles),
           ),
-          const Text("1 producto completado y 2 abonados",
-              style: TextStyle(
+          Text(productos,
+              style: const TextStyle(
                   fontSize: 14,
                   color: ColorsApp.titleDrawer,
                   fontWeight: FontWeight.w400)),
           const SizedBox(
             height: 10,
           ),
-          botPrice()
+          botPrice(total)
         ],
       ),
     );
   }
 
-  Widget botPrice() {
+  Widget botPrice(double total) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: const [
-        Text("17 de may 2023 15:00",
-            style: TextStyle(
+      children: [
+        Text(DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
+            style: const TextStyle(
                 fontSize: 14,
                 color: ColorsApp.lineDrawer,
                 fontWeight: FontWeight.w400)),
-        Text("\$100,00",
-            style: TextStyle(
+        Text("\$${total.toStringAsFixed(2)}",
+            style: const TextStyle(
                 fontSize: 16,
                 color: ColorsApp.negroTitles,
                 fontWeight: FontWeight.w900)),

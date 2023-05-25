@@ -257,12 +257,12 @@ class MovimientoDetalle {
     int idestadoMovimiento;
     String estadoMovimiento;
     int cantidad;
-    int precioProductoDeuda;
+    num precioProductoDeuda;
     List<Precio> precio;
-    int deuda;
+    num deuda;
     List<Pago> pago;
-    int deudaRestante;
-    int pagoReal;
+    num deudaRestante;
+    num pagoReal;
     String descripcion;
     String archivo;
     String observacion;

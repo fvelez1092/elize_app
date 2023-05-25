@@ -23,7 +23,7 @@ class ColorsApp {
   static const lineDrawer = Color(0xffCDCBCB);
   static const textAppBarSection = Color(0xff464646);
   static const negroTitles = Color(0xff494949);
-  static const green = Colors.green;
+  static const green = Color(0xff1DD973);
   static const backsnack = Color(0xff231F1F);
 }
 

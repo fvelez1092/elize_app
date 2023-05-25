@@ -25,7 +25,8 @@ class CollectingController extends GetxController {
   ExpiredWalletProvider ewp;
   MadePaymentsProvider mpp;
 
-  CollectingController({required this.cp, required this.ewp, required this.mpp});
+  CollectingController(
+      {required this.cp, required this.ewp, required this.mpp});
 
   @override
   void onInit() async {
@@ -33,10 +34,12 @@ class CollectingController extends GetxController {
     await refresPage();
     super.onInit();
   }
-  Future<void> refresPage()async {
+
+  Future<void> refresPage() async {
     await Future.wait([
       fetchProducts(isFirst: true),
       fetchExpiredWallet(),
+      fetchTotalPay(),
       fetchMoviments(),
     ]);
   }
@@ -49,8 +52,6 @@ class CollectingController extends GetxController {
       );
       if (response.ok) {
         madePayment = response.datos!;
-        madePayment!.forEach((element) { 
-          totalPayMade.value = (double.parse(totalPayMade.value) +double.parse( element.total)).toString();});
       }
     } catch (e) {
       if (kDebugMode) {
@@ -60,6 +61,23 @@ class CollectingController extends GetxController {
       isLoading2.value = false;
     }
   }
+
+  Future<void> fetchTotalPay() async {
+    try {
+      var response = await ewp.getTotalPay(
+        token: dashboardController.modules.token,
+      );
+      if (response.ok) {
+        totalPayMade.value = response.datos![0].total;
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      // showSnackBar("", type: TypeSnackBar.warning);
+    }
+  }
+
   Future<void> fetchExpiredWallet() async {
     try {
       var response = await ewp.getExpiredWallet(
