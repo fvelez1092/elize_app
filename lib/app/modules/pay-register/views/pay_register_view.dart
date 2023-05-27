@@ -100,16 +100,20 @@ class PayRegisterView extends GetView<PayRegisterController> {
 
   GestureDetector pickerDate(BuildContext context) {
     return GestureDetector(
-      onTap: () async => showDatePicker(
-        // ponerlo en español
-        // locale: const Locale('es', 'ES'),
+      onTap: () async {
+        // quitar focus y teclado
+        Get.focusScope!.unfocus();
+        showDatePicker(
+          // ponerlo en español
+          // locale: const Locale('es', 'ES'),
 
-        context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime(2018),
-        lastDate: DateTime(2030),
-      ).then((value) => controller.dateComprobante.text =
-          value?.toString().split(" ")[0] ?? controller.dateComprobante.text),
+          context: context,
+          initialDate: DateTime.now(),
+          firstDate: DateTime(2018),
+          lastDate: DateTime(2030),
+        ).then((value) => controller.dateComprobante.text =
+            value?.toString().split(" ")[0] ?? controller.dateComprobante.text);
+      },
       child:
           AbsorbPointer(child: textField(controller.dateComprobante, "Código")),
     );

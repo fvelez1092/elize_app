@@ -1,5 +1,4 @@
 import 'package:elize/app/data/models/made_payments_response_model.dart';
-import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
 import 'package:get/get.dart';
 
 class PayMadeRegisterController extends GetxController {

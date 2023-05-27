@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:elize/app/data/models/bank_response_model.dart';
 import 'package:elize/app/data/models/payment_type_response_model.dart';
 import 'package:elize/app/data/providers/bank_provider.dart';
+import 'package:elize/app/data/providers/pay_register_provider.dart';
 import 'package:elize/app/data/providers/payment_type_provider.dart';
+import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
@@ -26,7 +28,9 @@ class PayRegisterController extends GetxController {
   BankProvider bp;
   PaymentTypeProvider ptp;
 
-  PayRegisterController({required this.bp, required this.ptp});
+  PayRegisterProvider prp;
+
+  PayRegisterController({required this.bp, required this.ptp, required this.prp});
   @override
   void onInit() {
     Future.wait([
@@ -60,7 +64,19 @@ class PayRegisterController extends GetxController {
       "fechaComprobante": dateComprobante.text,
       "archivoComprobante": file
     };
+    CollectingController cc = Get.find();
     print(body);
+    // var response =await prp.registerPay(
+    //   cliente:cc.data!.cliente,
+    //   productos: 
+    // );
+    // print(response);
+    // if(response["ok"]){
+    //   showSnackBar("Pago registrado correctamente", type: TypeSnackBar.success);
+    //   Get.back();
+    // }else{
+    //   showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
+    // }
   }
 
   Future<void> fetchBanks() async {

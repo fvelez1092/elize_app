@@ -1,4 +1,5 @@
 import 'package:elize/app/data/providers/bank_provider.dart';
+import 'package:elize/app/data/providers/pay_register_provider.dart';
 import 'package:elize/app/data/providers/payment_type_provider.dart';
 import 'package:get/get.dart';
 
@@ -9,7 +10,9 @@ class PayRegisterBinding extends Bindings {
   void dependencies() {
     Get.lazyPut<PayRegisterController>(
       () => PayRegisterController(
-          bp: Get.put(BankProvider()), ptp: Get.put(PaymentTypeProvider())),
+          bp: Get.put(BankProvider()),
+          ptp: Get.put(PaymentTypeProvider()),
+          prp: Get.put(PayRegisterProvider())),
     );
   }
 }
