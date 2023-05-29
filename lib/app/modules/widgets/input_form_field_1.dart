@@ -43,13 +43,20 @@ class InputWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
     return Container(
         // margin: const EdgeInsets.symmetric(vertical: 5),
         // padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-        child: oscureText.value ? Obx(() => inputText()) : inputText());
+        decoration: BoxDecoration(
+          color: Get.theme.colorScheme.onBackground,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: oscureText.value
+            ? Obx(() => inputText(height))
+            : inputText(height));
   }
 
-  Widget inputText() => TextFormField(
+  Widget inputText(double height) => TextFormField(
         // onFieldSubmitted: (value) {
         //   //print(controller.isLoading.value);
         //   if (!controller.isLoading.value) {
@@ -58,7 +65,6 @@ class InputWidget extends StatelessWidget {
         //     }
         //   }
         // },
-
         onTap: () => selectAllOnTap
             ? controller.selection = TextSelection(
                 baseOffset: 0, extentOffset: controller.value.text.length)
@@ -75,19 +81,18 @@ class InputWidget extends StatelessWidget {
         keyboardType: typeKeyboard,
 
         decoration: InputDecoration(
-          // labelText: hintText,
+          // fillColor: Get.theme.colorScheme.onBackground,
+          // filled: true,
           hintText: hintText,
           hintStyle: TextStyle(
-              color: Get.theme.colorScheme.onSurface, letterSpacing: 0.5
-              // fontWeight: FontWeight.w500,
-              ),
+            color: Get.theme.colorScheme.onSurface,
+            fontSize: height < 850 ? 12 : 14,
+            height: 1.5,
+          ),
           prefixIcon: prefixicon,
-          // border: border
-          //     ? OutlineInputBorder(
-          //         borderRadius: BorderRadius.circular(8),
-          //       )
-          //     : null,
-          //suffixIcon = Icon(Icons.visibility),
+
+          border: InputBorder.none,
+
           suffixIcon: oscure
               ? Obx(
                   () => IconButton(
@@ -105,7 +110,7 @@ class InputWidget extends StatelessWidget {
                       icon: suffixicon!,
                     )
                   : null,
-          contentPadding: const EdgeInsets.all(18),
+          contentPadding: const EdgeInsets.all(14),
         ),
       );
 }

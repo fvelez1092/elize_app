@@ -3,34 +3,38 @@ import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class MyAppBar extends StatelessWidget {
-  const MyAppBar({super.key});
+class MyAppBarWidget extends StatelessWidget {
+  const MyAppBarWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
     return Container(
       padding: const EdgeInsets.only(
         right: 15,
         left: 15,
       ),
-      height: 50 + MediaQuery.of(context).padding.top,
-      alignment: Alignment.bottomCenter,
-      color: Get.theme.colorScheme.surface,
+      height: height * 0.08,
+      alignment: Alignment.center,
+      // color: Get.theme.colorScheme.surface,
       child: Row(
         children: <Widget>[
-          //  image from assets
-          // iconbutton without padding
-          IconButton(
-            // materialTapTargetSize: MaterialTapTargetSize.padded,
-            visualDensity: VisualDensity.compact,
-            onPressed: () {
+          InkWell(
+            onTap: () {
               // open the drawer
               Get.focusScope!.unfocus();
               Scaffold.of(context).openDrawer();
             },
-            icon: const Icon(
-              Icons.menu,
-              size: 25,
+            child: Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.menu,
+                size: 20,
+              ),
             ),
           ),
           const SizedBox(
@@ -38,28 +42,35 @@ class MyAppBar extends StatelessWidget {
           ),
           // image fron network,
           Obx(
-            ()=> Expanded(
+            () => Expanded(
               child: Text(
-                dashboardController.modules.modulos[dashboardController.selectedIndex.value].modulo,
-                style: Get.textTheme.titleMedium!.copyWith(
-                  color: Get.theme.colorScheme.onSurface,
+                dashboardController.modules
+                    .modulos[dashboardController.selectedIndex.value].modulo,
+                style: TextStyle(
+                  color: Get.theme.colorScheme.onPrimary,
+                  fontSize: height < 850 ? 18 : 20,
                   fontWeight: FontWeight.w700,
                 ),
                 maxLines: 2,
               ),
             ),
           ),
-          IconButton(
-            onPressed: () {
+          InkWell(
+            onTap: () {
               modalBottomRepresentatives(context,
                   representatives: dashboardController.representativesActives);
-              // showBottomPerfil(context);
             },
-            icon: const Icon(
-              Icons.people,
-              size: 25,
+            child: Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.people,
+                size: 20,
+              ),
             ),
-            color: Get.theme.colorScheme.onSurface,
           ),
         ],
       ),

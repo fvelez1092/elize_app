@@ -1,4 +1,4 @@
-import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';

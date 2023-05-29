@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
@@ -61,16 +62,14 @@ void showModalEvent(Event event) {
             children: [
               const Text("Fecha de inicio: ",
                   style: TextStyle(fontWeight: FontWeight.bold)),
-              Text(DateFormat('dd/MM/yyyy')
-              .format(event.fechaInicio)),
+              Text(DateFormat('dd/MM/yyyy').format(event.fechaInicio)),
             ],
           ),
           Row(
             children: [
               const Text("hora de inicio: ",
                   style: TextStyle(fontWeight: FontWeight.bold)),
-              Text(DateFormat('hh:mm a')
-              .format(event.fechaInicio)),
+              Text(DateFormat('hh:mm a').format(event.fechaInicio)),
             ],
           ),
           Row(
@@ -94,19 +93,6 @@ void showModalEvent(Event event) {
 }
 
 void showSnackBar(String message, {required TypeSnackBar type}) {
-  // Get.snackbar(
-  //   title,
-
-  //   message,
-  //   snackStyle: SnackStyle.FLOATING,
-  //   snackPosition: SnackPosition.BOTTOM,
-  //   backgroundColor: Get.theme.colorScheme.secondaryContainer,
-  //   borderRadius: 10,
-  //   margin: const EdgeInsets.all(10),
-  //   colorText:  Get.theme.colorScheme.surface,
-  // );
-
-  // snackBar border redondeados y con margin without Get
   ScaffoldMessenger.of(Get.context!).showSnackBar(
     SnackBar(
       content: Row(
@@ -114,7 +100,7 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
           Expanded(
               child: Text(
             message,
-            style: const TextStyle( fontSize: 12),
+            style: const TextStyle(fontSize: 12),
           )),
           if (type != TypeSnackBar.info)
             const SizedBox(
@@ -130,12 +116,12 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
                 style: TextStyle(
                   fontSize: 12,
                   color: type == TypeSnackBar.error
-                      ? Colors.red
+                      ? ColorsApp.danger
                       : type == TypeSnackBar.success
-                          ? Colors.green
+                          ? ColorsApp.success
                           : type == TypeSnackBar.warning
-                              ? Colors.orange
-                              : Colors.blue,
+                              ? ColorsApp.warning
+                              : ColorsApp.info,
                 ),
               ),
             )

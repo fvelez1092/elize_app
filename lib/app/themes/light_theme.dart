@@ -3,7 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 class ColorsApp {
   static const blueStrong = Color(0xFF04165D);
-  static const blue = Color(0xFF0950CD);
+  static const blue = Color(0xFF009EF7);
+  static const info = blue;
   static const cyanStrong = Color(0xFF29C4F8);
   static const cyan = Color(0xFF4AF3F8);
   static const grey = Color(0xff212738);
@@ -11,12 +12,15 @@ class ColorsApp {
   static const veryLigGray = Color(0xfff3f3f3);
   static const white = Color(0xffffffff);
   static const black = Color(0xff000000);
-  static const red = Color(0xffF42814);
-  static const yellow = Colors.yellow;
+  static const danger = Color(0xFFF1416C);
+  static const red = Color(0xFFFF000C);
+  static const warning = Colors.yellow;
   static const hintText = Color(0xff9e9e9e);
-  static const background = Color(0xffF2F2F2);
+  static const background = Color(0XFFEBECF0);
+  static const backgroundCards = lightGrey;
   static const titles = Color(0xff4A4A4A);
-  static const success = Color(0xff50CD89);
+  static const titles2 = Color(0xFFCDCBCB);
+  static const success = Color(0xFF1DD973);
   static const orange = Color(0xFFFF7F00);
   static const botonIcons = Color(0xff969696);
   static const titleDrawer = Color(0xff969696);
@@ -33,11 +37,10 @@ class ColorsApp {
 final lightTheme = ThemeData(
   textTheme: GoogleFonts.interTextTheme(),
   fontFamily: GoogleFonts.inter().fontFamily,
-  
   colorScheme: const ColorScheme(
     primary: ColorsApp.orange,
     primaryContainer: ColorsApp.blue,
-    secondary: ColorsApp.cyanStrong,
+    secondary: ColorsApp.blue,
     secondaryContainer: ColorsApp.backsnack,
     surface: Color(0XFFFFFFFF), //white
     background: ColorsApp.background,
@@ -50,6 +53,7 @@ final lightTheme = ThemeData(
     onSecondaryContainer: ColorsApp.cyan,
     onInverseSurface: ColorsApp.success,
     onError: ColorsApp.red,
+
     brightness: Brightness.light,
   ),
 );

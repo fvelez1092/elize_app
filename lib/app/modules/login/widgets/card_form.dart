@@ -15,11 +15,11 @@ class CardFormWidget extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 30,
-        vertical: 20,
-      ),
-      margin: EdgeInsets.symmetric(horizontal: width * 0.08),
+      // padding: const EdgeInsets.symmetric(
+      //   horizontal: 30,
+      //   vertical: 20,
+      // ),
+      // margin: EdgeInsets.symmetric(horizontal: width * 0.08),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(25),
         color: Get.theme.colorScheme.surface,
@@ -35,27 +35,32 @@ class CardFormWidget extends StatelessWidget {
       child: Form(
         key: controller.formKey,
         child: Column(
+          // mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // SizedBox(
+            //   height: height * 0.03,
+            // ),
             Text(
-              "Iniciar sesión en Elize",
+              "Usuario",
               style: TextStyle(
-                  fontSize: height < 850 ? 20 : 22,
+                  fontSize: height < 850 ? 12 : 14,
                   // height: 1.5,
-                  fontWeight: FontWeight.bold,
-                  color: Get.theme.colorScheme.primary),
-              textAlign: TextAlign.center,
+                  fontWeight: FontWeight.w400,
+                  color: Get.theme.colorScheme.onPrimary),
+              textAlign: TextAlign.start,
             ),
             SizedBox(
-              height: height * 0.03,
+              height: height * 0.012,
             ),
             InputWidget(
               onTap: () async => await controller.scroll(),
               border: true,
-              hintText: "Cédula",
-              prefixicon: Icon(
-                Icons.person,
-                color: Get.theme.colorScheme.onPrimary,
-              ),
+              hintText: "Cédula / Pasaporte",
+              // prefixicon: Icon(
+              //   Icons.person,
+              //   color: Get.theme.colorScheme.onPrimary,
+              // ),
               valiator: (value) {
                 //expression regular valiadate email
                 // if (!value!.isEmpty &&
@@ -68,45 +73,63 @@ class CardFormWidget extends StatelessWidget {
               controller: controller.emailLController,
               typeKeyboard: TextInputType.number,
             ),
-            Obx(
-              () => TextFormField(
-                onFieldSubmitted: (value) {
-                  if (!controller.isLoading.value) {
-                    if (controller.formKey.currentState!.validate()) {
-                      controller.login();
-                    }
-                  }
+
+            SizedBox(
+              height: height * 0.024,
+            ),
+
+            Text(
+              "Contraseña",
+              style: TextStyle(
+                  fontSize: height < 850 ? 12 : 14,
+                  // height: 1.5,
+                  fontWeight: FontWeight.w400,
+                  color: Get.theme.colorScheme.onPrimary),
+              textAlign: TextAlign.start,
+            ),
+            SizedBox(
+              height: height * 0.012,
+            ),
+            InputWidget(
+              hintText: "Contraseña",
+              controller: controller.passwordLController,
+              oscure: true,
+              suffixicon: const Icon(Icons.visibility_off),
+              suffixiconalter: const Icon(Icons.visibility),
+              onTapIcon: () => oscureText.value = !oscureText.value,
+            ),
+            SizedBox(
+              height: height * 0.02,
+            ),
+            Container(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.centerRight,
+                ),
+                onPressed: () {
+                  controller.gotoResetPassword();
                 },
-                onTap: () async => await controller.scroll(),
-                validator: (value) =>
-                    value!.isEmpty ? 'Ingresa tu contraseña' : null,
-                obscureText: oscureText.value,
-                controller: controller.passwordLController,
-                decoration: InputDecoration(
-                  // labelText: 'Contraseña',
-                  hintText: "Contraseña",
-                  prefixIcon: const Icon(
-                    Icons.lock_sharp,
-                    size: 20,
+                child: Text(
+                  "¿Olvidaste tu contraseña?",
+                  style: TextStyle(
+                    fontSize: height < 850 ? 12 : 14,
+                    fontWeight: FontWeight.w800,
+              
+                    color: Get.theme.colorScheme.onPrimary,
+                    // letterSpacing: 1.8,
+                    
                   ),
-                  suffixIcon: Obx(
-                    () => IconButton(
-                      onPressed: () => oscureText.value = !oscureText.value,
-                      color: Colors.black45,
-                      iconSize: 21,
-                      icon: oscureText.value
-                          ? const Icon(Icons.visibility_off)
-                          : const Icon(Icons.visibility),
-                    ),
-                  ),
-                  contentPadding: const EdgeInsets.all(18),
+                  // textAlign: TextAlign.end,
                 ),
               ),
             ),
-            SizedBox(
-              height: height * 0.03,
+              SizedBox(
+              height: height * 0.02,
             ),
             MyButtonWidget(
+                height: height * 0.07,
                 onPressed: () {
                   //validate form
                   if (!controller.isLoading.value) {
@@ -120,21 +143,7 @@ class CardFormWidget extends StatelessWidget {
             // SizedBox(
             //   height: height * 0.03,
             // ),
-            TextButton(
-              onPressed: () {
-                controller.gotoResetPassword();
-              },
-              child: Text(
-                "¿Olvidaste tu contraseña?",
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-
-                  color: Get.theme.colorScheme.primary,
-                  // letterSpacing: 1.8,
-                ),
-              ),
-            ),
+            
           ],
         ),
       ),

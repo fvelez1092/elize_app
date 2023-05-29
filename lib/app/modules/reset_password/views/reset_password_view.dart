@@ -1,3 +1,5 @@
+import 'package:elize/app/modules/widgets/app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,100 +14,86 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
   ResetPasswordView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
-          appBar: PreferredSize(
-            preferredSize: const Size.fromHeight(60),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Get.theme.colorScheme.surface,
-                border: const Border(
-                  bottom: BorderSide(
-                    color: Colors.black12,
-                    width: 1,
-                  ),
+    var height = MediaQuery.of(context).size.height;
+    var width = MediaQuery.of(context).size.width;
+    return Scaffold(
+        backgroundColor: Get.theme.colorScheme.surface,
+        body: Container(
+          width: double.infinity,
+          // color: Get.theme.colorScheme.secondary,
+          padding: EdgeInsets.symmetric(horizontal: width * 0.065),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height:
+                      // pading de la barra de notificaciones
+                      MediaQuery.of(context).padding.top,
                 ),
-              ),
-              child: Stack(
-                children: [
-                  SizedBox(
-                    height: double.infinity,
-                    child: IconButton(
-                      icon: Icon(
-                        Icons.arrow_back_ios,
-                        size: 25,
-                        color: Get.theme.colorScheme.primary,
-                      ),
-                      onPressed: () {
-                        Get.back();
-                      },
-                    ),
+                // Container(
+                //   // color: Colors.red.shade100,
+                //   height: height * 0.05,
+                // ),
+                AppBarWidget(onPressedBack: ()=>Get.back()),
+                Center(child: LogoWidget(height: height * 0.12)),
+                SizedBox(
+                  height: height * 0.05,
+                ),
+                Text(
+                  'Restablecer acceso',
+                  style: TextStyle(
+                    fontSize: height < 850 ? 18 : 20,
+                    color: Get.theme.colorScheme.primary,
+                    fontWeight: FontWeight.bold,
                   ),
-                  const Center(
-                    child: Text(
-                      'Restablecer Contraseña',
-                      style:
-                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                    ),
+                  textAlign: TextAlign.start,
+                ),
+                SizedBox(
+                  height: height * 0.005,
+                ),
+                Text(
+                  'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
+                  style: TextStyle(
+                    fontSize: height < 850 ? 12 : 14,
+                    color: Get.theme.colorScheme.onPrimary,
                   ),
-                ],
-              ),
+                  textAlign: TextAlign.start,
+                ),
+                SizedBox(
+                  height: height * 0.03,
+                ),
+                Text(
+                  "Usuario",
+                  style: TextStyle(
+                      fontSize: height < 850 ? 12 : 14,
+                      // height: 1.5,
+                      fontWeight: FontWeight.w500,
+                      color: Get.theme.colorScheme.onPrimary),
+                  textAlign: TextAlign.start,
+                ),
+                SizedBox(
+                  height: height * 0.02,
+                ),
+                InputWidget(
+                  hintText: "Cédula / Pasaporte",
+                  controller: cedulaController,
+                  typeKeyboard: TextInputType.number,
+                ),
+                SizedBox(
+                  height:height * 0.08,
+                ),
+                MyButtonWidget(
+                  onPressed: () {
+                    controller.resetPassword(cedulaController.text);
+                  },
+                  text: "Restablecer",
+                  isLoading: controller.isLoading,
+                  height: height * 0.07,
+                )
+              ],
             ),
           ),
-          body: Container(
-            width: double.infinity,
-            // color: Get.theme.colorScheme.secondary,
-            padding: const EdgeInsets.all(20),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    'assets/images/elize_logo.png',
-                    // height: 250,
-                    width: 250,
-                    // color: Colors.red,
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.all(8.0),
-                    child: Text(
-                      'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
-                      style: TextStyle(
-                        fontSize: 14,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  InputWidget(
-                    hintText: "Cédula",
-                    controller: cedulaController,
-                    prefixicon: Icon(
-                      // person in circle,
-                      Icons.person,
-                      color: Get.theme.colorScheme.primary,
-                    ),
-                    typeKeyboard: TextInputType.number,
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  MyButtonWidget(
-                      onPressed: () {
-                        controller.resetPassword(cedulaController.text);
-                      },
-                      text: "Recuperar contraseña",
-                      isLoading: controller.isLoading)
-                ],
-              ),
-            ),
-          )),
-    );
+        ));
   }
 }
