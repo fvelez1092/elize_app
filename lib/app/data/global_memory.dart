@@ -4,15 +4,16 @@ import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:elize/app/data/models/user_model.dart';
 import 'package:get_storage/get_storage.dart';
 
 class GlobalMemory {
   // final streamController = StreamController<bool>.broadcast();
   // Stream get stream => streamController.stream;
-  User? user;
-
+  late double height;
+  late double width;
+  late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
 
   String? userIdDevice;
@@ -37,21 +38,6 @@ class GlobalMemory {
 
   List<Representado> representatidesActivos = [];
 
-  // HAVE NOTIFICATION
-  // NotificationResponseModel? haveNotification() {
-  //   if (box.hasData("notification")) {
-  //     dataNotification =
-  //         NotificationResponseModel.fromJson(box.read("notification"));
-  //     return dataNotification;
-  //   }
-  //   return null;
-  // }
-
-  // // remove notification
-  // Future<void> removeNotification() async {
-  //   dataNotification = null;
-  //   await box.remove("notification");
-  // }
 
   // save notification
   Future<void> saveNotification(NotificationResponseModel notification) async {
@@ -62,22 +48,12 @@ class GlobalMemory {
 
   Future<void> logout() async {
     await box.erase();
-    user = null;
     Get.offAllNamed(Routes.login);
   }
 
-  bool haveUser() {
-    if (box.hasData("user")) {
-      user = User.fromJson(box.read("user"));
-      return true;
-    }
-    return false;
-  }
+  
 
-  Future<void> saveUser(User user) async {
-    this.user = user;
-    await box.write("user", user.toJson());
-  }
+  
 
   Future<void> saveInstitutions(LoginResponse loginResponse) async {
     institutions = loginResponse.instituciones;

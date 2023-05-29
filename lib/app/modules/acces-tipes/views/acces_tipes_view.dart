@@ -14,12 +14,11 @@ class AccesTipesView extends GetView<AccesTipesController> {
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
-    var width = MediaQuery.of(context).size.width;
     return SafeArea(
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.065),
+          padding: GlobalMemory.to.padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

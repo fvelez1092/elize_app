@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +11,7 @@ class MyAppBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     return Container(
-      padding: const EdgeInsets.only(
-        right: 15,
-        left: 15,
-      ),
+      padding:GlobalMemory.to.padding,
       height: height * 0.08,
       alignment: Alignment.center,
       // color: Get.theme.colorScheme.surface,

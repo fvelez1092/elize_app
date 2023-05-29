@@ -1,8 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
-import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -15,11 +13,10 @@ class RepresentativesView extends GetView<RepresentativesController> {
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
-    var width = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.surface,
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.065),
+        padding: GlobalMemory.to.padding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

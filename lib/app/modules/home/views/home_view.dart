@@ -21,10 +21,6 @@ class HomeView extends GetView<HomeController> {
         child: BodyWidget(
           // crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const SizedBox(
-              height: 10,
-            ),
-           
             const MyInfoWidget(),
             const SizedBox(
               height: 20,

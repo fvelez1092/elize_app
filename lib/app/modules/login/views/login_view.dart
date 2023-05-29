@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/login/widgets/card_form.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
@@ -22,7 +23,7 @@ class LoginView extends GetView<LoginController> {
         width: width,
         // color: Colors.red,
         // margin: EdgeInsets.symmetric(horizontal: width * 0.08),
-        padding: EdgeInsets.symmetric(horizontal: width * 0.065),
+        padding: GlobalMemory.to.padding,
         child: SingleChildScrollView(
           controller: controller.scrollController,
           physics: const BouncingScrollPhysics(),

@@ -13,6 +13,8 @@ class DashboardController extends GetxController {
   final selectedIndex = 4.obs;
   // final printAppBar = true.obs;
   late ModulesResponse modules;
+  List<String> periodos = [];
+  final periodSelected = "0".obs;
   late List<Representado> representativesActives;
   late Representado representativeSelected;
 // profile
@@ -23,6 +25,9 @@ class DashboardController extends GetxController {
     representativesActives = modules.representados;
     representativeSelected = representativesActives.firstWhere(
       (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
+    );
+    periodos.add(
+      representativeSelected.periodo,
     );
     super.onInit();
   }
@@ -66,8 +71,8 @@ class DashboardController extends GetxController {
 
         // var modules = GlobalMemory.to.haveModulesFromRepresentative(
         //     idPerosnaEstudiante: idRepresentative);
-        var index = GlobalMemory.to.representatives
-            .indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        var index = GlobalMemory.to.representatives.indexWhere(
+            (element) => element.idpersonaEstudiante == idRepresentative);
         GlobalMemory.to.representativeSelected = index;
         var modules = await fetchInitialData(
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
