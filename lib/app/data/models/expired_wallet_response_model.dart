@@ -37,7 +37,7 @@ class DataExpiredWallet {
     });
 
     factory DataExpiredWallet.fromJson(Map<String, dynamic> json) => DataExpiredWallet(
-        total: json["total"],
+        total: json["total"]?? "0.00",
     );
 
 }

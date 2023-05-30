@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:elize/app/data/models/collecting_response_model.dart';
+import 'package:elize/app/data/models/refresh_activitie_response_model.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/helper.dart';
@@ -11,7 +12,7 @@ class PayRegisterProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
-      // return ExpiredWalletResponseModel.fromJson(map);
+      return RefreshActivitieResponseModel.fromJson(map);
       // }
 
       // return User.fromJson(map);
@@ -20,7 +21,7 @@ class PayRegisterProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<Response> registerPay({
+  Future<RefreshActivitieResponseModel> registerPay({
     required int idCliente,
     required List<Producto> productos,
     required double descuento,
@@ -34,28 +35,28 @@ class PayRegisterProvider extends GetConnect {
     required File file,
     required String token,
   }) async {
-    final data = jsonEncode({
-      "idCliente": idCliente,
-      "total": pago,
-      "productos": productos,
-      "descuento": descuento,
-      "tipoPago": [tipoPago],
-      "fecha_movimiento": fechaMovimiento,
-      "pago": [
-        {
-          "valor": pago,
-          "fecha": fechaMovimiento,
-        }
-      ],
-      "observacion": "",
-      "estado": true,
-      "accion": "registrar",
-      "activar_facturacion": false,
-      "nombres_factura": nombresFactura,
-      "celular_factura": celularFactura,
-      "correo_factura": correoFactura,
-      "direccion_factura": direccioFactura,
-    });
+    // final data = jsonEncode({
+    //   "idCliente": idCliente,
+    //   "total": pago,
+    //   "productos": productos,
+    //   "descuento": descuento,
+    //   "tipoPago": [tipoPago],
+    //   "fecha_movimiento": fechaMovimiento,
+    //   "pago": [
+    //     {
+    //       "valor": pago,
+    //       "fecha": fechaMovimiento,
+    //     }
+    //   ],
+    //   "observacion": "",
+    //   "estado": true,
+    //   "accion": "registrar",
+    //   "activar_facturacion": false,
+    //   "nombres_factura": nombresFactura,
+    //   "celular_factura": celularFactura,
+    //   "correo_factura": correoFactura,
+    //   "direccion_factura": direccioFactura,
+    // });
     MultipartFile fileMP = MultipartFile(
       file,
       filename: file.path.split('/').last,
@@ -77,20 +78,22 @@ class PayRegisterProvider extends GetConnect {
       "observacion": "",
       "estado": true,
       "accion": "registrar",
-      "activvar_facturacion": false,
-      "nombres_factura": nombresFactura,
-      "celular_factura": celularFactura,
-      "correo_factura": correoFactura,
-      "direccion_factura": direccioFactura,
-      "archivo": file.readAsBytesSync(),
+      "datos_facturacion": jsonEncode({
+        "activar_facturacion": false,
+        "nombres_factura": nombresFactura,
+        "celular_factura": celularFactura,
+        "correo_factura": correoFactura,
+        "direccion_factura": direccioFactura,
+      }),
     });
-   
-    return await post(
+   form.files.add(MapEntry("archivos", fileMP));
+    var response =await post(
       "/actualizar-movimiento",
       form,
       headers: {
         "x-access-token": token,
       },
     );
+    return response.body;
   }
 }

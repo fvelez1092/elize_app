@@ -4,118 +4,120 @@
 
 import 'dart:convert';
 
-MadePaymentsResponseModel madePaymentsResponseModelFromJson(String str) => MadePaymentsResponseModel.fromJson(json.decode(str));
+MadePaymentsResponseModel madePaymentsResponseModelFromJson(String str) =>
+    MadePaymentsResponseModel.fromJson(json.decode(str));
 
 class MadePaymentsResponseModel {
-    bool ok;
-    dynamic observacion;
-    List<MadePayment>? datos;
-    bool verNotas;
+  bool ok;
+  dynamic observacion;
+  List<MadePayment>? datos;
+  bool verNotas;
 
-    MadePaymentsResponseModel({
-        required this.ok,
-        this.observacion,
-        required this.datos,
-        required this.verNotas,
-    });
+  MadePaymentsResponseModel({
+    required this.ok,
+    this.observacion,
+    required this.datos,
+    required this.verNotas,
+  });
 
-    factory MadePaymentsResponseModel.fromJson(Map<String, dynamic> json) => MadePaymentsResponseModel(
+  factory MadePaymentsResponseModel.fromJson(Map<String, dynamic> json) =>
+      MadePaymentsResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<MadePayment>.from(json["datos"].map((x) => MadePayment.fromJson(x))),
+        datos: List<MadePayment>.from(
+            json["datos"].map((x) => MadePayment.fromJson(x))),
         verNotas: json["ver_notas"],
-    );
-
+      );
 }
 
 class MadePayment {
-    int id;
-    int idperiodo;
-    String numero;
-    DateTime fechaMovimiento;
-    int idflujoMovimiento;
-    String flujoMovimiento;
-    int idtipoMovimiento;
-    String tipoMovimiento;
-    int idestadoMovimiento;
-    String estadoMovimiento;
-    Foto foto;
-    int idcliente;
-    String cliente;
-    bool estadoCliente;
-    DatosFacturacion datosFacturacion;
-    List<dynamic> tipoPago;
-    String total;
-    List<TotalPago> totalPago;
-    List<MovimientoDetalle> movimientoDetalle;
-    String observacion;
-    DateTime fechaCreacion;
-    DateTime fechaActualizacion;
-    String creado;
-    String modificado;
-    bool estado;
-    String archivo;
-    String descuento;
-    String codigoMatricula;
-    int idcursoParalelo;
-    String curso;
-    String paralelo;
-    String seccion;
-    String especialidad;
-    int idpersonaRepresentante;
-    String representante;
-    int idpersonaEstudiante;
-    dynamic postulacion;
-    dynamic comprobante;
-    String auditor;
-    String ubicacion;
-    String nombrePeriodo;
+  int id;
+  int idperiodo;
+  String numero;
+  DateTime fechaMovimiento;
+  int idflujoMovimiento;
+  String flujoMovimiento;
+  int idtipoMovimiento;
+  String tipoMovimiento;
+  int idestadoMovimiento;
+  String estadoMovimiento;
+  Foto foto;
+  int idcliente;
+  String cliente;
+  bool estadoCliente;
+  DatosFacturacion datosFacturacion;
+  List<dynamic> tipoPago;
+  String total;
+  List<TotalPago> totalPago;
+  List<MovimientoDetalle> movimientoDetalle;
+  String? observacion;
+  DateTime fechaCreacion;
+  DateTime? fechaActualizacion;
+  String creado;
+  String? modificado;
+  bool estado;
+  String archivo;
+  String descuento;
+  String codigoMatricula;
+  int idcursoParalelo;
+  String curso;
+  String paralelo;
+  String seccion;
+  String especialidad;
+  int idpersonaRepresentante;
+  String representante;
+  int idpersonaEstudiante;
+  dynamic postulacion;
+  dynamic comprobante;
+  String auditor;
+  String ubicacion;
+  String nombrePeriodo;
 
-    MadePayment({
-        required this.id,
-        required this.idperiodo,
-        required this.numero,
-        required this.fechaMovimiento,
-        required this.idflujoMovimiento,
-        required this.flujoMovimiento,
-        required this.idtipoMovimiento,
-        required this.tipoMovimiento,
-        required this.idestadoMovimiento,
-        required this.estadoMovimiento,
-        required this.foto,
-        required this.idcliente,
-        required this.cliente,
-        required this.estadoCliente,
-        required this.datosFacturacion,
-        required this.tipoPago,
-        required this.total,
-        required this.totalPago,
-        required this.movimientoDetalle,
-        required this.observacion,
-        required this.fechaCreacion,
-        required this.fechaActualizacion,
-        required this.creado,
-        required this.modificado,
-        required this.estado,
-        required this.archivo,
-        required this.descuento,
-        required this.codigoMatricula,
-        required this.idcursoParalelo,
-        required this.curso,
-        required this.paralelo,
-        required this.seccion,
-        required this.especialidad,
-        required this.idpersonaRepresentante,
-        required this.representante,
-        required this.idpersonaEstudiante,
-        this.postulacion,
-        this.comprobante,
-        required this.auditor,
-        required this.ubicacion,
-        required this.nombrePeriodo,
-    });
+  MadePayment({
+    required this.id,
+    required this.idperiodo,
+    required this.numero,
+    required this.fechaMovimiento,
+    required this.idflujoMovimiento,
+    required this.flujoMovimiento,
+    required this.idtipoMovimiento,
+    required this.tipoMovimiento,
+    required this.idestadoMovimiento,
+    required this.estadoMovimiento,
+    required this.foto,
+    required this.idcliente,
+    required this.cliente,
+    required this.estadoCliente,
+    required this.datosFacturacion,
+    required this.tipoPago,
+    required this.total,
+    required this.totalPago,
+    required this.movimientoDetalle,
+    required this.observacion,
+    required this.fechaCreacion,
+    required this.fechaActualizacion,
+    required this.creado,
+    required this.modificado,
+    required this.estado,
+    required this.archivo,
+    required this.descuento,
+    required this.codigoMatricula,
+    required this.idcursoParalelo,
+    required this.curso,
+    required this.paralelo,
+    required this.seccion,
+    required this.especialidad,
+    required this.idpersonaRepresentante,
+    required this.representante,
+    required this.idpersonaEstudiante,
+    this.postulacion,
+    this.comprobante,
+    required this.auditor,
+    required this.ubicacion,
+    required this.nombrePeriodo,
+  });
 
-    factory MadePayment.fromJson(Map<String, dynamic> json) => MadePayment(
+  factory MadePayment.fromJson(Map<String, dynamic> json) => MadePayment(
         id: json["id"],
         idperiodo: json["idperiodo"],
         numero: json["numero"],
@@ -133,11 +135,16 @@ class MadePayment {
         datosFacturacion: DatosFacturacion.fromJson(json["datos_facturacion"]),
         tipoPago: List<dynamic>.from(json["tipo_pago"].map((x) => x)),
         total: json["total"],
-        totalPago: List<TotalPago>.from(json["total_pago"].map((x) => TotalPago.fromJson(x))),
-        movimientoDetalle: List<MovimientoDetalle>.from(json["movimiento_detalle"].map((x) => MovimientoDetalle.fromJson(x))),
+        totalPago: List<TotalPago>.from(
+            json["total_pago"].map((x) => TotalPago.fromJson(x))),
+        movimientoDetalle: List<MovimientoDetalle>.from(
+            json["movimiento_detalle"]
+                .map((x) => MovimientoDetalle.fromJson(x))),
         observacion: json["observacion"],
         fechaCreacion: DateTime.parse(json["fecha_creacion"]),
-        fechaActualizacion: DateTime.parse(json["fecha_actualizacion"]),
+        fechaActualizacion: json["fecha_actualizacion"] == null
+            ? null
+            : DateTime.parse(json["fecha_actualizacion"]),
         creado: json["creado"],
         modificado: json["modificado"],
         estado: json["estado"],
@@ -157,45 +164,46 @@ class MadePayment {
         auditor: json["auditor"],
         ubicacion: json["ubicacion"],
         nombrePeriodo: json["nombre_periodo"],
-    );
+      );
 }
 
 class DatosFacturacion {
-    int facturarA;
-    String relacion;
-    int idpersona;
-    int idtipoIdentidad;
-    String tipoIdentidad;
-    int idestadoCivil;
-    String estadoCivil;
-    String identidad;
-    String apellidoPaterno;
-    String apellidoMaterno;
-    String nombres;
-    String celular;
-    String correo;
-    String direccionTrabajo;
-    String direccionVivienda;
+  int facturarA;
+  String relacion;
+  int idpersona;
+  int idtipoIdentidad;
+  String tipoIdentidad;
+  int idestadoCivil;
+  String estadoCivil;
+  String identidad;
+  String apellidoPaterno;
+  String apellidoMaterno;
+  String nombres;
+  String celular;
+  String correo;
+  String direccionTrabajo;
+  String direccionVivienda;
 
-    DatosFacturacion({
-        required this.facturarA,
-        required this.relacion,
-        required this.idpersona,
-        required this.idtipoIdentidad,
-        required this.tipoIdentidad,
-        required this.idestadoCivil,
-        required this.estadoCivil,
-        required this.identidad,
-        required this.apellidoPaterno,
-        required this.apellidoMaterno,
-        required this.nombres,
-        required this.celular,
-        required this.correo,
-        required this.direccionTrabajo,
-        required this.direccionVivienda,
-    });
+  DatosFacturacion({
+    required this.facturarA,
+    required this.relacion,
+    required this.idpersona,
+    required this.idtipoIdentidad,
+    required this.tipoIdentidad,
+    required this.idestadoCivil,
+    required this.estadoCivil,
+    required this.identidad,
+    required this.apellidoPaterno,
+    required this.apellidoMaterno,
+    required this.nombres,
+    required this.celular,
+    required this.correo,
+    required this.direccionTrabajo,
+    required this.direccionVivienda,
+  });
 
-    factory DatosFacturacion.fromJson(Map<String, dynamic> json) => DatosFacturacion(
+  factory DatosFacturacion.fromJson(Map<String, dynamic> json) =>
+      DatosFacturacion(
         facturarA: json["facturar_a"],
         relacion: json["relacion"],
         idpersona: json["idpersona"],
@@ -211,106 +219,107 @@ class DatosFacturacion {
         correo: json["correo"],
         direccionTrabajo: json["direccion_trabajo"],
         direccionVivienda: json["direccion_vivienda"],
-    );
+      );
 }
 
 class Foto {
-    String nombre;
-    String nuevoNombre;
-    String thumbnail;
-    String path;
+  String nombre;
+  String nuevoNombre;
+  String thumbnail;
+  String path;
 
-    Foto({
-        required this.nombre,
-        required this.nuevoNombre,
-        required this.thumbnail,
-        required this.path,
-    });
+  Foto({
+    required this.nombre,
+    required this.nuevoNombre,
+    required this.thumbnail,
+    required this.path,
+  });
 
-    factory Foto.fromJson(Map<String, dynamic> json) => Foto(
+  factory Foto.fromJson(Map<String, dynamic> json) => Foto(
         nombre: json["nombre"],
         nuevoNombre: json["nuevo_nombre"],
         thumbnail: json["thumbnail"],
         path: json["path"],
-    );
+      );
 }
 
 class MovimientoDetalle {
-    int id;
-    int idproducto;
-    String producto;
-    String tipoProducto;
-    DateTime fechaInicio;
-    DateTime fechaFin;
-    bool recurrente;
-    bool obligatorio;
-    int idimpuesto;
-    String codigoImpuesto;
-    String nombreImpuesto;
-    int valorImpuesto;
-    bool aplicaDescuento;
-    dynamic iddescuento;
-    dynamic nombreDescuento;
-    dynamic descuento;
-    dynamic iddescuentoProductoMovimiento;
-    int descuentoProductoMovimiento;
-    int idestadoMovimiento;
-    String estadoMovimiento;
-    int cantidad;
-    num precioProductoDeuda;
-    List<Precio> precio;
-    num deuda;
-    List<Pago> pago;
-    num deudaRestante;
-    num pagoReal;
-    String descripcion;
-    String archivo;
-    String observacion;
-    DateTime fechaCreacion;
-    DateTime fechaActualizacion;
-    String creado;
-    String modificado;
-    bool estado;
+  int id;
+  int idproducto;
+  String producto;
+  String tipoProducto;
+  DateTime fechaInicio;
+  DateTime fechaFin;
+  bool recurrente;
+  bool obligatorio;
+  int idimpuesto;
+  String codigoImpuesto;
+  String nombreImpuesto;
+  int valorImpuesto;
+  bool aplicaDescuento;
+  dynamic iddescuento;
+  dynamic nombreDescuento;
+  double descuento;
+  dynamic iddescuentoProductoMovimiento;
+  int descuentoProductoMovimiento;
+  int idestadoMovimiento;
+  String estadoMovimiento;
+  int cantidad;
+  num? precioProductoDeuda;
+  List<Precio> precio;
+  num deuda;
+  List<Pago> pago;
+  num? deudaRestante;
+  num? pagoReal;
+  String descripcion;
+  String? archivo;
+  String? observacion;
+  DateTime fechaCreacion;
+  DateTime? fechaActualizacion;
+  String creado;
+  String? modificado;
+  bool estado;
 
-    MovimientoDetalle({
-        required this.id,
-        required this.idproducto,
-        required this.producto,
-        required this.tipoProducto,
-        required this.fechaInicio,
-        required this.fechaFin,
-        required this.recurrente,
-        required this.obligatorio,
-        required this.idimpuesto,
-        required this.codigoImpuesto,
-        required this.nombreImpuesto,
-        required this.valorImpuesto,
-        required this.aplicaDescuento,
-        this.iddescuento,
-        this.nombreDescuento,
-        this.descuento,
-        this.iddescuentoProductoMovimiento,
-        required this.descuentoProductoMovimiento,
-        required this.idestadoMovimiento,
-        required this.estadoMovimiento,
-        required this.cantidad,
-        required this.precioProductoDeuda,
-        required this.precio,
-        required this.deuda,
-        required this.pago,
-        required this.deudaRestante,
-        required this.pagoReal,
-        required this.descripcion,
-        required this.archivo,
-        required this.observacion,
-        required this.fechaCreacion,
-        required this.fechaActualizacion,
-        required this.creado,
-        required this.modificado,
-        required this.estado,
-    });
+  MovimientoDetalle({
+    required this.id,
+    required this.idproducto,
+    required this.producto,
+    required this.tipoProducto,
+    required this.fechaInicio,
+    required this.fechaFin,
+    required this.recurrente,
+    required this.obligatorio,
+    required this.idimpuesto,
+    required this.codigoImpuesto,
+    required this.nombreImpuesto,
+    required this.valorImpuesto,
+    required this.aplicaDescuento,
+    this.iddescuento,
+    this.nombreDescuento,
+    required this.descuento,
+    this.iddescuentoProductoMovimiento,
+    required this.descuentoProductoMovimiento,
+    required this.idestadoMovimiento,
+    required this.estadoMovimiento,
+    required this.cantidad,
+    required this.precioProductoDeuda,
+    required this.precio,
+    required this.deuda,
+    required this.pago,
+    required this.deudaRestante,
+    required this.pagoReal,
+    required this.descripcion,
+    required this.archivo,
+    required this.observacion,
+    required this.fechaCreacion,
+    required this.fechaActualizacion,
+    required this.creado,
+    required this.modificado,
+    required this.estado,
+  });
 
-    factory MovimientoDetalle.fromJson(Map<String, dynamic> json) => MovimientoDetalle(
+  factory MovimientoDetalle.fromJson(Map<String, dynamic> json) =>
+      MovimientoDetalle(
         id: json["id"],
         idproducto: json["idproducto"],
         producto: json["producto"],
@@ -326,14 +335,19 @@ class MovimientoDetalle {
         aplicaDescuento: json["aplica_descuento"],
         iddescuento: json["iddescuento"],
         nombreDescuento: json["nombre_descuento"],
-        descuento: json["descuento"],
+        descuento: json["descuento"] != null && json["descuento"] != ""
+            ? json["descuento"] is int
+                ? json["descuento"].toDouble()
+                : json["descuento"]
+            : 0,
         iddescuentoProductoMovimiento: json["iddescuento_producto_movimiento"],
         descuentoProductoMovimiento: json["descuento_producto_movimiento"],
         idestadoMovimiento: json["idestado_movimiento"],
         estadoMovimiento: json["estado_movimiento"],
         cantidad: json["cantidad"],
         precioProductoDeuda: json["precio_producto_deuda"],
-        precio: List<Precio>.from(json["precio"].map((x) => Precio.fromJson(x))),
+        precio:
+            List<Precio>.from(json["precio"].map((x) => Precio.fromJson(x))),
         deuda: json["deuda"],
         pago: List<Pago>.from(json["pago"].map((x) => Pago.fromJson(x))),
         deudaRestante: json["deuda_restante"],
@@ -342,55 +356,56 @@ class MovimientoDetalle {
         archivo: json["archivo"],
         observacion: json["observacion"],
         fechaCreacion: DateTime.parse(json["fecha_creacion"]),
-        fechaActualizacion: DateTime.parse(json["fecha_actualizacion"]),
+        fechaActualizacion: json["fecha_actualizacion"] != null
+            ? DateTime.parse(json["fecha_actualizacion"])
+            : null,
         creado: json["creado"],
         modificado: json["modificado"],
         estado: json["estado"],
-    );
+      );
 }
 
 class Pago {
-    int valor;
-    int fecha;
+  dynamic valor;
+  int fecha;
 
-    Pago({
-        required this.valor,
-        required this.fecha,
-    });
+  Pago({
+    required this.valor,
+    required this.fecha,
+  });
 
-    factory Pago.fromJson(Map<String, dynamic> json) => Pago(
+  factory Pago.fromJson(Map<String, dynamic> json) => Pago(
         valor: json["valor"],
         fecha: json["fecha"],
-    );
+      );
 }
 
 class Precio {
-    int valor;
-    DateTime fecha;
+  int valor;
+  DateTime fecha;
 
-    Precio({
-        required this.valor,
-        required this.fecha,
-    });
+  Precio({
+    required this.valor,
+    required this.fecha,
+  });
 
-    factory Precio.fromJson(Map<String, dynamic> json) => Precio(
+  factory Precio.fromJson(Map<String, dynamic> json) => Precio(
         valor: json["valor"],
         fecha: DateTime.parse(json["fecha"]),
-    );
- 
+      );
 }
 
 class TotalPago {
-    String valor;
-    DateTime fecha;
+  dynamic valor;
+  DateTime fecha;
 
-    TotalPago({
-        required this.valor,
-        required this.fecha,
-    });
+  TotalPago({
+    required this.valor,
+    required this.fecha,
+  });
 
-    factory TotalPago.fromJson(Map<String, dynamic> json) => TotalPago(
+  factory TotalPago.fromJson(Map<String, dynamic> json) => TotalPago(
         valor: json["valor"],
         fecha: DateTime.parse(json["fecha"]),
-    );
+      );
 }

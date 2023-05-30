@@ -14,7 +14,7 @@ class CardMadePayWidget extends StatelessWidget {
     int abonado = 0;
 
     madePayment.movimientoDetalle.forEach((element) {
-      total += element.pagoReal;
+      total += element.pagoReal??0;
       if (element.idestadoMovimiento == 2) {
         complete++;
       } else if (element.idestadoMovimiento == 3) {

@@ -15,7 +15,7 @@ class CardPayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    controller.text = producto.deudaReal?.toString() ?? "";
+    controller.text =producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -108,7 +108,7 @@ class CardPayWidget extends StatelessWidget {
                 selected.value = value!;
                 if (value) {
                   // totalPay.value += producto.precio;
-                  controller.text = producto.deudaReal.toString();
+                  controller.text = producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
                   totalPay[producto.idproducto] =
                       producto.deudaReal!.toDouble();
                 } else {
@@ -151,7 +151,7 @@ class CardPayWidget extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            "\$${producto.deudaReal}",
+            "\$${producto.estado=="PENDIENTE"? producto.deudaReal: producto.deudaRestante}",
             style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
@@ -202,12 +202,12 @@ class CardPayWidget extends StatelessWidget {
                           return;
                         }
                         if (double.parse(value) > producto.deudaReal!) {
-                          controller.text = producto.deudaReal.toString();
+                          controller.text = producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
                           // focus al final
                           controller.selection = TextSelection.fromPosition(
                               TextPosition(offset: controller.text.length));
                           totalPay[producto.idproducto] =
-                              producto.deudaReal!.toDouble();
+                              producto.estado=="PENDIENTE"? producto.deudaReal?.toDouble()??0: producto.deudaRestante.toDouble();
                           return;
                         }
                         totalPay[producto.idproducto] = double.parse(value);

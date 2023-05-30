@@ -23,7 +23,7 @@ class PayRegisterController extends GetxController {
   final banksEntity = <Bank>[].obs;
 
   TextEditingController codeComprobante = TextEditingController();
-  TextEditingController dateComprobante = TextEditingController();
+  final dateText = "".obs;
 
   File? file;
   final nameFile = "".obs;
@@ -53,7 +53,7 @@ class PayRegisterController extends GetxController {
           type: TypeSnackBar.error);
       return;
     }
-    if (dateComprobante.text.isEmpty) {
+    if (dateText.value.isEmpty) {
       showSnackBar("Ingrese la fecha del comprobante",
           type: TypeSnackBar.error);
       return;
@@ -68,32 +68,43 @@ class PayRegisterController extends GetxController {
     Map<String, dynamic> payType = {
       "id": DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
       "tarjeta": "NINGUNA",
-      "idTarjeta": "9",
-      "idTipo": typePay[int.parse(valueTypePay.value)].id,
+      "idtarjeta": "9",
+      "idtipo": typePay[int.parse(valueTypePay.value)].id,
       "tipo": typePay[int.parse(valueTypePay.value)].tipo,
       "idbanco": banksEntity[int.parse(valueBanc.value)].id,
       "banco": banksEntity[int.parse(valueBanc.value)].nombre,
+      "codigo": codeComprobante.text,
       "valor": pdc.total,
       "fecha": DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
     };
     // print(body);
-
-    var response = await prp.registerPay(
-      idCliente: cc.data!.id,
-      tipoPago: payType,
-      productos: pdc.products,
-      descuento: pdc.disscount,
-      pago: pdc.total,
-      fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
-      celularFactura: cc.data!.datosFacturacion.celular,
-      correoFactura: cc.data!.datosFacturacion.correo,
-      direccioFactura: cc.data!.datosFacturacion.direccionVivienda,
-      nombresFactura:
-          "${cc.data!.datosFacturacion.apellidoPaterno} ${cc.data!.datosFacturacion.apellidoMaterno} ${cc.data!.datosFacturacion.nombres}",
-      file: file!,
-      token: dashboardController.modules.token,
-    );
-    // print(response);
+    try {
+      var response = await prp.registerPay(
+        idCliente: cc.data!.id,
+        tipoPago: payType,
+        productos: pdc.products,
+        descuento: pdc.disscount,
+        pago: pdc.total,
+        fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+        celularFactura: cc.data!.datosFacturacion.celular,
+        correoFactura: cc.data!.datosFacturacion.correo,
+        direccioFactura: cc.data!.datosFacturacion.direccionVivienda,
+        nombresFactura:
+            "${cc.data!.datosFacturacion.apellidoPaterno} ${cc.data!.datosFacturacion.apellidoMaterno} ${cc.data!.datosFacturacion.nombres}",
+        file: file!,
+        token: dashboardController.modules.token,
+      );
+      if (response.ok) {
+        Get.back();
+        Get.back();
+        cc.refreshController.requestRefresh();
+        showSnackBar(response.observacion, type: TypeSnackBar.success);
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.error);
+      }
+    } catch (e) {
+      showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
+    }
     // if(response["ok"]){
     //   showSnackBar("Pago registrado correctamente", type: TypeSnackBar.success);
     //   Get.back();

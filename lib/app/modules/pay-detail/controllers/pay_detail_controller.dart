@@ -4,9 +4,9 @@ import 'package:get/get.dart';
 
 class PayDetailController extends GetxController {
   late CollectingController collectingController;
-  double total=0;
-  double disscount=0;
-  double subTotal=0;
+  double total = 0;
+  double disscount = 0;
+  double subTotal = 0;
   late List<Producto> products;
 
   @override
@@ -16,13 +16,19 @@ class PayDetailController extends GetxController {
         .map((e) => e)
         .reduce((value, element) => value + element);
     // productos quie estan en pays y en productos
-    products = collectingController.data!.productos.where((element) =>
-        collectingController.pays.keys.contains(element.idproducto)).toList();
-        print(products);
-     for (var element in products) {
-      disscount +=element.descuentoMostrarEtiqueta? double.parse(element.descuento): 0;
-     }
-     subTotal = total + disscount;
+    products = List.from(collectingController.data!.productos.where((element) =>
+        collectingController.pays.keys.contains(element.idproducto)));
+    print(products);
+    for (var element in products) {
+      element.pagoReal= collectingController.pays[element.idproducto]!;
+      element.pagoReal2 = collectingController.pays[element.idproducto]!;
+      element.deudaRestante2 = element.deuda - collectingController.pays[element.idproducto]!;
+      element.pago.add({"valor": collectingController.pays[element.idproducto]!, "fecha": DateTime.now().microsecond})  ;
+      disscount += element.descuentoMostrarEtiqueta
+          ? double.parse(element.descuento)
+          : 0;
+    }
+    subTotal = total + disscount;
     super.onInit();
   }
 
