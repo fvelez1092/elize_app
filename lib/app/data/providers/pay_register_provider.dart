@@ -21,32 +21,76 @@ class PayRegisterProvider extends GetConnect {
   }
 
   Future<Response> registerPay({
-    required String cliente,
-    required double total,
+    required int idCliente,
     required List<Producto> productos,
-    required int descuento,
-    required tipoPago,
-    required DateTime fechaMovimiento,
-    required int pago,
+    required double descuento,
+    required Map<String, dynamic> tipoPago,
+    required String fechaMovimiento,
+    required double pago,
+    required String nombresFactura,
+    required String celularFactura,
+    required String correoFactura,
+    required String direccioFactura,
     required File file,
+    required String token,
   }) async {
     final data = jsonEncode({
-      "cliente": cliente,
-      "total": total,
+      "idCliente": idCliente,
+      "total": pago,
       "productos": productos,
       "descuento": descuento,
-      "tipo_pago": tipoPago,
+      "tipoPago": [tipoPago],
       "fecha_movimiento": fechaMovimiento,
-      "pago": pago,
+      "pago": [
+        {
+          "valor": pago,
+          "fecha": fechaMovimiento,
+        }
+      ],
+      "observacion": "",
+      "estado": true,
+      "accion": "registrar",
+      "activar_facturacion": false,
+      "nombres_factura": nombresFactura,
+      "celular_factura": celularFactura,
+      "correo_factura": correoFactura,
+      "direccion_factura": direccioFactura,
     });
-    MultipartFile body = MultipartFile(
+    MultipartFile fileMP = MultipartFile(
       file,
       filename: file.path.split('/').last,
     );
 
-    FormData form = FormData({});
-    form.fields.add(MapEntry("data", data));
-    form.files.add(MapEntry("file", body));
-    return await post("/actializar-movimiento", body);
+    FormData form = FormData({
+      "idCliente": idCliente,
+      "total": pago,
+      "productos": jsonEncode(productos),
+      "descuento": descuento,
+      "tipoPago": jsonEncode([tipoPago]),
+      "fecha_movimiento": fechaMovimiento,
+      "pago": jsonEncode([
+        {
+          "valor": pago,
+          "fecha": fechaMovimiento,
+        }
+      ]),
+      "observacion": "",
+      "estado": true,
+      "accion": "registrar",
+      "activvar_facturacion": false,
+      "nombres_factura": nombresFactura,
+      "celular_factura": celularFactura,
+      "correo_factura": correoFactura,
+      "direccion_factura": direccioFactura,
+      "archivo": file.readAsBytesSync(),
+    });
+   
+    return await post(
+      "/actualizar-movimiento",
+      form,
+      headers: {
+        "x-access-token": token,
+      },
+    );
   }
 }
