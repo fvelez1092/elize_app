@@ -23,8 +23,8 @@ class ExpiredWalletResponseModel {
     factory ExpiredWalletResponseModel.fromJson(Map<String, dynamic> json) => ExpiredWalletResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<DataExpiredWallet>.from(json["datos"].map((x) => DataExpiredWallet.fromJson(x))),
-        verNotas: json["ver_notas"],
+        datos:json["datos"]!=null? List<DataExpiredWallet>.from(json["datos"].map((x) => DataExpiredWallet.fromJson(x))):null,
+        verNotas: json["ver_notas"]??false,
     );
 
 }

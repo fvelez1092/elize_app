@@ -14,7 +14,7 @@ class CardMadePayWidget extends StatelessWidget {
     int abonado = 0;
 
     madePayment.movimientoDetalle.forEach((element) {
-      total += element.pagoReal??0;
+      total += element.pagoReal ?? 0;
       if (element.idestadoMovimiento == 2) {
         complete++;
       } else if (element.idestadoMovimiento == 3) {
@@ -38,13 +38,14 @@ class CardMadePayWidget extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 color: ColorsApp.negroTitles),
           ),
-          Text(productos,
-              style: const TextStyle(
-                  fontSize: 14,
-                  color: ColorsApp.titleDrawer,
-                  fontWeight: FontWeight.w400)),
+          if (complete > 0 || abonado > 0)
+            Text(productos,
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: ColorsApp.titleDrawer,
+                    fontWeight: FontWeight.w400)),
           const SizedBox(
-            height: 10,
+            height: 5,
           ),
           botPrice(total)
         ],

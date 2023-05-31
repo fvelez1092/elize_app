@@ -28,12 +28,13 @@ class PayRegisterProvider extends GetConnect {
     required Map<String, dynamic> tipoPago,
     required String fechaMovimiento,
     required double pago,
-    required String nombresFactura,
-    required String celularFactura,
-    required String correoFactura,
-    required String direccioFactura,
+    required String? nombresFactura,
+    required String? celularFactura,
+    required String? correoFactura,
+    required String? direccioFactura,
     required File file,
     required String token,
+    required int idPersonaEstudiante
   }) async {
     // final data = jsonEncode({
     //   "idCliente": idCliente,
@@ -88,7 +89,7 @@ class PayRegisterProvider extends GetConnect {
     });
    form.files.add(MapEntry("archivos", fileMP));
     var response =await post(
-      "/actualizar-movimiento",
+      "/actualizar-movimiento?idpersona_estudiante=$idPersonaEstudiante",
       form,
       headers: {
         "x-access-token": token,

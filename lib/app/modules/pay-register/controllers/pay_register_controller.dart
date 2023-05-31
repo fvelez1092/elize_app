@@ -12,6 +12,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -62,6 +63,11 @@ class PayRegisterController extends GetxController {
       showSnackBar("Ingrese el comprobante", type: TypeSnackBar.error);
       return;
     }
+     await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Cargando',
+      maskType: EasyLoadingMaskType.black,
+    );
     DateTime now = DateTime.now();
     CollectingController cc = Get.find();
     PayDetailController pdc = Get.find();
@@ -86,13 +92,16 @@ class PayRegisterController extends GetxController {
         descuento: pdc.disscount,
         pago: pdc.total,
         fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
-        celularFactura: cc.data!.datosFacturacion.celular,
-        correoFactura: cc.data!.datosFacturacion.correo,
-        direccioFactura: cc.data!.datosFacturacion.direccionVivienda,
-        nombresFactura:
-            "${cc.data!.datosFacturacion.apellidoPaterno} ${cc.data!.datosFacturacion.apellidoMaterno} ${cc.data!.datosFacturacion.nombres}",
+        celularFactura: cc.data!.datosFacturacion?.celular,
+        correoFactura: cc.data!.datosFacturacion?.correo,
+        direccioFactura: cc.data!.datosFacturacion?.direccionVivienda,
+        nombresFactura: cc.data!.datosFacturacion == null
+            ? null
+            : "${cc.data!.datosFacturacion!.apellidoPaterno} ${cc.data!.datosFacturacion!.apellidoMaterno} ${cc.data!.datosFacturacion!.nombres}",
         file: file!,
         token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
       );
       if (response.ok) {
         Get.back();
@@ -104,6 +113,8 @@ class PayRegisterController extends GetxController {
       }
     } catch (e) {
       showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
+    }finally{
+      EasyLoading.dismiss();
     }
     // if(response["ok"]){
     //   showSnackBar("Pago registrado correctamente", type: TypeSnackBar.success);
@@ -115,7 +126,11 @@ class PayRegisterController extends GetxController {
 
   Future<void> fetchBanks() async {
     try {
-      var result = await bp.getbanks(token: dashboardController.modules.token);
+      var result = await bp.getbanks(
+        token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+      );
       if (result.ok) {
         banksEntity.value = result.datos!;
         try {
@@ -133,8 +148,11 @@ class PayRegisterController extends GetxController {
 
   Future<void> fetchPaymentsType() async {
     try {
-      var result =
-          await ptp.getPaymentsType(token: dashboardController.modules.token);
+      var result = await ptp.getPaymentsType(
+        token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+      );
       if (result.ok) {
         typePay.value = result.datos!;
 

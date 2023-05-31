@@ -24,9 +24,9 @@ class MadePaymentsResponseModel {
       MadePaymentsResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<MadePayment>.from(
-            json["datos"].map((x) => MadePayment.fromJson(x))),
-        verNotas: json["ver_notas"],
+        datos:json["datos"]!=null? List<MadePayment>.from(
+            json["datos"].map((x) => MadePayment.fromJson(x))):null,
+        verNotas: json["ver_notas"]??false,
       );
 }
 
@@ -45,7 +45,7 @@ class MadePayment {
   int idcliente;
   String cliente;
   bool estadoCliente;
-  DatosFacturacion datosFacturacion;
+  DatosFacturacion? datosFacturacion;
   List<dynamic> tipoPago;
   String total;
   List<TotalPago> totalPago;
@@ -132,7 +132,7 @@ class MadePayment {
         idcliente: json["idcliente"],
         cliente: json["cliente"],
         estadoCliente: json["estado_cliente"],
-        datosFacturacion: DatosFacturacion.fromJson(json["datos_facturacion"]),
+        datosFacturacion: json["datos_facturacion"]!=null? DatosFacturacion.fromJson(json["datos_facturacion"]):null,
         tipoPago: List<dynamic>.from(json["tipo_pago"].map((x) => x)),
         total: json["total"],
         totalPago: List<TotalPago>.from(

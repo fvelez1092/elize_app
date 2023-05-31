@@ -18,10 +18,10 @@ class BankProvider extends GetConnect {
   }
 
  Future<BankResponseModel> getbanks(
-      {required String token}) async {
+      {required String token,required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
-      '/mostrar-bancos',
+      '/mostrar-bancos?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

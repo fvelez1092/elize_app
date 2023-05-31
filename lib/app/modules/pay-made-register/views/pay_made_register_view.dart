@@ -83,26 +83,30 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                       style: stileTextBasic.copyWith(
                           fontWeight: FontWeight.w800, fontSize: 17),
                     ),
-                    const SizedBox(
-                      height: 8,
-                    ),
-                    Text(
-                      "Datos de facturacion:",
-                      style: stileTextBasic,
-                    ),
+                    if (controller.madePayment.datosFacturacion != null)
+                      const SizedBox(
+                        height: 8,
+                      ),
+                    if (controller.madePayment.datosFacturacion != null)
+                      Text(
+                        "Datos de facturacion:",
+                        style: stileTextBasic,
+                      ),
                     const SizedBox(
                       height: 4,
                     ),
-                    Text(
-                      "${controller.madePayment.datosFacturacion.nombres} ${controller.madePayment.datosFacturacion.apellidoPaterno} ${controller.madePayment.datosFacturacion.apellidoMaterno}",
+                    if (controller.madePayment.datosFacturacion != null)Text(
+                      "${controller.madePayment.datosFacturacion!.nombres} ${controller.madePayment.datosFacturacion!.apellidoPaterno} ${controller.madePayment.datosFacturacion!.apellidoMaterno}",
                       style: stileTextBasic.copyWith(
                           fontWeight: FontWeight.w800, fontSize: 16),
                     ),
-                    const SizedBox(
-                      height: 4,
-                    ),
-                    Text(controller.madePayment.datosFacturacion.correo,
-                        style: stileTextBasic),
+                    if (controller.madePayment.datosFacturacion != null)
+                      const SizedBox(
+                        height: 4,
+                      ),
+                    if (controller.madePayment.datosFacturacion != null)
+                      Text(controller.madePayment.datosFacturacion!.correo,
+                          style: stileTextBasic),
                     const SizedBox(height: 15),
                     main(),
                     Container(
@@ -162,33 +166,34 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
             ),
           ),
         ),
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xffF0F3FC),
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: const Icon(
-                Icons.file_download_outlined,
-                size: 25,
-              ),
-            ),
-            const SizedBox(width: 15),
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xffF0F3FC),
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: const Icon(
-                Icons.share_outlined,
-                size: 25,
-              ),
-            ),
-          ],
-        )
+        // Row(
+        //   children: [
+        //     Container(
+        //       padding: const EdgeInsets.all(8),
+        //       decoration: BoxDecoration(
+        //         color: const Color(0xffF0F3FC),
+        //         borderRadius: BorderRadius.circular(50),
+        //       ),
+        //       child: const Icon(
+        //         Icons.file_download_outlined,
+        //         size: 25,
+        //       ),
+        //     ),
+        //     const SizedBox(width: 15),
+        //     Container(
+        //       padding: const EdgeInsets.all(8),
+        //       decoration: BoxDecoration(
+        //         color: const Color(0xffF0F3FC),
+        //         borderRadius: BorderRadius.circular(50),
+        //       ),
+        //       child: const Icon(
+        //         Icons.share_outlined,
+        //         size: 25,
+        //       ),
+        //     ),
+        //   ],
+        // )
+      
       ],
     );
   }

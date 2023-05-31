@@ -24,8 +24,8 @@ class CollectingResponseModel {
       CollectingResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<DataCollecting>.from(
-            json["datos"].map((x) => DataCollecting.fromJson(x))),
+        datos:json["datos"]!=null? List<DataCollecting>.from(
+            json["datos"].map((x) => DataCollecting.fromJson(x))):null,
         verNotas: json["ver_notas"],
       );
 }
@@ -37,7 +37,7 @@ class DataCollecting {
   int idmatricula;
   String codigoMatricula;
   String cliente;
-  DataFacturacion datosFacturacion;
+  DataFacturacion? datosFacturacion;
   Foto foto;
   int idcurso;
   int idcursoparalelo;
@@ -96,7 +96,7 @@ class DataCollecting {
         idmatricula: json["idmatricula"],
         codigoMatricula: json["codigo_matricula"],
         cliente: json["cliente"],
-        datosFacturacion: DataFacturacion.fromJson(json["datos_facturacion"]),
+        datosFacturacion:json["datos_facturacion"]!=null? DataFacturacion.fromJson(json["datos_facturacion"]):null,
         foto: Foto.fromJson(json["foto"]),
         idcurso: json["idcurso"],
         idcursoparalelo: json["idcursoparalelo"],

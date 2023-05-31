@@ -18,10 +18,10 @@ class MadePaymentsProvider extends GetConnect {
   }
 
  Future<MadePaymentsResponseModel> getMoviments(
-      {required String token}) async {
+      {required String token,required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
-      '/mostrar-movimientos',
+      '/mostrar-movimientos?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },
