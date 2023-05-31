@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/made_payments_response_model.dart';
+import 'package:elize/app/modules/collecting/widgets/state_pay_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -22,7 +23,7 @@ class CardMadePayWidget extends StatelessWidget {
       }
     });
     String productos =
-        "${complete > 0 ? "$complete producto${complete > 1 ? "s" : ""} completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
+        "${complete > 0 ? "$complete${complete > 1 ? "s" : ""} completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -44,6 +45,10 @@ class CardMadePayWidget extends StatelessWidget {
                     fontSize: 14,
                     color: ColorsApp.titleDrawer,
                     fontWeight: FontWeight.w400)),
+          const SizedBox(
+            height: 5,
+          ),
+          StatePayWidget(madePayment: madePayment),
           const SizedBox(
             height: 5,
           ),

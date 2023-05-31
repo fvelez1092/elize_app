@@ -12,7 +12,7 @@ class PayMadeRegisterController extends GetxController {
     madePayment = Get.arguments;
     madePayment.movimientoDetalle.forEach((element) {
       total +=element.pagoReal??0;
-      disscount +=   element.descuento;
+      disscount +=   element.descuentoProductoMovimiento;
     });
     subTotal = total + disscount;
     super.onInit();

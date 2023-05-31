@@ -24,7 +24,7 @@ class PayDetailController extends GetxController {
       element.pagoReal2 = collectingController.pays[element.idproducto]!;
       element.deudaRestante2 = element.deuda - collectingController.pays[element.idproducto]!;
       element.pago.add({"valor": collectingController.pays[element.idproducto]!, "fecha": DateTime.now().microsecond})  ;
-      disscount += element.descuentoMostrarEtiqueta
+      disscount += element.descuentoMostrarEtiqueta && element.estado =="PENDIENTE"
           ? double.parse(element.descuento)
           : 0;
     }

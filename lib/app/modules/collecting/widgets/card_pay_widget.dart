@@ -110,7 +110,7 @@ class CardPayWidget extends StatelessWidget {
                   // totalPay.value += producto.precio;
                   controller.text = producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
                   totalPay[producto.idproducto] =
-                      producto.deudaReal!.toDouble();
+                      producto.estado=="PENDIENTE"?producto.deudaReal!.toDouble(): producto.deudaRestante.toDouble();
                 } else {
                   totalPay.remove(producto.idproducto);
                 }

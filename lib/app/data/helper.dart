@@ -30,7 +30,7 @@ String valorParseado(double number) {
   if (doublePart == 0.0) {
     return intPart.toString();
   }
-  return number.toString();
+  return number.toStringAsFixed(2);
 }
 
 Future<ModulesResponse> fetchInitialData({

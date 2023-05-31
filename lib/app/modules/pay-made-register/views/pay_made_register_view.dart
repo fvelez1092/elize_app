@@ -1,5 +1,6 @@
 import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/app_bar_widget.dart';
+import 'package:elize/app/modules/collecting/widgets/state_pay_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -29,7 +30,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
               child: BodyWidget(
                 children: [
                   ContainerSectionWidget(children: [
-                    rowEstate(),
+                    StatePayWidget(madePayment: controller.madePayment),
                     const SizedBox(
                       height: 10,
                     ),
@@ -141,62 +142,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
     );
   }
 
-  Row rowEstate() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(50),
-              border: Border.all(
-                color: controller.madePayment.idestadoMovimiento == 2
-                    ? ColorsApp.green
-                    : Get.theme.colorScheme.onSurface,
-                width: 2,
-              )),
-          child: Text(
-            controller.madePayment.estadoMovimiento,
-            style: TextStyle(
-              color: controller.madePayment.idestadoMovimiento == 2
-                  ? ColorsApp.green
-                  : Get.theme.colorScheme.onSurface,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        // Row(
-        //   children: [
-        //     Container(
-        //       padding: const EdgeInsets.all(8),
-        //       decoration: BoxDecoration(
-        //         color: const Color(0xffF0F3FC),
-        //         borderRadius: BorderRadius.circular(50),
-        //       ),
-        //       child: const Icon(
-        //         Icons.file_download_outlined,
-        //         size: 25,
-        //       ),
-        //     ),
-        //     const SizedBox(width: 15),
-        //     Container(
-        //       padding: const EdgeInsets.all(8),
-        //       decoration: BoxDecoration(
-        //         color: const Color(0xffF0F3FC),
-        //         borderRadius: BorderRadius.circular(50),
-        //       ),
-        //       child: const Icon(
-        //         Icons.share_outlined,
-        //         size: 25,
-        //       ),
-        //     ),
-        //   ],
-        // )
-      
-      ],
-    );
-  }
+  
 
   Container main() {
     return Container(
