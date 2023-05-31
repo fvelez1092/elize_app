@@ -139,7 +139,7 @@ class CalendarView extends GetView<CalendarController> {
         // !controller.isLoading.value && controller.events.isNotEmpty
         // ?
         Obx(
-          () => ActivitiesWidget(
+          () => EventsWidget(
             // loading: controller.isLoading.value,
             events: controller.events
                 .where((e) => isSameDay(e.fechaInicio, _selectedDay.value)

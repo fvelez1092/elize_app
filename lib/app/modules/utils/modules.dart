@@ -25,10 +25,10 @@ final Map<String, String> modulesString = {
 };
 
 final Map<String, IconData> myIconsModules = {
-  "home": Icons.home,
-  "school": Icons.school,
-  "list_alt": Icons.list_alt,
-  "local_post_office": Icons.local_post_office,
-  "account_balance_wallet": Icons.account_balance_wallet,
-  "calendar_today": Icons.calendar_today,
+  "home": Icons.home_outlined,
+  "school": Icons.school_outlined,
+  "list_alt": Icons.list_alt_outlined,
+  "local_post_office": Icons.local_post_office_outlined,
+  "account_balance_wallet": Icons.account_balance_wallet_outlined,
+  "calendar_today": Icons.calendar_today_outlined,
 };

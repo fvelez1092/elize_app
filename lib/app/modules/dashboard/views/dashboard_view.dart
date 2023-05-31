@@ -16,7 +16,6 @@ class DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.background,
-     
       body: Column(
         children: [
           // simulate safeArea
@@ -47,9 +46,12 @@ class DashboardView extends StatelessWidget {
           items: controller.modules.modulos
               .map(
                 (e) => BottomNavigationBarItem(
-                  icon: Icon(myIconsModules[e.icono],
-                      size: 30, color: ColorsApp.botonIcons),
-                  label: "a",
+                  icon: Icon(
+                    myIconsModules[e.icono],
+                    size: 30,
+                    color: Get.theme.colorScheme.onPrimary,
+                  ),
+                  label: e.modulo,
                   backgroundColor: Get.theme.colorScheme.surface,
                   activeIcon: Icon(myIconsModules[e.icono],
                       size: 30, color: Get.theme.colorScheme.primary),

@@ -16,9 +16,10 @@ class ColorsApp {
   static const red = Color(0xFFFF000C);
   static const warning = Colors.yellow;
   static const hintText = Color(0xff9e9e9e);
-  static const background = Color(0XFFEBECF0);
+  static const background = Color(0XFFF4F6F8);
   static const backgroundCards = lightGrey;
   static const titles = Color(0xff4A4A4A);
+  static const titlesSecundary = Color(0xFF9C9898);
   static const titles2 = Color(0xFFCDCBCB);
   static const success = Color(0xFF1DD973);
   static const orange = Color(0xFFFF7F00);
@@ -46,7 +47,7 @@ final lightTheme = ThemeData(
     background: ColorsApp.background,
     error: ColorsApp.red,
     onPrimary: ColorsApp.titles, //letters
-    onSecondary: ColorsApp.cyanStrong,
+    onSecondary: ColorsApp.titlesSecundary,
     onSurface: Color(0xff5F6368),
     onBackground: ColorsApp.lightGrey,
     onPrimaryContainer: Color(0xff0080F6),

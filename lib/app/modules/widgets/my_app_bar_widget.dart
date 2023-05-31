@@ -11,7 +11,7 @@ class MyAppBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     return Container(
-      padding:GlobalMemory.to.padding,
+      padding: GlobalMemory.to.padding,
       height: height * 0.08,
       alignment: Alignment.center,
       // color: Get.theme.colorScheme.surface,
@@ -24,14 +24,16 @@ class MyAppBarWidget extends StatelessWidget {
               Scaffold.of(context).openDrawer();
             },
             child: Container(
-              padding: const EdgeInsets.all(7),
+              // padding: const EdgeInsets.all(7),
+              width: GlobalMemory.to.height < 750 ? 38 : 42,
+              height: GlobalMemory.to.height < 750 ? 38 : 42,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(50),
               ),
               child: const Icon(
                 Icons.menu,
-                size: 20,
+                size: 22,
               ),
             ),
           ),
@@ -59,14 +61,16 @@ class MyAppBarWidget extends StatelessWidget {
                   representatives: dashboardController.representativesActives);
             },
             child: Container(
-              padding: const EdgeInsets.all(7),
+              // padding: const EdgeInsets.all(7),
+              width: GlobalMemory.to.height < 750 ? 38 : 42,
+              height: GlobalMemory.to.height < 750 ? 38 : 42,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(50),
               ),
               child: const Icon(
                 Icons.people,
-                size: 20,
+                size: 22,
               ),
             ),
           ),

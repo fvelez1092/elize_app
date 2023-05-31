@@ -6,6 +6,8 @@ const double heightAppBar360w = 50;
 const double sizeIcons = 27;
 const double sizeIcons360w = 23;
 
+const borderRadius = 15.0;
+
 
 const String dontEthernet = 'Tardó mucho en hacer la petición, verifica tu conexión a internet por favor';
 
