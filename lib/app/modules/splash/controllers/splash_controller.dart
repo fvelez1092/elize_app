@@ -14,7 +14,8 @@ class SplashController extends GetxController {
   void onInit() {
     GlobalMemory.to.height = Get.height;
     GlobalMemory.to.width = Get.width;
-    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.06);
+    GlobalMemory.to.padding =
+        EdgeInsets.symmetric(horizontal: Get.width * 0.06);
     super.onInit();
   }
 
@@ -61,20 +62,24 @@ class SplashController extends GetxController {
               var index = GlobalMemory.to.representatives.indexWhere(
                   (element) => element.idpersonaEstudiante == idRepresentative);
               GlobalMemory.to.representativeSelected = index;
-              var modules = await fetchInitialData(
-                  idinstitucion: GlobalMemory.to.institution.idinstitucion,
-                  idperiodo: representative.idperiodo,
-                  idpersona: GlobalMemory.to.institution.idpersona,
-                  idpersonaEstudiante: representative.idpersonaEstudiante,
-                  idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-                  tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-                  plataforma: "MÓVIL",
-                  serie: GlobalMemory.to.userIdDevice!,
-                  showLoading: false);
-              if (modules.recuperacion) {
-                return Get.offAndToNamed(Routes.confirmPassword);
+              try {
+                var modules = await fetchInitialData(
+                    idinstitucion: GlobalMemory.to.institution.idinstitucion,
+                    idperiodo: representative.idperiodo,
+                    idpersona: GlobalMemory.to.institution.idpersona,
+                    idpersonaEstudiante: representative.idpersonaEstudiante,
+                    idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+                    tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+                    plataforma: "MÓVIL",
+                    serie: GlobalMemory.to.userIdDevice!,
+                    showLoading: false);
+                if (modules.recuperacion) {
+                  return Get.offAndToNamed(Routes.confirmPassword);
+                }
+                Get.offAndToNamed(Routes.dashboard, arguments: modules);
+              } catch (e) {
+                print(e);
               }
-              Get.offAndToNamed(Routes.dashboard, arguments: modules);
             } catch (e) {
               Get.offAndToNamed(Routes.representatives);
             }

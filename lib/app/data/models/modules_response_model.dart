@@ -114,7 +114,7 @@ class Module {
   String url;
   bool menu;
   String descripcion;
-  List<ModulosDetalle> modulosDetalle;
+  List<ModulosDetalle>? modulosDetalle;
 
   factory Module.fromJson(Map<String, dynamic> json) => Module(
         id: json["id"],
@@ -124,8 +124,8 @@ class Module {
         url: json["url"],
         menu: json["menu"],
         descripcion: json["descripcion"],
-        modulosDetalle: List<ModulosDetalle>.from(
-            json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x))),
+        modulosDetalle:json["modulos_detalle"]!=null? List<ModulosDetalle>.from(
+            json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x))):null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -137,7 +137,8 @@ class Module {
         "menu": menu,
         "descripcion": descripcion,
         "modulos_detalle":
-            List<dynamic>.from(modulosDetalle.map((x) => x.toJson())),
+         modulosDetalle!=null?
+            List<dynamic>.from(modulosDetalle!.map((x) => x.toJson())) :null,
       };
 }
 

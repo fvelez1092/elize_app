@@ -64,9 +64,7 @@ class MyDrawer extends StatelessWidget {
                     color: Get.theme.colorScheme.onPrimary),
                 textAlign: TextAlign.center),
             const SizedBox(height: 10),
-            const Divider(
-             
-            ),
+            const Divider(),
 
             // const SizedBox(height: 8),
             Container(
@@ -107,8 +105,7 @@ class MyDrawer extends StatelessWidget {
               child: reprentante(dashboardController.modules.nombresUsuario),
             ),
             const SizedBox(height: 8),
-            const Divider(
-            ),
+            const Divider(),
 
             Expanded(
               child: ListView(
@@ -128,9 +125,7 @@ class MyDrawer extends StatelessWidget {
                   //   lineColor: ColorsApp.lineDrawer,
                   //   paddingbottom: 8,
                   // ),
-                  const Divider(
-                  
-                  ),
+                  const Divider(),
                   const SizedBox(height: 8),
                   ..._rowOptionMore(),
                   const SizedBox(height: 8),
@@ -177,30 +172,52 @@ class MyDrawer extends StatelessWidget {
   }
 
   List<Widget> _rowOptionModules() => dc.modules.modulos
-      .map((e) => GestureDetector(
-            onTap: () {
-              dc.onItemTapped(dc.modules.modulos.indexOf(e));
-              Get.back();
-            },
-            child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
-                      ? ColorsApp.background
-                      : Colors.transparent,
-                ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                // margin: const EdgeInsets.symmetric(vertical: 3),
-                child: _itemRow(
-                  isSelected:
-                      dc.modules.modulos.indexOf(e) == dc.selectedIndex.value,
-                  icondata: myIconsModules[e.icono] ?? Icons.help_outline,
-                  text: e.modulo,
-                )),
-          ))
-      .toList();
+      .map(
+        (e) => GestureDetector(
+          onTap: () {
+            dc.onItemTapped(dc.modules.modulos.indexOf(e));
+            Get.back();
+          },
+          child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                    ? ColorsApp.background
+                    : Colors.transparent,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              // margin: const EdgeInsets.symmetric(vertical: 3),
+              child: _itemRow(
+                isSelected:
+                    dc.modules.modulos.indexOf(e) == dc.selectedIndex.value,
+                icondata: myIconsModules[e.icono] ?? Icons.help_outline,
+                text: e.modulo,
+              )),
+        ),
+      )
+      .toList()
+    ..add(GestureDetector(
+      onTap: () {
+        Get.back();
+        Get.toNamed(Routes.collecting);
+      },
+      child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: Colors.transparent,
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          // margin: const EdgeInsets.symmetric(vertical: 3),
+          child: _itemRow(
+            isSelected: false,
+            icondata:
+                myIconsModules[dc.collecting!.icono] ?? Icons.help_outline,
+            text: dc.collecting!.modulo,
+          )),
+    ));
+  // agregar uno mas al final
 
   List<Widget> _rowOptionMore() => [
         GestureDetector(

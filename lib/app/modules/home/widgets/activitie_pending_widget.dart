@@ -1,7 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class ActivitiePendingWidget extends StatelessWidget {
   const ActivitiePendingWidget({super.key, required this.activity});
@@ -11,10 +14,11 @@ class ActivitiePendingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         titleActivitie(),
-        const SizedBox(
-          height: 5,
+        SizedBox(
+          height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         Text(
           activity.detalle.clase,
@@ -24,17 +28,30 @@ class ActivitiePendingWidget extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary),
         ),
-        const SizedBox(
-          height: 5,
+        SizedBox(
+          height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         if (activity.aulaVirtual.habilitarPlazoExtendido)
-          Text(
-            "Plazo extendido",
-            style: TextStyle(
-                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                fontWeight: FontWeight.w700,
-                color: Get.theme.colorScheme.onPrimary),
+        TicketRoundedWidget(
+          backgroundColor: Get.theme.colorScheme.background,
+          text: "Con correccion",
+          style: TextStyle(
+            color: Get.theme.colorScheme.primary,
+            fontWeight: FontWeight.w700,
+            fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
           ),
+        ),
+        SizedBox(
+          height: GlobalMemory.to.height < 750 ? 7 : 10,
+        ),
+        Text(
+          'finaliza el ${activity.fechaEntrega.fechaEntrega.day} de ${mapMonths[activity.fechaEntrega.fechaEntrega.month]} a las ${DateFormat("hh:ss").format(activity.fechaEntrega.fechaEntrega)} ',
+          style: TextStyle(
+            fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
+            fontWeight: FontWeight.w500,
+            color: Get.theme.colorScheme.onSecondary,
+          ),
+        )
       ],
     );
   }
@@ -71,8 +88,10 @@ class ActivitiePendingWidget extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary,
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+            // textAlign: TextAlign.end,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.clip,
           ),
         ),
       ],

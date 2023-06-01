@@ -1,9 +1,9 @@
-import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
+import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
@@ -58,6 +58,8 @@ import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize/app/modules/splash/views/splash_view.dart';
 import 'package:elize/app/modules/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
 import 'package:elize/app/modules/suggestions-mailbox/views/suggestions_mailbox_view.dart';
+import 'package:elize/app/modules/task/bindings/task_binding.dart';
+import 'package:elize/app/modules/task/views/task_view.dart';
 import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
 import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
 
@@ -211,6 +213,11 @@ class AppPages {
       page: () => PayMadeRegisterView(),
       arguments: MadePayment,
       binding: PayMadeRegisterBinding(),
+    ),
+    GetPage(
+      name: _Paths.TASK,
+      page: () => TaskView(),
+      binding: TaskBinding(),
     ),
   ];
 }

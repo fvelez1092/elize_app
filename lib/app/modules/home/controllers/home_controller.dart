@@ -56,10 +56,14 @@ class HomeController extends GetxController {
               dashboardController.representativeSelected.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
-      dontReadComunications.value = response.datos;
-      // sort by date desc
-      dontReadComunications
-          .sort((a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
+      if (response.ok) {
+        dontReadComunications.value = response.datos;
+        // sort by date desc
+        dontReadComunications.sort(
+            (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
+      }else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
       // limit 5
     } catch (e) {
       if (kDebugMode) {
@@ -82,13 +86,13 @@ class HomeController extends GetxController {
           token: dashboardController.modules.token);
       if (response.ok == true) {
         // if more than 5 activities, show only 5
-        if (response.datos.length > 5) {
-          pendingActivity.assignAll(response.datos.sublist(0, 5));
-          more5 = true;
-        } else {
-          pendingActivity.assignAll(response.datos);
-        }
-        // pendingActivity.value = response.datos;
+        // if (response.datos.length > 5) {
+        //   pendingActivity.assignAll(response.datos.sublist(0, 5));
+        //   more5 = true;
+        // } else {
+          // pendingActivity.assignAll(response.datos);
+        // }
+        pendingActivity.value = response.datos;
         // pendingActivity.value = [];
       } else {
         // logout

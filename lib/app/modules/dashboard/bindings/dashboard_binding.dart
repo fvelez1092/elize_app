@@ -14,6 +14,8 @@ import 'package:elize/app/modules/comunications/controllers/comunications_contro
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
+import 'package:elize/app/modules/task/bindings/task_binding.dart';
+import 'package:elize/app/modules/task/controllers/task_controller.dart';
 import 'package:get/get.dart';
 
 import '../controllers/dashboard_controller.dart';
@@ -44,11 +46,15 @@ class DashboardBinding extends Bindings {
     Get.lazyPut<CalendarController>(
         () => CalendarController(cp: Get.put(CalendarProvider())));
 
-    Get.lazyPut<CollectingController>(() => CollectingController(
-          cp: Get.put(CollectingProvider()),
-          ewp: Get.put(ExpiredWalletProvider()),
-          mpp: Get.put(MadePaymentsProvider()),
-          ));
+    // Get.lazyPut<CollectingController>(() => CollectingController(
+    //       cp: Get.put(CollectingProvider()),
+    //       ewp: Get.put(ExpiredWalletProvider()),
+    //       mpp: Get.put(MadePaymentsProvider()),
+    //       ));
+
+    Get.lazyPut<TaskController>(
+      () => TaskController(),
+    );
     Get.lazyPut<ActivitieProvider>(
       () => ActivitieProvider(),
       fenix: true,

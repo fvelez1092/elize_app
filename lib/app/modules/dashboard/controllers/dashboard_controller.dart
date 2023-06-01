@@ -17,11 +17,17 @@ class DashboardController extends GetxController {
   final periodSelected = "0".obs;
   late List<Representado> representativesActives;
   late Representado representativeSelected;
+  Module? collecting;
 // profile
 
   @override
   void onInit() async {
     modules = Get.arguments;
+    collecting =
+        modules.modulos.firstWhereOrNull((element) => element.id == 27);
+    if (collecting != null) {
+      modules.modulos.removeWhere((element) => element.id == 27);
+    }
     representativesActives = modules.representados;
     representativeSelected = representativesActives.firstWhere(
       (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
