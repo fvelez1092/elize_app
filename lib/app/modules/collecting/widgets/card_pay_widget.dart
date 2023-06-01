@@ -41,7 +41,7 @@ class CardPayWidget extends StatelessWidget {
 
   Row headInfo() {
     var finish = producto.fechaFin.isBefore(DateTime.now());
-    var time = getTiempo(producto.fechaFin, DateTime.now());
+    var tiempo = getTiempo(producto.fechaFin, DateTime.now());
     return Row(
       children: [
         Expanded(
@@ -83,7 +83,8 @@ class CardPayWidget extends StatelessWidget {
                 //         color: ColorsApp.red,
                 //         fontWeight: FontWeight.w400)),
                 Text(
-                    "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
+                    // "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
+                    "Con retraso de ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                     style: const TextStyle(
                         fontSize: 11,
                         color: ColorsApp.red,

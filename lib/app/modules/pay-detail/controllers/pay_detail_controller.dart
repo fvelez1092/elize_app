@@ -20,12 +20,17 @@ class PayDetailController extends GetxController {
         collectingController.pays.keys.contains(element.idproducto)));
     print(products);
     for (var element in products) {
+      element.descuento= element.descuentoMostrarEtiqueta && element.estado =="PENDIENTE"
+          ? element.descuento is String ? double.parse(element.descuento) : element.descuento
+          : 0;
       element.pagoReal= collectingController.pays[element.idproducto]!;
       element.pagoReal2 = collectingController.pays[element.idproducto]!;
       element.deudaRestante2 = element.deuda - collectingController.pays[element.idproducto]!;
+      element.deuda= element.estado =="PENDIENTE"?(element.deudaReal??0) : element.deudaRestante;
+      element.deudaRestante= element.deuda - collectingController.pays[element.idproducto]!;
       element.pago.add({"valor": collectingController.pays[element.idproducto]!, "fecha": DateTime.now().microsecond})  ;
       disscount += element.descuentoMostrarEtiqueta && element.estado =="PENDIENTE"
-          ? double.parse(element.descuento)
+          ?element.descuento is String ? double.parse(element.descuento) : element.descuento
           : 0;
     }
     subTotal = total + disscount;

@@ -23,7 +23,7 @@ class CardMadePayWidget extends StatelessWidget {
       }
     });
     String productos =
-        "${complete > 0 ? "$complete${complete > 1 ? "s" : ""} completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
+        "${complete > 0 ? "$complete completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
