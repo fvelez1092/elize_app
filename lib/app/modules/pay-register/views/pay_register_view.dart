@@ -111,11 +111,27 @@ class PayRegisterView extends GetView<PayRegisterController> {
           initialDate: DateTime.now(),
           firstDate: DateTime(2018),
           lastDate: DateTime(2030),
-        ).then((value) => controller.dateComprobante.text =
-            value?.toString().split(" ")[0] ?? controller.dateComprobante.text);
+        ).then((value) => controller.dateText.value =
+            value?.toString().split(" ")[0] ?? controller.dateText.value);
       },
-      child:
-          AbsorbPointer(child: textField(controller.dateComprobante, "Código")),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        height: 45,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Get.theme.colorScheme.onBackground,
+        ),
+        alignment: Alignment.centerLeft,
+        child: Obx(
+          ()=> Text(controller.dateText.value,
+              style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: ColorsApp.negroTitles)),
+        ),
+      ),
     );
   }
 
@@ -177,7 +193,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
                 fontWeight: FontWeight.w600),
           ),
           style: const TextStyle(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w700,
               color: ColorsApp.negroTitles),
         ));

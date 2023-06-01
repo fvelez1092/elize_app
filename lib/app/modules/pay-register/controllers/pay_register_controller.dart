@@ -1,16 +1,20 @@
 import 'dart:io';
 
 import 'package:elize/app/data/models/bank_response_model.dart';
+import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/data/models/payment_type_response_model.dart';
 import 'package:elize/app/data/providers/bank_provider.dart';
 import 'package:elize/app/data/providers/pay_register_provider.dart';
 import 'package:elize/app/data/providers/payment_type_provider.dart';
 import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
+import 'package:elize/app/modules/pay-detail/controllers/pay_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class PayRegisterController extends GetxController {
   final valueTypePay = "0".obs;
@@ -20,7 +24,7 @@ class PayRegisterController extends GetxController {
   final banksEntity = <Bank>[].obs;
 
   TextEditingController codeComprobante = TextEditingController();
-  TextEditingController dateComprobante = TextEditingController();
+  final dateText = "".obs;
 
   File? file;
   final nameFile = "".obs;
@@ -30,7 +34,8 @@ class PayRegisterController extends GetxController {
 
   PayRegisterProvider prp;
 
-  PayRegisterController({required this.bp, required this.ptp, required this.prp});
+  PayRegisterController(
+      {required this.bp, required this.ptp, required this.prp});
   @override
   void onInit() {
     Future.wait([
@@ -44,33 +49,73 @@ class PayRegisterController extends GetxController {
   void onClose() {}
 
   Future<void> registerPay() async {
-     if(codeComprobante.text.isEmpty){
-      showSnackBar("Ingrese el código del comprobante", type: TypeSnackBar.error);
+    if (codeComprobante.text.isEmpty) {
+      showSnackBar("Ingrese el código del comprobante",
+          type: TypeSnackBar.error);
       return;
     }
-    if(dateComprobante.text.isEmpty){
-      showSnackBar("Ingrese la fecha del comprobante", type: TypeSnackBar.error);
+    if (dateText.value.isEmpty) {
+      showSnackBar("Ingrese la fecha del comprobante",
+          type: TypeSnackBar.error);
       return;
     }
-    if(file == null){
+    if (file == null) {
       showSnackBar("Ingrese el comprobante", type: TypeSnackBar.error);
       return;
     }
-
-    var body = {
-      "idTipoPago": typePay[int.parse(valueTypePay.value)].id,
-      "idEntidadBancaria": banksEntity[int.parse(valueBanc.value)].id,
-      "codigoComprobante": codeComprobante.text,
-      "fechaComprobante": dateComprobante.text,
-      "archivoComprobante": file
-    };
+     await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Cargando',
+      maskType: EasyLoadingMaskType.black,
+    );
+    DateTime now = DateTime.now();
     CollectingController cc = Get.find();
-    print(body);
-    // var response =await prp.registerPay(
-    //   cliente:cc.data!.cliente,
-    //   productos: 
-    // );
-    // print(response);
+    PayDetailController pdc = Get.find();
+    Map<String, dynamic> payType = {
+      "id": DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+      "tarjeta": "NINGUNA",
+      "idtarjeta": "9",
+      "idtipo": typePay[int.parse(valueTypePay.value)].id,
+      "tipo": typePay[int.parse(valueTypePay.value)].tipo,
+      "idbanco": banksEntity[int.parse(valueBanc.value)].id,
+      "banco": banksEntity[int.parse(valueBanc.value)].nombre,
+      "codigo": codeComprobante.text,
+      "valor": pdc.total,
+      "fecha": DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+    };
+    // print(body);
+    try {
+      var response = await prp.registerPay(
+        idCliente: cc.data!.id,
+        tipoPago: payType,
+        productos: pdc.products,
+        descuento: pdc.disscount,
+        pago: pdc.total,
+        fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+        celularFactura: cc.data!.datosFacturacion?.celular,
+        correoFactura: cc.data!.datosFacturacion?.correo,
+        direccioFactura: cc.data!.datosFacturacion?.direccionVivienda,
+        nombresFactura: cc.data!.datosFacturacion == null
+            ? null
+            : "${cc.data!.datosFacturacion!.apellidoPaterno} ${cc.data!.datosFacturacion!.apellidoMaterno} ${cc.data!.datosFacturacion!.nombres}",
+        file: file!,
+        token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+      );
+      if (response.ok) {
+        Get.back();
+        Get.back();
+        cc.refreshController.requestRefresh();
+        showSnackBar(response.observacion, type: TypeSnackBar.success);
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.error);
+      }
+    } catch (e) {
+      showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
+    }finally{
+      EasyLoading.dismiss();
+    }
     // if(response["ok"]){
     //   showSnackBar("Pago registrado correctamente", type: TypeSnackBar.success);
     //   Get.back();
@@ -81,7 +126,11 @@ class PayRegisterController extends GetxController {
 
   Future<void> fetchBanks() async {
     try {
-      var result = await bp.getbanks(token: dashboardController.modules.token);
+      var result = await bp.getbanks(
+        token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+      );
       if (result.ok) {
         banksEntity.value = result.datos!;
         try {
@@ -99,11 +148,14 @@ class PayRegisterController extends GetxController {
 
   Future<void> fetchPaymentsType() async {
     try {
-      var result =
-          await ptp.getPaymentsType(token: dashboardController.modules.token);
+      var result = await ptp.getPaymentsType(
+        token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+      );
       if (result.ok) {
         typePay.value = result.datos!;
-        
+
         try {
           valueTypePay.value =
               result.datos!.indexWhere((element) => element.id == 3).toString();

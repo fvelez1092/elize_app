@@ -1,0 +1,66 @@
+import 'package:elize/app/data/models/made_payments_response_model.dart';
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+class StatePayWidget extends StatelessWidget {
+  const StatePayWidget({super.key, required this.madePayment});
+  final MadePayment madePayment;
+  @override
+  Widget build(BuildContext context) {
+    
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(50),
+              border: Border.all(
+                color: madePayment.idestadoMovimiento == 2
+                    ? ColorsApp.success
+                    : Get.theme.colorScheme.onSurface,
+                width: 2,
+              )),
+          child: Text(
+            madePayment.estadoMovimiento,
+            style: TextStyle(
+              color: madePayment.idestadoMovimiento == 2
+                  ? ColorsApp.success
+                  : Get.theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        // Row(
+        //   children: [
+        //     Container(
+        //       padding: const EdgeInsets.all(8),
+        //       decoration: BoxDecoration(
+        //         color: const Color(0xffF0F3FC),
+        //         borderRadius: BorderRadius.circular(50),
+        //       ),
+        //       child: const Icon(
+        //         Icons.file_download_outlined,
+        //         size: 25,
+        //       ),
+        //     ),
+        //     const SizedBox(width: 15),
+        //     Container(
+        //       padding: const EdgeInsets.all(8),
+        //       decoration: BoxDecoration(
+        //         color: const Color(0xffF0F3FC),
+        //         borderRadius: BorderRadius.circular(50),
+        //       ),
+        //       child: const Icon(
+        //         Icons.share_outlined,
+        //         size: 25,
+        //       ),
+        //     ),
+        //   ],
+        // )
+      
+      ],
+    );
+  }
+}

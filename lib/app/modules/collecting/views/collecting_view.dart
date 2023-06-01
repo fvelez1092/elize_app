@@ -69,17 +69,21 @@ class CollectingView extends GetView<CollectingController> {
               items: const ["Rubros pendientes", "Pagos realizados"],
             ),
             const SizedBox(height: 5),
-            Obx(() => indexTAb.value == 0
-                ? controller.isLoading.value && controller.data == null
-                    ? const Center(child: CircularProgressIndicator())
-                    : controller.data == null
-                        ? const DontDataWidget()
-                        : _payP()
-                : controller.isLoading2.value && controller.madePayment == null
-                    ? const Center(child: CircularProgressIndicator())
-                    : controller.madePayment == null
-                        ? const DontDataWidget()
-                        : _payR()),
+            Obx(
+              () => indexTAb.value == 0
+                  ? controller.isLoading.value && controller.data == null
+                      ? const Center(child: CircularProgressIndicator())
+                      : controller.data == null
+                          ? const DontDataWidget()
+                          : _payP()
+                  : controller.isLoading2.value &&
+                          controller.madePayment == null
+                      ? const Center(child: CircularProgressIndicator())
+                      : controller.madePayment == null
+                          ? const DontDataWidget()
+                          :
+                           _payR(),
+            ),
           ]),
         ),
       ),

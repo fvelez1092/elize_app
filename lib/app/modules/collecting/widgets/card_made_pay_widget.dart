@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/made_payments_response_model.dart';
+import 'package:elize/app/modules/collecting/widgets/state_pay_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -14,7 +15,7 @@ class CardMadePayWidget extends StatelessWidget {
     int abonado = 0;
 
     madePayment.movimientoDetalle.forEach((element) {
-      total += element.pagoReal;
+      total += element.pagoReal ?? 0;
       if (element.idestadoMovimiento == 2) {
         complete++;
       } else if (element.idestadoMovimiento == 3) {
@@ -22,7 +23,7 @@ class CardMadePayWidget extends StatelessWidget {
       }
     });
     String productos =
-        "${complete > 0 ? "$complete producto${complete > 1 ? "s" : ""} completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
+        "${complete > 0 ? "$complete completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -38,13 +39,18 @@ class CardMadePayWidget extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 color: ColorsApp.negroTitles),
           ),
-          Text(productos,
-              style: const TextStyle(
-                  fontSize: 14,
-                  color: ColorsApp.titleDrawer,
-                  fontWeight: FontWeight.w400)),
+          if (complete > 0 || abonado > 0)
+            Text(productos,
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: ColorsApp.titleDrawer,
+                    fontWeight: FontWeight.w400)),
           const SizedBox(
-            height: 10,
+            height: 5,
+          ),
+          StatePayWidget(madePayment: madePayment),
+          const SizedBox(
+            height: 5,
           ),
           botPrice(total)
         ],

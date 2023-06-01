@@ -15,7 +15,7 @@ class CardPayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    controller.text = producto.deudaReal?.toString() ?? "";
+    controller.text =producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -41,7 +41,7 @@ class CardPayWidget extends StatelessWidget {
 
   Row headInfo() {
     var finish = producto.fechaFin.isBefore(DateTime.now());
-    var time = getTiempo(producto.fechaFin, DateTime.now());
+    var tiempo = getTiempo(producto.fechaFin, DateTime.now());
     return Row(
       children: [
         Expanded(
@@ -83,7 +83,8 @@ class CardPayWidget extends StatelessWidget {
                 //         color: ColorsApp.red,
                 //         fontWeight: FontWeight.w400)),
                 Text(
-                    "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
+                    // "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
+                    "Con retraso de ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                     style: const TextStyle(
                         fontSize: 11,
                         color: ColorsApp.red,
@@ -108,9 +109,9 @@ class CardPayWidget extends StatelessWidget {
                 selected.value = value!;
                 if (value) {
                   // totalPay.value += producto.precio;
-                  controller.text = producto.deudaReal.toString();
+                  controller.text = producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
                   totalPay[producto.idproducto] =
-                      producto.deudaReal!.toDouble();
+                      producto.estado=="PENDIENTE"?producto.deudaReal!.toDouble(): producto.deudaRestante.toDouble();
                 } else {
                   totalPay.remove(producto.idproducto);
                 }
@@ -151,7 +152,7 @@ class CardPayWidget extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            "\$${producto.deudaReal}",
+            "\$${producto.estado=="PENDIENTE"? producto.deudaReal: producto.deudaRestante}",
             style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
@@ -202,12 +203,12 @@ class CardPayWidget extends StatelessWidget {
                           return;
                         }
                         if (double.parse(value) > producto.deudaReal!) {
-                          controller.text = producto.deudaReal.toString();
+                          controller.text = producto.estado=="PENDIENTE"? producto.deudaReal.toString(): producto.deudaRestante.toString();
                           // focus al final
                           controller.selection = TextSelection.fromPosition(
                               TextPosition(offset: controller.text.length));
                           totalPay[producto.idproducto] =
-                              producto.deudaReal!.toDouble();
+                              producto.estado=="PENDIENTE"? producto.deudaReal?.toDouble()??0: producto.deudaRestante.toDouble();
                           return;
                         }
                         totalPay[producto.idproducto] = double.parse(value);

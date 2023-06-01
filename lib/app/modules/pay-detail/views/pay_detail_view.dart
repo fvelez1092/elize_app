@@ -50,28 +50,46 @@ class PayDetailView extends GetView<PayDetailController> {
                       height: 4,
                     ),
                     Text(dashboardController.representativeSelected.periodo),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Text(
-                      "Datos de facturacion:",
-                      style: stileTextBasic,
-                    ),
-                    const SizedBox(
-                      height: 4,
-                    ),
-                    Text(
-                      "${controller.collectingController.data!.datosFacturacion.nombres} ${controller.collectingController.data!.datosFacturacion.apellidoPaterno} ${controller.collectingController.data!.datosFacturacion.apellidoMaterno}",
-                      style: stileTextBasic.copyWith(
-                          fontWeight: FontWeight.w800, fontSize: 16),
-                    ),
-                    const SizedBox(
-                      height: 4,
-                    ),
-                    Text(
-                        controller
-                            .collectingController.data!.datosFacturacion.correo,
-                        style: stileTextBasic),
+                    if (controller
+                            .collectingController.data!.datosFacturacion !=
+                        null)
+                      const SizedBox(
+                        height: 10,
+                      ),
+                    if (controller
+                            .collectingController.data!.datosFacturacion !=
+                        null)
+                      Text(
+                        "Datos de facturacion:",
+                        style: stileTextBasic,
+                      ),
+                    if (controller
+                            .collectingController.data!.datosFacturacion !=
+                        null)
+                      const SizedBox(
+                        height: 4,
+                      ),
+                    if (controller
+                            .collectingController.data!.datosFacturacion !=
+                        null)
+                      Text(
+                        "${controller.collectingController.data!.datosFacturacion!.nombres} ${controller.collectingController.data!.datosFacturacion!.apellidoPaterno} ${controller.collectingController.data!.datosFacturacion!.apellidoMaterno}",
+                        style: stileTextBasic.copyWith(
+                            fontWeight: FontWeight.w800, fontSize: 16),
+                      ),
+                    if (controller
+                            .collectingController.data!.datosFacturacion !=
+                        null)
+                      const SizedBox(
+                        height: 4,
+                      ),
+                    if (controller
+                            .collectingController.data!.datosFacturacion !=
+                        null)
+                      Text(
+                          controller.collectingController.data!
+                              .datosFacturacion!.correo,
+                          style: stileTextBasic),
                     const SizedBox(height: 15),
                     main(),
                     Container(

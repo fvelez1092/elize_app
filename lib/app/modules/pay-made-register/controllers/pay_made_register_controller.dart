@@ -11,8 +11,8 @@ class PayMadeRegisterController extends GetxController {
   void onInit() {
     madePayment = Get.arguments;
     madePayment.movimientoDetalle.forEach((element) {
-      total +=element.pagoReal;
-      disscount += double.parse(element.descuento??"0");
+      total +=element.pagoReal??0;
+      disscount +=   element.descuentoProductoMovimiento;
     });
     subTotal = total + disscount;
     super.onInit();

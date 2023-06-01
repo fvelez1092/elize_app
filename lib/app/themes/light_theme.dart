@@ -52,9 +52,9 @@ final lightTheme = ThemeData(
     onBackground: ColorsApp.lightGrey,
     onPrimaryContainer: Color(0xff0080F6),
     onSecondaryContainer: ColorsApp.cyan,
-    onInverseSurface: ColorsApp.success,
+    // onInverseSurface: ColorsApp.success,
     onError: ColorsApp.red,
-
+    
     brightness: Brightness.light,
   ),
 );

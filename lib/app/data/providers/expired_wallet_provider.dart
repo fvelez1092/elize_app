@@ -1,4 +1,3 @@
-import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/data/models/expired_wallet_response_model.dart';
 import 'package:get/get.dart';
 
@@ -19,10 +18,10 @@ class ExpiredWalletProvider extends GetConnect {
   }
 
  Future<ExpiredWalletResponseModel> getExpiredWallet(
-      {required String token}) async {
+      {required String token,required int idPersonaEstudiante }) async {
     ////print(body);
     final response = await get(
-      '/mostrar-cartera-vencida',
+      '/mostrar-cartera-vencida?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },
@@ -33,10 +32,10 @@ class ExpiredWalletProvider extends GetConnect {
     return response.body;
   }
  Future<ExpiredWalletResponseModel> getTotalPay(
-      {required String token}) async {
+      {required String token,required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
-      '/mostrar-pago-total',
+      '/mostrar-pago-total?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

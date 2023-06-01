@@ -18,10 +18,10 @@ class PaymentTypeProvider extends GetConnect {
   }
 
  Future<PaymentTypeResponseModel> getPaymentsType(
-      {required String token}) async {
+      {required String token,required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
-      '/mostrar-tipos-pagos',
+      '/mostrar-tipos-pagos?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },
