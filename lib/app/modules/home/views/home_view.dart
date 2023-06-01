@@ -50,6 +50,7 @@ class HomeView extends GetView<HomeController> {
                         itemCount: controller.pendingActivity.length,
                         itemBuilder: (context, index) {
                           return CardGenericWidget(
+                            margin: const EdgeInsets.only(right: 15),
                             child: ActivitiePendingWidget(
                               activity: controller.pendingActivity[index],
                             ),

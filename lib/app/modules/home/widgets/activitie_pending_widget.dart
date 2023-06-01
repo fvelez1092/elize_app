@@ -12,41 +12,7 @@ class ActivitiePendingWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(children: [
-          Container(
-            width: 10,
-            height: 10,
-            // color: Colors.red,
-            decoration: BoxDecoration(
-              color:
-                  // color form string #4576a1,
-                  Color(int.parse(
-                        activity.detalle.color.substring(
-                          1,
-                          7,
-                        ),
-                        radix: 16,
-                      ) +
-                      0xFF000000),
-              borderRadius: BorderRadius.circular(500),
-            ),
-          ),
-          const SizedBox(
-            width: 10,
-          ),
-          Expanded(
-            child: Text(
-              activity.detalle.parametroCalificacion,
-              style: TextStyle(
-                fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-                fontWeight: FontWeight.w700,
-                color: Get.theme.colorScheme.onPrimary,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ]),
+        titleActivitie(),
         const SizedBox(
           height: 5,
         ),
@@ -62,13 +28,53 @@ class ActivitiePendingWidget extends StatelessWidget {
           height: 5,
         ),
         if (activity.aulaVirtual.habilitarPlazoExtendido)
-            Text(
-              "Plazo extendido",
-              style: TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.onPrimary),
+          Text(
+            "Plazo extendido",
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                fontWeight: FontWeight.w700,
+                color: Get.theme.colorScheme.onPrimary),
+          ),
+      ],
+    );
+  }
+
+  Row titleActivitie() {
+    return Row(
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          // color: Colors.red,
+          decoration: BoxDecoration(
+            color:
+                // color form string #4576a1,
+                Color(int.parse(
+                      activity.detalle.color.substring(
+                        1,
+                        7,
+                      ),
+                      radix: 16,
+                    ) +
+                    0xFF000000),
+            borderRadius: BorderRadius.circular(500),
+          ),
+        ),
+        const SizedBox(
+          width: 10,
+        ),
+        Expanded(
+          child: Text(
+            activity.detalle.parametroCalificacion,
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontWeight: FontWeight.w700,
+              color: Get.theme.colorScheme.onPrimary,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ],
     );
   }
