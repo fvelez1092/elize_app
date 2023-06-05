@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:elize/app/data/models/bank_response_model.dart';
-import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/data/models/payment_type_response_model.dart';
 import 'package:elize/app/data/providers/bank_provider.dart';
 import 'package:elize/app/data/providers/pay_register_provider.dart';
@@ -142,7 +141,7 @@ class PayRegisterController extends GetxController {
       }
       // ignore: empty_catches
     } catch (e) {
-      print(e);
+      // print(e);
     }
   }
 
@@ -165,7 +164,7 @@ class PayRegisterController extends GetxController {
       }
       // ignore: empty_catches
     } catch (e) {
-      print(e);
+      // print(e);
     }
   }
 

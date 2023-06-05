@@ -74,7 +74,7 @@ class TaskView extends GetView<TaskController> {
                 return CardTaskWidget(
                   activitie: list[index],
                   onTap: () {
-                    Get.toNamed(Routes.classActivities, arguments: list[index]);
+                    Get.toNamed(Routes.classActivityDetail, arguments: list[index]);
                   },
                 );
               },

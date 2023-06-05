@@ -78,7 +78,7 @@ class SplashController extends GetxController {
                 }
                 Get.offAndToNamed(Routes.dashboard, arguments: modules);
               } catch (e) {
-                print(e);
+                // print(e);
               }
             } catch (e) {
               Get.offAndToNamed(Routes.representatives);

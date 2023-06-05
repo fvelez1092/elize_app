@@ -110,7 +110,7 @@ class CollectingView extends GetView<CollectingController> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    Get.toNamed(Routes.PAY_MADE_REGISTER, arguments: e);
+                    Get.toNamed(Routes.payMadeRegister, arguments: e);
                   },
                   child: CardMadePayWidget(madePayment: e),
                 ),
@@ -138,7 +138,7 @@ class CollectingView extends GetView<CollectingController> {
         onPressed: () {
           // quita el focus de los textfield
           Get.focusScope!.unfocus();
-          Get.toNamed(Routes.PAY_DETAIL);
+          Get.toNamed(Routes.payDetail);
         },
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,

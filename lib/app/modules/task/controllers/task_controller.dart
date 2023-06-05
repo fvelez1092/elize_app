@@ -81,7 +81,7 @@ class TaskController extends GetxController {
         listActivitiesFinish.value = response.datos
             .where((element) => !element.aulaVirtual.botonTrabajar)
             .toList();
-        print(listActivitiesActives);
+        // print(listActivitiesActives);
       }
     } catch (e) {
       if (kDebugMode) {

@@ -141,7 +141,7 @@ class PayDetailView extends GetView<PayDetailController> {
           ),
         ),
         onPressed: () {
-          Get.toNamed(Routes.PAY_REGISTER);
+          Get.toNamed(Routes.payRegister);
         },
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

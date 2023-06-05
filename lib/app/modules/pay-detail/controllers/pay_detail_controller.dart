@@ -18,7 +18,7 @@ class PayDetailController extends GetxController {
     // productos quie estan en pays y en productos
     products = List.from(collectingController.data!.productos.where((element) =>
         collectingController.pays.keys.contains(element.idproducto)));
-    print(products);
+    // print(products);
     for (var element in products) {
       element.descuento= element.descuentoMostrarEtiqueta && element.estado =="PENDIENTE"
           ? element.descuento is String ? double.parse(element.descuento) : element.descuento

@@ -199,23 +199,23 @@ class AppPages {
       binding: ChangeRegistersBinding(),
     ),
     GetPage(
-      name: _Paths.PAY_DETAIL,
+      name: _Paths.payDetail,
       page: () => PayDetailView(),
       binding: PayDetailBinding(),
     ),
     GetPage(
-      name: _Paths.PAY_REGISTER,
+      name: _Paths.payRegister,
       page: () => PayRegisterView(),
       binding: PayRegisterBinding(),
     ),
     GetPage(
-      name: _Paths.PAY_MADE_REGISTER,
+      name: _Paths.payMadeRegister,
       page: () => PayMadeRegisterView(),
       arguments: MadePayment,
       binding: PayMadeRegisterBinding(),
     ),
     GetPage(
-      name: _Paths.TASK,
+      name: _Paths.task,
       page: () => TaskView(),
       binding: TaskBinding(),
     ),

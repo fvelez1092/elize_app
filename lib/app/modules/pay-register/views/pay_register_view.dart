@@ -147,28 +147,26 @@ class PayRegisterView extends GetView<PayRegisterController> {
             borderRadius: BorderRadius.circular(10),
             color: Get.theme.colorScheme.onSurface,
           ),
-          child: Container(
-            // color: Colors.red.shade100,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  "Añadir comprobante",
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Get.theme.colorScheme.surface,
-                      height: 1),
-                ),
-                const SizedBox(width: 10),
-                Icon(
-                  Icons.camera_alt,
-                  color: Get.theme.colorScheme.surface,
-                  size: 20,
-                )
-              ],
-            ),
+          child: 
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                "Añadir comprobante",
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Get.theme.colorScheme.surface,
+                    height: 1),
+              ),
+              const SizedBox(width: 10),
+              Icon(
+                Icons.camera_alt,
+                color: Get.theme.colorScheme.surface,
+                size: 20,
+              )
+            ],
           )),
     );
   }
@@ -187,7 +185,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
           controller: controller,
           decoration: InputDecoration(
             border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 15),
             labelStyle: TextStyle(
                 color: Get.theme.colorScheme.onSurface,
                 fontWeight: FontWeight.w600),

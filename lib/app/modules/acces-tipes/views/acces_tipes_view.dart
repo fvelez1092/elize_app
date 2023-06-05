@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
-import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';

@@ -14,14 +14,14 @@ class CardMadePayWidget extends StatelessWidget {
     int complete = 0;
     int abonado = 0;
 
-    madePayment.movimientoDetalle.forEach((element) {
+    for (var element in madePayment.movimientoDetalle) {
       total += element.pagoReal ?? 0;
       if (element.idestadoMovimiento == 2) {
         complete++;
       } else if (element.idestadoMovimiento == 3) {
         abonado++;
       }
-    });
+    }
     String productos =
         "${complete > 0 ? "$complete completado${abonado > 0 ? " y" : ""}" : ""} ${abonado > 0 ? "$abonado abonado${abonado > 1 ? "s" : ""}" : ""}";
     return Container(

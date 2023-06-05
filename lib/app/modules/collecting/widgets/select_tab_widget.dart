@@ -17,7 +17,7 @@ class SelectTabWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Color(0xFFEBECF0),
+        color: const Color(0xFFEBECF0),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

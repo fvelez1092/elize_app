@@ -238,12 +238,12 @@ class Producto {
   bool aplicaDescuento;
   int idimpuesto;
   String codigoImpuesto;
-  NombreImpuesto nombreImpuesto;
+  String nombreImpuesto;
   int valorImpuesto;
   DateTime fechaInicio;
   DateTime fechaFin;
   int idtipoProducto;
-  TipoProducto tipoProducto;
+  String tipoProducto;
   int precio;
   dynamic precioPostulacion;
   int cantidad;
@@ -337,12 +337,12 @@ class Producto {
         aplicaDescuento: json["aplica_descuento"],
         idimpuesto: json["idimpuesto"],
         codigoImpuesto: json["codigo_impuesto"],
-        nombreImpuesto: nombreImpuestoValues.map[json["nombre_impuesto"]]!,
+        nombreImpuesto: json["nombre_impuesto"],
         valorImpuesto: json["valor_impuesto"],
         fechaInicio: DateTime.parse(json["fecha_inicio"]),
         fechaFin: DateTime.parse(json["fecha_fin"]),
         idtipoProducto: json["idtipo_producto"],
-        tipoProducto: tipoProductoValues.map[json["tipo_producto"]]!,
+        tipoProducto: json["tipo_producto"],
         precio: json["precio"],
         precioPostulacion: json["precio_postulacion"],
         cantidad: json["cantidad"],
@@ -389,12 +389,12 @@ class Producto {
         "aplica_descuento": aplicaDescuento,
         "idimpuesto": idimpuesto,
         "codigo_impuesto": codigoImpuesto,
-        "nombre_impuesto": nombreImpuestoValues.reverse[nombreImpuesto],
+        "nombre_impuesto": nombreImpuesto,
         "valor_impuesto": valorImpuesto,
         "fecha_inicio": fechaInicio.toIso8601String(),
         "fecha_fin": fechaFin.toIso8601String(),
         "idtipo_producto": idtipoProducto,
-        "tipo_producto": tipoProductoValues.reverse[tipoProducto],
+        "tipo_producto": tipoProducto,
         "precio": precio,
         "precio_postulacion": precioPostulacion,
         "cantidad": cantidad,
@@ -411,7 +411,7 @@ class Producto {
         "descuento": descuento,
         "nombre_descuento": productoNombreDescuento,
         "porcentaje_descuento": productoPorcentajeDescuento,
-        "estado": estadoValues.reverse[estado],
+        "estado": estado,
         "archivo": archivo,
         "observacion": observacion,
         "fecha_creacion": fechaCreacion,
@@ -431,21 +431,21 @@ class Producto {
       };
 }
 
-enum Estado { PENDIENTE, PENDIENTE_POR_APROBAR }
+// enum Estado { PENDIENTE, PENDIENTE_POR_APROBAR }
 
-final estadoValues = EnumValues({
-  "PENDIENTE": Estado.PENDIENTE,
-  "PENDIENTE POR APROBAR": Estado.PENDIENTE_POR_APROBAR
-});
+// final estadoValues = EnumValues({
+//   "PENDIENTE": Estado.PENDIENTE,
+//   "PENDIENTE POR APROBAR": Estado.PENDIENTE_POR_APROBAR
+// });
 
-enum NombreImpuesto { IMPUESTO_IVA_0 }
+// enum NombreImpuesto { IMPUESTO_IVA_0 }
 
-final nombreImpuestoValues =
-    EnumValues({"Impuesto Iva 0%": NombreImpuesto.IMPUESTO_IVA_0});
+// final nombreImpuestoValues =
+//     EnumValues({"Impuesto Iva 0%": NombreImpuesto.IMPUESTO_IVA_0});
 
-enum TipoProducto { SERVICIO }
+// enum TipoProducto { SERVICIO }
 
-final tipoProductoValues = EnumValues({"SERVICIO": TipoProducto.SERVICIO});
+// final tipoProductoValues = EnumValues({"SERVICIO": TipoProducto.SERVICIO});
 
 class TotalPago {
   dynamic valor;

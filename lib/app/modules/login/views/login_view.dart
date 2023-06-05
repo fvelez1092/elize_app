@@ -1,11 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/login/widgets/card_form.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:elize/app/modules/utils/my_const.dart';
 
 import 'package:elize/app/modules/login/controllers/login_controller.dart';
 
@@ -72,7 +70,7 @@ class LoginView extends GetView<LoginController> {
                 // color:Colors.red,
                 height: height * 0.008,
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 child: Text(
                   "Por favor ingresa sus credenciales para iniciar sesión",
