@@ -1,7 +1,7 @@
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/card_resurce_widget.dart';
-import 'package:elize/app/modules/class-activities/widgets/task_activity_widget.dart';
+import 'package:elize/app/modules/class-activities/widgets/card_task_widget.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -21,7 +21,7 @@ import '../controllers/class_activities_controller.dart';
 
 class ClassActivitiesView extends GetView<ClassActivitiesController> {
   ClassActivitiesView({super.key});
-  final isActivities = true.obs;
+  final indexTab = 0.obs;
   final isActive = true.obs;
 
   final roomController = Get.find<RoomClassController>();
@@ -35,7 +35,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             onTap: () {
               Get.back();
             },
-            isFirstActivate: isActivities,
+            isFirstActivate: indexTab,
             title: controller.classRoom.asignatura,
             subTitle1: "Actividades",
             subTitle2: "Recursos",
@@ -44,7 +44,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           ),
           Expanded(
               child: Obx(() =>
-                  isActivities.value ? _infoAtivities() : _infoResources()))
+                  indexTab.value==0? _infoAtivities() : _infoResources()))
         ]),
       ),
     );

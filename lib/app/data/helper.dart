@@ -1,8 +1,12 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+// ignore: depend_on_referenced_packages
+import 'package:path_provider/path_provider.dart';
 
 const String apiUrl = 'https://test.api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.108:3100';
@@ -74,6 +78,24 @@ Future<ModulesResponse> fetchInitialData({
   return respuesta;
   // update();
 }
+
+Future<void> downloadFile(String urlDown, String name) async {
+    // final status = await Permission.storage.request();
+    // loading
+    showSnackBar("Descargando archivo", type: TypeSnackBar.info);
+
+    // if (status.isGranted) {
+    final externalDir = await getExternalStorageDirectory();
+    await FlutterDownloader.enqueue(
+      url: '$filesUrl/$urlDown',
+      savedDir: externalDir!.path,
+      fileName: name,
+      showNotification: true,
+      openFileFromNotification: true,
+      timeout: 4000,
+      allowCellular: true,
+    );
+  }
 
 
 enum MyTime {

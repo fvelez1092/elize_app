@@ -8,11 +8,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+// enum ScreenSize { small, medium, large }
 class GlobalMemory {
   // final streamController = StreamController<bool>.broadcast();
   // Stream get stream => streamController.stream;
   late double height;
   late double width;
+
   late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
 

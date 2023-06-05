@@ -32,6 +32,8 @@ import 'package:elize/app/modules/confirm-password/bindings/confirm_password_bin
 import 'package:elize/app/modules/confirm-password/views/confirm_password_view.dart';
 import 'package:elize/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize/app/modules/dashboard/views/dashboard_view.dart';
+import 'package:elize/app/modules/dashboard_room_class/bindings/dashboard_room_class_binding.dart';
+import 'package:elize/app/modules/dashboard_room_class/views/dashboard_room_class_view.dart';
 import 'package:elize/app/modules/home/bindings/home_binding.dart';
 import 'package:elize/app/modules/home/views/home_view.dart';
 import 'package:elize/app/modules/institutions/bindings/institutions_binding.dart';
@@ -218,6 +220,11 @@ class AppPages {
       name: _Paths.task,
       page: () => TaskView(),
       binding: TaskBinding(),
+    ),
+    GetPage(
+      name: _Paths.DASHBOARD_ROOM_CLASS,
+      page: () => DashboardRoomClassView(),
+      binding: DashboardRoomClassBinding(),
     ),
   ];
 }

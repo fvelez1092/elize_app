@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyAppBarWidget extends StatelessWidget {
-  const MyAppBarWidget({super.key});
+  const MyAppBarWidget({super.key, this.text, this.onPressedBack});
+  final String? text;
+  final Function? onPressedBack;
 
   @override
   Widget build(BuildContext context) {
@@ -14,15 +16,17 @@ class MyAppBarWidget extends StatelessWidget {
       padding: GlobalMemory.to.padding,
       height: height * 0.08,
       alignment: Alignment.center,
-      // color: Get.theme.colorScheme.surface,
+      color: Get.theme.colorScheme.background,
       child: Row(
         children: <Widget>[
           InkWell(
-            onTap: () {
-              // open the drawer
-              Get.focusScope!.unfocus();
-              Scaffold.of(context).openDrawer();
-            },
+            onTap: onPressedBack != null
+                ? onPressedBack!()
+                : () {
+                    // open the drawer
+                    Get.focusScope!.unfocus();
+                    Scaffold.of(context).openDrawer();
+                  },
             child: Container(
               // padding: const EdgeInsets.all(7),
               width: GlobalMemory.to.height < 750 ? 38 : 42,
@@ -31,8 +35,8 @@ class MyAppBarWidget extends StatelessWidget {
                 color: Get.theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(50),
               ),
-              child: const Icon(
-                Icons.menu,
+              child: Icon(
+                onPressedBack!=null?Icons.arrow_back :Icons.menu,
                 size: 22,
               ),
             ),
@@ -41,9 +45,16 @@ class MyAppBarWidget extends StatelessWidget {
             width: 10,
           ),
           // image fron network,
-          Obx(
-            () => Expanded(
-              child: Text(
+          Expanded(
+            child: text!=null? Text(text!,
+                style: TextStyle(
+                  color: Get.theme.colorScheme.onPrimary,
+                  fontSize: height < 850 ? 18 : 20,
+                  fontWeight: FontWeight.w700,
+                ),
+                maxLines: 2,)
+            : Obx(
+              () => Text(
                 dashboardController.modules
                     .modulos[dashboardController.selectedIndex.value].modulo,
                 style: TextStyle(

@@ -118,8 +118,10 @@ class CardTaskWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                  const SizedBox(width: 15),
-                  if (activitie.aulaVirtual.correccion > 0)
+                  if (activitie.aulaVirtual.entregado &&
+                      activitie.aulaVirtual.habilitarPlazoExtendido)
+                    const SizedBox(width: 15),
+                  if (activitie.aulaVirtual.habilitarPlazoExtendido)
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: const BorderRadius.all(
@@ -139,10 +141,13 @@ class CardTaskWidget extends StatelessWidget {
                     )
                 ],
               ),
-            SizedBox(
-              height: GlobalMemory.to.height < 750 ? 5 : 7,
-            ),
+            if (activitie.aulaVirtual.habilitarPlazoExtendido ||
+                activitie.aulaVirtual.entregado)
+              SizedBox(
+                height: GlobalMemory.to.height < 750 ? 5 : 7,
+              ),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: Text(
@@ -153,7 +158,7 @@ class CardTaskWidget extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w900,
                         // italics
-                        fontStyle: FontStyle.italic,
+                        fontStyle: FontStyle.normal,
                         color: Get.theme.colorScheme.onSecondary),
                   ),
                 ),
@@ -162,39 +167,21 @@ class CardTaskWidget extends StatelessWidget {
                     // activitie.aulaVirtual.entregado &&
                     activitie.calificacion.calificacion != null)
                   activitie.calificacion.modoCalificacion == "CUMPLIMIENTO"
-                      ? Container(
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(5)),
-                            color: Get.theme.colorScheme.onBackground,
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 2),
-                          child: Icon(
-                            activitie.calificacion.calificacion
-                                ? Icons.check
-                                : Icons.close,
-                            color: activitie.calificacion.calificacion
-                                ? Colors.green
-                                : Colors.red,
-                          ),
-                        )
-                      : Container(
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(5)),
-                            color: Get.theme.colorScheme.onBackground,
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 2),
-                          child: Text(
-                            activitie.calificacion.calificacion ?? "",
-                            style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: ColorsApp.titleDrawer),
-                          ),
-                        )
+                      ? Icon(
+                        activitie.calificacion.calificacion
+                            ? Icons.check
+                            : Icons.close,
+                        color: activitie.calificacion.calificacion
+                            ? Colors.green
+                            : Colors.red,
+                      )
+                      : Text(
+                        activitie.calificacion.calificacion ?? "",
+                        style: TextStyle(
+                            fontSize: GlobalMemory.to.height < 750 ? 18 : 20,
+                            fontWeight: FontWeight.w600,
+                            color: Get.theme.colorScheme.onPrimary),
+                      )
               ],
             ),
           ]),
