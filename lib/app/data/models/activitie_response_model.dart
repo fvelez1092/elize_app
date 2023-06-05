@@ -54,14 +54,14 @@ class Activitie {
   FechaEntrega fechaEntrega;
 
   factory Activitie.fromJson(Map<String, dynamic> json) => Activitie(
-        aulaVirtual: AulaVirtual.fromJson(json["aula_virtual"]),
+        aulaVirtual: AulaVirtual.fromJson(json["aula"]),
         detalle: Detalle.fromJson(json["detalle"]),
         calificacion: Calificacion.fromJson(json["calificacion"]),
         fechaEntrega: FechaEntrega.fromJson(json["fecha_entrega"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "aula_virtual": aulaVirtual.toJson(),
+        "aula": aulaVirtual.toJson(),
         "detalle": detalle.toJson(),
         "calificacion": calificacion.toJson(),
         "fecha_entrega": fechaEntrega.toJson(),

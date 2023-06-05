@@ -2,6 +2,7 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/card_activity_widget.dart';
 import 'package:elize/app/modules/class-activities/widgets/card_resurce_widget.dart';
+import 'package:elize/app/modules/class-activities/widgets/task_activity_widget.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -152,7 +153,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
               )
             : Column(
                 children: list.map((item) {
-                return CardActivityWidget(
+                return CardTaskWidget(
                     activitie: item,
                     onTap: () {
                       if (!controller.isLoading.value) {

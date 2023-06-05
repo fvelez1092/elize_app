@@ -8,6 +8,7 @@ import 'package:elize/app/data/providers/expired_wallet_provider.dart';
 import 'package:elize/app/data/providers/made_payments_provider.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
 import 'package:elize/app/data/providers/partial_provider.dart';
+import 'package:elize/app/data/providers/task_provider.dart';
 import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
 import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
@@ -53,7 +54,9 @@ class DashboardBinding extends Bindings {
     //       ));
 
     Get.lazyPut<TaskController>(
-      () => TaskController(),
+      () => TaskController(
+        ap: Get.put(TaskProvider()),
+      ),
     );
     Get.lazyPut<ActivitieProvider>(
       () => ActivitieProvider(),

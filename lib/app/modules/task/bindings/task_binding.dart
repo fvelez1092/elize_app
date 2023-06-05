@@ -6,7 +6,7 @@ class TaskBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<TaskController>(
-      () => TaskController(),
+      () => TaskController(ap: Get.find()),
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,9 +14,7 @@ class AppBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     return Container(
-      // padding: const EdgeInsets.symmetric(
-      //   horizontal: 15,
-      // ),
+      padding: GlobalMemory.to.padding,
       width: double.infinity,
       height: height * 0.08,
       decoration: const BoxDecoration(
@@ -51,14 +50,29 @@ class AppBarWidget extends StatelessWidget {
             ),
           ),
           // CENTER
-          if (text != null)
-            Text(
-              text!,
-              style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: ColorsApp.textAppBarSection),
+          SizedBox(
+            width: GlobalMemory.to.height < 750 ? 10 : 15,
+          ),
+          Expanded(
+            child: Container(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                text ?? "",
+                style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: ColorsApp.textAppBarSection),
+              ),
             ),
+          ),
+          // if (text != null)
+          //   Text(
+          //     text!,
+          //     style: const TextStyle(
+          //         fontSize: 18,
+          //         fontWeight: FontWeight.w800,
+          //         color: ColorsApp.textAppBarSection),
+          //   ),
         ],
       ),
     );
