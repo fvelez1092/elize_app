@@ -32,6 +32,7 @@ abstract class Routes {
   static const payRegister = _Paths.payRegister;
   static const payMadeRegister = _Paths.payMadeRegister;
   static const task = _Paths.task;
+  static const dashboardRoomClass = _Paths.dashboardRoomClass;
 }
 
 abstract class _Paths {
@@ -63,4 +64,5 @@ abstract class _Paths {
   static const payRegister = '/pay-register';
   static const payMadeRegister = '/pay-made-register';
   static const task = '/task';
+  static const dashboardRoomClass = '/dashboard-room-class';
 }

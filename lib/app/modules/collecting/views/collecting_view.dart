@@ -20,84 +20,83 @@ class CollectingView extends GetView<CollectingController> {
   CollectingView({super.key});
   @override
   Widget build(BuildContext context) {
-    return Stack(children: [
-      SizedBox(
-        height: double.infinity,
-        child: RefreshWidget(
-          controller: controller.refreshController,
-          onRefresh: controller.refresPage,
-          child: BodyWidget(children: [
-            const SizedBox(height: 10),
-            Obx(
-              () => Text(
-                indexTAb.value == 0
-                    ? "Deuda con retraso de pago"
-                    : "Total pagado",
-                style:
-                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+    return SafeArea(
+      child: Scaffold(
+        body: Column(
+          children: [
+            Expanded(
+              child: RefreshWidget(
+                controller: controller.refreshController,
+                onRefresh: controller.refresPage,
+                child: BodyWidget(children: [
+                  const SizedBox(height: 10),
+                  Obx(
+                    () => Text(
+                      indexTAb.value == 0
+                          ? "Deuda con retraso de pago"
+                          : "Total pagado",
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w400),
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Obx(
+                        () => Text(
+                            indexTAb.value == 0
+                                ? "\$${controller.totalExpiredWallet}"
+                                : "\$${controller.totalPayMade}",
+                            style: const TextStyle(
+                                fontSize: 35,
+                                fontWeight: FontWeight.w800,
+                                color: ColorsApp.negroTitles)),
+                      ),
+                      // usd
+                      const Padding(
+                        padding: EdgeInsets.only(top: 8.0, left: 5),
+                        child: Text("USD",
+                            style: TextStyle(
+                                fontSize: 8,
+                                fontWeight: FontWeight.w800,
+                                color: ColorsApp.negroTitles)),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  SelectTabWidget(
+                    isFirstActivate: indexTAb,
+                    items: const ["Rubros pendientes", "Pagos realizados"],
+                  ),
+                  const SizedBox(height: 5),
+                  Obx(
+                    () => indexTAb.value == 0
+                        ? controller.isLoading.value && controller.data == null
+                            ? const Center(child: CircularProgressIndicator())
+                            : controller.data == null
+                                ? const DontDataWidget()
+                                : _payP()
+                        : controller.isLoading2.value &&
+                                controller.madePayment == null
+                            ? const Center(child: CircularProgressIndicator())
+                            : controller.madePayment == null
+                                ? const DontDataWidget()
+                                : _payR(),
+                  ),
+                ]),
               ),
             ),
-            const SizedBox(height: 5),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Obx(
-                  () => Text(
-                      indexTAb.value == 0
-                          ? "\$${controller.totalExpiredWallet}"
-                          : "\$${controller.totalPayMade}",
-                      style: const TextStyle(
-                          fontSize: 35,
-                          fontWeight: FontWeight.w800,
-                          color: ColorsApp.negroTitles)),
-                ),
-                // usd
-                const Padding(
-                  padding: EdgeInsets.only(top: 8.0, left: 5),
-                  child: Text("USD",
-                      style: TextStyle(
-                          fontSize: 8,
-                          fontWeight: FontWeight.w800,
-                          color: ColorsApp.negroTitles)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            SelectTabWidget(
-              isFirstActivate: indexTAb,
-              items: const ["Rubros pendientes", "Pagos realizados"],
-            ),
-            const SizedBox(height: 5),
-            Obx(
-              () => indexTAb.value == 0
-                  ? controller.isLoading.value && controller.data == null
-                      ? const Center(child: CircularProgressIndicator())
-                      : controller.data == null
-                          ? const DontDataWidget()
-                          : _payP()
-                  : controller.isLoading2.value &&
-                          controller.madePayment == null
-                      ? const Center(child: CircularProgressIndicator())
-                      : controller.madePayment == null
-                          ? const DontDataWidget()
-                          :
-                           _payR(),
-            ),
-          ]),
+          ],
         ),
-      ),
-      Positioned(
-        bottom: 5,
-        right: 15,
-        left: 15,
-        child: Obx(
+        floatingActionButton: Obx(
           () => controller.pays.isNotEmpty && indexTAb.value == 0
               ? myFloatinButton()
               : const SizedBox.shrink(),
         ),
       ),
-    ]);
+    );
   }
 
   Widget _payR() {

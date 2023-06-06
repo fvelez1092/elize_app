@@ -54,7 +54,7 @@ class RoomClassView extends GetView<RoomClassController> {
           (e) => GestureDetector(
             onTap: () {
               if (controller.isLoading.value) return;
-              Get.toNamed(Routes.classActivities, arguments: e);
+              Get.toNamed(Routes.dashboardRoomClass, arguments: e);
             },
             child: SubjectCardWidget(
               subject: e.asignatura,

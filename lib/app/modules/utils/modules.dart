@@ -14,7 +14,7 @@ final Map<String, Widget> myModules = {
   "local_post_office": const ComunicationsView(),
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
-  "history_edu": TaskView()
+  "note_alt": TaskView()
 };
 
 final Map<String, String> modulesString = {
@@ -24,7 +24,7 @@ final Map<String, String> modulesString = {
   "local_post_office": "Comunicaciones",
   "account_balance_wallet": "Colecturía",
   "calendar_today": "Calendario",
-  "history_edu": "Tareas"
+  "note_alt": "Tareas"
 };
 
 final Map<String, IconData> myIconsModules = {
@@ -34,5 +34,5 @@ final Map<String, IconData> myIconsModules = {
   "local_post_office": Icons.local_post_office_outlined,
   "account_balance_wallet": Icons.account_balance_wallet_outlined,
   "calendar_today": Icons.calendar_today_outlined,
-  "history_edu": Icons.history_edu_outlined
+  "note_alt": Icons.note_alt_outlined
 };
