@@ -33,10 +33,9 @@ abstract class Routes {
   static const payMadeRegister = _Paths.payMadeRegister;
   static const task = _Paths.task;
   static const dashboardRoomClass = _Paths.dashboardRoomClass;
-  static const ROOM_CLASS_HOME = _Paths.ROOM_CLASS_HOME;
-  static const ROOM_CLASS_TASK = _Paths.ROOM_CLASS_TASK;
-  static const ROOM_CLASS_ACTIVITY = _Paths.ROOM_CLASS_ACTIVITY;
-  static const ROOM_CLASS_RESOURCE = _Paths.ROOM_CLASS_RESOURCE;
+  static const roomClassHome = _Paths.roomClassHome;
+  static const roomClassTask = _Paths.roomClassTask;
+  static const roomClassResource = _Paths.roomClassResource;
 }
 
 abstract class _Paths {
@@ -69,8 +68,7 @@ abstract class _Paths {
   static const payMadeRegister = '/pay-made-register';
   static const task = '/task';
   static const dashboardRoomClass = '/dashboard-room-class';
-  static const ROOM_CLASS_HOME = '/room-class-home';
-  static const ROOM_CLASS_TASK = '/room-class-task';
-  static const ROOM_CLASS_ACTIVITY = '/room-class-activity';
-  static const ROOM_CLASS_RESOURCE = '/room-class-resource';
+  static const roomClassHome = '/room-class-home';
+  static const roomClassTask = '/room-class-task';
+  static const roomClassResource = '/room-class-resource';
 }

@@ -8,7 +8,6 @@ import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';

@@ -6,7 +6,9 @@ class RoomClassHomeBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<RoomClassHomeController>(
-      () => RoomClassHomeController(),
+      () => RoomClassHomeController(
+        rcrp: Get.find(),
+      ),
     );
   }
 }

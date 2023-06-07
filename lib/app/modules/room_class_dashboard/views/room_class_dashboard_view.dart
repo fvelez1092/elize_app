@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
-import 'package:elize/app/modules/utils/modulesRoomClass.dart';
+import 'package:elize/app/modules/utils/modules_room_class.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

@@ -14,7 +14,7 @@ final Map<String, Widget> myModules = {
   "local_post_office": const ComunicationsView(),
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
-  "note_alt": TaskView()
+  "note_alt": const TaskView()
 };
 
 final Map<String, String> modulesString = {

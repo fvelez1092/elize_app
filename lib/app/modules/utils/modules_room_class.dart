@@ -7,10 +7,10 @@ import 'package:elize/app/modules/room-class-task/views/room_class_task_view.dar
 import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModulesRoomClass = {
-  "resume": RoomClassHomeView(),
+  "resume": const RoomClassHomeView(),
   "task": const RoomClassTaskView(),
   "activity": ClassActivitiesView(),
-  "resource":  RoomClassResourceView(),
+  "resource":  const RoomClassResourceView(),
   
 };
 

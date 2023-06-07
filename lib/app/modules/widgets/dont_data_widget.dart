@@ -1,6 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages

@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 class DashboardRoomClassController extends GetxController {
   final selectedIndex = 0.obs;
 
-  late final ClassRoom classRoom;
+  late ClassRoom classRoom;
   late List<Module> modulos;
   @override
   void onInit() {

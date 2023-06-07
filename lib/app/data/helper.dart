@@ -15,6 +15,7 @@ const String filesUrl = 'https://storage.googleapis.com/elize-app';
 const String userUrl = '/usuarios';
 const String comunicationUrl = '/comunicaciones';
 const String classRoomUrl = '/aula';
+const String classRoomResumeUrl = '/aula/resumen-clase';
 const String taskUrl = '/aula/mostrar-tareas';
 const String activitieUrl = '/aula/mostrar-actividades';
 const String refreshActivitieUrl = '/aula/actualizar-actividad';

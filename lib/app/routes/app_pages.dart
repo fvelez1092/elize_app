@@ -52,8 +52,6 @@ import 'package:elize/app/modules/representatives/bindings/representatives_bindi
 import 'package:elize/app/modules/representatives/views/representatives_view.dart';
 import 'package:elize/app/modules/reset_password/bindings/reset_password_binding.dart';
 import 'package:elize/app/modules/reset_password/views/reset_password_view.dart';
-import 'package:elize/app/modules/room-class-activity/bindings/room_class_activity_binding.dart';
-import 'package:elize/app/modules/room-class-activity/views/room_class_activity_view.dart';
 import 'package:elize/app/modules/room-class-home/bindings/room_class_home_binding.dart';
 import 'package:elize/app/modules/room-class-home/views/room_class_home_view.dart';
 import 'package:elize/app/modules/room-class-resource/bindings/room_class_resource_binding.dart';
@@ -226,33 +224,28 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.task,
-      page: () => TaskView(),
+      page: () => const TaskView(),
       binding: TaskBinding(),
     ),
     GetPage(
       name: _Paths.dashboardRoomClass,
-      page: () => DashboardRoomClassView(),
+      page: () => const DashboardRoomClassView(),
       arguments: ClassRoom,
       binding: DashboardRoomClassBinding(),
     ),
     GetPage(
-      name: _Paths.ROOM_CLASS_HOME,
-      page: () => RoomClassHomeView(),
+      name: _Paths.roomClassHome,
+      page: () => const RoomClassHomeView(),
       binding: RoomClassHomeBinding(),
     ),
     GetPage(
-      name: _Paths.ROOM_CLASS_TASK,
-      page: () => RoomClassTaskView(),
+      name: _Paths.roomClassTask,
+      page: () => const RoomClassTaskView(),
       binding: RoomClassTaskBinding(),
     ),
     GetPage(
-      name: _Paths.ROOM_CLASS_ACTIVITY,
-      page: () => RoomClassActivityView(),
-      binding: RoomClassActivityBinding(),
-    ),
-    GetPage(
-      name: _Paths.ROOM_CLASS_RESOURCE,
-      page: () => RoomClassResourceView(),
+      name: _Paths.roomClassResource,
+      page: () => const RoomClassResourceView(),
       binding: RoomClassResourceBinding(),
     ),
   ];

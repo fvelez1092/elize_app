@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:elize/app/data/models/activitie_response_model.dart';
-import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/data/providers/resource_provider.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
