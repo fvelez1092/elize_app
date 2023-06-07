@@ -1,7 +1,9 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/modules/collecting/widgets/state_pay_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class CardMadePayWidget extends StatelessWidget {
@@ -34,10 +36,10 @@ class CardMadePayWidget extends StatelessWidget {
         children: [
           Text(
             "Movimiento #${madePayment.numero}",
-            style: const TextStyle(
-                fontSize: 20,
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height <750 ?17:20,
                 fontWeight: FontWeight.w800,
-                color: ColorsApp.negroTitles),
+                color: Get.theme.colorScheme.primaryContainer),
           ),
           if (complete > 0 || abonado > 0)
             Text(productos,
@@ -63,14 +65,14 @@ class CardMadePayWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
-            style: const TextStyle(
-                fontSize: 14,
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height <750 ?12:14,
                 color: ColorsApp.lineDrawer,
                 fontWeight: FontWeight.w400)),
         Text("\$${total.toStringAsFixed(2)}",
-            style: const TextStyle(
-                fontSize: 16,
-                color: ColorsApp.negroTitles,
+            style:  TextStyle(
+                fontSize: GlobalMemory.to.height <750 ?14:16,
+                color: Get.theme.colorScheme.primaryContainer,
                 fontWeight: FontWeight.w900)),
       ],
     );

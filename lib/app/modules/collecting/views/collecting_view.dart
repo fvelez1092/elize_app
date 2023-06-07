@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/collecting/widgets/card_made_pay_widget.dart';
 import 'package:elize/app/modules/collecting/widgets/card_pay_widget.dart';
@@ -49,19 +50,19 @@ class CollectingView extends GetView<CollectingController> {
                             indexTAb.value == 0
                                 ? "\$${controller.totalExpiredWallet}"
                                 : "\$${controller.totalPayMade}",
-                            style: const TextStyle(
-                                fontSize: 35,
+                            style:  TextStyle(
+                                fontSize: GlobalMemory.to.height <750 ? 32:35,
                                 fontWeight: FontWeight.w800,
-                                color: ColorsApp.negroTitles)),
+                                color: Get.theme.colorScheme.primaryContainer)),
                       ),
                       // usd
-                      const Padding(
-                        padding: EdgeInsets.only(top: 8.0, left: 5),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8.0, left: 5),
                         child: Text("USD",
                             style: TextStyle(
-                                fontSize: 8,
+                                fontSize: GlobalMemory.to.height <750 ?6:8,
                                 fontWeight: FontWeight.w800,
-                                color: ColorsApp.negroTitles)),
+                                color: Get.theme.colorScheme.primaryContainer)),
                       ),
                     ],
                   ),

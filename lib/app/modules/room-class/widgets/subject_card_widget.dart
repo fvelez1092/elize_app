@@ -1,3 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/class-activity-detail/widgets/shade_container_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -6,12 +10,14 @@ class SubjectCardWidget extends StatelessWidget {
       {super.key,
       required this.subject,
       required this.teacher,
+      required this.description,
       required this.countActivities,
       required this.conutActivitiesActive,
       required this.countActivitiesPending});
 
   final String subject;
   final String teacher;
+  final String description;
   final String countActivities;
   final int conutActivitiesActive;
   final int countActivitiesPending;
@@ -19,43 +25,41 @@ class SubjectCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(borderRadius),
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 15),
       // height: 100,
       decoration: BoxDecoration(
-          color: Get.theme.colorScheme.onBackground,
+          color: Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(10)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(subject,
               style: TextStyle(
-                  fontSize: 17,
+                  fontSize: GlobalMemory.to.height < 750 ? 15 : 17,
                   fontWeight: FontWeight.w800,
-                  color: Get.theme.colorScheme.onPrimary)),
-          const SizedBox(
-            height: 4,
+                  color: Get.theme.colorScheme.primaryContainer)),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 5 : 7,
           ),
           Text(teacher,
-              style: const TextStyle(
-                  fontSize: 12,
+              style:  TextStyle(
+                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12 ,
+                  fontWeight: FontWeight.w500,
+                  color: Get.theme.colorScheme.onPrimary)),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 5 : 7,
+          ),
+          Text(description,
+              style:  TextStyle(
+                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12 ,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xff969696))),
-          const SizedBox(
-            height: 4,
+                  color: Get.theme.colorScheme.onSecondary)),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 5 : 7,
           ),
-          Text(countActivities + (int.parse(countActivities) == 1
-                    ? " Actividad"
-                    : " Actividades"),
-              style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xff494949))),
-          const SizedBox(
-            height: 4,
-          ),
-          if (conutActivitiesActive != 0 || countActivitiesPending != 0)
+          // if (int.parse(countActivities)>0 )
             rowActivities(),
         ],
       ),
@@ -64,42 +68,56 @@ class SubjectCardWidget extends StatelessWidget {
 
   Widget rowActivities() {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (conutActivitiesActive != 0)
-          Container(
-            decoration: BoxDecoration(
-                color: const Color(0xff1DD973),
-                borderRadius: BorderRadius.circular(3)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
-              child: Text(
-                "$conutActivitiesActive ${conutActivitiesActive==1? "activa": "activas"}",
-                style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Get.theme.colorScheme.surface),
-              ),
-            ),
-          ),
+        Text(
+            countActivities +
+                (int.parse(countActivities) == 1
+                    ? " Actividad"
+                    : " Actividades"),
+            style:  TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                fontWeight: FontWeight.w600,
+                color: Get.theme.colorScheme.onPrimary),),
         const SizedBox(
           width: 7,
         ),
-        if (countActivitiesPending != 0)
-          Container(
-            decoration: BoxDecoration(
-                color: const Color(0xffF3C00A),
-                borderRadius: BorderRadius.circular(3)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3),
-              child: Text(
-                "$countActivitiesPending corrección",
-                style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Get.theme.colorScheme.surface),
-              ),
-            ),
+        Expanded(
+          child: Wrap(
+            spacing: 7,
+            // spacing en vertical
+            runSpacing: 7,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.end,
+
+            children: [
+              if (conutActivitiesActive != 0)
+                ShadeContainerWidget(
+                    text:
+                        "$conutActivitiesActive ${conutActivitiesActive == 1 ? "activa" : "activas"}",
+                    style:  TextStyle(
+                        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                        fontWeight: FontWeight.w700,
+                        color: ColorsApp.success),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 5)),
+              
+              // ),
+              if (countActivitiesPending != 0)
+                ShadeContainerWidget(
+                    text:
+                        "$countActivitiesPending ${countActivitiesPending == 1 ? "corrección" : "correcciones"}",
+                    style:  TextStyle(
+                        fontSize:  GlobalMemory.to.height < 750 ? 10 : 12,
+                        fontWeight: FontWeight.w700,
+                        color: Get.theme.colorScheme.primary.withOpacity(0.8)),
+                        
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 5)),
+                
+            ],
           ),
+        )
       ],
     );
   }

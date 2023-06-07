@@ -36,8 +36,6 @@ class RoomClassController extends GetxController {
     try {
       isLoading.value = true;
       var response = await cp.getClassRooms(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         token: dashboardController.modules.token,

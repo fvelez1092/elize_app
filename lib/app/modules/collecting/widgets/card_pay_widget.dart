@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -49,24 +50,24 @@ class CardPayWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(producto.producto,
-                  style: const TextStyle(
-                      fontSize: 20,
+                  style: TextStyle(
+                      fontSize: GlobalMemory.to.height <750 ?17:20,
                       fontWeight: FontWeight.w800,
-                      color: ColorsApp.negroTitles)),
+                      color: Get.theme.colorScheme.primaryContainer)),
               const SizedBox(height: 3),
               Row(
                 children: [
                   // 1 de abr al 31 de abr
                   producto.recurrente
-                      ? const Text("Recurrente",
+                      ? Text("Recurrente",
                           style: TextStyle(
-                              fontSize: 14,
+                              fontSize: GlobalMemory.to.height <750 ?12:14,
                               color: ColorsApp.titleDrawer,
                               fontWeight: FontWeight.w600))
                       : Text(
                           "${DateFormat('dd MMM').format(producto.fechaInicio)} al ${DateFormat('dd MMM').format(producto.fechaFin)}",
-                          style: const TextStyle(
-                              fontSize: 14,
+                          style:  TextStyle(
+                              fontSize: GlobalMemory.to.height <750 ?12:14,
                               color: ColorsApp.titleDrawer,
                               fontWeight: FontWeight.w600)),
                   const SizedBox(width: 5),
@@ -85,8 +86,8 @@ class CardPayWidget extends StatelessWidget {
                 Text(
                     // "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
                     "Con retraso de ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
-                    style: const TextStyle(
-                        fontSize: 11,
+                    style:  TextStyle(
+                        fontSize: GlobalMemory.to.height <750 ?9:11,
                         color: ColorsApp.red,
                         fontWeight: FontWeight.w400)),
             ],
@@ -140,9 +141,9 @@ class CardPayWidget extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
         child: Text(discount,
-            style: const TextStyle(
-                fontSize: 10,
-                color: Color(0xff009EF7),
+            style:  TextStyle(
+                fontSize: GlobalMemory.to.height <750 ?8:10,
+                color: const Color(0xff009EF7),
                 fontWeight: FontWeight.w600)),
       );
 
@@ -153,10 +154,10 @@ class CardPayWidget extends StatelessWidget {
         Expanded(
           child: Text(
             "\$${producto.estado=="PENDIENTE"? producto.deudaReal: producto.deudaRestante}",
-            style: const TextStyle(
-                fontSize: 22,
+            style:  TextStyle(
+                fontSize: GlobalMemory.to.height <750 ?19:22,
                 fontWeight: FontWeight.w700,
-                color: ColorsApp.negroTitles),
+                color: Get.theme.colorScheme.primaryContainer),
           ),
         ),
         //  text field to amount abone to price total
@@ -223,11 +224,11 @@ class CardPayWidget extends StatelessWidget {
                       keyboardType: TextInputType.number,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          fontSize: 20,
+                          fontSize: GlobalMemory.to.height <750 ?17:20,
                           fontWeight: FontWeight.w700,
                           color: !selected.value
-                              ? ColorsApp.negroTitles.withOpacity(0.2)
-                              : ColorsApp.negroTitles),
+                              ? Get.theme.colorScheme.primaryContainer.withOpacity(0.2)
+                              : Get.theme.colorScheme.primaryContainer),
                     ),
                   ),
                 ),

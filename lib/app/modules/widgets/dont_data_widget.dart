@@ -67,7 +67,7 @@ class DontDataWidget extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w400,
                 fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                color: ColorsApp.negroTitles,
+                color: Get.theme.colorScheme.primaryContainer,
               ),
             ),
         ],

@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -46,9 +47,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   ),
                   Text(
                     controller.comunication.tipoComunicacion,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: ColorsApp.negroTitles,
+                    style: TextStyle(
+                      fontSize: GlobalMemory.to.height <750 ?14:16,
+                      color: Get.theme.colorScheme.primaryContainer,
                       fontWeight: FontWeight.bold,
                       // letterSpacing: 1,
                     ),
@@ -56,11 +57,11 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   const SizedBox(
                     height: 3,
                   ),
-                  const Text(
+                   Text(
                     "REMITENTE: ",
                     style: TextStyle(
-                      fontSize: 13,
-                      color: ColorsApp.negroTitles,
+                      fontSize: GlobalMemory.to.height <750 ?11:13,
+                      color: Get.theme.colorScheme.primaryContainer,
                       fontWeight: FontWeight.bold,
                       // letterSpacing: 1,
                     ),
@@ -69,8 +70,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                     () => !controller.isLoading.value
                         ? Text(
                             controller.comunication.emisor ?? '',
-                            style: const TextStyle(
-                              fontSize: 13,
+                            style:  TextStyle(
+                              fontSize: GlobalMemory.to.height <750 ?11:13,
                               // letterSpacing: 1,
                               color: ColorsApp.titleDrawer,
                               // fontWeight: FontWeight.w600,
@@ -84,8 +85,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
 
                   Text(
                     "${mapDays[controller.comunication.comunicado2?.weekday ?? controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.comunicado2?.day ?? controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.comunicado2?.month ?? controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.comunicado2?.year ?? controller.comunication.fechaComunicacion!.year}, ${DateFormat("hh:mm a").format(controller.comunication.comunicado2 ?? controller.comunication.fechaComunicacion!)}",
-                    style: const TextStyle(
-                        fontSize: 13,
+                    style: TextStyle(
+                        fontSize: GlobalMemory.to.height <750 ?11:13,
                         // letterSpacing: 1,
                         // fontWeight: FontWeight.w600,
                         color: ColorsApp.titleDrawer),
@@ -111,19 +112,19 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   const SizedBox(
                     height: 5,
                   ),
-                  const Text(
+                  Text(
                     "Asunto:",
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: GlobalMemory.to.height <750 ?13:15,
                       // letterSpacing: 1,
-                      color: ColorsApp.negroTitles,
+                      color: Get.theme.colorScheme.primaryContainer,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
                     controller.comunication.asunto,
-                    style: const TextStyle(
-                      fontSize: 14,
+                    style: TextStyle(
+                      fontSize:GlobalMemory.to.height <750 ?12: 14,
                       // letterSpacing: 1,
                       color: ColorsApp.titleDrawer,
                       // fontWeight: FontWeight.w600,
@@ -132,12 +133,12 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   const SizedBox(
                     height: 15,
                   ),
-                  const Text(
+                  Text(
                     "Detalle:",
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: GlobalMemory.to.height <750 ?13:15,
                       // letterSpacing: 1,
-                      color: ColorsApp.negroTitles,
+                      color: Get.theme.colorScheme.primaryContainer,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -167,8 +168,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                                 //   }
                                 //   return true;
                                 // },
-                                textStyle: const TextStyle(
-                                  fontSize: 14,
+                                textStyle:  TextStyle(
+                                  fontSize: GlobalMemory.to.height <750 ?12:14,
                                   // letterSpacing: 1,
                                   color: ColorsApp.titleDrawer,
                                   // fontWeight: FontWeight.w600,
@@ -194,7 +195,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                                       element["nombre"],
                                       style: TextStyle(
                                           fontSize:
-                                              Get.size.width > 360 ? 14 : 10,
+                                              GlobalMemory.to.height <750 ? 10 : 14,
                                           fontWeight: FontWeight.w700,
                                           color: ColorsApp.titleDrawer),
                                     )))

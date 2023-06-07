@@ -1,5 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class InputFormWidget extends StatelessWidget {
   const InputFormWidget(
@@ -11,13 +13,14 @@ class InputFormWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       textInputAction: TextInputAction.next,
-      style: const TextStyle(fontSize: 14, color: ColorsApp.titleDrawer),
+      style: TextStyle(fontSize: GlobalMemory.to.height < 750 ? 12 : 14
+      , color: ColorsApp.titleDrawer),
       decoration: InputDecoration(
         label: Text(
           label,
-          style: const TextStyle(
-              fontSize: 14,
-              color: ColorsApp.negroTitles,
+          style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.bold),
           textAlign: TextAlign.left,
         ),

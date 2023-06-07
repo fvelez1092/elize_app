@@ -27,7 +27,7 @@ class NewComunicationWidget extends StatelessWidget {
           style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
               fontWeight: FontWeight.w400,
-              color: ColorsApp.negroTitles),
+              color: Get.theme.colorScheme.primaryContainer),
         ),
         SizedBox(
           height: GlobalMemory.to.height < 750 ? 7 : 10,

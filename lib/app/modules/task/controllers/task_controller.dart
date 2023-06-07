@@ -66,7 +66,7 @@ class TaskController extends GetxController {
       isLoading.value = true;
       var response = await ap.getTask(
         // idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
+        // idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         tipo: 1,
@@ -133,7 +133,7 @@ class TaskController extends GetxController {
       isLoading.value = true;
       var response = await ap.getTask(
         // idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
+        // idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         // idClase: classRoom.id,

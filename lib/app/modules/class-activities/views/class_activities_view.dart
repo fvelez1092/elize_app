@@ -84,7 +84,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           isActive ? controller.fetchActiveActivities : controller.fetchFinishActivitie,
       child: list.isEmpty
           ? DontDataWidget(
-            svgDir: 'assets/svgs/check 1.svg',
+            svgDir: 'assets/svgs/ballot-paper 1.svg',
             textTitle: isActive?"Sin actividades pendientes":"Sin actividades finalizadas",
             textSubtitle:
                isActive? "¡Genial!, no tienes actividades pendientes por hacer": "¡Genial!, por el momento no tienes actividades finalizadas",

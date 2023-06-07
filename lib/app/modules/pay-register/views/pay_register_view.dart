@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/bank_response_model.dart';
 import 'package:elize/app/data/models/payment_type_response_model.dart';
 import 'package:elize/app/modules/widgets/app_bar_widget.dart';
@@ -12,7 +13,7 @@ import '../controllers/pay_register_controller.dart';
 
 class PayRegisterView extends GetView<PayRegisterController> {
   final stileTextBasic = TextStyle(
-      fontSize: 15,
+      fontSize: GlobalMemory.to.height <750 ?13:15,
       fontWeight: FontWeight.w400,
       color: Get.theme.colorScheme.onPrimary);
 
@@ -126,10 +127,10 @@ class PayRegisterView extends GetView<PayRegisterController> {
         alignment: Alignment.centerLeft,
         child: Obx(
           ()=> Text(controller.dateText.value,
-              style: const TextStyle(
-                  fontSize: 18,
+              style: TextStyle(
+                  fontSize: GlobalMemory.to.height <750 ?16:18,
                   fontWeight: FontWeight.w700,
-                  color: ColorsApp.negroTitles)),
+                  color: Get.theme.colorScheme.primaryContainer)),
         ),
       ),
     );
@@ -155,7 +156,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
               Text(
                 "Añadir comprobante",
                 style: TextStyle(
-                    fontSize: 16,
+                    fontSize: GlobalMemory.to.height <750 ?14:16,
                     fontWeight: FontWeight.w700,
                     color: Get.theme.colorScheme.surface,
                     height: 1),
@@ -190,10 +191,10 @@ class PayRegisterView extends GetView<PayRegisterController> {
                 color: Get.theme.colorScheme.onSurface,
                 fontWeight: FontWeight.w600),
           ),
-          style: const TextStyle(
-              fontSize: 18,
+          style: TextStyle(
+              fontSize:  GlobalMemory.to.height <750 ?16:18,
               fontWeight: FontWeight.w700,
-              color: ColorsApp.negroTitles),
+              color: Get.theme.colorScheme.primaryContainer),
         ));
   }
 
@@ -271,7 +272,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
               "Enviar",
               style: TextStyle(
                   color: Get.theme.colorScheme.surface,
-                  fontSize: 18,
+                  fontSize: GlobalMemory.to.height <750 ?16:18,
                   fontWeight: FontWeight.bold),
             ),
             Icon(

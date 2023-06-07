@@ -67,7 +67,7 @@ class RoomClassTaskController extends GetxController {
       isLoading.value = true;
       var response = await ap.getTask(
         // idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
+        // idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,
@@ -135,7 +135,7 @@ class RoomClassTaskController extends GetxController {
       isLoading2.value = true;
       var response = await ap.getTask(
         // idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
+        // idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,

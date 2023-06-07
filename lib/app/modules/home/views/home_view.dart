@@ -52,17 +52,14 @@ class HomeView extends GetView<HomeController> {
               height: GlobalMemory.to.height < 750 ? 130 : 150,
               child: Obx(
                 () => controller.pendingActivity.isEmpty
-                    ? CardGenericWidget(
-                        isExpanded: true,
-                        child: DontDataWidget(
-                          svgDir: 'assets/svgs/bill-receipt.svg',
-                          textTitle: "No hay actividades",
-                          textSubtitle:
-                              "¡Genial!, no tienes actividades pendientes por hacer",
-                          height: GlobalMemory.to.height < 750 ? 70 : 80,
-                          width: GlobalMemory.to.height < 750 ? 70 : 80,
-                        ),
-                      )
+                    ? DontDataWidget(
+                      svgDir: 'assets/svgs/bill-receipt.svg',
+                      textTitle: "No hay actividades",
+                      textSubtitle:
+                          "¡Genial!, no tienes actividades pendientes por hacer",
+                      height: GlobalMemory.to.height < 750 ? 70 : 80,
+                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                    )
                     : ListView.builder(
                         scrollDirection: Axis.horizontal,
                         itemCount: controller.pendingActivity.length,

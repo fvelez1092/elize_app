@@ -40,7 +40,7 @@ final lightTheme = ThemeData(
   fontFamily: GoogleFonts.inter().fontFamily,
   colorScheme: const ColorScheme(
     primary: ColorsApp.orange,
-    primaryContainer: ColorsApp.blue,
+    primaryContainer: ColorsApp.negroTitles,
     secondary: ColorsApp.blue,
     secondaryContainer: ColorsApp.backsnack,
     surface: Color(0XFFFFFFFF), //white

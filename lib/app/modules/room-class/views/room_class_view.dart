@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
@@ -5,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import 'package:elize/app/modules/room-class/widgets/subject_card_widget.dart';
-import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import '../controllers/room_class_controller.dart';
 
@@ -16,41 +16,30 @@ class RoomClassView extends GetView<RoomClassController> {
     return RefreshWidget(
       controller: controller.refreshController,
       onRefresh: controller.fetchRoomClass,
-      child: BodyWidget(
-        children: [
-         
-        
-          Obx(
-            () => ContainerSectionWidget(
-              children: [
-                // const MyTitleBarWidget(
-                //   title: "Aula de clases",
-                //   // height: 30,
-                // ),
-                // const SizedBox(
-                //   height: 15,
-                // ),
-                if (controller.isLoading.value && controller.list.isEmpty)
-                  const Center(
-                    child: CircularProgressIndicator(),
-                  )
-                else if (controller.list.isEmpty)
-                  const Center(child: const DontDataWidget(
-                                   
-                                    svgDir: 'assets/svgs/check 1.svg',
-                                    textTitle: "Sin actividades pendientes",
-                                    textSubtitle:
-                                        "¡Genial!, no tienes actividades pendientes por hacer",
-                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                                  ))
-                else
-                  ..._list()
-              ],
-            ),
-          ),
-        ],
-      ),
+      child: Obx(() =>
+      //  controller.isLoading.value && !controller.list.isEmpty
+          // ? const Center(
+          //     child: CircularProgressIndicator(),
+          //   )
+          // :
+           controller.list.isEmpty
+              ? Padding(
+                padding: GlobalMemory.to.padding,
+                child: const DontDataWidget(
+                    svgDir: 'assets/svgs/file-folder.svg',
+                    textTitle: "Sin aulas configuradas",
+                    textSubtitle: "Aún no tienes aulas dde clase configuradas",
+                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                  ),
+              )
+              // :Text("data")
+              // else
+              : BodyWidget(
+                  children: [
+                    ..._list(),
+                  ],
+                )),
     );
   }
 
@@ -65,6 +54,7 @@ class RoomClassView extends GetView<RoomClassController> {
             child: SubjectCardWidget(
               subject: e.asignatura,
               teacher: e.docente,
+              description: e.descripcionClase??'sin descripcion',
               countActivities: e.actividades.toString(),
               conutActivitiesActive: e.actividadesPendientes,
               countActivitiesPending: e.correcionesPendientes,

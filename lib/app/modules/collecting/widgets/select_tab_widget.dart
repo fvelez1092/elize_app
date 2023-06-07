@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -49,9 +50,9 @@ class SelectTabWidget extends StatelessWidget {
                       ),
                       child: Text(
                         e,
-                        style: const TextStyle(
-                          color: ColorsApp.negroTitles,
-                          fontSize: 15,
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.primaryContainer,
+                          fontSize: GlobalMemory.to.height <750 ?13:15,
                           fontWeight: FontWeight.w700,
                         ),
                         textAlign: TextAlign.center,

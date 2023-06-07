@@ -19,13 +19,12 @@ class ClassRoomProvider extends GetConnect {
   }
 
   Future<ClassRoomResponse> getClassRooms(
-      {required int idPediodo,
+      {
       required int idPersonaEstudiante,
-      required int idEstudiante,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '/mostrar-clases?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante',
+      '/mostrar-clases?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modulesRoomClass.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -50,6 +51,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
                     color: Get.theme.colorScheme.onPrimary,
                   ),
                   label: e.modulo,
+                  
                   backgroundColor: Get.theme.colorScheme.surface,
                   activeIcon: Icon(myIconsModulesRoomClass[e.icono],
                       size: 30, color: Get.theme.colorScheme.primary),
@@ -81,13 +83,29 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           //         size: 30, color: Get.theme.colorScheme.primary),
           //   ),
           // ],
+          selectedLabelStyle: TextStyle(
+            fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+            fontWeight: FontWeight.w700,
+            color: Get.theme.colorScheme.primary,
+          ),
+          // selectedItemColor: Get.theme.colorScheme.primary,
+          // fixedColor: Get.theme.colorScheme.primary,
+          // selectedItemColor: Get.theme.colorScheme.primary,
+          // unselectedItemColor: Get.theme.colorScheme.onPrimary,
+          backgroundColor: Get.theme.colorScheme.surface,
+          unselectedLabelStyle: TextStyle(
+            fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+            fontWeight: FontWeight.w800,
+            color: Get.theme.colorScheme.secondary,
+          ),
           currentIndex: controller.selectedIndex.value,
           onTap: controller.onItemTapped,
           elevation: 0,
-          showSelectedLabels: false,
-          showUnselectedLabels: false,
+          showSelectedLabels: true,
+          showUnselectedLabels: true,
           type: BottomNavigationBarType.fixed,
           // useLegacyColorScheme: true,
+         
         ),
       ),
 
