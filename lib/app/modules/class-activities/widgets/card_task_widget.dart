@@ -12,8 +12,9 @@ import 'package:intl/intl.dart';
 
 class CardTaskWidget extends StatelessWidget {
   const CardTaskWidget(
-      {super.key, required this.activitie, required this.onTap});
+      {super.key, required this.activitie, required this.onTap, this.isActivity=false});
   final Activitie activitie;
+  final bool isActivity;
 
   final Function onTap;
 
@@ -33,6 +34,7 @@ class CardTaskWidget extends StatelessWidget {
       child: ContainerSectionWidget(
           margin: const EdgeInsets.only(bottom: 15),
           children: [
+            // !isActivity?
             Text(
               activitie.detalleActividad.clase,
               // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
@@ -43,6 +45,8 @@ class CardTaskWidget extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
+            // :
+            // Row(),
             Text(
               activitie.detalleActividad.parcial.toUpperCase(),
               // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
@@ -96,18 +100,23 @@ class CardTaskWidget extends StatelessWidget {
                           if (activitie.detalleEntrega.entregado)
                             Row(
                               children: [
-                                if (activitie.detalleMesaTrabajo.archivo?.isNotEmpty ??
+                                if (activitie.detalleMesaTrabajo.archivo
+                                        ?.isNotEmpty ??
                                     false)
                                   const Icon(
                                     Icons.attach_file,
                                     color: ColorsApp.black,
                                     size: 14,
                                   ),
-                                if (activitie.detalleMesaTrabajo.comentario?.isNotEmpty?? false)
+                                if (activitie.detalleMesaTrabajo.comentario
+                                        ?.isNotEmpty ??
+                                    false)
                                   SizedBox(
                                     width: GlobalMemory.to.height < 750 ? 3 : 5,
                                   ),
-                                if (activitie.detalleMesaTrabajo.comentario?.isNotEmpty?? false)
+                                if (activitie.detalleMesaTrabajo.comentario
+                                        ?.isNotEmpty ??
+                                    false)
                                   const Icon(
                                     Icons.comment_outlined,
                                     color: ColorsApp.black,
@@ -166,22 +175,23 @@ class CardTaskWidget extends StatelessWidget {
                     !activitie.detalleEntrega.habilitarPlazoExtendido &&
                     // activitie.aulaVirtual.entregado &&
                     activitie.detalleCalificacion.calificacion != null)
-                  activitie.detalleCalificacion.modoCalificacion == "CUMPLIMIENTO"
+                  activitie.detalleCalificacion.modoCalificacion ==
+                          "CUMPLIMIENTO"
                       ? Icon(
-                        activitie.detalleCalificacion.calificacion
-                            ? Icons.check
-                            : Icons.close,
-                        color: activitie.detalleCalificacion.calificacion
-                            ? Colors.green
-                            : Colors.red,
-                      )
+                          activitie.detalleCalificacion.calificacion
+                              ? Icons.check
+                              : Icons.close,
+                          color: activitie.detalleCalificacion.calificacion
+                              ? Colors.green
+                              : Colors.red,
+                        )
                       : Text(
-                        activitie.detalleCalificacion.calificacion ?? "",
-                        style: TextStyle(
-                            fontSize: GlobalMemory.to.height < 750 ? 18 : 20,
-                            fontWeight: FontWeight.w600,
-                            color: Get.theme.colorScheme.onPrimary),
-                      )
+                          activitie.detalleCalificacion.calificacion ?? "",
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 18 : 20,
+                              fontWeight: FontWeight.w600,
+                              color: Get.theme.colorScheme.onPrimary),
+                        )
               ],
             ),
           ]),
