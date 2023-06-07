@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 class MyAppBarWidget extends StatelessWidget {
   const MyAppBarWidget({super.key, this.text, this.onPressedBack});
   final String? text;
-  final Function? onPressedBack;
+  final VoidCallback? onPressedBack;
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +20,7 @@ class MyAppBarWidget extends StatelessWidget {
       child: Row(
         children: <Widget>[
           InkWell(
-            onTap: onPressedBack != null
-                ? onPressedBack!()
-                : () {
+            onTap: onPressedBack ?? () {
                     // open the drawer
                     Get.focusScope!.unfocus();
                     Scaffold.of(context).openDrawer();
@@ -36,7 +34,7 @@ class MyAppBarWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(50),
               ),
               child: Icon(
-                onPressedBack!=null?Icons.arrow_back :Icons.menu,
+                onPressedBack != null ? Icons.arrow_back : Icons.menu,
                 size: 22,
               ),
             ),
@@ -46,25 +44,30 @@ class MyAppBarWidget extends StatelessWidget {
           ),
           // image fron network,
           Expanded(
-            child: text!=null? Text(text!,
-                style: TextStyle(
-                  color: Get.theme.colorScheme.onPrimary,
-                  fontSize: height < 850 ? 18 : 20,
-                  fontWeight: FontWeight.w700,
-                ),
-                maxLines: 2,)
-            : Obx(
-              () => Text(
-                dashboardController.modules
-                    .modulos[dashboardController.selectedIndex.value].modulo,
-                style: TextStyle(
-                  color: Get.theme.colorScheme.onPrimary,
-                  fontSize: height < 850 ? 18 : 20,
-                  fontWeight: FontWeight.w700,
-                ),
-                maxLines: 2,
-              ),
-            ),
+            child: text != null
+                ? Text(
+                    text!,
+                    style: TextStyle(
+                      color: Get.theme.colorScheme.onPrimary,
+                      fontSize: height < 850 ? 18 : 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    maxLines: 2,
+                  )
+                : Obx(
+                    () => Text(
+                      dashboardController
+                          .modules
+                          .modulos[dashboardController.selectedIndex.value]
+                          .modulo,
+                      style: TextStyle(
+                        color: Get.theme.colorScheme.onPrimary,
+                        fontSize: height < 850 ? 18 : 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 2,
+                    ),
+                  ),
           ),
           InkWell(
             onTap: () {

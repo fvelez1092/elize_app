@@ -16,13 +16,11 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final query = ''.obs;
     return SizedBox(
       height: 45,
       child: TextFormField(
         controller: controller,
         onChanged: (value) {
-          query.value = value;
           onSearchChanged();
         },
         decoration: InputDecoration(
@@ -31,11 +29,11 @@ class SearchWidget extends StatelessWidget {
           prefixIcon: const Icon(Icons.search),
           suffixIcon: Obx(
             () => 
-                 query.value.isNotEmpty && !isSearching.value
+                 !isSearching.value&&controller.text.isNotEmpty 
                     ? IconButton(
                         icon: const Icon(Icons.close),
                         onPressed: () {
-                          query.value = '';
+                          // query.value = '';
                           clearSearch();
                         })
                     : const SizedBox(),

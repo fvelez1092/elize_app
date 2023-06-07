@@ -60,8 +60,8 @@ class CollectingController extends GetxController {
         print(e);
       }
       // showSnackBar("", type: TypeSnackBar.warning);
-      isLoading2.value = false;
     }
+    isLoading2.value = false;
   }
 
   Future<void> fetchTotalPay() async {

@@ -33,6 +33,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             subTitle1: "Detalle",
             subTitle2: "Mesa de trabajo",
           ),
+          
           Expanded(
               child: Obx(() => indexTab.value == 0
                   ? InfoDetailWidget(
@@ -40,11 +41,12 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                     )
                   : InfoDeskWidget(controller: controller)))
         ]),
-        floatingActionButton: Obx(() => indexTab.value == 1 &&
-                controller.activitie.aulaVirtual.botonTrabajar
+        floatingActionButton: Obx(() => indexTab.value == 1
+        //  &&
+        //         controller.activitie.aulaVirtual.botonTrabajar
             ? myFloatingActionButton(
-                files: controller.activitie.detalle.archivos,
-                coment: controller.activitie.detalle.comentarios,
+                files: controller.activitie.detalleActividad.archivos,
+                coment: controller.activitie.detalleActividad.comentarios,
               )
             : const SizedBox.shrink()),
       ),
@@ -120,7 +122,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
               arguments: {
                 "isFile": true,
                 "activitie": controller.activitie,
-                "files": controller.activitie.detalle.archivo
+                "files": controller.activitie.detalleMesaTrabajo.archivo
               },
             ),
           ),

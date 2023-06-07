@@ -1,6 +1,10 @@
+import 'package:elize/app/data/providers/activitie_provider.dart';
+import 'package:elize/app/data/providers/resource_provider.dart';
+import 'package:elize/app/data/providers/task_provider.dart';
+import 'package:elize/app/modules/class-activities/controllers/class_activities_controller.dart';
+import 'package:elize/app/modules/room-class-task/controllers/room_class_task_controller.dart';
 import 'package:get/get.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
-
 
 class DashboardRoomClassBinding extends Bindings {
   @override
@@ -8,5 +12,11 @@ class DashboardRoomClassBinding extends Bindings {
     Get.lazyPut<DashboardRoomClassController>(
       () => DashboardRoomClassController(),
     );
+
+    Get.lazyPut<RoomClassTaskController>(
+        () => RoomClassTaskController(ap: Get.put(TaskProvider())));
+    
+    Get.lazyPut<ClassActivitiesController>(() =>
+        ClassActivitiesController(ap: Get.put(ActivitieProvider()),rp: Get.put(ResourseProvider())));
   }
 }

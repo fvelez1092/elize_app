@@ -20,13 +20,13 @@ class CardTaskWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var tiempo = getTiempo(
-        activitie.aulaVirtual.habilitarPlazoExtendido
-            ? activitie.aulaVirtual.fechaDeberExtendido!
-            : activitie.fechaEntrega.fechaEntrega,
-        activitie.fechaEntrega.fechaActual);
-    var mytime = activitie.aulaVirtual.habilitarPlazoExtendido
-        ? activitie.aulaVirtual.fechaDeberExtendido!
-        : activitie.fechaEntrega.fechaEntrega;
+        activitie.detalleEntrega.habilitarPlazoExtendido
+            ? activitie.detalleEntrega.fechaDeberExtendido!
+            : activitie.detalleEntrega.fechaEntrega,
+        activitie.detalleEntrega.fechaActual);
+    var mytime = activitie.detalleEntrega.habilitarPlazoExtendido
+        ? activitie.detalleEntrega.fechaDeberExtendido!
+        : activitie.detalleEntrega.fechaEntrega;
 
     return GestureDetector(
       onTap: () => onTap(),
@@ -34,7 +34,7 @@ class CardTaskWidget extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 15),
           children: [
             Text(
-              activitie.detalle.clase,
+              activitie.detalleActividad.clase,
               // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
               style: TextStyle(
                   fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
@@ -44,7 +44,7 @@ class CardTaskWidget extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             Text(
-              activitie.detalle.parcial.toUpperCase(),
+              activitie.detalleActividad.parcial.toUpperCase(),
               // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
               style: TextStyle(
                   fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
@@ -57,7 +57,7 @@ class CardTaskWidget extends StatelessWidget {
               height: GlobalMemory.to.height < 750 ? 5 : 7,
             ),
             Text(
-              activitie.detalle.nombre.capitalize ?? "",
+              activitie.detalleActividad.nombre.capitalize ?? "",
               style: TextStyle(
                   fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                   fontWeight: FontWeight.w600,
@@ -66,11 +66,11 @@ class CardTaskWidget extends StatelessWidget {
             SizedBox(
               height: GlobalMemory.to.height < 750 ? 5 : 7,
             ),
-            if (activitie.aulaVirtual.habilitarPlazoExtendido ||
-                activitie.aulaVirtual.entregado)
+            if (activitie.detalleEntrega.habilitarPlazoExtendido ||
+                activitie.detalleEntrega.entregado)
               Row(
                 children: [
-                  if (activitie.aulaVirtual.entregado)
+                  if (activitie.detalleEntrega.entregado)
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: const BorderRadius.all(
@@ -89,25 +89,25 @@ class CardTaskWidget extends StatelessWidget {
                                 fontWeight: FontWeight.w600,
                                 color: ColorsApp.success),
                           ),
-                          if (activitie.aulaVirtual.entregado)
+                          if (activitie.detalleEntrega.entregado)
                             SizedBox(
                               width: GlobalMemory.to.height < 750 ? 5 : 7,
                             ),
-                          if (activitie.aulaVirtual.entregado)
+                          if (activitie.detalleEntrega.entregado)
                             Row(
                               children: [
-                                if (activitie.detalle.archivo?.isNotEmpty ??
+                                if (activitie.detalleMesaTrabajo.archivo?.isNotEmpty ??
                                     false)
                                   const Icon(
                                     Icons.attach_file,
                                     color: ColorsApp.black,
                                     size: 14,
                                   ),
-                                if (activitie.detalle.comentario.isNotEmpty)
+                                if (activitie.detalleMesaTrabajo.comentario?.isNotEmpty?? false)
                                   SizedBox(
                                     width: GlobalMemory.to.height < 750 ? 3 : 5,
                                   ),
-                                if (activitie.detalle.comentario.isNotEmpty)
+                                if (activitie.detalleMesaTrabajo.comentario?.isNotEmpty?? false)
                                   const Icon(
                                     Icons.comment_outlined,
                                     color: ColorsApp.black,
@@ -118,10 +118,10 @@ class CardTaskWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                  if (activitie.aulaVirtual.entregado &&
-                      activitie.aulaVirtual.habilitarPlazoExtendido)
+                  if (activitie.detalleEntrega.entregado &&
+                      activitie.detalleEntrega.habilitarPlazoExtendido)
                     const SizedBox(width: 15),
-                  if (activitie.aulaVirtual.habilitarPlazoExtendido)
+                  if (activitie.detalleEntrega.habilitarPlazoExtendido)
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: const BorderRadius.all(
@@ -141,8 +141,8 @@ class CardTaskWidget extends StatelessWidget {
                     )
                 ],
               ),
-            if (activitie.aulaVirtual.habilitarPlazoExtendido ||
-                activitie.aulaVirtual.entregado)
+            if (activitie.detalleEntrega.habilitarPlazoExtendido ||
+                activitie.detalleEntrega.entregado)
               SizedBox(
                 height: GlobalMemory.to.height < 750 ? 5 : 7,
               ),
@@ -162,21 +162,21 @@ class CardTaskWidget extends StatelessWidget {
                         color: Get.theme.colorScheme.onSecondary),
                   ),
                 ),
-                if (activitie.calificacion.mostrarCalificacion &&
-                    !activitie.aulaVirtual.habilitarPlazoExtendido &&
+                if (activitie.detalleCalificacion.mostrarCalificacion &&
+                    !activitie.detalleEntrega.habilitarPlazoExtendido &&
                     // activitie.aulaVirtual.entregado &&
-                    activitie.calificacion.calificacion != null)
-                  activitie.calificacion.modoCalificacion == "CUMPLIMIENTO"
+                    activitie.detalleCalificacion.calificacion != null)
+                  activitie.detalleCalificacion.modoCalificacion == "CUMPLIMIENTO"
                       ? Icon(
-                        activitie.calificacion.calificacion
+                        activitie.detalleCalificacion.calificacion
                             ? Icons.check
                             : Icons.close,
-                        color: activitie.calificacion.calificacion
+                        color: activitie.detalleCalificacion.calificacion
                             ? Colors.green
                             : Colors.red,
                       )
                       : Text(
-                        activitie.calificacion.calificacion ?? "",
+                        activitie.detalleCalificacion.calificacion ?? "",
                         style: TextStyle(
                             fontSize: GlobalMemory.to.height < 750 ? 18 : 20,
                             fontWeight: FontWeight.w600,

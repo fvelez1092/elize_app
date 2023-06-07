@@ -18,10 +18,6 @@ class ComunicationsView extends GetView<ComunicationsController> {
       onLoading: controller.fetchComunications,
       child: BodyWidget(
         children: [
-          const SizedBox(
-            height: 10,
-          ),
-        
           SearchWidget(
             controller: controller.searchController,
             isSearching: controller.isLoading,

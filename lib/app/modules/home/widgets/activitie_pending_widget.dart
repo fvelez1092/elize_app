@@ -21,7 +21,7 @@ class ActivitiePendingWidget extends StatelessWidget {
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         Text(
-          activity.detalle.clase,
+          activity.detalleActividad.clase,
           // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
           style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
@@ -31,7 +31,7 @@ class ActivitiePendingWidget extends StatelessWidget {
         SizedBox(
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
-        if (activity.aulaVirtual.habilitarPlazoExtendido)
+        if (activity.detalleEntrega.habilitarPlazoExtendido)
         TicketRoundedWidget(
           backgroundColor: Get.theme.colorScheme.background,
           text: "Con correccion",
@@ -45,7 +45,7 @@ class ActivitiePendingWidget extends StatelessWidget {
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         Text(
-          'finaliza el ${activity.fechaEntrega.fechaEntrega.day} de ${mapMonths[activity.fechaEntrega.fechaEntrega.month]} a las ${DateFormat("hh:ss").format(activity.fechaEntrega.fechaEntrega)} ',
+          'finaliza el ${activity.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("hh:ss").format(activity.detalleEntrega.fechaEntrega)} ',
           style: TextStyle(
             fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
             fontWeight: FontWeight.w500,
@@ -67,7 +67,7 @@ class ActivitiePendingWidget extends StatelessWidget {
             color:
                 // color form string #4576a1,
                 Color(int.parse(
-                      activity.detalle.color.substring(
+                      activity.detalleActividad.color.substring(
                         1,
                         7,
                       ),
@@ -82,7 +82,7 @@ class ActivitiePendingWidget extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            activity.detalle.parametroCalificacion,
+            activity.detalleActividad.parametroCalificacion,
             style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
               fontWeight: FontWeight.w700,

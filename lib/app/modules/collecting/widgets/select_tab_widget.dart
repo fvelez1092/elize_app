@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SelectTabWidget extends StatelessWidget {
-  const SelectTabWidget(
-      {super.key,
-      required this.isFirstActivate,
-      this.isExpand = true,
-      this.width,
-      required this.items});
+  const SelectTabWidget({
+    super.key,
+    required this.isFirstActivate,
+    this.isExpand = true,
+    this.width,
+    required this.items,
+    // this.onTap,
+  });
   final RxInt isFirstActivate;
   final bool isExpand;
   final double? width;
   final List<String> items;
+  // final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -30,6 +33,7 @@ class SelectTabWidget extends StatelessWidget {
                   () => GestureDetector(
                     onTap: () {
                       // if (isLoading2 != null && isLoading2!.value) return;
+                      // if (onTap != null) onTap!();
                       isFirstActivate.value = index;
                       // clear focus and close keyboard
                       Get.focusScope!.unfocus();

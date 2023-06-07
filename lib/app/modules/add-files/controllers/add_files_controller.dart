@@ -44,7 +44,7 @@ class AddFilesController extends GetxController {
       }
       //  CREATE FILE from path url
     }
-    comentController.text = activitie.detalle.comentario;
+    comentController.text = activitie.detalleMesaTrabajo.comentario??"";
 
     super.onInit();
   }
@@ -130,9 +130,9 @@ class AddFilesController extends GetxController {
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        idclase: activitie.detalle.idclase,
-        idparcial: activitie.detalle.idparcial,
-        idactividad: activitie.detalle.idactividad,
+        idclase: activitie.detalleActividad.idclase,
+        idparcial: activitie.detalleActividad.idparcial,
+        idactividad: activitie.detalleActividad.idactividad,
         idusuario: GlobalMemory.to.accessType.idtipoAcceso,
         token: dashboardController.modules.token,
       );

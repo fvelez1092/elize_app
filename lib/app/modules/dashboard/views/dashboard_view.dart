@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
@@ -23,6 +24,7 @@ class DashboardView extends StatelessWidget {
             // color: Get.theme.colorScheme.surface,
           ),
           const MyAppBarWidget(),
+           SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
           Expanded(
             child: Obx(
               //for repaint page of item bottom navigation bar selected

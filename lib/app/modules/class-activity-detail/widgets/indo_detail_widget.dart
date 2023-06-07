@@ -18,7 +18,7 @@ class InfoDetailWidget extends StatelessWidget {
       SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
       ContainerSectionWidget(children: [
         Text(
-          controller.activitie.detalle.clase,
+          controller.activitie.detalleActividad.clase,
           style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
               fontWeight: FontWeight.w800,
@@ -26,7 +26,7 @@ class InfoDetailWidget extends StatelessWidget {
         ),
         SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
         Text(
-          controller.activitie.detalle.docente,
+          controller.activitie.detalleActividad.docente,
           style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
@@ -34,7 +34,7 @@ class InfoDetailWidget extends StatelessWidget {
         ),
         SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 7),
         Text(
-          controller.activitie.detalle.parcial,
+          controller.activitie.detalleActividad.parcial,
           style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
               fontWeight: FontWeight.w600,
@@ -42,7 +42,7 @@ class InfoDetailWidget extends StatelessWidget {
         ),
         SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
         Text(
-          controller.activitie.detalle.cursoParalelo,
+          controller.activitie.detalleActividad.cursoParalelo,
           style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
               fontWeight: FontWeight.w600,
@@ -66,7 +66,7 @@ class InfoDetailWidget extends StatelessWidget {
                       // CONVERT '#696554' TO COLOR
                       Color(
                     int.parse(
-                          controller.activitie.detalle.color
+                          controller.activitie.detalleActividad.color
                               .replaceAll('#', ''),
                           radix: 16,
                         ) +
@@ -77,7 +77,7 @@ class InfoDetailWidget extends StatelessWidget {
             SizedBox(width: GlobalMemory.to.height < 750 ? 5 : 8),
             Expanded(
               child: Text(
-                controller.activitie.detalle.parametroCalificacion,
+                controller.activitie.detalleActividad.parametroCalificacion,
                 style: TextStyle(
                     fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
                     fontWeight: FontWeight.w700,
@@ -118,21 +118,21 @@ class InfoDetailWidget extends StatelessWidget {
             Text("Título:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
             Text(
-                "${controller.activitie.detalle.nombre} (${controller.activitie.detalle.alias})",
+                "${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
                 style: style),
             SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
             Text("Descripción:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
-            Text(controller.activitie.detalle.instrucciones, style: style),
+            Text(controller.activitie.detalleActividad.instrucciones, style: style),
             SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
             Text("Fecha de entrega:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
 
             Text(
                 DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(
-                    controller.activitie.aulaVirtual.habilitarPlazoExtendido
-                        ? controller.activitie.aulaVirtual.fechaDeberExtendido!
-                        : controller.activitie.fechaEntrega.fechaEntrega),
+                    controller.activitie.detalleEntrega.habilitarPlazoExtendido
+                        ? controller.activitie.detalleEntrega.fechaDeberExtendido!
+                        : controller.activitie.detalleEntrega.fechaEntrega),
                 style: style),
             SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
             Text(
@@ -142,18 +142,18 @@ class InfoDetailWidget extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontStyle: FontStyle.normal,
                     color: Get.theme.colorScheme.primary)),
-            if (controller.activitie.detalle.instruccionesArchivo != null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
-            if (controller.activitie.detalle.instruccionesArchivo != null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               Text("Archivo adjunto:", style: style2),
-            if (controller.activitie.detalle.instruccionesArchivo != null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
-            if (controller.activitie.detalle.instruccionesArchivo != null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               GestureDetector(
                 onTap: () async => downloadFile(
-                    controller.activitie.detalle.instruccionesArchivo["path"],
+                    controller.activitie.detalleActividad.instruccionesArchivo["path"],
                     controller
-                        .activitie.detalle.instruccionesArchivo["nombre"]),
+                        .activitie.detalleActividad.instruccionesArchivo["nombre"]),
                 child: Container(
                   // width: double.infinity,
                   // height: 50,
@@ -163,7 +163,7 @@ class InfoDetailWidget extends StatelessWidget {
                       color: Get.theme.colorScheme.surface,
                       borderRadius: BorderRadius.circular(25)),
                   child: Text(
-                    controller.activitie.detalle.instruccionesArchivo["nombre"],
+                    controller.activitie.detalleActividad.instruccionesArchivo["nombre"],
                     style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

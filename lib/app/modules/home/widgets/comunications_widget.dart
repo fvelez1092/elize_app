@@ -30,15 +30,14 @@ class ComunicationsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ContainerSectionWidget(children: [
       if (!all)
-      MyTitleBarWidget(
-        title: title,
-        // height: 30,
-      ),
-
+        MyTitleBarWidget(
+          title: title,
+          // height: 30,
+        ),
       if (!all)
-      const SizedBox(
-        height: 10,
-      ),
+        const SizedBox(
+          height: 10,
+        ),
       Obx(() => (all &&
                   cc.isLoading.value &&
                   cc.comunications.isEmpty &&
@@ -98,7 +97,14 @@ class ComunicationsWidget extends StatelessWidget {
                 )
               : Column(
                   children: const [
-                    DontDataWidget(),
+                    DontDataWidget(
+                      svgDir: 'assets/svgs/check 1.svg',
+                      textTitle: "Sin actividades pendientes",
+                      textSubtitle:
+                          "¡Genial!, no tienes actividades pendientes por hacer",
+                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                    ),
                     SizedBox(
                       height: 10,
                     ),
@@ -167,7 +173,6 @@ class ComunicationsWidget extends StatelessWidget {
 
       items.add(GestureDetector(
         onTap: () {
-        
           cc.onTapComunication(item, fromHome: !all);
         },
         child: ComunicationWidget(

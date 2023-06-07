@@ -18,9 +18,7 @@ class RoomClassView extends GetView<RoomClassController> {
       onRefresh: controller.fetchRoomClass,
       child: BodyWidget(
         children: [
-          const SizedBox(
-            height: 10,
-          ),
+         
         
           Obx(
             () => ContainerSectionWidget(
@@ -37,7 +35,15 @@ class RoomClassView extends GetView<RoomClassController> {
                     child: CircularProgressIndicator(),
                   )
                 else if (controller.list.isEmpty)
-                  const Center(child: DontDataWidget())
+                  const Center(child: const DontDataWidget(
+                                   
+                                    svgDir: 'assets/svgs/check 1.svg',
+                                    textTitle: "Sin actividades pendientes",
+                                    textSubtitle:
+                                        "¡Genial!, no tienes actividades pendientes por hacer",
+                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                  ))
                 else
                   ..._list()
               ],
@@ -59,7 +65,7 @@ class RoomClassView extends GetView<RoomClassController> {
             child: SubjectCardWidget(
               subject: e.asignatura,
               teacher: e.docente,
-              countActivities: e.actividades,
+              countActivities: e.actividades.toString(),
               conutActivitiesActive: e.actividadesPendientes,
               countActivitiesPending: e.correcionesPendientes,
             ),

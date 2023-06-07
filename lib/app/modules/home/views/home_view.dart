@@ -5,11 +5,10 @@ import 'package:elize/app/modules/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/home/widgets/comunication_widget2.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 // import flutter_svg
-// ignore: depend_on_referenced_packages
-import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -56,7 +55,6 @@ class HomeView extends GetView<HomeController> {
                     ? CardGenericWidget(
                         isExpanded: true,
                         child: DontDataWidget(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           svgDir: 'assets/svgs/bill-receipt.svg',
                           textTitle: "No hay actividades",
                           textSubtitle:
@@ -112,7 +110,6 @@ class HomeView extends GetView<HomeController> {
                     ? CardGenericWidget(
                         isExpanded: true,
                         child: DontDataWidget(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           svgDir: 'assets/svgs/file-folder.svg',
                           textTitle: "No hay comunicaciones no leídas",
                           // textSubtitle:
@@ -155,65 +152,4 @@ class HomeView extends GetView<HomeController> {
   }
 }
 
-class DontDataWidget extends StatelessWidget {
-  const DontDataWidget({
-    super.key,
-    required this.svgDir,
-    this.textTitle = "No hay datos",
-    this.textSubtitle,
-    this.height,
-    this.width,
-    this.padding,
-  });
 
-  final String svgDir;
-  final String textTitle;
-  final String? textSubtitle;
-  final double? height;
-  final double? width;
-  final EdgeInsetsGeometry? padding;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: padding ?? const EdgeInsets.all(0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // pint svg asset
-          Expanded(
-            child: Center(
-              child: SvgPicture.asset(
-                svgDir,
-                fit: BoxFit.contain,
-                // color: Get.theme.colorScheme.primary,
-                // color: ColorsApp.red,
-              ),
-            ),
-          ),
-          Text(
-            textTitle,
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-              color: Get.theme.colorScheme.onPrimary,
-            ),
-          ),
-          SizedBox(
-            height: GlobalMemory.to.height < 750 ? 2 : 5,
-          ),
-          if (textSubtitle != null)
-            Text(
-              textSubtitle!,
-              style: TextStyle(
-                fontWeight: FontWeight.w400,
-                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                color: ColorsApp.negroTitles,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}

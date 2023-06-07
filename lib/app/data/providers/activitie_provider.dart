@@ -28,10 +28,11 @@ class ActivitieProvider extends GetConnect {
       int page = 1,
       String search = '',
       required int idClase,
+      required int tipo,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&idclase=$idClase&dato=$search&pagina=$page',
+      '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&idclase=$idClase&dato=$search&pagina=$page&tipo=$tipo',
       headers: {
         "x-access-token": token,
       },

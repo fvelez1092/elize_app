@@ -32,8 +32,6 @@ import 'package:elize/app/modules/confirm-password/bindings/confirm_password_bin
 import 'package:elize/app/modules/confirm-password/views/confirm_password_view.dart';
 import 'package:elize/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize/app/modules/dashboard/views/dashboard_view.dart';
-import 'package:elize/app/modules/room_class_dashboard/bindings/room_class_dashboard_binding.dart';
-import 'package:elize/app/modules/room_class_dashboard/views/room_class_dashboard_view.dart';
 import 'package:elize/app/modules/home/bindings/home_binding.dart';
 import 'package:elize/app/modules/home/views/home_view.dart';
 import 'package:elize/app/modules/institutions/bindings/institutions_binding.dart';
@@ -54,8 +52,18 @@ import 'package:elize/app/modules/representatives/bindings/representatives_bindi
 import 'package:elize/app/modules/representatives/views/representatives_view.dart';
 import 'package:elize/app/modules/reset_password/bindings/reset_password_binding.dart';
 import 'package:elize/app/modules/reset_password/views/reset_password_view.dart';
+import 'package:elize/app/modules/room-class-activity/bindings/room_class_activity_binding.dart';
+import 'package:elize/app/modules/room-class-activity/views/room_class_activity_view.dart';
+import 'package:elize/app/modules/room-class-home/bindings/room_class_home_binding.dart';
+import 'package:elize/app/modules/room-class-home/views/room_class_home_view.dart';
+import 'package:elize/app/modules/room-class-resource/bindings/room_class_resource_binding.dart';
+import 'package:elize/app/modules/room-class-resource/views/room_class_resource_view.dart';
+import 'package:elize/app/modules/room-class-task/bindings/room_class_task_binding.dart';
+import 'package:elize/app/modules/room-class-task/views/room_class_task_view.dart';
 import 'package:elize/app/modules/room-class/bindings/room_class_binding.dart';
 import 'package:elize/app/modules/room-class/views/room_class_view.dart';
+import 'package:elize/app/modules/room_class_dashboard/bindings/room_class_dashboard_binding.dart';
+import 'package:elize/app/modules/room_class_dashboard/views/room_class_dashboard_view.dart';
 import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize/app/modules/splash/views/splash_view.dart';
 import 'package:elize/app/modules/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
@@ -226,6 +234,26 @@ class AppPages {
       page: () => DashboardRoomClassView(),
       arguments: ClassRoom,
       binding: DashboardRoomClassBinding(),
+    ),
+    GetPage(
+      name: _Paths.ROOM_CLASS_HOME,
+      page: () => RoomClassHomeView(),
+      binding: RoomClassHomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.ROOM_CLASS_TASK,
+      page: () => RoomClassTaskView(),
+      binding: RoomClassTaskBinding(),
+    ),
+    GetPage(
+      name: _Paths.ROOM_CLASS_ACTIVITY,
+      page: () => RoomClassActivityView(),
+      binding: RoomClassActivityBinding(),
+    ),
+    GetPage(
+      name: _Paths.ROOM_CLASS_RESOURCE,
+      page: () => RoomClassResourceView(),
+      binding: RoomClassResourceBinding(),
     ),
   ];
 }

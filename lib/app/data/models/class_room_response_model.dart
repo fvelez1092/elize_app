@@ -103,7 +103,7 @@ class ClassRoom {
     // int orden;
     String carga;
     String areaasignatura;
-    String actividades;
+    int actividades;
     int actividadesPendientes;
     int correcionesPendientes;
 

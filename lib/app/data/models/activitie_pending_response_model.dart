@@ -8,7 +8,7 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 
 ActivitiePendingResponseModel activitiePendingResponseModelFromJson(String str) => ActivitiePendingResponseModel.fromJson(json.decode(str));
 
-String activitiePendingResponseModelToJson(ActivitiePendingResponseModel data) => json.encode(data.toJson());
+// String activitiePendingResponseModelToJson(ActivitiePendingResponseModel data) => json.encode(data.toJson());
 
 class ActivitiePendingResponseModel {
     ActivitiePendingResponseModel({
@@ -30,12 +30,12 @@ class ActivitiePendingResponseModel {
         verNotas: json["ver_notas"],
     );
 
-    Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-        "ver_notas": verNotas,
-    };
+    // Map<String, dynamic> toJson() => {
+    //     "ok": ok,
+    //     "observacion": observacion,
+    //     "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
+    //     "ver_notas": verNotas,
+    // };
 }
 
 class ActivitiesPending {

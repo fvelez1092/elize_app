@@ -23,16 +23,18 @@ class TaskProvider extends GetConnect {
 
   Future<ActivitieResponse> getTask(
       {
-      required int idPediodo,
+      // required int idPediodo,
       required int idPersonaEstudiante,
       required int idEstudiante,
+      required int tipo,
       int page = 1,
       String search = '',
-      // required int idClase,
+
+      int? idClase,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '/mostrar?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&dato=$search&pagina=$page',
+      '?idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&dato=$search&pagina=$page&tipo=$tipo&idclase=$idClase',
      headers: {
         "x-access-token": token,
       },

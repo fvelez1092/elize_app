@@ -25,7 +25,7 @@ class ActivitiePendingProvider extends GetConnect {
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?idperiodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idMatricula&idestudiante=$idestudiante',
+      '?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

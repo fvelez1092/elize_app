@@ -39,15 +39,15 @@ class InfoDeskWidget extends StatelessWidget {
           const SizedBox(height: 10),
           Text("Mis comentarios:", style: style),
           const SizedBox(height: 10),
-          controller.activitie.detalle.comentarios &&
-                  controller.activitie.detalle.comentario.isNotEmpty
+          controller.activitie.detalleActividad.comentarios &&
+                  controller.activitie.detalleMesaTrabajo.comentario!.isNotEmpty
               ? ShadeContainerWidget(
-                  text: controller.activitie.detalle.comentario.toUpperCase(),
+                  text: controller.activitie.detalleMesaTrabajo.comentario!.toUpperCase(),
                   style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: ColorsApp.blue))
-              : !controller.activitie.detalle.comentarios
+              : !controller.activitie.detalleActividad.comentarios
                   ? ShadeContainerWidget(
                       text:
                           "Esta actividad no permite comentarios".toUpperCase(),
@@ -59,8 +59,8 @@ class InfoDeskWidget extends StatelessWidget {
           const SizedBox(height: 10),
           Text("Mis archivos:", style: style),
           const SizedBox(height: 10),
-          if (controller.activitie.detalle.archivos)
-            ...controller.activitie.detalle.archivo!
+          if (controller.activitie.detalleActividad.archivos)
+            ...controller.activitie.detalleMesaTrabajo.archivo!
                 .map((element) => GestureDetector(
                     onTap: () async {
                       try {
@@ -114,7 +114,7 @@ class InfoDeskWidget extends StatelessWidget {
                       ],
                     )))
                 .toList(),
-          if (!controller.activitie.detalle.archivos)
+          if (!controller.activitie.detalleActividad.archivos)
             ShadeContainerWidget(
                 text: "Esta actividad no permite archivos".toUpperCase(),
                 style: TextStyle(

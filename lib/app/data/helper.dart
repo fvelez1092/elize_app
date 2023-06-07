@@ -14,13 +14,13 @@ const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
 const String comunicationUrl = '/comunicaciones';
-const String classRoomUrl = '/aula-virtual';
-const String taskUrl = '/tareas';
-const String activitieUrl = '/aula-virtual/mostrar-actividades';
-const String refreshActivitieUrl = '/aula-virtual/actualizar-actividad';
+const String classRoomUrl = '/aula';
+const String taskUrl = '/aula/mostrar-tareas';
+const String activitieUrl = '/aula/mostrar-actividades';
+const String refreshActivitieUrl = '/aula/actualizar-actividad';
 const String activitiePendingUrl =
-    '/aula-virtual/mostrar-actividades-pendientes';
-const String resourseUrl = '/aula-virtual/mostrar-recursos';
+    '/aula/mostrar-actividades-pendientes';
+const String resourseUrl = '/aula/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';

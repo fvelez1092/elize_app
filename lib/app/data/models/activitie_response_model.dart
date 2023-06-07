@@ -1,27 +1,27 @@
 // To parse this JSON data, do
 //
-//     final activitieResponse = activitieResponseFromJson(jsonString);
+//     final typePayResponseModel = typePayResponseModelFromJson(jsonString);
 
 import 'dart:convert';
 
-ActivitieResponse activitieResponseFromJson(String str) =>
+ActivitieResponse typePayResponseModelFromJson(String str) =>
     ActivitieResponse.fromJson(json.decode(str));
 
-String activitieResponseToJson(ActivitieResponse data) =>
-    json.encode(data.toJson());
+// String typePayResponseModelToJson(ActivitieResponse data) =>
+//     json.encode(data.toJson());
 
 class ActivitieResponse {
-  ActivitieResponse({
-    required this.ok,
-    required this.observacion,
-    required this.datos,
-    required this.verNotas,
-  });
-
   bool ok;
   dynamic observacion;
   List<Activitie> datos;
   bool verNotas;
+
+  ActivitieResponse({
+    required this.ok,
+    this.observacion,
+    required this.datos,
+    required this.verNotas,
+  });
 
   factory ActivitieResponse.fromJson(Map<String, dynamic> json) =>
       ActivitieResponse(
@@ -32,296 +32,253 @@ class ActivitieResponse {
         verNotas: json["ver_notas"],
       );
 
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-        "ver_notas": verNotas,
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "ok": ok,
+  //       "observacion": observacion,
+  //       "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
+  //       "ver_notas": verNotas,
+  //     };
 }
 
 class Activitie {
-  Activitie({
-    required this.aulaVirtual,
-    required this.detalle,
-    required this.calificacion,
-    required this.fechaEntrega,
-  });
+  DetalleMesaTrabajo detalleMesaTrabajo;
+  DetalleActividad detalleActividad;
+  DetalleCalificacion detalleCalificacion;
+  DetalleEntrega detalleEntrega;
 
-  AulaVirtual aulaVirtual;
-  Detalle detalle;
-  Calificacion calificacion;
-  FechaEntrega fechaEntrega;
+  Activitie({
+    required this.detalleMesaTrabajo,
+    required this.detalleActividad,
+    required this.detalleCalificacion,
+    required this.detalleEntrega,
+  });
 
   factory Activitie.fromJson(Map<String, dynamic> json) => Activitie(
-        aulaVirtual: AulaVirtual.fromJson(json["aula"]),
-        detalle: Detalle.fromJson(json["detalle"]),
-        calificacion: Calificacion.fromJson(json["calificacion"]),
-        fechaEntrega: FechaEntrega.fromJson(json["fecha_entrega"]),
+        detalleMesaTrabajo:
+            DetalleMesaTrabajo.fromJson(json["detalleMesaTrabajo"]),
+        detalleActividad: DetalleActividad.fromJson(json["detalleActividad"]),
+        detalleCalificacion:
+            DetalleCalificacion.fromJson(json["detalleCalificacion"]),
+        detalleEntrega: DetalleEntrega.fromJson(json["detalleEntrega"]),
       );
 
-  Map<String, dynamic> toJson() => {
-        "aula": aulaVirtual.toJson(),
-        "detalle": detalle.toJson(),
-        "calificacion": calificacion.toJson(),
-        "fecha_entrega": fechaEntrega.toJson(),
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "detalleMesaTrabajo": detalleMesaTrabajo.toJson(),
+  //       "detalleActividad": detalleActividad.toJson(),
+  //       "detalleCalificacion": detalleCalificacion.toJson(),
+  //       "detalleEntrega": detalleEntrega.toJson(),
+  //     };
 }
 
-class AulaVirtual {
-  AulaVirtual({
-    required this.fechaDeberCalificado,
-    required this.fechaDeberModificado,
-    required this.botonTrabajar,
-    required this.entregado,
-    required this.calificado,
-    required this.fechaComentarioSubida,
-    required this.fechaComentarioSubidaModificacion,
-    required this.fechaArchivoSubida,
-    required this.fechaArchivoSubidaModificacion,
-    required this.comentarioEntregado,
-    required this.archivoEntregado,
-    required this.habilitarDeber,
-    required this.habilitarPlazoExtendido,
-    this.fechaDeberExtendido,
-    required this.correccion,
-    required this.fechaArchivoCorreccion,
-  });
+class DetalleActividad {
+  int idactividad;
+  String nombre;
+  int idclase;
+  String clase;
+  String docente;
+  String cursoParalelo;
+  String parametroCalificacion;
+  String color;
+  String alias;
+  int idparcial;
+  String parcial;
+  bool comentarios;
+  bool archivos;
+  String instrucciones;
+  dynamic instruccionesArchivo;
+  String? observacion;
 
-  String fechaDeberCalificado;
-  String fechaDeberModificado;
-  bool botonTrabajar;
-  bool entregado;
-  bool calificado;
-  String fechaComentarioSubida;
-  List<String> fechaComentarioSubidaModificacion;
-  String fechaArchivoSubida;
-  List<String> fechaArchivoSubidaModificacion;
-  bool comentarioEntregado;
-  bool archivoEntregado;
-  bool habilitarDeber;
-  bool habilitarPlazoExtendido;
-  DateTime? fechaDeberExtendido;
-  int correccion;
-  String fechaArchivoCorreccion;
-
-  factory AulaVirtual.fromJson(Map<String, dynamic> json) => AulaVirtual(
-      fechaDeberCalificado: json["fecha_deber_calificado"],
-      fechaDeberModificado: json["fecha_deber_modificado"],
-      botonTrabajar: json["botonTrabajar"],
-      entregado: json["entregado"],
-      calificado: json["calificado"],
-      fechaComentarioSubida: json["fecha_comentario_subida"],
-      fechaComentarioSubidaModificacion:
-          json["fecha_comentario_subida_modificacion"].toString().isNotEmpty
-              ? List<String>.from(json["fecha_comentario_subida_modificacion"]
-                      .toString()
-                      .substring(
-                          1,
-                          json["fecha_comentario_subida_modificacion"]
-                                  .toString()
-                                  .length -
-                              1)
-                      .split(",")
-                  // .map((x) => DateTime.parse(
-                  //       x,
-                  //     )),
-                  )
-              : [],
-      fechaArchivoSubida: json["fecha_archivo_subida"],
-      fechaArchivoSubidaModificacion: json["fecha_archivo_subida_modificacion"]
-              .toString()
-              .isNotEmpty
-          ? List<String>.from(json["fecha_archivo_subida_modificacion"]
-              .toString()
-              .substring(
-                  1,
-                  json["fecha_archivo_subida_modificacion"].toString().length -
-                      1)
-              .split(","))
-          : [],
-      comentarioEntregado: json["comentario_entregado"],
-      archivoEntregado: json["archivo_entregado"],
-      habilitarDeber: json["habilitar_deber"],
-      habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
-      fechaDeberExtendido: json["fecha_deber_extendido"].toString().isNotEmpty
-          ? DateTime.parse(json["fecha_deber_extendido"])
-          : null,
-      correccion: json["correccion"],
-      fechaArchivoCorreccion: json["fecha_archivo_correccion"],
-    );
-  
-  Map<String, dynamic> toJson() => {
-        "fecha_deber_calificado": fechaDeberCalificado,
-        "fecha_deber_modificado": fechaDeberModificado,
-        "botonTrabajar": botonTrabajar,
-        "entregado": entregado,
-        "calificado": calificado,
-        "fecha_comentario_subida": fechaComentarioSubida,
-        "fecha_comentario_subida_modificacion":
-            fechaComentarioSubidaModificacion,
-        "fecha_archivo_subida": fechaArchivoSubida,
-        "fecha_archivo_subida_modificacion": fechaArchivoSubidaModificacion,
-        "comentario_entregado": comentarioEntregado,
-        "archivo_entregado": archivoEntregado,
-        "habilitar_deber": habilitarDeber,
-        "habilitar_plazo_extendido": habilitarPlazoExtendido,
-        "fecha_deber_extendido": fechaDeberExtendido,
-        "correccion": correccion,
-        "fecha_archivo_correccion": fechaArchivoCorreccion,
-      };
-}
-
-class Calificacion {
-  Calificacion({
-    required this.calificable,
-    required this.mostrarCalificacion,
-    required this.calificacion,
-    required this.modoCalificacion,
-    required this.entregado,
-  });
-
-  bool calificable;
-  bool mostrarCalificacion;
-  dynamic calificacion;
-  String? modoCalificacion;
-  dynamic entregado;
-
-  factory Calificacion.fromJson(Map<String, dynamic> json) => Calificacion(
-        calificable: json["calificable"],
-        mostrarCalificacion: json["mostrar_calificacion"],
-        calificacion: json["calificacion"],
-        modoCalificacion: json["modo_calificacion"],
-        entregado: json["entregado"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "calificable": calificable,
-        "mostrar_calificacion": mostrarCalificacion,
-        "calificacion": calificacion,
-        "modo_calificacion": modoCalificacion,
-        "entregado": entregado,
-      };
-}
-
-class Detalle {
-  Detalle({
-    required this.clase,
+  DetalleActividad({
+    required this.idactividad,
+    required this.nombre,
     required this.idclase,
+    required this.clase,
     required this.docente,
     required this.cursoParalelo,
-    required this.color,
-    required this.nombre,
-    required this.alias,
     required this.parametroCalificacion,
-    required this.parcial,
-    required this.idactividad,
+    required this.color,
+    required this.alias,
     required this.idparcial,
+    required this.parcial,
     required this.comentarios,
-    required this.comentario,
     required this.archivos,
-    required this.archivo,
     required this.instrucciones,
-    required this.instruccionesArchivo,
+    this.instruccionesArchivo,
     required this.observacion,
   });
 
-  String clase;
-  int idclase;
-  String docente;
-  String cursoParalelo;
-  String color;
-  String nombre;
-  String alias;
-  String parametroCalificacion;
-  String parcial;
-  int idactividad;
-  int idparcial;
-  bool comentarios;
-  String comentario;
-  bool archivos;
-  List<MyFiles>? archivo;
-  String instrucciones;
-  dynamic instruccionesArchivo;
-  String observacion;
-
-  factory Detalle.fromJson(Map<String, dynamic> json) => Detalle(
-        clase: json["clase"],
+  factory DetalleActividad.fromJson(Map<String, dynamic> json) =>
+      DetalleActividad(
+        idactividad: json["idactividad"],
+        nombre: json["nombre"],
         idclase: json["idclase"],
+        clase: json["clase"],
         docente: json["docente"],
         cursoParalelo: json["curso_paralelo"],
-        color: json["color"],
-        nombre: json["nombre"],
-        alias: json["alias"],
         parametroCalificacion: json["parametro_calificacion"],
-        parcial: json["parcial"],
-        idactividad: json["idactividad"],
+        color: json["color"],
+        alias: json["alias"],
         idparcial: json["idparcial"],
+        parcial: json["parcial"],
         comentarios: json["comentarios"],
-        comentario: json["comentario"],
         archivos: json["archivos"],
-        archivo: json["archivos"] && json["archivo"].isNotEmpty
-            ? filesFromJson(json["archivo"])
-            : [],
         instrucciones: json["instrucciones"],
-        instruccionesArchivo: json["instrucciones_archivo"] == null || json["instrucciones_archivo"] == ""
+        instruccionesArchivo: json["instrucciones_archivo"] == null ||
+                json["instrucciones_archivo"] == ""
             ? null
             : jsonDecode(json["instrucciones_archivo"]),
         observacion: json["observacion"],
       );
 
   Map<String, dynamic> toJson() => {
-        "clase": clase,
+        "idactividad": idactividad,
+        "nombre": nombre,
         "idclase": idclase,
+        "clase": clase,
         "docente": docente,
         "curso_paralelo": cursoParalelo,
-        "color": color,
-        "nombre": nombre,
-        "alias": alias,
         "parametro_calificacion": parametroCalificacion,
-        "parcial": parcial,
-        "idactividad": idactividad,
+        "color": color,
+        "alias": alias,
         "idparcial": idparcial,
+        "parcial": parcial,
         "comentarios": comentarios,
-        "comentario": comentario,
         "archivos": archivos,
-        "archivo": archivo,
         "instrucciones": instrucciones,
         "instrucciones_archivo": instruccionesArchivo,
         "observacion": observacion,
       };
 }
 
-class FechaEntrega {
-  FechaEntrega({
-    required this.calificar,
-    required this.fechaEntrega,
-    required this.fechaSubir,
-    required this.fechaActual,
+class DetalleCalificacion {
+  bool calificable;
+  bool calificado;
+  bool mostrarCalificacion;
+  dynamic calificacion;
+  String? modoCalificacion;
+
+  DetalleCalificacion({
+    required this.calificable,
+    required this.calificado,
+    required this.mostrarCalificacion,
+    required this.calificacion,
+    required this.modoCalificacion,
   });
 
+  factory DetalleCalificacion.fromJson(Map<String, dynamic> json) =>
+      DetalleCalificacion(
+        calificable: json["calificable"],
+        calificado: json["calificado"],
+        mostrarCalificacion: json["mostrar_calificacion"],
+        calificacion: json["calificacion"],
+        modoCalificacion: json["modo_calificacion"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "calificable": calificable,
+        "calificado": calificado,
+        "mostrar_calificacion": mostrarCalificacion,
+        "calificacion": calificacion,
+        "modo_calificacion": modoCalificacion,
+      };
+}
+
+class DetalleEntrega {
+  bool entregado;
   bool calificar;
   DateTime fechaEntrega;
   bool fechaSubir;
   DateTime fechaActual;
+  DateTime? fechaDeberExtendido;
+  bool habilitarDeber;
+  bool habilitarPlazoExtendido;
 
-  factory FechaEntrega.fromJson(Map<String, dynamic> json) => FechaEntrega(
+  DetalleEntrega({
+    required this.entregado,
+    required this.calificar,
+    required this.fechaEntrega,
+    required this.fechaSubir,
+    required this.fechaActual,
+    this.fechaDeberExtendido,
+    required this.habilitarDeber,
+    required this.habilitarPlazoExtendido,
+  });
+
+  factory DetalleEntrega.fromJson(Map<String, dynamic> json) => DetalleEntrega(
+        entregado: json["entregado"],
         calificar: json["calificar"],
         fechaEntrega: DateTime.parse(json["fecha_entrega"]),
         fechaSubir: json["fecha_subir"],
         fechaActual: DateTime.parse(json["fecha_actual"]),
+        fechaDeberExtendido: json["fecha_deber_extendido"]!=null? DateTime.parse(json["fecha_deber_extendido"]): null,
+        habilitarDeber: json["habilitar_deber"],
+        habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
       );
 
   Map<String, dynamic> toJson() => {
+        "entregado": entregado,
         "calificar": calificar,
         "fecha_entrega": fechaEntrega.toIso8601String(),
         "fecha_subir": fechaSubir,
         "fecha_actual": fechaActual.toIso8601String(),
+        "fecha_deber_extendido": fechaDeberExtendido,
+        "habilitar_deber": habilitarDeber,
+        "habilitar_plazo_extendido": habilitarPlazoExtendido,
       };
 }
 
-List<MyFiles> filesFromJson(String str) =>
-    List<MyFiles>.from(json.decode(str).map((x) => MyFiles.fromJson(x)));
+class DetalleMesaTrabajo {
+  dynamic fechaDeberCalificado;
+  dynamic fechaDeberModificado;
+  dynamic fechaComentarioSubida;
+  dynamic fechaComentarioSubidaModificacion;
+  dynamic fechaArchivoSubida;
+  dynamic fechaArchivoSubidaModificacion;
+  bool comentarioEntregado;
+  bool archivoEntregado;
+  dynamic correccion;
+  dynamic fechaArchivoCorreccion;
+  String? comentario;
+  List<MyFiles>? archivo;
+
+  DetalleMesaTrabajo({
+    this.fechaDeberCalificado,
+    this.fechaDeberModificado,
+    this.fechaComentarioSubida,
+    this.fechaComentarioSubidaModificacion,
+    this.fechaArchivoSubida,
+    this.fechaArchivoSubidaModificacion,
+    required this.comentarioEntregado,
+    required this.archivoEntregado,
+    this.correccion,
+    this.fechaArchivoCorreccion,
+    required this.comentario,
+    required this.archivo,
+  });
+
+  factory DetalleMesaTrabajo.fromJson(Map<String, dynamic> json) =>
+      DetalleMesaTrabajo(
+        fechaDeberCalificado: json["fecha_deber_calificado"],
+        fechaDeberModificado: json["fecha_deber_modificado"],
+        fechaComentarioSubida: json["fecha_comentario_subida"],
+        fechaComentarioSubidaModificacion:
+            json["fecha_comentario_subida_modificacion"],
+        fechaArchivoSubida: json["fecha_archivo_subida"],
+        fechaArchivoSubidaModificacion:
+            json["fecha_archivo_subida_modificacion"],
+        comentarioEntregado: json["comentario_entregado"],
+        archivoEntregado: json["archivo_entregado"],
+        correccion: json["correccion"],
+        fechaArchivoCorreccion: json["fecha_archivo_correccion"],
+        comentario: json["comentario"],
+        archivo: json["archivo"] != null && json["archivo"].isNotEmpty
+            ? List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x)))
+            : [],
+      );
+}
+
+List<MyFiles> filesFromJson(Map<String, dynamic> json) =>
+    List<MyFiles>.from(json.values.map((x) => MyFiles.fromJson(x)));
 
 class MyFiles {
   MyFiles({

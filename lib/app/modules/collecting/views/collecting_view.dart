@@ -76,13 +76,29 @@ class CollectingView extends GetView<CollectingController> {
                         ? controller.isLoading.value && controller.data == null
                             ? const Center(child: CircularProgressIndicator())
                             : controller.data == null
-                                ? const DontDataWidget()
+                                ? const DontDataWidget(
+                                   
+                                    svgDir: 'assets/svgs/check 1.svg',
+                                    textTitle: "Estás al día",
+                                    textSubtitle:
+                                        "¡Genial!, no tienes deudas pendientes por pagar.",
+                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                  )
                                 : _payP()
                         : controller.isLoading2.value &&
                                 controller.madePayment == null
                             ? const Center(child: CircularProgressIndicator())
                             : controller.madePayment == null
-                                ? const DontDataWidget()
+                                ? const DontDataWidget(
+                                   
+                                    svgDir: 'assets/svgs/bill-receipt.svg',
+                                    textTitle: "Sin pagos realizados",
+                                    textSubtitle:
+                                        "¡Al parecer aún no has enviado pagos pendientes!",
+                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                  )
                                 : _payR(),
                   ),
                 ]),

@@ -1,13 +1,11 @@
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
-import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modulesRoomClass.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/my_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
-  DashboardRoomClassView({super.key});
+  const DashboardRoomClassView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +18,10 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
             height: MediaQuery.of(context).padding.top,
             // color: Get.theme.colorScheme.surface,
           ),
-          // const MyAppBarWidget(),
+          MyAppBarWidget(
+            text: controller.classRoom.asignatura,
+            onPressedBack:Get.back,
+          ),
           Expanded(
             child: Obx(
               //for repaint page of item bottom navigation bar selected
@@ -29,7 +30,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
                 children: [
                   ...controller.modulos // call all my modules
                       .map((e) =>
-                          myModules[e.icono] ?? const Text('no hay widget'))
+                          myModulesRoomClass[e.icono] ?? const Text('no hay widget'))
                       .toList()
                       .cast<Widget>(),
                 ],
@@ -85,7 +86,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           elevation: 0,
           showSelectedLabels: false,
           showUnselectedLabels: false,
-          // type: BottomNavigationBarType.fixed,
+          type: BottomNavigationBarType.fixed,
           // useLegacyColorScheme: true,
         ),
       ),

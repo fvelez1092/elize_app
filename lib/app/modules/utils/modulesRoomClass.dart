@@ -1,12 +1,16 @@
 
 
+import 'package:elize/app/modules/class-activities/views/class_activities_view.dart';
+import 'package:elize/app/modules/room-class-home/views/room_class_home_view.dart';
+import 'package:elize/app/modules/room-class-resource/views/room_class_resource_view.dart';
+import 'package:elize/app/modules/room-class-task/views/room_class_task_view.dart';
 import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModulesRoomClass = {
-  // "resume": const ResumeRoomClassView(),
-  // "task": const TaskRoomClassView(),
-  // "activity": const ActivitieRoomClassView(),
-  // "resources": const ResourceRoomClassView(),
+  "resume": RoomClassHomeView(),
+  "task": const RoomClassTaskView(),
+  "activity": ClassActivitiesView(),
+  "resource":  RoomClassResourceView(),
   
 };
 
@@ -16,5 +20,5 @@ final Map<String, IconData> myIconsModulesRoomClass = {
   "resume": Icons.home_outlined,
   "task": Icons.school_outlined,
   "activity": Icons.list_alt_outlined,
-  "resources": Icons.local_post_office_outlined,
+  "resource": Icons.local_post_office_outlined,
 };

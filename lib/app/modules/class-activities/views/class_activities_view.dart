@@ -1,16 +1,13 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
-import 'package:elize/app/data/models/resource_response_model.dart';
-import 'package:elize/app/modules/class-activities/widgets/card_resurce_widget.dart';
 import 'package:elize/app/modules/class-activities/widgets/card_task_widget.dart';
-import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
-import 'package:elize/app/modules/widgets/body_widget.dart';
-import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
+import 'package:elize/app/modules/home/views/home_view.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -24,214 +21,88 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
   final indexTab = 0.obs;
   final isActive = true.obs;
 
-  final roomController = Get.find<RoomClassController>();
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Column(children: [
-          HeaderSubSectionWidget(
-            onTap: () {
-              Get.back();
-            },
-            isFirstActivate: indexTab,
-            title: controller.classRoom.asignatura,
-            subTitle1: "Actividades",
-            subTitle2: "Recursos",
-            isLoading1: controller.isLoading,
-            isLoading2: controller.isLoadingR,
+    return Padding(
+      padding: GlobalMemory.to.padding,
+      child: Column(
+        children: [
+          SelectTabWidget(
+            isFirstActivate: controller.isActive,
+            items: const [
+              "Pendientes",
+              "Finalizadas",
+            ],
+           
+          ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
+          Obx(() => SearchWidget(
+                controller: controller.isActive.value == 0
+                    ? controller.searchController
+                    : controller.searchController2,
+                onSearchChanged: controller.isActive.value == 0
+                    ? controller.onSearchChanged
+                    : controller.onSearchChanged2,
+                clearSearch: controller.isActive.value == 0
+                    ? controller.clearSearch
+                    : controller.clearSearch2,
+                isSearching: controller.isActive.value == 0
+                    ? controller.isLoading
+                    : controller.isLoading2,
+              )),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
           ),
           Expanded(
-              child: Obx(() =>
-                  indexTab.value==0? _infoAtivities() : _infoResources()))
-        ]),
-      ),
-    );
-  }
-
-  Widget _infoResources() {
-    return RefreshWidget(
-      controller: controller.refreshControllerR,
-      onRefresh: controller.fetchResourses,
-      onLoading: controller.fetchResourses,
-      child: BodyWidget(
-        children: [
-          const SizedBox(height: 15),
-          ContainerSectionWidget(
-            padding: const EdgeInsets.symmetric(vertical: 0),
-            children: [
-              SearchWidget(
-                  controller: controller.searchControllerR,
-                  isSearching: controller.isLoadingR,
-                  onSearchChanged: controller.onSearchChangedR,
-                  clearSearch: controller.clearSearchR)
-            ],
+            child: Obx(
+              () => controller.isActive.value == 0
+                  ? columActivities(
+                      list: controller.listActivitiesActives,
+                      isActive: controller.isActive.value == 0)
+                  : columActivities(
+                      list: controller.listActivitiesFinish,
+                      isActive: controller.isActive.value == 0),
+            ),
           ),
-          const SizedBox(height: 15),
-          columResourses(list: controller.listResourses),
         ],
       ),
     );
-  }
-
-  Widget _infoAtivities() {
-    return RefreshWidget(
-      controller: controller.refreshController,
-      onRefresh: controller.fetchActivities,
-      onLoading: controller.fetchActivities,
-      child: BodyWidget(
-        children: [
-          const SizedBox(height: 15),
-          SearchWidget(
-              controller: controller.searchController,
-              isSearching: controller.isLoading,
-              onSearchChanged: controller.onSearchChanged,
-              clearSearch: controller.clearSearch),
-          const SizedBox(height: 15),
-          ContainerSectionWidget(
-            padding: EdgeInsets.zero,
-            children: [_rowAtivityMode()],
-          ),
-          const SizedBox(height: 15),
-          columActivities(
-              list: isActive.value
-                  ? controller.listActivitiesActives
-                  : controller.listActivitiesFinish,
-              isFinished: !isActive.value),
-        ],
-      ),
-    );
-  }
-
-  Column columResourses({required List<Resource> list}) {
-    return list.isEmpty && controller.isLoadingR.value
-        ? Column(
-            children: const [
-              SizedBox(height: 50),
-              DontDataWidget(),
-            ],
-          )
-        : list.isEmpty
-            ? Column(
-                children: const [
-                  SizedBox(height: 50),
-                  DontDataWidget(),
-                ],
-              )
-            : Column(children: [
-                for (var item in list)
-                  CardResourseWidget(
-                      title: item.nombre,
-                      date: item.creado,
-                      archivos: item.archivo,
-                      onTap: () {
-                        if (controller.isLoadingR.value) {
-                          return;
-                        }
-                        Get.toNamed(
-                          Routes.classActivityResourceDetail,
-                          arguments: item,
-                        );
-                      }),
-              ]);
   }
 
   Widget columActivities(
-      {required List<Activitie> list, required bool isFinished}) {
-    return list.isEmpty && controller.isLoading.value
-        ? Column(
-            children: const [SizedBox(height: 50), CircularProgressIndicator()],
+      {required List<Activitie> list, bool isActive = true}) {
+    return RefreshWidget(
+      controller: isActive
+          ? controller.refreshController
+          : controller.refreshController2,
+      onRefresh:
+          isActive ? controller.fetchActiveActivities : controller.fetchFinishActivitie,
+      onLoading:
+          isActive ? controller.fetchActiveActivities : controller.fetchFinishActivitie,
+      child: list.isEmpty
+          ? DontDataWidget(
+            svgDir: 'assets/svgs/check 1.svg',
+            textTitle: isActive?"Sin actividades pendientes":"Sin actividades finalizadas",
+            textSubtitle:
+               isActive? "¡Genial!, no tienes actividades pendientes por hacer": "¡Genial!, por el momento no tienes actividades finalizadas",
+            // height: GlobalMemory.to.height < 750 ? 70 : 80,
+            // width: GlobalMemory.to.height < 750 ? 70 : 80,
           )
-        : list.isEmpty
-            ? Column(
-                children: const [
-                  SizedBox(height: 50),
-                  DontDataWidget(),
-                ],
-              )
-            : Column(
-                children: list.map((item) {
+          : ListView.builder(
+              itemCount: list.length,
+              itemBuilder: (context, index) {
                 return CardTaskWidget(
-                    activitie: item,
-                    onTap: () {
-                      if (!controller.isLoading.value) {
-                        // clear foclus and keyboard
-                        Get.focusScope!.unfocus();
-                        Get.toNamed(
-                          Routes.classActivityDetail,
-                          arguments: item,
-                        );
-                      }
-                    });
-              }).toList());
-  }
-
-  Row _rowAtivityMode() {
-    return Row(
-      children: [
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              isActive.value = true;
-            },
-            child: Obx(
-              () => Container(
-                decoration: BoxDecoration(
-                  color: isActive.value
-                      ? Get.theme.colorScheme.primary
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(6.0),
-                  child: Text(
-                    'Activas',
-                    style: TextStyle(
-                      color: isActive.value
-                          ? Get.theme.colorScheme.surface
-                          : ColorsApp.titleDrawer,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
+                  activitie: list[index],
+                  onTap: () {
+                    Get.toNamed(Routes.classActivityDetail,
+                        arguments: list[index]);
+                  },
+                );
+              },
             ),
-          ),
-        ),
-        // const SizedBox(width: 10),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              isActive.value = false;
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                color: !isActive.value
-                    ? Get.theme.colorScheme.primary
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(6.0),
-                child: Text(
-                  'Finalizadas',
-                  style: TextStyle(
-                    color: !isActive.value
-                        ? Get.theme.colorScheme.surface
-                        : ColorsApp.titleDrawer,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

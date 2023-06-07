@@ -15,10 +15,10 @@ class ClassActivityDetailController extends GetxController {
   @override
   void onInit() {
     activitie = Get.arguments;
-    tiempo = getTiempo( activitie.aulaVirtual.habilitarPlazoExtendido
-            ? activitie.aulaVirtual.fechaDeberExtendido!
-            : activitie.fechaEntrega.fechaEntrega,
-        activitie.fechaEntrega.fechaActual);
+    tiempo = getTiempo( activitie.detalleEntrega.habilitarPlazoExtendido
+            ? activitie.detalleEntrega.fechaDeberExtendido!
+            : activitie.detalleEntrega.fechaEntrega,
+        activitie.detalleEntrega.fechaActual);
     _port = ReceivePort();
 
     IsolateNameServer.registerPortWithName(

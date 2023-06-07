@@ -21,9 +21,6 @@ class CalendarView extends GetView<CalendarController> {
       controller: controller.refreshController,
       onRefresh: controller.fetchEvents,
       child: BodyWidget(children: [
-        const SizedBox(
-          height: 10,
-        ),
         ContainerSectionWidget(children: [
           Obx(
             () => controller.events.isEmpty && controller.isLoading.value

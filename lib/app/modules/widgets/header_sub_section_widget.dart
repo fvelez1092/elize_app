@@ -16,7 +16,7 @@ class HeaderSubSectionWidget extends StatelessWidget {
       this.subTitle1,
       this.subTitle2});
 
-  final Function onTap;
+  final VoidCallback onTap;
 
   final bool isOnlyTilte;
 
@@ -43,12 +43,13 @@ class HeaderSubSectionWidget extends StatelessWidget {
           // ),
           MyAppBarWidget(
             text: title,
-            onPressedBack: () => onTap,
+            onPressedBack: onTap,
           ),
           // if (!isOnlyTilte)
           //   SizedBox(
           //     height: GlobalMemory.to.height < 750 ? 7 : 10,
           //   ),
+          SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
           if (!isOnlyTilte)
             Padding(
               padding: GlobalMemory.to.padding,
