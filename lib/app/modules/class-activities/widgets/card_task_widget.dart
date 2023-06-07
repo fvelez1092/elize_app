@@ -12,7 +12,10 @@ import 'package:intl/intl.dart';
 
 class CardTaskWidget extends StatelessWidget {
   const CardTaskWidget(
-      {super.key, required this.activitie, required this.onTap, this.isActivity=false});
+      {super.key,
+      required this.activitie,
+      required this.onTap,
+      this.isActivity = false});
   final Activitie activitie;
   final bool isActivity;
 
@@ -34,19 +37,52 @@ class CardTaskWidget extends StatelessWidget {
       child: ContainerSectionWidget(
           margin: const EdgeInsets.only(bottom: 15),
           children: [
-            // !isActivity?
-            Text(
-              activitie.detalleActividad.clase,
-              // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
-              style: TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.onPrimary),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            // :
-            // Row(),
+            !isActivity
+                ? Text(
+                    activitie.detalleActividad.clase,
+                    // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
+                    style: TextStyle(
+                        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                        fontWeight: FontWeight.w700,
+                        color: Get.theme.colorScheme.onPrimary),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  )
+                : Row(
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                            color:
+                                // CONVERT '#696554' TO COLOR
+                                Color(
+                              int.parse(
+                                    activitie.detalleActividad.color
+                                        .replaceAll('#', ''),
+                                    radix: 16,
+                                  ) +
+                                  0xFF000000,
+                            ),
+                            borderRadius: BorderRadius.circular(10)),
+                      ),
+                      SizedBox(
+                        width: GlobalMemory.to.height < 750 ? 5 : 7,
+                      ),
+                      Expanded(
+                        child: Text(
+                          activitie.detalleActividad.parametroCalificacion,
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                              fontWeight: FontWeight.w700,
+                              color: Get.theme.colorScheme.onPrimary),
+                          maxLines: 1,
+                          overflow: TextOverflow.visible,
+                          softWrap: false,
+                        ),
+                      ),
+                    ],
+                  ),
             Text(
               activitie.detalleActividad.parcial.toUpperCase(),
               // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
