@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -20,17 +21,17 @@ class RepresentativesView extends GetView<RepresentativesController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // AppBarWidget(onPressedBack: () => Get.back()),
             SizedBox(
               height:
                   // pading de la barra de notificaciones
                   MediaQuery.of(context).padding.top,
             ),
+            if (GlobalMemory.to.institution.tiposAccesos.length > 1)
+              MyAppBarWidget(onPressedBack: () => Get.back()),
             Container(
               // color: Colors.red.shade100,
               height: height * 0.05,
             ),
-
             Center(child: LogoWidget(height: height * 0.12)),
             SizedBox(
               height: height * 0.05,
@@ -47,7 +48,6 @@ class RepresentativesView extends GetView<RepresentativesController> {
             SizedBox(
               height: height * 0.005,
             ),
-
             Text(
               'Selecciona un estudiante para continuar',
               style: TextStyle(

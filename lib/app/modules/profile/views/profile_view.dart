@@ -1,9 +1,9 @@
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/profile/widgets/form_profile_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 
@@ -18,12 +18,13 @@ class ProfileView extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
           body: Column(
         children: [
-          AppBarWidget(
+          MyAppBarWidget(
               text: "Perfil del representante",
               onPressedBack: () => Get.back()),
-          const SizedBox(height: 15),
+          // const SizedBox(height: 15),
           Expanded(
               child: BodyWidget(
             children: [

@@ -1,10 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +26,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.background,
         body: Column(children: [
           // AppBarWidget(
           //   text: "Detalle de comunicación",
@@ -33,11 +34,11 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           //     Get.find<ComunicationsController>().navigatorKey.currentState!.pop();
           //   },
           // ),
-          AppBarWidget(
+          MyAppBarWidget(
             onPressedBack: () => Get.back(),
             text: "Comunicación",
           ),
-          const SizedBox(height: 10),
+          // const SizedBox(height: 10),
           Expanded(
             child: BodyWidget(children: [
               ContainerSectionWidget(

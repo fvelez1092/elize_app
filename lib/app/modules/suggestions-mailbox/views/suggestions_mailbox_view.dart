@@ -1,6 +1,6 @@
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -16,9 +16,10 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
           body: Column(
         children: [
-          AppBarWidget(
+          MyAppBarWidget(
               text: "Buzón de sugerencias", onPressedBack: () => Get.back()),
           const SizedBox(height: 15),
           Expanded(

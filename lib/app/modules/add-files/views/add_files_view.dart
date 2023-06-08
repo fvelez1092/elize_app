@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:elize/app/data/models/activitie_response_model.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -18,12 +18,13 @@ class AddFilesView extends GetView<AddFilesController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.background,
         body: Column(
           children: [
-            AppBarWidget(
+            MyAppBarWidget(
                 text: "Actualicación de archivos",
                 onPressedBack: () => Get.back()),
-            const SizedBox(height: 15),
+            // const SizedBox(height: 15),
             Expanded(
               child: BodyWidget(
                 crossAxisAlignment: CrossAxisAlignment.end,

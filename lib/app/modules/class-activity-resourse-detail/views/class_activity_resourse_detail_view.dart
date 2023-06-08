@@ -1,7 +1,7 @@
 // ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -25,10 +25,11 @@ class ClassActivityResourseDetailView
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.background,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppBarWidget(
+            MyAppBarWidget(
               onPressedBack: () => Get.back(),
               text: "Detalle del recurso",
             ),

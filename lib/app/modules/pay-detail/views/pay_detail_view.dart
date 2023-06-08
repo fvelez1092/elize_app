@@ -1,8 +1,8 @@
 import 'package:elize/app/data/models/collecting_response_model.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
@@ -22,14 +22,14 @@ class PayDetailView extends GetView<PayDetailController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.background,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppBarWidget(
-              text: "Detalle del pago",
-              onPressedBack: () => Get.back(),
-            ),
-            const SizedBox(height: 15),
+            MyAppBarWidget(
+            text:"Detalle de pago",
+            onPressedBack:Get.back,
+          ),
             Expanded(
               child: BodyWidget(
                 children: [

@@ -1,6 +1,6 @@
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 
 import 'package:flutter/material.dart';
@@ -18,12 +18,13 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
         ? const TextStyle(fontSize: 14)
         : const TextStyle(fontSize: 12);
     return Scaffold(
+      backgroundColor: Get.theme.colorScheme.background,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(50 + MediaQuery.of(context).padding.top),
         child: Container(
             height: 50 + MediaQuery.of(context).padding.top,
             alignment: Alignment.bottomCenter,
-            child: AppBarWidget(
+            child: MyAppBarWidget(
                 text: "Historial", onPressedBack: () => Get.back())),
       ),
       body: BodyWidget(children: [

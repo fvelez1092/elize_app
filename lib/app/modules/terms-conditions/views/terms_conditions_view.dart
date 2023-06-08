@@ -20,7 +20,7 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
         children: [
           AppBarWidget(
               text: "Términos y condiciones", onPressedBack: () => Get.back()),
-          const SizedBox(height: 15),
+          // const SizedBox(height: 15),
           Expanded(
               child: BodyWidget(
             children: [

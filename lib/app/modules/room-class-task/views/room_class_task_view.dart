@@ -3,7 +3,6 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/card_task_widget.dart';
 import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';

@@ -1,7 +1,7 @@
 import 'package:elize/app/data/models/version_response_model.dart';
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
@@ -16,11 +16,12 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
           body: Column(
         children: [
-          AppBarWidget(
+          MyAppBarWidget(
               text: "Registro de cambios", onPressedBack: () => Get.back()),
-          const SizedBox(height: 15),
+          // const SizedBox(height: 15),
           Expanded(
               child: BodyWidget(
             children: [

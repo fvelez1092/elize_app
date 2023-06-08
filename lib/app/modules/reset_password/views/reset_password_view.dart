@@ -1,5 +1,5 @@
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +17,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
-        backgroundColor: Get.theme.colorScheme.surface,
+         backgroundColor: Get.theme.colorScheme.background,
         body: Container(
           width: double.infinity,
           // color: Get.theme.colorScheme.secondary,
@@ -35,7 +35,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                 //   // color: Colors.red.shade100,
                 //   height: height * 0.05,
                 // ),
-                AppBarWidget(onPressedBack: ()=>Get.back()),
+                MyAppBarWidget(onPressedBack: ()=>Get.back()),
                 Center(child: LogoWidget(height: height * 0.12)),
                 SizedBox(
                   height: height * 0.05,

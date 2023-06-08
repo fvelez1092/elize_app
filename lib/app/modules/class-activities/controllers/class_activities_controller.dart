@@ -11,7 +11,6 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/providers/activitie_provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ClassActivitiesController extends GetxController {
   ActivitieProvider ap;
