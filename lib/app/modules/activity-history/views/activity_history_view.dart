@@ -228,7 +228,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("Archivo enviado", style: style),
-              Text(controller.activitie.detalleMesaTrabajo.fechaArchivoSubida,
+              Text(controller.activitie.detalleMesaTrabajo.fechaArchivoSubida.toString(),
                   style: style),
             ],
           ),
@@ -241,6 +241,8 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             children: [
               Text("Correcciones realizadas", style: style),
               // split controller.activitie.aulaVirtual.fechaArchivoSubidaModificacion ","
+              controller
+                      .activitie.detalleMesaTrabajo.fechaArchivoSubidaModificacion!=null?
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 // mainAxisAlignment: MainAxisAlignment.start,
@@ -249,7 +251,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                       .activitie.detalleMesaTrabajo.fechaArchivoSubidaModificacion)
                     Text(item, style: style),
                 ],
-              ),
+              ): const SizedBox(),
             ],
           ),
         ],
@@ -266,7 +268,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("Comentario enviado", style: style),
-              Text(controller.activitie.detalleMesaTrabajo.fechaComentarioSubida,
+              Text(controller.activitie.detalleMesaTrabajo.fechaComentarioSubida.toString(),
                   style: style),
             ],
           ),
@@ -279,6 +281,8 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             children: [
               Text("Correcciones realizadas", style: style),
               // split controller.activitie.aulaVirtual.fechaComentarioSubidaModificacion ","
+              controller
+                      .activitie.detalleMesaTrabajo.fechaComentarioSubidaModificacion!=null?
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 // mainAxisAlignment: MainAxisAlignment.start,
@@ -288,6 +292,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                     Text(item, style: style),
                 ],
               )
+              : const SizedBox(),
             ],
           ),
         ],

@@ -44,7 +44,7 @@ class AddFilesController extends GetxController {
       }
       //  CREATE FILE from path url
     }
-    comentController.text = activitie.detalleMesaTrabajo.comentario??"";
+    comentController.text = activitie.detalleMesaTrabajo.comentario ?? "";
 
     super.onInit();
   }
@@ -141,9 +141,8 @@ class AddFilesController extends GetxController {
         Get.back();
         Get.back();
         if (Get.isRegistered<ClassActivitiesController>()) {
-          Get.find<ClassActivitiesController>()
-              .refreshController
-              .requestRefresh();
+          Get.find<ClassActivitiesController>().fetchActiveTask();
+          Get.find<ClassActivitiesController>().fetchFinishTask();
         } else {
           // i here from home
           Get.find<HomeController>().fetchActivitiesPending();

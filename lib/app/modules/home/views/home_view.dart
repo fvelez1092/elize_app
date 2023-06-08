@@ -67,7 +67,7 @@ class HomeView extends GetView<HomeController> {
                           return GestureDetector(
                             onTap: () {
                               if (!controller.loadingADrComunications.value) {
-                                Get.toNamed(Routes.comunicationDetail,
+                                Get.toNamed(Routes.classActivityDetail,
                                     arguments:
                                         controller.pendingActivity[index]);
                               }
@@ -104,17 +104,14 @@ class HomeView extends GetView<HomeController> {
               height: GlobalMemory.to.height < 750 ? 130 : 150,
               child: Obx(
                 () => controller.dontReadComunications.isEmpty
-                    ? CardGenericWidget(
-                        isExpanded: true,
-                        child: DontDataWidget(
-                          svgDir: 'assets/svgs/file-folder.svg',
-                          textTitle: "No hay comunicaciones no leídas",
-                          // textSubtitle:
-                          //     "¡Genial!, no tienes actividades pendientes por hacer",
-                          height: GlobalMemory.to.height < 750 ? 70 : 80,
-                          width: GlobalMemory.to.height < 750 ? 70 : 80,
-                        ),
-                      )
+                    ? DontDataWidget(
+                      svgDir: 'assets/svgs/file-folder.svg',
+                      textTitle: "No hay comunicaciones no leídas",
+                      // textSubtitle:
+                      //     "¡Genial!, no tienes actividades pendientes por hacer",
+                      height: GlobalMemory.to.height < 750 ? 70 : 80,
+                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                    )
                     : ListView.builder(
                         scrollDirection: Axis.horizontal,
                         itemCount: controller.dontReadComunications.length,

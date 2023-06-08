@@ -11,48 +11,62 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/data/providers/activitie_provider.dart';
-import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ClassActivitiesController extends GetxController {
+  ActivitieProvider ap;
+  ResourseProvider rp;
   ClassActivitiesController({required this.ap, required this.rp});
 
   final isActive = 0.obs;
 
-  ActivitieProvider ap;
-  ResourseProvider rp;
-  late ClassRoom classRoom;
+  final searchController = TextEditingController();
+  final searchController2 = TextEditingController();
+
+  ScrollController scrollController = ScrollController();
+  ScrollController scrollController2 = ScrollController();
+
+  Timer? _debounce;
+  Timer? _debounce2;
 
   final isLoading = false.obs;
   final isLoading2 = false.obs;
 
-  // final isLoadingR = false.obs;
+  bool noMoreData = false;
+  bool noMoreData2 = false;
+
+  int page = 1;
+  int page2 = 1;
+
   RxList<Activitie> listActivitiesActives = <Activitie>[].obs;
 
   RxList<Activitie> listActivitiesFinish = <Activitie>[].obs;
 
-  // RxList<Resource> listResourses = <Resource>[].obs;
-
-  final refreshController = RefreshController(initialRefresh: false);
-  final refreshController2 = RefreshController(initialRefresh: false);
-  // final refreshControllerR = RefreshController(initialRefresh: false);
-
-  int page = 1;
-  int page2 = 1;
-  // int pageR = 1;
-
-  final searchController = TextEditingController();
-  final searchController2 = TextEditingController();
-  Timer? _debounce;
-  Timer? _debounce2;
-  // final searchControllerR = TextEditingController();
-  // Timer? _debounceR;
-  // TIMER
-  // Timer? timer;
-
   @override
   void onInit() {
-    classRoom = Get.arguments as ClassRoom;
+    // classRoom = Get.arguments as ClassRoom;
+    scrollController.addListener(() async {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
+        if (isLoading.value
+            || noMoreData
+            ) {
+          return;
+        }
+        await fetchActiveTask();
+      }
+    });
+    scrollController2.addListener(() async {
+      if (scrollController2.position.pixels ==
+          scrollController2.position.maxScrollExtent) {
+        if (isLoading2.value
+            || noMoreData2
+            ) {
+          return;
+        }
+        await fetchFinishTask();
+      }
+    });
     super.onInit();
   }
 
@@ -60,12 +74,19 @@ class ClassActivitiesController extends GetxController {
   void onReady() {
     super.onReady();
 
-    fetchActiveActivities(isFirst: true);
-    fetchFinishActivitie(isFirst: true);
+    fetchActiveTask(isFirst: true);
+    fetchFinishTask(isFirst: true);
     // fetchResourses(isFirst: true);
   }
 
-  Future<void> fetchActiveActivities({
+  @override
+  void onClose() {
+    scrollController.dispose();
+    scrollController2.dispose();
+    super.onClose();
+  }
+
+  Future<void> fetchActiveTask({
     bool isFirst = false,
     bool search = false,
   }) async {
@@ -75,49 +96,39 @@ class ClassActivitiesController extends GetxController {
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController.refreshCompleted();
           return;
         }
       }
-      // know if refrescontroller is refreshing or loading more
 
-      if (refreshController.isRefresh || isFirst) {
+      if (isFirst) {
         page = 1;
-        isLoading.value = true;
+        noMoreData = false;
       }
-      // isLoading.value = true;
       isLoading.value = true;
       var response = await ap.getActivitiesClass(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
-        tipo: 1,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,
+        tipo: 1,
         page: page,
         search: searchController.text,
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isNotEmpty) {
           if (page == 1) {
             listActivitiesActives.clear();
           }
-          isLoading.value = false;
+          if (response.datos.length < 10) {
+            noMoreData = true;
+          }
           listActivitiesActives.addAll(response.datos);
-          refreshController.refreshCompleted();
         } else {
-          isLoading.value = false;
           if (search) {
             listActivitiesActives.value = [];
-          } else {
-            refreshController.refreshCompleted();
-            return refreshController.loadNoData();
           }
+          noMoreData = true;
         }
-
-        // print(listActivitiesActives);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -128,12 +139,10 @@ class ClassActivitiesController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
-    refreshController.loadComplete();
     page++;
   }
 
-  Future<void> fetchFinishActivitie({
+  Future<void> fetchFinishTask({
     bool isFirst = false,
     bool search = false,
   }) async {
@@ -143,21 +152,16 @@ class ClassActivitiesController extends GetxController {
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController2.refreshCompleted();
           return;
         }
       }
-      // know if refrescontroller is refreshing or loading more
 
-      if (refreshController2.isRefresh || isFirst) {
+      if (isFirst) {
         page2 = 1;
-        isLoading2.value = true;
+        noMoreData2 = false;
       }
-      // isLoading.value = true;
-      isLoading.value = true;
+      isLoading2.value = true;
       var response = await ap.getActivitiesClass(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,
@@ -167,22 +171,19 @@ class ClassActivitiesController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isNotEmpty) {
           if (page2 == 1) {
             listActivitiesFinish.clear();
           }
-          isLoading2.value = false;
+          if (response.datos.length < 10) {
+            noMoreData2 = true;
+          }
           listActivitiesFinish.addAll(response.datos);
-          refreshController2.refreshCompleted();
         } else {
-          isLoading2.value = false;
           if (search) {
             listActivitiesFinish.value = [];
-          } else {
-            refreshController2.refreshCompleted();
-            return refreshController2.loadNoData();
           }
+          noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
@@ -196,9 +197,39 @@ class ClassActivitiesController extends GetxController {
       }
     }
     isLoading2.value = false;
-    refreshController2.refreshCompleted();
-    refreshController2.loadComplete();
     page2++;
+  }
+
+  void onSearchChanged() {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 1000), () {
+      // Hacer la petición de búsqueda aquí
+      fetchActiveTask(isFirst: true, search: true);
+    });
+  }
+
+  void onSearchChanged2() {
+    if (_debounce2?.isActive ?? false) _debounce2!.cancel();
+    _debounce2 = Timer(const Duration(milliseconds: 1000), () {
+      // Hacer la petición de búsqueda aquí
+      fetchFinishTask(isFirst: true, search: true);
+    });
+  }
+
+  void clearSearch() {
+    searchController.clear();
+
+    // clear focus and close keyboard
+    Get.focusScope!.unfocus();
+    fetchActiveTask(isFirst: true);
+  }
+
+  void clearSearch2() {
+    searchController2.clear();
+
+    // clear focus and close keyboard
+    Get.focusScope!.unfocus();
+    fetchFinishTask(isFirst: true);
   }
 
   // Future<void> fetchResourses(
@@ -256,21 +287,21 @@ class ClassActivitiesController extends GetxController {
   //   pageR++;
   // }
 
-  void onSearchChanged() {
-    if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1200), () {
-      // Hacer la petición de búsqueda aquí
-      fetchActiveActivities(isFirst: true, search: true);
-    });
-  }
+  // void onSearchChanged() {
+  //   if (_debounce?.isActive ?? false) _debounce!.cancel();
+  //   _debounce = Timer(const Duration(milliseconds: 1200), () {
+  //     // Hacer la petición de búsqueda aquí
+  //     fetchActiveActivities(isFirst: true, search: true);
+  //   });
+  // }
 
-  void onSearchChanged2() {
-    if (_debounce2?.isActive ?? false) _debounce2!.cancel();
-    _debounce2 = Timer(const Duration(milliseconds: 1200), () {
-      // Hacer la petición de búsqueda aquí
-      fetchFinishActivitie(isFirst: true, search: true);
-    });
-  }
+  // void onSearchChanged2() {
+  //   if (_debounce2?.isActive ?? false) _debounce2!.cancel();
+  //   _debounce2 = Timer(const Duration(milliseconds: 1200), () {
+  //     // Hacer la petición de búsqueda aquí
+  //     fetchFinishActivitie(isFirst: true, search: true);
+  //   });
+  // }
 
   // void onSearchChangedR() {
   //   if (_debounceR?.isActive ?? false) _debounceR!.cancel();
@@ -280,23 +311,23 @@ class ClassActivitiesController extends GetxController {
   //   });
   // }
 
-  void clearSearch() {
-    searchController.clear();
+  // void clearSearch() {
+  //   searchController.clear();
 
-    // clear focus and close keyboard
-    Get.focusScope!.unfocus();
+  //   // clear focus and close keyboard
+  //   Get.focusScope!.unfocus();
 
-    fetchActiveActivities(isFirst: true);
-  }
+  //   fetchActiveActivities(isFirst: true);
+  // }
 
-  void clearSearch2() {
-    searchController2.clear();
+  // void clearSearch2() {
+  //   searchController2.clear();
 
-    // clear focus and close keyboard
-    Get.focusScope!.unfocus();
+  //   // clear focus and close keyboard
+  //   Get.focusScope!.unfocus();
 
-    fetchFinishActivitie(isFirst: true);
-  }
+  //   fetchFinishActivitie(isFirst: true);
+  // }
 
   // void clearSearchR() {
   //   searchControllerR.clear();

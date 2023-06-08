@@ -22,9 +22,10 @@ class ActivitieProvider extends GetConnect {
   }
 
   Future<ActivitieResponse> getActivitiesClass(
-      {required int idPediodo,
+      {
+        // required int idPediodo,
       required int idPersonaEstudiante,
-      required int idEstudiante,
+      // required int idEstudiante,
       int page = 1,
       String search = '',
       required int idClase,
@@ -32,7 +33,7 @@ class ActivitieProvider extends GetConnect {
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&idclase=$idClase&dato=$search&pagina=$page&tipo=$tipo',
+      '?idpersona_estudiante=$idPersonaEstudiante&idclase=$idClase&dato=$search&pagina=$page&tipo=$tipo',
       headers: {
         "x-access-token": token,
       },

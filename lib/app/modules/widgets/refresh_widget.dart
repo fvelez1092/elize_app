@@ -17,6 +17,7 @@ class RefreshWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SmartRefresher(
+      physics: const BouncingScrollPhysics(),
       controller: controller,
       enablePullDown: true,
       enablePullUp: onLoading!=null,

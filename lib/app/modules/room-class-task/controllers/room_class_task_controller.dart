@@ -9,7 +9,6 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class RoomClassTaskController extends GetxController {
   TaskProvider ap;
@@ -18,16 +17,20 @@ class RoomClassTaskController extends GetxController {
 
   final isActive = 0.obs;
 
-  RefreshController refreshController =
-      RefreshController(initialRefresh: false);
   final searchController = TextEditingController();
   final searchController2 = TextEditingController();
-  RefreshController refreshController2 =
-      RefreshController(initialRefresh: false);
+
+  ScrollController scrollController = ScrollController();
+  ScrollController scrollController2 = ScrollController();
+
   Timer? _debounce;
   Timer? _debounce2;
+
   final isLoading = false.obs;
   final isLoading2 = false.obs;
+
+  bool noMoreData = false;
+  bool noMoreData2 = false;
 
   int page = 1;
   int page2 = 1;
@@ -38,9 +41,43 @@ class RoomClassTaskController extends GetxController {
 
   @override
   void onInit() {
+    scrollController.addListener(() async {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
+        if (isLoading.value
+            || noMoreData
+            ) {
+          return;
+        }
+        await fetchActiveTask();
+      }
+    });
+    scrollController2.addListener(() async {
+      if (scrollController2.position.pixels ==
+          scrollController2.position.maxScrollExtent) {
+        if (isLoading2.value
+            || noMoreData2
+            ) {
+          return;
+        }
+        await fetchFinishTask();
+      }
+    });
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
     fetchActiveTask(isFirst: true);
     fetchFinishTask(isFirst: true);
-    super.onInit();
+    super.onReady();
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    scrollController2.dispose();
+    super.onClose();
   }
 
   Future<void> fetchActiveTask({
@@ -53,21 +90,16 @@ class RoomClassTaskController extends GetxController {
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController.refreshCompleted();
           return;
         }
       }
-      // know if refrescontroller is refreshing or loading more
 
-      if (refreshController.isRefresh || isFirst) {
+      if (isFirst) {
         page = 1;
-        isLoading.value = true;
+        noMoreData = false;
       }
-      // isLoading.value = true;
       isLoading.value = true;
       var response = await ap.getTask(
-        // idPediodo: dashboardController.representativeSelected.idperiodo,
-        // idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,
@@ -77,25 +109,20 @@ class RoomClassTaskController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isNotEmpty) {
           if (page == 1) {
             listActivitiesActives.clear();
           }
-          isLoading.value = false;
+          if (response.datos.length < 10) {
+            noMoreData = true;
+          }
           listActivitiesActives.addAll(response.datos);
-          refreshController.refreshCompleted();
         } else {
-          isLoading.value = false;
           if (search) {
             listActivitiesActives.value = [];
-          } else {
-            refreshController.refreshCompleted();
-          return refreshController.loadNoData();
           }
+          noMoreData = true;
         }
-
-        // print(listActivitiesActives);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -106,8 +133,6 @@ class RoomClassTaskController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
-    refreshController.loadComplete();
     page++;
   }
 
@@ -121,21 +146,16 @@ class RoomClassTaskController extends GetxController {
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController2.refreshCompleted();
           return;
         }
       }
-      // know if refrescontroller is refreshing or loading more
 
-      if (refreshController2.isRefresh || isFirst) {
+      if (isFirst) {
         page2 = 1;
-        isLoading2.value = true;
+        noMoreData2 = false;
       }
-      // isLoading.value = true;
       isLoading2.value = true;
       var response = await ap.getTask(
-        // idPediodo: dashboardController.representativeSelected.idperiodo,
-        // idEstudiante: dashboardController.representativeSelected.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,
@@ -145,22 +165,19 @@ class RoomClassTaskController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        // separar las actividades activas de las finalizadas from response.datos.aulaVirtual.botonTrabajar
         if (response.datos.isNotEmpty) {
           if (page2 == 1) {
             listActivitiesFinish.clear();
           }
-          isLoading2.value = false;
+          if (response.datos.length < 10) {
+            noMoreData2 = true;
+          }
           listActivitiesFinish.addAll(response.datos);
-          refreshController2.refreshCompleted();
         } else {
-          isLoading2.value = false;
           if (search) {
             listActivitiesFinish.value = [];
-          } else {
-            refreshController2.refreshCompleted();
-            return refreshController2.loadNoData();
           }
+          noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
@@ -174,31 +191,22 @@ class RoomClassTaskController extends GetxController {
       }
     }
     isLoading2.value = false;
-    refreshController2.refreshCompleted();
-    refreshController2.loadComplete();
     page2++;
   }
 
   void onSearchChanged() {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1200), () {
+    _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      if (isActive.value == 0) {
-        fetchActiveTask(isFirst: true, search: true);
-      } else {
-        fetchFinishTask(isFirst: true, search: true);
-      }
+      fetchActiveTask(isFirst: true, search: true);
     });
   }
-   void onSearchChanged2() {
+
+  void onSearchChanged2() {
     if (_debounce2?.isActive ?? false) _debounce2!.cancel();
-    _debounce2 = Timer(const Duration(milliseconds: 1200), () {
+    _debounce2 = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      // if (isActive.value == 0) {
-      //   fetchActiveTask(isFirst: true, search: true);
-      // } else {
-        fetchFinishTask(isFirst: true, search: true);
-      // }
+      fetchFinishTask(isFirst: true, search: true);
     });
   }
 
@@ -207,21 +215,14 @@ class RoomClassTaskController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-    if (isActive.value == 0) {
-      fetchActiveTask(isFirst: true);
-    } else {
-      fetchFinishTask(isFirst: true);
-    }
+    fetchActiveTask(isFirst: true);
   }
+
   void clearSearch2() {
     searchController2.clear();
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-    // if (isActive.value == 0) {
-    //   fetchActiveTask(isFirst: true);
-    // } else {
-      fetchFinishTask(isFirst: true);
-    // }
+    fetchFinishTask(isFirst: true);
   }
 }

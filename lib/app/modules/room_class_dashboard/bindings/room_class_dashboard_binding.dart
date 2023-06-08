@@ -15,8 +15,8 @@ class DashboardRoomClassBinding extends Bindings {
       () => DashboardRoomClassController(),
     );
 
-    Get.lazyPut<RoomClassTaskController>(
-        () => RoomClassTaskController(ap: Get.put(TaskProvider())));
+    Get.put<RoomClassTaskController>(
+        RoomClassTaskController(ap: Get.put(TaskProvider())));
     
     Get.lazyPut<ClassActivitiesController>(() =>
         ClassActivitiesController(ap: Get.put(ActivitieProvider()),rp: Get.put(ResourseProvider())));

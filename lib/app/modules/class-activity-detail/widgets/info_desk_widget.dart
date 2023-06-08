@@ -40,7 +40,7 @@ class InfoDeskWidget extends StatelessWidget {
           Text("Mis comentarios:", style: style),
           const SizedBox(height: 10),
           controller.activitie.detalleActividad.comentarios &&
-                  controller.activitie.detalleMesaTrabajo.comentario!.isNotEmpty
+                  (controller.activitie.detalleMesaTrabajo.comentario?.isNotEmpty??false)
               ? ShadeContainerWidget(
                   text: controller.activitie.detalleMesaTrabajo.comentario!.toUpperCase(),
                   style: const TextStyle(

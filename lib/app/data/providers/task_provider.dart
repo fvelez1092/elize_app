@@ -34,7 +34,7 @@ class TaskProvider extends GetConnect {
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?idpersona_estudiante=$idPersonaEstudiante&dato=$search&pagina=$page&tipo=$tipo&idclase=$idClase',
+      '?idpersona_estudiante=$idPersonaEstudiante&dato=$search&pagina=$page&tipo=$tipo&idclase=${idClase ?? ''}',
      headers: {
         "x-access-token": token,
       },
