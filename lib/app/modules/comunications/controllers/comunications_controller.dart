@@ -70,7 +70,6 @@ class ComunicationsController extends GetxController {
 
     fetchActiveTask(isFirst: true);
     fetchFinishTask(isFirst: true);
-    // fetchResourses(isFirst: true);
   }
 
   @override
@@ -118,9 +117,10 @@ class ComunicationsController extends GetxController {
           }
           coonicationsDontRead.addAll(response.datos);
         } else {
-          if (search) {
-            coonicationsDontRead.value = [];
-          }
+          // if (search) {
+            coonicationsDontRead.clear();
+          // }
+          
           noMoreData = true;
         }
       }
@@ -174,9 +174,9 @@ class ComunicationsController extends GetxController {
           }
           comunicationsRead.addAll(response.datos);
         } else {
-          if (search) {
-            comunicationsRead.value = [];
-          }
+          // if (search) {
+            comunicationsRead.clear();
+          // }
           noMoreData2 = true;
         }
 

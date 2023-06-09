@@ -2,10 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/home/widgets/comunication_widget.dart';
-import 'package:elize/app/modules/home/widgets/comunications_widget.dart';
-import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,8 +21,8 @@ class ComunicationsView extends GetView<ComunicationsController> {
           SelectTabWidget(
             isFirstActivate: controller.isActive,
             items: const [
-              "Pendientes",
-              "Finalizadas",
+              "No leidas",
+              "Leidas",
             ],
           ),
           Expanded(
@@ -39,7 +36,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
                       clearSearch: controller.clearSearch,
                       searchcontroller: controller.searchController,
                       scrollController: controller.scrollController,
-                      titledontData: "Sin actividades pendientes",
+                      titledontData: "Sin actividades ",
                       subtitleDontData:
                           "¡Genial!, no tienes actividades por hacer",
                       urlSvgDontData: 'assets/svgs/ballot-paper 1.svg',

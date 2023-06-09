@@ -123,9 +123,9 @@ class ClassActivitiesController extends GetxController {
           }
           listActivitiesActives.addAll(response.datos);
         } else {
-          if (search) {
-            listActivitiesActives.value = [];
-          }
+          // if (search) {
+            listActivitiesActives.clear();
+          // }
           noMoreData = true;
         }
       }
@@ -179,9 +179,9 @@ class ClassActivitiesController extends GetxController {
           }
           listActivitiesFinish.addAll(response.datos);
         } else {
-          if (search) {
-            listActivitiesFinish.value = [];
-          }
+          // if (search) {
+            listActivitiesFinish.clear();
+          // }
           noMoreData2 = true;
         }
 

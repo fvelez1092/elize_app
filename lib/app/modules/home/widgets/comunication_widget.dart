@@ -60,7 +60,9 @@ class ComunicationWidget extends StatelessWidget {
               ),
               Row(
                 children: [
-                  if (comunication.archivos)
+                  if ((comunication.archivos is bool && comunication.archivos) ||
+                      (comunication.archivos is List &&
+                          comunication.archivos.isNotEmpty) ) 
 
                     // rotate 90 degree
                     Transform.rotate(
