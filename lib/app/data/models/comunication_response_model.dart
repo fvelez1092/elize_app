@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/models/activitie_response_model.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
@@ -28,8 +29,10 @@ class ComunicationResponse {
       ComunicationResponse(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<Comunication>.from(
-            json["datos"].map((x) => Comunication.fromJson(x))),
+        datos: json["datos"] == null
+            ? []
+            : List<Comunication>.from(
+                json["datos"].map((x) => Comunication.fromJson(x))),
         verNotas: json["ver_notas"],
       );
 
@@ -48,12 +51,12 @@ class Comunication {
     this.emisor,
     required this.tipoComunicacion,
     this.detalle,
-    required this.comunicado,
+    // required this.comunicado,
     required this.fechaComunicacion,
-    required this.comunicado2,
+    // required this.comunicado2,
     required this.prioridadComunicacion,
     required this.visto,
-    this.archivos,
+    required this.archivos,
   });
 
   int id;
@@ -61,9 +64,9 @@ class Comunication {
   String? emisor;
   String tipoComunicacion;
   String? detalle;
-  String comunicado;
+  // String comunicado;
   DateTime? fechaComunicacion;
-  DateTime? comunicado2;
+  // DateTime? comunicado2;
   PrioridadComunicacion prioridadComunicacion;
   bool visto;
   dynamic archivos;
@@ -74,19 +77,20 @@ class Comunication {
         emisor: json["emisor"],
         tipoComunicacion: json["tipo_comunicacion"],
         detalle: json["detalle"],
-        comunicado: json["comunicado"],
+        // comunicado: json["comunicado"],
         fechaComunicacion: json["fecha_comunicacion"] == null
             ? null
             : DateTime.parse(json["fecha_comunicacion"]),
-        comunicado2: json["comunicado2"] == null
-            ? null
-            : DateTime.parse(json["comunicado2"]),
+        // comunicado2: json["comunicado2"] == null
+        //     ? null
+        //     : DateTime.parse(json["comunicado2"]),
         prioridadComunicacion:
             prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         visto: json["visto"] ?? false,
         archivos: json["archivos"] is bool
             ? json["archivos"]
-            :json["archivos"]!="[{}]"? jsonDecode(json["archivos"]): [],
+            : List<MyFiles>.from(
+                json["archivos"].map((x) => MyFiles.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -95,16 +99,16 @@ class Comunication {
         "emisor": emisor,
         "tipo_comunicacion": tipoComunicacion,
         "detalle": detalle,
-        "comunicado": comunicado,
+        // "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion == null
             ? null
             : fechaComunicacion!.toIso8601String(),
-        "comunicado2":
-            comunicado2 == null ? null : comunicado2!.toIso8601String(),
+        // "comunicado2":
+        //     comunicado2 == null ? null : comunicado2!.toIso8601String(),
         "prioridad_comunicacion":
             prioridadComunicacionValues.reverse[prioridadComunicacion],
         "visto": visto,
-        "archivos": archivos,
+        "archivos": List<dynamic>.from(archivos.map((x) => x.toJson())),
       };
 }
 

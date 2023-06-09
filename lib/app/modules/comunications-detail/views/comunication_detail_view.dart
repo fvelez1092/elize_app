@@ -28,190 +28,214 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.background,
         body: Column(children: [
-          // AppBarWidget(
-          //   text: "Detalle de comunicación",
-          //   onPressedBack: () {
-          //     Get.find<ComunicationsController>().navigatorKey.currentState!.pop();
-          //   },
-          // ),
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
             text: "Comunicación",
           ),
           // const SizedBox(height: 10),
           Expanded(
-            child: BodyWidget(children: [
-              ContainerSectionWidget(
-                children: [
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Text(
-                    controller.comunication.tipoComunicacion,
-                    style: TextStyle(
-                      fontSize: GlobalMemory.to.height <750 ?14:16,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.bold,
-                      // letterSpacing: 1,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 3,
-                  ),
-                   Text(
-                    "REMITENTE: ",
-                    style: TextStyle(
-                      fontSize: GlobalMemory.to.height <750 ?11:13,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.bold,
-                      // letterSpacing: 1,
-                    ),
-                  ),
-                  Obx(
-                    () => !controller.isLoading.value
-                        ? Text(
-                            controller.comunication.emisor ?? '',
-                            style:  TextStyle(
-                              fontSize: GlobalMemory.to.height <750 ?11:13,
-                              // letterSpacing: 1,
-                              color: ColorsApp.titleDrawer,
-                              // fontWeight: FontWeight.w600,
-                            ),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
+            child: containerMain(),
+          ),
+        ]),
+      ),
+    );
+  }
 
-                  Text(
-                    "${mapDays[controller.comunication.comunicado2?.weekday ?? controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.comunicado2?.day ?? controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.comunicado2?.month ?? controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.comunicado2?.year ?? controller.comunication.fechaComunicacion!.year}, ${DateFormat("hh:mm a").format(controller.comunication.comunicado2 ?? controller.comunication.fechaComunicacion!)}",
+  BodyWidget containerMain() {
+    return BodyWidget(children: [
+      ContainerSectionWidget(
+        children: [
+          Text(
+            controller.comunication.tipoComunicacion,
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 14 : 16,
+              color: Get.theme.colorScheme.primaryContainer,
+              fontWeight: FontWeight.bold,
+              // letterSpacing: 1,
+            ),
+          ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 5 : 7,
+          ),
+          Text(
+            "REMITENTE: ",
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+              color: Get.theme.colorScheme.primaryContainer,
+              fontWeight: FontWeight.bold,
+              // letterSpacing: 1,
+            ),
+          ),
+
+          Obx(
+            () => !controller.isLoading.value &&
+                    controller.comunication.emisor != null
+                ? Text(
+                    controller.comunication.emisor ?? '',
                     style: TextStyle(
-                        fontSize: GlobalMemory.to.height <750 ?11:13,
-                        // letterSpacing: 1,
-                        // fontWeight: FontWeight.w600,
-                        color: ColorsApp.titleDrawer),
-                  ),
-                  // Divider(
-                  //   color: Get.theme.colorScheme.onSurface,
-                  //   thickness: 1,
-                  // ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Container(
-                    decoration: BoxDecoration(
-                      border:
-                          Border.all(color: ColorsApp.titleDrawer, width: 0.6),
-                    ),
-                  ),
-                  Container(
-                    width: Get.size.width / 5,
-                    height: 4,
-                    color: Get.theme.colorScheme.primary,
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    "Asunto:",
-                    style: TextStyle(
-                      fontSize: GlobalMemory.to.height <750 ?13:15,
-                      // letterSpacing: 1,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    controller.comunication.asunto,
-                    style: TextStyle(
-                      fontSize:GlobalMemory.to.height <750 ?12: 14,
+                      fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
                       // letterSpacing: 1,
                       color: ColorsApp.titleDrawer,
                       // fontWeight: FontWeight.w600,
                     ),
-                  ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  Text(
-                    "Detalle:",
-                    style: TextStyle(
-                      fontSize: GlobalMemory.to.height <750 ?13:15,
-                      // letterSpacing: 1,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  // Text(
-                  //   controller.comunication.detalle,
-                  //   style: TextStyle(
-                  //     fontSize: 16,
-                  //     color: Get.theme.colorScheme.onSurface,
-                  //     fontWeight: FontWeight.w600,
-                  //   ),
-                  // ),
-                  // print html
-                  // Html(data: controller.comunication.detalle),
-                  Obx(() => controller.isLoading.value
-                      ? const SizedBox.shrink()
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            HtmlWidget(controller.comunication.detalle ?? "",
-                                //     onTapUrl: (url) async {
-                                //   if (!await launchUrl(Uri.parse(url))) {
-                                //     throw Exception('Could not launch $url');
-                                //   }
-                                //   return true;
-                                // },
-                                textStyle:  TextStyle(
-                                  fontSize: GlobalMemory.to.height <750 ?12:14,
-                                  // letterSpacing: 1,
-                                  color: ColorsApp.titleDrawer,
-                                  // fontWeight: FontWeight.w600,
-                                )),
-                            const SizedBox(
-                              height: 5,
-                            ),
-                            ...controller.files
-                                .map((element) => GestureDetector(
-                                    onTap: () async {
-                                      try {
-                                        _downloadFile(
-                                            element["path"], element["nombre"]);
-                                      } catch (e) {
-                                        if (kDebugMode) {
-                                          print(e);
-                                        }
-                                        showSnackBar(dontEthernet,
-                                            type: TypeSnackBar.warning);
-                                      }
-                                    },
-                                    child: shadeContainer(
-                                      element["nombre"],
-                                      style: TextStyle(
-                                          fontSize:
-                                              GlobalMemory.to.height <750 ? 10 : 14,
-                                          fontWeight: FontWeight.w700,
-                                          color: ColorsApp.titleDrawer),
-                                    )))
-                                .toList(),
-                          ],
-                        )),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                ],
-              ),
-            ]),
+                  )
+                : const SizedBox.shrink(),
           ),
-        ]),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 5 : 7,
+          ),
+
+          Text(
+            // "${mapDays[controller.comunication.comunicado2?.weekday ?? controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.comunicado2?.day ?? controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.comunicado2?.month ?? controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.comunicado2?.year ?? controller.comunication.fechaComunicacion!.year}, ${DateFormat("hh:mm a").format(controller.comunication.comunicado2 ?? controller.comunication.fechaComunicacion!)}",
+
+            "${mapDays[controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.fechaComunicacion!.year}, ${DateFormat("HH:mm ").format(controller.comunication.fechaComunicacion!)}",
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                // letterSpacing: 1,
+                // fontWeight: FontWeight.w600,
+                color: ColorsApp.titleDrawer),
+          ),
+          // Divider(
+          //   color: Get.theme.colorScheme.onSurface,
+          //   thickness: 1,
+          // ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: ColorsApp.titleDrawer, width: 0.6),
+            ),
+          ),
+          Container(
+            width: Get.size.width / 5,
+            height: 4,
+            color: Get.theme.colorScheme.primary,
+          ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 5 : 7,
+          ),
+          subContainer(),
+        ],
       ),
+    ]);
+  }
+
+  Widget subContainer() {
+    return Container(
+      width: Get.width,
+      padding: EdgeInsets.symmetric(
+        horizontal: GlobalMemory.to.height < 750 ? 10 : 15,
+        vertical: GlobalMemory.to.height < 750 ? 10 : 15,
+      ),
+      decoration: BoxDecoration(
+        color: Get.theme.colorScheme.background,
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Asunto:",
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              // letterSpacing: 1,
+              color: Get.theme.colorScheme.primaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 3 : 5,
+          ),
+          Text(
+            controller.comunication.asunto,
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              // letterSpacing: 1,
+              color: ColorsApp.titleDrawer,
+              // fontWeight: FontWeight.w600,
+            ),
+          ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 12 : 15,
+          ),
+          Text(
+            "Detalle:",
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              // letterSpacing: 1,
+              color: Get.theme.colorScheme.primaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 3 : 5,
+          ),
+          Obx(
+            () => controller.isLoading.value
+                ? const SizedBox.shrink()
+                : detalleFiles(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Column detalleFiles() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        HtmlWidget(controller.comunication.detalle ?? "",
+            textStyle: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              // letterSpacing: 1,
+              color: ColorsApp.titleDrawer,
+              // fontWeight: FontWeight.w600,
+            )),
+        if (controller.files.isNotEmpty)
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 12 : 15,
+          ),
+        if (controller.files.isNotEmpty)
+          Text(
+            "Archivos adjuntos:",
+            style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              // letterSpacing: 1,
+              color: Get.theme.colorScheme.primaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        if (controller.files.isNotEmpty)
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 12 : 14,
+          ),
+        Wrap(
+          children: controller.files
+              .map(
+                (element) => GestureDetector(
+                  onTap: () async {
+                    try {
+                      _downloadFile(element.path, element.nombre);
+                    } catch (e) {
+                      if (kDebugMode) {
+                        print(e);
+                      }
+                      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+                    }
+                  },
+                  child: shadeContainer(
+                    element.nombre,
+                    style: TextStyle(
+                        fontSize: GlobalMemory.to.height < 750 ? 10 : 14,
+                        fontWeight: FontWeight.w700,
+                        color: ColorsApp.blue),
+                  ),
+                ),
+              )
+              .toList(),
+        )
+      ],
     );
   }
 
@@ -225,7 +249,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         decoration: BoxDecoration(
             color: correction
                 ? Get.theme.colorScheme.primary
-                : Get.theme.colorScheme.onBackground,
+                : Get.theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(25)),
         child: Text(
           text,

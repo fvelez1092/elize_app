@@ -171,12 +171,21 @@ class CollectingView extends GetView<CollectingController> {
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
                     color: Get.theme.colorScheme.surface)),
-            Text(
-              "Registrar",
-              style: TextStyle(
+            Row(
+              children: [
+                Text(
+                  "Registrar",
+                  style: TextStyle(
+                      color: Get.theme.colorScheme.surface,
+                      fontSize: GlobalMemory.to.height < 750 ? 16 : 18,
+                      fontWeight: FontWeight.bold),
+                ),
+                Icon(
+                  Icons.arrow_forward,
                   color: Get.theme.colorScheme.surface,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold),
+                  size: GlobalMemory.to.height < 750 ? 19 : 22,
+                ),
+              ],
             ),
           ],
         ),

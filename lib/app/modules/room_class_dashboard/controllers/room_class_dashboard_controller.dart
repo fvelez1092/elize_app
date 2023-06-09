@@ -13,7 +13,7 @@ class DashboardRoomClassController extends GetxController {
     modulos = [
       Module(
           id: 1,
-          modulo: "resume",
+          modulo: "Resumen",
           icono: "resume",
           gestion: "gestion",
           url: "url",
@@ -22,7 +22,7 @@ class DashboardRoomClassController extends GetxController {
           modulosDetalle: null),
       Module(
           id: 1,
-          modulo: "task",
+          modulo: "Tareas",
           icono: "task",
           gestion: "gestion",
           url: "url",
@@ -31,7 +31,7 @@ class DashboardRoomClassController extends GetxController {
           modulosDetalle: null),
       Module(
           id: 1,
-          modulo: "activity",
+          modulo: "Actividades",
           icono: "activity",
           gestion: "gestion",
           url: "url",
@@ -40,7 +40,7 @@ class DashboardRoomClassController extends GetxController {
           modulosDetalle: null),
       Module(
           id: 1,
-          modulo: "resource",
+          modulo: "Recursos",
           icono: "resource",
           gestion: "gestion",
           url: "url",

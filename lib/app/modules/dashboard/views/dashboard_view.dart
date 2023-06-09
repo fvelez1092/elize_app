@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
@@ -59,13 +60,13 @@ class DashboardView extends StatelessWidget {
               )
               .toList()
               .cast<BottomNavigationBarItem>(),
+          backgroundColor: Get.theme.colorScheme.surface,
           currentIndex: controller.selectedIndex.value,
           onTap: controller.onItemTapped,
           elevation: 0,
           showSelectedLabels: false,
           showUnselectedLabels: false,
           type: BottomNavigationBarType.fixed,
-          useLegacyColorScheme: true,
         ),
       ),
       drawer: MyDrawer(),

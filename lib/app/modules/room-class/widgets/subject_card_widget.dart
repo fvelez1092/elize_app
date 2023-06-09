@@ -17,7 +17,7 @@ class SubjectCardWidget extends StatelessWidget {
 
   final String subject;
   final String teacher;
-  final String description;
+  final String? description;
   final String countActivities;
   final int conutActivitiesActive;
   final int countActivitiesPending;
@@ -44,23 +44,25 @@ class SubjectCardWidget extends StatelessWidget {
             height: GlobalMemory.to.height < 750 ? 5 : 7,
           ),
           Text(teacher,
-              style:  TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12 ,
+              style: TextStyle(
+                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                   fontWeight: FontWeight.w500,
                   color: Get.theme.colorScheme.onPrimary)),
-          SizedBox(
-            height: GlobalMemory.to.height < 750 ? 5 : 7,
-          ),
-          Text(description,
-              style:  TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12 ,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onSecondary)),
+          if (description != null && description!.isNotEmpty)
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 5 : 7,
+            ),
+          if (description != null && description!.isNotEmpty)
+            Text(description!,
+                style: TextStyle(
+                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontWeight: FontWeight.normal,
+                    color: Get.theme.colorScheme.onSecondary)),
           SizedBox(
             height: GlobalMemory.to.height < 750 ? 5 : 7,
           ),
           // if (int.parse(countActivities)>0 )
-            rowActivities(),
+          rowActivities(),
         ],
       ),
     );
@@ -71,14 +73,13 @@ class SubjectCardWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
-            countActivities +
-                (int.parse(countActivities) == 1
-                    ? " Actividad"
-                    : " Actividades"),
-            style:  TextStyle(
-                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                fontWeight: FontWeight.w600,
-                color: Get.theme.colorScheme.onPrimary),),
+          countActivities +
+              (int.parse(countActivities) == 1 ? " actividad" : " actividades"),
+          style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+              fontWeight: FontWeight.w600,
+              color: Get.theme.colorScheme.onSecondary),
+        ),
         const SizedBox(
           width: 7,
         ),
@@ -95,26 +96,24 @@ class SubjectCardWidget extends StatelessWidget {
                 ShadeContainerWidget(
                     text:
                         "$conutActivitiesActive ${conutActivitiesActive == 1 ? "activa" : "activas"}",
-                    style:  TextStyle(
+                    style: TextStyle(
                         fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                         fontWeight: FontWeight.w700,
                         color: ColorsApp.success),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 5)),
-              
+
               // ),
               if (countActivitiesPending != 0)
                 ShadeContainerWidget(
                     text:
                         "$countActivitiesPending ${countActivitiesPending == 1 ? "corrección" : "correcciones"}",
-                    style:  TextStyle(
-                        fontSize:  GlobalMemory.to.height < 750 ? 10 : 12,
+                    style: TextStyle(
+                        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                         fontWeight: FontWeight.w700,
                         color: Get.theme.colorScheme.primary.withOpacity(0.8)),
-                        
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 5)),
-                
             ],
           ),
         )

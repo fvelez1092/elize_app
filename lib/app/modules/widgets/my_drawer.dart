@@ -80,14 +80,14 @@ class MyDrawer extends StatelessWidget {
                     style: TextStyle(
                         fontSize: Get.width > 375 ? 14 : 12,
                         fontWeight: FontWeight.w600,
-                        color: ColorsApp.titleDrawer),
+                        color: Get.theme.colorScheme.onPrimary),
                   ),
                   IconButton(
                     onPressed: () => Get.toNamed(Routes.profile),
                     icon: Icon(
                       size: 18,
                       Icons.edit,
-                      color: Get.theme.colorScheme.onSurface,
+                      color: Get.theme.colorScheme.onPrimary,
                     ),
                     // constraints: const BoxConstraints(
                     //   minHeight: 10,
@@ -316,7 +316,7 @@ class MyDrawer extends StatelessWidget {
                 name,
                 // "alejandro maximiliano zambrano zambrano",
                 style: TextStyle(
-                  color: ColorsApp.titleDrawer,
+                  color: Get.theme.colorScheme.onPrimary,
                   fontSize: Get.width > 375 ? 14 : 12,
                   fontWeight: FontWeight.w700,
                   overflow: TextOverflow.ellipsis,
@@ -344,7 +344,7 @@ class MyDrawer extends StatelessWidget {
           Icon(icondata,
               color: isSelected
                   ? Get.theme.colorScheme.primary
-                  : ColorsApp.botonIcons),
+                  : Get.theme.colorScheme.onPrimary),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -352,7 +352,7 @@ class MyDrawer extends StatelessWidget {
               style: TextStyle(
                   color: isSelected
                       ? Get.theme.colorScheme.primary
-                      : ColorsApp.titleDrawer,
+                      : Get.theme.colorScheme.onPrimary,
                   fontWeight: FontWeight.w700),
             ),
           ),

@@ -129,6 +129,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                           Get.toNamed(Routes.classActivityDetail,
                               arguments: list[index]);
                         },
+                        isActivity: true,
                       );
                     },
                   ),
@@ -136,7 +137,5 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
         ],
       ),
     );
-
-    
   }
 }

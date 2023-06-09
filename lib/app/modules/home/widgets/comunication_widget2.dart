@@ -12,7 +12,8 @@ class NewComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    DateTime date = comunication.fechaComunicacion ?? comunication.comunicado2!;
+    DateTime date = comunication.fechaComunicacion!;
+    // ?? comunication.comunicado2!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -36,19 +37,19 @@ class NewComunicationWidget extends StatelessWidget {
 
         Row(
           children: [
-            if (comunication.archivos!)
+            if (comunication.archivos.isNotEmpty)
 
-              // rotate 90 degree
-              Transform.rotate(
-                angle: 215 * 3.14 / 180,
-                child: const Icon(
-                  Icons.attach_file,
-                  color: ColorsApp.black,
-                  size: 15,
-                  // bold
-                  // fontWeight: FontWeight.bold,
+                // rotate 90 degree
+                Transform.rotate(
+                  angle: 215 * 3.14 / 180,
+                  child: const Icon(
+                    Icons.attach_file,
+                    color: ColorsApp.black,
+                    size: 15,
+                    // bold
+                    // fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
             if (comunication.prioridadComunicacion !=
                 PrioridadComunicacion.normal)
               // const SizedBox(width: 5),
@@ -71,7 +72,7 @@ class NewComunicationWidget extends StatelessWidget {
         Text(
           "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, "
           // format 24 hours
-          "${DateFormat('HH:mm').format(date).replaceAll(':', 'h')}",
+          "${DateFormat('HH:mm').format(date)}",
           style: TextStyle(
             fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
             fontWeight: FontWeight.w500,

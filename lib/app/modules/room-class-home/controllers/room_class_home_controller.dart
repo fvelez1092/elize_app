@@ -33,7 +33,7 @@ class RoomClassHomeController extends GetxController {
       }
       isLoading.value = false;
     } catch (e) {
-      // print(e);
+      print(e);
     }
   }
 }

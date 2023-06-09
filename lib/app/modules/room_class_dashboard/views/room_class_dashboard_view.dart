@@ -22,6 +22,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           MyAppBarWidget(
             text: controller.classRoom.asignatura,
             onPressedBack:Get.back,
+            showChangeRepresentative: false,
           ),
           Expanded(
             child: Obx(

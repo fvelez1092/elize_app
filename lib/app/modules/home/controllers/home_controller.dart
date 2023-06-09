@@ -3,30 +3,34 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
+import 'package:elize/app/data/providers/total_home_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
-import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeController extends GetxController {
-  ModulesProvider modulesProvider;
+  // ModulesProvider modulesProvider;
   ActivitiePendingProvider app;
   ComunicationProvider cp;
+  TotalHomeProvider totalHomeProvider;
   final refreshController = RefreshController(initialRefresh: false);
   final pendingActivity = <Activitie>[].obs;
   final dontReadComunications = <Comunication>[].obs;
+  final totalDeuda = "0".obs;
+  final totalTareas = 0.obs;
   bool more5 = false;
   final loadingActivities = false.obs;
   final loadingADrComunications = false.obs;
 
   HomeController({
-    required this.modulesProvider,
+    // required this.modulesProvider,
     required this.app,
     required this.cp,
+    required this.totalHomeProvider,
   });
 
   @override
@@ -44,14 +48,35 @@ class HomeController extends GetxController {
     }
     await fetchActivitiesPending();
     await fetchDontReadComunications();
+    await fetchTotales();
     refreshController.refreshCompleted();
+  }
+
+  Future<void> fetchTotales() async {
+    try {
+      var response = await totalHomeProvider.getTotal(
+        token: dashboardController.modules.token,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+      );
+      if (response.ok) {
+        totalDeuda.value = response.datos![0].dedua.toString();
+        totalTareas.value = response.datos![0].total;
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      // showSnackBar("", type: TypeSnackBar.warning);
+    }
   }
 
   Future<void> fetchDontReadComunications() async {
     try {
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
-          idPediodo: dashboardController.representativeSelected.idperiodo,
           idPersonaEstudiante:
               dashboardController.representativeSelected.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
@@ -61,7 +86,7 @@ class HomeController extends GetxController {
         // sort by date desc
         dontReadComunications.sort(
             (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
-      }else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
       // limit 5
@@ -90,7 +115,7 @@ class HomeController extends GetxController {
         //   pendingActivity.assignAll(response.datos.sublist(0, 5));
         //   more5 = true;
         // } else {
-          // pendingActivity.assignAll(response.datos);
+        // pendingActivity.assignAll(response.datos);
         // }
         pendingActivity.value = response.datos;
         // pendingActivity.value = [];

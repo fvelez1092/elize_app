@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
@@ -34,14 +35,13 @@ class ComunicationsWidget extends StatelessWidget {
           title: title,
           // height: 30,
         ),
-      if (!all)
-        const SizedBox(
-          height: 10,
-        ),
+      // if (!all)
+      //   const SizedBox(
+      //     height: 10,
+      //   ),
       Obx(() => (all &&
                   cc.isLoading.value &&
-                  cc.comunications.isEmpty &&
-                  !cc.refreshController.isRefresh) ||
+                  cc.coonicationsDontRead.isEmpty ) ||
               (!all &&
                   hc.loadingADrComunications.value &&
                   hc.dontReadComunications.isEmpty &&
@@ -51,7 +51,7 @@ class ComunicationsWidget extends StatelessWidget {
             )
           : Column(
               children: _buildComunications2(
-                  all ? cc.comunications : hc.dontReadComunications))),
+                  all ? cc.coonicationsDontRead : hc.dontReadComunications))),
     ]);
   }
 
@@ -96,14 +96,14 @@ class ComunicationsWidget extends StatelessWidget {
                   ),
                 )
               : Column(
-                  children: const [
+                  children:  [
                     DontDataWidget(
                       svgDir: 'assets/svgs/check 1.svg',
                       textTitle: "Sin actividades pendientes",
                       textSubtitle:
                           "¡Genial!, no tienes actividades pendientes por hacer",
-                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: GlobalMemory.to.height < 750 ? 70 : 80,
+                      width: GlobalMemory.to.height < 750 ? 70 : 80,
                     ),
                     SizedBox(
                       height: 10,
@@ -122,54 +122,58 @@ class ComunicationsWidget extends StatelessWidget {
 
     var now = DateTime.now();
     for (var item in mysComunications) {
-      var thisDate = item.comunicado.split(".")[0].toLowerCase();
+      // var thisDate = item.comunicado.split(".")[0].toLowerCase();
       var tiempo = getTiempo(
-          item.fechaComunicacion != null
-              ? item.fechaComunicacion!
-              : item.comunicado2!,
+          // item.fechaComunicacion != null
+          //     ? 
+              item.fechaComunicacion!,
+              // : item.comunicado2!,
           now);
-      if (fecha != thisDate) {
-        items.add(Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              item.fechaComunicacion != null
-                  ? item.fechaComunicacion!.day == DateTime.now().day &&
-                          item.fechaComunicacion!.month == DateTime.now().month
-                      ? "Hoy"
-                      // : '${item.fechaComunicacion!.day} '
-                      : "${tiempo["strTime"].split(" ")[1]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}"
-                  : item.comunicado2!.day == DateTime.now().day &&
-                          item.comunicado2!.month == DateTime.now().month
-                      ? "Hoy"
-                      // : '${item.comunicado2!.day}'
-                      : "${tiempo["strTime"].split(" ")[1]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
-              style: TextStyle(
-                  color: Get.theme.colorScheme.primary,
-                  fontSize: Get.size.width > 360 ? 16 : 14,
-                  fontWeight: FontWeight.w700),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Text(
-                // month to string
-                // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
-                item.comunicado.split(",")[0],
-                style: TextStyle(
-                  color: const Color(0xff969696),
-                  fontSize: Get.size.width > 360 ? 16 : 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ));
-        items.add(const SizedBox(
-          height: 12,
-        ));
-      }
-      fecha = thisDate;
+      // if (fecha != thisDate) {
+      //   items.add(Row(
+      //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      //     crossAxisAlignment: CrossAxisAlignment.center,
+      //     children: [
+      //       Text(
+      //         // item.fechaComunicacion != null
+      //             // ? 
+      //             item.fechaComunicacion!.day == DateTime.now().day &&
+      //                     item.fechaComunicacion!.month == DateTime.now().month
+      //                 ? "Hoy"
+      //                 // : '${item.fechaComunicacion!.day} '
+      //                 : "${tiempo["strTime"].split(" ")[1]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+      //             // : item.comunicado2!.day == DateTime.now().day &&
+      //             //         item.comunicado2!.month == DateTime.now().month
+      //             //     ? "Hoy"
+      //             //     // : '${item.comunicado2!.day}'
+      //             //     : "${tiempo["strTime"].split(" ")[1]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+      //         style: TextStyle(
+      //             color: Get.theme.colorScheme.primary,
+      //             fontSize: Get.size.width > 360 ? 16 : 14,
+      //             fontWeight: FontWeight.w700),
+      //       ),
+      //       Padding(
+      //         padding: const EdgeInsets.symmetric(vertical: 5),
+      //         child: Text(
+      //           // month to string
+      //           // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
+      //           // item.comunicado.split(",")[0],
+      //           "nose",
+      //           style: TextStyle(
+      //             color: const Color(0xff969696),
+      //             fontSize: Get.size.width > 360 ? 16 : 14,
+      //             fontWeight: FontWeight.w700,
+      //           ),
+      //         ),
+      //       ),
+      //     ],
+      //   ));
+      //   items.add(const SizedBox(
+      //     height: 12,
+      //   ));
+      // }
+      // para analisar "quitar comentario"
+      // fecha = thisDate;
 
       items.add(GestureDetector(
         onTap: () {

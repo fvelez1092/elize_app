@@ -5,6 +5,7 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -123,7 +124,9 @@ class InfoDetailWidget extends StatelessWidget {
             SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
             Text("Descripción:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
-            Text(controller.activitie.detalleActividad.instrucciones, style: style),
+
+            HtmlWidget(controller.activitie.detalleActividad.instrucciones, textStyle: style),
+            
             SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
             Text("Fecha de entrega:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
@@ -167,7 +170,7 @@ class InfoDetailWidget extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: ColorsApp.titleDrawer),
+                        color: ColorsApp.blue),
                   ),
                 ),
               ),

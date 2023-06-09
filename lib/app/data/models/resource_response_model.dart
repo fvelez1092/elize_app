@@ -7,8 +7,8 @@ import 'dart:convert';
 ResourseResponse resourseResponseFromJson(String str) =>
     ResourseResponse.fromJson(json.decode(str));
 
-String resourseResponseToJson(ResourseResponse data) =>
-    json.encode(data.toJson());
+// String resourseResponseToJson(ResourseResponse data) =>
+//     json.encode(data.toJson());
 
 class ResourseResponse {
   ResourseResponse({
@@ -21,27 +21,27 @@ class ResourseResponse {
 
   bool ok;
   dynamic observacion;
-  List<Resource> datos;
+  List<Resource>? datos;
   String? clase;
-  bool verNotas;
+  bool? verNotas;
 
   factory ResourseResponse.fromJson(Map<String, dynamic> json) =>
       ResourseResponse(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos:
-            List<Resource>.from(json["datos"].map((x) => Resource.fromJson(x))),
+        datos:json["datos"]!=null?
+            List<Resource>.from(json["datos"].map((x) => Resource.fromJson(x))):null,
         clase: json["clase"],
         verNotas: json["ver_notas"],
       );
 
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-        "clase": clase,
-        "ver_notas": verNotas,
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "ok": ok,
+  //       "observacion": observacion,
+  //       "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
+  //       "clase": clase,
+  //       "ver_notas": verNotas,
+  //     };
 }
 
 class Resource {
@@ -55,7 +55,6 @@ class Resource {
     required this.modalidadDetalle,
     required this.detalles,
     required this.archivos,
-    required this.archivo,
     required this.docente,
     required this.cursoParalelo,
     required this.creado,
@@ -69,8 +68,7 @@ class Resource {
   String aliasParcial;
   String modalidadDetalle;
   String detalles;
-  List archivos;
-  bool archivo;
+  List? archivos;
   String docente;
   String cursoParalelo;
   String creado;
@@ -85,8 +83,7 @@ class Resource {
         modalidadDetalle: json["modalidad_detalle"],
         detalles: json["detalles"],
         archivos:
-            json["archivos"] != null ? jsonDecode(json["archivos"]) : null,
-        archivo: json["archivo"],
+            json["archivos"],
         docente: json["docente"],
         cursoParalelo: json["curso_paralelo"],
         creado: json["creado"],
@@ -102,7 +99,6 @@ class Resource {
         "modalidad_detalle": modalidadDetalle,
         "detalles": detalles,
         "archivos": archivos,
-        "archivo": archivo,
         "docente": docente,
         "curso_paralelo": cursoParalelo,
         "creado": creado,

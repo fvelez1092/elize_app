@@ -65,15 +65,16 @@ Future<void> inicializeOneSignal(String apiKey) async {
           var cc = Get.find<ComunicationsController>();
           if (notification.tab == Tab.comunicacion) {
             Comunication nueva = Comunication(
-                id: notification.datos.id,
-                asunto: notification.datos.asunto,
-                tipoComunicacion: notification.datos.tipoComunicacion,
-                comunicado: notification.datos.comunicado,
-                fechaComunicacion: notification.datos.fechaComunicacion,
-                comunicado2: null,
-                prioridadComunicacion: notification.datos.prioridadComunicacion,
-                visto: false,
-                archivos: false);
+              id: notification.datos.id,
+              asunto: notification.datos.asunto,
+              tipoComunicacion: notification.datos.tipoComunicacion,
+              // comunicado: notification.datos.comunicado,
+              fechaComunicacion: notification.datos.fechaComunicacion,
+              // comunicado2: null,
+              prioridadComunicacion: notification.datos.prioridadComunicacion,
+              visto: false,
+              archivos: notification.datos.archivos,
+            );
             hc.addComunication(nueva);
             cc.addComunication(nueva);
             // Get.find<ComunicationsController>().comunications.insert(0, nueva);

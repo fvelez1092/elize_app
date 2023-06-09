@@ -33,7 +33,7 @@ class DontDataWidget extends StatelessWidget {
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // pint svg asset
           Expanded(
@@ -56,6 +56,7 @@ class DontDataWidget extends StatelessWidget {
               fontSize: GlobalMemory.to.height < 770 ? 12 : 14,
               color: Get.theme.colorScheme.onPrimary,
             ),
+            textAlign: TextAlign.center,
           ),
           SizedBox(
             height: GlobalMemory.to.height < 750 ? 5: 7,
@@ -68,6 +69,7 @@ class DontDataWidget extends StatelessWidget {
                 fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                 color: Get.theme.colorScheme.primaryContainer,
               ),
+              textAlign: TextAlign.center,
             ),
         ],
       ),

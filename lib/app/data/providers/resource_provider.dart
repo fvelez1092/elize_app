@@ -16,16 +16,15 @@ class ResourseProvider extends GetConnect {
   }
 
   Future<ResourseResponse> getResourses(
-      {required int idPediodo,
+      {
       required int idPersonaEstudiante,
-      required int idEstudiante,
       required int idClase,
       int? page,
       String? search,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?idperiodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idestudiante=$idEstudiante&idclase=$idClase&pagina=${page ?? 1}&dato=${search ?? ''}',
+      '?idpersona_estudiante=$idPersonaEstudiante&idclase=$idClase&pagina=${page ?? 1}&dato=${search ?? ''}',
       headers: {
         "x-access-token": token,
       },

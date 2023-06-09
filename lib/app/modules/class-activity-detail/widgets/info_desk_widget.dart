@@ -59,8 +59,8 @@ class InfoDeskWidget extends StatelessWidget {
           const SizedBox(height: 10),
           Text("Mis archivos:", style: style),
           const SizedBox(height: 10),
-          if (controller.activitie.detalleActividad.archivos)
-            ...controller.activitie.detalleMesaTrabajo.archivo!
+          // if (controller.activitie.detalleActividad.archivos)
+            ...controller.activitie.detalleMesaTrabajo.archivo
                 .map((element) => GestureDetector(
                     onTap: () async {
                       try {
@@ -121,9 +121,9 @@ class InfoDeskWidget extends StatelessWidget {
                     fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.w700,
                     color: ColorsApp.blue)),
-          const SizedBox(height: 10),
-          Text("Observaciones establecidas:", style: style),
-          const SizedBox(height: 10),
+          // const SizedBox(height: 10),
+          // Text("Observaciones establecidas:", style: style),
+          // const SizedBox(height: 10),
         ],
       ),
     ]);

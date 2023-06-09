@@ -107,8 +107,8 @@ class ClassActivityResourseDetailView
         const SizedBox(height: 5),
         HtmlWidget(controller.resourse.detalles),
         const SizedBox(height: 5),
-        if (controller.resourse.archivo)
-          ...controller.resourse.archivos
+        if (controller.resourse.archivos!=null)
+          ...controller.resourse.archivos!
               .map((element) => GestureDetector(
                   onTap: () async =>
                       _downloadFile(element["path"], element["nombre"]),

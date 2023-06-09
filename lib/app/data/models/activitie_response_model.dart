@@ -239,7 +239,7 @@ class DetalleMesaTrabajo {
   dynamic correccion;
   dynamic fechaArchivoCorreccion;
   String? comentario;
-  List<MyFiles>? archivo;
+  List<MyFiles> archivo;
 
   DetalleMesaTrabajo({
     this.fechaDeberCalificado,

@@ -83,6 +83,9 @@ class CardTaskWidget extends StatelessWidget {
                       ),
                     ],
                   ),
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 5 : 7,
+            ),
             Text(
               activitie.detalleActividad.parcial.toUpperCase(),
               // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
@@ -97,11 +100,11 @@ class CardTaskWidget extends StatelessWidget {
               height: GlobalMemory.to.height < 750 ? 5 : 7,
             ),
             Text(
-              activitie.detalleActividad.nombre.capitalize ?? "",
+              activitie.detalleActividad.nombre,
               style: TextStyle(
                   fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                  fontWeight: FontWeight.w600,
-                  color: ColorsApp.titleDrawer),
+                  fontWeight: FontWeight.normal,
+                  color: Get.theme.colorScheme.onSecondary),
             ),
             SizedBox(
               height: GlobalMemory.to.height < 750 ? 5 : 7,
@@ -122,7 +125,7 @@ class CardTaskWidget extends StatelessWidget {
                       child: Row(
                         children: [
                           Text(
-                            "Entregado",
+                            "entregado",
                             style: TextStyle(
                                 fontSize:
                                     GlobalMemory.to.height < 750 ? 10 : 12,
@@ -136,9 +139,8 @@ class CardTaskWidget extends StatelessWidget {
                           if (activitie.detalleEntrega.entregado)
                             Row(
                               children: [
-                                if (activitie.detalleMesaTrabajo.archivo
-                                        ?.isNotEmpty ??
-                                    false)
+                                if (activitie
+                                    .detalleMesaTrabajo.archivo.isNotEmpty)
                                   const Icon(
                                     Icons.attach_file,
                                     color: ColorsApp.black,
@@ -176,7 +178,7 @@ class CardTaskWidget extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 5),
                       child: Text(
-                        "Con Corrección",
+                        "con corrección",
                         style: TextStyle(
                             fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                             fontWeight: FontWeight.w600,
@@ -200,8 +202,8 @@ class CardTaskWidget extends StatelessWidget {
                     "${tiempo["strTime2"]} ${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
 
                     style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
+                        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                        fontWeight: FontWeight.normal,
                         // italics
                         fontStyle: FontStyle.normal,
                         color: Get.theme.colorScheme.onSecondary),

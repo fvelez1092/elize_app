@@ -6,7 +6,9 @@ class RoomClassResourceBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<RoomClassResourceController>(
-      () => RoomClassResourceController(),
+      () => RoomClassResourceController(
+        rp: Get.find(),
+      ),
     );
   }
 }

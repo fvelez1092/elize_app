@@ -6,6 +6,7 @@ import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
 import 'package:elize/app/data/providers/partial_provider.dart';
 import 'package:elize/app/data/providers/task_provider.dart';
+import 'package:elize/app/data/providers/total_home_provider.dart';
 import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
@@ -15,7 +16,6 @@ import 'package:elize/app/modules/task/controllers/task_controller.dart';
 import 'package:get/get.dart';
 
 import '../controllers/dashboard_controller.dart';
-import 'package:elize/app/data/providers/modules_provider.dart';
 
 class DashboardBinding extends Bindings {
   @override
@@ -24,9 +24,9 @@ class DashboardBinding extends Bindings {
       () => DashboardController(),
     );
     Get.put<HomeController>(HomeController(
-      modulesProvider: Get.find<ModulesProvider>(),
       app: Get.put(ActivitiePendingProvider()),
       cp: Get.put(ComunicationProvider()),
+      totalHomeProvider: Get.put(TotalHomeProvider()),
     ));
     Get.lazyPut<RoomClassController>(
       () => RoomClassController(cp: Get.put(ClassRoomProvider())),

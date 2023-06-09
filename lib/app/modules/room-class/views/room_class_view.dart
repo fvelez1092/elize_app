@@ -26,9 +26,9 @@ class RoomClassView extends GetView<RoomClassController> {
               ? Padding(
                 padding: GlobalMemory.to.padding,
                 child: const DontDataWidget(
-                    svgDir: 'assets/svgs/file-folder.svg',
-                    textTitle: "Sin aulas configuradas",
-                    textSubtitle: "Aún no tienes aulas dde clase configuradas",
+                    svgDir: 'assets/svgs/work-note 1.svg',
+                    textTitle: "Sin asignaturas configuradas",
+                    textSubtitle: "¡Al parecer aún no tienes asignaturas registradas!",
                     // height: GlobalMemory.to.height < 750 ? 70 : 80,
                     // width: GlobalMemory.to.height < 750 ? 70 : 80,
                   ),
@@ -54,7 +54,7 @@ class RoomClassView extends GetView<RoomClassController> {
             child: SubjectCardWidget(
               subject: e.asignatura,
               teacher: e.docente,
-              description: e.descripcionClase??'sin descripcion',
+              description: e.descripcionClase,
               countActivities: e.actividades.toString(),
               conutActivitiesActive: e.actividadesPendientes,
               countActivitiesPending: e.correcionesPendientes,

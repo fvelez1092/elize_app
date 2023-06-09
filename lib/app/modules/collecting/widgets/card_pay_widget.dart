@@ -21,10 +21,11 @@ class CardPayWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
       ),
+      // padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            padding:  EdgeInsets.symmetric(horizontal: GlobalMemory.to.height<750 ?17:20, vertical: GlobalMemory.to.height<750 ?10:15),
             child: headInfo(),
           ),
           const Divider(
@@ -32,7 +33,7 @@ class CardPayWidget extends StatelessWidget {
             thickness: 2,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            padding:  EdgeInsets.symmetric(horizontal: GlobalMemory.to.height<750 ?17:20, vertical: GlobalMemory.to.height<750 ?10:15),
             child: botPrice(),
           )
         ],

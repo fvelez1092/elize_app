@@ -11,73 +11,118 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ComunicationsController extends GetxController {
+  ComunicationProvider cp;
   ComunicationsController({required this.cp});
 
-  final isLoading = false.obs;
-
-  ComunicationProvider cp;
-  final more5 = false.obs;
-
-  RxList<Comunication> comunications = <Comunication>[].obs;
-
-  final refreshController = RefreshController(initialRefresh: false);
-
-  int page = 1;
+  final isActive = 0.obs;
 
   final searchController = TextEditingController();
+  final searchController2 = TextEditingController();
+
+  ScrollController scrollController = ScrollController();
+  ScrollController scrollController2 = ScrollController();
+
   Timer? _debounce;
+  Timer? _debounce2;
+
+  final isLoading = false.obs;
+  final isLoading2 = false.obs;
+
+  bool noMoreData = false;
+  bool noMoreData2 = false;
+
+  int page = 1;
+  int page2 = 1;
+
+  RxList<Comunication> coonicationsDontRead = <Comunication>[].obs;
+
+  RxList<Comunication> comunicationsRead = <Comunication>[].obs;
 
   @override
-  void onReady() async {
-    super.onReady();
-    await fetchComunications(isFirst: true);
+  void onInit() {
+    // classRoom = Get.arguments as ClassRoom;
+    scrollController.addListener(() async {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
+        if (isLoading.value || noMoreData) {
+          return;
+        }
+        await fetchActiveTask();
+      }
+    });
+    scrollController2.addListener(() async {
+      if (scrollController2.position.pixels ==
+          scrollController2.position.maxScrollExtent) {
+        if (isLoading2.value || noMoreData2) {
+          return;
+        }
+        await fetchFinishTask();
+      }
+    });
+    super.onInit();
   }
 
-  Future<void> fetchComunications(
-      {bool isFirst = false, bool search = false}) async {
+  @override
+  void onReady() {
+    super.onReady();
+
+    fetchActiveTask(isFirst: true);
+    fetchFinishTask(isFirst: true);
+    // fetchResourses(isFirst: true);
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    scrollController2.dispose();
+    super.onClose();
+  }
+
+  Future<void> fetchActiveTask({
+    bool isFirst = false,
+    bool search = false,
+  }) async {
     try {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController.refreshCompleted();
           return;
         }
       }
-      if (refreshController.isRefresh || isFirst) {
+
+      if (isFirst) {
         page = 1;
-        isLoading.value = true;
-        // comunications.clear();
+        noMoreData = false;
       }
       isLoading.value = true;
-      var response = await cp.getComunication(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
+      var response = await cp.getComunications(
         idPersonaEstudiante:
             dashboardController.representativeSelected.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        token: dashboardController.modules.token,
+        tipo: 1,
         page: page,
         search: searchController.text,
+        token: dashboardController.modules.token,
       );
-      // sort by date desc
-      if (response.datos.isNotEmpty) {
-        if (page == 1) {
-          comunications.clear();
-        }
-        response.datos.sort((a, b) => b.comunicado2!.compareTo(a.comunicado2!));
-        comunications.addAll(response.datos);
-      } else {
-        isLoading.value = false;
-        if (search) {
-          comunications.value = [];
+      if (response.ok) {
+        if (response.datos.isNotEmpty) {
+          if (page == 1) {
+            coonicationsDontRead.clear();
+          }
+          if (response.datos.length < 10) {
+            noMoreData = true;
+          }
+          coonicationsDontRead.addAll(response.datos);
         } else {
-          refreshController.refreshCompleted();
+          if (search) {
+            coonicationsDontRead.value = [];
+          }
+          noMoreData = true;
         }
-        return refreshController.loadNoData();
       }
     } catch (e) {
       if (kDebugMode) {
@@ -88,16 +133,80 @@ class ComunicationsController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
-    refreshController.loadComplete();
-    page = page + 1;
+    page++;
+  }
+
+  Future<void> fetchFinishTask({
+    bool isFirst = false,
+    bool search = false,
+  }) async {
+    try {
+      if (!isFirst) {
+        final conecction = ConnectionSubscriptionController.to.status.value;
+        if (conecction == ConnecctionStatus.offline) {
+          showSnackBar('No Tienes Conexión a Internet',
+              type: TypeSnackBar.warning);
+          return;
+        }
+      }
+
+      if (isFirst) {
+        page2 = 1;
+        noMoreData2 = false;
+      }
+      isLoading2.value = true;
+      var response = await cp.getComunications(
+        idPersonaEstudiante:
+            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+        tipo: 2,
+        page: page2,
+        search: searchController2.text,
+        token: dashboardController.modules.token,
+      );
+      if (response.ok) {
+        if (response.datos.isNotEmpty) {
+          if (page2 == 1) {
+            comunicationsRead.clear();
+          }
+          if (response.datos.length < 10) {
+            noMoreData2 = true;
+          }
+          comunicationsRead.addAll(response.datos);
+        } else {
+          if (search) {
+            comunicationsRead.value = [];
+          }
+          noMoreData2 = true;
+        }
+
+        // print(listActivitiesActives);
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      if (!isFirst) {
+        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+      }
+    }
+    isLoading2.value = false;
+    page2++;
   }
 
   void onSearchChanged() {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1200), () {
+    _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      fetchComunications(isFirst: true, search: true);
+      fetchActiveTask(isFirst: true, search: true);
+    });
+  }
+
+  void onSearchChanged2() {
+    if (_debounce2?.isActive ?? false) _debounce2!.cancel();
+    _debounce2 = Timer(const Duration(milliseconds: 1000), () {
+      // Hacer la petición de búsqueda aquí
+      fetchFinishTask(isFirst: true, search: true);
     });
   }
 
@@ -106,15 +215,23 @@ class ComunicationsController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
+    fetchActiveTask(isFirst: true);
+  }
 
-    fetchComunications(isFirst: true);
+  void clearSearch2() {
+    searchController2.clear();
+
+    // clear focus and close keyboard
+    Get.focusScope!.unfocus();
+    fetchFinishTask(isFirst: true);
   }
 
   void addComunication(Comunication comunication) {
     // only push home becose is rigth now
-    comunications.insert(0, comunication);
+    coonicationsDontRead.insert(0, comunication);
     // delete last element
-    comunications.removeLast();
+// para analizar
+    coonicationsDontRead.removeLast();
   }
 
   void onTapComunication(
@@ -127,17 +244,7 @@ class ComunicationsController extends GetxController {
 
     if (isLoading.value) return;
     comunication.visto = true;
-    if (fromHome) {
-      comunications
-          .firstWhereOrNull((element) => comunication.id == element.id)
-          ?.visto = true;
-    }
-    if (!fromHome) {
-      Get.find<HomeController>()
-          .dontReadComunications
-          .firstWhereOrNull((element) => comunication.id == element.id)
-          ?.visto = true;
-    }
+    
     //  else {
     //   dontReadComunications
     //       .firstWhereOrNull((element) => comunication.id == element.id)
@@ -146,7 +253,10 @@ class ComunicationsController extends GetxController {
     Get.find<HomeController>()
         .dontReadComunications
         .removeWhere((element) => element.id == comunication.id);
-    comunications.refresh();
+
+    coonicationsDontRead.removeWhere((element) => element.id == comunication.id);
+
+    coonicationsDontRead.refresh();
     // dontReadComunications.refresh();
     Get.toNamed(Routes.comunicationDetail, arguments: comunication);
   }

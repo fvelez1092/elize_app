@@ -41,6 +41,3 @@ class DataExpiredWallet {
     );
 
 }
-// To parse this JSON data, do
-//
-//     final dataFacturacion = dataFacturacionFromJson(jsonString);

@@ -49,8 +49,7 @@ class Datos {
     required this.comunicado,
     required this.fechaComunicacion,
     required this.tab,
-    this.archivos,
-    this.archivosUrl,
+    required this.archivos,
   });
 
   int id;
@@ -62,8 +61,7 @@ class Datos {
   String comunicado;
   DateTime fechaComunicacion;
   Tab tab;
-  bool? archivos;
-  List<MyFiles>? archivosUrl;
+  List<MyFiles> archivos;
 
   factory Datos.fromJson(Map<String, dynamic> json) => Datos(
         id: json["id"],
@@ -76,7 +74,10 @@ class Datos {
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
         tab: tapValues.map[json["tab"]]!,
-        archivos: json["archivo"],
+        archivos: json["archivo"] != null && json["archivo"].isNotEmpty
+            ? List<MyFiles>.from(
+                json["archivo"].map((x) => MyFiles.fromJson(x)))
+            : [],
         // archivosUrl: json["archivosUrl"]!=null && json["archivosUrl"].isNotEmpty
         //     ? filesFromJson(json["archivosUrl"])
         //     : [],
@@ -93,7 +94,9 @@ class Datos {
         "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
         "tab": tapValues.reverse[tab],
-        "archivos": archivos,
+        "archivo": archivos.isNotEmpty
+            ? List<dynamic>.from(archivos.map((x) => x.toJson()))
+            : [],
         // "archivosUrl": archivosUrl!=null && archivosUrl!.isNotEmpty
         //     ? List<dynamic>.from(archivosUrl!.map((x) => x.toJson()))
         //     : [],

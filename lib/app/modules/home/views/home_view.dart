@@ -53,13 +53,13 @@ class HomeView extends GetView<HomeController> {
               child: Obx(
                 () => controller.pendingActivity.isEmpty
                     ? DontDataWidget(
-                      svgDir: 'assets/svgs/bill-receipt.svg',
-                      textTitle: "No hay actividades",
-                      textSubtitle:
-                          "¡Genial!, no tienes actividades pendientes por hacer",
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
-                    )
+                        svgDir: 'assets/svgs/bill-receipt.svg',
+                        textTitle: "No hay actividades",
+                        textSubtitle:
+                            "¡Genial!, no tienes actividades pendientes por hacer",
+                        height: GlobalMemory.to.height < 750 ? 70 : 80,
+                        width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      )
                     : ListView.builder(
                         scrollDirection: Axis.horizontal,
                         itemCount: controller.pendingActivity.length,
@@ -105,13 +105,13 @@ class HomeView extends GetView<HomeController> {
               child: Obx(
                 () => controller.dontReadComunications.isEmpty
                     ? DontDataWidget(
-                      svgDir: 'assets/svgs/file-folder.svg',
-                      textTitle: "No hay comunicaciones no leídas",
-                      // textSubtitle:
-                      //     "¡Genial!, no tienes actividades pendientes por hacer",
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
-                    )
+                        svgDir: 'assets/svgs/file-folder.svg',
+                        textTitle: "No hay comunicaciones no leídas",
+                        // textSubtitle:
+                        //     "¡Genial!, no tienes actividades pendientes por hacer",
+                        height: GlobalMemory.to.height < 750 ? 70 : 80,
+                        width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      )
                     : ListView.builder(
                         scrollDirection: Axis.horizontal,
                         itemCount: controller.dontReadComunications.length,
@@ -145,5 +145,3 @@ class HomeView extends GetView<HomeController> {
     );
   }
 }
-
-

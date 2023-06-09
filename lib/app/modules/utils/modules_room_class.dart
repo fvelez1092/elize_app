@@ -14,11 +14,9 @@ final Map<String, Widget> myModulesRoomClass = {
   
 };
 
-
-
 final Map<String, IconData> myIconsModulesRoomClass = {
-  "resume": Icons.home_outlined,
-  "task": Icons.school_outlined,
-  "activity": Icons.list_alt_outlined,
-  "resource": Icons.local_post_office_outlined,
+  "resume": Icons.dashboard_outlined,
+  "task": Icons.note_alt_outlined,
+  "activity": Icons.fact_check_outlined,
+  "resource": Icons.cloud_outlined,
 };

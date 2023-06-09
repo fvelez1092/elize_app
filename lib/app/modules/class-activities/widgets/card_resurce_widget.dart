@@ -1,19 +1,15 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 
 class CardResourseWidget extends StatelessWidget {
   const CardResourseWidget(
-      {super.key,
-      required this.title,
-      required this.date,
-      required this.archivos,
-      required this.onTap});
-  final String title;
-
-  final String date;
-  final bool archivos;
+      {super.key, required this.resource, required this.onTap});
+  final Resource resource;
 
   final Function onTap;
 
@@ -25,23 +21,37 @@ class CardResourseWidget extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 15),
           children: [
             Text(
-              title,
+              resource.nombre,
               style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                  fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                  fontWeight: FontWeight.w700,
                   color: Get.theme.colorScheme.onSurface),
             ),
-            const SizedBox(
-              height: 5,
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 7 : 10,
             ),
             Text(
-              "Subido el $date",
-              style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  fontStyle: FontStyle.italic,
-                  color: ColorsApp.lineDrawer),
+              resource.parcial,
+              style: TextStyle(
+                  fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                  fontWeight: FontWeight.w400,
+                  fontStyle: FontStyle.normal,
+                  color: Get.theme.colorScheme.onSecondary),
             ),
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 7 : 10,
+            ),
+            HtmlWidget(
+              resource.detalles,
+              textStyle: TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                fontWeight: FontWeight.normal,
+              ),
+              // overflow: TextOverflow.ellipsis,
+              // softWrap: false,
+              // maxLines: 2,
+            )
+            
           ]),
     );
   }

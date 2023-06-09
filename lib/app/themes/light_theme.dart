@@ -14,7 +14,7 @@ class ColorsApp {
   static const black = Color(0xff000000);
   static const danger = Color(0xFFF1416C);
   static const red = Color(0xFFFF000C);
-  static const warning = Colors.yellow;
+  static const warning = Color.fromARGB(255, 255, 177, 59);
   static const hintText = Color(0xff9e9e9e);
   static const background = Color(0XFFF4F6F8);
   static const backgroundCards = lightGrey;
