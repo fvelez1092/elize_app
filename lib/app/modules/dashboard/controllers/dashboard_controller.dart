@@ -45,11 +45,9 @@ class DashboardController extends GetxController {
     if (GlobalMemory.to.dataNotification != null) {
       // showModal("title", "message");
       gotoNotification(
-        c: Comunication.fromJson(
-            GlobalMemory.to.dataNotification!.datos.toJson()),
+        c: GlobalMemory.to.dataNotification!.datos,
         tab: GlobalMemory.to.dataNotification!.tab,
-        idRepresentative:
-            GlobalMemory.to.dataNotification!.datos.idpersonaEstudiante,
+        idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
       );
     }
     super.onReady();

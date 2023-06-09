@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 
 import 'package:elize/app/data/global_memory.dart';
@@ -38,9 +37,9 @@ Future<void> inicializeOneSignal(String apiKey) async {
     GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
       Get.find<DashboardController>().gotoNotification(
-        c: Comunication.fromJson(notification.datos.toJson()),
+        c: notification.datos,
         tab: notification.tab,
-        idRepresentative: notification.datos.idpersonaEstudiante,
+        idRepresentative: notification.idpersonaEstudiante,
       );
     }
   });
@@ -59,31 +58,21 @@ Future<void> inicializeOneSignal(String apiKey) async {
           NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
       if (Get.isRegistered<HomeController>()) {
-        if (notification.datos.idpersonaEstudiante ==
+        if (notification.idpersonaEstudiante ==
             dashboardController.representativeSelected.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
           var cc = Get.find<ComunicationsController>();
           if (notification.tab == Tab.comunicacion) {
-            Comunication nueva = Comunication(
-              id: notification.datos.id,
-              asunto: notification.datos.asunto,
-              tipoComunicacion: notification.datos.tipoComunicacion,
-              // comunicado: notification.datos.comunicado,
-              fechaComunicacion: notification.datos.fechaComunicacion,
-              // comunicado2: null,
-              prioridadComunicacion: notification.datos.prioridadComunicacion,
-              visto: false,
-              archivos: notification.datos.archivos,
-            );
-            hc.addComunication(nueva);
-            cc.addComunication(nueva);
+            
+            hc.addComunication(notification.datos);
+            cc.addComunication(notification.datos);
             // Get.find<ComunicationsController>().comunications.insert(0, nueva);
             // add to list por fecha
           }
         }
       }
     } catch (e) {
-      // print(e);
+      print(e);
     }
   });
 

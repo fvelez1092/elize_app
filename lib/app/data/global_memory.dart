@@ -42,11 +42,11 @@ class GlobalMemory {
 
 
   // save notification
-  Future<void> saveNotification(NotificationResponseModel notification) async {
-    dataNotification = notification;
-    var json = notification.toJson();
-    await box.write("notification", json);
-  }
+  // Future<void> saveNotification(NotificationResponseModel notification) async {
+  //   dataNotification = notification;
+  //   var json = notification.toJson();
+  //   await box.write("notification", json);
+  // }
 
   Future<void> logout() async {
     await box.erase();
