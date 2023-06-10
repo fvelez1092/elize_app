@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
 import 'package:elize/app/data/providers/resource_provider.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
@@ -90,17 +92,19 @@ class RoomClassResourceController extends GetxController {
           listActivitiesFinish.addAll(response.datos!);
         } else {
           // if (search) {
-            listActivitiesFinish.value = [];
+          listActivitiesFinish.value = [];
           // }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
-      else{
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
-      }
-
     } catch (e) {
       if (kDebugMode) {
         print(e);

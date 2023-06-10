@@ -87,23 +87,7 @@ class Datos {
         //     : [],
       );
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "asunto": asunto,
-        "contenido": contenido,
-        "tipo_comunicacion": tipoComunicacion,
-        "prioridad_comunicacion":
-            prioridadComunicacionValues.reverse[prioridadComunicacion],
-        "comunicado": comunicado,
-        "fecha_comunicacion": fechaComunicacion.toIso8601String(),
-        "tab": tapValues.reverse[tab],
-        "archivo": archivos.isNotEmpty
-            ? List<dynamic>.from(archivos.map((x) => x.toJson()))
-            : [],
-        // "archivosUrl": archivosUrl!=null && archivosUrl!.isNotEmpty
-        //     ? List<dynamic>.from(archivosUrl!.map((x) => x.toJson()))
-        //     : [],
-      };
+ 
 }
 
 enum Tab { colecturia, comunicacion, actividad, calendario }

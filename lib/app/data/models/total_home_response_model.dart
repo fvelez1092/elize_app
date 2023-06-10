@@ -9,12 +9,14 @@ TotalHomeResponseModel collectingResponseModelFromJson(String str) =>
 
 class TotalHomeResponseModel {
   bool ok;
+  bool? exit;
   dynamic observacion;
   List<TotalHome>? datos;
   bool? verNotas;
 
   TotalHomeResponseModel({
     required this.ok,
+    required this.exit,
     this.observacion,
     required this.datos,
     required this.verNotas,
@@ -23,6 +25,7 @@ class TotalHomeResponseModel {
   factory TotalHomeResponseModel.fromJson(Map<String, dynamic> json) =>
       TotalHomeResponseModel(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         datos: json["datos"] != null
             ? List<TotalHome>.from(

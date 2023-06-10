@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/resource_provider.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
@@ -125,7 +127,11 @@ class ClassActivitiesController extends GetxController {
           noMoreData = true;
         }
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -190,7 +196,11 @@ class ClassActivitiesController extends GetxController {
 
         // print(listActivitiesActives);
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {

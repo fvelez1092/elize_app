@@ -1,21 +1,14 @@
-// To parse this JSON data, do
-//
-//     final classRoomResumeResponseModel = classRoomResumeResponseModelFromJson(jsonString);
-
-import 'dart:convert';
-
-ClassRoomResumeResponseModel classRoomResumeResponseModelFromJson(String str) => ClassRoomResumeResponseModel.fromJson(json.decode(str));
-
-// String classRoomResumeResponseModelToJson(ClassRoomResumeResponseModel data) => json.encode(data.toJson());
 
 class ClassRoomResumeResponseModel {
     bool ok;
+    bool? exit;
     dynamic observacion;
     List<RoomClassResume>? datos;
     bool? verNotas;
 
     ClassRoomResumeResponseModel({
         required this.ok,
+        this.exit,
         this.observacion,
         required this.datos,
         required this.verNotas,
@@ -23,17 +16,12 @@ class ClassRoomResumeResponseModel {
 
     factory ClassRoomResumeResponseModel.fromJson(Map<String, dynamic> json) => ClassRoomResumeResponseModel(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         datos: json["datos"] == null ? null :List<RoomClassResume>.from(json["datos"].map((x) => RoomClassResume.fromJson(x))),
         verNotas: json["ver_notas"],
     );
 
-    // Map<String, dynamic> toJson() => {
-    //     "ok": ok,
-    //     "observacion": observacion,
-    //     "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-    //     "ver_notas": verNotas,
-    // };
 }
 
 class RoomClassResume {
@@ -80,12 +68,6 @@ class Actividades {
         correcciones: json["correcciones"],
     );
 
-    Map<String, dynamic> toJson() => {
-        "activas": activas,
-        "finalizanHoy": finalizanHoy,
-        "retraso": retraso,
-        "correcciones": correcciones,
-    };
 }
 
 class DetalleClase {
@@ -111,11 +93,4 @@ class DetalleClase {
         cursoParalelo: json["cursoParalelo"],
     );
 
-    // Map<String, dynamic> toJson() => {
-    //     "idclase": idclase,
-    //     "clase": clase,
-    //     "docente": docente,
-    //     "estudiante": estudiante,
-    //     "cursoParalelo": cursoParalelo,
-    // };
 }

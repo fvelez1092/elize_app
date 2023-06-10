@@ -6,60 +6,64 @@ import 'dart:convert';
 
 import 'package:elize/app/data/models/activitie_response_model.dart';
 
-ActivitiePendingResponseModel activitiePendingResponseModelFromJson(String str) => ActivitiePendingResponseModel.fromJson(json.decode(str));
+ActivitiePendingResponseModel activitiePendingResponseModelFromJson(
+        String str) =>
+    ActivitiePendingResponseModel.fromJson(json.decode(str));
 
 // String activitiePendingResponseModelToJson(ActivitiePendingResponseModel data) => json.encode(data.toJson());
 
 class ActivitiePendingResponseModel {
-    ActivitiePendingResponseModel({
-        required this.ok,
-        required this.observacion,
-        required this.datos,
-        required this.verNotas,
-    });
+  ActivitiePendingResponseModel({
+    required this.ok,
+    this.exit,
+    required this.observacion,
+    required this.datos,
+    required this.verNotas,
+  });
 
-    bool ok;
-    dynamic observacion;
-    List<Activitie> datos;
-    bool verNotas;
+  bool ok;
+  bool? exit;
+  dynamic observacion;
+  List<Activitie>? datos;
+  bool verNotas;
 
-    factory ActivitiePendingResponseModel.fromJson(Map<String, dynamic> json) => ActivitiePendingResponseModel(
+  factory ActivitiePendingResponseModel.fromJson(Map<String, dynamic> json) =>
+      ActivitiePendingResponseModel(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
-        datos: List<Activitie>.from(json["datos"].map((x) => Activitie.fromJson(x))),
-        verNotas: json["ver_notas"],
-    );
+        datos: json["ok"] == true
+            ? List<Activitie>.from(
+                json["datos"].map((x) => Activitie.fromJson(x)))
+            : null,
+        verNotas: json["ver_notas"]??false,
+      );
 
-    // Map<String, dynamic> toJson() => {
-    //     "ok": ok,
-    //     "observacion": observacion,
-    //     "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-    //     "ver_notas": verNotas,
-    // };
 }
 
 class ActivitiesPending {
-    ActivitiesPending({
-        required this.idactividad,
-        required this.idclase,
-        required this.clase,
-        required this.color,
-        required this.nombre,
-        required this.alias,
-        required this.parametroCalificacion,
-        required this.idparcial,
-    });
+  ActivitiesPending({
+    required this.idactividad,
+    required this.idclase,
+    required this.clase,
+    required this.color,
+    required this.nombre,
+    required this.alias,
+    required this.parametroCalificacion,
+    required this.idparcial,
+  });
 
-    int idactividad;
-    int idclase;
-    String clase;
-    String color;
-    String nombre;
-    String alias;
-    String parametroCalificacion;
-    int idparcial;
+  int idactividad;
+  int idclase;
+  String clase;
+  String color;
+  String nombre;
+  String alias;
+  String parametroCalificacion;
+  int idparcial;
 
-    factory ActivitiesPending.fromJson(Map<String, dynamic> json) => ActivitiesPending(
+  factory ActivitiesPending.fromJson(Map<String, dynamic> json) =>
+      ActivitiesPending(
         idactividad: json["idactividad"],
         idclase: json["idclase"],
         clase: json["clase"],
@@ -68,9 +72,9 @@ class ActivitiesPending {
         alias: json["alias"],
         parametroCalificacion: json["parametro_calificacion"],
         idparcial: json["idparcial"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "idactividad": idactividad,
         "idclase": idclase,
         "clase": clase,
@@ -79,5 +83,5 @@ class ActivitiesPending {
         "alias": alias,
         "parametro_calificacion": parametroCalificacion,
         "idparcial": idparcial,
-    };
+      };
 }

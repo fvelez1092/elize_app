@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -63,7 +64,7 @@ class SplashController extends GetxController {
                   (element) => element.idpersonaEstudiante == idRepresentative);
               GlobalMemory.to.representativeSelected = index;
               try {
-                var modules = await fetchInitialData(
+                var response = await fetchInitialData(
                     idinstitucion: GlobalMemory.to.institution.idinstitucion,
                     idperiodo: representative.idperiodo,
                     idpersona: GlobalMemory.to.institution.idpersona,
@@ -73,10 +74,26 @@ class SplashController extends GetxController {
                     plataforma: "MÓVIL",
                     serie: GlobalMemory.to.userIdDevice!,
                     showLoading: false);
-                if (modules.recuperacion) {
-                  return Get.offAndToNamed(Routes.confirmPassword);
+
+                if (response.ok) {
+                  await GlobalMemory.to.saveModulesFromRepresentative(
+                      modules: response,
+                      id: representative.idpersonaEstudiante);
+                  if (response.recuperacion) {
+                    return Get.offAndToNamed(Routes.confirmPassword);
+                  }
+                  Get.offAllNamed(Routes.dashboard, arguments: response);
+                } else {
+                  if (response.exit == true &&
+                      GlobalMemory.to.isLogout == false) {
+                    logout(text: response.observacion);
+                  } else {
+                    showSnackBar(response.observacion,
+                        type: TypeSnackBar.warning);
+                  }
                 }
-                Get.offAndToNamed(Routes.dashboard, arguments: modules);
+
+                Get.offAndToNamed(Routes.dashboard, arguments: response);
               } catch (e) {
                 // print(e);
               }

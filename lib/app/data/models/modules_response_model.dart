@@ -13,6 +13,7 @@ String modulosResponseToJson(ModulesResponse data) =>
 class ModulesResponse {
   ModulesResponse({
     required this.ok,
+    required this.exit,
     required this.observacion,
     required this.cedula,
     required this.nombresUsuario,
@@ -32,6 +33,7 @@ class ModulesResponse {
   });
 
   bool ok;
+  bool? exit;
   String observacion;
   String cedula;
   String nombresUsuario;
@@ -52,6 +54,7 @@ class ModulesResponse {
   factory ModulesResponse.fromJson(Map<String, dynamic> json) =>
       ModulesResponse(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         cedula: json["cedula"],
         nombresUsuario: json["nombres_usuario"],
@@ -75,6 +78,7 @@ class ModulesResponse {
 
   Map<String, dynamic> toJson() => {
         "ok": ok,
+        "exit": exit,
         "observacion": observacion,
         "cedula": cedula,
         "nombres_usuario": nombresUsuario,

@@ -1,3 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/calendar_model_response.dart';
 import 'package:elize/app/data/providers/calendar_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -25,13 +27,14 @@ class CalendarController extends GetxController {
   Future<void> fetchEvents({bool isFirst = false}) async {
     try {
       if (!isFirst) {
-      final conecction = ConnectionSubscriptionController.to.status.value;
-      if (conecction == ConnecctionStatus.offline) {
-        showSnackBar( 'No Tienes Conexión a Internet',  type: TypeSnackBar.warning);
-        refreshController.refreshCompleted();
-        return;
+        final conecction = ConnectionSubscriptionController.to.status.value;
+        if (conecction == ConnecctionStatus.offline) {
+          showSnackBar('No Tienes Conexión a Internet',
+              type: TypeSnackBar.warning);
+          refreshController.refreshCompleted();
+          return;
+        }
       }
-    }
       isLoading.value = true;
       var response = await cp.getEvents(
           idPediodo: dashboardController.representativeSelected.idperiodo,
@@ -41,6 +44,12 @@ class CalendarController extends GetxController {
       if (response.ok == true) {
         events.value = response.datos;
         // events.value = [];
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
       // events = [];
     } catch (e) {
@@ -48,7 +57,7 @@ class CalendarController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar( dontEthernet, type: TypeSnackBar.warning);
+        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
       }
     }
     isLoading.value = false;

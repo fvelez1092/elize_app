@@ -89,16 +89,14 @@ class QualificationView extends GetView<QualificationController> {
               : controller.notes == null ||
                       controller.notes!.clases.detallado.cabecera.isEmpty
                   ? const Center(
-                      child:  DontDataWidget(
-                                   
-                                    svgDir: 'assets/svgs/check 1.svg',
-                                    textTitle: "Sin actividades pendientes",
-                                    textSubtitle:
-                                        "¡Genial!, no tienes actividades pendientes por hacer",
-                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                                  )
-                    )
+                      child: DontDataWidget(
+                      svgDir: 'assets/svgs/check 1.svg',
+                      textTitle: "Sin actividades pendientes",
+                      textSubtitle:
+                          "¡Genial!, no tienes actividades pendientes por hacer",
+                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                    ))
                   : Obx(
                       () => controller.modeSelected.value == "1"
                           ? TableStikyWidget(

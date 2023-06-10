@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -19,7 +20,7 @@ class SuggestionsMailboxController extends GetxController {
       maskType: EasyLoadingMaskType.black,
     );
     // await 2.delay();
-    var respuesta = await up.setSuggesst(
+    var response = await up.setSuggesst(
         idpersona: GlobalMemory.to.institution.idpersona,
         idPeriodo: dashboardController.representativeSelected.idperiodo,
         idpersonaEstudiante:
@@ -27,12 +28,16 @@ class SuggestionsMailboxController extends GetxController {
         idUsuario: GlobalMemory.to.institution.idusuario,
         token: dashboardController.modules.token,
         sugerencia: text);
-    if (respuesta.ok) {
+    if (response.ok) {
       Get.back();
       Get.back();
-      showSnackBar(
-        respuesta.observacion, type: TypeSnackBar.info
-      );
+      showSnackBar(response.observacion, type: TypeSnackBar.info);
+    } else {
+      if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        logout(text: response.observacion);
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
     }
     await EasyLoading.dismiss();
   }

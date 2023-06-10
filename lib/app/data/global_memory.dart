@@ -17,6 +17,7 @@ class GlobalMemory {
 
   late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
+  bool isLogout = false;
 
   String? userIdDevice;
 
@@ -49,8 +50,11 @@ class GlobalMemory {
   // }
 
   Future<void> logout() async {
+    
     await box.erase();
-    Get.offAllNamed(Routes.login);
+    await Get.offAllNamed(Routes.login);
+    GlobalMemory.to.isLogout = false;
+
   }
 
   

@@ -4,110 +4,109 @@
 
 import 'dart:convert';
 
-ClassRoomResponse classRoomResponseFromJson(String str) => ClassRoomResponse.fromJson(json.decode(str));
-
-String classRoomResponseToJson(ClassRoomResponse data) => json.encode(data.toJson());
+ClassRoomResponse classRoomResponseFromJson(String str) =>
+    ClassRoomResponse.fromJson(json.decode(str));
 
 class ClassRoomResponse {
-    ClassRoomResponse({
-        required this.ok,
-        required this.observacion,
-        required this.datos,
-        required this.verNotas,
-    });
+  ClassRoomResponse({
+    required this.ok,
+    this.exit,
+    required this.observacion,
+    required this.datos,
+    required this.verNotas,
+  });
 
-    bool ok;
-    dynamic observacion;
-    List<ClassRoom> datos;
-    bool verNotas;
+  bool ok;
+  bool? exit;
+  dynamic observacion;
+  List<ClassRoom>? datos;
+  bool verNotas;
 
-    factory ClassRoomResponse.fromJson(Map<String, dynamic> json) => ClassRoomResponse(
+  factory ClassRoomResponse.fromJson(Map<String, dynamic> json) =>
+      ClassRoomResponse(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
-        datos: List<ClassRoom>.from(json["datos"].map((x) => ClassRoom.fromJson(x))),
-        verNotas: json["ver_notas"],
-    );
-
-    Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-        "ver_notas": verNotas,
-    };
+        datos: json["datos"] == null
+            ? null
+            : List<ClassRoom>.from(
+                json["datos"].map((x) => ClassRoom.fromJson(x))),
+        verNotas: json["ver_notas"]??false,
+      );
 }
 
 class ClassRoom {
-    ClassRoom({
-        required this.id,
-        required this.idasignatura,
-        required this.asignatura,
-        required this.aliasAsignatura,
-        required this.idareaasignatura,
-        required this.iddocentePersona,
-        required this.iddocente,
-        required this.docente,
-        required this.idcursoparalelo,
-        required this.idcurso,
-        required this.curso,
-        required this.ordenCurso,
-        required this.idparalelo,
-        required this.paralelo,
-        required this.idpersonaInspector,
-        required this.idpersonaTutor,
-        required this.seccion,
-        required this.especialidad,
-        required this.idsubNivelEstudio,
-        required this.subNivelEstudio,
-        required this.estado,
-        required this.periodo,
-        required this.creado,
-        required this.modificado,
-        required this.descripcionClase,
-        required this.fotoClase,
-        required this.modo,
-        // required this.orden,
-        required this.carga,
-        required this.areaasignatura,
-        required this.actividades,
-        required this.actividadesPendientes,
-        required this.correcionesPendientes,
-    });
+  ClassRoom({
+    required this.id,
+    required this.idasignatura,
+    required this.asignatura,
+    required this.aliasAsignatura,
+    required this.idareaasignatura,
+    required this.iddocentePersona,
+    required this.iddocente,
+    required this.docente,
+    required this.idcursoparalelo,
+    required this.idcurso,
+    required this.curso,
+    required this.ordenCurso,
+    required this.idparalelo,
+    required this.paralelo,
+    required this.idpersonaInspector,
+    required this.idpersonaTutor,
+    required this.seccion,
+    required this.especialidad,
+    required this.idsubNivelEstudio,
+    required this.subNivelEstudio,
+    required this.estado,
+    required this.periodo,
+    required this.creado,
+    required this.modificado,
+    required this.descripcionClase,
+    required this.fotoClase,
+    required this.modo,
+    // required this.orden,
+    required this.carga,
+    required this.areaasignatura,
+    required this.actividades,
+    required this.actividadesPendientes,
+    required this.correcionesPendientes,
+  });
 
-    int id;
-    int idasignatura;
-    String asignatura;
-    String aliasAsignatura;
-    int idareaasignatura;
-    int iddocentePersona;
-    int iddocente;
-    String docente;
-    int idcursoparalelo;
-    int idcurso;
-    String curso;
-    String ordenCurso;
-    int idparalelo;
-    String paralelo;
-    int idpersonaInspector;
-    int idpersonaTutor;
-    String seccion;
-    String especialidad;
-    int idsubNivelEstudio;
-    String subNivelEstudio;
-    bool estado;
-    int periodo;
-    String creado;
-    String? modificado;
-    dynamic descripcionClase;
-    dynamic fotoClase;
-    int modo;
-    // int orden;
-    String carga;
-    String areaasignatura;
-    int actividades;
-    int actividadesPendientes;
-    int correcionesPendientes;
+  int id;
+  int idasignatura;
+  String asignatura;
+  String aliasAsignatura;
+  int idareaasignatura;
+  int iddocentePersona;
+  int iddocente;
+  String docente;
+  int idcursoparalelo;
+  int idcurso;
+  String curso;
+  String ordenCurso;
+  int idparalelo;
+  String paralelo;
+  int idpersonaInspector;
+  int idpersonaTutor;
+  String seccion;
+  String especialidad;
+  int idsubNivelEstudio;
+  String subNivelEstudio;
+  bool estado;
+  int periodo;
+  String creado;
+  String? modificado;
+  dynamic descripcionClase;
+  dynamic fotoClase;
+  int modo;
+  // int orden;
+  String carga;
+  String areaasignatura;
+  int actividades;
+  int actividadesPendientes;
+  int correcionesPendientes;
 
-    factory ClassRoom.fromJson(Map<String, dynamic> json) => ClassRoom(
+  factory ClassRoom.fromJson(Map<String, dynamic> json) => ClassRoom(
         id: json["id"],
         idasignatura: json["idasignatura"],
         asignatura: json["asignatura"],
@@ -141,9 +140,9 @@ class ClassRoom {
         actividades: json["actividades"],
         actividadesPendientes: json["actividades_pendientes"],
         correcionesPendientes: json["correciones_pendientes"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "id": id,
         "idasignatura": idasignatura,
         "asignatura": asignatura,
@@ -177,5 +176,5 @@ class ClassRoom {
         "actividades": actividades,
         "actividades_pendientes": actividadesPendientes,
         "correciones_pendientes": correcionesPendientes,
-    };
+      };
 }

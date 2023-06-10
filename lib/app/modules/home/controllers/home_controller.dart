@@ -1,6 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
+import 'package:elize/app/data/models/total_home_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/total_home_provider.dart';
@@ -63,7 +65,11 @@ class HomeController extends GetxController {
         totalDeuda.value = response.datos![0].dedua.toString();
         totalTareas.value = response.datos![0].total;
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -87,7 +93,11 @@ class HomeController extends GetxController {
         dontReadComunications.sort(
             (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
       // limit 5
     } catch (e) {
@@ -110,19 +120,13 @@ class HomeController extends GetxController {
           idMatricula: dashboardController.representativeSelected.idmatricula,
           token: dashboardController.modules.token);
       if (response.ok == true) {
-        // if more than 5 activities, show only 5
-        // if (response.datos!.length > 5) {
-        //   pendingActivity.assignAll(response.datos.sublist(0, 5));
-        //   more5 = true;
-        // } else {
-        // pendingActivity.assignAll(response.datos);
-        // }
-        pendingActivity.value = response.datos;
-        // pendingActivity.value = [];
+        pendingActivity.value = response.datos!;
       } else {
-        // logout
-        // GlobalMemory.to.logout();
-        showSnackBar(response.observacion, type: TypeSnackBar.error);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -135,20 +139,6 @@ class HomeController extends GetxController {
   }
 
   void addComunication(Comunication comunication) {
-    // recorrer comunicaciones para meterla antes de que la fecha sea mayor
-    // bool bandera = false;
-    // for (var i = 0; i < dontReadComunications.length; i++) {
-    //   if (comunication.fechaComunicacion!
-    //       .isBefore(dontReadComunications[i].fechaComunicacion!)) {
-    //     dontReadComunications.insert(i, comunication);
-    //     bandera = true;
-    //     return;
-    //   }
-    // }
-    // if (!bandera) {
-    //   dontReadComunications.add(comunication);
-    // }
-    // only push home becose is rigth now
     dontReadComunications.insert(0, comunication);
   }
 }

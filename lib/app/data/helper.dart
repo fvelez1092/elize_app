@@ -1,6 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -19,8 +21,7 @@ const String classRoomResumeUrl = '/aula/resumen-clase';
 const String taskUrl = '/aula/mostrar-tareas';
 const String activitieUrl = '/aula/mostrar-actividades';
 const String refreshActivitieUrl = '/aula/actualizar-actividad';
-const String activitiePendingUrl =
-    '/aula/mostrar-actividades-pendientes';
+const String activitiePendingUrl = '/aula/mostrar-actividades-pendientes';
 const String resourseUrl = '/aula/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
@@ -37,6 +38,26 @@ String valorParseado(double number) {
     return intPart.toString();
   }
   return number.toStringAsFixed(2);
+}
+
+Future<void> logout({String? text}) async {
+  GlobalMemory.to.isLogout = true;
+  await EasyLoading.show(
+    dismissOnTap: false,
+    status: 'Cerrando sesión ...',
+    maskType: EasyLoadingMaskType.black,
+  );
+  await Get.find<UserProvider>().logout(
+      idpersona: GlobalMemory.to.institution.idpersona,
+      token: dashboardController.modules.token,
+      idinstitucion: GlobalMemory.to.institution.idinstitucion,
+      serie: GlobalMemory.to.userIdDevice!);
+  await EasyLoading.dismiss();
+  await GlobalMemory.to.logout();
+  if (text != null) {
+    showSnackBar(text, type: TypeSnackBar.warning);
+  }
+  
 }
 
 Future<ModulesResponse> fetchInitialData({
@@ -73,31 +94,29 @@ Future<ModulesResponse> fetchInitialData({
   if (showLoading) {
     await EasyLoading.dismiss();
   }
+
   
-  GlobalMemory.to.saveModulesFromRepresentative(
-      modules: respuesta, id: idpersonaEstudiante);
   return respuesta;
   // update();
 }
 
 Future<void> downloadFile(String urlDown, String name) async {
-    // final status = await Permission.storage.request();
-    // loading
-    showSnackBar("Descargando archivo", type: TypeSnackBar.info);
+  // final status = await Permission.storage.request();
+  // loading
+  showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
-    // if (status.isGranted) {
-    final externalDir = await getExternalStorageDirectory();
-    await FlutterDownloader.enqueue(
-      url: '$filesUrl/$urlDown',
-      savedDir: externalDir!.path,
-      fileName: name,
-      showNotification: true,
-      openFileFromNotification: true,
-      timeout: 4000,
-      allowCellular: true,
-    );
-  }
-
+  // if (status.isGranted) {
+  final externalDir = await getExternalStorageDirectory();
+  await FlutterDownloader.enqueue(
+    url: '$filesUrl/$urlDown',
+    savedDir: externalDir!.path,
+    fileName: name,
+    showNotification: true,
+    openFileFromNotification: true,
+    timeout: 4000,
+    allowCellular: true,
+  );
+}
 
 enum MyTime {
   months,

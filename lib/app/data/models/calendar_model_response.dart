@@ -7,18 +7,17 @@ import 'dart:convert';
 CalendarResponseModel calendarResponseModelFromJson(String str) =>
     CalendarResponseModel.fromJson(json.decode(str));
 
-String calendarResponseModelToJson(CalendarResponseModel data) =>
-    json.encode(data.toJson());
-
 class CalendarResponseModel {
   CalendarResponseModel({
     required this.ok,
+    this.exit,
     this.observacion,
     required this.datos,
     required this.verNotas,
   });
 
   bool ok;
+  bool? exit;
   dynamic observacion;
   List<Event> datos;
   bool verNotas;
@@ -26,17 +25,13 @@ class CalendarResponseModel {
   factory CalendarResponseModel.fromJson(Map<String, dynamic> json) =>
       CalendarResponseModel(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
-        datos:json["ok"]? List<Event>.from(json["datos"].map((x) => Event.fromJson(x))) : [],
-        verNotas: json["ok"]? json["ver_notas"] : false,
+        datos: json["ok"]
+            ? List<Event>.from(json["datos"].map((x) => Event.fromJson(x)))
+            : [],
+        verNotas: json["ok"] ? json["ver_notas"] : false,
       );
-
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-        "ver_notas": verNotas,
-      };
 }
 
 class Event {
@@ -67,14 +62,4 @@ class Event {
         fechaFin: DateTime.parse(json["fecha_fin"]),
         creado: json["creado"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "nombre": nombre,
-        "descripcion": descripcion,
-        "color": color,
-        "fecha_inicio": fechaInicio.toIso8601String(),
-        "fecha_fin": fechaFin.toIso8601String(),
-        "creado": creado,
-      };
 }

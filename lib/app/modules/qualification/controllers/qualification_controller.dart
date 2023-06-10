@@ -1,3 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/note_response_model.dart';
 import 'package:elize/app/data/models/partial_response_model.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
@@ -14,12 +16,6 @@ class QualificationController extends GetxController {
   final isLoadingN = true.obs;
   final refreshController = RefreshController(initialRefresh: false);
 
-  List<List<String>> tableData = [
-    ['1', '4', '7'],
-    ['2', '5', '8'],
-    ['20', '5', '8'],
-    ['3', '6', '9'],
-  ];
   final partials = <Partial>[].obs;
   late List<Map<String, String>> modes;
   final modeSelected = "1".obs;
@@ -67,7 +63,7 @@ class QualificationController extends GetxController {
       partials.value = [];
       if (response.ok) {
         int i = -1;
-        response.datos.sectiones.forEach((key, value) {
+        response.datos!.sectiones.forEach((key, value) {
           // print(key);
           // print(value);
           partials.add(Partial(
@@ -103,10 +99,13 @@ class QualificationController extends GetxController {
           await fetchNotes();
         }
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
-
-        isLoading.value = false;
-        return refreshController.loadNoData();
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          isLoading.value = false;
+          return refreshController.loadNoData();
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -160,9 +159,7 @@ class QualificationController extends GetxController {
       // sort by date desc
       if (response.ok) {
         notes = response.datos;
-      }
-      
-      else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {

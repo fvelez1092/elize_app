@@ -13,12 +13,14 @@ ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
 class ComunicationResponse {
   ComunicationResponse({
     required this.ok,
+    required this.exit,
     required this.observacion,
     required this.datos,
     required this.verNotas,
   });
 
   bool ok;
+  bool? exit;
   dynamic observacion;
   List<Comunication>? datos;
   bool verNotas;
@@ -26,6 +28,7 @@ class ComunicationResponse {
   factory ComunicationResponse.fromJson(Map<String, dynamic> json) =>
       ComunicationResponse(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         datos: json["datos"] == null
             ? []

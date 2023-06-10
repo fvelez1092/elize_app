@@ -20,7 +20,7 @@ class RepresentativesController extends GetxController {
         return;
       }
       GlobalMemory.to.representativeSelected = index;
-      var modules = await fetchInitialData(
+      var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.representatives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
@@ -31,14 +31,21 @@ class RepresentativesController extends GetxController {
         plataforma: "MÓVIL",
         serie: GlobalMemory.to.userIdDevice!,
       );
-      if (modules.recuperacion) {
-        return Get.offAndToNamed(Routes.confirmPassword);
+      if (response.ok) {
+        await GlobalMemory.to.saveModulesFromRepresentative(
+            modules: response,
+            id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
+        if (response.recuperacion) {
+          return Get.offAndToNamed(Routes.confirmPassword);
+        }
+        Get.offAllNamed(Routes.dashboard, arguments: response);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
-      // var representatives = modules.representados; no tiene
-      // update the list of representatives
-      // GlobalMemory.to.accessType.representatives = representatives;
-
-      Get.offAllNamed(Routes.dashboard, arguments: modules);
     } on Exception catch (e) {
       if (kDebugMode) {
         print(e);

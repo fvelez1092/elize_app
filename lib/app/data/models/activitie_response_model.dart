@@ -1,23 +1,15 @@
-// To parse this JSON data, do
-//
-//     final typePayResponseModel = typePayResponseModelFromJson(jsonString);
-
 import 'dart:convert';
-
-ActivitieResponse typePayResponseModelFromJson(String str) =>
-    ActivitieResponse.fromJson(json.decode(str));
-
-// String typePayResponseModelToJson(ActivitieResponse data) =>
-//     json.encode(data.toJson());
 
 class ActivitieResponse {
   bool ok;
+  bool? exit;
   dynamic observacion;
   List<Activitie>? datos;
   bool verNotas;
 
   ActivitieResponse({
     required this.ok,
+    this.exit,
     this.observacion,
     required this.datos,
     required this.verNotas,
@@ -26,23 +18,14 @@ class ActivitieResponse {
   factory ActivitieResponse.fromJson(Map<String, dynamic> json) =>
       ActivitieResponse(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
-        datos:
-        
-        json["datos"] == null
+        datos: json["datos"] == null
             ? null
-            :
-         List<Activitie>.from(
-            json["datos"].map((x) => Activitie.fromJson(x))),
-        verNotas: json["ver_notas"],
+            : List<Activitie>.from(
+                json["datos"].map((x) => Activitie.fromJson(x))),
+        verNotas: json["ver_notas"]??false,
       );
-
-  // Map<String, dynamic> toJson() => {
-  //       "ok": ok,
-  //       "observacion": observacion,
-  //       "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-  //       "ver_notas": verNotas,
-  //     };
 }
 
 class Activitie {
@@ -67,13 +50,6 @@ class Activitie {
             DetalleCalificacion.fromJson(json["detalleCalificacion"]),
         detalleEntrega: DetalleEntrega.fromJson(json["detalleEntrega"]),
       );
-
-  // Map<String, dynamic> toJson() => {
-  //       "detalleMesaTrabajo": detalleMesaTrabajo.toJson(),
-  //       "detalleActividad": detalleActividad.toJson(),
-  //       "detalleCalificacion": detalleCalificacion.toJson(),
-  //       "detalleEntrega": detalleEntrega.toJson(),
-  //     };
 }
 
 class DetalleActividad {
@@ -135,25 +111,6 @@ class DetalleActividad {
             : jsonDecode(json["instrucciones_archivo"]),
         observacion: json["observacion"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "idactividad": idactividad,
-        "nombre": nombre,
-        "idclase": idclase,
-        "clase": clase,
-        "docente": docente,
-        "curso_paralelo": cursoParalelo,
-        "parametro_calificacion": parametroCalificacion,
-        "color": color,
-        "alias": alias,
-        "idparcial": idparcial,
-        "parcial": parcial,
-        "comentarios": comentarios,
-        "archivos": archivos,
-        "instrucciones": instrucciones,
-        "instrucciones_archivo": instruccionesArchivo,
-        "observacion": observacion,
-      };
 }
 
 class DetalleCalificacion {
@@ -179,14 +136,6 @@ class DetalleCalificacion {
         calificacion: json["calificacion"],
         modoCalificacion: json["modo_calificacion"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "calificable": calificable,
-        "calificado": calificado,
-        "mostrar_calificacion": mostrarCalificacion,
-        "calificacion": calificacion,
-        "modo_calificacion": modoCalificacion,
-      };
 }
 
 class DetalleEntrega {
@@ -216,21 +165,12 @@ class DetalleEntrega {
         fechaEntrega: DateTime.parse(json["fecha_entrega"]),
         fechaSubir: json["fecha_subir"],
         fechaActual: DateTime.parse(json["fecha_actual"]),
-        fechaDeberExtendido: json["fecha_deber_extendido"]!=null? DateTime.parse(json["fecha_deber_extendido"]): null,
+        fechaDeberExtendido: json["fecha_deber_extendido"] != null
+            ? DateTime.parse(json["fecha_deber_extendido"])
+            : null,
         habilitarDeber: json["habilitar_deber"],
         habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "entregado": entregado,
-        "calificar": calificar,
-        "fecha_entrega": fechaEntrega.toIso8601String(),
-        "fecha_subir": fechaSubir,
-        "fecha_actual": fechaActual.toIso8601String(),
-        "fecha_deber_extendido": fechaDeberExtendido,
-        "habilitar_deber": habilitarDeber,
-        "habilitar_plazo_extendido": habilitarPlazoExtendido,
-      };
 }
 
 class DetalleMesaTrabajo {
@@ -267,8 +207,8 @@ class DetalleMesaTrabajo {
         fechaDeberCalificado: json["fecha_deber_calificado"],
         fechaDeberModificado: json["fecha_deber_modificado"],
         fechaComentarioSubida: json["fecha_comentario_subida"],
-        fechaComentarioSubidaModificacion:
-            List<String>.from(json["fecha_comentario_subida_modificacion"].map((x) => x)),
+        fechaComentarioSubidaModificacion: List<String>.from(
+            json["fecha_comentario_subida_modificacion"].map((x) => x)),
         fechaArchivoSubida: json["fecha_archivo_subida"],
         fechaArchivoSubidaModificacion: List<String>.from(
             json["fecha_archivo_subida_modificacion"].map((x) => x)),
@@ -278,7 +218,8 @@ class DetalleMesaTrabajo {
         fechaArchivoCorreccion: json["fecha_archivo_correccion"],
         comentario: json["comentario"],
         archivo: json["archivo"] != null && json["archivo"].isNotEmpty
-            ? List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x)))
+            ? List<MyFiles>.from(
+                json["archivo"].map((x) => MyFiles.fromJson(x)))
             : [],
       );
 }
@@ -312,12 +253,4 @@ class MyFiles {
         comentario: json["comentario"],
         size: json["size"] ?? json["tamano"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "nombre": nombre,
-        "nuevo_nombre": nuevoNombre,
-        "path": path,
-        "eliminado": eliminado,
-        "size": size,
-      };
 }

@@ -83,7 +83,7 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
     );
   }
 
-  Column versionMain(VersionResponseModel e) {
+  Column versionMain(Version e) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

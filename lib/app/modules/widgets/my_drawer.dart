@@ -68,11 +68,10 @@ class MyDrawer extends StatelessWidget {
               height: 1,
               thickness: 1,
             ),
-            
 
             const SizedBox(height: 8),
             // const SizedBox(height: 8),
-            
+
             // const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.symmetric(
@@ -168,7 +167,12 @@ class MyDrawer extends StatelessWidget {
                     ? ColorsApp.background
                     : Colors.transparent,
               ),
-              padding:  EdgeInsets.symmetric(horizontal: 12, vertical: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ?7 : 6),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical:
+                      dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                          ? 7
+                          : 6),
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
                 isSelected:
@@ -232,18 +236,7 @@ class MyDrawer extends StatelessWidget {
         const Divider(),
         GestureDetector(
             onTap: () async {
-              await EasyLoading.show(
-                dismissOnTap: false,
-                status: 'Cerrando sesión ...',
-                maskType: EasyLoadingMaskType.black,
-              );
-              await Get.find<UserProvider>().logout(
-                  idpersona: GlobalMemory.to.institution.idpersona,
-                  token: dashboardController.modules.token,
-                  idinstitucion: GlobalMemory.to.institution.idinstitucion,
-                  serie: GlobalMemory.to.userIdDevice!);
-              await EasyLoading.dismiss();
-              GlobalMemory.to.logout();
+              logout();
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 3),
@@ -264,8 +257,7 @@ class MyDrawer extends StatelessWidget {
       ];
 
   Container reprentante(String name) => Container(
-        padding: const EdgeInsets.symmetric(
-            vertical: 6, horizontal: 10),
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
         // margin: const EdgeInsets.symmetric(vertical: 3),
         decoration: BoxDecoration(
           color: ColorsApp.background,

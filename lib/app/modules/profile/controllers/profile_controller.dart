@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/perfil_response_model.dart';
 import 'package:elize/app/data/providers/perfil_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -62,7 +63,11 @@ class ProfileController extends GetxController {
 
       // showBottomPerfil(Get.context!, profile);
     } else {
-      showSnackBar(response.observacion, type: TypeSnackBar.error);
+      if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        logout(text: response.observacion);
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
     }
     isloading.value = false;
   }
@@ -103,7 +108,8 @@ class ProfileController extends GetxController {
       Get.back();
       Get.back();
 
-      dashboardController.modules.nombresUsuario = '${profileToSend.apellidoPaterno} ${profileToSend.apellidoMaterno} ${profileToSend.nombres}';
+      dashboardController.modules.nombresUsuario =
+          '${profileToSend.apellidoPaterno} ${profileToSend.apellidoMaterno} ${profileToSend.nombres}';
       showSnackBar(response.observacion, type: TypeSnackBar.info);
 
       // showBottomPerfil(Get.context!, profile);

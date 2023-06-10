@@ -1,18 +1,8 @@
-// To parse this JSON data, do
-//
-//     final resourseResponse = resourseResponseFromJson(jsonString);
-
-import 'dart:convert';
-
-ResourseResponse resourseResponseFromJson(String str) =>
-    ResourseResponse.fromJson(json.decode(str));
-
-// String resourseResponseToJson(ResourseResponse data) =>
-//     json.encode(data.toJson());
 
 class ResourseResponse {
   ResourseResponse({
     required this.ok,
+    this.exit,
     required this.observacion,
     required this.datos,
     required this.clase,
@@ -20,6 +10,7 @@ class ResourseResponse {
   });
 
   bool ok;
+  bool? exit;
   dynamic observacion;
   List<Resource>? datos;
   String? clase;
@@ -28,20 +19,13 @@ class ResourseResponse {
   factory ResourseResponse.fromJson(Map<String, dynamic> json) =>
       ResourseResponse(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         datos:json["datos"]!=null?
             List<Resource>.from(json["datos"].map((x) => Resource.fromJson(x))):null,
         clase: json["clase"],
         verNotas: json["ver_notas"],
       );
-
-  // Map<String, dynamic> toJson() => {
-  //       "ok": ok,
-  //       "observacion": observacion,
-  //       "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-  //       "clase": clase,
-  //       "ver_notas": verNotas,
-  //     };
 }
 
 class Resource {
@@ -88,19 +72,4 @@ class Resource {
         cursoParalelo: json["curso_paralelo"],
         creado: json["creado"],
       );
-
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "nombre": nombre,
-        "idclase": idclase,
-        "clase": clase,
-        "parcial": parcial,
-        "alias_parcial": aliasParcial,
-        "modalidad_detalle": modalidadDetalle,
-        "detalles": detalles,
-        "archivos": archivos,
-        "docente": docente,
-        "curso_paralelo": cursoParalelo,
-        "creado": creado,
-      };
 }

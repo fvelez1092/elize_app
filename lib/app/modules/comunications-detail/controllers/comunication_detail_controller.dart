@@ -2,6 +2,7 @@ import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -64,14 +65,17 @@ class ComunicationDetailController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id);
-      if (detail.ok == false) {
-        showSnackBar(detail.observacion, type: TypeSnackBar.warning);
-        return;
+      if (detail.ok) {
+        comunication.emisor = detail.datos![0].emisor;
+        comunication.detalle = detail.datos![0].detalle;
+        files = detail.datos![0].archivos;
+      } else {
+        if (detail.exit == false && GlobalMemory.to.isLogout == false) {
+          logout(text: detail.observacion);
+        } else {
+          showSnackBar(detail.observacion, type: TypeSnackBar.warning);
+        }
       }
-
-      comunication.emisor = detail.datos![0].emisor;
-      comunication.detalle = detail.datos![0].detalle;
-      files = detail.datos![0].archivos;
     } catch (e) {
       if (kDebugMode) {
         print(e);

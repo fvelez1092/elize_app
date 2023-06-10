@@ -10,8 +10,8 @@ class VersionProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map["ok"]) {
-      var a = json.encode(map);
-      return versionResponseModelFromJson(a);
+      // var a = json.encode(map);
+      return VerionResponseModel.fromJson(map);
       // }
 
       // return User.fromJson(map);
@@ -20,7 +20,7 @@ class VersionProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<List<VersionResponseModel>> getVersions({
+  Future<VerionResponseModel> getVersions({
     required int idpersonaEstudiante,
     required String token,
   }) async {

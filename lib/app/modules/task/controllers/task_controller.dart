@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/task_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -43,9 +45,7 @@ class TaskController extends GetxController {
     scrollController.addListener(() async {
       if (scrollController.position.pixels ==
           scrollController.position.maxScrollExtent) {
-        if (isLoading.value
-            || noMoreData 
-            ) {
+        if (isLoading.value || noMoreData) {
           return;
         }
         await fetchActiveTask();
@@ -54,9 +54,7 @@ class TaskController extends GetxController {
     scrollController2.addListener(() async {
       if (scrollController2.position.pixels ==
           scrollController2.position.maxScrollExtent) {
-        if (isLoading2.value
-            || noMoreData2
-            ) {
+        if (isLoading2.value || noMoreData2) {
           return;
         }
         await fetchFinishTask();
@@ -74,7 +72,6 @@ class TaskController extends GetxController {
     // fetchResourses(isFirst: true);
   }
 
-
   @override
   void onClose() {
     // scrollController.dispose();
@@ -82,7 +79,6 @@ class TaskController extends GetxController {
     super.onClose();
   }
 
-  
   Future<void> fetchActiveTask({
     bool isFirst = false,
     bool search = false,
@@ -121,14 +117,16 @@ class TaskController extends GetxController {
           listActivitiesActives.addAll(response.datos!);
         } else {
           // if (search) {
-            listActivitiesActives.clear();
+          listActivitiesActives.clear();
           // }
           noMoreData = true;
         }
-
-      }
-      else{
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -183,15 +181,18 @@ class TaskController extends GetxController {
           listActivitiesFinish.addAll(response.datos!);
         } else {
           // if (search) {
-            listActivitiesFinish.clear();
+          listActivitiesFinish.clear();
           // }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
-      }
-      else{
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -209,8 +210,7 @@ class TaskController extends GetxController {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-        fetchActiveTask(isFirst: true, search: true);
-     
+      fetchActiveTask(isFirst: true, search: true);
     });
   }
 
@@ -227,7 +227,7 @@ class TaskController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-      fetchActiveTask(isFirst: true);
+    fetchActiveTask(isFirst: true);
   }
 
   void clearSearch2() {

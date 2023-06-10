@@ -5,6 +5,7 @@ import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/task/controllers/task_controller.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -79,7 +80,7 @@ class DashboardController extends GetxController {
         var index = GlobalMemory.to.representatives.indexWhere(
             (element) => element.idpersonaEstudiante == idRepresentative);
         GlobalMemory.to.representativeSelected = index;
-        var modules = await fetchInitialData(
+        var response = await fetchInitialData(
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
           idperiodo: representative.idperiodo,
           idpersona: GlobalMemory.to.institution.idpersona,
@@ -89,7 +90,23 @@ class DashboardController extends GetxController {
           plataforma: "MÓVIL",
           serie: GlobalMemory.to.userIdDevice!,
         );
-        return Get.offAllNamed(Routes.dashboard, arguments: modules);
+
+        if (response.ok) {
+          await GlobalMemory.to.saveModulesFromRepresentative(
+              modules: response, id: representative.idpersonaEstudiante);
+          if (response.recuperacion) {
+            return Get.offAndToNamed(Routes.confirmPassword);
+          }
+          return Get.offAllNamed(Routes.dashboard, arguments: response);
+        } else {
+          if (response.exit == true && GlobalMemory.to.isLogout == false) {
+            logout(text: response.observacion);
+          } else {
+            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          }
+        }
+
+        // return Get.offAllNamed(Routes.dashboard, arguments: response);
       }
       Get.find<ComunicationsController>().onTapComunication(c);
 
@@ -106,7 +123,7 @@ class DashboardController extends GetxController {
     // GlobalMemory.to.representativeSelected = index;
     try {
       GlobalMemory.to.representativeSelected = index;
-      var modules = await fetchInitialData(
+      var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: representativesActives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
@@ -122,14 +139,25 @@ class DashboardController extends GetxController {
 
       // Get.find<TaskController>().scrollController.dispose();
       // Get.find<TaskController>().scrollController2.dispose();
-      
-      // Get.offAllNamed(Routes.dashboard, arguments: modules, 
+
+      // Get.offAllNamed(Routes.dashboard, arguments: modules,
       // // bindingCallback
-      
-      
+
       // );
       // volver a cargar dashboard con nuevos modulos
-      Get.offAllNamed(Routes.dashboard, arguments: modules);
+
+      if (response.ok) {
+        await GlobalMemory.to.saveModulesFromRepresentative(
+            modules: response,
+            id: representativesActives[index].idpersonaEstudiante);
+        Get.offAllNamed(Routes.dashboard, arguments: response);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
     } on Exception catch (e) {
       if (kDebugMode) {
         print(e);

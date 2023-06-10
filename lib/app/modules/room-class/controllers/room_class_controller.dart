@@ -1,3 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/providers/class_room_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -41,10 +43,14 @@ class RoomClassController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        list.value = response.datos;
+        list.value = response.datos!;
       }
       else{
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {

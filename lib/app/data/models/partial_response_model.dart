@@ -13,22 +13,25 @@ PartialResponseModel partialResponseModelFromJson(String str) =>
 class PartialResponseModel {
   PartialResponseModel({
     required this.ok,
+    this.exit,
     required this.observacion,
     required this.datos,
     required this.verNotas,
   });
 
   bool ok;
+  bool? exit;
   dynamic observacion;
-  Partials datos;
+  Partials? datos;
   bool verNotas;
 
   factory PartialResponseModel.fromJson(Map<String, dynamic> json) =>
       PartialResponseModel(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
-        datos: Partials.fromJson(json["datos"]),
-        verNotas: json["ver_notas"],
+        datos: json["datos"] == null ? null : Partials.fromJson(json["datos"]),
+        verNotas: json["ver_notas"]??false,
       );
 
   // Map<String, dynamic> toJson() => {
@@ -53,7 +56,6 @@ class Partials {
 
   Map<String, List<Partial>> sectiones;
 
- 
   factory Partials.fromJson(Map<String, dynamic> json) {
     Map<String, List<Partial>> sectiones = {};
     json.forEach((key, value) {

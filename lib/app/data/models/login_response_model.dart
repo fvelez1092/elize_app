@@ -9,35 +9,28 @@ import 'package:elize/app/data/models/modules_response_model.dart';
 LoginResponse loginResponseFromJson(String str) =>
     LoginResponse.fromJson(json.decode(str));
 
-String loginResponseToJson(LoginResponse data) => json.encode(data.toJson());
-
 class LoginResponse {
   LoginResponse({
     required this.ok,
+    this.exit,
     required this.observacion,
     required this.instituciones,
   });
 
   bool ok;
+  bool? exit;
   String observacion;
   List<Institution>? instituciones;
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         instituciones: json["instituciones"] == null
             ? null
             : List<Institution>.from(
                 json["instituciones"].map((x) => Institution.fromJson(x))),
       );
-
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "instituciones": instituciones == null
-            ? null
-            : List<dynamic>.from(instituciones!.map((x) => x.toJson())),
-      };
 
   List institutionsToJson() =>
       List<dynamic>.from(instituciones!.map((x) => x.toJson()));
@@ -49,7 +42,6 @@ class LoginResponse {
 // institutions to json
 List institutionsToJson(List<Institution> data) =>
     List<dynamic>.from(data.map((x) => x.toJson()));
-
 
 class Institution {
   Institution({

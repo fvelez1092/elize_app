@@ -6,16 +6,17 @@ import 'dart:convert';
 
 PerfilResponseModel perfilResponseModelFromJson(String str) => PerfilResponseModel.fromJson(json.decode(str));
 
-String perfilResponseModelToJson(PerfilResponseModel data) => json.encode(data.toJson());
 
 class PerfilResponseModel {
     bool ok;
+    bool? exit;
     dynamic observacion;
     List<Perfil>? datos;
     bool? verNotas;
 
     PerfilResponseModel({
         required this.ok,
+        this.exit,
         this.observacion,
         required this.datos,
         required this.verNotas,
@@ -23,17 +24,12 @@ class PerfilResponseModel {
 
     factory PerfilResponseModel.fromJson(Map<String, dynamic> json) => PerfilResponseModel(
         ok: json["ok"],
+        exit: json["exit"],
         observacion: json["observacion"],
         datos: json["datos"] == null ? null :List<Perfil>.from(json["datos"].map((x) => Perfil.fromJson(x))),
         verNotas: json["ver_notas"],
     );
 
-    Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": datos == null ? null : List<dynamic>.from(datos!.map((x) => x.toJson())),
-        "ver_notas": verNotas,
-    };
 }
 
 class Perfil {
