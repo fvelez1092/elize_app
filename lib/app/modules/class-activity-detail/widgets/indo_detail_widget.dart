@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/class-activity-detail/controllers/class_activity_detail_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -17,81 +18,99 @@ class InfoDetailWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BodyWidget(children: [
       SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
-      ContainerSectionWidget(children: [
-        Text(
-          controller.activitie.detalleActividad.clase,
-          style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-              fontWeight: FontWeight.w800,
-              color: ColorsApp.textAppBarSection),
-        ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
-        Text(
-          controller.activitie.detalleActividad.docente,
-          style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: ColorsApp.textAppBarSection),
-        ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 7),
-        Text(
-          controller.activitie.detalleActividad.parcial,
-          style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-              fontWeight: FontWeight.w600,
-              color: ColorsApp.titleDrawer),
-        ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
-        Text(
-          controller.activitie.detalleActividad.cursoParalelo,
-          style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-              fontWeight: FontWeight.w600,
-              color: ColorsApp.titleDrawer),
-        ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
-        const Divider(
-          color: ColorsApp.titleDrawer,
-          thickness: 1,
-        ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 8 : 10),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 10,
-              height: 10,
-              // padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                  color:
-                      // CONVERT '#696554' TO COLOR
-                      Color(
-                    int.parse(
-                          controller.activitie.detalleActividad.color
-                              .replaceAll('#', ''),
-                          radix: 16,
-                        ) +
-                        0xFF000000,
-                  ),
-                  borderRadius: BorderRadius.circular(10)),
-            ),
-            SizedBox(width: GlobalMemory.to.height < 750 ? 5 : 8),
-            Expanded(
-              child: Text(
-                controller.activitie.detalleActividad.parametroCalificacion,
+      ContainerSectionWidget(padding: const EdgeInsets.all(0), children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 20, left: 20, top: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                controller.activitie.detalleActividad.clase,
                 style: TextStyle(
                     fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-                    fontWeight: FontWeight.w700,
-                    color: ColorsApp.textAppBarSection),
-                // maxLines: 1,
-                // overflow: TextOverflow.fade,
-                // softWrap: false,
+                    fontWeight: FontWeight.w800,
+                    color: Get.theme.colorScheme.primaryContainer),
               ),
-            ),
-          ],
+              SizedBox(height: GlobalMemory.to.height < 750 ? 9 : 12),
+              Text(
+                controller.activitie.detalleActividad.docente,
+                style: TextStyle(
+                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontWeight: FontWeight.w600,
+                    color: Get.theme.colorScheme.primaryContainer),
+              ),
+              SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 7),
+              Text(
+                controller.activitie.detalleActividad.parcial,
+                style: TextStyle(
+                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontWeight: FontWeight.normal,
+                    color: Get.theme.colorScheme.onSecondary),
+              ),
+              SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+              Text(
+                controller.activitie.detalleActividad.cursoParalelo,
+                style: TextStyle(
+                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontWeight: FontWeight.normal,
+                    color: Get.theme.colorScheme.onSecondary),
+              ),
+            ],
+          ),
         ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 8 : 10),
-        _subContainer(),
+        SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 15),
+        Divider(
+          color: Get.theme.colorScheme.background,
+          thickness: 3,
+          height: 3,
+        ),
+        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        Padding(
+          padding: const EdgeInsets.only(right: 20, left: 20, bottom: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    // padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                        color:
+                            // CONVERT '#696554' TO COLOR
+                            Color(
+                          int.parse(
+                                controller.activitie.detalleActividad.color
+                                    .replaceAll('#', ''),
+                                radix: 16,
+                              ) +
+                              0xFF000000,
+                        ),
+                        borderRadius: BorderRadius.circular(10)),
+                  ),
+                  SizedBox(width: GlobalMemory.to.height < 750 ? 5 : 8),
+                  Expanded(
+                    child: Text(
+                      controller
+                          .activitie.detalleActividad.parametroCalificacion,
+                      style: TextStyle(
+                          fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                          fontWeight: FontWeight.w700,
+                          color: Get.theme.colorScheme.primaryContainer),
+                      // maxLines: 1,
+                      // overflow: TextOverflow.fade,
+                      // softWrap: false,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+              _subContainer(),
+            ],
+          ),
+        ),
       ]),
     ]);
   }
@@ -99,12 +118,21 @@ class InfoDetailWidget extends StatelessWidget {
   Widget _subContainer() {
     TextStyle style = TextStyle(
         fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-        fontWeight: FontWeight.w600,
-        color: ColorsApp.titleDrawer);
+        fontWeight: FontWeight.normal,
+        color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
         fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
-        color: ColorsApp.textAppBarSection);
+        color: Get.theme.colorScheme.primaryContainer);
+    var tiempo = getTiempo(
+        controller.activitie.detalleEntrega.habilitarPlazoExtendido
+            ? controller.activitie.detalleEntrega.fechaDeberExtendido!
+            : controller.activitie.detalleEntrega.fechaEntrega,
+        controller.activitie.detalleEntrega.fechaActual);
+    var mytime = controller.activitie.detalleEntrega.habilitarPlazoExtendido
+        ? controller.activitie.detalleEntrega.fechaDeberExtendido!
+        : controller.activitie.detalleEntrega.fechaEntrega;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -117,59 +145,68 @@ class InfoDetailWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text("Título:", style: style2),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
+            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
             Text(
                 "${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
                 style: style),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
+            SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
             Text("Descripción:", style: style2),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
+            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
 
-            HtmlWidget(controller.activitie.detalleActividad.instrucciones, textStyle: style),
-            
-            SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 8),
+            HtmlWidget(controller.activitie.detalleActividad.instrucciones,
+                textStyle: style),
+
+            SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
             Text("Fecha de entrega:", style: style2),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
+            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
 
             Text(
-                DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(
-                    controller.activitie.detalleEntrega.habilitarPlazoExtendido
-                        ? controller.activitie.detalleEntrega.fechaDeberExtendido!
-                        : controller.activitie.detalleEntrega.fechaEntrega),
+                "${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
+
+                // DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(controller
+                //         .activitie.detalleEntrega.habilitarPlazoExtendido
+                //     ? controller.activitie.detalleEntrega.fechaDeberExtendido!
+                //     : controller.activitie.detalleEntrega.fechaEntrega),
                 style: style),
             SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
             Text(
                 "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                 style: TextStyle(
                     fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.normal,
                     fontStyle: FontStyle.normal,
                     color: Get.theme.colorScheme.primary)),
-            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
-              SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
-            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo !=
+                null)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+            if (controller.activitie.detalleActividad.instruccionesArchivo !=
+                null)
               Text("Archivo adjunto:", style: style2),
-            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
-              SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 6),
-            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo !=
+                null)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 6 : 8),
+            if (controller.activitie.detalleActividad.instruccionesArchivo !=
+                null)
               GestureDetector(
                 onTap: () async => downloadFile(
-                    controller.activitie.detalleActividad.instruccionesArchivo["path"],
-                    controller
-                        .activitie.detalleActividad.instruccionesArchivo["nombre"]),
+                    controller.activitie.detalleActividad
+                        .instruccionesArchivo["path"],
+                    controller.activitie.detalleActividad
+                        .instruccionesArchivo["nombre"]),
                 child: Container(
                   // width: double.infinity,
                   // height: 50,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   decoration: BoxDecoration(
                       color: Get.theme.colorScheme.surface,
                       borderRadius: BorderRadius.circular(25)),
                   child: Text(
-                    controller.activitie.detalleActividad.instruccionesArchivo["nombre"],
+                    controller.activitie.detalleActividad
+                        .instruccionesArchivo["nombre"],
                     style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
                         color: ColorsApp.blue),
                   ),
                 ),
@@ -180,6 +217,4 @@ class InfoDetailWidget extends StatelessWidget {
       ),
     );
   }
-
-  
 }

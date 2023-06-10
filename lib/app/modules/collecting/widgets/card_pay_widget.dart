@@ -29,8 +29,8 @@ class CardPayWidget extends StatelessWidget {
             child: headInfo(),
           ),
           const Divider(
-            height: 2,
-            thickness: 2,
+            height: 0.2,
+            thickness: 0.2,
           ),
           Padding(
             padding:  EdgeInsets.symmetric(horizontal: GlobalMemory.to.height<750 ?17:20, vertical: GlobalMemory.to.height<750 ?10:15),

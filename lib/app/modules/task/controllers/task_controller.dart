@@ -77,8 +77,8 @@ class TaskController extends GetxController {
 
   @override
   void onClose() {
-    scrollController.dispose();
-    scrollController2.dispose();
+    // scrollController.dispose();
+    // scrollController2.dispose();
     super.onClose();
   }
 
@@ -126,6 +126,9 @@ class TaskController extends GetxController {
           noMoreData = true;
         }
 
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -183,6 +186,9 @@ class TaskController extends GetxController {
         }
 
         // print(listActivitiesActives);
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {

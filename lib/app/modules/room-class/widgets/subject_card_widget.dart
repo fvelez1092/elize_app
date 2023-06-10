@@ -77,7 +77,7 @@ class SubjectCardWidget extends StatelessWidget {
               (int.parse(countActivities) == 1 ? " actividad" : " actividades"),
           style: TextStyle(
               fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.normal,
               color: Get.theme.colorScheme.onSecondary),
         ),
         const SizedBox(

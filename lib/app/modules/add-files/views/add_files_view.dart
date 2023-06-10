@@ -22,8 +22,10 @@ class AddFilesView extends GetView<AddFilesController> {
         body: Column(
           children: [
             MyAppBarWidget(
-                text: "Actualicación de archivos",
-                onPressedBack: () => Get.back()),
+              text: "Actualicación de archivos",
+              onPressedBack: () => Get.back(),
+              showChangeRepresentative: false,
+            ),
             // const SizedBox(height: 15),
             Expanded(
               child: BodyWidget(
@@ -163,7 +165,7 @@ class AddFilesView extends GetView<AddFilesController> {
               ),
             ),
           ),
-          if (file.correccion == null )
+          if (file.correccion == null)
             IconButton(
               onPressed: () {
                 controller.filesOldView.removeAt(index);

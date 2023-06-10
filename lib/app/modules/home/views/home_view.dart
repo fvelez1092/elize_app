@@ -53,7 +53,7 @@ class HomeView extends GetView<HomeController> {
               child: Obx(
                 () => controller.pendingActivity.isEmpty
                     ? DontDataWidget(
-                        svgDir: 'assets/svgs/bill-receipt.svg',
+                        svgDir: 'assets/svgs/ballot-paper 1.svg',
                         textTitle: "No hay actividades",
                         textSubtitle:
                             "¡Genial!, no tienes actividades pendientes por hacer",
@@ -105,10 +105,9 @@ class HomeView extends GetView<HomeController> {
               child: Obx(
                 () => controller.dontReadComunications.isEmpty
                     ? DontDataWidget(
-                        svgDir: 'assets/svgs/file-folder.svg',
+                        svgDir: 'assets/svgs/si-comunication.svg',
                         textTitle: "No hay comunicaciones no leídas",
-                        // textSubtitle:
-                        //     "¡Genial!, no tienes actividades pendientes por hacer",
+                        textSubtitle:"¡Genial!, no tienes comunicaciones por leer",
                         height: GlobalMemory.to.height < 750 ? 70 : 80,
                         width: GlobalMemory.to.height < 750 ? 70 : 80,
                       )

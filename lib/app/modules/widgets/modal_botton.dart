@@ -1,7 +1,10 @@
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/task/controllers/task_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
 modalBottomRepresentatives(context,
@@ -81,8 +84,10 @@ modalBottomRepresentatives(context,
                           paralelo: representatives[index].paralelo,
                           modality: "[${representatives[index].seccion}]",
                           urlImage: representatives[index].rutaFoto,
-                          isSelected: representatives[index].idpersonaEstudiante ==
-                              dashboardController.representativeSelected.idpersonaEstudiante,
+                          isSelected:
+                              representatives[index].idpersonaEstudiante ==
+                                  dashboardController.representativeSelected
+                                      .idpersonaEstudiante,
                         ),
                       );
                     }),
@@ -92,5 +97,3 @@ modalBottomRepresentatives(context,
         );
       });
 }
-
-

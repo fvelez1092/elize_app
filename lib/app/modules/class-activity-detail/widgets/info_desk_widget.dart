@@ -40,87 +40,88 @@ class InfoDeskWidget extends StatelessWidget {
           Text("Mis comentarios:", style: style),
           const SizedBox(height: 10),
           controller.activitie.detalleActividad.comentarios &&
-                  (controller.activitie.detalleMesaTrabajo.comentario?.isNotEmpty??false)
+                  (controller.activitie.detalleMesaTrabajo.comentario
+                          ?.isNotEmpty ??
+                      false)
               ? ShadeContainerWidget(
-                  text: controller.activitie.detalleMesaTrabajo.comentario!.toUpperCase(),
+                  text: controller.activitie.detalleMesaTrabajo.comentario!
+                      .toUpperCase(),
                   style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: ColorsApp.blue))
               : !controller.activitie.detalleActividad.comentarios
                   ? ShadeContainerWidget(
-                      text:
-                          "Esta actividad no permite comentarios".toUpperCase(),
-                      style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: ColorsApp.blue))
+                      text: "Esta actividad no permite comentarios",
+                      style: TextStyle(
+                          fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                          fontWeight: FontWeight.normal,
+                          color: Get.theme.colorScheme.onSecondary))
                   : const SizedBox(),
           const SizedBox(height: 10),
           Text("Mis archivos:", style: style),
           const SizedBox(height: 10),
           // if (controller.activitie.detalleActividad.archivos)
-            ...controller.activitie.detalleMesaTrabajo.archivo
-                .map((element) => GestureDetector(
-                    onTap: () async {
-                      try {
-                        downloadFile(element.path, element.nombre);
-                      } catch (e) {
-                        if (kDebugMode) {
-                          print(e);
-                        }
-                        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+          ...controller.activitie.detalleMesaTrabajo.archivo
+              .map((element) => GestureDetector(
+                  onTap: () async {
+                    try {
+                      downloadFile(element.path, element.nombre);
+                    } catch (e) {
+                      if (kDebugMode) {
+                        print(e);
                       }
-                    },
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: ShadeContainerWidget(
-                            text: element.nombre,
-                            correction: element.correccion != null &&
-                                element.correccion != 0,
-                            style: TextStyle(
-                                fontSize:
-                                    GlobalMemory.to.height < 750 ? 10 : 12,
-                                fontWeight: FontWeight.w700,
-                                color: element.correccion != null &&
-                                        element.correccion != 0
-                                    ? Get.theme.colorScheme.surface
-                                    : ColorsApp.blue),
-                          ),
+                      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+                    }
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: ShadeContainerWidget(
+                          text: element.nombre,
+                          correction: element.correccion != null &&
+                              element.correccion != 0,
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                              fontWeight: FontWeight.w700,
+                              color: element.correccion != null &&
+                                      element.correccion != 0
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.blue),
                         ),
-                        const SizedBox(width: 10),
-                        if (element.correccion != null &&
-                            element.correccion != 0 &&
-                            element.comentario != null &&
-                            element.comentario != "")
-                          IconButton(
-                            onPressed: () => showModal(
-                              "Comentario",
-                              element.comentario!,
-                              styleTilte: const TextStyle(
-                                fontSize: 25,
-                                fontWeight: FontWeight.w700,
-                              ),
-                              styleMessage: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.normal,
-                              ),
+                      ),
+                      const SizedBox(width: 10),
+                      if (element.correccion != null &&
+                          element.correccion != 0 &&
+                          element.comentario != null &&
+                          element.comentario != "")
+                        IconButton(
+                          onPressed: () => showModal(
+                            "Comentario",
+                            element.comentario!,
+                            styleTilte: const TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.w700,
                             ),
-                            icon: const Icon(Icons.info_outline),
-                            // Icons.info_outline,
-                          )
-                      ],
-                    )))
-                .toList(),
+                            styleMessage: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          icon: const Icon(Icons.info_outline),
+                          // Icons.info_outline,
+                        )
+                    ],
+                  )))
+              .toList(),
           if (!controller.activitie.detalleActividad.archivos)
             ShadeContainerWidget(
-                text: "Esta actividad no permite archivos".toUpperCase(),
+                text: "Esta actividad no permite archivos",
                 style: TextStyle(
                     fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                    fontWeight: FontWeight.w700,
-                    color: ColorsApp.blue)),
+                    fontWeight: FontWeight.normal,
+                    color: Get.theme.colorScheme.onSecondary)),
           // const SizedBox(height: 10),
           // Text("Observaciones establecidas:", style: style),
           // const SizedBox(height: 10),

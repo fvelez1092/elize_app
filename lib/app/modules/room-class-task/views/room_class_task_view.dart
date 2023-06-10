@@ -126,6 +126,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
                           Get.toNamed(Routes.classActivityDetail,
                               arguments: list[index]);
                         },
+                        isActivity: true,
                       );
                     },
                   ),

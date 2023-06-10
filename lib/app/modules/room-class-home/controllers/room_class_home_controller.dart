@@ -10,7 +10,7 @@ class RoomClassHomeController extends GetxController {
   RoomClassHomeController({required this.rcrp});
 
   final isLoading = false.obs;
-  late RoomClassResume resume;
+  RoomClassResume? resume;
   @override
   void onInit() async {
     await fetchResume();

@@ -45,6 +45,7 @@ class Activitie {
   DetalleActividad detalleActividad;
   DetalleCalificacion detalleCalificacion;
   DetalleEntrega detalleEntrega;
+  bool finalizado = false;
 
   Activitie({
     required this.detalleMesaTrabajo,

@@ -89,14 +89,18 @@ class RoomClassResourceController extends GetxController {
           }
           listActivitiesFinish.addAll(response.datos!);
         } else {
-          if (search) {
+          // if (search) {
             listActivitiesFinish.value = [];
-          }
+          // }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
       }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
+
     } catch (e) {
       if (kDebugMode) {
         print(e);

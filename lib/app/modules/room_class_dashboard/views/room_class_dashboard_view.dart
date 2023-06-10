@@ -85,7 +85,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           //   ),
           // ],
           selectedLabelStyle: TextStyle(
-            fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+            fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
             fontWeight: FontWeight.w700,
             color: Get.theme.colorScheme.primary,
           ),
@@ -95,7 +95,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           // unselectedItemColor: Get.theme.colorScheme.onPrimary,
           backgroundColor: Get.theme.colorScheme.surface,
           unselectedLabelStyle: TextStyle(
-            fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+            fontSize: GlobalMemory.to.height < 750 ? 10.5 : 12.5,
             fontWeight: FontWeight.w800,
             color: Get.theme.colorScheme.secondary,
           ),

@@ -47,9 +47,7 @@ class ClassActivitiesController extends GetxController {
     scrollController.addListener(() async {
       if (scrollController.position.pixels ==
           scrollController.position.maxScrollExtent) {
-        if (isLoading.value
-            || noMoreData
-            ) {
+        if (isLoading.value || noMoreData) {
           return;
         }
         await fetchActiveTask();
@@ -58,9 +56,7 @@ class ClassActivitiesController extends GetxController {
     scrollController2.addListener(() async {
       if (scrollController2.position.pixels ==
           scrollController2.position.maxScrollExtent) {
-        if (isLoading2.value
-            || noMoreData2
-            ) {
+        if (isLoading2.value || noMoreData2) {
           return;
         }
         await fetchFinishTask();
@@ -124,10 +120,12 @@ class ClassActivitiesController extends GetxController {
           listActivitiesActives.addAll(response.datos);
         } else {
           // if (search) {
-            listActivitiesActives.clear();
+          listActivitiesActives.clear();
           // }
           noMoreData = true;
         }
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -177,15 +175,22 @@ class ClassActivitiesController extends GetxController {
           if (response.datos.length < 10) {
             noMoreData2 = true;
           }
+          // cambiarle la propiedad isEntregado a todos los elementos
+          for (var element in response.datos) {
+            element.finalizado = true;
+          }
+
           listActivitiesFinish.addAll(response.datos);
         } else {
           // if (search) {
-            listActivitiesFinish.clear();
+          listActivitiesFinish.clear();
           // }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -230,5 +235,4 @@ class ClassActivitiesController extends GetxController {
     Get.focusScope!.unfocus();
     fetchFinishTask(isFirst: true);
   }
-
 }

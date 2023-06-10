@@ -31,223 +31,241 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
         fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
         fontWeight: FontWeight.w400,
         color: Get.theme.colorScheme.onSecondary);
-    return Obx(
-      () => controller.isLoading.value
-          ? const Center(
-              child: CircularProgressIndicator(),
-            )
-          : BodyWidget(
+    return RefreshIndicator(
+      onRefresh: controller.fetchResume,
+      child: Obx(
+        () => BodyWidget(
+          children: [
+            ContainerSectionWidget(
               children: [
-                ContainerSectionWidget(
-                  children: [
-                    Text(
-                      'Información de la clase',
-                      style: styleTitle,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
-                    Text(
-                      controller.resume.detalleClase.clase,
-                      style: styleTitle2,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
-                    Text(
-                      controller.resume.detalleClase.docente,
-                      style: styleSubTitle,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
-                    Text(
-                      dashboardController.classRoom.descripcionClase ??
-                          "Sin descripción",
-                      style: styleSubTitle2,
-                    ),
-                  ],
+                Text(
+                  'Información de la clase',
+                  style: styleTitle,
                 ),
-                SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 10 : 15,
+                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                Text(
+                  controller.isLoading.value && controller.resume == null
+                      ? ""
+                      : controller.resume!.detalleClase.clase,
+                  style: styleTitle2,
                 ),
-                ContainerSectionWidget(
-                  children: [
-                    Text(
-                      'Información del estudiante',
-                      style: styleTitle,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
-                    Text(
-                      controller.resume.detalleClase.estudiante,
-                      style: styleTitle2,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
-                    Text(
-                      controller.resume.detalleClase.cursoParalelo,
-                      style: styleSubTitle,
-                    ),
-                  ],
+                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+                Text(
+                  controller.isLoading.value && controller.resume == null
+                      ? ""
+                      : controller.resume!.detalleClase.docente,
+                  style: styleSubTitle,
                 ),
-                SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 10 : 15,
+                if (dashboardController.classRoom.descripcionClase != null)
+                  SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+                if (dashboardController.classRoom.descripcionClase != null)
+                  Text(
+                    dashboardController.classRoom.descripcionClase,
+                    style: styleSubTitle2,
+                  ),
+              ],
+            ),
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 10 : 15,
+            ),
+            ContainerSectionWidget(
+              children: [
+                Text(
+                  'Información del estudiante',
+                  style: styleTitle,
                 ),
-                ContainerSectionWidget(
-                  children: [
-                    Text(
-                      'Resumen de mis tareas',
-                      style: styleTitle,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Tareas activas",
-                          style: styleSubTitle,
-                        ),
-                        circleNumber(
-                          controller.resume.tareas.activas.toString(),
-                          styleTitle2.copyWith(color: ColorsApp.success),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Tareas que finalizan hoy",
-                          style: styleSubTitle,
-                        ),
-                        circleNumber(
-                            controller.resume.tareas.finalizanHoy.toString(),
-                            styleTitle2.copyWith(color: ColorsApp.danger)),
-                      ],
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Tareas con retraso de entrega",
-                          style: styleSubTitle,
-                        ),
-                        circleNumber(
-                            controller.resume.tareas.retraso.toString(),
-                            styleTitle2.copyWith(color: ColorsApp.danger)),
-                      ],
-                    ),
-                  ],
+                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                Text(
+                  controller.isLoading.value && controller.resume == null
+                      ? ""
+                      : controller.resume!.detalleClase.estudiante,
+                  style: styleTitle2,
                 ),
-                SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 10 : 15,
-                ),
-                ContainerSectionWidget(
-                  padding: const EdgeInsets.all(0),
-                  children: [
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(left: 20, right: 20, top: 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Resumen de mis actividades',
-                            style: styleTitle,
-                          ),
-                          SizedBox(
-                              height: GlobalMemory.to.height < 750 ? 10 : 15),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Actividades activas",
-                                style: styleSubTitle,
-                              ),
-                              circleNumber(
-                                  controller.resume.actividades.activas
-                                      .toString(),
-                                  styleTitle2.copyWith(
-                                      color: ColorsApp.success)),
-                            ],
-                          ),
-                          SizedBox(
-                              height: GlobalMemory.to.height < 750 ? 10 : 15),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Actividades que finalizan hoy",
-                                style: styleSubTitle,
-                              ),
-                              circleNumber(
-                                  controller.resume.actividades.finalizanHoy
-                                      .toString(),
-                                  styleTitle2.copyWith(
-                                      color: ColorsApp.danger)),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 10),
-                    Divider(
-                      height: 0.5,
-                      color: Get.theme.colorScheme.onSecondary,
-                      thickness: 0.5,
-                    ),
-                    SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 10),
-                    ContainerSectionWidget(
-                        padding: const EdgeInsets.all(0),
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                left: 20, right: 20, bottom: 20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "Actividades con retraso de entrega",
-                                      style: styleSubTitle,
-                                    ),
-                                    circleNumber(
-                                        controller.resume.actividades.retraso
-                                            .toString(),
-                                        // "150",
-                                        styleTitle2.copyWith(
-                                            color: ColorsApp.danger)),
-                                  ],
-                                ),
-                                SizedBox(
-                                    height:
-                                        GlobalMemory.to.height < 750 ? 10 : 15),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "Actividades que debes corregir",
-                                      style: styleSubTitle,
-                                    ),
-                                    circleNumber(
-                                        controller
-                                            .resume.actividades.correcciones
-                                            .toString(),
-                                        styleTitle2.copyWith(
-                                            color: Get.theme.colorScheme.primary
-                                                .withOpacity(0.8))),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ])
-                  ],
-                ),
-                SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 10 : 15,
+                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+                Text(
+                  controller.isLoading.value && controller.resume == null
+                      ? ""
+                      : controller.resume!.detalleClase.cursoParalelo,
+                  style: styleSubTitle,
                 ),
               ],
             ),
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 10 : 15,
+            ),
+            ContainerSectionWidget(
+              children: [
+                Text(
+                  'Resumen de mis tareas',
+                  style: styleTitle,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Tareas activas",
+                      style: styleSubTitle,
+                    ),
+                    circleNumber(
+                      controller.isLoading.value && controller.resume == null
+                          ? ""
+                          : controller.resume!.tareas.activas.toString(),
+                      styleTitle2.copyWith(color: ColorsApp.success),
+                    ),
+                  ],
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Tareas que finalizan hoy",
+                      style: styleSubTitle,
+                    ),
+                    circleNumber(
+                        controller.isLoading.value && controller.resume == null
+                            ? ""
+                            : controller.resume!.tareas.finalizanHoy.toString(),
+                        styleTitle2.copyWith(color: ColorsApp.danger)),
+                  ],
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Tareas con retraso de entrega",
+                      style: styleSubTitle,
+                    ),
+                    circleNumber(
+                        controller.isLoading.value && controller.resume == null
+                            ? ""
+                            : controller.resume!.tareas.retraso.toString(),
+                        styleTitle2.copyWith(color: ColorsApp.danger)),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 10 : 15,
+            ),
+            ContainerSectionWidget(
+              padding: const EdgeInsets.all(0),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Resumen de mis actividades',
+                        style: styleTitle,
+                      ),
+                      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Actividades activas",
+                            style: styleSubTitle,
+                          ),
+                          circleNumber(
+                              controller.isLoading.value &&
+                                      controller.resume == null
+                                  ? ""
+                                  : controller.resume!.actividades.activas
+                                      .toString(),
+                              styleTitle2.copyWith(color: ColorsApp.success)),
+                        ],
+                      ),
+                      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Actividades que finalizan hoy",
+                            style: styleSubTitle,
+                          ),
+                          circleNumber(
+                              controller.isLoading.value &&
+                                      controller.resume == null
+                                  ? ""
+                                  : controller.resume!.actividades.finalizanHoy
+                                      .toString(),
+                              styleTitle2.copyWith(color: ColorsApp.danger)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 10),
+                Divider(
+                  height: 0.5,
+                  color: Get.theme.colorScheme.onSecondary,
+                  thickness: 0.5,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 10),
+                ContainerSectionWidget(
+                    padding: const EdgeInsets.all(0),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            left: 20, right: 20, bottom: 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Actividades con retraso de entrega",
+                                  style: styleSubTitle,
+                                ),
+                                circleNumber(
+                                    controller.isLoading.value &&
+                                            controller.resume == null
+                                        ? ""
+                                        : controller.resume!.actividades.retraso
+                                            .toString(),
+                                    // "150",
+                                    styleTitle2.copyWith(
+                                        color: ColorsApp.danger)),
+                              ],
+                            ),
+                            SizedBox(
+                                height: GlobalMemory.to.height < 750 ? 10 : 15),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Actividades que debes corregir",
+                                  style: styleSubTitle,
+                                ),
+                                circleNumber(
+                                    controller.isLoading.value &&
+                                            controller.resume == null
+                                        ? ""
+                                        : controller
+                                            .resume!.actividades.correcciones
+                                            .toString(),
+                                    styleTitle2.copyWith(
+                                        color: Get.theme.colorScheme.primary
+                                            .withOpacity(0.8))),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ])
+              ],
+            ),
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 10 : 15,
+            ),
+          ],
+        ),
+      ),
     );
   }
 

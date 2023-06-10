@@ -21,8 +21,8 @@ class ComunicationsController extends GetxController {
   final searchController = TextEditingController();
   final searchController2 = TextEditingController();
 
-  ScrollController scrollController = ScrollController();
-  ScrollController scrollController2 = ScrollController();
+  late ScrollController scrollController ;
+  late ScrollController scrollController2 ;
 
   Timer? _debounce;
   Timer? _debounce2;
@@ -43,6 +43,8 @@ class ComunicationsController extends GetxController {
   @override
   void onInit() {
     // classRoom = Get.arguments as ClassRoom;
+    scrollController = ScrollController();
+    scrollController2 = ScrollController();
     scrollController.addListener(() async {
       if (scrollController.position.pixels ==
           scrollController.position.maxScrollExtent) {
@@ -74,8 +76,8 @@ class ComunicationsController extends GetxController {
 
   @override
   void onClose() {
-    scrollController.dispose();
-    scrollController2.dispose();
+    // scrollController.dispose();
+    // scrollController2.dispose();
     super.onClose();
   }
 
@@ -123,6 +125,9 @@ class ComunicationsController extends GetxController {
           
           noMoreData = true;
         }
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -181,6 +186,9 @@ class ComunicationsController extends GetxController {
         }
 
         // print(listActivitiesActives);
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {

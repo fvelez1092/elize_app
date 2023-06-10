@@ -36,10 +36,10 @@ class ComunicationsView extends GetView<ComunicationsController> {
                       clearSearch: controller.clearSearch,
                       searchcontroller: controller.searchController,
                       scrollController: controller.scrollController,
-                      titledontData: "Sin actividades ",
+                      titledontData: "Sin comunicaciones no leídas",
                       subtitleDontData:
-                          "¡Genial!, no tienes actividades por hacer",
-                      urlSvgDontData: 'assets/svgs/ballot-paper 1.svg',
+                          "¡Genial!, no tienes comunicaciones por leer",
+                      urlSvgDontData: 'assets/svgs/si-comunication.svg',
                     )
                   : columActivities(
                       list: controller.comunicationsRead,
@@ -49,10 +49,10 @@ class ComunicationsView extends GetView<ComunicationsController> {
                       clearSearch: controller.clearSearch2,
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
-                      titledontData: "Sin actividades finalizadas",
+                      titledontData: "Sin comunicaciones leídas",
                       subtitleDontData:
-                          "¡Genial!, por el momento no tienes actividades finalizadas",
-                      urlSvgDontData: 'assets/svgs/check 1.svg',
+                          "¡Aún no hay comunicaciones leídas!",
+                      urlSvgDontData: 'assets/svgs/no-comunication.svg',
                     ),
             ),
           ),
@@ -94,7 +94,8 @@ class ComunicationsView extends GetView<ComunicationsController> {
           ), // Espacio para elementos superiores
 
           Expanded(
-            child: list.isEmpty
+            child:
+             list.isEmpty
                 ? SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: DontDataWidget(

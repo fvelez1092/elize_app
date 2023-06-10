@@ -67,7 +67,7 @@ class RefreshActivitieProvider extends GetConnect {
     }
     ////print(body);
     final response = await post(
-      "", form,
+      "?idpersona_estudiante=$idPersonaEstudiante", form,
       headers: {
         "x-access-token": token,
       },

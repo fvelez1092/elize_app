@@ -124,6 +124,9 @@ class RoomClassTaskController extends GetxController {
           noMoreData = true;
         }
       }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
     } catch (e) {
       if (kDebugMode) {
         print(e);
@@ -181,6 +184,9 @@ class RoomClassTaskController extends GetxController {
         }
 
         // print(listActivitiesActives);
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {

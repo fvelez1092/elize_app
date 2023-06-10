@@ -33,7 +33,6 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
             subTitle1: "Detalle",
             subTitle2: "Mesa de trabajo",
           ),
-          
           Expanded(
               child: Obx(() => indexTab.value == 0
                   ? InfoDetailWidget(
@@ -41,9 +40,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                     )
                   : InfoDeskWidget(controller: controller)))
         ]),
-        floatingActionButton: Obx(() => indexTab.value == 1
-        //  &&
-        //         controller.activitie.aulaVirtual.botonTrabajar
+        floatingActionButton: Obx(() => indexTab.value == 1 &&
+                controller.activitie.finalizado == false &&
+                (controller.activitie.detalleActividad.archivos ||
+                    controller.activitie.detalleActividad.comentarios)
             ? myFloatingActionButton(
                 files: controller.activitie.detalleActividad.archivos,
                 coment: controller.activitie.detalleActividad.comentarios,

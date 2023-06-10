@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,8 +17,9 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 45,
+    return Container(
+      height: GlobalMemory.to.height < 750 ? 40 : 50,
+      margin: const EdgeInsets.only(bottom: 2,),
       child: TextFormField(
         controller: controller,
         onChanged: (value) {

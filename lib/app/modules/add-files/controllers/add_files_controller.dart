@@ -141,8 +141,8 @@ class AddFilesController extends GetxController {
         Get.back();
         Get.back();
         if (Get.isRegistered<ClassActivitiesController>()) {
-          Get.find<ClassActivitiesController>().fetchActiveTask();
-          Get.find<ClassActivitiesController>().fetchFinishTask();
+          Get.find<ClassActivitiesController>().fetchActiveTask(isFirst: true);
+          Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
         } else {
           // i here from home
           Get.find<HomeController>().fetchActivitiesPending();

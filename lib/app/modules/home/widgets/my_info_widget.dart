@@ -136,8 +136,8 @@ class MyInfoWidget extends StatelessWidget {
         Obx(
           ()=> subItem(
             icon: Icons.account_balance_wallet_outlined,
-            text: "Deuda",
-            value: "\$${controller.totalDeuda.value}",
+            text: int.parse(controller.totalDeuda.value)==0?"Sin":"Deuda",
+            value:int.parse(controller.totalDeuda.value)==0?"deuda": "\$${controller.totalDeuda.value}",
           ),
         ),
         SizedBox(
@@ -152,8 +152,8 @@ class MyInfoWidget extends StatelessWidget {
         Obx(
           ()=> subItem(
             icon: Icons.school_outlined,
-            text: "Tareas",
-            value: controller.totalTareas.value.toString(),
+            text: controller.totalTareas.value ==0 ?"Sin":"Tareas",
+            value: controller.totalTareas.value==0?"tareas":controller.totalTareas.value.toString(),
           ),
         ),
       ],
@@ -203,7 +203,7 @@ class MyInfoWidget extends StatelessWidget {
               value,
               style: TextStyle(
                 color: Get.theme.colorScheme.surface,
-                fontWeight: FontWeight.w700,
+                fontWeight: value=="tareas" || value =="deuda"?FontWeight.normal: FontWeight.w700,
                 fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
               ),
             ),

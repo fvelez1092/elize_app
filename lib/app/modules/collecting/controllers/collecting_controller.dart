@@ -55,6 +55,9 @@ class CollectingController extends GetxController {
       if (response.ok) {
         madePayment = response.datos!;
       }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
     } catch (e) {
       if (kDebugMode) {
         print(e);
@@ -73,6 +76,9 @@ class CollectingController extends GetxController {
       );
       if (response.ok) {
         totalPayMade.value = response.datos![0].total;
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {
@@ -117,6 +123,9 @@ class CollectingController extends GetxController {
       // sort by date desc
       if (response.ok) {
         data = response.datos![0];
+      }
+      else{
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
       if (kDebugMode) {

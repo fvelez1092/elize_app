@@ -4,6 +4,7 @@ import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/task/controllers/task_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -115,6 +116,19 @@ class DashboardController extends GetxController {
         plataforma: "MÓVIL",
         serie: GlobalMemory.to.userIdDevice!,
       );
+      // matar todos los controladores de scrroll del la pagina de tareas y comunicaciones
+      // Get.find<ComunicationsController>().scrollController.dispose();
+      // Get.find<ComunicationsController>().scrollController2.dispose();
+
+      // Get.find<TaskController>().scrollController.dispose();
+      // Get.find<TaskController>().scrollController2.dispose();
+      
+      // Get.offAllNamed(Routes.dashboard, arguments: modules, 
+      // // bindingCallback
+      
+      
+      // );
+      // volver a cargar dashboard con nuevos modulos
       Get.offAllNamed(Routes.dashboard, arguments: modules);
     } on Exception catch (e) {
       if (kDebugMode) {
