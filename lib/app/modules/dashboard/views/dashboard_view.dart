@@ -23,7 +23,7 @@ class DashboardView extends StatelessWidget {
             height: MediaQuery.of(context).padding.top,
             // color: Get.theme.colorScheme.surface,
           ),
-          const MyAppBarWidget(),
+          const MyAppBarWidget(showChangeRepresentative: true),
           //  SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
           Expanded(
             child: Obx(

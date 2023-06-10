@@ -60,7 +60,7 @@ class PayDetailView extends GetView<PayDetailController> {
                             .collectingController.data!.datosFacturacion !=
                         null)
                       Text(
-                        "Datos de facturacion:",
+                        "Datos de facturación:",
                         style: stileTextBasic,
                       ),
                     if (controller
@@ -190,10 +190,11 @@ class PayDetailView extends GetView<PayDetailController> {
           ),
           const SizedBox(height: 8),
           ...products(),
+          const SizedBox(height: 8),
 
-          Text(
+          const Text(
             "Detalle de pago",
-            style: stileTextBasic.copyWith(fontWeight: FontWeight.w600),
+            // style: stileTextBasic.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           const SizedBox(
@@ -277,7 +278,7 @@ class PayDetailView extends GetView<PayDetailController> {
             const SizedBox(height: 1),
             Text(
               "${DateFormat('dd MMM').format(p.fechaInicio)} al ${DateFormat('dd MMM').format(p.fechaFin)}",
-              style: stileTextBasic,
+              style: stileTextBasic.copyWith(color: Get.theme.colorScheme.onSecondary)
             ),
           ],
         ),

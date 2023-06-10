@@ -82,7 +82,7 @@ class HomeController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       if (response.ok) {
-        dontReadComunications.value = response.datos;
+        dontReadComunications.value = response.datos!;
         // sort by date desc
         dontReadComunications.sort(
             (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
@@ -111,7 +111,7 @@ class HomeController extends GetxController {
           token: dashboardController.modules.token);
       if (response.ok == true) {
         // if more than 5 activities, show only 5
-        // if (response.datos.length > 5) {
+        // if (response.datos!.length > 5) {
         //   pendingActivity.assignAll(response.datos.sublist(0, 5));
         //   more5 = true;
         // } else {

@@ -99,12 +99,8 @@ class ComunicationWidget extends StatelessWidget {
 
   Widget _buildDate() {
     DateTime date = comunication.fechaComunicacion!;
-    // ??
-    // comunication.comunicado2!;
     return Text(
-      // month to string
-      // "${mapMonths[date.month]!.toUpperCase()} ${date.year}",
-      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('hh:mm a').format(date)}",
+      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('HH:mm').format(date)}",
       style: TextStyle(
         color: Get.theme.colorScheme.onPrimary,
         fontSize: GlobalMemory.to.height < 750 ? 10 : 12,

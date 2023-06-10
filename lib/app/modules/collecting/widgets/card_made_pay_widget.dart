@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/modules/collecting/widgets/state_pay_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,7 +38,7 @@ class CardMadePayWidget extends StatelessWidget {
           Text(
             "Movimiento #${madePayment.numero}",
             style: TextStyle(
-                fontSize: GlobalMemory.to.height <750 ?17:20,
+                fontSize: GlobalMemory.to.height < 750 ? 17 : 20,
                 fontWeight: FontWeight.w800,
                 color: Get.theme.colorScheme.primaryContainer),
           ),
@@ -64,14 +65,16 @@ class CardMadePayWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
+        Text(
+            // DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
+            '${madePayment.fechaMovimiento.day} de ${mapMonths[madePayment.fechaMovimiento.month]} a las ${DateFormat("hh:ss").format(madePayment.fechaMovimiento)} ',
             style: TextStyle(
-                fontSize: GlobalMemory.to.height <750 ?12:14,
+                fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
                 color: ColorsApp.lineDrawer,
                 fontWeight: FontWeight.w400)),
         Text("\$${total.toStringAsFixed(2)}",
-            style:  TextStyle(
-                fontSize: GlobalMemory.to.height <750 ?14:16,
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 14 : 16,
                 color: Get.theme.colorScheme.primaryContainer,
                 fontWeight: FontWeight.w900)),
       ],

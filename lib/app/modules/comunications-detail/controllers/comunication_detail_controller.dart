@@ -64,10 +64,14 @@ class ComunicationDetailController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id);
+      if (detail.ok == false) {
+        showSnackBar(detail.observacion, type: TypeSnackBar.warning);
+        return;
+      }
 
-      comunication.emisor = detail.datos[0].emisor;
-      comunication.detalle = detail.datos[0].detalle;
-      files = detail.datos[0].archivos;
+      comunication.emisor = detail.datos![0].emisor;
+      comunication.detalle = detail.datos![0].detalle;
+      files = detail.datos![0].archivos;
     } catch (e) {
       if (kDebugMode) {
         print(e);

@@ -9,7 +9,7 @@ class MyAppBarWidget extends StatelessWidget {
       {super.key,
       this.text,
       this.onPressedBack,
-      this.showChangeRepresentative = true});
+      this.showChangeRepresentative = false});
   final String? text;
   final VoidCallback? onPressedBack;
   final bool showChangeRepresentative;

@@ -91,7 +91,7 @@ class DashboardController extends GetxController {
         );
         return Get.offAllNamed(Routes.dashboard, arguments: modules);
       }
-      Get.find<ComunicationsController>().onTapComunication(c, fromHome: true);
+      Get.find<ComunicationsController>().onTapComunication(c);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;

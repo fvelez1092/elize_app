@@ -21,101 +21,106 @@ class CollectingView extends GetView<CollectingController> {
   CollectingView({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Get.theme.colorScheme.background,
-      body: Column(
-        children: [
-          SizedBox(
-            height: MediaQuery.of(context).padding.top,
-            // color: Get.theme.colorScheme.surface,
-          ),
-          MyAppBarWidget(
-            text: "Mi billetera",
-            onPressedBack: Get.back,
-          ),
-          Expanded(
-            child: RefreshWidget(
-              controller: controller.refreshController,
-              onRefresh: controller.refresPage,
-              child: BodyWidget(children: [
-                Obx(
-                  () => Text(
-                    indexTAb.value == 0
-                        ? "Deuda con retraso de pago"
-                        : "Total pagado",
-                    style: const TextStyle(
-                        fontSize: 14, fontWeight: FontWeight.w400),
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Obx(
-                      () => Text(
-                          indexTAb.value == 0
-                              ? "\$${controller.totalExpiredWallet}"
-                              : "\$${controller.totalPayMade}",
-                          style: TextStyle(
-                              fontSize: GlobalMemory.to.height < 750 ? 32 : 35,
-                              fontWeight: FontWeight.w800,
-                              color: Get.theme.colorScheme.primaryContainer)),
-                    ),
-                    // usd
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8.0, left: 5),
-                      child: Text("USD",
-                          style: TextStyle(
-                              fontSize: GlobalMemory.to.height < 750 ? 6 : 8,
-                              fontWeight: FontWeight.w800,
-                              color: Get.theme.colorScheme.primaryContainer)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                SelectTabWidget(
-                  isFirstActivate: indexTAb,
-                  items: const ["Rubros pendientes", "Pagos realizados"],
-                ),
-                const SizedBox(height: 5),
-                Obx(
-                  () => indexTAb.value == 0
-                      ? controller.isLoading.value && controller.data == null
-                          ? const Center(child: CircularProgressIndicator())
-                          : controller.data == null
-                              ? const DontDataWidget(
-                                  svgDir: 'assets/svgs/check 1.svg',
-                                  textTitle: "Estás al día",
-                                  textSubtitle:
-                                      "¡Genial!, no tienes deudas pendientes por pagar.",
-                                  // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                  // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                                )
-                              : _payP()
-                      : controller.isLoading2.value &&
-                              controller.madePayment == null
-                          ? const Center(child: CircularProgressIndicator())
-                          : controller.madePayment == null
-                              ? const DontDataWidget(
-                                  svgDir: 'assets/svgs/bill-receipt.svg',
-                                  textTitle: "Sin pagos realizados",
-                                  textSubtitle:
-                                      "¡Al parecer aún no has enviado pagos pendientes!",
-                                  // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                  // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                                )
-                              : _payR(),
-                ),
-              ]),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.background,
+        body: Column(
+          children: [
+            // SizedBox(
+            //   height: MediaQuery.of(context).padding.top,
+            //   // color: Get.theme.colorScheme.surface,
+            // ),
+            MyAppBarWidget(
+              text: "Mi billetera",
+              onPressedBack: Get.back,
             ),
-          ),
-          Obx(
-            () => controller.pays.isNotEmpty && indexTAb.value == 0
-                ? myFloatinButton()
-                : const SizedBox.shrink(),
-          ),
-        ],
+            Expanded(
+              child: RefreshWidget(
+                controller: controller.refreshController,
+                onRefresh: controller.refresPage,
+                child: BodyWidget(children: [
+                  Obx(
+                    () => Text(
+                      indexTAb.value == 0
+                          ? "Deuda con retraso de pago"
+                          : "Total pagado",
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w400),
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Obx(
+                        () => Text(
+                            indexTAb.value == 0
+                                ? "\$${controller.totalExpiredWallet}"
+                                : "\$${controller.totalPayMade}",
+                            style: TextStyle(
+                                fontSize: GlobalMemory.to.height < 750 ? 32 : 35,
+                                fontWeight: FontWeight.w800,
+                                color: Get.theme.colorScheme.primaryContainer)),
+                      ),
+                      // usd
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8.0, left: 5),
+                        child: Text("USD",
+                            style: TextStyle(
+                                fontSize: GlobalMemory.to.height < 750 ? 6 : 8,
+                                fontWeight: FontWeight.w800,
+                                color: Get.theme.colorScheme.primaryContainer)),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  SelectTabWidget(
+                    isFirstActivate: indexTAb,
+                    items: const ["Rubros pendientes", "Pagos realizados"],
+                  ),
+                  const SizedBox(height: 5),
+                  Obx(
+                    () => indexTAb.value == 0
+                        ? controller.isLoading.value && controller.data == null
+                            ? const Center(child: CircularProgressIndicator())
+                            : controller.data == null ||
+                                    controller.data!.productos.isEmpty
+                                ? const DontDataWidget(
+                                    svgDir: 'assets/svgs/bank-card.svg',
+                                    textTitle: "Estás al día",
+                                    textSubtitle:
+                                        "¡Genial!, no tienes deudas pendientes por pagar.",
+                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                  )
+                                : _payP()
+                        : 
+                        controller.isLoading2.value &&
+                                controller.madePayment == null
+                            ? const Center(child: CircularProgressIndicator())
+                            : controller.madePayment == null ||
+                                    controller.madePayment!.isEmpty
+                                ? const DontDataWidget(
+                                    svgDir: 'assets/svgs/bill-receipt.svg',
+                                    textTitle: "Sin pagos realizados",
+                                    textSubtitle:
+                                        "¡Aún no has realizado pagos!",
+                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                  )
+                                : _payR(),
+                  ),
+                ]),
+              ),
+            ),
+            Obx(
+              () => controller.pays.isNotEmpty && indexTAb.value == 0
+                  ? myFloatinButton()
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -168,7 +173,7 @@ class CollectingView extends GetView<CollectingController> {
             Text(
                 "\$${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))}",
                 style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 24,
                     fontWeight: FontWeight.w900,
                     color: Get.theme.colorScheme.surface)),
             Row(
@@ -180,6 +185,7 @@ class CollectingView extends GetView<CollectingController> {
                       fontSize: GlobalMemory.to.height < 750 ? 16 : 18,
                       fontWeight: FontWeight.bold),
                 ),
+                const SizedBox(width: 15),
                 Icon(
                   Icons.arrow_forward,
                   color: Get.theme.colorScheme.surface,

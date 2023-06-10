@@ -52,7 +52,7 @@ class CardPayWidget extends StatelessWidget {
             children: [
               Text(producto.producto,
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height <750 ?17:20,
+                      fontSize: GlobalMemory.to.height <750 ?15:18,
                       fontWeight: FontWeight.w800,
                       color: Get.theme.colorScheme.primaryContainer)),
               const SizedBox(height: 3),
@@ -66,11 +66,11 @@ class CardPayWidget extends StatelessWidget {
                               color: ColorsApp.titleDrawer,
                               fontWeight: FontWeight.w600))
                       : Text(
-                          "${DateFormat('dd MMM').format(producto.fechaInicio)} al ${DateFormat('dd MMM').format(producto.fechaFin)}",
+                          "${DateFormat('dd MMM').format(producto.fechaInicio).toLowerCase()} al ${DateFormat('dd MMM').format(producto.fechaFin).toLowerCase()}",
                           style:  TextStyle(
                               fontSize: GlobalMemory.to.height <750 ?12:14,
                               color: ColorsApp.titleDrawer,
-                              fontWeight: FontWeight.w600)),
+                              fontWeight: FontWeight.normal)),
                   const SizedBox(width: 5),
                   if (producto.aplicaDescuento &&
                       producto.descuentoMostrarEtiqueta)
@@ -96,7 +96,7 @@ class CardPayWidget extends StatelessWidget {
         ),
         // check box
         Transform.scale(
-          scale: 1.4,
+          scale: 1.8,
           child: Obx(
             () => Checkbox(
               value: selected.value,
@@ -156,8 +156,8 @@ class CardPayWidget extends StatelessWidget {
           child: Text(
             "\$${producto.estado=="PENDIENTE"? producto.deudaReal: producto.deudaRestante}",
             style:  TextStyle(
-                fontSize: GlobalMemory.to.height <750 ?19:22,
-                fontWeight: FontWeight.w700,
+                fontSize: GlobalMemory.to.height <750 ?21:24,
+                fontWeight: FontWeight.w900,
                 color: Get.theme.colorScheme.primaryContainer),
           ),
         ),
@@ -175,9 +175,15 @@ class CardPayWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 // icon dolar
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Icon(Icons.attach_money, size: 25),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    "\$",
+                    style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.normal,
+                        color: Get.theme.colorScheme.primaryContainer),
+                  ),
                 ),
                 const VerticalDivider(
                   width: 2,
@@ -226,7 +232,7 @@ class CardPayWidget extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           fontSize: GlobalMemory.to.height <750 ?17:20,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.normal,
                           color: !selected.value
                               ? Get.theme.colorScheme.primaryContainer.withOpacity(0.2)
                               : Get.theme.colorScheme.primaryContainer),

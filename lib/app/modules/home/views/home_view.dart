@@ -74,7 +74,7 @@ class HomeView extends GetView<HomeController> {
                             },
                             child: CardGenericWidget(
                               margin: const EdgeInsets.only(right: 15),
-                              child: ActivitiePendingWidget(
+                              child: ActivityPendingWidget(
                                 activity: controller.pendingActivity[index],
                               ),
                             ),
@@ -107,7 +107,8 @@ class HomeView extends GetView<HomeController> {
                     ? DontDataWidget(
                         svgDir: 'assets/svgs/si-comunication.svg',
                         textTitle: "No hay comunicaciones no leídas",
-                        textSubtitle:"¡Genial!, no tienes comunicaciones por leer",
+                        textSubtitle:
+                            "¡Genial!, no tienes comunicaciones por leer",
                         height: GlobalMemory.to.height < 750 ? 70 : 80,
                         width: GlobalMemory.to.height < 750 ? 70 : 80,
                       )
@@ -120,8 +121,8 @@ class HomeView extends GetView<HomeController> {
                               if (controller.loadingActivities.value) return;
                               Get.find<ComunicationsController>()
                                   .onTapComunication(
-                                      controller.dontReadComunications[index],
-                                      fromHome: true);
+                                controller.dontReadComunications[index],
+                              );
                             },
                             child: CardGenericWidget(
                               margin: const EdgeInsets.only(right: 15),

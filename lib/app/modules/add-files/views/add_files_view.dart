@@ -22,7 +22,7 @@ class AddFilesView extends GetView<AddFilesController> {
         body: Column(
           children: [
             MyAppBarWidget(
-              text: "Actualicación de archivos",
+              text: "Actualización de ${controller.isFile ? "archivos": "comentario"}",
               onPressedBack: () => Get.back(),
               showChangeRepresentative: false,
             ),

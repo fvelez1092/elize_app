@@ -44,12 +44,13 @@ class HeaderSubSectionWidget extends StatelessWidget {
           MyAppBarWidget(
             text: title,
             onPressedBack: onTap,
+            showChangeRepresentative: false,
           ),
           // if (!isOnlyTilte)
           //   SizedBox(
           //     height: GlobalMemory.to.height < 750 ? 7 : 10,
           //   ),
-          SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+          // SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
           if (!isOnlyTilte)
             Padding(
               padding: GlobalMemory.to.padding,
@@ -70,88 +71,4 @@ class HeaderSubSectionWidget extends StatelessWidget {
     );
   }
 
-  // Widget _rowTApAR() {
-  //   return Row(
-  //     // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  //     children: [
-  //       Expanded(
-  //         child: Obx(
-  //           () => GestureDetector(
-  //             onTap: () {
-  //               if (isLoading2 != null && isLoading2!.value) return;
-  //               isFirstActivate!.value = true;
-  //               // clear focus and close keyboard
-  //               Get.focusScope!.unfocus();
-
-  //             },
-  //             child: Container(
-  //               decoration: BoxDecoration(
-  //                 // color: Get.theme.colorScheme.primary,
-  //                 // borderRadius: BorderRadius.circular(10),
-  //                 border: isFirstActivate!.value
-  //                     ? Border(
-  //                         bottom: BorderSide(
-  //                             color: Get.theme.colorScheme.primary, width: 4),
-  //                       )
-  //                     : null,
-  //               ),
-  //               child: Padding(
-  //                 padding: const EdgeInsets.all(10.0),
-  //                 child: Text(
-  //                   subTitle1!,
-  //                   style: TextStyle(
-  //                     color: isFirstActivate!.value
-  //                         ? Get.theme.colorScheme.primary
-  //                         : ColorsApp.textAppBarSection,
-  //                     fontSize: 15,
-  //                     fontWeight: FontWeight.w700,
-  //                   ),
-  //                   textAlign: TextAlign.center,
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //       ),
-  //       Expanded(
-  //         child: Obx(
-  //           () => GestureDetector(
-  //             onTap: () {
-  //               if (isLoading1 != null && isLoading1!.value) return;
-  //               isFirstActivate!.value = false;
-  //               // clear focus and close keyboard
-  //               Get.focusScope!.unfocus();
-  //             },
-  //             child: Container(
-  //               decoration: BoxDecoration(
-  //                 // color: Get.theme.colorScheme.primary,
-  //                 // borderRadius: BorderRadius.circular(10),
-  //                 border: !isFirstActivate!.value
-  //                     ? Border(
-  //                         bottom: BorderSide(
-  //                             color: Get.theme.colorScheme.primary, width: 4),
-  //                       )
-  //                     : null,
-  //               ),
-  //               child: Padding(
-  //                 padding: const EdgeInsets.all(10.0),
-  //                 child: Text(
-  //                   subTitle2!,
-  //                   style: TextStyle(
-  //                     color: !isFirstActivate!.value
-  //                         ? Get.theme.colorScheme.primary
-  //                         : ColorsApp.textAppBarSection,
-  //                     fontSize: 15,
-  //                     fontWeight: FontWeight.w700,
-  //                   ),
-  //                   textAlign: TextAlign.center,
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
 }

@@ -109,14 +109,14 @@ class RoomClassTaskController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        if (response.datos.isNotEmpty) {
+        if (response.datos!.isNotEmpty) {
           if (page == 1) {
             listActivitiesActives.clear();
           }
-          if (response.datos.length < 10) {
+          if (response.datos!.length < 10) {
             noMoreData = true;
           }
-          listActivitiesActives.addAll(response.datos);
+          listActivitiesActives.addAll(response.datos!);
         } else {
           // if (search) {
             listActivitiesActives.clear();
@@ -168,14 +168,17 @@ class RoomClassTaskController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        if (response.datos.isNotEmpty) {
+        if (response.datos!.isNotEmpty) {
           if (page2 == 1) {
             listActivitiesFinish.clear();
           }
-          if (response.datos.length < 10) {
+          if (response.datos!.length < 10) {
             noMoreData2 = true;
           }
-          listActivitiesFinish.addAll(response.datos);
+          for (var element in response.datos!) {
+            element.finalizado = true;
+          }
+          listActivitiesFinish.addAll(response.datos!);
         } else {
           // if (search) {
             listActivitiesFinish.clear();

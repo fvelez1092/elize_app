@@ -5,6 +5,8 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/refres_activitie_provider.dart';
 import 'package:elize/app/modules/class-activities/controllers/class_activities_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/room-class-task/controllers/room_class_task_controller.dart';
+import 'package:elize/app/modules/task/controllers/task_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
@@ -143,8 +145,16 @@ class AddFilesController extends GetxController {
         if (Get.isRegistered<ClassActivitiesController>()) {
           Get.find<ClassActivitiesController>().fetchActiveTask(isFirst: true);
           Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
+          Get.find<RoomClassTaskController>().fetchActiveTask(isFirst: true);
+          Get.find<RoomClassTaskController>().fetchFinishTask(isFirst: true);
+
         } else {
           // i here from home
+
+
+          Get.find<TaskController>().fetchFinishTask(isFirst: true);
+          Get.find<TaskController>().fetchActiveTask(isFirst: true);
+          // Get.find<HomeController>().fetchTotales();
           Get.find<HomeController>().fetchActivitiesPending();
         }
         showSnackBar(response.observacion, type: TypeSnackBar.success);

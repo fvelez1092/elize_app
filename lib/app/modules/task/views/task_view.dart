@@ -37,9 +37,9 @@ class TaskView extends GetView<TaskController> {
                       clearSearch: controller.clearSearch,
                       searchcontroller: controller.searchController,
                       scrollController: controller.scrollController,
-                      titledontData: "Sin actividades pendientes",
+                      titledontData: "Sin tareas pendientes",
                       subtitleDontData:
-                          "¡Genial!, no tienes actividades por hacer",
+                          "¡Genial!, no tienes tareas por hacer",
                       urlSvgDontData: 'assets/svgs/ballot-paper 1.svg',
                     )
                   : columActivities(
@@ -50,9 +50,9 @@ class TaskView extends GetView<TaskController> {
                       clearSearch: controller.clearSearch2,
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
-                      titledontData: "Sin actividades finalizadas",
+                      titledontData: "Sin tareas finalizadas",
                       subtitleDontData:
-                          "¡Genial!, por el momento no tienes actividades finalizadas",
+                          "¡Genial!, por el momento no tienes tareas finalizadas",
                       urlSvgDontData: 'assets/svgs/check 1.svg',
                     ),
             ),

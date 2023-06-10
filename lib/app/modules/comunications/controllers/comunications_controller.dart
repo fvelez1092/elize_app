@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
+import 'package:elize/app/modules/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -21,8 +22,8 @@ class ComunicationsController extends GetxController {
   final searchController = TextEditingController();
   final searchController2 = TextEditingController();
 
-  late ScrollController scrollController ;
-  late ScrollController scrollController2 ;
+  late ScrollController scrollController;
+  late ScrollController scrollController2;
 
   Timer? _debounce;
   Timer? _debounce2;
@@ -110,23 +111,22 @@ class ComunicationsController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        if (response.datos.isNotEmpty) {
+        if (response.datos!.isNotEmpty) {
           if (page == 1) {
             coonicationsDontRead.clear();
           }
-          if (response.datos.length < 10) {
+          if (response.datos!.length < 10) {
             noMoreData = true;
           }
-          coonicationsDontRead.addAll(response.datos);
+          coonicationsDontRead.addAll(response.datos!);
         } else {
           // if (search) {
-            coonicationsDontRead.clear();
+          coonicationsDontRead.clear();
           // }
-          
+
           noMoreData = true;
         }
-      }
-      else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
@@ -170,24 +170,23 @@ class ComunicationsController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        if (response.datos.isNotEmpty) {
+        if (response.datos!.isNotEmpty) {
           if (page2 == 1) {
             comunicationsRead.clear();
           }
-          if (response.datos.length < 10) {
+          if (response.datos!.length < 10) {
             noMoreData2 = true;
           }
-          comunicationsRead.addAll(response.datos);
+          comunicationsRead.addAll(response.datos!);
         } else {
           // if (search) {
-            comunicationsRead.clear();
+          comunicationsRead.clear();
           // }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
-      }
-      else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
@@ -239,20 +238,19 @@ class ComunicationsController extends GetxController {
     coonicationsDontRead.insert(0, comunication);
     // delete last element
 // para analizar
-    coonicationsDontRead.removeLast();
+    // coonicationsDontRead.removeLast();
   }
 
   void onTapComunication(
-    Comunication comunication, {
-    bool fromHome = true,
-  }) {
+    Comunication comunication,
+  ) async {
     // pushNamed(routeName: '/comunication', comunication: comunication);
     // remove focus and close keyboard
     Get.focusScope!.unfocus();
 
     if (isLoading.value) return;
     comunication.visto = true;
-    
+
     //  else {
     //   dontReadComunications
     //       .firstWhereOrNull((element) => comunication.id == element.id)
@@ -262,10 +260,16 @@ class ComunicationsController extends GetxController {
         .dontReadComunications
         .removeWhere((element) => element.id == comunication.id);
 
-    coonicationsDontRead.removeWhere((element) => element.id == comunication.id);
+    coonicationsDontRead
+        .removeWhere((element) => element.id == comunication.id);
 
     coonicationsDontRead.refresh();
     // dontReadComunications.refresh();
+    // si ya existe la pagina de comunication detail borrala y crea una nueva
+    if (Get.isRegistered<ComunicationDetailController>()) {
+      Get.back();
+      await 1.delay();
+    }
     Get.toNamed(Routes.comunicationDetail, arguments: comunication);
   }
 }

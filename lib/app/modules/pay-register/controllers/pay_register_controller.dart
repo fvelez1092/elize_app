@@ -65,6 +65,7 @@ class PayRegisterController extends GetxController {
      await EasyLoading.show(
       dismissOnTap: false,
       status: 'Cargando',
+     
       maskType: EasyLoadingMaskType.black,
     );
     DateTime now = DateTime.now();

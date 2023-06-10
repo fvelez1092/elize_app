@@ -20,50 +20,53 @@ class ProfileView extends GetView<ProfileController> {
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
-        children: [
-          MyAppBarWidget(
-              text: "Perfil del representante",
-              onPressedBack: () => Get.back()),
-          // const SizedBox(height: 15),
-          Expanded(
-              child: BodyWidget(
             children: [
-              ContainerSectionWidget(
+              MyAppBarWidget(
+                text: "Perfil del representante",
+                onPressedBack: () => Get.back(),
+                showChangeRepresentative: false,
+              ),
+              // const SizedBox(height: 15),
+              Expanded(
+                  child: BodyWidget(
                 children: [
-                  Center(
-                    child: CircleAvatar(
-                        backgroundColor: Colors.transparent,
-                        radius: 26,
-                        child: Obx(
-                          // ignore: unrelated_type_equality_checks
-                          () => ConnectionSubscriptionController.to.status.value ==
-                                  ConnecctionStatus.online
-                              ? Image.network(
-                                  "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
+                  ContainerSectionWidget(
+                    children: [
+                      Center(
+                        child: CircleAvatar(
+                            backgroundColor: Colors.transparent,
+                            radius: 26,
+                            child: Obx(
+                              // ignore: unrelated_type_equality_checks
+                              () => ConnectionSubscriptionController
+                                          .to.status.value ==
+                                      ConnecctionStatus.online
+                                  ? Image.network(
+                                      "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
 
-                                  // width: 50,
-                                  // height: 50,
-                                  fit: BoxFit.contain,
-                                  // color: Get.theme.colorScheme.onSurface,
-                                )
-                              : Image.asset(
-                                  "assets/images/boy 1.png",
-                                  width: 80,
-                                  height: 80,
-                                  fit: BoxFit.contain,
-                                  // color: Get.theme.colorScheme.onSurface,
-                                ),
-                        )),
-                  ),
-                  Obx(() => controller.isloading.value
-                      ? const SizedBox.shrink()
-                      : FormProfileWidget()),
+                                      // width: 50,
+                                      // height: 50,
+                                      fit: BoxFit.contain,
+                                      // color: Get.theme.colorScheme.onSurface,
+                                    )
+                                  : Image.asset(
+                                      "assets/images/boy 1.png",
+                                      width: 80,
+                                      height: 80,
+                                      fit: BoxFit.contain,
+                                      // color: Get.theme.colorScheme.onSurface,
+                                    ),
+                            )),
+                      ),
+                      Obx(() => controller.isloading.value
+                          ? const SizedBox.shrink()
+                          : FormProfileWidget()),
+                    ],
+                  )
                 ],
-              )
+              ))
             ],
-          ))
-        ],
-      )),
+          )),
     );
   }
 }

@@ -10,6 +10,7 @@ import '../controllers/suggestions_mailbox_controller.dart';
 
 class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
   final textcontroller = TextEditingController();
+  FocusNode focusNode = FocusNode();
 
   SuggestionsMailboxView({super.key});
   @override
@@ -18,74 +19,81 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
-        children: [
-          MyAppBarWidget(
-              text: "Buzón de sugerencias", onPressedBack: () => Get.back()),
-          const SizedBox(height: 15),
-          Expanded(
-              child: BodyWidget(
             children: [
-              ContainerSectionWidget(
+              MyAppBarWidget(
+                  text: "Buzón de sugerencias",
+                  onPressedBack: () => Get.back()),
+              const SizedBox(height: 15),
+              Expanded(
+                  child: BodyWidget(
                 children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 75,
-                    // color: Colors.red,
-                    child: Image.asset(
-                      'assets/images/elize_logo.png',
-                      // fit: BoxFit.contain,
-                      // width: 100,
-                      // height: 100,
-                      // color: Colors.red,
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  Text("Describe alguna sugerencia que tengas, ¡te escuchamos!",
-                      style: Get.textTheme.titleMedium),
-                  const SizedBox(height: 15),
-                  Container(
-                    width: double.infinity,
-                    height: 150,
-                    decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.surface,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          spreadRadius: 5,
-                          blurRadius: 7,
-                          offset:
-                              const Offset(0, 3), // changes position of shadow
+                  ContainerSectionWidget(
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        height: 75,
+                        // color: Colors.red,
+                        child: Image.asset(
+                          'assets/images/elize_logo.png',
+                          // fit: BoxFit.contain,
+                          // width: 100,
+                          // height: 100,
+                          // color: Colors.red,
                         ),
-                      ],
-                    ),
-                    child: TextFormField(
-                      controller: textcontroller,
-                      maxLines: 5,
-                      decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.all(10)),
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  Text(
-                    "La información que nos proporciones será utilizada para mejorar la aplicación.",
-                    style: Get.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 15),
-                  MyButtonWidget(
-                      onPressed: () {
-                        if (textcontroller.text.isNotEmpty) {
-                          controller.sendSuggestions(text: textcontroller.text);
-                        }
-                      },
-                      text: "Enviar")
+                      ),
+                      const SizedBox(height: 15),
+                      Text(
+                          "Describe alguna sugerencia que tengas, ¡te escuchamos!",
+                          style: Get.textTheme.titleMedium),
+                      const SizedBox(height: 15),
+                      Container(
+                        width: double.infinity,
+                        height: 150,
+                        decoration: BoxDecoration(
+                          color: Get.theme.colorScheme.surface,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              spreadRadius: 5,
+                              blurRadius: 7,
+                              offset: const Offset(
+                                  0, 3), // changes position of shadow
+                            ),
+                          ],
+                        ),
+                        child: TextFormField(
+                          controller: textcontroller,
+                          focusNode: focusNode,
+                          maxLines: 5,
+                          decoration: const InputDecoration(
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.all(10)),
+                        ),
+                      ),
+                      const SizedBox(height: 15),
+                      Text(
+                        "La información que nos proporciones será utilizada para mejorar la aplicación.",
+                        style: Get.textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 15),
+                      MyButtonWidget(
+                          onPressed: () {
+                            if (textcontroller.text.isNotEmpty) {
+                              controller.sendSuggestions(
+                                  text: textcontroller.text);
+                            } else {
+                              // foco en el textfield
+                              focusNode.requestFocus();
+                            }
+                          },
+                          text: "Enviar")
+                    ],
+                  )
                 ],
-              )
+              ))
             ],
-          ))
-        ],
-      )),
+          )),
     );
   }
 }

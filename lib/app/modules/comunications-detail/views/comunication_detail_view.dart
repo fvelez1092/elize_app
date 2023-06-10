@@ -31,6 +31,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
             text: "Comunicación",
+            showChangeRepresentative: false,
           ),
           // const SizedBox(height: 10),
           Expanded(

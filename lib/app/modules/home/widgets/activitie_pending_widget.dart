@@ -1,13 +1,14 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
+// import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class ActivitiePendingWidget extends StatelessWidget {
-  const ActivitiePendingWidget({super.key, required this.activity});
+class ActivityPendingWidget extends StatelessWidget {
+  const ActivityPendingWidget({super.key, required this.activity});
   final Activitie activity;
 
   @override
@@ -16,7 +17,7 @@ class ActivitiePendingWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        titleActivitie(),
+        titleactivity(),
         SizedBox(
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
@@ -28,19 +29,100 @@ class ActivitiePendingWidget extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary),
         ),
+        // SizedBox(
+        //   height: GlobalMemory.to.height < 750 ? 7 : 10,
+        // ),
+        Text(
+          activity.detalleActividad.nombre,
+          // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
+          style: TextStyle(
+              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+              fontWeight: FontWeight.normal,
+              color: Get.theme.colorScheme.onSecondary),
+        ),
         SizedBox(
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
-        if (activity.detalleEntrega.habilitarPlazoExtendido)
-        TicketRoundedWidget(
-          backgroundColor: Get.theme.colorScheme.background,
-          text: "Con correccion",
-          style: TextStyle(
-            color: Get.theme.colorScheme.primary,
-            fontWeight: FontWeight.w700,
-            fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-          ),
-        ),
+        if (activity.detalleMesaTrabajo.correccion == 1 ||
+                activity.detalleEntrega.entregado)
+              Row(
+                children: [
+                  if (activity.detalleEntrega.entregado)
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(
+                            Radius.circular(borderRadius)),
+                        color: Get.theme.colorScheme.background,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      child: Row(
+                        children: [
+                          Text(
+                            "entregado",
+                            style: TextStyle(
+                                fontSize:
+                                    GlobalMemory.to.height < 750 ? 10 : 12,
+                                fontWeight: FontWeight.w600,
+                                color: ColorsApp.success),
+                          ),
+                          if (activity.detalleEntrega.entregado)
+                            SizedBox(
+                              width: GlobalMemory.to.height < 750 ? 5 : 7,
+                            ),
+                          if (activity.detalleEntrega.entregado)
+                            Row(
+                              children: [
+                                if (activity
+                                    .detalleMesaTrabajo.archivo.isNotEmpty)
+                                  const Icon(
+                                    Icons.attach_file,
+                                    color: ColorsApp.black,
+                                    size: 14,
+                                  ),
+                                if (activity.detalleMesaTrabajo.comentario
+                                        ?.isNotEmpty ??
+                                    false)
+                                  SizedBox(
+                                    width: GlobalMemory.to.height < 750 ? 3 : 5,
+                                  ),
+                                if (activity.detalleMesaTrabajo.comentario
+                                        ?.isNotEmpty ??
+                                    false)
+                                  const Icon(
+                                    Icons.comment_outlined,
+                                    color: ColorsApp.black,
+                                    size: 14,
+                                  ),
+                              ],
+                            )
+                        ],
+                      ),
+                    ),
+                  if (activity.detalleEntrega.entregado &&
+                      activity.detalleMesaTrabajo.correccion == 1)
+                    const SizedBox(width: 10),
+                  if (activity.detalleEntrega.entregado &&
+                      activity.detalleMesaTrabajo.correccion == 1)
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(
+                            Radius.circular(borderRadius)),
+                        color: Get.theme.colorScheme.background,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      child: Text(
+                        "con corrección",
+                        style: TextStyle(
+                            fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                            fontWeight: FontWeight.w600,
+                            color:
+                                Get.theme.colorScheme.primary.withOpacity(0.8)),
+                      ),
+                    )
+                ],
+              ),
         SizedBox(
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
@@ -56,7 +138,7 @@ class ActivitiePendingWidget extends StatelessWidget {
     );
   }
 
-  Row titleActivitie() {
+  Row titleactivity() {
     return Row(
       children: [
         Container(

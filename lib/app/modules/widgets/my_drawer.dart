@@ -33,7 +33,7 @@ class MyDrawer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 10),
+            const SizedBox(height: 15),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Obx(
@@ -64,48 +64,30 @@ class MyDrawer extends StatelessWidget {
                     color: Get.theme.colorScheme.onPrimary),
                 textAlign: TextAlign.center),
             const SizedBox(height: 10),
-            const Divider(),
-
-            // const SizedBox(height: 8),
-            Container(
-              // color: Colors.red.shade100,
-              padding: const EdgeInsets.only(left: 15),
-              height: 35,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Text(
-                    "Mi perfil",
-                    style: TextStyle(
-                        fontSize: Get.width > 375 ? 14 : 12,
-                        fontWeight: FontWeight.w600,
-                        color: Get.theme.colorScheme.onPrimary),
-                  ),
-                  IconButton(
-                    onPressed: () => Get.toNamed(Routes.profile),
-                    icon: Icon(
-                      size: 18,
-                      Icons.edit,
-                      color: Get.theme.colorScheme.onPrimary,
-                    ),
-                    // constraints: const BoxConstraints(
-                    //   minHeight: 10,
-                    //   minWidth: 10,
-                    // ),
-                  )
-                ],
-              ),
+            const Divider(
+              height: 1,
+              thickness: 1,
             ),
+            
+
+            const SizedBox(height: 8),
+            // const SizedBox(height: 8),
+            
             // const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 15,
               ),
-              child: reprentante(dashboardController.modules.nombresUsuario),
+              child: GestureDetector(
+                onTap: () => Get.toNamed(Routes.profile),
+                child: reprentante(dashboardController.modules.nombresUsuario),
+              ),
             ),
             const SizedBox(height: 8),
-            const Divider(),
+            const Divider(
+              height: 1,
+              thickness: 1,
+            ),
 
             Expanded(
               child: ListView(
@@ -186,7 +168,7 @@ class MyDrawer extends StatelessWidget {
                     ? ColorsApp.background
                     : Colors.transparent,
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              padding:  EdgeInsets.symmetric(horizontal: 12, vertical: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ?7 : 6),
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
                 isSelected:
@@ -282,8 +264,8 @@ class MyDrawer extends StatelessWidget {
       ];
 
   Container reprentante(String name) => Container(
-        padding: EdgeInsets.symmetric(
-            vertical: Get.width > 375 ? 5 : 5, horizontal: 10),
+        padding: const EdgeInsets.symmetric(
+            vertical: 6, horizontal: 10),
         // margin: const EdgeInsets.symmetric(vertical: 3),
         decoration: BoxDecoration(
           color: ColorsApp.background,
@@ -353,7 +335,7 @@ class MyDrawer extends StatelessWidget {
                   color: isSelected
                       ? Get.theme.colorScheme.primary
                       : Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.w700),
+                  fontWeight: FontWeight.normal),
             ),
           ),
         ],

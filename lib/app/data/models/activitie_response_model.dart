@@ -13,7 +13,7 @@ ActivitieResponse typePayResponseModelFromJson(String str) =>
 class ActivitieResponse {
   bool ok;
   dynamic observacion;
-  List<Activitie> datos;
+  List<Activitie>? datos;
   bool verNotas;
 
   ActivitieResponse({
@@ -27,7 +27,12 @@ class ActivitieResponse {
       ActivitieResponse(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: List<Activitie>.from(
+        datos:
+        
+        json["datos"] == null
+            ? null
+            :
+         List<Activitie>.from(
             json["datos"].map((x) => Activitie.fromJson(x))),
         verNotas: json["ver_notas"],
       );
@@ -232,9 +237,9 @@ class DetalleMesaTrabajo {
   dynamic fechaDeberCalificado;
   dynamic fechaDeberModificado;
   dynamic fechaComentarioSubida;
-  dynamic fechaComentarioSubidaModificacion;
+  List<String> fechaComentarioSubidaModificacion;
   dynamic fechaArchivoSubida;
-  dynamic fechaArchivoSubidaModificacion;
+  List<String> fechaArchivoSubidaModificacion;
   bool comentarioEntregado;
   bool archivoEntregado;
   dynamic correccion;
@@ -246,9 +251,9 @@ class DetalleMesaTrabajo {
     this.fechaDeberCalificado,
     this.fechaDeberModificado,
     this.fechaComentarioSubida,
-    this.fechaComentarioSubidaModificacion,
+    required this.fechaComentarioSubidaModificacion,
     this.fechaArchivoSubida,
-    this.fechaArchivoSubidaModificacion,
+    required this.fechaArchivoSubidaModificacion,
     required this.comentarioEntregado,
     required this.archivoEntregado,
     this.correccion,
@@ -263,10 +268,10 @@ class DetalleMesaTrabajo {
         fechaDeberModificado: json["fecha_deber_modificado"],
         fechaComentarioSubida: json["fecha_comentario_subida"],
         fechaComentarioSubidaModificacion:
-            json["fecha_comentario_subida_modificacion"],
+            List<String>.from(json["fecha_comentario_subida_modificacion"].map((x) => x)),
         fechaArchivoSubida: json["fecha_archivo_subida"],
-        fechaArchivoSubidaModificacion:
-            json["fecha_archivo_subida_modificacion"],
+        fechaArchivoSubidaModificacion: List<String>.from(
+            json["fecha_archivo_subida_modificacion"].map((x) => x)),
         comentarioEntregado: json["comentario_entregado"],
         archivoEntregado: json["archivo_entregado"],
         correccion: json["correccion"],

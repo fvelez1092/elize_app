@@ -109,7 +109,7 @@ class CardTaskWidget extends StatelessWidget {
             SizedBox(
               height: GlobalMemory.to.height < 750 ? 5 : 7,
             ),
-            if (activitie.detalleEntrega.habilitarPlazoExtendido ||
+            if (activitie.detalleMesaTrabajo.correccion == 1 ||
                 activitie.detalleEntrega.entregado)
               Row(
                 children: [
@@ -166,9 +166,10 @@ class CardTaskWidget extends StatelessWidget {
                       ),
                     ),
                   if (activitie.detalleEntrega.entregado &&
-                      activitie.detalleEntrega.habilitarPlazoExtendido)
-                    const SizedBox(width: 15),
-                  if (activitie.detalleEntrega.habilitarPlazoExtendido)
+                      activitie.detalleMesaTrabajo.correccion == 1)
+                    const SizedBox(width: 10),
+                  if (activitie.detalleEntrega.entregado &&
+                      activitie.detalleMesaTrabajo.correccion == 1)
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: const BorderRadius.all(
@@ -187,6 +188,28 @@ class CardTaskWidget extends StatelessWidget {
                       ),
                     )
                 ],
+              ),
+            if (!activitie.detalleEntrega.entregado && activitie.finalizado)
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius:
+                      const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      "no entregado",
+                      style: TextStyle(
+                          fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                          fontWeight: FontWeight.w600,
+                          color: ColorsApp.red),
+                    ),
+                  ],
+                ),
               ),
             if (activitie.detalleEntrega.habilitarPlazoExtendido ||
                 activitie.detalleEntrega.entregado)
@@ -217,8 +240,8 @@ class CardTaskWidget extends StatelessWidget {
                           "CUMPLIMIENTO"
                       ? Icon(
                           activitie.detalleCalificacion.calificacion
-                              ? Icons.check
-                              : Icons.close,
+                              ? Icons.task_alt
+                              : Icons.unpublished_outlined,
                           color: activitie.detalleCalificacion.calificacion
                               ? Colors.green
                               : Colors.red,

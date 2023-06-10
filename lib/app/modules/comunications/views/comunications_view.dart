@@ -50,8 +50,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
                       titledontData: "Sin comunicaciones leídas",
-                      subtitleDontData:
-                          "¡Aún no hay comunicaciones leídas!",
+                      subtitleDontData: "¡Aún no hay comunicaciones leídas!",
                       urlSvgDontData: 'assets/svgs/no-comunication.svg',
                     ),
             ),
@@ -94,8 +93,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
           ), // Espacio para elementos superiores
 
           Expanded(
-            child:
-             list.isEmpty
+            child: list.isEmpty
                 ? SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: DontDataWidget(
@@ -124,8 +122,9 @@ class ComunicationsView extends GetView<ComunicationsController> {
                       }
                       return GestureDetector(
                         onTap: () {
-                          controller.onTapComunication(list[index],
-                              fromHome: false);
+                          controller.onTapComunication(
+                            list[index],
+                          );
                         },
                         child: ComunicationWidget(
                           comunication: list[index],

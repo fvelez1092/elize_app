@@ -40,24 +40,29 @@ class PayRegisterView extends GetView<PayRegisterController> {
                     ),
                     drowpDown(controller.valueTypePay, controller.typePay,
                         PaymentType),
+                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
                     Text(
                       "Entidad bancaria",
                       style: stileTextBasic,
                     ),
                     drowpDown(
                         controller.valueBanc, controller.banksEntity, Bank),
+
+                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
                     Text(
                       "Código del comprobante",
                       style: stileTextBasic,
                     ),
                     textField(controller.codeComprobante, "Código"),
+                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
                     Text(
                       "Fecha de pago",
                       style: stileTextBasic,
                     ),
                     pickerDate(context),
+                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
                     Text(
-                      "Comprobantes Adjuntos",
+                      "Comprobante adjunto",
                       style: stileTextBasic,
                     ),
                     boxFile(),

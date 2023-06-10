@@ -1,7 +1,7 @@
-import 'package:elize/app/modules/widgets/app_bar_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
@@ -18,7 +18,7 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
       child: Scaffold(
           body: Column(
         children: [
-          AppBarWidget(
+          MyAppBarWidget(
               text: "Términos y condiciones", onPressedBack: () => Get.back()),
           // const SizedBox(height: 15),
           Expanded(

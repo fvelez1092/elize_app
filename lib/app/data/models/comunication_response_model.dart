@@ -9,8 +9,6 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
 
-String comunicationDontReadResponseToJson(ComunicationResponse data) =>
-    json.encode(data.toJson());
 
 class ComunicationResponse {
   ComunicationResponse({
@@ -22,7 +20,7 @@ class ComunicationResponse {
 
   bool ok;
   dynamic observacion;
-  List<Comunication> datos;
+  List<Comunication>? datos;
   bool verNotas;
 
   factory ComunicationResponse.fromJson(Map<String, dynamic> json) =>
@@ -33,15 +31,10 @@ class ComunicationResponse {
             ? []
             : List<Comunication>.from(
                 json["datos"].map((x) => Comunication.fromJson(x))),
-        verNotas: json["ver_notas"],
+        verNotas: json["ver_notas"] ?? false,
       );
 
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": List<dynamic>.from(datos.map((x) => x.toJson())),
-        "ver_notas": verNotas,
-      };
+
 }
 
 class Comunication {
