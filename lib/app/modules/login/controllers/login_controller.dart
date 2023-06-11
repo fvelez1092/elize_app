@@ -50,7 +50,7 @@ class LoginController extends GetxController {
         password: passwordLController.text,
       );
       // await 2.delay();
-      if (loginresponse.ok) {
+      if (loginresponse.ok && loginresponse.instituciones!=null && loginresponse.instituciones!.isNotEmpty) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         GlobalMemory.to.saveInstitutions(loginresponse);

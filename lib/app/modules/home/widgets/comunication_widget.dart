@@ -44,7 +44,7 @@ class ComunicationWidget extends StatelessWidget {
           Text(
             comunication.asunto,
             style: TextStyle(
-                color: Get.theme.colorScheme.onSecondary,
+                color: Get.theme.colorScheme.onPrimary,
                 fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                 fontWeight: FontWeight.w400),
             maxLines: 2,
@@ -102,7 +102,7 @@ class ComunicationWidget extends StatelessWidget {
     return Text(
       "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('HH:mm').format(date)}",
       style: TextStyle(
-        color: Get.theme.colorScheme.onPrimary,
+        color: Get.theme.colorScheme.onSecondary,
         fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
         fontWeight: FontWeight.w400,
       ),

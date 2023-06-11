@@ -1,5 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
@@ -57,7 +56,7 @@ class ComunicationsWidget extends StatelessWidget {
 
   List<Widget> _buildComunications2(List<Comunication> mysComunications) {
     List<Widget> items = [];
-    String fecha = "";
+    // String fecha = "";
 
     if (mysComunications.isEmpty) {
       items.add(
@@ -105,7 +104,7 @@ class ComunicationsWidget extends StatelessWidget {
                       height: GlobalMemory.to.height < 750 ? 70 : 80,
                       width: GlobalMemory.to.height < 750 ? 70 : 80,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                   ],
@@ -120,15 +119,15 @@ class ComunicationsWidget extends StatelessWidget {
           0, mysComunications.length > 5 ? 5 : mysComunications.length);
     }
 
-    var now = DateTime.now();
+    // var now = DateTime.now();
     for (var item in mysComunications) {
       // var thisDate = item.comunicado.split(".")[0].toLowerCase();
-      var tiempo = getTiempo(
+      // var tiempo = getTiempo(
           // item.fechaComunicacion != null
           //     ? 
-              item.fechaComunicacion!,
+              // item.fechaComunicacion!,
               // : item.comunicado2!,
-          now);
+          // now);
       // if (fecha != thisDate) {
       //   items.add(Row(
       //     mainAxisAlignment: MainAxisAlignment.spaceBetween,

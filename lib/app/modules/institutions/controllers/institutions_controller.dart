@@ -7,7 +7,7 @@ class InstitutionsController extends GetxController {
     int index,
   ) async {
     // GlobalMemory.to.representativeSelected = index;
-     GlobalMemory.to.saveInstitutionSelected(index);
+    GlobalMemory.to.saveInstitutionSelected(index);
     GlobalMemory.to.institutionSelected = index;
     if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
       var idRepresentative = GlobalMemory.to.haveIdRepresentative();
@@ -21,10 +21,18 @@ class InstitutionsController extends GetxController {
           Get.offAndToNamed(Routes.representatives);
         }
       } else {
-        Get.offAndToNamed(Routes.representatives);
+        if (GlobalMemory.to.institutions!.length > 1) {
+          Get.toNamed(Routes.representatives);
+        } else {
+          Get.offAndToNamed(Routes.representatives);
+        }
       }
     } else {
-      Get.offAndToNamed(Routes.accessTypes);
+      if (GlobalMemory.to.institutions!.length > 1) {
+        Get.toNamed(Routes.accessTypes);
+      } else {
+        Get.offAndToNamed(Routes.accessTypes);
+      }
     }
   }
 }

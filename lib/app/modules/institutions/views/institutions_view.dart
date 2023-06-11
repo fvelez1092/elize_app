@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -12,32 +13,71 @@ class InstitutionsView extends GetView<InstitutionsController> {
 
   @override
   Widget build(BuildContext context) {
+
+    var height = MediaQuery.of(context).size.height;
     return SafeArea(
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-          ),
+          padding:  GlobalMemory.to.padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const MyTitleBarWidget(title: 'Instituciones'),
-              // SizedBox(
-              //   height: 10,
-              // ),
+               const SizedBox(height: 10),
+              InkWell(
+                onTap: () async {
+                  // if (GlobalMemory.to.institutions!.length > 1) {
+                  //   Get.offAllNamed(Routes.institutions);
+                  // } else {
+                    await GlobalMemory.to.logout();
+                    Get.offAllNamed(Routes.login);
+                  // }
+                },
+                child: Container(
+                  // padding: const EdgeInsets.all(7),
+                  width: GlobalMemory.to.height < 750 ? 38 : 42,
+                  height: GlobalMemory.to.height < 750 ? 38 : 42,
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.background,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_back,
+                    size: 22,
+                  ),
+                ),
+              ),
+              Container(
+                // color: Colors.red.shade100,
+                height: height * 0.05,
+              ),
+              Center(child: LogoWidget(height: height * 0.12)),
+              SizedBox(
+                height: height * 0.05,
+              ),
               Text(
-                'Por favor seleccione una institución',
+                'Instituciones',
                 style: TextStyle(
-                  // fontSize: 20,
+                  fontSize: height < 850 ? 18 : 20,
                   color: Get.theme.colorScheme.primary,
-
                   fontWeight: FontWeight.bold,
                 ),
                 textAlign: TextAlign.start,
               ),
-              const SizedBox(
-                height: 15,
+              SizedBox(
+                height: height * 0.005,
+              ),
+              Text(
+                'Selecciona una institución para continuar',
+                style: TextStyle(
+                  fontSize: height < 850 ? 12 : 14,
+                  color: Get.theme.colorScheme.onPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.start,
+              ),
+              SizedBox(
+                height: height * 0.02,
               ),
               if (GlobalMemory.to.institutions!.isNotEmpty)
                 Expanded(
@@ -55,7 +95,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
                           course: GlobalMemory
                               .to.institutions![index].nombresUsuario,
                               urlImage: GlobalMemory
-                              .to.institutions![index].ultimoLogo.path,
+                              .to.institutions![index].ultimoLogo?.path,
                           
                         ),
                       );

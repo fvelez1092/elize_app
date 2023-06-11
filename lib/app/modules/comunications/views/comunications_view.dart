@@ -21,8 +21,8 @@ class ComunicationsView extends GetView<ComunicationsController> {
           SelectTabWidget(
             isFirstActivate: controller.isActive,
             items: const [
-              "No leidas",
-              "Leidas",
+              "No leídas",
+              "Leídas",
             ],
           ),
           Expanded(

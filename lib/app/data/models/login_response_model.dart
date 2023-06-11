@@ -68,9 +68,9 @@ class Institution {
   int idusuario;
   int idinstitucion;
   String institucion;
-  Logo ultimoLogo;
-  Logo ultimoLogoCorto;
-  String slogan;
+  Logo? ultimoLogo;
+  Logo? ultimoLogoCorto;
+  String? slogan;
   bool puedemodificar;
   bool recuperacion;
   bool terminos;
@@ -85,8 +85,12 @@ class Institution {
         idusuario: json["idusuario"],
         idinstitucion: json["idinstitucion"],
         institucion: json["institucion"],
-        ultimoLogo: Logo.fromJson(json["ultimo_logo"]),
-        ultimoLogoCorto: Logo.fromJson(json["ultimo_logo_corto"]),
+        ultimoLogo: json["ultimo_logo"] == null
+            ? null
+            : Logo.fromJson(json["ultimo_logo"]),
+        ultimoLogoCorto: json["ultimo_logo_corto"] == null
+            ? null
+            : Logo.fromJson(json["ultimo_logo_corto"]),
         slogan: json["slogan"],
         puedemodificar: json["puedemodificar"],
         recuperacion: json["recuperacion"],
@@ -104,8 +108,8 @@ class Institution {
         "idusuario": idusuario,
         "idinstitucion": idinstitucion,
         "institucion": institucion,
-        "ultimo_logo": ultimoLogo.toJson(),
-        "ultimo_logo_corto": ultimoLogoCorto.toJson(),
+        "ultimo_logo": ultimoLogo?.toJson(),
+        "ultimo_logo_corto": ultimoLogoCorto?.toJson(),
         "slogan": slogan,
         "puedemodificar": puedemodificar,
         "recuperacion": recuperacion,
@@ -218,10 +222,10 @@ class DatosPersonal {
   String anioEscolar;
   String inicio;
   String fin;
-  String logoPeriodo;
-  String logoMinisterio;
-  String logoPeriodoCorto;
-  String? logoReporte;
+  Logo logoPeriodo;
+  Logo logoMinisterio;
+  Logo logoPeriodoCorto;
+  Logo? logoReporte;
   String slogan;
   int decimales;
   bool estado;
@@ -249,10 +253,12 @@ class DatosPersonal {
         anioEscolar: json["anio_escolar"],
         inicio: json["inicio"],
         fin: json["fin"],
-        logoPeriodo: json["logo_periodo"],
-        logoMinisterio: json["logo_ministerio"],
-        logoPeriodoCorto: json["logo_periodo_corto"],
-        logoReporte: json["logo_reporte"],
+        logoPeriodo: Logo.fromJson(json["logo_periodo"]),
+        logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
+        logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
+        logoReporte: json["logo_reporte"] != null
+            ? Logo.fromJson(json["logo_reporte"])
+            : null,
         slogan: json["slogan"],
         decimales: json["decimales"],
         estado: json["estado"],
@@ -265,10 +271,10 @@ class DatosPersonal {
         "anio_escolar": anioEscolar,
         "inicio": inicio,
         "fin": fin,
-        "logo_periodo": logoPeriodo,
-        "logo_ministerio": logoMinisterio,
-        "logo_periodo_corto": logoPeriodoCorto,
-        "logo_reporte": logoReporte,
+        "logo_periodo": logoPeriodo.toJson(),
+        "logo_mineduc": logoMinisterio.toJson(),
+        "logo_periodo_corto": logoPeriodoCorto.toJson(),
+        "logo_reporte": logoReporte?.toJson(),
         "slogan": slogan,
         "decimales": decimales,
         "estado": estado,

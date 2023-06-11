@@ -1,5 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
-import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +17,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
-         backgroundColor: Get.theme.colorScheme.background,
+         backgroundColor: Get.theme.colorScheme.surface,
         body: Container(
           width: double.infinity,
           // color: Get.theme.colorScheme.secondary,
@@ -31,11 +31,26 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                       // pading de la barra de notificaciones
                       MediaQuery.of(context).padding.top,
                 ),
-                // Container(
-                //   // color: Colors.red.shade100,
-                //   height: height * 0.05,
-                // ),
-                MyAppBarWidget(onPressedBack: ()=>Get.back()),
+                Container(
+                  // color: Colors.red.shade100,
+                  height: height * 0.02,
+                ),
+                InkWell(
+                onTap: () => Get.back(),
+                child: Container(
+                  // padding: const EdgeInsets.all(7),
+                  width: GlobalMemory.to.height < 750 ? 38 : 42,
+                  height: GlobalMemory.to.height < 750 ? 38 : 42,
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.background,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_back,
+                    size: 22,
+                  ),
+                ),
+              ),
                 Center(child: LogoWidget(height: height * 0.12)),
                 SizedBox(
                   height: height * 0.05,

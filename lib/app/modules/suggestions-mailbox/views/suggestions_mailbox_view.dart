@@ -10,7 +10,7 @@ import '../controllers/suggestions_mailbox_controller.dart';
 
 class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
   final textcontroller = TextEditingController();
-  FocusNode focusNode = FocusNode();
+  final FocusNode focusNode = FocusNode();
 
   SuggestionsMailboxView({super.key});
   @override

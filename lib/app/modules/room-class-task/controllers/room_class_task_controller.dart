@@ -122,7 +122,7 @@ class RoomClassTaskController extends GetxController {
           noMoreData = true;
         }
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false ) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
@@ -189,7 +189,7 @@ class RoomClassTaskController extends GetxController {
 
         // print(listActivitiesActives);
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false ) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);

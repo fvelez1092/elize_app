@@ -2,7 +2,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
-import 'package:elize/app/data/models/total_home_response_model.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/total_home_provider.dart';

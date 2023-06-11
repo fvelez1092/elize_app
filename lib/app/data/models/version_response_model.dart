@@ -1,8 +1,4 @@
-// To parse this JSON data, do
-//
-//     final versionResponseModel = versionResponseModelFromJson(jsonString);
 
-import 'dart:convert';
 
 class VerionResponseModel {
   bool ok;

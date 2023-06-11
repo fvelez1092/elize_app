@@ -70,13 +70,17 @@ class CardRepresentateWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(names,
-                      style: TextStyle(
-                          fontSize: 12,
-                          color:isSelected != null && isSelected!
-                                ? Get.theme.colorScheme.surface
-                                : Get.theme.colorScheme.secondaryContainer,
-                          fontWeight: FontWeight.w900)),
+                  Text(
+                    names,
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: isSelected != null && isSelected!
+                            ? Get.theme.colorScheme.surface
+                            : Get.theme.colorScheme.secondaryContainer,
+                        fontWeight: FontWeight.w900),
+                        textAlign: TextAlign.center,
+                  ),
+                  if (course != null)
                   const SizedBox(
                     height: 5,
                   ),
@@ -96,36 +100,40 @@ class CardRepresentateWidget extends StatelessWidget {
                         Text(
                           course!,
                           style: TextStyle(
-                            fontSize: 12,
-                            color: isSelected != null && isSelected!
-                                ? Get.theme.colorScheme.surface
-                                : ColorsApp.titleDrawer,
-                                fontWeight: isSelected!=null && isSelected!?FontWeight.w400:FontWeight.normal
-                          ),
+                              fontSize: 12,
+                              color: isSelected != null && isSelected!
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.titleDrawer,
+                              fontWeight: isSelected != null && isSelected!
+                                  ? FontWeight.w400
+                                  : FontWeight.normal),
                         ),
                         if (paralelo != null)
                           Text(
                             " - ",
                             style: TextStyle(
-                              fontSize: 12,
-                              color: isSelected != null && isSelected!
-                                  ? Get.theme.colorScheme.surface
-                                  : ColorsApp.titleDrawer,
-                                  fontWeight: isSelected!=null && isSelected!?FontWeight.w400:FontWeight.normal
-                            ),
+                                fontSize: 12,
+                                color: isSelected != null && isSelected!
+                                    ? Get.theme.colorScheme.surface
+                                    : ColorsApp.titleDrawer,
+                                fontWeight: isSelected != null && isSelected!
+                                    ? FontWeight.w400
+                                    : FontWeight.normal),
                           ),
                         Text(
                           "${paralelo ?? ""} ${modality ?? ""} ",
                           style: TextStyle(
-                            fontSize: 12,
-                            color: isSelected != null && isSelected!
-                                ? Get.theme.colorScheme.surface
-                                : ColorsApp.titleDrawer,
-                                fontWeight: isSelected!=null && isSelected!?FontWeight.w400:FontWeight.normal
-                          ),
+                              fontSize: 12,
+                              color: isSelected != null && isSelected!
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.titleDrawer,
+                              fontWeight: isSelected != null && isSelected!
+                                  ? FontWeight.w400
+                                  : FontWeight.normal),
                         ),
                       ],
                     ),
+                
                 ],
               ),
             )

@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ class MyAppBarWidget extends StatelessWidget {
                     ),
                     maxLines: 2,
                   )
-                : Obx(
+                : Get.isRegistered<DashboardController>() ? Obx(
                     () => Text(
                       dashboardController
                           .modules
@@ -73,7 +74,7 @@ class MyAppBarWidget extends StatelessWidget {
                       ),
                       maxLines: 2,
                     ),
-                  ),
+                  ): Container(),
           ),
           if (showChangeRepresentative)
             InkWell(

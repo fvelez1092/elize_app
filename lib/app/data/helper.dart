@@ -4,6 +4,7 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -57,6 +58,7 @@ Future<void> logout({String? text}) async {
   if (text != null) {
     showSnackBar(text, type: TypeSnackBar.warning);
   }
+  await Get.offAllNamed(Routes.login);
   
 }
 

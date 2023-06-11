@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:elize/app/data/models/version_response_model.dart';
 import 'package:get/get.dart';
 

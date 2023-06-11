@@ -35,11 +35,12 @@ class ChangeRegistersController extends GetxController {
     );
     if (response.ok) {
       versions.value = response.datos!;
-    }
-    if (response.exit == true && GlobalMemory.to.isLogout == false) {
-      logout(text: response.observacion);
     } else {
-      showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      if (response.exit == true && GlobalMemory.to.isLogout == false ) {
+        logout(text: response.observacion);
+      } else {
+        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+      }
     }
 
     await EasyLoading.dismiss();

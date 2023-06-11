@@ -59,7 +59,8 @@ class CollectingView extends GetView<CollectingController> {
                                 ? "\$${controller.totalExpiredWallet}"
                                 : "\$${controller.totalPayMade}",
                             style: TextStyle(
-                                fontSize: GlobalMemory.to.height < 750 ? 32 : 35,
+                                fontSize:
+                                    GlobalMemory.to.height < 750 ? 32 : 35,
                                 fontWeight: FontWeight.w800,
                                 color: Get.theme.colorScheme.primaryContainer)),
                       ),
@@ -86,29 +87,34 @@ class CollectingView extends GetView<CollectingController> {
                             ? const Center(child: CircularProgressIndicator())
                             : controller.data == null ||
                                     controller.data!.productos.isEmpty
-                                ? const DontDataWidget(
-                                    svgDir: 'assets/svgs/bank-card.svg',
-                                    textTitle: "Estás al día",
-                                    textSubtitle:
-                                        "¡Genial!, no tienes deudas pendientes por pagar.",
-                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                                  )
+                                ? Container(
+                                  margin: const EdgeInsets.symmetric(vertical: 5),
+                                  child: const DontDataWidget(
+                                      svgDir: 'assets/svgs/bank-card.svg',
+                                      textTitle: "Estás al día",
+                                      textSubtitle:
+                                          "¡Genial!, no tienes deudas pendientes por pagar.",
+                                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    ),
+                                )
                                 : _payP()
-                        : 
-                        controller.isLoading2.value &&
+                        : controller.isLoading2.value &&
                                 controller.madePayment == null
                             ? const Center(child: CircularProgressIndicator())
                             : controller.madePayment == null ||
                                     controller.madePayment!.isEmpty
-                                ? const DontDataWidget(
-                                    svgDir: 'assets/svgs/bill-receipt.svg',
-                                    textTitle: "Sin pagos realizados",
-                                    textSubtitle:
-                                        "¡Aún no has realizado pagos!",
-                                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                                  )
+                                ? Container(
+                                  margin: const EdgeInsets.symmetric(vertical: 5),
+                                  child: const DontDataWidget(
+                                      svgDir: 'assets/svgs/bill-receipt.svg',
+                                      textTitle: "Sin pagos realizados",
+                                      textSubtitle:
+                                          "¡Aún no has realizado pagos!",
+                                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                    ),
+                                )
                                 : _payR(),
                   ),
                 ]),

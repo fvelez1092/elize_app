@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -21,10 +22,29 @@ class AccesTipesView extends GetView<AccesTipesController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height:
-                    // pading de la barra de notificaciones
-                    MediaQuery.of(context).padding.top,
+              const SizedBox(height: 10),
+              InkWell(
+                onTap: () async {
+                  if (GlobalMemory.to.institutions!.length > 1) {
+                    Get.offAllNamed(Routes.institutions);
+                  } else {
+                    await GlobalMemory.to.logout();
+                    Get.offAllNamed(Routes.login);
+                  }
+                },
+                child: Container(
+                  // padding: const EdgeInsets.all(7),
+                  width: GlobalMemory.to.height < 750 ? 38 : 42,
+                  height: GlobalMemory.to.height < 750 ? 38 : 42,
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.background,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_back,
+                    size: 22,
+                  ),
+                ),
               ),
               Container(
                 // color: Colors.red.shade100,
@@ -35,7 +55,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 height: height * 0.05,
               ),
               Text(
-                'Tyipo de acceso',
+                'Tipo de acceso',
                 style: TextStyle(
                   fontSize: height < 850 ? 18 : 20,
                   color: Get.theme.colorScheme.primary,
@@ -55,6 +75,9 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 ),
                 textAlign: TextAlign.start,
               ),
+              SizedBox(
+                height: height * 0.02,
+              ),
               if (GlobalMemory.to.institution.tiposAccesos.isNotEmpty)
                 Expanded(
                   child: ListView.builder(
@@ -62,12 +85,18 @@ class AccesTipesView extends GetView<AccesTipesController> {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          controller.onTapCard(index);
+                          controller.onTapCard(
+                              index,
+                              GlobalMemory.to.institution.tiposAccesos[index]
+                                  .idtipoAcceso);
                         },
                         child: CardRepresentateWidget(
                           names: GlobalMemory
                               .to.institution.tiposAccesos[index].tipoAcceso,
-                          urlImage: GlobalMemory.to.institution.ultimoLogo.path,
+                              course: GlobalMemory
+                              .to.institution.nombresUsuario,
+                          urlImage:
+                              GlobalMemory.to.institution.ultimoLogo?.path,
                         ),
                       );
                     },

@@ -192,7 +192,7 @@ class ComunicationsController extends GetxController {
 
         // print(listActivitiesActives);
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false ) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
@@ -253,18 +253,11 @@ class ComunicationsController extends GetxController {
   void onTapComunication(
     Comunication comunication,
   ) async {
-    // pushNamed(routeName: '/comunication', comunication: comunication);
-    // remove focus and close keyboard
     Get.focusScope!.unfocus();
 
     if (isLoading.value) return;
     comunication.visto = true;
-
-    //  else {
-    //   dontReadComunications
-    //       .firstWhereOrNull((element) => comunication.id == element.id)
-    //       ?.visto = true;
-    // }
+    
     Get.find<HomeController>()
         .dontReadComunications
         .removeWhere((element) => element.id == comunication.id);
