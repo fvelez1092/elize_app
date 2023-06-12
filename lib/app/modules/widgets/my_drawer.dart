@@ -36,9 +36,12 @@ class MyDrawer extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value ==
-                        ConnecctionStatus.online
+                            ConnecctionStatus.online &&
+                        dashboardController
+                                .representativeSelected.logoPeriodo !=
+                            null
                     ? Image.network(
-                        "$filesUrl/${dashboardController.representativeSelected.logoPeriodo.path}",
+                        "$filesUrl/${dashboardController.representativeSelected.logoPeriodo!.path}",
                         width: double.infinity,
                         height: Get.height * 0.08,
                         fit: BoxFit.contain,
@@ -267,7 +270,7 @@ class MyDrawer extends StatelessWidget {
           children: [
             Obx(
               () => ConnectionSubscriptionController.to.status.value ==
-                      ConnecctionStatus.online
+                      ConnecctionStatus.online && GlobalMemory.to.representative.rutaFoto != null
                   ? Image.network(
                       "$filesUrl/${GlobalMemory.to.representative.rutaFoto}",
                       width: 30,

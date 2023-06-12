@@ -68,6 +68,9 @@ class CardFormWidget extends StatelessWidget {
                 // } else {
                 //   return "Ingrese una cedula";
                 // }
+                // if (value.isEmpty) {
+                //   return "Ingrese una cedula";
+                // }
               },
               controller: controller.emailLController,
               typeKeyboard: TextInputType.number,

@@ -44,6 +44,10 @@ class LoginController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
+      if(emailLController.text.isEmpty || passwordLController.text.isEmpty){
+        showSnackBar('Ingrese sus credenciales', type: TypeSnackBar.warning);
+        return;
+      }
       isLoading.value = true;
       LoginResponse loginresponse = await userProvider.login(
         email: emailLController.text,

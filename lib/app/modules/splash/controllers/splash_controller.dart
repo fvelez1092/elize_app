@@ -36,7 +36,6 @@ class SplashController extends GetxController {
     final institutions = GlobalMemory.to.haveInstitutions()
         ? GlobalMemory.to.institutions
         : null;
-
     if (institutions == null) {
       Get.offAndToNamed(Routes.login);
     } else {
@@ -100,7 +99,9 @@ class SplashController extends GetxController {
             } catch (e) {
               Get.offAndToNamed(Routes.representatives);
             }
-          } else {
+          }
+          
+           else {
             Get.offAndToNamed(Routes.representatives);
           }
         } else {

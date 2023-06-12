@@ -128,8 +128,10 @@ class Module {
         url: json["url"],
         menu: json["menu"],
         descripcion: json["descripcion"],
-        modulosDetalle:json["modulos_detalle"]!=null? List<ModulosDetalle>.from(
-            json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x))):null,
+        modulosDetalle: json["modulos_detalle"] != null
+            ? List<ModulosDetalle>.from(
+                json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x)))
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -140,9 +142,9 @@ class Module {
         "url": url,
         "menu": menu,
         "descripcion": descripcion,
-        "modulos_detalle":
-         modulosDetalle!=null?
-            List<dynamic>.from(modulosDetalle!.map((x) => x.toJson())) :null,
+        "modulos_detalle": modulosDetalle != null
+            ? List<dynamic>.from(modulosDetalle!.map((x) => x.toJson()))
+            : null,
       };
 }
 
@@ -273,10 +275,10 @@ class Representado {
   String subNivelEstudio;
   int idperiodo;
   String periodo;
-  Logo logoPeriodo;
-  Logo logoPeriodoCorto;
-  Logo logoReporte;
-  Logo logoMineduc;
+  Logo? logoPeriodo;
+  Logo? logoPeriodoCorto;
+  Logo? logoReporte;
+  Logo? logoMineduc;
   String rutaFoto;
 
   factory Representado.fromJson(Map<String, dynamic> json) => Representado(
@@ -294,10 +296,18 @@ class Representado {
         subNivelEstudio: json["sub_nivel_estudio"],
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
-       logoPeriodo: Logo.fromJson(json["logo_periodo"]),
-        logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
-        logoReporte: Logo.fromJson(json["logo_reporte"]),
-        logoMineduc: Logo.fromJson(json["logo_mineduc"]),
+        logoPeriodo: 
+         json["logo_periodo"] == null ? null :
+        Logo.fromJson(json["logo_periodo"]),
+        logoPeriodoCorto: 
+          json["logo_periodo_corto"] == null ? null :
+        Logo.fromJson(json["logo_periodo_corto"]),
+        logoReporte:
+          json["logo_reporte"] == null ? null :
+         Logo.fromJson(json["logo_reporte"]),
+        logoMineduc: 
+          json["logo_mineduc"] == null ? null : 
+        Logo.fromJson(json["logo_mineduc"]),
         rutaFoto: json["ruta_foto"],
       );
 
@@ -316,38 +326,38 @@ class Representado {
         "sub_nivel_estudio": subNivelEstudio,
         "idperiodo": idperiodo,
         "periodo": periodo,
-        "logo_periodo": logoPeriodo.toJson(),
-        "logo_periodo_corto": logoPeriodoCorto.toJson(),
-        "logo_reporte": logoReporte.toJson(),
-        "logo_mineduc": logoMineduc.toJson(),
+        "logo_periodo": logoPeriodo?.toJson(),
+        "logo_periodo_corto": logoPeriodoCorto?.toJson(),
+        "logo_reporte": logoReporte?.toJson(),
+        "logo_mineduc": logoMineduc?.toJson(),
         "ruta_foto": rutaFoto,
       };
 }
 
 class Logo {
-    Logo({
-        required this.nombre,
-        required this.nuevoNombre,
-        required this.thumbnail,
-        required this.path,
-    });
+  Logo({
+    required this.nombre,
+    required this.nuevoNombre,
+    required this.thumbnail,
+    required this.path,
+  });
 
-    String nombre;
-    String nuevoNombre;
-    String? thumbnail;
-    String path;
+  String nombre;
+  String nuevoNombre;
+  String? thumbnail;
+  String path;
 
-    factory Logo.fromJson(Map<String, dynamic> json) => Logo(
+  factory Logo.fromJson(Map<String, dynamic> json) => Logo(
         nombre: json["nombre"],
         nuevoNombre: json["nuevo_nombre"],
         thumbnail: json["thumbnail"],
         path: json["path"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "nombre": nombre,
         "nuevo_nombre": nuevoNombre,
         "thumbnail": thumbnail,
         "path": path,
-    };
+      };
 }

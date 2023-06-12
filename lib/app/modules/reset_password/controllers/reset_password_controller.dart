@@ -7,10 +7,14 @@ class ResetPasswordController extends GetxController {
   final isLoading = false.obs;
 
   Future<void> resetPassword(String cedula) async {
-    isLoading.value = true;
     // quitar teclado
     // FocusScope.of(Get.context!).unfocus();
     // qutar foco
+    if(cedula.isEmpty){
+      showSnackBar('Ingrese su número de identificación', type: TypeSnackBar.warning);
+      return;
+    }
+    isLoading.value = true;
     FocusManager.instance.primaryFocus?.unfocus();
     var loginResponse =
         await Get.find<UserProvider>().resetPassword(email: cedula);
