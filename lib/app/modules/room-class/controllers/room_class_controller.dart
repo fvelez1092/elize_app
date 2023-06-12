@@ -56,9 +56,9 @@ class RoomClassController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      if (!isFirst) {
-        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
-      }
+      // if (!isFirst) {
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // }
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();

@@ -37,12 +37,13 @@ class HomeView extends GetView<HomeController> {
             RowSeeMoreWidget(
               title: "Actividades pendientes",
               onPressed: () {
+                // ir a actividades pendientes 22
                 dashboardController.onItemTapped(dashboardController
                     .modules.modulos
                     .indexOf(dashboardController.modules.modulos
                         .firstWhere((element) =>
-                            // id de scool
-                            element.id == 22)));
+                            // url de aula virtual
+                            element.url == "aula_virtual")));
               },
             ),
             SizedBox(
@@ -89,12 +90,13 @@ class HomeView extends GetView<HomeController> {
             RowSeeMoreWidget(
               title: "Comunicaciones no leídas",
               onPressed: () {
+                // ir a comunicaciones 20
                 dashboardController.onItemTapped(dashboardController
                     .modules.modulos
                     .indexOf(dashboardController.modules.modulos
                         .firstWhere((element) =>
-                            // id de comunicaiones
-                            element.id == 20)));
+                            // url de comunicaiones
+                            element.url == "mis_comunicaciones")));
               },
             ),
             SizedBox(

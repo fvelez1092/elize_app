@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 // import 'package:elize/app/modules/widgets/refresh_widget.dart';
@@ -12,29 +13,31 @@ class RoomClassView extends GetView<RoomClassController> {
   const RoomClassView({super.key});
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-      // controller: controller.refreshController,
+    return
+        //  controller.isLoading.value && !controller.list.isEmpty
+        // ? const Center(
+        //     child: CircularProgressIndicator(),
+        //   )
+        // :
+        RefreshIndicator(
       onRefresh: controller.fetchRoomClass,
-      child: Obx(() =>
-          //  controller.isLoading.value && !controller.list.isEmpty
-          // ? const Center(
-          //     child: CircularProgressIndicator(),
-          //   )
-          // :
-          BodyWidget(
-            children: controller.list.isEmpty
-                ? const [
-                    DontDataWidget(
-                      svgDir: 'assets/svgs/work-note 1.svg',
-                      textTitle: "Sin asignaturas configuradas",
-                      textSubtitle:
-                          "¡Al parecer aún no tienes asignaturas registradas!",
-                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                    )
-                  ]
-                : _list(),
-          )),
+      child: Obx(
+        () => BodyWidget(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: controller.list.isEmpty
+              ? const [
+                  DontDataWidget(
+                    svgDir: 'assets/svgs/work-note 1.svg',
+                    textTitle: "Sin asignaturas configuradas",
+                    textSubtitle:
+                        "¡Al parecer aún no tienes asignaturas registradas!",
+                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                  )
+                ]
+              : _list(),
+        ),
+      ),
     );
   }
 

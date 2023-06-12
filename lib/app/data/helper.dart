@@ -27,7 +27,7 @@ const String resourseUrl = '/aula/mostrar-recursos';
 const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
-const String collectingUrl = '/colecturia';
+const String collectingUrl = '/billetera';
 
 const int timeout = 30;
 

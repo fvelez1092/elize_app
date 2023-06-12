@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -87,45 +88,46 @@ class MyInfoWidget extends StatelessWidget {
 
   Container dropDownPeriod() {
     return Container(
-      decoration: BoxDecoration(
-        color: Get.theme.colorScheme.surface.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(25),
-      ),
-      height: GlobalMemory.to.height < 750 ? 40 : 45,
-      width: double.infinity,
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      child:
-      //  DropdownButtonHideUnderline(
-        // child: DropdownButton(
-        //   isExpanded: true,
-        //   value: dashboardController.periodSelected.value,
-        //   onChanged: (value) {
-        //     dashboardController.periodSelected.value = value as String;
-        //   },
-        //   icon: Icon(
-        //     Icons.arrow_drop_down,
-        //     color: Get.theme.colorScheme.onPrimary,
-        //     size: 30,
+        decoration: BoxDecoration(
+          color: Get.theme.colorScheme.surface.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(25),
+        ),
+        height: GlobalMemory.to.height < 750 ? 40 : 45,
+        width: double.infinity,
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        child:
+            //  DropdownButtonHideUnderline(
+            // child: DropdownButton(
+            //   isExpanded: true,
+            //   value: dashboardController.periodSelected.value,
+            //   onChanged: (value) {
+            //     dashboardController.periodSelected.value = value as String;
+            //   },
+            //   icon: Icon(
+            //     Icons.arrow_drop_down,
+            //     color: Get.theme.colorScheme.onPrimary,
+            //     size: 30,
+            //   ),
+            //   items: dashboardController.periodos.map((e) {
+            //     return DropdownMenuItem(
+            //       value: dashboardController.periodos.indexOf(e).toString(),
+            //       child:
+            Text(
+          // e,
+          dashboardController.representativeSelected.periodo,
+          style: TextStyle(
+            color: Get.theme.colorScheme.surface,
+            fontWeight: FontWeight.w500,
+            fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+          ),
+        )
+        //         ),
+        //       );
+        //     }).toList(),
         //   ),
-        //   items: dashboardController.periodos.map((e) {
-        //     return DropdownMenuItem(
-        //       value: dashboardController.periodos.indexOf(e).toString(),
-        //       child:
-               Text(
-                // e,
-                dashboardController.representativeSelected.periodo,
-                style: TextStyle(
-                  color: Get.theme.colorScheme.surface,
-                  fontWeight: FontWeight.w500,
-                  fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-                ),)
-      //         ),
-      //       );
-      //     }).toList(),
-      //   ),
-      // ),
-    );
+        // ),
+        );
   }
 
   Widget buttons() {
@@ -134,10 +136,20 @@ class MyInfoWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
         Obx(
-          ()=> subItem(
-            icon: Icons.account_balance_wallet_outlined,
-            text: int.parse(controller.totalDeuda.value)==0?"Sin":"Deuda",
-            value:int.parse(controller.totalDeuda.value)==0?"deuda": "\$${controller.totalDeuda.value}",
+          () => GestureDetector(
+            onTap: () => Get.toNamed(Routes.collecting),
+            child: Container(
+              color: Colors.transparent,
+              child: subItem(
+                icon: Icons.account_balance_wallet_outlined,
+                text: int.parse(controller.totalDeuda.value) == 0
+                    ? "Sin"
+                    : "Deuda",
+                value: int.parse(controller.totalDeuda.value) == 0
+                    ? "deuda"
+                    : "\$${controller.totalDeuda.value}",
+              ),
+            ),
           ),
         ),
         SizedBox(
@@ -150,10 +162,26 @@ class MyInfoWidget extends StatelessWidget {
           ),
         ),
         Obx(
-          ()=> subItem(
-            icon: Icons.school_outlined,
-            text: controller.totalTareas.value ==0 ?"Sin":"Tareas",
-            value: controller.totalTareas.value==0?"tareas":controller.totalTareas.value.toString(),
+          () => GestureDetector(
+            onTap: () {
+              // ir a tareas
+              dashboardController.onItemTapped(dashboardController
+                  .modules.modulos
+                  .indexOf(dashboardController.modules.modulos
+                      .firstWhere((element) =>
+                          // url de tareas
+                          element.url == "mis_tareas")));
+            },
+            child: Container(
+              color: Colors.transparent,
+              child: subItem(
+                icon: Icons.school_outlined,
+                text: controller.totalTareas.value == 0 ? "Sin" : "Tareas",
+                value: controller.totalTareas.value == 0
+                    ? "tareas"
+                    : controller.totalTareas.value.toString(),
+              ),
+            ),
           ),
         ),
       ],
@@ -203,7 +231,9 @@ class MyInfoWidget extends StatelessWidget {
               value,
               style: TextStyle(
                 color: Get.theme.colorScheme.surface,
-                fontWeight: value=="tareas" || value =="deuda"?FontWeight.normal: FontWeight.w700,
+                fontWeight: value == "tareas" || value == "deuda"
+                    ? FontWeight.normal
+                    : FontWeight.w700,
                 fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
               ),
             ),

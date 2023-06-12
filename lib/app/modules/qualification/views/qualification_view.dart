@@ -20,18 +20,18 @@ class QualificationView extends GetView<QualificationController> {
     return RefreshIndicator(
       // controller: controller.refreshController,
       onRefresh: controller.fetchPartials,
-      child: BodyWidget(
-        children: [
-          Obx(
-            () => controller.isLoading.value && controller.partials.isEmpty
-                ? const Center(
-                    child: CircularProgressIndicator(),
-                  )
-                : ContainerSectionWidget(
-                    children: widgets(),
-                  ),
-          ),
-        ],
+      child: SizedBox(
+        // color: Colors.red,
+        height: double.infinity,
+        child: BodyWidget(
+          children: [
+            Obx(
+              () => ContainerSectionWidget(
+                children: widgets(),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -103,7 +103,7 @@ class HomeController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
     }
     loadingADrComunications.value = false;
   }
@@ -131,7 +131,7 @@ class HomeController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
     }
 
     loadingActivities.value = false;

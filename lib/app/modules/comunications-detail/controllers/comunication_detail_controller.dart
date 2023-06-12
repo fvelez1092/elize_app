@@ -65,7 +65,7 @@ class ComunicationDetailController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id);
-      if (detail.ok) {
+      if (!detail.ok) {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;
@@ -80,7 +80,7 @@ class ComunicationDetailController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;
       await EasyLoading.dismiss();

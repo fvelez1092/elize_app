@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -136,6 +137,12 @@ class SplashController extends GetxController {
       // por lo tanto ya tengo en memoria la institucion y el tipo de acceso
 
       try {
+        final conecction = ConnectionSubscriptionController.to.status.value;
+        if (conecction == ConnecctionStatus.offline) {
+          return showSnackBar('No Tienes Conexión a Internet',
+              type: TypeSnackBar.warning);
+          // refreshController.refreshCompleted();
+        }
         var response = await fetchInitialData(
             idinstitucion: GlobalMemory.to.institution.idinstitucion,
             idperiodo: representative.idperiodo,

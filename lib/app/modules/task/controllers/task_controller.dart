@@ -84,14 +84,14 @@ class TaskController extends GetxController {
     bool search = false,
   }) async {
     try {
-      if (!isFirst) {
+      // if (isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
           return;
         }
-      }
+      // }
 
       if (isFirst) {
         page = 1;
@@ -132,9 +132,9 @@ class TaskController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      if (!isFirst) {
-        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
-      }
+      // if (!isFirst) {
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // }
     }
     isLoading.value = false;
     page++;
@@ -145,14 +145,14 @@ class TaskController extends GetxController {
     bool search = false,
   }) async {
     try {
-      if (!isFirst) {
+      // if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
           return;
         }
-      }
+      // }
 
       if (isFirst) {
         page2 = 1;
@@ -198,9 +198,9 @@ class TaskController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      if (!isFirst) {
-        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
-      }
+      // if (!isFirst) {
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // }
     }
     isLoading2.value = false;
     page2++;

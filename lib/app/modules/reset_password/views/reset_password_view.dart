@@ -83,7 +83,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                   style: TextStyle(
                       fontSize: height < 850 ? 12 : 14,
                       // height: 1.5,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                   textAlign: TextAlign.start,
                 ),

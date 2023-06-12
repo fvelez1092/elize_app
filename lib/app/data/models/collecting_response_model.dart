@@ -24,8 +24,10 @@ class CollectingResponseModel {
       CollectingResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos:json["datos"]!=null? List<DataCollecting>.from(
-            json["datos"].map((x) => DataCollecting.fromJson(x))):null,
+        datos: json["datos"] != null
+            ? List<DataCollecting>.from(
+                json["datos"].map((x) => DataCollecting.fromJson(x)))
+            : null,
         verNotas: json["ver_notas"],
       );
 }
@@ -38,7 +40,7 @@ class DataCollecting {
   String codigoMatricula;
   String cliente;
   DataFacturacion? datosFacturacion;
-  Foto foto;
+  List<Foto?> foto;
   int idcurso;
   int idcursoparalelo;
   String curso;
@@ -47,10 +49,10 @@ class DataCollecting {
   String especialidad;
   String ordenCurso;
   dynamic postulacion;
-  String deudaTotal;
-  String deudaPagada;
-  String descuentoTotal;
-  String deudaPendiente;
+  String? deudaTotal;
+  String? deudaPagada;
+  String? descuentoTotal;
+  String? deudaPendiente;
   List<Producto> productos;
   String observacion;
   String creado;
@@ -96,8 +98,14 @@ class DataCollecting {
         idmatricula: json["idmatricula"],
         codigoMatricula: json["codigo_matricula"],
         cliente: json["cliente"],
-        datosFacturacion:json["datos_facturacion"]!=null? DataFacturacion.fromJson(json["datos_facturacion"]):null,
-        foto: Foto.fromJson(json["foto"]),
+        datosFacturacion: json["datos_facturacion"] != null
+            ? DataFacturacion.fromJson(json["datos_facturacion"])
+            : null,
+        foto: List<Foto?>.from(json["foto"].map((x) {
+          // si x es un map vacio, retornar null
+          if (x.isEmpty) return null;
+          return Foto.fromJson(x);
+        })),
         idcurso: json["idcurso"],
         idcursoparalelo: json["idcursoparalelo"],
         curso: json["curso"],
@@ -110,15 +118,21 @@ class DataCollecting {
         deudaPagada: json["deuda_pagada"],
         descuentoTotal: json["descuento_total"],
         deudaPendiente: json["deuda_pendiente"],
-        productos: List<Producto>.from(
-            json["productos"].map((x) => Producto.fromJson(x))),
+        productos: json["productos"] == null
+            ? []
+            : List<Producto>.from(
+                json["productos"].map((x) => Producto.fromJson(x))),
         observacion: json["observacion"],
         creado: json["creado"],
-        modificado: json["modificado"],
+        modificado: json["modificado"]??"",
         estado: json["estado"],
-        reglasDescuentos: List<ReglasDescuento>.from(
+        reglasDescuentos: 
+        json["reglas_descuentos"] == null
+            ? []
+            :
+        List<ReglasDescuento>.from(
             json["reglas_descuentos"].map((x) => ReglasDescuento.fromJson(x))),
-        representante: json["representante"],
+        representante: json["representante"]??"",
       );
 }
 // To parse this JSON data, do
@@ -248,7 +262,7 @@ class Producto {
   dynamic precioPostulacion;
   int cantidad;
   num deuda;
-  List <Map> pago;
+  List<Map> pago;
   num deudaRestante;
   num? deudaRestante2;
   num? pagoReal;

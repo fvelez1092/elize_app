@@ -5,6 +5,7 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -217,12 +218,20 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                 (element) => GestureDetector(
                   onTap: () async {
                     try {
+                      final conecction =
+                          ConnectionSubscriptionController.to.status.value;
+                      if (conecction == ConnecctionStatus.offline) {
+                        showSnackBar('No Tienes Conexión a Internet',
+                            type: TypeSnackBar.warning);
+                        // refreshController.refreshCompleted();
+                        return;
+                      }
                       _downloadFile(element.path, element.nombre);
                     } catch (e) {
                       if (kDebugMode) {
                         print(e);
                       }
-                      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+                      showSnackBar(unexpectedError, type: TypeSnackBar.error);
                     }
                   },
                   child: shadeContainer(

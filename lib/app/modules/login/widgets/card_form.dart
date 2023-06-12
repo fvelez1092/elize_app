@@ -45,7 +45,7 @@ class CardFormWidget extends StatelessWidget {
               style: TextStyle(
                   fontSize: height < 850 ? 12 : 14,
                   // height: 1.5,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w700,
                   color: Get.theme.colorScheme.onPrimary),
               textAlign: TextAlign.start,
             ),
@@ -85,7 +85,7 @@ class CardFormWidget extends StatelessWidget {
               style: TextStyle(
                   fontSize: height < 850 ? 12 : 14,
                   // height: 1.5,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w700,
                   color: Get.theme.colorScheme.onPrimary),
               textAlign: TextAlign.start,
             ),

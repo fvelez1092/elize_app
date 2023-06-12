@@ -86,6 +86,7 @@ class PayRegisterController extends GetxController {
       "codigo": codeComprobante.text,
       "valor": pdc.total,
       "fecha": DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+      "name": nameFile.value,
     };
     // print(body);
     try {

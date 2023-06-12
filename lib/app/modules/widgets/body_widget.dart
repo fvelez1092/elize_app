@@ -9,13 +9,18 @@ class BodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding:GlobalMemory.to.padding,
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
-          children: children,
+    return SizedBox(
+      // color: Colors.red,
+      height: double.infinity,
+      width: double.infinity,
+      child: Padding(
+        padding:GlobalMemory.to.padding,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
+            children: children,
+          ),
         ),
       ),
     );

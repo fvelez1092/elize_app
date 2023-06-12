@@ -166,7 +166,7 @@ class AddFilesController extends GetxController {
       }
     } catch (e) {
       if (kDebugMode) print(e);
-      showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+      showSnackBar(unexpectedError, type: TypeSnackBar.warning);
     }
 
     isLoading.value = false;

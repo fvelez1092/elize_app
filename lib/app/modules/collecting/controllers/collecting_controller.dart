@@ -5,6 +5,7 @@ import 'package:elize/app/data/providers/expired_wallet_provider.dart';
 import 'package:elize/app/data/providers/made_payments_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -36,6 +37,12 @@ class CollectingController extends GetxController {
   }
 
   Future<void> refresPage() async {
+    final conecction = ConnectionSubscriptionController.to.status.value;
+    if (conecction == ConnecctionStatus.offline) {
+      showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
+      // refreshController.refreshCompleted();
+      return;
+    }
     await Future.wait([
       fetchProducts(isFirst: true),
       fetchExpiredWallet(),
@@ -120,7 +127,7 @@ class CollectingController extends GetxController {
       );
       // sort by date desc
       if (response.ok) {
-        data = response.datos![0];
+        data = response.datos!.isEmpty ? null : response.datos![0];
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
@@ -129,7 +136,7 @@ class CollectingController extends GetxController {
         print(e);
       }
       if (!isFirst) {
-        showSnackBar(dontEthernet, type: TypeSnackBar.warning);
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
     }
     isLoading.value = false;
