@@ -121,9 +121,9 @@ class ComunicationsController extends GetxController {
           }
           coonicationsDontRead.addAll(response.datos!);
         } else {
-          // if (search) {
-          coonicationsDontRead.clear();
-          // }
+          if (isFirst) {
+            coonicationsDontRead.clear();
+          }
 
           noMoreData = true;
         }
@@ -184,15 +184,15 @@ class ComunicationsController extends GetxController {
           }
           comunicationsRead.addAll(response.datos!);
         } else {
-          // if (search) {
-          comunicationsRead.clear();
-          // }
+          if (isFirst) {
+            comunicationsRead.clear();
+          }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false ) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
@@ -259,7 +259,7 @@ class ComunicationsController extends GetxController {
 
     if (isLoading.value) return;
     comunication.visto = true;
-    
+
     Get.find<HomeController>()
         .dontReadComunications
         .removeWhere((element) => element.id == comunication.id);

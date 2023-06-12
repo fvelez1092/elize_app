@@ -91,9 +91,9 @@ class RoomClassResourceController extends GetxController {
           }
           listActivitiesFinish.addAll(response.datos!);
         } else {
-          // if (search) {
-          listActivitiesFinish.value = [];
-          // }
+          if (isFirst) {
+            listActivitiesFinish.value = [];
+          }
           noMoreData2 = true;
         }
 

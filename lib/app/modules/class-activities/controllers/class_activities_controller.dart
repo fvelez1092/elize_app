@@ -121,9 +121,9 @@ class ClassActivitiesController extends GetxController {
           }
           listActivitiesActives.addAll(response.datos!);
         } else {
-          // if (search) {
-          listActivitiesActives.clear();
-          // }
+          if (isFirst) {
+            listActivitiesActives.clear();
+          }
           noMoreData = true;
         }
       } else {
@@ -188,15 +188,15 @@ class ClassActivitiesController extends GetxController {
 
           listActivitiesFinish.addAll(response.datos!);
         } else {
-          // if (search) {
-          listActivitiesFinish.clear();
-          // }
+          if (isFirst) {
+            listActivitiesFinish.clear();
+          }
           noMoreData2 = true;
         }
 
         // print(listActivitiesActives);
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false ) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);

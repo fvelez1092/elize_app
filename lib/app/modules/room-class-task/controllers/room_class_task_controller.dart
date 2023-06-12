@@ -116,9 +116,9 @@ class RoomClassTaskController extends GetxController {
           }
           listActivitiesActives.addAll(response.datos!);
         } else {
-          // if (search) {
-          listActivitiesActives.clear();
-          // }
+          if (isFirst) {
+            listActivitiesActives.clear();
+          }
           noMoreData = true;
         }
       } else {
@@ -181,9 +181,9 @@ class RoomClassTaskController extends GetxController {
           }
           listActivitiesFinish.addAll(response.datos!);
         } else {
-          // if (search) {
-          listActivitiesFinish.clear();
-          // }
+          if (isFirst) {
+            listActivitiesFinish.clear();
+          }
           noMoreData2 = true;
         }
 

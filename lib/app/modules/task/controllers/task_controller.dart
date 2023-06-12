@@ -116,9 +116,9 @@ class TaskController extends GetxController {
           }
           listActivitiesActives.addAll(response.datos!);
         } else {
-          // if (search) {
+          if (isFirst) {
           listActivitiesActives.clear();
-          // }
+          }
           noMoreData = true;
         }
       } else {
@@ -180,9 +180,9 @@ class TaskController extends GetxController {
           }
           listActivitiesFinish.addAll(response.datos!);
         } else {
-          // if (search) {
+          if (isFirst) {
           listActivitiesFinish.clear();
-          // }
+          }
           noMoreData2 = true;
         }
 
