@@ -92,7 +92,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                       ),
                     if (controller.madePayment.datosFacturacion != null)
                       Text(
-                        "Datos de facturacion:",
+                        "Datos de facturación:",
                         style: stileTextBasic,
                       ),
                     const SizedBox(
