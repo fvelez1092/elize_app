@@ -253,7 +253,9 @@ class ComunicationsController extends GetxController {
   void onTapComunication(
     Comunication comunication,
   ) async {
-    Get.focusScope!.unfocus();
+    if (Get.focusScope != null) {
+      Get.focusScope!.unfocus();
+    }
 
     if (isLoading.value) return;
     comunication.visto = true;
