@@ -28,6 +28,8 @@ class PayRegisterController extends GetxController {
   File? file;
   final nameFile = "".obs;
 
+  final isLoading = false.obs;
+
   BankProvider bp;
   PaymentTypeProvider ptp;
 
@@ -68,6 +70,8 @@ class PayRegisterController extends GetxController {
      
       maskType: EasyLoadingMaskType.black,
     );
+    if (isLoading.value) return;
+    isLoading.value = true;
     DateTime now = DateTime.now();
     CollectingController cc = Get.find();
     PayDetailController pdc = Get.find();
@@ -104,9 +108,9 @@ class PayRegisterController extends GetxController {
             dashboardController.representativeSelected.idpersonaEstudiante,
       );
       if (response.ok) {
+        await cc.refresPage();
         Get.back();
         Get.back();
-        cc.refreshController.requestRefresh();
         showSnackBar(response.observacion, type: TypeSnackBar.success);
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.error);
@@ -115,6 +119,7 @@ class PayRegisterController extends GetxController {
       showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
     }finally{
       EasyLoading.dismiss();
+      isLoading.value = false;
     }
     // if(response["ok"]){
     //   showSnackBar("Pago registrado correctamente", type: TypeSnackBar.success);

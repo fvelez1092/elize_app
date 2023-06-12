@@ -17,39 +17,46 @@ class AddFilesView extends GetView<AddFilesController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: Column(
-          children: [
-            MyAppBarWidget(
-              text: "Actualización de ${controller.isFile ? "archivos": "comentario"}",
-              onPressedBack: () => Get.back(),
-              showChangeRepresentative: false,
-            ),
-            // const SizedBox(height: 15),
-            Expanded(
-              child: BodyWidget(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  ContainerSectionWidget(
-                    children: controller.isFile ? _addFiles() : _addComent(),
-                  ),
-                  const SizedBox(height: 15),
-                  SizedBox(
-                    width: 150,
-                    child: MyButtonWidget(
-                      onPressed: !controller.isLoading.value
-                          ? controller.sendFiles
-                          : null,
-                      text: "Guardar",
-                      height: 50,
-                      isLoading: controller.isLoading,
-                    ),
-                  )
-                ],
+      child: WillPopScope(
+        onWillPop: () async => !controller.isLoading.value,
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            children: [
+              MyAppBarWidget(
+                text:
+                    "Actualización de ${controller.isFile ? "archivos" : "comentario"}",
+                onPressedBack: () {
+                  if (controller.isLoading.value) return;
+                  Get.back();
+                },
+                showChangeRepresentative: false,
               ),
-            )
-          ],
+              // const SizedBox(height: 15),
+              Expanded(
+                child: BodyWidget(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    ContainerSectionWidget(
+                      children: controller.isFile ? _addFiles() : _addComent(),
+                    ),
+                    const SizedBox(height: 15),
+                    SizedBox(
+                      width: 150,
+                      child: MyButtonWidget(
+                        onPressed: !controller.isLoading.value
+                            ? controller.sendFiles
+                            : null,
+                        text: "Guardar",
+                        height: 50,
+                        isLoading: controller.isLoading,
+                      ),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

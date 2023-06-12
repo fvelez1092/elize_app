@@ -12,7 +12,7 @@ import '../controllers/pay_register_controller.dart';
 
 class PayRegisterView extends GetView<PayRegisterController> {
   final stileTextBasic = TextStyle(
-      fontSize: GlobalMemory.to.height <750 ?13:15,
+      fontSize: GlobalMemory.to.height < 750 ? 13 : 15,
       fontWeight: FontWeight.w400,
       color: Get.theme.colorScheme.onPrimary);
 
@@ -20,85 +20,90 @@ class PayRegisterView extends GetView<PayRegisterController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MyAppBarWidget(
-              text: "Registro pago",
-              onPressedBack: () => Get.back(),
-            ),
-            // const SizedBox(height: 15),
-            Expanded(
-              child: BodyWidget(
-                children: [
-                  ContainerSectionWidget(children: [
-                    Text(
-                      "Tipo de pago",
-                      style: stileTextBasic,
-                    ),
-                    drowpDown(controller.valueTypePay, controller.typePay,
-                        PaymentType),
-                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
-                    Text(
-                      "Entidad bancaria",
-                      style: stileTextBasic,
-                    ),
-                    drowpDown(
-                        controller.valueBanc, controller.banksEntity, Bank),
-
-                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
-                    Text(
-                      "Código del comprobante",
-                      style: stileTextBasic,
-                    ),
-                    textField(controller.codeComprobante, "Código"),
-                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
-                    Text(
-                      "Fecha de pago",
-                      style: stileTextBasic,
-                    ),
-                    pickerDate(context),
-                    SizedBox(height: GlobalMemory.to.height <750 ?12:15),
-                    Text(
-                      "Comprobante adjunto",
-                      style: stileTextBasic,
-                    ),
-                    boxFile(),
-                    Obx(() => controller.nameFile.value.isNotEmpty
-                        ? Row(
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15, vertical: 10),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(25),
-                                      color:
-                                          Get.theme.colorScheme.onBackground),
-                                  child: Text(controller.nameFile.value),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              CircleAvatar(
-                                backgroundColor: Colors.red,
-                                child: IconButton(
-                                    onPressed: () => controller.deleteFile(),
-                                    icon: Icon(
-                                      Icons.delete,
-                                      color: Get.theme.colorScheme.surface,
-                                    )),
-                              )
-                            ],
-                          )
-                        : const SizedBox.shrink()),
-                  ]),
-                ],
+      child: WillPopScope(
+        onWillPop: () async => !controller.isLoading.value,
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyAppBarWidget(
+                text: "Registro pago",
+                onPressedBack: () {
+                  if (controller.isLoading.value) return;
+                  Get.back();
+                },
               ),
-            ),
-            myFloatinButton(),
-          ],
+              // const SizedBox(height: 15),
+              Expanded(
+                child: BodyWidget(
+                  children: [
+                    ContainerSectionWidget(children: [
+                      Text(
+                        "Tipo de pago",
+                        style: stileTextBasic,
+                      ),
+                      drowpDown(controller.valueTypePay, controller.typePay,
+                          PaymentType),
+                      SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+                      Text(
+                        "Entidad bancaria",
+                        style: stileTextBasic,
+                      ),
+                      drowpDown(
+                          controller.valueBanc, controller.banksEntity, Bank),
+                      SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+                      Text(
+                        "Código del comprobante",
+                        style: stileTextBasic,
+                      ),
+                      textField(controller.codeComprobante, "Código"),
+                      SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+                      Text(
+                        "Fecha de pago",
+                        style: stileTextBasic,
+                      ),
+                      pickerDate(context),
+                      SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+                      Text(
+                        "Comprobante adjunto",
+                        style: stileTextBasic,
+                      ),
+                      boxFile(),
+                      Obx(() => controller.nameFile.value.isNotEmpty
+                          ? Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 10),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(25),
+                                        color:
+                                            Get.theme.colorScheme.onBackground),
+                                    child: Text(controller.nameFile.value),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                CircleAvatar(
+                                  backgroundColor: Colors.red,
+                                  child: IconButton(
+                                      onPressed: () => controller.deleteFile(),
+                                      icon: Icon(
+                                        Icons.delete,
+                                        color: Get.theme.colorScheme.surface,
+                                      )),
+                                )
+                              ],
+                            )
+                          : const SizedBox.shrink()),
+                    ]),
+                  ],
+                ),
+              ),
+              myFloatinButton(),
+            ],
+          ),
         ),
       ),
     );
@@ -131,9 +136,9 @@ class PayRegisterView extends GetView<PayRegisterController> {
         ),
         alignment: Alignment.centerLeft,
         child: Obx(
-          ()=> Text(controller.dateText.value,
+          () => Text(controller.dateText.value,
               style: TextStyle(
-                  fontSize: GlobalMemory.to.height <750 ?16:18,
+                  fontSize: GlobalMemory.to.height < 750 ? 16 : 18,
                   fontWeight: FontWeight.w700,
                   color: Get.theme.colorScheme.primaryContainer)),
         ),
@@ -153,15 +158,14 @@ class PayRegisterView extends GetView<PayRegisterController> {
             borderRadius: BorderRadius.circular(10),
             color: Get.theme.colorScheme.onSurface,
           ),
-          child: 
-          Row(
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
                 "Añadir comprobante",
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height <750 ?14:16,
+                    fontSize: GlobalMemory.to.height < 750 ? 14 : 16,
                     fontWeight: FontWeight.w700,
                     color: Get.theme.colorScheme.surface,
                     height: 1),
@@ -191,13 +195,14 @@ class PayRegisterView extends GetView<PayRegisterController> {
           controller: controller,
           decoration: InputDecoration(
             border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 15),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 0, vertical: 15),
             labelStyle: TextStyle(
                 color: Get.theme.colorScheme.onSurface,
                 fontWeight: FontWeight.w600),
           ),
           style: TextStyle(
-              fontSize:  GlobalMemory.to.height <750 ?16:18,
+              fontSize: GlobalMemory.to.height < 750 ? 16 : 18,
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.primaryContainer),
         ));
@@ -277,7 +282,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
               "Enviar",
               style: TextStyle(
                   color: Get.theme.colorScheme.surface,
-                  fontSize: GlobalMemory.to.height <750 ?16:18,
+                  fontSize: GlobalMemory.to.height < 750 ? 16 : 18,
                   fontWeight: FontWeight.bold),
             ),
             Icon(

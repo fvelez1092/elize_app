@@ -122,6 +122,7 @@ class AddFilesController extends GetxController {
           return;
         }
       }
+      if(isLoading.value) return;
       isLoading.value = true;
       final response = await refreshActivitieProvider.postActivitieFile(
         comentario: !isFile ? comentController.text : null,
@@ -140,23 +141,23 @@ class AddFilesController extends GetxController {
       );
       if (response.ok == true) {
         // if have push activity detail
-        Get.back();
-        Get.back();
         if (Get.isRegistered<ClassActivitiesController>()) {
-          Get.find<ClassActivitiesController>().fetchActiveTask(isFirst: true);
-          Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
-          Get.find<RoomClassTaskController>().fetchActiveTask(isFirst: true);
-          Get.find<RoomClassTaskController>().fetchFinishTask(isFirst: true);
+          await Get.find<ClassActivitiesController>().fetchActiveTask(isFirst: true);
+          await Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
+          await Get.find<RoomClassTaskController>().fetchActiveTask(isFirst: true);
+          await Get.find<RoomClassTaskController>().fetchFinishTask(isFirst: true);
 
         } else {
           // i here from home
 
 
-          Get.find<TaskController>().fetchFinishTask(isFirst: true);
-          Get.find<TaskController>().fetchActiveTask(isFirst: true);
+          await Get.find<TaskController>().fetchFinishTask(isFirst: true);
+          await Get.find<TaskController>().fetchActiveTask(isFirst: true);
           // Get.find<HomeController>().fetchTotales();
-          Get.find<HomeController>().fetchActivitiesPending();
+          await Get.find<HomeController>().fetchActivitiesPending();
         }
+        Get.back();
+        Get.back();
         showSnackBar(response.observacion, type: TypeSnackBar.success);
       } else {
         // logout
