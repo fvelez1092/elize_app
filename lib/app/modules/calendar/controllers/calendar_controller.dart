@@ -7,11 +7,11 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class CalendarController extends GetxController {
   // refres controlller
-  final refreshController = RefreshController(initialRefresh: false);
+  // final refreshController = RefreshController(initialRefresh: false);
   final isLoading = false.obs;
   CalendarProvider cp;
   final events = <Event>[].obs;
@@ -31,7 +31,7 @@ class CalendarController extends GetxController {
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController.refreshCompleted();
+          // refreshController.refreshCompleted();
           return;
         }
       }
@@ -61,6 +61,6 @@ class CalendarController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
+    // refreshController.refreshCompleted();
   }
 }

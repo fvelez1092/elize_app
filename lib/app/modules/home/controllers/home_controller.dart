@@ -11,14 +11,14 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeController extends GetxController {
   // ModulesProvider modulesProvider;
   ActivitiePendingProvider app;
   ComunicationProvider cp;
   TotalHomeProvider totalHomeProvider;
-  final refreshController = RefreshController(initialRefresh: false);
+  // final refreshController = RefreshController(initialRefresh: false);
   final pendingActivity = <Activitie>[].obs;
   final dontReadComunications = <Comunication>[].obs;
   final totalDeuda = "0".obs;
@@ -44,13 +44,13 @@ class HomeController extends GetxController {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
       showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
-      refreshController.refreshCompleted();
+      // refreshController.refreshCompleted();
       return;
     }
     await fetchActivitiesPending();
     await fetchDontReadComunications();
     await fetchTotales();
-    refreshController.refreshCompleted();
+    // refreshController.refreshCompleted();
   }
 
   Future<void> fetchTotales() async {

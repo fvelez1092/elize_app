@@ -9,12 +9,12 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class QualificationController extends GetxController {
   final isLoading = false.obs;
   final isLoadingN = true.obs;
-  final refreshController = RefreshController(initialRefresh: false);
+  // final refreshController = RefreshController(initialRefresh: false);
 
   final partials = <Partial>[].obs;
   late List<Map<String, String>> modes;
@@ -46,11 +46,11 @@ class QualificationController extends GetxController {
         if (conecction == ConnecctionStatus.offline) {
           showSnackBar('No Tienes Conexión a Internet',
               type: TypeSnackBar.warning);
-          refreshController.refreshCompleted();
+          // refreshController.refreshCompleted();
           return;
         }
       }
-      if (refreshController.isRefresh || isFirst) {
+      if ( isFirst) {
         isLoading.value = true;
       }
       var response = await pp.getPartials(
@@ -104,7 +104,7 @@ class QualificationController extends GetxController {
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
           isLoading.value = false;
-          return refreshController.loadNoData();
+          // return refreshController.loadNoData();
         }
       }
     } catch (e) {
@@ -116,7 +116,7 @@ class QualificationController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
+    // refreshController.refreshCompleted();
   }
 
   void onchangePartial(String? value) async {
@@ -140,7 +140,7 @@ class QualificationController extends GetxController {
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('No Tienes Conexión a Internet',
             type: TypeSnackBar.warning);
-        refreshController.refreshCompleted();
+        // refreshController.refreshCompleted();
         return;
       }
 

@@ -12,6 +12,7 @@ class BodyWidget extends StatelessWidget {
     return Padding(
       padding:GlobalMemory.to.padding,
       child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
           crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
           children: children,

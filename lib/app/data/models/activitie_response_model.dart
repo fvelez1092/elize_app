@@ -24,7 +24,7 @@ class ActivitieResponse {
             ? null
             : List<Activitie>.from(
                 json["datos"].map((x) => Activitie.fromJson(x))),
-        verNotas: json["ver_notas"]??false,
+        verNotas: json["ver_notas"] ?? false,
       );
 }
 
@@ -253,4 +253,12 @@ class MyFiles {
         comentario: json["comentario"],
         size: json["size"] ?? json["tamano"],
       );
+// IMPORTANTE PARA QUE HAGA EL POST
+  Map<String, dynamic> toJson() => {
+        "nombre": nombre,
+        "nuevo_nombre": nuevoNombre,
+        "path": path,
+        "eliminado": eliminado,
+        "size": size,
+      };
 }

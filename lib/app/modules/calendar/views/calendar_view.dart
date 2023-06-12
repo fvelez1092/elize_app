@@ -1,7 +1,7 @@
-import 'package:elize/app/modules/home/widgets/activities_widget.dart';
+import 'package:elize/app/modules/home/widgets/events_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
-import 'package:elize/app/modules/widgets/refresh_widget.dart';
+// import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -17,8 +17,8 @@ class CalendarView extends GetView<CalendarController> {
   @override
   Widget build(BuildContext context) {
     DateTime mfocusedDay = DateTime.now();
-    return RefreshWidget(
-      controller: controller.refreshController,
+    return RefreshIndicator(
+      // controller: controller.refreshController,
       onRefresh: controller.fetchEvents,
       child: BodyWidget(children: [
         ContainerSectionWidget(children: [

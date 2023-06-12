@@ -1,7 +1,6 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/refresh_widget.dart';
+// import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -13,33 +12,29 @@ class RoomClassView extends GetView<RoomClassController> {
   const RoomClassView({super.key});
   @override
   Widget build(BuildContext context) {
-    return RefreshWidget(
-      controller: controller.refreshController,
+    return RefreshIndicator(
+      // controller: controller.refreshController,
       onRefresh: controller.fetchRoomClass,
       child: Obx(() =>
-      //  controller.isLoading.value && !controller.list.isEmpty
+          //  controller.isLoading.value && !controller.list.isEmpty
           // ? const Center(
           //     child: CircularProgressIndicator(),
           //   )
           // :
-           controller.list.isEmpty
-              ? Padding(
-                padding: GlobalMemory.to.padding,
-                child: const DontDataWidget(
-                    svgDir: 'assets/svgs/work-note 1.svg',
-                    textTitle: "Sin asignaturas configuradas",
-                    textSubtitle: "¡Al parecer aún no tienes asignaturas registradas!",
-                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
-                  ),
-              )
-              // :Text("data")
-              // else
-              : BodyWidget(
-                  children: [
-                    ..._list(),
-                  ],
-                )),
+          BodyWidget(
+            children: controller.list.isEmpty
+                ? const [
+                    DontDataWidget(
+                      svgDir: 'assets/svgs/work-note 1.svg',
+                      textTitle: "Sin asignaturas configuradas",
+                      textSubtitle:
+                          "¡Al parecer aún no tienes asignaturas registradas!",
+                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                    )
+                  ]
+                : _list(),
+          )),
     );
   }
 

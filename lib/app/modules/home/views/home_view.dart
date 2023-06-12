@@ -6,7 +6,7 @@ import 'package:elize/app/modules/home/widgets/comunication_widget2.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/refresh_widget.dart';
+// import 'package:elize/app/modules/widgets/refresh_widget.dart';
 // import flutter_svg
 
 import 'package:elize/app/routes/app_pages.dart';
@@ -24,8 +24,8 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(
-      builder: (_) => RefreshWidget(
-        controller: controller.refreshController,
+      builder: (_) => RefreshIndicator(
+        // controller: controller.refreshController,
         onRefresh: controller.onRefreshData,
         child: BodyWidget(
           // crossAxisAlignment: CrossAxisAlignment.end,

@@ -7,12 +7,12 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class RoomClassController extends GetxController {
   RoomClassController({required this.cp});
   // navigator propio
-  final refreshController = RefreshController(initialRefresh: false);
+  // final refreshController = RefreshController(initialRefresh: false);
 
   ClassRoomProvider cp;
 
@@ -31,7 +31,7 @@ class RoomClassController extends GetxController {
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('No Tienes Conexión a Internet',
             type: TypeSnackBar.warning);
-        refreshController.refreshCompleted();
+        // refreshController.refreshCompleted();
         return;
       }
     }
@@ -61,7 +61,7 @@ class RoomClassController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
+    // refreshController.refreshCompleted();
     // refreshController.loadComplete();
   }
 }

@@ -38,8 +38,7 @@ class TaskView extends GetView<TaskController> {
                       searchcontroller: controller.searchController,
                       scrollController: controller.scrollController,
                       titledontData: "Sin tareas pendientes",
-                      subtitleDontData:
-                          "¡Genial!, no tienes tareas por hacer",
+                      subtitleDontData: "¡Genial!, no tienes tareas por hacer",
                       urlSvgDontData: 'assets/svgs/ballot-paper 1.svg',
                     )
                   : columActivities(
@@ -62,7 +61,7 @@ class TaskView extends GetView<TaskController> {
     );
   }
 
-   Widget columActivities({
+  Widget columActivities({
     required List<Activitie> list,
     required RxBool isLoading,
     required Function({bool isFirst}) onRefresh,
@@ -75,9 +74,7 @@ class TaskView extends GetView<TaskController> {
     required String subtitleDontData,
   }) {
     return RefreshIndicator(
-      onRefresh: () async {
-        await onRefresh(isFirst: true);
-      },
+      onRefresh: () => onRefresh(isFirst: true),
       child: Column(
         children: [
           // Otros elementos arriba
@@ -95,7 +92,7 @@ class TaskView extends GetView<TaskController> {
           ), // Espacio para elementos superiores
 
           Expanded(
-            child:   list.isEmpty
+            child: list.isEmpty
                 ? SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: DontDataWidget(
@@ -111,9 +108,13 @@ class TaskView extends GetView<TaskController> {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty? list.length + 1 : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty
+                        ? list.length + 1
+                        : list.length,
                     itemBuilder: (context, index) {
-                      if ( isLoading.value && index == list.length && list.isNotEmpty) {
+                      if (isLoading.value &&
+                          index == list.length &&
+                          list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -131,7 +132,5 @@ class TaskView extends GetView<TaskController> {
         ],
       ),
     );
-
-    
   }
 }

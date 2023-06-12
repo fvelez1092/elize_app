@@ -7,7 +7,7 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/refresh_widget.dart';
+// import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
@@ -35,8 +35,8 @@ class CollectingView extends GetView<CollectingController> {
               onPressedBack: Get.back,
             ),
             Expanded(
-              child: RefreshWidget(
-                controller: controller.refreshController,
+              child: RefreshIndicator(
+                // controller: controller.refreshController,
                 onRefresh: controller.refresPage,
                 child: BodyWidget(children: [
                   Obx(

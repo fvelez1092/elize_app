@@ -19,9 +19,9 @@ class EventsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ContainerSectionWidget(
       children: [
-        const SizedBox(
-          height: 10,
-        ),
+        // const SizedBox(
+        //   height: 10,
+        // ),
         isLoading && (events.isEmpty)
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -54,10 +54,11 @@ class EventsWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (events.isNotEmpty) activitiesCount(events.length.toString()),
-        const SizedBox(
-          height: 10,
-        ),
-
+        if (events.isNotEmpty)
+          const SizedBox(
+            height: 10,
+          ),
+          
         if (events.isEmpty)
           const Center(
             child: Text("No hay eventos para hoy"),

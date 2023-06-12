@@ -7,13 +7,13 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class CollectingController extends GetxController {
   final isLoading = false.obs;
   final isLoading2 = false.obs;
   DataCollecting? data;
-  final refreshController = RefreshController(initialRefresh: false);
+  // final refreshController = RefreshController(initialRefresh: false);
   final pays = <int, double>{}.obs;
 
   final totalExpiredWallet = "0.00".obs;
@@ -54,8 +54,7 @@ class CollectingController extends GetxController {
       );
       if (response.ok) {
         madePayment = response.datos!;
-      }
-      else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
@@ -76,8 +75,7 @@ class CollectingController extends GetxController {
       );
       if (response.ok) {
         totalPayMade.value = response.datos![0].total;
-      }
-      else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
@@ -110,7 +108,7 @@ class CollectingController extends GetxController {
 
   Future<void> fetchProducts({bool isFirst = false}) async {
     try {
-      if (refreshController.isRefresh || isFirst) {
+      if (isFirst) {
         isLoading.value = true;
         // data = null;
       }
@@ -123,8 +121,7 @@ class CollectingController extends GetxController {
       // sort by date desc
       if (response.ok) {
         data = response.datos![0];
-      }
-      else{
+      } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
     } catch (e) {
@@ -136,7 +133,7 @@ class CollectingController extends GetxController {
       }
     }
     isLoading.value = false;
-    refreshController.refreshCompleted();
-    refreshController.loadComplete();
+    // refreshController.refreshCompleted();
+    // refreshController.loadComplete();
   }
 }
