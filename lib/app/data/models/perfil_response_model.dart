@@ -41,21 +41,21 @@ class Perfil {
     String nombres;
     String sexo;
     dynamic fechaNacimiento;
-    int idestadoCivil;
-    String estadoCivil;
+    int? idestadoCivil;
+    String? estadoCivil;
     dynamic convencional;
-    String celular;
-    String correo;
+    String? celular;
+    String? correo;
     dynamic correo2;
-    int idprovincia;
-    String provincia;
-    int idcanton;
-    String canton;
-    int idparroquia;
-    String parroquia;
-    String direccion;
+    int? idprovincia;
+    String? provincia;
+    int? idcanton;
+    String? canton;
+    int? idparroquia;
+    String? parroquia;
+    String? direccion;
     dynamic fotoPerfil;
-    String rutaFotoPerfil;
+    String? rutaFotoPerfil;
 
     Perfil({
         required this.institucion,

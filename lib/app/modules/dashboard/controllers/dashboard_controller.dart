@@ -146,9 +146,9 @@ class DashboardController extends GetxController {
       // volver a cargar dashboard con nuevos modulos
 
       if (response.ok) {
-        await GlobalMemory.to.saveModulesFromRepresentative(
-            modules: response,
-            id: representativesActives[index].idpersonaEstudiante);
+        // await GlobalMemory.to.saveModulesFromRepresentative(
+        //     modules: response,
+        //     id: representativesActives[index].idpersonaEstudiante);
         Get.offAllNamed(Routes.dashboard, arguments: response);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

@@ -128,8 +128,8 @@ class GlobalMemory {
     await box.write("modules_$id", modules.toJson());
   }
 
-  ModulesResponse haveModulesFromRepresentative(
-      {required int idPerosnaEstudiante}) {
-    return ModulesResponse.fromJson(box.read("modules_$idPerosnaEstudiante"));
-  }
+  // ModulesResponse haveModulesFromRepresentative(
+  //     {required int idPerosnaEstudiante}) {
+  //   return ModulesResponse.fromJson(box.read("modules_$idPerosnaEstudiante"));
+  // }
 }

@@ -9,35 +9,36 @@ class AccesTipesController extends GetxController {
     int idAccessType,
   ) async {
     // GlobalMemory.to.representativeSelected = index;
-    GlobalMemory.to.tipoAccesoSelected = index;
-    await GlobalMemory.to.saveAccessTypeSelected(index);
-    var idRepresentative = GlobalMemory.to.haveIdRepresentative();
-    if (idRepresentative != null) {
-      try {
-        var modules = GlobalMemory.to.haveModulesFromRepresentative(
-            idPerosnaEstudiante: idRepresentative);
-        Get.offAndToNamed(Routes.dashboard, arguments: modules);
-      } catch (e) {
-        if (idAccessType != 3) {
-          return showSnackBar("Tipo de acceso temporalmente deshabilitado",
-              type: TypeSnackBar.warning);
-        }
-        if (GlobalMemory.to.accessType.datosPersonal!.length > 1) {
-          Get.toNamed(Routes.representatives);
-        } else {
-          Get.offAndToNamed(Routes.representatives);
-        }
-      }
-    } else {
-      if (idAccessType != 3) {
-        return showSnackBar("Tipo de acceso temporalmente deshabilitado",
-            type: TypeSnackBar.warning);
-      }
-      if (GlobalMemory.to.institution.tiposAccesos.length > 1) {
-        Get.toNamed(Routes.representatives);
-      } else {
-        Get.offAndToNamed(Routes.representatives);
-      }
+
+    // var idRepresentative = GlobalMemory.to.haveIdRepresentative();
+    // if (idRepresentative != null) {
+    //   try {
+    //     var modules = GlobalMemory.to.haveModulesFromRepresentative(
+    //         idPerosnaEstudiante: idRepresentative);
+    //     Get.offAndToNamed(Routes.dashboard, arguments: modules);
+    //   } catch (e) {
+    //     if (idAccessType != 3) {
+    //       return showSnackBar("Tipo de acceso temporalmente deshabilitado",
+    //           type: TypeSnackBar.warning);
+    //     }
+    //     if (GlobalMemory.to.accessType.datosPersonal!.length > 1) {
+    //       Get.toNamed(Routes.representatives);
+    //     } else {
+    //       Get.offAndToNamed(Routes.representatives);
+    //     }
+    //   }
+    // } else {
+    if (idAccessType != 3) {
+      return showSnackBar("Tipo de acceso temporalmente deshabilitado",
+          type: TypeSnackBar.warning);
     }
+    // GlobalMemory.to.tipoAccesoSelected = index; porque ya lo hace el metodo de saveAccessTypeSelected
+    await GlobalMemory.to.saveAccessTypeSelected(index);
+    if (GlobalMemory.to.institution.tiposAccesos.length > 1) {
+      Get.toNamed(Routes.representatives);
+    } else {
+      Get.offAndToNamed(Routes.representatives);
+    }
+    // }
   }
 }

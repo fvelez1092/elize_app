@@ -32,9 +32,9 @@ class RepresentativesController extends GetxController {
         serie: GlobalMemory.to.userIdDevice!,
       );
       if (response.ok) {
-        await GlobalMemory.to.saveModulesFromRepresentative(
-            modules: response,
-            id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
+        // await GlobalMemory.to.saveModulesFromRepresentative(
+        //     modules: response,
+        //     id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
         if (response.recuperacion) {
           return Get.offAndToNamed(Routes.confirmPassword);
         }

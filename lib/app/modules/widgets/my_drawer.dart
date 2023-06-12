@@ -220,7 +220,7 @@ class MyDrawer extends StatelessWidget {
           onTap: () => Get.toNamed(Routes.termsConditions),
           child: _containerItem(
             _itemRow(
-              icondata: Icons.info,
+              icondata: Icons.info_outline,
               text: 'Términos y condiciones',
             ),
           ),
