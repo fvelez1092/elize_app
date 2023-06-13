@@ -16,7 +16,7 @@ class SuggestionsMailboxController extends GetxController {
     Get.focusScope!.unfocus();
     await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Enviando sugerencia ...',
+      status: 'Cargando...',
       maskType: EasyLoadingMaskType.black,
     );
     // await 2.delay();
@@ -33,7 +33,7 @@ class SuggestionsMailboxController extends GetxController {
       Get.back();
       showSnackBar(response.observacion, type: TypeSnackBar.info);
     } else {
-      if (response.exit == true && GlobalMemory.to.isLogout == false ) {
+      if (response.exit == true && GlobalMemory.to.isLogout == false) {
         logout(text: response.observacion);
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);

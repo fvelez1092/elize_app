@@ -46,9 +46,7 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
     required String subtitleDontData,
   }) {
     return RefreshIndicator(
-      onRefresh: () async {
-        await onRefresh(isFirst: true);
-      },
+      onRefresh: ()=> onRefresh(isFirst: true),
       child: Column(
         children: [
           // Otros elementos arriba

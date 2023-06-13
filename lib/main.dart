@@ -52,6 +52,7 @@ void main() async {
           transitionDuration: const Duration(milliseconds: 300),
           builder: EasyLoading.init(
               // builder: DevicePreview.appBuilder,
+
               ),
         ),
       )));
@@ -64,14 +65,16 @@ void configLoading() {
     ..displayDuration = const Duration(milliseconds: 1500)
     ..indicatorType = EasyLoadingIndicatorType.ring
     ..loadingStyle = EasyLoadingStyle.custom
+    ..indicatorColor
     ..indicatorSize = 45.0
     ..radius = 10.0
-    ..progressColor = Get.theme.colorScheme.primary
-    ..backgroundColor = Colors.green
-    ..indicatorColor = Colors.yellow
-    ..textColor = Colors.yellow
-    ..maskColor = Colors.blue.withOpacity(0.5)
+    // ..progressColor = Colors.yellow
+    ..backgroundColor = Get.theme.colorScheme.surface
+    ..indicatorColor = ColorsApp.orange
+    ..textColor = Colors.black
+    ..maskColor = Get.theme.colorScheme.primary
     ..userInteractions = false
+    
     // ..userInteractions = false
 
     //dont can let back

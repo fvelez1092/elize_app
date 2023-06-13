@@ -45,7 +45,7 @@ Future<void> logout({String? text}) async {
   GlobalMemory.to.isLogout = true;
   await EasyLoading.show(
     dismissOnTap: false,
-    status: 'Cerrando sesión ...',
+    status: 'Cargando...',
     maskType: EasyLoadingMaskType.black,
   );
   await Get.find<UserProvider>().logout(
@@ -77,7 +77,7 @@ Future<ModulesResponse> fetchInitialData({
   if (showLoading) {
     await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Cargando',
+      status: 'Cargando...',
       maskType: EasyLoadingMaskType.black,
     );
   }

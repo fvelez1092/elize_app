@@ -15,7 +15,7 @@ class RepresentativesController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('No Tienes Conexión a Internet',
+        showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
         return;
       }

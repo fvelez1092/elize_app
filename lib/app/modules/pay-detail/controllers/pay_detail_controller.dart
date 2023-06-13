@@ -16,9 +16,15 @@ class PayDetailController extends GetxController {
         .map((e) => e)
         .reduce((value, element) => value + element);
     // productos quie estan en pays y en productos
-    products = List.from(collectingController.data!.productos.where((element) =>
+    // crear una lista totalmente nueva que no tenga nada que ver con la lista de productos
+    // productos = 
+    products = List<Producto>.from(collectingController.data!.productos.where((element) =>
         collectingController.pays.keys.contains(element.idproducto)));
     // print(products);
+
+    // for (var element in products) {
+    //   element.deudaRestante =1000;
+    // }
     for (var element in products) {
       element.descuento= element.descuentoMostrarEtiqueta && element.estado =="PENDIENTE"
           ? element.descuento is String ? double.parse(element.descuento) : element.descuento

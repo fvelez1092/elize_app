@@ -39,7 +39,7 @@ class CollectingController extends GetxController {
   Future<void> refresPage() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }

@@ -48,14 +48,14 @@ class ComunicationDetailController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('No Tienes Conexión a Internet',
+        showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
         return;
       }
       // isloading.value = true;
       await EasyLoading.show(
         dismissOnTap: false,
-        status: 'Cargando',
+        status: 'Cargando...',
         maskType: EasyLoadingMaskType.black,
       );
       var detail = await cp.getDetalle(
@@ -65,7 +65,7 @@ class ComunicationDetailController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id);
-      if (!detail.ok) {
+      if (detail.ok) {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;

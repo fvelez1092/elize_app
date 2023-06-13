@@ -66,7 +66,7 @@ class PayRegisterController extends GetxController {
     }
      await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Cargando',
+      status: 'Cargando...',
      
       maskType: EasyLoadingMaskType.black,
     );

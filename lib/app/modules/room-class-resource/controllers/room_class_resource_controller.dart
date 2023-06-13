@@ -49,8 +49,8 @@ class RoomClassResourceController extends GetxController {
 
   @override
   void onReady() async {
-    await fetchFinishTask(isFirst: true);
     super.onReady();
+     fetchFinishTask(isFirst: true);
     // fetchResourses(isFirst: true);
   }
 
@@ -62,7 +62,7 @@ class RoomClassResourceController extends GetxController {
       // if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('No Tienes Conexión a Internet',
+          showSnackBar('¡No tienes conexión a internet!',
               type: TypeSnackBar.warning);
           return;
         }

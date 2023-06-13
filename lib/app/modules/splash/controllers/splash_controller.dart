@@ -139,7 +139,7 @@ class SplashController extends GetxController {
       try {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          return showSnackBar('No Tienes Conexión a Internet',
+          return showSnackBar('¡No tienes conexión a internet!',
               type: TypeSnackBar.warning);
           // refreshController.refreshCompleted();
         }

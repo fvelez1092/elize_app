@@ -5,6 +5,7 @@ import 'package:elize/app/data/providers/room_class_resume_provider.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:get/get.dart';
 
 class RoomClassHomeController extends GetxController {
@@ -21,6 +22,12 @@ class RoomClassHomeController extends GetxController {
 
   Future<void> fetchResume() async {
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
+        return;
+      }
       isLoading.value = true;
       final response = await rcrp.getResume(
         idCurso: Get.find<DashboardRoomClassController>().classRoom.id,

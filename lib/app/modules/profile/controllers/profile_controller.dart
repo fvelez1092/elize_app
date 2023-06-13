@@ -45,7 +45,7 @@ class ProfileController extends GetxController {
     isloading.value = true;
     await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Cargando Perfil',
+      status: 'Cargando...',
       maskType: EasyLoadingMaskType.black,
     );
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
@@ -77,13 +77,13 @@ class ProfileController extends GetxController {
     FocusScope.of(Get.context!).unfocus();
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('No Tienes Conexión a Internet', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
       return;
     }
     // isloading.value = true;
     await EasyLoading.show(
       dismissOnTap: false,
-      status: 'Actualizando Perfil ...',
+      status: 'Cargando...',
       maskType: EasyLoadingMaskType.black,
     );
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();

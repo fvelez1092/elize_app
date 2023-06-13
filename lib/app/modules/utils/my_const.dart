@@ -8,8 +8,8 @@ const double sizeIcons360w = 23;
 
 const borderRadius = 15.0;
 
-
-const String unexpectedError = 'Ocurrio un error inesperado, contacte al administrador de la aplicación.';
+const dontNetwork = '¡¡No tienes conexión a internet!!';
+const String unexpectedError = 'Ocurrió un error inesperado. Por favor contáctate con el administrador de la aplicación.';
 
 // map dias de la semana
 const Map<int, String> mapDays = {

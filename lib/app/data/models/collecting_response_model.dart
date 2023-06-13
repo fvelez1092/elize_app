@@ -40,7 +40,7 @@ class DataCollecting {
   String codigoMatricula;
   String cliente;
   DataFacturacion? datosFacturacion;
-  List<Foto?> foto;
+  // List<Foto?> foto;
   int idcurso;
   int idcursoparalelo;
   String curso;
@@ -69,7 +69,7 @@ class DataCollecting {
     required this.codigoMatricula,
     required this.cliente,
     required this.datosFacturacion,
-    required this.foto,
+    // required this.foto,
     required this.idcurso,
     required this.idcursoparalelo,
     required this.curso,
@@ -101,11 +101,11 @@ class DataCollecting {
         datosFacturacion: json["datos_facturacion"] != null
             ? DataFacturacion.fromJson(json["datos_facturacion"])
             : null,
-        foto: List<Foto?>.from(json["foto"].map((x) {
-          // si x es un map vacio, retornar null
-          if (x.isEmpty) return null;
-          return Foto.fromJson(x);
-        })),
+        // foto: List<Foto?>.from(json["foto"].map((x) {
+        //   // si x es un map vacio, retornar null
+        //   if (x.isEmpty) return null;
+        //   return Foto.fromJson(x);
+        // })),
         idcurso: json["idcurso"],
         idcursoparalelo: json["idcursoparalelo"],
         curso: json["curso"],
