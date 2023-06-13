@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-
+import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
@@ -272,11 +272,11 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
   }
 
   Future<void> _downloadFile(String urlDown, String name) async {
-    // final status = await Permission.storage.request();
+    final status = await Permission.storage.request();
     // loading
     showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
-    // if (status.isGranted) {
+    if (status.isGranted) {
     final externalDir = await getExternalStorageDirectory();
     await FlutterDownloader.enqueue(
       url: '$filesUrl/$urlDown',
@@ -287,11 +287,10 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       timeout: 4000,
       allowCellular: true,
     );
-    // } else {
-    //   if (kDebugMode) {
-    //     print("Permission deined");
-    //   }
-    //   // pedir permiso
-    // }
+    } else {
+      if (kDebugMode) {
+        print("Permission deined");
+      }
+    }
   }
 }

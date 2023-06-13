@@ -48,7 +48,6 @@ dependencies:
   onesignal_flutter: ^3.5.1
   password_hash_plus: ^4.0.0
   permission_handler: ^10.2.0
-  pull_to_refresh: ^2.0.0
   table_calendar: ^3.0.9
   table_sticky_headers: ^2.0.5
 

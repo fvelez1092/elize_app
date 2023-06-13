@@ -240,6 +240,9 @@ class Foto {
       };
 }
 
+List<Producto> productosFromJson(String str) =>
+    List<Producto>.from(json.decode(str).map((x) => Producto.fromJson(x)));
+
 class Producto {
   int iddeuda;
   int? idmovimiento;

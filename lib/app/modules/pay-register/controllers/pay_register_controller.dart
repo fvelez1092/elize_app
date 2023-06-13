@@ -93,7 +93,7 @@ class PayRegisterController extends GetxController {
       var response = await prp.registerPay(
         idCliente: cc.data!.id,
         tipoPago: payType,
-        productos: pdc.products,
+        productos: pdc.mysProductsDetails,
         descuento: pdc.disscount,
         pago: pdc.total,
         fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(now),

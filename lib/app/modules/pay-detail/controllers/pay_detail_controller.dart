@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/modules/collecting/controllers/collecting_controller.dart';
 import 'package:get/get.dart';
@@ -7,7 +9,7 @@ class PayDetailController extends GetxController {
   double total = 0;
   double disscount = 0;
   double subTotal = 0;
-  late List<Producto> products;
+  late List<Producto> mysProductsDetails;
 
   @override
   void onInit() {
@@ -18,14 +20,15 @@ class PayDetailController extends GetxController {
     // productos quie estan en pays y en productos
     // crear una lista totalmente nueva que no tenga nada que ver con la lista de productos
     // productos = 
-    products = List<Producto>.from(collectingController.data!.productos.where((element) =>
-        collectingController.pays.keys.contains(element.idproducto)));
+    var productos =List<Producto>.from(collectingController.data!.productos.where((element) =>
+        collectingController.pays.keys.contains(element.idproducto)).toList());
+    mysProductsDetails = productosFromJson(jsonEncode(productos));
     // print(products);
 
     // for (var element in products) {
     //   element.deudaRestante =1000;
     // }
-    for (var element in products) {
+    for (var element in mysProductsDetails) {
       element.descuento= element.descuentoMostrarEtiqueta && element.estado =="PENDIENTE"
           ? element.descuento is String ? double.parse(element.descuento) : element.descuento
           : 0;

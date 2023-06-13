@@ -7,6 +7,7 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
@@ -103,8 +104,13 @@ Future<ModulesResponse> fetchInitialData({
 }
 
 Future<void> downloadFile(String urlDown, String name) async {
-  // final status = await Permission.storage.request();
+  final status = await Permission.storage.request();
   // loading
+  if (status.isDenied) {
+    showSnackBar("No se puede descargar el archivo",
+        type: TypeSnackBar.warning);
+    return;
+  }
   showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
   // if (status.isGranted) {
