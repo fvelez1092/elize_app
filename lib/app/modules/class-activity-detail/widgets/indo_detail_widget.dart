@@ -144,6 +144,16 @@ class InfoDetailWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (controller.activitie.detalleActividad.fechaCreacion != null)
+              Text("Fecha de creación:", style: style2),
+            if (controller.activitie.detalleActividad.fechaCreacion != null)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            if (controller.activitie.detalleActividad.fechaCreacion != null)
+              Text(
+                  "${mapDays[controller.activitie.detalleActividad.fechaCreacion!.weekday]!} ${controller.activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[controller.activitie.detalleActividad.fechaCreacion!.month]} del ${controller.activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(controller.activitie.detalleActividad.fechaCreacion!)}",
+                  style: style),
+            if (controller.activitie.detalleActividad.fechaCreacion != null)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
             Text("Título:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
             Text(

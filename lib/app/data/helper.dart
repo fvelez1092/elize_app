@@ -12,7 +12,8 @@ import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider/path_provider.dart';
 
-const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'https://test.api.elize.com.ec';
+const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 

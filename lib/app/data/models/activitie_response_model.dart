@@ -69,6 +69,7 @@ class DetalleActividad {
   String instrucciones;
   dynamic instruccionesArchivo;
   String? observacion;
+  DateTime? fechaCreacion;
 
   DetalleActividad({
     required this.idactividad,
@@ -87,6 +88,7 @@ class DetalleActividad {
     required this.instrucciones,
     this.instruccionesArchivo,
     required this.observacion,
+    required this.fechaCreacion,
   });
 
   factory DetalleActividad.fromJson(Map<String, dynamic> json) =>
@@ -110,6 +112,9 @@ class DetalleActividad {
             ? null
             : jsonDecode(json["instrucciones_archivo"]),
         observacion: json["observacion"],
+        fechaCreacion: json["fecha_creacion"] != null
+            ? DateTime.parse(json["fecha_creacion"])
+            : null,
       );
 }
 

@@ -99,6 +99,22 @@ class CardTaskWidget extends StatelessWidget {
             SizedBox(
               height: GlobalMemory.to.height < 750 ? 5 : 7,
             ),
+            if (activitie.detalleActividad.fechaCreacion != null)
+              Text(
+                // "$strTime ${timeActivitie}  $tipoTiempo",
+                "Creado el ${mapDays[activitie.detalleActividad.fechaCreacion!.weekday]!.toLowerCase()} ${activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[activitie.detalleActividad.fechaCreacion!.month]} del ${activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(activitie.detalleActividad.fechaCreacion!)}",
+
+                style: TextStyle(
+                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontWeight: FontWeight.normal,
+                    // italics
+                    fontStyle: FontStyle.normal,
+                    color: Get.theme.colorScheme.onSecondary),
+              ),
+            if (activitie.detalleActividad.fechaCreacion != null)
+              SizedBox(
+                height: GlobalMemory.to.height < 750 ? 5 : 7,
+              ),
             Text(
               activitie.detalleActividad.nombre,
               style: TextStyle(
@@ -211,8 +227,8 @@ class CardTaskWidget extends StatelessWidget {
                   ],
                 ),
               ),
-            if (activitie.detalleEntrega.habilitarPlazoExtendido ||
-                activitie.detalleEntrega.entregado)
+            // if (activitie.detalleEntrega.habilitarPlazoExtendido ||
+                // activitie.detalleEntrega.entregado)
               SizedBox(
                 height: GlobalMemory.to.height < 750 ? 5 : 7,
               ),
