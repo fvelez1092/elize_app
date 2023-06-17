@@ -50,7 +50,7 @@ class ProfileView extends GetView<ProfileController> {
                                       // color: Get.theme.colorScheme.onSurface,
                                     )
                                   : Image.asset(
-                                      "assets/images/boy 1.png",
+                                      "assets/images/boy_1.png",
                                       width: 80,
                                       height: 80,
                                       fit: BoxFit.contain,

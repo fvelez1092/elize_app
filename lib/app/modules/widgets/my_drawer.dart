@@ -278,7 +278,7 @@ class MyDrawer extends StatelessWidget {
                       fit: BoxFit.contain,
                     )
                   : Image.asset(
-                      "assets/images/boy 1.png",
+                      "assets/images/boy_1.png",
                       width: 30,
                       height: 30,
                       fit: BoxFit.contain,
