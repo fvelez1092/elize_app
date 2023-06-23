@@ -19,6 +19,7 @@ class QualificationController extends GetxController {
   final partials = <Partial>[].obs;
   late List<Map<String, String>> modes;
   final modeSelected = "1".obs;
+  final isDetail = 1.obs;
   final idPartialSelected = "-1".obs;
   late Partial partialSelected;
 

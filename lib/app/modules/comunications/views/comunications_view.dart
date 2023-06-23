@@ -25,6 +25,9 @@ class ComunicationsView extends GetView<ComunicationsController> {
               "Leídas",
             ],
           ),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
           Expanded(
             child: Obx(
               () => controller.isActive.value == 0
@@ -79,9 +82,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
       child: Column(
         children: [
           // Otros elementos arriba
-          SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
-          ),
+          
           SearchWidget(
             controller: searchcontroller,
             onSearchChanged: onSearchChanged,
