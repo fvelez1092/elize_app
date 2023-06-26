@@ -19,6 +19,7 @@ class InputWidget extends StatelessWidget {
   final Function? onTap;
   final bool border;
   final Function? onTapIcon;
+  final Function? onSubmitted;
 
   InputWidget(
       {Key? key,
@@ -36,6 +37,7 @@ class InputWidget extends StatelessWidget {
       this.onTapIcon,
       this.onTap,
       this.border = false,
+      this.onSubmitted,
       this.selectAllOnTap = false})
       : super(key: key) {
     oscureText.value = oscure;
@@ -57,14 +59,10 @@ class InputWidget extends StatelessWidget {
   }
 
   Widget inputText(double height) => TextFormField(
-        // onFieldSubmitted: (value) {
-        //   //print(controller.isLoading.value);
-        //   if (!controller.isLoading.value) {
-        //     if (controller.formKey.currentState!.validate()) {
-        //       controller.login();
-        //     }
-        //   }
-        // },
+        onFieldSubmitted: (value) {
+          //print(controller.isLoading.value);
+          if (onSubmitted != null) onSubmitted!();
+        },
         onTap: () => selectAllOnTap
             ? controller.selection = TextSelection(
                 baseOffset: 0, extentOffset: controller.value.text.length)
@@ -79,7 +77,6 @@ class InputWidget extends StatelessWidget {
         obscureText: oscureText.value,
         controller: controller,
         keyboardType: typeKeyboard,
-
         decoration: InputDecoration(
           // fillColor: Get.theme.colorScheme.onBackground,
           // filled: true,
