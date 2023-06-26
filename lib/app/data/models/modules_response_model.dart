@@ -37,7 +37,7 @@ class ModulesResponse {
   String observacion;
   String cedula;
   String nombresUsuario;
-  String sexo;
+  String? sexo;
   dynamic fotoPerfil;
   int idpersonaEstudiante;
   String terminosCondiciones;

@@ -1,5 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class TotalWidget extends StatelessWidget {
   const TotalWidget(
@@ -22,18 +24,27 @@ class TotalWidget extends StatelessWidget {
               Text(textMessage1,
                   style: TextStyle(
                       fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-                      fontWeight: FontWeight.w600)),
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onPrimary)),
+              SizedBox(
+                height: GlobalMemory.to.height < 750 ? 3 : 5,
+              ),
               Text(textMessage2,
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12)),
+                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                      color: total < 7
+                          ? Get.theme.colorScheme.error
+                          : ColorsApp.success)),
             ],
           ),
         ),
         Text(total.toStringAsFixed(2),
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 24 : 27,
+              fontSize: GlobalMemory.to.height < 750 ? 23 : 27,
               fontWeight: FontWeight.w600,
-              color: total < 7 ? Colors.red : Colors.green,
+              color: total < 7
+                  ? Get.theme.colorScheme.error
+                  : Get.theme.colorScheme.onPrimary,
             ))
       ],
     );

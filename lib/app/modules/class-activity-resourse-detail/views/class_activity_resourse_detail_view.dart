@@ -107,7 +107,7 @@ class ClassActivityResourseDetailView
         const SizedBox(height: 5),
         HtmlWidget(controller.resourse.detalles),
         const SizedBox(height: 5),
-        if (controller.resourse.archivos!=null)
+        if (controller.resourse.archivos != null)
           ...controller.resourse.archivos!
               .map((element) => GestureDetector(
                   onTap: () async =>
@@ -120,26 +120,33 @@ class ClassActivityResourseDetailView
   }
 
   Future<void> _downloadFile(String urlDown, String name) async {
-    final status = await Permission.storage.request();
-    // loading
-    showSnackBar("Descargando archivo",  type: TypeSnackBar.info);
+    try {
+      final status = await Permission.storage.request();
+      // loading
+      showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
-    if (status.isGranted) {
-      final externalDir = await getExternalStorageDirectory();
-      await FlutterDownloader.enqueue(
-        url: '$filesUrl/$urlDown',
-        savedDir: externalDir!.path,
-        fileName: name,
-        showNotification: true,
-        openFileFromNotification: true,
-        timeout: 4000,
-        allowCellular: true,
-      );
-    } else {
-      if (kDebugMode) {
-        print("Permission deined");
+      if (status.isGranted) {
+        final externalDir = await getExternalStorageDirectory();
+        await FlutterDownloader.enqueue(
+          url: '$filesUrl/$urlDown',
+          savedDir: externalDir!.path,
+          fileName: name,
+          showNotification: true,
+          openFileFromNotification: true,
+          timeout: 4000,
+          allowCellular: true,
+        );
+      } else {
+        if (kDebugMode) {
+          print("Permission deined");
+        }
+        // pedir permiso
       }
-      // pedir permiso
+    } catch (e) {
+      if (kDebugMode) {
+        print("Error al descargar el archivo");
+      print(e);
+      }
     }
   }
 

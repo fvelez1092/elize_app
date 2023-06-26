@@ -98,8 +98,11 @@ class ComunicationWidget extends StatelessWidget {
   }
 
   Widget _buildDate() {
-    DateTime date = comunication.fechaComunicacion!;
+    DateTime date = comunication.fechaComunicacion?? DateTime.now();
     return Text(
+       comunication.fechaComunicacion == null
+          ? "Sin fecha"
+          :
       "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('HH:mm').format(date)}",
       style: TextStyle(
         color: Get.theme.colorScheme.onSecondary,

@@ -100,6 +100,29 @@ class MyDrawer extends StatelessWidget {
                   //   paddingbottom: 8,
                   // ),
                   ..._rowOptionModules(),
+                  if (dc.collecting != null)
+                    GestureDetector(
+                      onTap: () {
+                        Get.back();
+                        Get.toNamed(Routes.collecting);
+                      },
+                      child: Container(
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 15, vertical: 5),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: Colors.transparent,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 5),
+                          // margin: const EdgeInsets.symmetric(vertical: 3),
+                          child: _itemRow(
+                            isSelected: false,
+                            icondata: myIconsModules[dc.collecting!.icono] ??
+                                Icons.help_outline,
+                            text: dc.collecting!.modulo,
+                          )),
+                    ),
                   const SizedBox(height: 8),
                   // MyTitleBarWidget(
                   //   title: 'Más',
@@ -183,27 +206,7 @@ class MyDrawer extends StatelessWidget {
               )),
         ),
       )
-      .toList()
-    ..add(GestureDetector(
-      onTap: () {
-        Get.back();
-        Get.toNamed(Routes.collecting);
-      },
-      child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            color: Colors.transparent,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          // margin: const EdgeInsets.symmetric(vertical: 3),
-          child: _itemRow(
-            isSelected: false,
-            icondata:
-                myIconsModules[dc.collecting!.icono] ?? Icons.help_outline,
-            text: dc.collecting!.modulo,
-          )),
-    ));
+      .toList();
   // agregar uno mas al final
 
   List<Widget> _rowOptionMore() => [
@@ -270,7 +273,8 @@ class MyDrawer extends StatelessWidget {
           children: [
             Obx(
               () => ConnectionSubscriptionController.to.status.value ==
-                      ConnecctionStatus.online && GlobalMemory.to.representative.rutaFoto != null
+                          ConnecctionStatus.online &&
+                      GlobalMemory.to.representative.rutaFoto != null
                   ? Image.network(
                       "$filesUrl/${GlobalMemory.to.representative.rutaFoto}",
                       width: 30,

@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -71,19 +72,19 @@ class CardRepresentateWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    names,
+                    names ,
                     style: TextStyle(
                         fontSize: 12,
                         color: isSelected != null && isSelected!
                             ? Get.theme.colorScheme.surface
                             : Get.theme.colorScheme.secondaryContainer,
                         fontWeight: FontWeight.w900),
-                        textAlign: TextAlign.center,
+                    textAlign: TextAlign.start,
                   ),
                   if (course != null)
-                  const SizedBox(
-                    height: 5,
-                  ),
+                    const SizedBox(
+                      height: 5,
+                    ),
                   // const Text(
                   //   'Curso:',
                   //   style: TextStyle(
@@ -95,12 +96,13 @@ class CardRepresentateWidget extends StatelessWidget {
                   //   height: 4,
                   // ),
                   if (course != null)
-                    Row(
+                    Wrap(
                       children: [
                         Text(
                           course!,
                           style: TextStyle(
-                              fontSize: 12,
+                              fontSize:
+                                  GlobalMemory.to.height < 750 ? 10 : 12,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
@@ -112,7 +114,8 @@ class CardRepresentateWidget extends StatelessWidget {
                           Text(
                             " - ",
                             style: TextStyle(
-                                fontSize: 12,
+                                fontSize:
+                                    GlobalMemory.to.height < 750 ? 10 : 12,
                                 color: isSelected != null && isSelected!
                                     ? Get.theme.colorScheme.surface
                                     : ColorsApp.titleDrawer,
@@ -121,9 +124,10 @@ class CardRepresentateWidget extends StatelessWidget {
                                     : FontWeight.normal),
                           ),
                         Text(
-                          "${paralelo ?? ""} ${modality ?? ""} ",
+                          "${paralelo ?? ""} ${modality ?? ""}",
                           style: TextStyle(
-                              fontSize: 12,
+                              fontSize:
+                                  GlobalMemory.to.height < 750 ? 10 : 12,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
@@ -133,7 +137,6 @@ class CardRepresentateWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                
                 ],
               ),
             )
