@@ -58,12 +58,17 @@ class MyDrawer extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 5),
-            Text(dashboardController.modules.institucion,
-                style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Get.theme.colorScheme.onPrimary),
-                textAlign: TextAlign.center),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: GlobalMemory.to.height < 750 ? 12 : 15),
+              child: Text(dashboardController.modules.institucion,
+                  // "unidad educativa san fransisco de sales de rocafuerte fiscomisional y misional salesiano, 2023",
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onPrimary),
+                  textAlign: TextAlign.center),
+            ),
             const SizedBox(height: 10),
             const Divider(
               height: 1,
@@ -75,8 +80,8 @@ class MyDrawer extends StatelessWidget {
 
             // const SizedBox(height: 8),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 15,
+              padding: EdgeInsets.symmetric(
+                horizontal: GlobalMemory.to.height < 750 ? 12 : 15,
               ),
               child: GestureDetector(
                 onTap: () => Get.toNamed(Routes.profile),
@@ -107,8 +112,10 @@ class MyDrawer extends StatelessWidget {
                         Get.toNamed(Routes.collecting);
                       },
                       child: Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 5),
+                          margin: EdgeInsets.symmetric(
+                              horizontal:
+                                  GlobalMemory.to.height < 750 ? 12 : 15,
+                              vertical: 5),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
                             color: Colors.transparent,
@@ -311,7 +318,8 @@ class MyDrawer extends StatelessWidget {
   Container _containerItem(Widget child) => Container(
       // color: Colors.red,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      margin: const EdgeInsets.symmetric(vertical: 3, horizontal: 15),
+      margin: EdgeInsets.symmetric(
+          vertical: 3, horizontal: GlobalMemory.to.height < 750 ? 12 : 15),
       child: child);
 
   Row _itemRow(
