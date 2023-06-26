@@ -96,6 +96,7 @@ class CardFormWidget extends StatelessWidget {
               hintText: "Contraseña",
               controller: controller.passwordLController,
               oscure: true,
+              onSubmitted: controller.login,
               suffixicon: const Icon(Icons.visibility_off),
               suffixiconalter: const Icon(Icons.visibility),
               onTapIcon: () => oscureText.value = !oscureText.value,
@@ -118,16 +119,15 @@ class CardFormWidget extends StatelessWidget {
                   style: TextStyle(
                     fontSize: height < 850 ? 12 : 14,
                     fontWeight: FontWeight.w800,
-              
+
                     color: Get.theme.colorScheme.onPrimary,
                     // letterSpacing: 1.8,
-                    
                   ),
                   // textAlign: TextAlign.end,
                 ),
               ),
             ),
-              SizedBox(
+            SizedBox(
               height: height * 0.02,
             ),
             MyButtonWidget(
@@ -145,7 +145,6 @@ class CardFormWidget extends StatelessWidget {
             // SizedBox(
             //   height: height * 0.03,
             // ),
-            
           ],
         ),
       ),
