@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -39,10 +40,15 @@ class ProfileView extends GetView<ProfileController> {
                             child: Obx(
                               // ignore: unrelated_type_equality_checks
                               () => ConnectionSubscriptionController
-                                          .to.status.value ==
-                                      ConnecctionStatus.online
+                                              .to.status.value ==
+                                          ConnecctionStatus.online &&
+                                      (dashboardController.modules.fotoPerfil !=
+                                              null ||
+                                          GlobalMemory
+                                                  .to.institution.ultimoLogo !=
+                                              null)
                                   ? Image.network(
-                                      "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
+                                      "$filesUrl/${dashboardController.modules.fotoPerfil ?? GlobalMemory.to.institution.ultimoLogo!.path}",
 
                                       // width: 50,
                                       // height: 50,
