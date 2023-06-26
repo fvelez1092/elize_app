@@ -69,7 +69,7 @@ void showModalEvent(Event event) {
             children: [
               const Text("hora de inicio: ",
                   style: TextStyle(fontWeight: FontWeight.bold)),
-              Text(DateFormat('hh:mm a').format(event.fechaInicio)),
+              Text(DateFormat('HH:mm').format(event.fechaInicio)),
             ],
           ),
           Row(

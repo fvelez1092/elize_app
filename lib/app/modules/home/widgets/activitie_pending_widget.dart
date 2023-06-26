@@ -44,90 +44,87 @@ class ActivityPendingWidget extends StatelessWidget {
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         if (activity.detalleMesaTrabajo.correccion == 1 ||
-                activity.detalleEntrega.entregado)
-              Row(
-                children: [
-                  if (activity.detalleEntrega.entregado)
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(
-                            Radius.circular(borderRadius)),
-                        color: Get.theme.colorScheme.background,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
-                      child: Row(
-                        children: [
-                          Text(
-                            "entregado",
-                            style: TextStyle(
-                                fontSize:
-                                    GlobalMemory.to.height < 750 ? 10 : 12,
-                                fontWeight: FontWeight.w600,
-                                color: ColorsApp.success),
-                          ),
-                          if (activity.detalleEntrega.entregado)
-                            SizedBox(
-                              width: GlobalMemory.to.height < 750 ? 5 : 7,
-                            ),
-                          if (activity.detalleEntrega.entregado)
-                            Row(
-                              children: [
-                                if (activity
-                                    .detalleMesaTrabajo.archivo.isNotEmpty)
-                                  const Icon(
-                                    Icons.attach_file,
-                                    color: ColorsApp.black,
-                                    size: 14,
-                                  ),
-                                if (activity.detalleMesaTrabajo.comentario
-                                        ?.isNotEmpty ??
-                                    false)
-                                  SizedBox(
-                                    width: GlobalMemory.to.height < 750 ? 3 : 5,
-                                  ),
-                                if (activity.detalleMesaTrabajo.comentario
-                                        ?.isNotEmpty ??
-                                    false)
-                                  const Icon(
-                                    Icons.comment_outlined,
-                                    color: ColorsApp.black,
-                                    size: 14,
-                                  ),
-                              ],
-                            )
-                        ],
-                      ),
-                    ),
-                  if (activity.detalleEntrega.entregado &&
-                      activity.detalleMesaTrabajo.correccion == 1)
-                    const SizedBox(width: 10),
-                  if (activity.detalleEntrega.entregado &&
-                      activity.detalleMesaTrabajo.correccion == 1)
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(
-                            Radius.circular(borderRadius)),
-                        color: Get.theme.colorScheme.background,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
-                      child: Text(
-                        "con corrección",
+            activity.detalleEntrega.entregado)
+          Row(
+            children: [
+              if (activity.detalleEntrega.entregado)
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius:
+                        const BorderRadius.all(Radius.circular(borderRadius)),
+                    color: Get.theme.colorScheme.background,
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  child: Row(
+                    children: [
+                      Text(
+                        "entregado",
                         style: TextStyle(
                             fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                             fontWeight: FontWeight.w600,
-                            color:
-                                Get.theme.colorScheme.primary.withOpacity(0.8)),
+                            color: ColorsApp.success),
                       ),
-                    )
-                ],
-              ),
+                      if (activity.detalleEntrega.entregado)
+                        SizedBox(
+                          width: GlobalMemory.to.height < 750 ? 5 : 7,
+                        ),
+                      if (activity.detalleEntrega.entregado)
+                        Row(
+                          children: [
+                            if (activity.detalleMesaTrabajo.archivo.isNotEmpty)
+                              const Icon(
+                                Icons.attach_file,
+                                color: ColorsApp.black,
+                                size: 14,
+                              ),
+                            if (activity.detalleMesaTrabajo.comentario
+                                    ?.isNotEmpty ??
+                                false)
+                              SizedBox(
+                                width: GlobalMemory.to.height < 750 ? 3 : 5,
+                              ),
+                            if (activity.detalleMesaTrabajo.comentario
+                                    ?.isNotEmpty ??
+                                false)
+                              const Icon(
+                                Icons.comment_outlined,
+                                color: ColorsApp.black,
+                                size: 14,
+                              ),
+                          ],
+                        )
+                    ],
+                  ),
+                ),
+              if (activity.detalleEntrega.entregado &&
+                  activity.detalleMesaTrabajo.correccion == 1)
+                const SizedBox(width: 10),
+              if (activity.detalleEntrega.entregado &&
+                  activity.detalleMesaTrabajo.correccion == 1)
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius:
+                        const BorderRadius.all(Radius.circular(borderRadius)),
+                    color: Get.theme.colorScheme.background,
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  child: Text(
+                    "con corrección",
+                    style: TextStyle(
+                        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                        fontWeight: FontWeight.w600,
+                        color: Get.theme.colorScheme.primary.withOpacity(0.8)),
+                  ),
+                )
+            ],
+          ),
         SizedBox(
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         Text(
-          'finaliza el ${activity.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("hh:ss").format(activity.detalleEntrega.fechaEntrega)} ',
+          'finaliza el ${activity.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("HH:mm").format(activity.detalleEntrega.fechaEntrega)} ',
           style: TextStyle(
             fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
             fontWeight: FontWeight.w500,
