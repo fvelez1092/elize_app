@@ -72,7 +72,7 @@ class CardRepresentateWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    names ,
+                    names,
                     style: TextStyle(
                         fontSize: 12,
                         color: isSelected != null && isSelected!
@@ -101,8 +101,7 @@ class CardRepresentateWidget extends StatelessWidget {
                         Text(
                           course!,
                           style: TextStyle(
-                              fontSize:
-                                  GlobalMemory.to.height < 750 ? 10 : 12,
+                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
@@ -126,8 +125,7 @@ class CardRepresentateWidget extends StatelessWidget {
                         Text(
                           "${paralelo ?? ""} ${modality ?? ""}",
                           style: TextStyle(
-                              fontSize:
-                                  GlobalMemory.to.height < 750 ? 10 : 12,
+                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,

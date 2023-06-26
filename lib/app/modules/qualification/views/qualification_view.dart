@@ -6,9 +6,6 @@ import 'package:elize/app/modules/qualification/widgets/total_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/drop_down_button_widget.dart';
-// import 'package:elize/app/modules/widgets/refresh_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
