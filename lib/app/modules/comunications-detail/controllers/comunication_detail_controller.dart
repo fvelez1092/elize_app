@@ -5,6 +5,8 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
+import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -69,6 +71,15 @@ class ComunicationDetailController extends GetxController {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;
+        Get.find<HomeController>()
+            .dontReadComunications
+            .removeWhere((element) => element.id == comunication.id);
+
+        Get.find<ComunicationsController>()
+            .coonicationsDontRead
+            .removeWhere((element) => element.id == comunication.id);
+
+        // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
       } else {
         if (detail.exit == false && GlobalMemory.to.isLogout == false) {
           logout(text: detail.observacion);

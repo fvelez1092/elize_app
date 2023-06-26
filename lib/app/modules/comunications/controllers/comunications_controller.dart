@@ -260,14 +260,7 @@ class ComunicationsController extends GetxController {
     if (isLoading.value) return;
     comunication.visto = true;
 
-    Get.find<HomeController>()
-        .dontReadComunications
-        .removeWhere((element) => element.id == comunication.id);
-
-    coonicationsDontRead
-        .removeWhere((element) => element.id == comunication.id);
-
-    coonicationsDontRead.refresh();
+    
     // dontReadComunications.refresh();
     // si ya existe la pagina de comunication detail borrala y crea una nueva
     if (Get.isRegistered<ComunicationDetailController>()) {
