@@ -60,10 +60,12 @@ class ModulesResponse {
         nombresUsuario: json["nombres_usuario"],
         sexo: json["sexo"],
         fotoPerfil: json["foto_perfil"],
-        idpersonaEstudiante: json["idpersona_estudiante"],
+        idpersonaEstudiante: json["idpersona_estudiante"] ?? 0,
         terminosCondiciones: json["terminos_condiciones"],
-        representados: List<Representado>.from(
-            json["representados"].map((x) => Representado.fromJson(x))),
+        representados: json["representados"] == null
+            ? []
+            : List<Representado>.from(
+                json["representados"].map((x) => Representado.fromJson(x))),
         tipoAcceso: json["tipo_acceso"],
         institucion: json["institucion"],
         puedemodificar: json["puedemodificar"],
@@ -296,18 +298,18 @@ class Representado {
         subNivelEstudio: json["sub_nivel_estudio"],
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
-        logoPeriodo: 
-         json["logo_periodo"] == null ? null :
-        Logo.fromJson(json["logo_periodo"]),
-        logoPeriodoCorto: 
-          json["logo_periodo_corto"] == null ? null :
-        Logo.fromJson(json["logo_periodo_corto"]),
-        logoReporte:
-          json["logo_reporte"] == null ? null :
-         Logo.fromJson(json["logo_reporte"]),
-        logoMineduc: 
-          json["logo_mineduc"] == null ? null : 
-        Logo.fromJson(json["logo_mineduc"]),
+        logoPeriodo: json["logo_periodo"] == null
+            ? null
+            : Logo.fromJson(json["logo_periodo"]),
+        logoPeriodoCorto: json["logo_periodo_corto"] == null
+            ? null
+            : Logo.fromJson(json["logo_periodo_corto"]),
+        logoReporte: json["logo_reporte"] == null
+            ? null
+            : Logo.fromJson(json["logo_reporte"]),
+        logoMineduc: json["logo_mineduc"] == null
+            ? null
+            : Logo.fromJson(json["logo_mineduc"]),
         rutaFoto: json["ruta_foto"],
       );
 

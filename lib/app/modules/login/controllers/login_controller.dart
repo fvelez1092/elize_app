@@ -44,7 +44,7 @@ class LoginController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
-      if(emailLController.text.isEmpty || passwordLController.text.isEmpty){
+      if (emailLController.text.isEmpty || passwordLController.text.isEmpty) {
         showSnackBar('Ingrese sus credenciales', type: TypeSnackBar.warning);
         return;
       }
@@ -54,7 +54,9 @@ class LoginController extends GetxController {
         password: passwordLController.text,
       );
       // await 2.delay();
-      if (loginresponse.ok && loginresponse.instituciones!=null && loginresponse.instituciones!.isNotEmpty) {
+      if (loginresponse.ok &&
+          loginresponse.instituciones != null &&
+          loginresponse.instituciones!.isNotEmpty) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         GlobalMemory.to.saveInstitutions(loginresponse);
@@ -71,10 +73,14 @@ class LoginController extends GetxController {
           tipoAcceso:
               loginresponse.instituciones![0].tiposAccesos[0].tipoAcceso,
           idpersona: loginresponse.instituciones![0].idpersona,
-          idperiodo: loginresponse
-              .instituciones![0].tiposAccesos[0].representatives![0].idperiodo,
+          idperiodo: loginresponse.instituciones![0].tiposAccesos[0]
+                .representatives?[0].idperiodo ??
+              loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0]
+                  .idperiodo,
           idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0]
-              .representatives![0].idpersonaEstudiante,
+                  .representatives?[0].idpersonaEstudiante ??
+              loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0]
+                  .idperiodo,
           plataforma: "MOVIL",
           serie: GlobalMemory.to.userIdDevice!,
         );
