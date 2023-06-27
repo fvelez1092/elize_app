@@ -1,4 +1,3 @@
-
 import 'package:elize/app/modules/collecting/widgets/state_pay_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -45,8 +44,9 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                       height: 4,
                     ),
                     Text(
-                      DateFormat('dd/MM/yyyy hh:mm')
-                          .format(controller.madePayment.fechaMovimiento),
+                      // DateFormat('dd/MM/yyyy hh:mm')
+                      //     .format(controller.madePayment.fechaMovimiento),
+                      "${mapDays[controller.madePayment.fechaMovimiento.weekday]!.toLowerCase()} ${controller.madePayment.fechaMovimiento.day} de ${mapMonths[controller.madePayment.fechaMovimiento.month]} del ${controller.madePayment.fechaMovimiento.year}, ${DateFormat("HH:mm ").format(controller.madePayment.fechaMovimiento)}",
                       style: stileTextBasic,
                     ),
                     const SizedBox(
@@ -68,7 +68,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                       height: 4,
                     ),
                     Text(
-                      dashboardController.representativeSelected.periodo,
+                      controller.madePayment.cursoParalelo,
                       style: stileTextBasic,
                     ),
                     const SizedBox(
@@ -98,11 +98,12 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     const SizedBox(
                       height: 4,
                     ),
-                    if (controller.madePayment.datosFacturacion != null)Text(
-                      "${controller.madePayment.datosFacturacion!.nombres} ${controller.madePayment.datosFacturacion!.apellidoPaterno} ${controller.madePayment.datosFacturacion!.apellidoMaterno}",
-                      style: stileTextBasic.copyWith(
-                          fontWeight: FontWeight.w800, fontSize: 16),
-                    ),
+                    if (controller.madePayment.datosFacturacion != null)
+                      Text(
+                        "${controller.madePayment.datosFacturacion!.nombres} ${controller.madePayment.datosFacturacion!.apellidoPaterno} ${controller.madePayment.datosFacturacion!.apellidoMaterno}",
+                        style: stileTextBasic.copyWith(
+                            fontWeight: FontWeight.w800, fontSize: 16),
+                      ),
                     if (controller.madePayment.datosFacturacion != null)
                       const SizedBox(
                         height: 4,
@@ -143,8 +144,6 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       ),
     );
   }
-
-  
 
   Container main() {
     return Container(

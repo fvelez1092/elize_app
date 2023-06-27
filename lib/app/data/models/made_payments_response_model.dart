@@ -74,6 +74,7 @@ class MadePayment {
   String auditor;
   String ubicacion;
   String nombrePeriodo;
+  String cursoParalelo;
 
   MadePayment({
     required this.id,
@@ -117,6 +118,7 @@ class MadePayment {
     required this.auditor,
     required this.ubicacion,
     required this.nombrePeriodo,
+    required this.cursoParalelo,
   });
 
   factory MadePayment.fromJson(Map<String, dynamic> json) => MadePayment(
@@ -153,8 +155,8 @@ class MadePayment {
         modificado: json["modificado"],
         estado: json["estado"],
         archivo: json["archivo"],
-        descuento: json["descuento"]??'',
-        codigoMatricula: json["codigo_matricula"]??'',
+        descuento: json["descuento"] ?? '',
+        codigoMatricula: json["codigo_matricula"] ?? '',
         idcursoParalelo: json["idcurso_paralelo"],
         curso: json["curso"],
         paralelo: json["paralelo"],
@@ -165,9 +167,10 @@ class MadePayment {
         idpersonaEstudiante: json["idpersona_estudiante"],
         postulacion: json["postulacion"],
         comprobante: json["comprobante"],
-        auditor: json["auditor"]??'',
+        auditor: json["auditor"] ?? '',
         ubicacion: json["ubicacion"],
         nombrePeriodo: json["nombre_periodo"],
+        cursoParalelo: json["curso_paralelo"],
       );
 }
 

@@ -27,9 +27,9 @@ class PayDetailView extends GetView<PayDetailController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             MyAppBarWidget(
-            text:"Detalle de pago",
-            onPressedBack:Get.back,
-          ),
+              text: "Detalle de pago",
+              onPressedBack: Get.back,
+            ),
             Expanded(
               child: BodyWidget(
                 children: [
@@ -49,7 +49,7 @@ class PayDetailView extends GetView<PayDetailController> {
                     const SizedBox(
                       height: 4,
                     ),
-                    Text(dashboardController.representativeSelected.periodo),
+                    Text(controller.collectingController.data!.cursoParalelo),
                     if (controller
                             .collectingController.data!.datosFacturacion !=
                         null)
@@ -277,9 +277,9 @@ class PayDetailView extends GetView<PayDetailController> {
               ),
             const SizedBox(height: 1),
             Text(
-              "${DateFormat('dd MMM').format(p.fechaInicio)} al ${DateFormat('dd MMM').format(p.fechaFin)}",
-              style: stileTextBasic.copyWith(color: Get.theme.colorScheme.onSecondary)
-            ),
+                "${DateFormat('dd MMM').format(p.fechaInicio)} al ${DateFormat('dd MMM').format(p.fechaFin)}",
+                style: stileTextBasic.copyWith(
+                    color: Get.theme.colorScheme.onSecondary)),
           ],
         ),
       );

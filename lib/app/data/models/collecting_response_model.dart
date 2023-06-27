@@ -60,6 +60,7 @@ class DataCollecting {
   bool estado;
   List<ReglasDescuento> reglasDescuentos;
   String representante;
+  String cursoParalelo;
 
   DataCollecting({
     required this.id,
@@ -89,6 +90,7 @@ class DataCollecting {
     required this.estado,
     required this.reglasDescuentos,
     required this.representante,
+    required this.cursoParalelo,
   });
 
   factory DataCollecting.fromJson(Map<String, dynamic> json) => DataCollecting(
@@ -122,7 +124,7 @@ class DataCollecting {
             ? []
             : List<Producto>.from(
                 json["productos"].map((x) => Producto.fromJson(x))),
-        observacion: json["observacion"]??"",
+        observacion: json["observacion"] ?? "",
         creado: json["creado"],
         modificado: json["modificado"] ?? "",
         estado: json["estado"],
@@ -131,6 +133,7 @@ class DataCollecting {
             : List<ReglasDescuento>.from(json["reglas_descuentos"]
                 .map((x) => ReglasDescuento.fromJson(x))),
         representante: json["representante"] ?? "",
+        cursoParalelo: json["curso_paralelo"] ?? "",
       );
 }
 // To parse this JSON data, do

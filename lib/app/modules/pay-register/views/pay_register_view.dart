@@ -122,8 +122,11 @@ class PayRegisterView extends GetView<PayRegisterController> {
           initialDate: DateTime.now(),
           firstDate: DateTime(2018),
           lastDate: DateTime(2030),
-        ).then((value) => controller.dateText.value =
-            value?.toString().split(" ")[0] ?? controller.dateText.value);
+        ).then((value) {
+          controller.dateText.value =
+              value?.toString().split(" ")[0] ?? controller.dateText.value;
+          controller.datePay = value ?? controller.datePay;
+        });
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),

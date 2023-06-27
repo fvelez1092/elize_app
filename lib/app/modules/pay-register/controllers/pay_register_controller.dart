@@ -23,6 +23,7 @@ class PayRegisterController extends GetxController {
   final banksEntity = <Bank>[].obs;
 
   TextEditingController codeComprobante = TextEditingController();
+  late final DateTime? datePay;
   final dateText = "".obs;
 
   File? file;
@@ -64,10 +65,9 @@ class PayRegisterController extends GetxController {
       showSnackBar("Ingrese el comprobante", type: TypeSnackBar.error);
       return;
     }
-     await EasyLoading.show(
+    await EasyLoading.show(
       dismissOnTap: false,
       status: 'Cargando...',
-     
       maskType: EasyLoadingMaskType.black,
     );
     if (isLoading.value) return;
@@ -118,7 +118,7 @@ class PayRegisterController extends GetxController {
       }
     } catch (e) {
       showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
-    }finally{
+    } finally {
       EasyLoading.dismiss();
       isLoading.value = false;
     }

@@ -144,6 +144,7 @@ class DetalleCalificacion {
 }
 
 class DetalleEntrega {
+  bool entregar;
   bool entregado;
   bool calificar;
   DateTime fechaEntrega;
@@ -154,6 +155,7 @@ class DetalleEntrega {
   bool habilitarPlazoExtendido;
 
   DetalleEntrega({
+    required this.entregar,
     required this.entregado,
     required this.calificar,
     required this.fechaEntrega,
@@ -165,6 +167,7 @@ class DetalleEntrega {
   });
 
   factory DetalleEntrega.fromJson(Map<String, dynamic> json) => DetalleEntrega(
+        entregar: json["entregar"],
         entregado: json["entregado"],
         calificar: json["calificar"],
         fechaEntrega: DateTime.parse(json["fecha_entrega"]),
