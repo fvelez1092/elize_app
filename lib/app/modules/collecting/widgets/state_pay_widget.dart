@@ -2,26 +2,27 @@ import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 class StatePayWidget extends StatelessWidget {
   const StatePayWidget({super.key, required this.madePayment});
   final MadePayment madePayment;
   @override
   Widget build(BuildContext context) {
-    
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(50),
-              border: Border.all(
-                color: madePayment.idestadoMovimiento == 2
-                    ? ColorsApp.success
-                    : Get.theme.colorScheme.onSurface,
-                width: 2,
-              )),
+            color: Get.theme.colorScheme.background,
+            borderRadius: BorderRadius.circular(50),
+            // border: Border.all(
+            //   color: madePayment.idestadoMovimiento == 2
+            //       ? ColorsApp.success
+            //       : Get.theme.colorScheme.onSurface,
+            //   width: 2,
+            // ),
+          ),
           child: Text(
             madePayment.estadoMovimiento,
             style: TextStyle(
@@ -59,7 +60,6 @@ class StatePayWidget extends StatelessWidget {
         //     ),
         //   ],
         // )
-      
       ],
     );
   }
