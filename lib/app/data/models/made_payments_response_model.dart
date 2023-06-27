@@ -24,9 +24,11 @@ class MadePaymentsResponseModel {
       MadePaymentsResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos:json["datos"]!=null? List<MadePayment>.from(
-            json["datos"].map((x) => MadePayment.fromJson(x))):null,
-        verNotas: json["ver_notas"]??false,
+        datos: json["datos"] != null
+            ? List<MadePayment>.from(
+                json["datos"].map((x) => MadePayment.fromJson(x)))
+            : null,
+        verNotas: json["ver_notas"] ?? false,
       );
 }
 
@@ -132,7 +134,9 @@ class MadePayment {
         idcliente: json["idcliente"],
         cliente: json["cliente"],
         estadoCliente: json["estado_cliente"],
-        datosFacturacion: json["datos_facturacion"]!=null? DatosFacturacion.fromJson(json["datos_facturacion"]):null,
+        datosFacturacion: json["datos_facturacion"] != null
+            ? DatosFacturacion.fromJson(json["datos_facturacion"])
+            : null,
         tipoPago: List<dynamic>.from(json["tipo_pago"].map((x) => x)),
         total: json["total"],
         totalPago: List<TotalPago>.from(
@@ -149,8 +153,8 @@ class MadePayment {
         modificado: json["modificado"],
         estado: json["estado"],
         archivo: json["archivo"],
-        descuento: json["descuento"],
-        codigoMatricula: json["codigo_matricula"],
+        descuento: json["descuento"]??'',
+        codigoMatricula: json["codigo_matricula"]??'',
         idcursoParalelo: json["idcurso_paralelo"],
         curso: json["curso"],
         paralelo: json["paralelo"],
@@ -161,7 +165,7 @@ class MadePayment {
         idpersonaEstudiante: json["idpersona_estudiante"],
         postulacion: json["postulacion"],
         comprobante: json["comprobante"],
-        auditor: json["auditor"],
+        auditor: json["auditor"]??'',
         ubicacion: json["ubicacion"],
         nombrePeriodo: json["nombre_periodo"],
       );
@@ -381,7 +385,7 @@ class Pago {
 }
 
 class Precio {
-  int valor;
+  dynamic valor;
   DateTime fecha;
 
   Precio({

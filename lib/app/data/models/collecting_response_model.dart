@@ -122,17 +122,15 @@ class DataCollecting {
             ? []
             : List<Producto>.from(
                 json["productos"].map((x) => Producto.fromJson(x))),
-        observacion: json["observacion"],
+        observacion: json["observacion"]??"",
         creado: json["creado"],
-        modificado: json["modificado"]??"",
+        modificado: json["modificado"] ?? "",
         estado: json["estado"],
-        reglasDescuentos: 
-        json["reglas_descuentos"] == null
+        reglasDescuentos: json["reglas_descuentos"] == null
             ? []
-            :
-        List<ReglasDescuento>.from(
-            json["reglas_descuentos"].map((x) => ReglasDescuento.fromJson(x))),
-        representante: json["representante"]??"",
+            : List<ReglasDescuento>.from(json["reglas_descuentos"]
+                .map((x) => ReglasDescuento.fromJson(x))),
+        representante: json["representante"] ?? "",
       );
 }
 // To parse this JSON data, do
@@ -261,7 +259,7 @@ class Producto {
   DateTime fechaFin;
   int idtipoProducto;
   String tipoProducto;
-  int precio;
+  num precio;
   dynamic precioPostulacion;
   int cantidad;
   num deuda;
@@ -290,8 +288,8 @@ class Producto {
   dynamic porcentajeDescuento;
   bool descuentoMostrarEtiqueta;
   String? descuentoEtiqueta;
-  int? descuentoOriginal;
-  int? deudaReal;
+  num? descuentoOriginal;
+  num? deudaReal;
 
   Producto({
     required this.iddeuda,
