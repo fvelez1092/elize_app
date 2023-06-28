@@ -9,7 +9,6 @@ import 'package:elize/app/data/models/activitie_response_model.dart';
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
 
-
 class ComunicationResponse {
   ComunicationResponse({
     required this.ok,
@@ -36,8 +35,6 @@ class ComunicationResponse {
                 json["datos"].map((x) => Comunication.fromJson(x))),
         verNotas: json["ver_notas"] ?? false,
       );
-
-
 }
 
 class Comunication {

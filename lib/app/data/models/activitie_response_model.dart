@@ -259,7 +259,7 @@ class MyFiles {
         path: json["path"],
         correccion: json["correccion"],
         comentario: json["comentario"],
-        size: json["size"] ?? json["tamano"],
+        size: json["size"] ?? json["tamano"]??0,
       );
 // IMPORTANTE PARA QUE HAGA EL POST
   Map<String, dynamic> toJson() => {
