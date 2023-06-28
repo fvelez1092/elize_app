@@ -43,7 +43,7 @@ class MadePayment {
   String tipoMovimiento;
   int idestadoMovimiento;
   String estadoMovimiento;
-  Foto foto;
+  Foto? foto;
   int idcliente;
   String cliente;
   bool estadoCliente;
@@ -132,7 +132,7 @@ class MadePayment {
         tipoMovimiento: json["tipo_movimiento"],
         idestadoMovimiento: json["idestado_movimiento"],
         estadoMovimiento: json["estado_movimiento"],
-        foto: Foto.fromJson(json["foto"]),
+        foto: json["foto"] == null ? null : Foto.fromJson(json["foto"]),
         idcliente: json["idcliente"],
         cliente: json["cliente"],
         estadoCliente: json["estado_cliente"],
