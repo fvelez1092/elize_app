@@ -5,7 +5,6 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/modules/comunications-detail/controllers/comunication_detail_controller.dart';
-import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
