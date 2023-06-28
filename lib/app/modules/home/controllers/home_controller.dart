@@ -62,8 +62,8 @@ class HomeController extends GetxController {
             dashboardController.representativeSelected.idpersonaEstudiante,
       );
       if (response.ok) {
-        // totalDeuda.value = response.datos![0].dedua;
-        totalDeuda.value = 88;
+        totalDeuda.value = response.datos![0].dedua;
+        // totalDeuda.value = 88;
         totalTareas.value = response.datos![0].total;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
