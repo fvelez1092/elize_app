@@ -165,27 +165,44 @@ class InfoDetailWidget extends StatelessWidget {
 
             HtmlWidget(controller.activitie.detalleActividad.instrucciones,
                 textStyle: style),
+            if (controller.activitie.finalizado &&
+                controller.activitie.detalleEntrega.entregar &&
+                controller.activitie.detalleEntrega.entregado)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+            if (controller.activitie.finalizado &&
+                controller.activitie.detalleEntrega.entregar &&
+                controller.activitie.detalleEntrega.entregado)
+              Text("Fecha de entrega:", style: style2),
+            if (controller.activitie.finalizado &&
+                controller.activitie.detalleEntrega.entregar &&
+                controller.activitie.detalleEntrega.entregado)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
 
-            SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
-            Text("Fecha de entrega:", style: style2),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            if (controller.activitie.finalizado &&
+                controller.activitie.detalleEntrega.entregar &&
+                controller.activitie.detalleEntrega.entregado)
+              Text(
+                  "${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
 
-            Text(
-                "${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
-
-                // DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(controller
-                //         .activitie.detalleEntrega.habilitarPlazoExtendido
-                //     ? controller.activitie.detalleEntrega.fechaDeberExtendido!
-                //     : controller.activitie.detalleEntrega.fechaEntrega),
-                style: style),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
-            Text(
-                "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
-                style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                    fontWeight: FontWeight.normal,
-                    fontStyle: FontStyle.normal,
-                    color: Get.theme.colorScheme.primary)),
+                  // DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(controller
+                  //         .activitie.detalleEntrega.habilitarPlazoExtendido
+                  //     ? controller.activitie.detalleEntrega.fechaDeberExtendido!
+                  //     : controller.activitie.detalleEntrega.fechaEntrega),
+                  style: style),
+            if (controller.activitie.finalizado &&
+                controller.activitie.detalleEntrega.entregar &&
+                controller.activitie.detalleEntrega.entregado)
+              SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            if (controller.activitie.finalizado &&
+                controller.activitie.detalleEntrega.entregar &&
+                controller.activitie.detalleEntrega.entregado)
+              Text(
+                  "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                  style: TextStyle(
+                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                      fontWeight: FontWeight.normal,
+                      fontStyle: FontStyle.normal,
+                      color: Get.theme.colorScheme.primary)),
             if (controller.activitie.detalleActividad.instruccionesArchivo !=
                 null)
               SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),

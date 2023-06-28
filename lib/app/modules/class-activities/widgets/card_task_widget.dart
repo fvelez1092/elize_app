@@ -205,7 +205,9 @@ class CardTaskWidget extends StatelessWidget {
                     )
                 ],
               ),
-            if (!activitie.detalleEntrega.entregado && activitie.finalizado)
+            if (activitie.finalizado &&
+                activitie.detalleEntrega.entregar &&
+                !activitie.detalleEntrega.entregado)
               Container(
                 decoration: BoxDecoration(
                   borderRadius:
@@ -228,10 +230,10 @@ class CardTaskWidget extends StatelessWidget {
                 ),
               ),
             // if (activitie.detalleEntrega.habilitarPlazoExtendido ||
-                // activitie.detalleEntrega.entregado)
-              SizedBox(
-                height: GlobalMemory.to.height < 750 ? 5 : 7,
-              ),
+            // activitie.detalleEntrega.entregado)
+            SizedBox(
+              height: GlobalMemory.to.height < 750 ? 5 : 7,
+            ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
