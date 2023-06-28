@@ -21,7 +21,7 @@ class HomeController extends GetxController {
   // final refreshController = RefreshController(initialRefresh: false);
   final pendingActivity = <Activitie>[].obs;
   final dontReadComunications = <Comunication>[].obs;
-  final totalDeuda = "0".obs;
+  final totalDeuda = 0.0.obs;
   final totalTareas = 0.obs;
   bool more5 = false;
   final loadingActivities = false.obs;
@@ -43,7 +43,8 @@ class HomeController extends GetxController {
   Future<void> onRefreshData() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!',
+          type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
@@ -61,10 +62,11 @@ class HomeController extends GetxController {
             dashboardController.representativeSelected.idpersonaEstudiante,
       );
       if (response.ok) {
-        totalDeuda.value = response.datos![0].dedua.toString();
+        // totalDeuda.value = response.datos![0].dedua;
+        totalDeuda.value = 88;
         totalTareas.value = response.datos![0].total;
       } else {
-         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
@@ -92,7 +94,7 @@ class HomeController extends GetxController {
         dontReadComunications.sort(
             (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
       } else {
-         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);

@@ -142,10 +142,10 @@ class MyInfoWidget extends StatelessWidget {
               color: Colors.transparent,
               child: subItem(
                 icon: Icons.account_balance_wallet_outlined,
-                text: int.parse(controller.totalDeuda.value) == 0
+                text: controller.totalDeuda.value == 0
                     ? "Sin"
                     : "Deuda",
-                value: int.parse(controller.totalDeuda.value) == 0
+                value: controller.totalDeuda.value == 0
                     ? "deuda"
                     : "\$${controller.totalDeuda.value}",
               ),
