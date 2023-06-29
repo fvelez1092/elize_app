@@ -35,14 +35,14 @@ class ModulesResponse {
   bool ok;
   bool? exit;
   String observacion;
-  String cedula;
+  String? cedula;
   String nombresUsuario;
   String? sexo;
   dynamic fotoPerfil;
   int idpersonaEstudiante;
   String terminosCondiciones;
   List<Representado> representados;
-  String tipoAcceso;
+  String? tipoAcceso;
   String institucion;
   bool puedemodificar;
   bool recuperacion;
@@ -57,25 +57,25 @@ class ModulesResponse {
         exit: json["exit"],
         observacion: json["observacion"],
         cedula: json["cedula"],
-        nombresUsuario: json["nombres_usuario"],
+        nombresUsuario: json["nombres_usuario"] ?? '',
         sexo: json["sexo"],
         fotoPerfil: json["foto_perfil"],
         idpersonaEstudiante: json["idpersona_estudiante"] ?? 0,
-        terminosCondiciones: json["terminos_condiciones"],
+        terminosCondiciones: json["terminos_condiciones"] ?? '',
         representados: json["representados"] == null
             ? []
             : List<Representado>.from(
                 json["representados"].map((x) => Representado.fromJson(x))),
         tipoAcceso: json["tipo_acceso"],
-        institucion: json["institucion"],
-        puedemodificar: json["puedemodificar"],
-        recuperacion: json["recuperacion"],
-        version: json["version"],
+        institucion: json["institucion"] ?? '',
+        puedemodificar: json["puedemodificar"] ?? false,
+        recuperacion: json["recuperacion"] ?? false,
+        version: json["version"] ?? '',
         modulos: json["modulos"] == null
             ? []
             : List<Module>.from(json["modulos"].map((x) => Module.fromJson(x))),
-        rutaFotoPerfil: json["ruta_foto_perfil"],
-        token: json["token"],
+        rutaFotoPerfil: json["ruta_foto_perfil"] ?? '',
+        token: json["token"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
