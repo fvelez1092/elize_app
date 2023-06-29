@@ -16,48 +16,50 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
           body: Column(
-        children: [
-          MyAppBarWidget(
-              text: "Términos y condiciones", onPressedBack: () => Get.back()),
-          // const SizedBox(height: 15),
-          Expanded(
-              child: BodyWidget(
             children: [
-              ContainerSectionWidget(
+              MyAppBarWidget(
+                  text: "Términos y condiciones",
+                  onPressedBack: () => Get.back()),
+              // const SizedBox(height: 15),
+              Expanded(
+                  child: BodyWidget(
                 children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 75,
-                    // color: Colors.red,
-                    child: Image.asset(
-                      'assets/images/elize_logo.png',
-                      // fit: BoxFit.contain,
-                      // width: 100,
-                      // height: 100,
-                      // color: Colors.red,
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  Center(
-                    child: Text("Terminos y condiciones",
-                        style: TextStyle(
-                          fontSize: 17,
-                          color: Get.theme.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
+                  ContainerSectionWidget(
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        height: 75,
+                        // color: Colors.red,
+                        child: Image.asset(
+                          'assets/images/elize_logo.png',
+                          // fit: BoxFit.contain,
+                          // width: 100,
+                          // height: 100,
+                          // color: Colors.red,
                         ),
-                        textAlign: TextAlign.center),
-                  ),
-                  const SizedBox(height: 15),
-                  HtmlWidget(
-                    dashboardController.modules.terminosCondiciones,
+                      ),
+                      const SizedBox(height: 15),
+                      Center(
+                        child: Text("Terminos y condiciones",
+                            style: TextStyle(
+                              fontSize: 17,
+                              color: Get.theme.colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center),
+                      ),
+                      const SizedBox(height: 15),
+                      HtmlWidget(
+                        dashboardController.modules.terminosCondiciones,
+                      )
+                    ],
                   )
                 ],
-              )
+              ))
             ],
-          ))
-        ],
-      )),
+          )),
     );
   }
 }
