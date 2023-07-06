@@ -1,20 +1,14 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
-import 'package:path_provider/path_provider.dart';
 import 'package:intl/intl.dart';
 // import 'package:flutter_html/flutter_html.dart';
 
@@ -187,13 +181,16 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        HtmlWidget(controller.comunication.detalle ?? "",
-            textStyle: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-              // letterSpacing: 1,
-              color: ColorsApp.titleDrawer,
-              // fontWeight: FontWeight.w600,
-            )),
+        HtmlWidget(
+          controller.comunication.detalle ?? "",
+          // "<a href:'https://www.google.com'>google</a><h1>hola</h1>",
+          // textStyle: TextStyle(
+          //   fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+          //   // letterSpacing: 1,
+          //   color: ColorsApp.titleDrawer,
+          //   // fontWeight: FontWeight.w600,
+          // ),
+        ),
         if (controller.files.isNotEmpty)
           SizedBox(
             height: GlobalMemory.to.height < 750 ? 12 : 15,
@@ -215,34 +212,42 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         Wrap(
           children: controller.files
               .map(
-                (element) => GestureDetector(
-                  onTap: () async {
-                    try {
-                      final conecction =
-                          ConnectionSubscriptionController.to.status.value;
-                      if (conecction == ConnecctionStatus.offline) {
-                        showSnackBar('¡No tienes conexión a internet!',
-                            type: TypeSnackBar.warning);
-                        // refreshController.refreshCompleted();
-                        return;
-                      }
-                      _downloadFile(element.path, element.nombre);
-                    } catch (e) {
-                      if (kDebugMode) {
-                        print(e);
-                      }
-                      showSnackBar(unexpectedError, type: TypeSnackBar.error);
-                    }
-                  },
-                  child: shadeContainer(
-                    element.nombre,
-                    style: TextStyle(
-                        fontSize: GlobalMemory.to.height < 750 ? 10 : 14,
-                        fontWeight: FontWeight.w700,
-                        color: ColorsApp.blue),
-                  ),
+                (element) => FileHtmlWidget(
+                  name: element.nombre,
+                  urlFile: element.path,
+                  margin: const EdgeInsets.only(bottom: 10),
+                  isDark: false,
                 ),
               )
+
+              //    GestureDetector(
+              //     onTap: () async {
+              //       try {
+              //         final conecction =
+              //             ConnectionSubscriptionController.to.status.value;
+              //         if (conecction == ConnecctionStatus.offline) {
+              //           showSnackBar('¡No tienes conexión a internet!',
+              //               type: TypeSnackBar.warning);
+              //           // refreshController.refreshCompleted();
+              //           return;
+              //         }
+              //         _downloadFile(element.path, element.nombre);
+              //       } catch (e) {
+              //         if (kDebugMode) {
+              //           print(e);
+              //         }
+              //         showSnackBar(unexpectedError, type: TypeSnackBar.error);
+              //       }
+              //     },
+              //     child: shadeContainer(
+              //       element.nombre,
+              //       style: TextStyle(
+              //           fontSize: GlobalMemory.to.height < 750 ? 10 : 14,
+              //           fontWeight: FontWeight.w700,
+              //           color: ColorsApp.blue),
+              //     ),
+              //   ),
+              // )
               .toList(),
         )
       ],
@@ -271,26 +276,26 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         ));
   }
 
-  Future<void> _downloadFile(String urlDown, String name) async {
-    final status = await Permission.storage.request();
-    // loading
-    showSnackBar("Descargando archivo", type: TypeSnackBar.info);
+  // Future<void> _downloadFile(String urlDown, String name) async {
+  //   final status = await Permission.storage.request();
+  //   // loading
+  //   showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
-    if (status.isGranted) {
-    final externalDir = await getExternalStorageDirectory();
-    await FlutterDownloader.enqueue(
-      url: '$filesUrl/$urlDown',
-      savedDir: externalDir!.path,
-      fileName: name,
-      showNotification: true,
-      openFileFromNotification: true,
-      timeout: 4000,
-      allowCellular: true,
-    );
-    } else {
-      if (kDebugMode) {
-        print("Permission deined");
-      }
-    }
-  }
+  //   if (status.isGranted) {
+  //     final externalDir = await getExternalStorageDirectory();
+  //     await FlutterDownloader.enqueue(
+  //       url: '$filesUrl/$urlDown',
+  //       savedDir: externalDir!.path,
+  //       fileName: name,
+  //       showNotification: true,
+  //       openFileFromNotification: true,
+  //       timeout: 4000,
+  //       allowCellular: true,
+  //     );
+  //   } else {
+  //     if (kDebugMode) {
+  //       print("Permission deined");
+  //     }
+  //   }
+  // }
 }

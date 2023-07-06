@@ -4,7 +4,7 @@ import 'package:elize/app/modules/class-activity-detail/controllers/class_activi
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
+import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
@@ -214,30 +214,37 @@ class InfoDetailWidget extends StatelessWidget {
               SizedBox(height: GlobalMemory.to.height < 750 ? 6 : 8),
             if (controller.activitie.detalleActividad.instruccionesArchivo !=
                 null)
-              GestureDetector(
-                onTap: () async => downloadFile(
-                    controller.activitie.detalleActividad
-                        .instruccionesArchivo["path"],
-                    controller.activitie.detalleActividad
-                        .instruccionesArchivo["nombre"]),
-                child: Container(
-                  // width: double.infinity,
-                  // height: 50,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.surface,
-                      borderRadius: BorderRadius.circular(25)),
-                  child: Text(
-                    controller.activitie.detalleActividad
-                        .instruccionesArchivo["nombre"],
-                    style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.normal,
-                        color: ColorsApp.blue),
-                  ),
-                ),
-              ),
+              // GestureDetector(
+              //   onTap: () async => downloadFile(
+              //       controller.activitie.detalleActividad
+              //           .instruccionesArchivo["path"],
+              //       controller.activitie.detalleActividad
+              //           .instruccionesArchivo["nombre"]),
+              //   child: Container(
+              //     // width: double.infinity,
+              //     // height: 50,
+              //     padding:
+              //         const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              //     decoration: BoxDecoration(
+              //         color: Get.theme.colorScheme.surface,
+              //         borderRadius: BorderRadius.circular(25)),
+              //     child: Text(
+              //       controller.activitie.detalleActividad
+              //           .instruccionesArchivo["nombre"],
+              //       style: const TextStyle(
+              //           fontSize: 12,
+              //           fontWeight: FontWeight.normal,
+              //           color: ColorsApp.blue),
+              //     ),
+              //   ),
+              // ),
+              FileHtmlWidget(
+                name: controller
+                    .activitie.detalleActividad.instruccionesArchivo["nombre"],
+                urlFile: controller
+                    .activitie.detalleActividad.instruccionesArchivo["path"],
+                isDark: false,
+              )
             // if (controller.activitie.detalle.instruccionesArchivo != null)
           ],
         ),

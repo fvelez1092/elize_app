@@ -5,7 +5,7 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
+// import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
@@ -27,12 +27,12 @@ void main() async {
   await inicializeOneSignal("a11e7c78-5215-4447-b597-bfca883a5752");
 
   // Plugin must be initialized before using
-  await FlutterDownloader.initialize(
-      // debug:
-      //     true, // optionaphomel: set to false to disable printing logs to console (default: true)
-      // ignoreSsl:
-      //     true // option: set to false to disable working with http links (default: false)
-      );
+  // await FlutterDownloader.initialize(
+  //     // debug:
+  //     //     true, // optionaphomel: set to false to disable printing logs to console (default: true)
+  //     // ignoreSsl:
+  //     //     true // option: set to false to disable working with http links (default: false)
+  //     );
   initializeDateFormatting().then((_) => (runApp(
         GetMaterialApp(
           debugShowCheckedModeBanner: false,

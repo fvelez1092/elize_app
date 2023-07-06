@@ -35,7 +35,7 @@ dependencies:
   fl_chart: ^0.36.2
   flutter:
     sdk: flutter
-  flutter_downloader: ^1.10.2
+  # flutter_downloader: ^1.10.2
   flutter_easyloading: ^3.0.5
   flutter_speed_dial: ^6.2.0
   flutter_widget_from_html: ^0.10.0

@@ -1,17 +1,12 @@
 // ignore: depend_on_referenced_packages
-import 'package:path_provider/path_provider.dart';
+import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 import 'package:get/get.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../controllers/class_activity_resourse_detail_controller.dart';
 
@@ -109,46 +104,52 @@ class ClassActivityResourseDetailView
         const SizedBox(height: 5),
         if (controller.resourse.archivos != null)
           ...controller.resourse.archivos!
-              .map((element) => GestureDetector(
-                  onTap: () async =>
-                      _downloadFile(element["path"], element["nombre"]),
-                  child: shadeContainer(element["nombre"])))
+              .map(
+                (element) => FileHtmlWidget(
+                    margin: const EdgeInsets.symmetric(vertical: 5),
+                    name: element["nombre"],
+                    urlFile: element["path"]),
+              )
+              //  GestureDetector(
+              //     onTap: () async =>
+              //         _downloadFile(element["path"], element["nombre"]),
+              //     child: shadeContainer(element["nombre"])))
               .toList(),
         // _subContainer(now, isActive),
       ],
     );
   }
 
-  Future<void> _downloadFile(String urlDown, String name) async {
-    try {
-      final status = await Permission.storage.request();
-      // loading
-      showSnackBar("Descargando archivo", type: TypeSnackBar.info);
+  // Future<void> _downloadFile(String urlDown, String name) async {
+  //   try {
+  //     final status = await Permission.storage.request();
+  //     // loading
+  //     showSnackBar("Descargando archivo", type: TypeSnackBar.info);
 
-      if (status.isGranted) {
-        final externalDir = await getExternalStorageDirectory();
-        await FlutterDownloader.enqueue(
-          url: '$filesUrl/$urlDown',
-          savedDir: externalDir!.path,
-          fileName: name,
-          showNotification: true,
-          openFileFromNotification: true,
-          timeout: 4000,
-          allowCellular: true,
-        );
-      } else {
-        if (kDebugMode) {
-          print("Permission deined");
-        }
-        // pedir permiso
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print("Error al descargar el archivo");
-      print(e);
-      }
-    }
-  }
+  //     if (status.isGranted) {
+  //       final externalDir = await getExternalStorageDirectory();
+  //       await FlutterDownloader.enqueue(
+  //         url: '$filesUrl/$urlDown',
+  //         savedDir: externalDir!.path,
+  //         fileName: name,
+  //         showNotification: true,
+  //         openFileFromNotification: true,
+  //         timeout: 4000,
+  //         allowCellular: true,
+  //       );
+  //     } else {
+  //       if (kDebugMode) {
+  //         print("Permission deined");
+  //       }
+  //       // pedir permiso
+  //     }
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print("Error al descargar el archivo");
+  //       print(e);
+  //     }
+  //   }
+  // }
 
   Container shadeContainer(String text, {TextStyle? style}) {
     return Container(
