@@ -77,7 +77,7 @@ class CardTaskWidget extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               color: Get.theme.colorScheme.onPrimary),
                           maxLines: 1,
-                          overflow: TextOverflow.visible,
+                          overflow: TextOverflow.fade,
                           softWrap: false,
                         ),
                       ),
