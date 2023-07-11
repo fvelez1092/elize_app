@@ -10,7 +10,8 @@ class FileHtmlWidget extends StatelessWidget {
       {super.key,
       required this.urlFile,
       required this.name,
-      this.margin = const EdgeInsets.all(0), this.isDark = true});
+      this.margin = const EdgeInsets.all(0),
+      this.isDark = true});
   final String urlFile;
   final String name;
   final bool isDark;
@@ -24,19 +25,17 @@ class FileHtmlWidget extends StatelessWidget {
       margin: margin,
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       decoration: BoxDecoration(
-          color: isDark? Get.theme.colorScheme.onBackground: Get.theme.colorScheme.surface,
+          color: isDark
+              ? Get.theme.colorScheme.onBackground
+              : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(borderRadius)),
       child: HtmlWidget(
         // desgargar un archivo
 
-        '''<script>
-        document.addEventListener('DOMContentLoaded', function() {
-          alert('hola');
-        });
-        </script>
-        <a style= "font-size: 12px; font-weight: 600; color: #009EF7;
+        '''<a style= "font-size: 12px; font-weight: 600; color: #009EF7;
         text-decoration: none;" 
-        href="$filesUrl/$urlFile">$name</a>''',
+        href="${Uri.encodeFull("$filesUrl/$urlFile")}" target="_blank
+        }">$name</a>''',
       ),
     );
   }
