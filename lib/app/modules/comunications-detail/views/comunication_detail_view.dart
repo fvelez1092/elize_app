@@ -19,20 +19,23 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: Column(children: [
-          MyAppBarWidget(
-            onPressedBack: () => Get.back(),
-            text: "Comunicación",
-            showChangeRepresentative: false,
-          ),
-          // const SizedBox(height: 10),
-          Expanded(
-            child: containerMain(),
-          ),
-        ]),
+    return WillPopScope(
+      onWillPop: () async => !controller.isLoading.value,
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(children: [
+            MyAppBarWidget(
+              onPressedBack: () => Get.back(),
+              text: "Comunicación",
+              showChangeRepresentative: false,
+            ),
+            // const SizedBox(height: 10),
+            Expanded(
+              child: containerMain(),
+            ),
+          ]),
+        ),
       ),
     );
   }
