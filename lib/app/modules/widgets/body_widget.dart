@@ -14,7 +14,7 @@ class BodyWidget extends StatelessWidget {
       height: double.infinity,
       width: double.infinity,
       child: Padding(
-        padding:GlobalMemory.to.padding,
+        padding: GlobalMemory.to.padding,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(

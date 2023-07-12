@@ -88,6 +88,7 @@ class GlobalMemory {
   }
 
   // SAVE ACCESS TYPE SELECTED
+  // se guarda el index del tipo de acceso seleccionado
   Future<void> saveAccessTypeSelected(int index) async {
     tipoAccesoSelected = index;
     await box.write("tipoAccesoSelected", index);
@@ -111,7 +112,7 @@ class GlobalMemory {
     }
     return false;
   }
-
+  // se guarda el id des representante mas no el index
   Future<void> saveIdRepresentative({required int idRepresentante}) async {
     await box.write("idRepresentante", idRepresentante);
   }
@@ -126,6 +127,10 @@ class GlobalMemory {
   Future<void> saveModulesFromRepresentative(
       {required ModulesResponse modules, required int id}) async {
     await box.write("modules_$id", modules.toJson());
+  }
+
+  Future<void> updateRepresentatives(List<Representado> representatives) async {
+
   }
 
   // ModulesResponse haveModulesFromRepresentative(

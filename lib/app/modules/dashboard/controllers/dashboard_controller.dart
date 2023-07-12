@@ -144,8 +144,8 @@ class DashboardController extends GetxController {
 
       // );
       // volver a cargar dashboard con nuevos modulos
-
       if (response.ok) {
+      // GlobalMemory.to.accessType.representatives = response.representados;
         // await GlobalMemory.to.saveModulesFromRepresentative(
         //     modules: response,
         //     id: representativesActives[index].idpersonaEstudiante);

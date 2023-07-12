@@ -29,14 +29,16 @@ class DropDownButtonWidget extends StatelessWidget {
         iconColor: Colors.red,
         contentPadding: EdgeInsets.all(10),
         // background color
-        filled: true,
+        // filled: true,
         // border radius
       ),
       borderRadius: BorderRadius.circular(10),
       isExpanded: true,
 
       alignment: Alignment.center,
-      iconEnabledColor: Get.theme.colorScheme.primary,
+      iconEnabledColor: Get.theme.colorScheme.onPrimary,
+      icon: const Icon(Icons.arrow_drop_down_rounded),
+      iconSize: 35,
       style: TextStyle(
         color: Get.theme.colorScheme.primary,
         fontSize: 14,
@@ -46,11 +48,10 @@ class DropDownButtonWidget extends StatelessWidget {
       selectedItemBuilder: (context) {
         return list
             .map((e) => Text(
-                  e is Map ? e['name'] : e.alias,
-
+                  e is Map ? e['name'] : e.modalidadDetalle + " - " + e.nombre,
                   // overflow: TextOverflow.visible,
                   style: TextStyle(
-                      color: Get.theme.colorScheme.primary,
+                      color: Get.theme.colorScheme.primaryContainer,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       overflow: TextOverflow.fade

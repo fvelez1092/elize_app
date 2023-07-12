@@ -51,7 +51,7 @@ class QualificationController extends GetxController {
           return;
         }
       }
-      if ( isFirst) {
+      if (isFirst) {
         isLoading.value = true;
       }
       var response = await pp.getPartials(
@@ -96,7 +96,7 @@ class QualificationController extends GetxController {
               // last variable "estado parcial" == "ABIERTO"
               partials
                   .lastWhere((element) => element.estadoParcial == "ABIERTO");
-          idPartialSelected.value = partialSelected.id.toString();
+          if (isFirst) idPartialSelected.value = partialSelected.id.toString();
           await fetchNotes();
         }
       } else {
@@ -113,7 +113,7 @@ class QualificationController extends GetxController {
         print(e);
       }
       // if (!isFirst) {
-        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
     }
     isLoading.value = false;

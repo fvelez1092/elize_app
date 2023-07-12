@@ -10,34 +10,40 @@ class GraphicWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // graphic bar
-    return Transform.rotate(
-      angle: 90 * 3.1415927 / 180,
-      child: BarChart(
-        BarChartData(
-          maxY: 10,
-          barGroups: myBars(),
-          alignment: BarChartAlignment.spaceAround,
-          // backgroundColor: Colors.red,
-          titlesData: FlTitlesData(
-            rightTitles: SideTitles(showTitles: true, rotateAngle: -90),
-            bottomTitles: SideTitles(
-              showTitles: true,
-              // textStyle: TextStyle(color: Colors.black),
-              margin: 10,
-              getTitles: (double value) {
-                // return data.alias[value.toInt()] but length is > 4 then return data.alias[value.toInt()].substring(0, 4);
-                return data.alias[value.toInt()].length > 4
-                    ? ".${data.alias[value.toInt()].substring(0, 4)}"
-                    : data.alias[value.toInt()];
-              },
-              rotateAngle: -90,
-              textDirection: TextDirection.rtl,
-            ),
-            leftTitles: SideTitles(
-              showTitles: false,
-              // textStyle: TextStyle(color: Colors.black),
-              // margin: 10,
-            ),
+    return
+        // Text("graphic bar");
+        BarChart(
+      BarChartData(
+        maxY: 10,
+        barGroups: myBars(),
+        alignment: BarChartAlignment.spaceAround,
+        // backgroundColor: Colors.red,
+        borderData: FlBorderData(
+          show: false,
+        ),
+        gridData: FlGridData(
+          show: true,
+          horizontalInterval: 2,
+        ),
+        titlesData: FlTitlesData(
+          // rightTitles: SideTitles(showTitles: true, rotateAngle: -90),
+          bottomTitles: SideTitles(
+            showTitles: true,
+            // textStyle: TextStyle(color: Colors.black),
+            margin: 10,
+            getTitles: (double value) {
+              //   // return data.alias[value.toInt()] but length is > 4 then return data.alias[value.toInt()].substring(0, 4);
+              return data.alias[value.toInt()].length > 4
+                  ? ".${data.alias[value.toInt()].substring(0, 4)}"
+                  : data.alias[value.toInt()];
+            },
+            // rotateAngle: -90,
+            textDirection: TextDirection.rtl,
+          ),
+          leftTitles: SideTitles(
+            showTitles: false,
+            // textStyle: TextStyle(color: Colors.black),
+            // margin: 10,
           ),
         ),
       ),
@@ -50,13 +56,15 @@ class GraphicWidget extends StatelessWidget {
       bars.add(
         BarChartGroupData(
           // showingTooltipIndicators: [0],
+
+          barsSpace: 10,
           x: i,
           barRods: [
             BarChartRodData(
               y: data.promedio[i] == "-" ? 0 : double.parse(data.promedio[i]),
-              colors: [Colors.blue, Colors.red],
+              colors: [Colors.blue],
               width: 30,
-              borderSide: const BorderSide(color: Colors.black, width: 1),
+              // borderSide: const BorderSide(color: Colors.black, width: 1),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(5),
                 topRight: Radius.circular(5),

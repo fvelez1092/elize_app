@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ContainerSectionWidget extends StatelessWidget {
   const ContainerSectionWidget(
@@ -15,7 +16,7 @@ class ContainerSectionWidget extends StatelessWidget {
       padding:
           padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(15),
       ),
       child: Column(

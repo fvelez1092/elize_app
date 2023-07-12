@@ -67,7 +67,7 @@ class Resource {
         modalidadDetalle: json["modalidad_detalle"],
         detalles: json["detalles"],
         archivos:
-            json["archivos"],
+            json["archivos"] ,
         docente: json["docente"],
         cursoParalelo: json["curso_paralelo"],
         creado: json["creado"],

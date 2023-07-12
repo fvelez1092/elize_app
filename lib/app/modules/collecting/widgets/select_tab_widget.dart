@@ -9,12 +9,14 @@ class SelectTabWidget extends StatelessWidget {
     this.isExpand = true,
     this.width,
     required this.items,
+    this.icons,
     // this.onTap,
   });
   final RxInt isFirstActivate;
   final bool isExpand;
   final double? width;
   final List<String> items;
+  final List<IconData>? icons;
   // final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
@@ -47,14 +49,27 @@ class SelectTabWidget extends StatelessWidget {
                             ? Get.theme.colorScheme.surface
                             : Colors.transparent,
                       ),
-                      child: Text(
-                        e,
-                        style: TextStyle(
-                          color: Get.theme.colorScheme.primaryContainer,
-                          fontSize: GlobalMemory.to.height <750 ?13:15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        textAlign: TextAlign.center,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (icons != null)
+                            Icon(
+                              icons![index],
+                              color: isFirstActivate.value == index
+                                  ? Get.theme.colorScheme.primary
+                                  : Get.theme.colorScheme.primaryContainer,
+                            ),
+                          if (icons != null) const SizedBox(width: 5),
+                          Text(
+                            e,
+                            style: TextStyle(
+                              color: Get.theme.colorScheme.primaryContainer,
+                              fontSize: GlobalMemory.to.height < 750 ? 13 : 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
                     ),
                   ),
