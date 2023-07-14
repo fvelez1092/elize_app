@@ -51,6 +51,7 @@ class SelectTabWidget extends StatelessWidget {
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           if (icons != null)
                             Icon(
@@ -58,6 +59,7 @@ class SelectTabWidget extends StatelessWidget {
                               color: isFirstActivate.value == index
                                   ? Get.theme.colorScheme.primary
                                   : Get.theme.colorScheme.primaryContainer,
+                              size: GlobalMemory.to.height < 750 ? 17 : 19,
                             ),
                           if (icons != null) const SizedBox(width: 5),
                           Text(
