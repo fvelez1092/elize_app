@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 // import 'package:elize/app/themes/light_theme.dart';
@@ -23,20 +24,22 @@ class FileHtmlWidget extends StatelessWidget {
       // width: 10,
       // height: 10,
       margin: margin,
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      padding: EdgeInsets.symmetric(
+          horizontal: GlobalMemory.to.height < 750 ? 12 : 15, vertical: GlobalMemory.to.height < 750 ? 8 : 10),
       decoration: BoxDecoration(
-          color: isDark
-              ? Get.theme.colorScheme.onBackground
-              : Get.theme.colorScheme.surface,
+          color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(borderRadius)),
       child: HtmlWidget(
-        // desgargar un archivo
+          // desgargar un archivo
 
-        '''<a style= "font-size: 12px; font-weight: 600; color: #009EF7;
+          '''<a style="color: #009EF7;
         text-decoration: none;" 
         href="${Uri.encodeFull("$filesUrl/$urlFile")}" target="_blank
         }">$name</a>''',
-      ),
+          textStyle: TextStyle(
+            fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+            fontWeight: FontWeight.w600,
+          )),
     );
   }
 }
