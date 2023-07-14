@@ -61,7 +61,6 @@ Future<void> logout({String? text}) async {
     showSnackBar(text, type: TypeSnackBar.warning);
   }
   await Get.offAllNamed(Routes.login);
-  
 }
 
 Future<ModulesResponse> fetchInitialData({
@@ -99,7 +98,6 @@ Future<ModulesResponse> fetchInitialData({
     await EasyLoading.dismiss();
   }
 
-  
   return respuesta;
   // update();
 }
@@ -147,7 +145,7 @@ const Map<MyTime, String> timeValues = {
 
 Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
   // en meses
-  if (fechaEntrega.difference(fechaActual).inDays > 30) {
+  if (fechaEntrega.difference(fechaActual).inHours >= 720) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "strTime2": "finaliza el",
@@ -156,7 +154,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
     };
   }
   // en semanas
-  if (fechaEntrega.difference(fechaActual).inDays >= 7) {
+  if (fechaEntrega.difference(fechaActual).inDays >= 168) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "strTime2": "finaliza el",
@@ -164,7 +162,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
       "type": MyTime.weeks
     };
   }
-  if (fechaEntrega.difference(fechaActual).inDays > 0) {
+  if (fechaEntrega.difference(fechaActual).inHours >= 24) {
     return <String, dynamic>{
       "strTime": "finaliza en",
       "strTime2": "finaliza el",
@@ -194,7 +192,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
     };
   } else {
     // meses
-    if (fechaActual.difference(fechaEntrega).inDays > 30) {
+    if (fechaActual.difference(fechaEntrega).inHours > 720) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "strTime2": "finalizó el",
@@ -202,7 +200,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
         "type": MyTime.months
       };
     }
-    if (fechaActual.difference(fechaEntrega).inDays >= 7) {
+    if (fechaActual.difference(fechaEntrega).inHours > 168) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "strTime2": "finalizó el",
@@ -210,7 +208,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
         "time": (fechaActual.difference(fechaEntrega).inDays / 7).round(),
         "type": MyTime.weeks
       };
-    } else if (fechaActual.difference(fechaEntrega).inDays > 0) {
+    } else if (fechaActual.difference(fechaEntrega).inHours > 24) {
       return <String, dynamic>{
         "strTime": "finalizó hace",
         "strTime2": "finalizó el",
@@ -247,4 +245,11 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
       };
     }
   }
+}
+
+bool isSameDay(DateTime? date1, DateTime date2) {
+  if (date1 == null) {
+    return false;
+  }
+  return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
 }
