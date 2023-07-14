@@ -26,6 +26,7 @@ class HomeController extends GetxController {
   bool more5 = false;
   final loadingActivities = false.obs;
   final loadingADrComunications = false.obs;
+  final loadingTotal = false.obs;
 
   HomeController({
     // required this.modulesProvider,
@@ -47,18 +48,22 @@ class HomeController extends GetxController {
       // refreshController.refreshCompleted();
       return;
     }
-    await fetchActivitiesPending();
-    await fetchDontReadComunications();
-    await fetchTotales();
+    await Future.wait([
+      fetchActivitiesPending(),
+      fetchDontReadComunications(),
+      fetchTotales(),
+    ]);
     // refreshController.refreshCompleted();
   }
 
   Future<void> fetchTotales() async {
     try {
+      loadingTotal.value = true;
       var response = await totalHomeProvider.getTotal(
         token: dashboardController.modules.token,
         idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
       );
+      loadingTotal.value = false;
       if (response.ok) {
         totalDeuda.value =
             response.datos![0].dedua is int ? response.datos![0].dedua.toDouble() : response.datos![0].dedua;

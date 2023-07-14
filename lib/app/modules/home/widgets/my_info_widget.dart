@@ -6,11 +6,13 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skeletons/skeletons.dart';
 // import encrypt
 
 class MyInfoWidget extends StatelessWidget {
-  const MyInfoWidget({super.key});
+  MyInfoWidget({super.key});
 
+  final homeController = Get.find<HomeController>();
   @override
   Widget build(BuildContext context) {
     return Column(children: [
@@ -22,8 +24,7 @@ class MyInfoWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               radius: GlobalMemory.to.height < 750 ? 30 : 35,
               child: Obx(
-                () => ConnectionSubscriptionController.to.status.value ==
-                        ConnecctionStatus.online
+                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                     ? Image.network(
                         "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
                         fit: BoxFit.contain,
@@ -135,17 +136,16 @@ class MyInfoWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        Obx(
-          () => GestureDetector(
-            onTap: () => Get.toNamed(Routes.collecting),
-            child: Container(
-              color: Colors.transparent,
-              child: subItem(
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.collecting),
+          child: Container(
+            color: Colors.transparent,
+            child: Obx(
+              () => subItem(
                 icon: Icons.account_balance_wallet_outlined,
                 text: controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
-                value: controller.totalDeuda.value == 0
-                    ? "deuda"
-                    : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
+                value:
+                    controller.totalDeuda.value == 0 ? "deuda" : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
               ),
             ),
           ),
@@ -159,25 +159,21 @@ class MyInfoWidget extends StatelessWidget {
             thickness: 1,
           ),
         ),
-        Obx(
-          () => GestureDetector(
-            onTap: () {
-              // ir a tareas
-              dashboardController.onItemTapped(dashboardController
-                  .modules.modulos
-                  .indexOf(dashboardController.modules.modulos
-                      .firstWhere((element) =>
-                          // url de tareas
-                          element.url == "mis_tareas")));
-            },
-            child: Container(
-              color: Colors.transparent,
-              child: subItem(
+        GestureDetector(
+          onTap: () {
+            // ir a tareas
+            dashboardController.onItemTapped(
+                dashboardController.modules.modulos.indexOf(dashboardController.modules.modulos.firstWhere((element) =>
+                    // url de tareas
+                    element.url == "mis_tareas")));
+          },
+          child: Container(
+            color: Colors.transparent,
+            child: Obx(
+              () => subItem(
                 icon: Icons.school_outlined,
                 text: controller.totalTareas.value == 0 ? "Sin" : "Tareas",
-                value: controller.totalTareas.value == 0
-                    ? "tareas"
-                    : controller.totalTareas.value.toString(),
+                value: controller.totalTareas.value == 0 ? "tareas" : controller.totalTareas.value.toString(),
               ),
             ),
           ),
@@ -186,8 +182,7 @@ class MyInfoWidget extends StatelessWidget {
     );
   }
 
-  Widget subItem(
-      {required String text, required IconData icon, required String value}) {
+  Widget subItem({required String text, required IconData icon, required String value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
@@ -214,27 +209,41 @@ class MyInfoWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              text,
-              style: TextStyle(
-                color: Get.theme.colorScheme.surface,
-                fontWeight: FontWeight.w500,
-                fontSize: GlobalMemory.to.height < 750 ? 12 : 15,
-              ),
-            ),
+            homeController.loadingTotal.value
+                ? SkeletonLine(
+                    style: SkeletonLineStyle(
+                      width: 40,
+                      height: GlobalMemory.to.height < 750 ? 12 : 15,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  )
+                : Text(
+                    text,
+                    style: TextStyle(
+                      color: Get.theme.colorScheme.surface,
+                      fontWeight: FontWeight.w500,
+                      fontSize: GlobalMemory.to.height < 750 ? 12 : 15,
+                    ),
+                  ),
             const SizedBox(
               height: 3,
             ),
-            Text(
-              value,
-              style: TextStyle(
-                color: Get.theme.colorScheme.surface,
-                fontWeight: value == "tareas" || value == "deuda"
-                    ? FontWeight.normal
-                    : FontWeight.w700,
-                fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-              ),
-            ),
+            homeController.loadingTotal.value
+                ? SkeletonLine(
+                    style: SkeletonLineStyle(
+                      width: 30,
+                      height: GlobalMemory.to.height < 750 ? 12 : 15,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  )
+                : Text(
+                    value,
+                    style: TextStyle(
+                      color: Get.theme.colorScheme.surface,
+                      fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
+                      fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                    ),
+                  ),
           ],
         ),
       ],
