@@ -43,8 +43,7 @@ class HomeController extends GetxController {
   Future<void> onRefreshData() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!',
-          type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
@@ -58,13 +57,11 @@ class HomeController extends GetxController {
     try {
       var response = await totalHomeProvider.getTotal(
         token: dashboardController.modules.token,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
       );
       if (response.ok) {
-        totalDeuda.value = response.datos![0].dedua is int
-            ? response.datos![0].dedua.toDouble()
-            : response.datos![0].dedua;
+        totalDeuda.value =
+            response.datos![0].dedua is int ? response.datos![0].dedua.toDouble() : response.datos![0].dedua;
         // totalDeuda.value = 88;
         totalTareas.value = response.datos![0].total;
       } else {
@@ -86,15 +83,13 @@ class HomeController extends GetxController {
     try {
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
-          idPersonaEstudiante:
-              dashboardController.representativeSelected.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       if (response.ok) {
         dontReadComunications.value = response.datos!;
         // sort by date desc
-        dontReadComunications.sort(
-            (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
+        dontReadComunications.sort((a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -118,8 +113,7 @@ class HomeController extends GetxController {
       var response = await app.getActivitiesPending(
           idPediodo: dashboardController.representativeSelected.idperiodo,
           idestudiante: dashboardController.representativeSelected.idestudiante,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
           idMatricula: dashboardController.representativeSelected.idmatricula,
           token: dashboardController.modules.token);
       if (response.ok == true) {

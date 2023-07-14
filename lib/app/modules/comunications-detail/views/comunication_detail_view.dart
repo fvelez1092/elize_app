@@ -210,7 +210,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           ),
         if (controller.files.isNotEmpty)
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 12 : 14,
+            height: GlobalMemory.to.height < 750 ? 10 : 12,
           ),
         Wrap(
           children: controller.files

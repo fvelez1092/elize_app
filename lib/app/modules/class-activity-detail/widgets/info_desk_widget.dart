@@ -21,12 +21,11 @@ class InfoDeskWidget extends StatelessWidget {
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.onPrimary);
     return BodyWidget(children: [
-      const SizedBox(height: 15),
+      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
       ContainerSectionWidget(
         children: [
           GestureDetector(
-            onTap: () => Get.toNamed(Routes.activityHistory,
-                arguments: controller.activitie),
+            onTap: () => Get.toNamed(Routes.activityHistory, arguments: controller.activitie),
             child: ShadeContainerWidget(
                 text: "Ver historial",
                 style: TextStyle(
@@ -34,13 +33,15 @@ class InfoDeskWidget extends StatelessWidget {
                     fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.w700)),
           ),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
           Text("Mi comentario:", style: style),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
           controller.activitie.detalleActividad.comentarios &&
-                  (controller.activitie.detalleMesaTrabajo.comentario
-                          ?.isNotEmpty ??
-                      false)
+                  (controller.activitie.detalleMesaTrabajo.comentario?.isNotEmpty ?? false)
               ? ShadeContainerWidget(
                   text: controller.activitie.detalleMesaTrabajo.comentario!,
                   style: TextStyle(
@@ -55,9 +56,13 @@ class InfoDeskWidget extends StatelessWidget {
                           fontWeight: FontWeight.normal,
                           color: Get.theme.colorScheme.onSecondary))
                   : const SizedBox(),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
           Text("Mis archivos:", style: style),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
           // if (controller.activitie.detalleActividad.archivos)
           ...controller.activitie.detalleMesaTrabajo.archivo
               .map((element) => Container(
@@ -66,8 +71,7 @@ class InfoDeskWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: FileHtmlWidget(
-                              name: element.nombre, urlFile: element.path),
+                          child: FileHtmlWidget(name: element.nombre, urlFile: element.path),
                         ),
                         const SizedBox(width: 10),
                         if (element.correccion != null &&
@@ -101,9 +105,14 @@ class InfoDeskWidget extends StatelessWidget {
                     fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
                     color: Get.theme.colorScheme.onSecondary)),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
+
           Text("Observaciones establecidas:", style: style),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: GlobalMemory.to.height < 750 ? 7 : 10,
+          ),
           Text(controller.activitie.detalleActividad.observacion ?? "",
               style: TextStyle(
                   fontSize: GlobalMemory.to.height < 750 ? 12 : 14,

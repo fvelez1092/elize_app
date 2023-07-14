@@ -58,7 +58,7 @@ class InfoDetailWidget extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 15),
+        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
         Divider(
           color: Get.theme.colorScheme.background,
           thickness: 3,
@@ -82,8 +82,7 @@ class InfoDetailWidget extends StatelessWidget {
                             // CONVERT '#696554' TO COLOR
                             Color(
                           int.parse(
-                                controller.activitie.detalleActividad.color
-                                    .replaceAll('#', ''),
+                                controller.activitie.detalleActividad.color.replaceAll('#', ''),
                                 radix: 16,
                               ) +
                               0xFF000000,
@@ -93,8 +92,7 @@ class InfoDetailWidget extends StatelessWidget {
                   SizedBox(width: GlobalMemory.to.height < 750 ? 5 : 8),
                   Expanded(
                     child: Text(
-                      controller
-                          .activitie.detalleActividad.parametroCalificacion,
+                      controller.activitie.detalleActividad.parametroCalificacion,
                       style: TextStyle(
                           fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
                           fontWeight: FontWeight.w700,
@@ -144,8 +142,7 @@ class InfoDetailWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (controller.activitie.detalleActividad.fechaCreacion != null)
-              Text("Fecha de creación:", style: style2),
+            if (controller.activitie.detalleActividad.fechaCreacion != null) Text("Fecha de creación:", style: style2),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
               SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
@@ -156,31 +153,33 @@ class InfoDetailWidget extends StatelessWidget {
               SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
             Text("Título:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
-            Text(
-                "${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
+            Text("${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
                 style: style),
             SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
             Text("Descripción:", style: style2),
             SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
 
-            HtmlWidget(controller.activitie.detalleActividad.instrucciones,
-                textStyle: style),
-            if (controller.activitie.finalizado &&
-                controller.activitie.detalleEntrega.entregar &&
-                controller.activitie.detalleEntrega.entregado)
+            HtmlWidget(controller.activitie.detalleActividad.instrucciones, textStyle: style),
+            if (!controller.activitie.finalizado ||
+                (controller.activitie.finalizado &&
+                    controller.activitie.detalleEntrega.entregar &&
+                    controller.activitie.detalleEntrega.entregado))
               SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
-            if (controller.activitie.finalizado &&
-                controller.activitie.detalleEntrega.entregar &&
-                controller.activitie.detalleEntrega.entregado)
+            if (!controller.activitie.finalizado ||
+                (controller.activitie.finalizado &&
+                    controller.activitie.detalleEntrega.entregar &&
+                    controller.activitie.detalleEntrega.entregado))
               Text("Fecha de entrega:", style: style2),
-            if (controller.activitie.finalizado &&
-                controller.activitie.detalleEntrega.entregar &&
-                controller.activitie.detalleEntrega.entregado)
+            if (!controller.activitie.finalizado ||
+                (controller.activitie.finalizado &&
+                    controller.activitie.detalleEntrega.entregar &&
+                    controller.activitie.detalleEntrega.entregado))
               SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
 
-            if (controller.activitie.finalizado &&
-                controller.activitie.detalleEntrega.entregar &&
-                controller.activitie.detalleEntrega.entregado)
+            if (!controller.activitie.finalizado ||
+                (controller.activitie.finalizado &&
+                    controller.activitie.detalleEntrega.entregar &&
+                    controller.activitie.detalleEntrega.entregado))
               Text(
                   "${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
 
@@ -189,13 +188,15 @@ class InfoDetailWidget extends StatelessWidget {
                   //     ? controller.activitie.detalleEntrega.fechaDeberExtendido!
                   //     : controller.activitie.detalleEntrega.fechaEntrega),
                   style: style),
-            if (controller.activitie.finalizado &&
-                controller.activitie.detalleEntrega.entregar &&
-                controller.activitie.detalleEntrega.entregado)
+            if (!controller.activitie.finalizado ||
+                (controller.activitie.finalizado &&
+                    controller.activitie.detalleEntrega.entregar &&
+                    controller.activitie.detalleEntrega.entregado))
               SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
-            if (controller.activitie.finalizado &&
-                controller.activitie.detalleEntrega.entregar &&
-                controller.activitie.detalleEntrega.entregado)
+            if (!controller.activitie.finalizado ||
+                (controller.activitie.finalizado &&
+                    controller.activitie.detalleEntrega.entregar &&
+                    controller.activitie.detalleEntrega.entregado))
               Text(
                   "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                   style: TextStyle(
@@ -203,17 +204,13 @@ class InfoDetailWidget extends StatelessWidget {
                       fontWeight: FontWeight.normal,
                       fontStyle: FontStyle.normal,
                       color: Get.theme.colorScheme.primary)),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               Text("Archivo adjunto:", style: style2),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: GlobalMemory.to.height < 750 ? 6 : 8),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               // GestureDetector(
               //   onTap: () async => downloadFile(
               //       controller.activitie.detalleActividad
@@ -239,10 +236,8 @@ class InfoDetailWidget extends StatelessWidget {
               //   ),
               // ),
               FileHtmlWidget(
-                name: controller
-                    .activitie.detalleActividad.instruccionesArchivo["nombre"],
-                urlFile: controller
-                    .activitie.detalleActividad.instruccionesArchivo["path"],
+                name: controller.activitie.detalleActividad.instruccionesArchivo["nombre"],
+                urlFile: controller.activitie.detalleActividad.instruccionesArchivo["path"],
                 isDark: false,
               )
             // if (controller.activitie.detalle.instruccionesArchivo != null)
