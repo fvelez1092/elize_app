@@ -22,6 +22,8 @@ class QualificationController extends GetxController {
   final isDetail = 1.obs;
   final idPartialSelected = "-1".obs;
   late Partial partialSelected;
+  final promedio = 0.0.obs;
+  final comportamiento = 0.0.obs;
 
   Notes? notes;
 

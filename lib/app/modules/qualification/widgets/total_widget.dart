@@ -7,15 +7,20 @@ class TotalWidget extends StatelessWidget {
   const TotalWidget(
       {super.key,
       required this.textMessage1,
-      required this.textMessage2,
+      required this.textMessageAprove,
+      required this.textMessageNoAprove,
+      required this.min,
       required this.total});
   final String textMessage1;
-  final String textMessage2;
+  final String textMessageAprove;
+  final String textMessageNoAprove;
+  final double min;
   final double total;
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
           child: Column(
@@ -29,10 +34,10 @@ class TotalWidget extends StatelessWidget {
               SizedBox(
                 height: GlobalMemory.to.height < 750 ? 3 : 5,
               ),
-              Text(textMessage2,
+              Text(total < min ? textMessageNoAprove : textMessageAprove,
                   style: TextStyle(
                       fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                      color: total < 7
+                      color: total < min
                           ? Get.theme.colorScheme.error
                           : ColorsApp.success)),
             ],
@@ -40,9 +45,9 @@ class TotalWidget extends StatelessWidget {
         ),
         Text(total.toStringAsFixed(2),
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 23 : 27,
+              fontSize: GlobalMemory.to.height < 750 ? 22 : 26,
               fontWeight: FontWeight.w600,
-              color: total < 7
+              color: total < min
                   ? Get.theme.colorScheme.error
                   : Get.theme.colorScheme.onPrimary,
             ))

@@ -42,7 +42,7 @@ class GraphicWidget2 extends StatelessWidget {
       measureLabelFontSize: 10,
       domainLabelFontSize: 0,
       // borderColor: Colors.red,
-      // minimumPaddingBetweenLabel: 30,
+      minimumPaddingBetweenLabel: 30,
       // measureAxisTitlePosition: TitlePositionY.left,
       // domainAxisTitlePosition: TitlePositionX.top,
       // xAxisTitle: "asd",

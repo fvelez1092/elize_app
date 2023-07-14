@@ -67,23 +67,34 @@ class QualificationView extends GetView<QualificationController> {
 
   List<Widget> widgets() => [
         Padding(
-          padding: const EdgeInsets.only(right: 20, left: 20, top: 20),
+          padding: EdgeInsets.only(
+              right: 20, left: 20, top: GlobalMemory.to.height < 750 ? 17 : 20),
           child: Column(
-            children: const [
-              TotalWidget(
-                  textMessage1: "Promedio general",
-                  textMessage2: "Alcanza los aprendizajes requeridos",
-                  total: 8.5),
-              SizedBox(
-                height: 10,
+            children: [
+              Obx(
+                () => TotalWidget(
+                    textMessage1: "Promedio general",
+                    textMessageAprove: "Alcanza los aprendizajes requeridos",
+                    textMessageNoAprove:
+                        "No alcanza los aprendizajes requeridos",
+                    min: 7,
+                    total: controller.promedio.value),
               ),
-              TotalWidget(
-                  textMessage1: "Comportamiento",
-                  textMessage2: "Alcanza los aprendizajes requeridos",
-                  total: 6.5),
+              SizedBox(
+                height: GlobalMemory.to.height < 750 ? 7 : 10,
+              ),
+              Obx(
+                () => TotalWidget(
+                    textMessage1: "Comportamiento",
+                    textMessageAprove: "Alcanza los aprendizajes requeridos",
+                    textMessageNoAprove:
+                        "No alcanza los aprendizajes requeridos",
+                    min: 7,
+                    total: controller.comportamiento.value),
+              ),
               SizedBox(
                 // color: Colors.red,
-                height: 20,
+                height: GlobalMemory.to.height < 750 ? 17 : 20,
               ),
 
               // Container(
@@ -98,9 +109,9 @@ class QualificationView extends GetView<QualificationController> {
           thickness: 2,
           color: Get.theme.colorScheme.background,
         ),
-        const SizedBox(
+        SizedBox(
           // color: Colors.red,
-          height: 10,
+          height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         Obx(
           () => controller.isLoadingN.value &&
