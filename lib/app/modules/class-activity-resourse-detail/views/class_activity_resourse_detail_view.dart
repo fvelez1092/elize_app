@@ -1,17 +1,15 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
 // ignore: depend_on_referenced_packages
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/container_section_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-
 import 'package:get/get.dart';
 
 import '../controllers/class_activity_resourse_detail_controller.dart';
 
-class ClassActivityResourseDetailView
-    extends GetView<ClassActivityResourseDetailController> {
+class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetailController> {
   const ClassActivityResourseDetailView({
     super.key,
   });
@@ -29,9 +27,13 @@ class ClassActivityResourseDetailView
               text: "Detalle del recurso",
             ),
             // _infoDetail(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: _infoDetail(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: GlobalMemory.to.padding,
+                  child: _infoDetail(),
+                ),
+              ),
             ),
             // const Spacer()
           ],
@@ -41,80 +43,116 @@ class ClassActivityResourseDetailView
   }
 
   Widget _infoDetail() {
+    TextStyle style = TextStyle(
+        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+        fontWeight: FontWeight.normal,
+        color: Get.theme.colorScheme.onSecondary);
+    TextStyle style2 = TextStyle(
+        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+        fontWeight: FontWeight.w700,
+        color: Get.theme.colorScheme.primaryContainer);
     return ContainerSectionWidget(
+      padding: const EdgeInsets.all(0),
       children: [
-        Text(
-          controller.resourse.clase,
-          style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-              color: ColorsApp.textAppBarSection),
+        Padding(
+          padding: const EdgeInsets.only(right: 20, left: 20, top: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(controller.resourse.clase, style: style2
+                  //  TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ColorsApp.textAppBarSection),
+                  ),
+              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              Text(controller.resourse.docente,
+                  style: style2.copyWith(fontWeight: FontWeight.w600, fontSize: GlobalMemory.to.height < 750 ? 10 : 12)
+                  // const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ColorsApp.textAppBarSection),
+                  ),
+              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              Text(
+                controller.resourse.parcial,
+                style: style,
+              ),
+              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              Text(
+                controller.resourse.cursoParalelo,
+                style: style,
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 3),
-        Text(
-          controller.resourse.docente,
-          style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: ColorsApp.textAppBarSection),
+        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        Divider(
+          color: Get.theme.colorScheme.background,
+          thickness: 2,
+          height: 2,
         ),
-        const SizedBox(height: 2),
-        Text(
-          controller.resourse.parcial,
-          style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: ColorsApp.titleDrawer),
+        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        Padding(
+          padding: const EdgeInsets.only(right: 20, left: 20, bottom: 20),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Get.theme.colorScheme.onBackground,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            padding: EdgeInsets.all(GlobalMemory.to.height < 750 ? 15 : 17),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Título",
+                  style: style2,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                Text(controller.resourse.nombre, style: style
+                    //  const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: ColorsApp.textAppBarSection),
+                    // maxLines: 1,
+                    // overflow: TextOverflow.fade,
+                    // softWrap: false,
+                    ),
+                // const SizedBox(height: 1),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+                Text(
+                  "Descripción:",
+                  style: style2,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                HtmlWidget(controller.resourse.detalles, textStyle: style),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+                Text(
+                  "Fecha de creación:",
+                  style: style2,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                Text(
+                  controller.resourse.creado,
+                  style: style,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+                Text(
+                  "Arcivos adjuntos:",
+                  style: style2,
+                ),
+                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                if (controller.resourse.archivos != null)
+                  Wrap(
+                    children: controller.resourse.archivos!
+                        .map(
+                          (element) => FileHtmlWidget(
+                              isDark: false,
+                              margin: const EdgeInsets.symmetric(vertical: 5),
+                              name: element["nombre"],
+                              urlFile: element["path"]),
+                        )
+                        //  GestureDetector(
+                        //     onTap: () async =>
+                        //         _downloadFile(element["path"], element["nombre"]),
+                        //     child: shadeContainer(element["nombre"])))
+                        .toList(),
+                  )
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 2),
-        Text(
-          controller.resourse.cursoParalelo,
-          style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: ColorsApp.titleDrawer),
-        ),
-        const SizedBox(height: 3),
-        const Divider(
-          color: ColorsApp.titleDrawer,
-          thickness: 1,
-        ),
-        const SizedBox(height: 3),
-        Text(
-          controller.resourse.nombre,
-          style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: ColorsApp.textAppBarSection),
-          // maxLines: 1,
-          // overflow: TextOverflow.fade,
-          // softWrap: false,
-        ),
-        // const SizedBox(height: 1),
-        Text(
-          controller.resourse.creado,
-          style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              fontStyle: FontStyle.italic,
-              color: ColorsApp.titleDrawer),
-        ),
-        const SizedBox(height: 5),
-        HtmlWidget(controller.resourse.detalles),
-        const SizedBox(height: 5),
-        if (controller.resourse.archivos != null)
-          ...controller.resourse.archivos!
-              .map(
-                (element) => FileHtmlWidget(
-                    margin: const EdgeInsets.symmetric(vertical: 5),
-                    name: element["nombre"],
-                    urlFile: element["path"]),
-              )
-              //  GestureDetector(
-              //     onTap: () async =>
-              //         _downloadFile(element["path"], element["nombre"]),
-              //     child: shadeContainer(element["nombre"])))
-              .toList(),
         // _subContainer(now, isActive),
       ],
     );
@@ -150,25 +188,4 @@ class ClassActivityResourseDetailView
   //     }
   //   }
   // }
-
-  Container shadeContainer(String text, {TextStyle? style}) {
-    return Container(
-        // width: 10,
-        // height: 10,
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-        margin: const EdgeInsets.symmetric(
-          vertical: 5,
-        ),
-        decoration: BoxDecoration(
-            color: Get.theme.colorScheme.onBackground,
-            borderRadius: BorderRadius.circular(25)),
-        child: Text(
-          text,
-          style: style ??
-              const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: ColorsApp.titleDrawer),
-        ));
-  }
 }
