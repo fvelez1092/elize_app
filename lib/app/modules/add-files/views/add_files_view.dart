@@ -66,8 +66,8 @@ class AddFilesView extends GetView<AddFilesController> {
     return [
       GestureDetector(
         onTap: () => controller.pickFiles(),
-        child: Row(
-          children: const [
+        child: const Row(
+          children: [
             Text("Agrega archivos", style: TextStyle(fontSize: 16)),
             Icon(
               Icons.add,

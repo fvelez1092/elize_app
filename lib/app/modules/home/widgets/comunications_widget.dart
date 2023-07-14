@@ -64,8 +64,8 @@ class ComunicationsWidget extends StatelessWidget {
           child: !all
               ? Container(
                   margin: const EdgeInsets.symmetric(vertical: 10),
-                  child: Column(
-                    children: const [
+                  child: const Column(
+                    children:  [
                       SizedBox(
                         height: 10,
                       ),

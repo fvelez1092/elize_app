@@ -249,10 +249,10 @@ class MyDrawer extends StatelessWidget {
             onTap: () async {
               logout();
             },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 3),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 28, vertical: 3),
               child: Row(
-                children: const [
+                children: [
                   Icon(Icons.logout, color: ColorsApp.red),
                   SizedBox(width: 10),
                   Expanded(
