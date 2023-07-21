@@ -69,89 +69,91 @@ class ListComunicationsWidget extends StatelessWidget {
                       width: GlobalMemory.to.height < 750 ? 70 : 80,
                     ),
                   )
-                : ListView.builder(
-                    padding: const EdgeInsets.all(0),
-                    controller: scrollController,
-                    // shrinkWrap: true,
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
-                    itemBuilder: (context, index) {
-                      if (isLoading.value && index == list.length && list.isNotEmpty) {
-                        return const Center(
-                          child: CircularProgressIndicator(),
-                        );
-                      }
-                      var now = DateTime.now();
-                      bool paint = true;
-                      var tiempo = getTiempo(list[index].fechaComunicacion ?? now, now);
-                      // datePaint = list[index].fechaComunicacion;
-                      if (isSameDay(datePaint, list[index].fechaComunicacion!)) {
-                        paint = false;
-                      } else {
-                        datePaint = list[index].fechaComunicacion;
-                      }
-                      // else {
-                      //   datePaint = null;
-                      // }
-                      return paint
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      datePaint!.day == DateTime.now().day && datePaint!.month == DateTime.now().month
-                                          ? "Hoy"
-                                          // : '${item.comunicado2!.day}'
-                                          : "${tiempo["strTime"].split(" ")[1].toString().capitalize} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
-                                      style: TextStyle(
-                                          color: Get.theme.colorScheme.primary,
-                                          fontSize: Get.size.width > 360 ? 16 : 14,
-                                          fontWeight: FontWeight.w700),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 5),
-                                      child: Text(
-                                        // month to string
-                                        // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
-                                        "${datePaint!.day} ${mapMonths[datePaint!.month]!.substring(0, 3)} ${datePaint!.year}",
+                : Obx(
+                    () => ListView.builder(
+                      padding: const EdgeInsets.all(0),
+                      controller: scrollController,
+                      // shrinkWrap: true,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
+                      itemBuilder: (context, index) {
+                        if (isLoading.value && index == list.length && list.isNotEmpty) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+                        var now = DateTime.now();
+                        bool paint = true;
+                        var tiempo = getTiempo(list[index].fechaComunicacion ?? now, now);
+                        // datePaint = list[index].fechaComunicacion;
+                        if (isSameDay(datePaint, list[index].fechaComunicacion!)) {
+                          paint = false;
+                        } else {
+                          datePaint = list[index].fechaComunicacion;
+                        }
+                        // else {
+                        //   datePaint = null;
+                        // }
+                        return paint
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        datePaint!.day == DateTime.now().day && datePaint!.month == DateTime.now().month
+                                            ? "Hoy"
+                                            // : '${item.comunicado2!.day}'
+                                            : "${tiempo["strTime"].split(" ")[1].toString().capitalize} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                                         style: TextStyle(
-                                          color: const Color(0xff969696),
-                                          fontSize: Get.size.width > 360 ? 16 : 14,
-                                          fontWeight: FontWeight.w700,
+                                            color: Get.theme.colorScheme.primary,
+                                            fontSize: Get.size.width > 360 ? 16 : 14,
+                                            fontWeight: FontWeight.w700),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(vertical: 5),
+                                        child: Text(
+                                          // month to string
+                                          // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
+                                          "${datePaint!.day} ${mapMonths[datePaint!.month]!.substring(0, 3)} ${datePaint!.year}",
+                                          style: TextStyle(
+                                            color: const Color(0xff969696),
+                                            fontSize: Get.size.width > 360 ? 16 : 14,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: GlobalMemory.to.height < 750 ? 7 : 10,
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    controller.onTapComunication(
-                                      list[index],
-                                    );
-                                  },
-                                  child: ComunicationWidget(
-                                    comunication: list[index],
+                                    ],
                                   ),
+                                  SizedBox(
+                                    height: GlobalMemory.to.height < 750 ? 7 : 10,
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      controller.onTapComunication(
+                                        list[index],
+                                      );
+                                    },
+                                    child: ComunicationWidget(
+                                      comunication: list[index],
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : GestureDetector(
+                                onTap: () {
+                                  controller.onTapComunication(
+                                    list[index],
+                                  );
+                                },
+                                child: ComunicationWidget(
+                                  comunication: list[index],
                                 ),
-                              ],
-                            )
-                          : GestureDetector(
-                              onTap: () {
-                                controller.onTapComunication(
-                                  list[index],
-                                );
-                              },
-                              child: ComunicationWidget(
-                                comunication: list[index],
-                              ),
-                            );
-                    },
+                              );
+                      },
+                    ),
                   ),
           ),
         ],

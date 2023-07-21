@@ -20,16 +20,18 @@ class NoteProvider extends GetConnect {
   }
 
   Future<NoteResponseModel> getNotes(
-      {required int idPediodo,
+      {required int idPediodo,  
       required int idPersonaEstudiante,
       required int idmatricula,
       required String idparcial,
       required int idmodalidadDetalle,
       required bool evaluacion,
+      required bool acumulado,
+      required List<List<int>> parciales,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula&idparcial=$idparcial&idmodalidad_detalle=$idmodalidadDetalle, evaluacion=$evaluacion',
+      '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula&idparcial=$idparcial&idmodalidad_detalle=$idmodalidadDetalle&evaluacion=$evaluacion&acumulado=$acumulado&parciales=$parciales',
 
       headers: {
         "x-access-token": token,

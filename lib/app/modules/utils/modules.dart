@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 final Map<String, Widget> myModules = {
   "home": const HomeView(),
   "school": const RoomClassView(),
-  "list_alt": const QualificationView(),
+  "emoji_events": const QualificationView(),
   "local_post_office": const ComunicationsView(),
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
@@ -20,7 +20,7 @@ final Map<String, Widget> myModules = {
 final Map<String, String> modulesString = {
   "home": "Inicio",
   "school": "Aula",
-  "list_alt": "Calificaciones",
+  "emoji_events": "Calificaciones",
   "local_post_office": "Comunicaciones",
   "account_balance_wallet": "Colecturía",
   "calendar_today": "Calendario",
@@ -30,7 +30,7 @@ final Map<String, String> modulesString = {
 final Map<String, IconData> myIconsModules = {
   "home": Icons.home_outlined,
   "school": Icons.school_outlined,
-  "list_alt": Icons.list_alt_outlined,
+  "emoji_events": Icons.emoji_events_outlined,
   "local_post_office": Icons.local_post_office_outlined,
   "account_balance_wallet": Icons.account_balance_wallet_outlined,
   "calendar_today": Icons.calendar_today_outlined,

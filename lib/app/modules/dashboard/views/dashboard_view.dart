@@ -1,10 +1,9 @@
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 
 class DashboardView extends StatelessWidget {
   final DashboardController controller = Get.put(DashboardController());
@@ -31,8 +30,7 @@ class DashboardView extends StatelessWidget {
                 index: controller.selectedIndex.value,
                 children: [
                   ...controller.modules.modulos // call all my modules
-                      .map((e) =>
-                          myModules[e.icono] ?? const Text('no hay widget'))
+                      .map((e) => myModules[e.icono] ?? const Text('no hay widget'))
                       .toList()
                       .cast<Widget>(),
                 ],
@@ -53,8 +51,7 @@ class DashboardView extends StatelessWidget {
                   ),
                   label: e.modulo,
                   backgroundColor: Get.theme.colorScheme.surface,
-                  activeIcon: Icon(myIconsModules[e.icono],
-                      size: 30, color: Get.theme.colorScheme.primary),
+                  activeIcon: Icon(myIconsModules[e.icono], size: 30, color: Get.theme.colorScheme.primary),
                 ),
               )
               .toList()

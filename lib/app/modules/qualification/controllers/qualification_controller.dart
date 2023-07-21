@@ -17,13 +17,16 @@ class QualificationController extends GetxController {
   // final refreshController = RefreshController(initialRefresh: false);
 
   final partials = <Partial>[].obs;
+  List<List<int>> partialsIdsWithoutFinal = [];
   late List<Map<String, String>> modes;
-  final modeSelected = "1".obs;
-  final isDetail = 1.obs;
+  // final modeSelected = "0".obs;
+  final isDetail = 0.obs;
   final idPartialSelected = "-1".obs;
   late Partial partialSelected;
-  final promedio = 0.0.obs;
-  final comportamiento = 0.0.obs;
+  final promedio = "".obs;
+  final promedioTxt = "".obs;
+  final comportamiento = "".obs;
+  final comportamientoTxt = "".obs;
 
   Notes? notes;
 
@@ -47,8 +50,7 @@ class QualificationController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('¡No tienes conexión a internet!',
-              type: TypeSnackBar.warning);
+          showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
           // refreshController.refreshCompleted();
           return;
         }
@@ -58,23 +60,28 @@ class QualificationController extends GetxController {
       }
       var response = await pp.getPartials(
         idPediodo: dashboardController.representativeSelected.idperiodo,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       // sort by date desc
       partials.value = [];
       if (response.ok) {
         int i = -1;
+        // delete last item in response.datos.sectiones
+        partialsIdsWithoutFinal = response.datos!.sectiones.values
+            .toList()
+            .sublist(0, response.datos!.sectiones.length - 1)
+            .map((e) => e.map((e) => e.id).toList())
+            .toList();
         response.datos!.sectiones.forEach((key, value) {
           // print(key);
           // print(value);
           partials.add(Partial(
               id: i,
               periodo: 5,
-              nombre: "nombre",
+              nombre: key,
               alias: key,
-              idmodalidadDetalle: 5,
+              idmodalidadDetalle: -1,
               modalidadDetalle: "modalidadDetalle",
               aliasModalidad: "aliasModalidad",
               idestadoParcial: 11,
@@ -96,8 +103,7 @@ class QualificationController extends GetxController {
         if (partials.isNotEmpty) {
           partialSelected =
               // last variable "estado parcial" == "ABIERTO"
-              partials
-                  .lastWhere((element) => element.estadoParcial == "ABIERTO");
+              partials.lastWhere((element) => element.estadoParcial == "ABIERTO");
           if (isFirst) idPartialSelected.value = partialSelected.id.toString();
           await fetchNotes();
         }
@@ -124,44 +130,58 @@ class QualificationController extends GetxController {
 
   void onchangePartial(String? value) async {
     if (value != null) {
-      partialSelected =
-          partials.firstWhere((element) => element.id == int.parse(value));
+      partialSelected = partials.firstWhere((element) => element.id == int.parse(value));
       idPartialSelected.value = value;
     }
     await fetchNotes();
   }
 
-  void onchangeMode(String? value) async {
-    if (value != null) {
-      modeSelected.value = value;
-    }
-  }
+  // void onchangeMode(String? value) async {
+  //   if (value != null) {
+  //     modeSelected.value = value;
+  //   }
+  // }
 
   Future<void> fetchNotes() async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
 
       isLoadingN.value = true;
       notes = null;
+      var examen = partialSelected.evaluacion && !partialSelected.supletorio;
+      var nFinal = !partialSelected.evaluacion && partialSelected.supletorio;
       var response = await np.getNotes(
         idPediodo: dashboardController.representativeSelected.idperiodo,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
         idmatricula: dashboardController.representativeSelected.idmatricula,
         idmodalidadDetalle: partialSelected.idmodalidadDetalle,
         idparcial: idPartialSelected.value,
         evaluacion: partialSelected.evaluacion,
+        acumulado: examen || nFinal,
+        parciales: examen
+            ? [
+                partials
+                    .where((p0) => p0.idmodalidadDetalle == partialSelected.idmodalidadDetalle)
+                    .map((e) => e.id)
+                    .toList()
+              ]
+            : nFinal
+                ? partialsIdsWithoutFinal
+                : [],
         token: dashboardController.modules.token,
       );
       // sort by date desc
       if (response.ok) {
         notes = response.datos;
+        promedio.value = notes!.promedioGeneral.promedio;
+        promedioTxt.value = notes!.promedioGeneral.cualificacion;
+        comportamiento.value = notes!.comportamiento.promedio;
+        comportamientoTxt.value = notes!.comportamiento.description;
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }

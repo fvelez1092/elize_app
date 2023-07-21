@@ -9,103 +9,136 @@ NoteResponseModel noteResponseModelFromJson(String str) => NoteResponseModel.fro
 String noteResponseModelToJson(NoteResponseModel data) => json.encode(data.toJson());
 
 class NoteResponseModel {
-    NoteResponseModel({
-        required this.ok,
-        required this.observacion,
-        required this.datos,
-        required this.verNotas,
-    });
+  NoteResponseModel({
+    required this.ok,
+    required this.observacion,
+    required this.datos,
+    required this.verNotas,
+  });
 
-    bool ok;
-    dynamic observacion;
-    Notes datos;
-    bool verNotas;
+  bool ok;
+  dynamic observacion;
+  Notes datos;
+  bool verNotas;
 
-    factory NoteResponseModel.fromJson(Map<String, dynamic> json) => NoteResponseModel(
+  factory NoteResponseModel.fromJson(Map<String, dynamic> json) => NoteResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
         datos: Notes.fromJson(json["datos"]),
         verNotas: json["ver_notas"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "ok": ok,
         "observacion": observacion,
         "datos": datos.toJson(),
         "ver_notas": verNotas,
-    };
+      };
 }
 
 class Notes {
-    Notes({
-        required this.clases,
-        required this.proyectos,
-        required this.tutorias,
-        required this.varios,
-    });
+  Notes({
+    required this.clases,
+    required this.proyectos,
+    required this.tutorias,
+    required this.varios,
+    required this.promedioGeneral,
+    required this.comportamiento,
+  });
 
-    Clases clases;
-    Proyectos proyectos;
-    Tutorias tutorias;
-    Tutorias varios;
+  Clases clases;
+  Proyectos proyectos;
+  Tutorias tutorias;
+  Tutorias varios;
+  PromedioGeneral promedioGeneral;
+  Comportamiento comportamiento;
 
-    factory Notes.fromJson(Map<String, dynamic> json) => Notes(
+  factory Notes.fromJson(Map<String, dynamic> json) => Notes(
         clases: Clases.fromJson(json["clases"]),
         proyectos: Proyectos.fromJson(json["proyectos"]),
         tutorias: Tutorias.fromJson(json["tutorias"]),
         varios: Tutorias.fromJson(json["varios"]),
-    );
+        promedioGeneral: PromedioGeneral.fromJson(json["promedio_general"]),
+        comportamiento: Comportamiento.fromJson(json["comportamiento"]),
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "clases": clases.toJson(),
         "proyectos": proyectos.toJson(),
         "tutorias": tutorias.toJson(),
         "varios": varios.toJson(),
-    };
+      };
 }
 
 class Clases {
-    Clases({
-        required this.detallado,
-        required this.grafico,
-    });
+  Clases({
+    required this.detallado,
+    required this.grafico,
+  });
 
-    ClasesDetallado detallado;
-    ClasesGrafico grafico;
+  ClasesDetallado detallado;
+  ClasesGrafico grafico;
 
-    factory Clases.fromJson(Map<String, dynamic> json) => Clases(
+  factory Clases.fromJson(Map<String, dynamic> json) => Clases(
         detallado: ClasesDetallado.fromJson(json["detallado"]),
         grafico: ClasesGrafico.fromJson(json["grafico"]),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "detallado": detallado.toJson(),
         "grafico": grafico.toJson(),
-    };
+      };
+}
+
+class PromedioGeneral {
+  PromedioGeneral({
+    required this.promedio,
+    required this.cualificacion,
+  });
+  String promedio;
+  String cualificacion;
+
+  factory PromedioGeneral.fromJson(Map<String, dynamic> json) => PromedioGeneral(
+        promedio: json["promedio"],
+        cualificacion: json["cualificacion"],
+      );
+}
+
+class Comportamiento {
+  Comportamiento({
+    required this.promedio,
+    required this.cualificacion,
+    required this.description,
+  });
+  String promedio;
+  String cualificacion;
+  String description;
+
+  factory Comportamiento.fromJson(Map<String, dynamic> json) => Comportamiento(
+        promedio: json["promedio"],
+        cualificacion: json["cualificacion"],
+        description: json["descripcion"],
+      );
 }
 
 class ClasesDetallado {
-    ClasesDetallado({
-        required this.cabecera,
-        required this.notas,
-        required this.promedioFinal,
-    });
+  ClasesDetallado({
+    required this.cabecera,
+    required this.notas,
+  });
 
-    List<String> cabecera;
-    List notas;
-    String promedioFinal;
+  List<String> cabecera;
+  List notas;
 
-    factory ClasesDetallado.fromJson(Map<String, dynamic> json) => ClasesDetallado(
+  factory ClasesDetallado.fromJson(Map<String, dynamic> json) => ClasesDetallado(
         cabecera: List<String>.from(json["cabecera"].map((x) => x)),
         notas: json["notas"],
-        promedioFinal: json["promedio_final"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "cabecera": List<dynamic>.from(cabecera.map((x) => x)),
         "notas": notas,
-        "promedio_final": promedioFinal,
-    };
+      };
 }
 
 // class Nota {
@@ -133,147 +166,145 @@ class ClasesDetallado {
 // }
 
 class ClasesGrafico {
-    ClasesGrafico({
-        required this.asignatura,
-        required this.alias,
-        required this.promedio,
-        required this.rojos,
-        required this.junta,
-        required this.notaMaxima,
-    });
+  ClasesGrafico({
+    required this.asignatura,
+    required this.alias,
+    required this.promedio,
+    required this.rojos,
+    required this.junta,
+    required this.notaMaxima,
+  });
 
-    List<String> asignatura;
-    List<String> alias;
-    List<String> promedio;
-    List<dynamic> rojos;
-    List<Junta> junta;
-    List<String> notaMaxima;
+  List<String> asignatura;
+  List<String> alias;
+  List<String> promedio;
+  List<dynamic> rojos;
+  List<Junta> junta;
+  List<String> notaMaxima;
 
-    factory ClasesGrafico.fromJson(Map<String, dynamic> json) => ClasesGrafico(
+  factory ClasesGrafico.fromJson(Map<String, dynamic> json) => ClasesGrafico(
         asignatura: List<String>.from(json["asignatura"].map((x) => x)),
         alias: List<String>.from(json["alias"].map((x) => x)),
         promedio: List<String>.from(json["promedio"].map((x) => x)),
         rojos: List<dynamic>.from(json["rojos"].map((x) => x)),
         junta: List<Junta>.from(json["junta"].map((x) => Junta.fromJson(x))),
         notaMaxima: List<String>.from(json["nota_maxima"].map((x) => x)),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "asignatura": List<dynamic>.from(asignatura.map((x) => x)),
         "alias": List<dynamic>.from(alias.map((x) => x)),
         "promedio": List<dynamic>.from(promedio.map((x) => x)),
         "rojos": List<dynamic>.from(rojos.map((x) => x)),
         "junta": List<dynamic>.from(junta.map((x) => x.toJson())),
         "nota_maxima": List<dynamic>.from(notaMaxima.map((x) => x)),
-    };
+      };
 }
 
 class Junta {
-    Junta({
-        required this.x,
-        required this.y,
-    });
+  Junta({
+    required this.x,
+    required this.y,
+  });
 
-    double x;
-    String y;
+  double x;
+  String y;
 
-    factory Junta.fromJson(Map<String, dynamic> json) => Junta(
+  factory Junta.fromJson(Map<String, dynamic> json) => Junta(
         x: json["x"]?.toDouble(),
         y: json["y"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "x": x,
         "y": y,
-    };
+      };
 }
 
 class Proyectos {
-    Proyectos({
-        required this.detallado,
-        required this.grafico,
-    });
+  Proyectos({
+    required this.detallado,
+    required this.grafico,
+  });
 
-    ProyectosDetallado detallado;
-    ProyectosGrafico grafico;
+  ProyectosDetallado detallado;
+  ProyectosGrafico grafico;
 
-    factory Proyectos.fromJson(Map<String, dynamic> json) => Proyectos(
+  factory Proyectos.fromJson(Map<String, dynamic> json) => Proyectos(
         detallado: ProyectosDetallado.fromJson(json["detallado"]),
         grafico: ProyectosGrafico.fromJson(json["grafico"]),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "detallado": detallado.toJson(),
         "grafico": grafico.toJson(),
-    };
+      };
 }
 
 class ProyectosDetallado {
-    ProyectosDetallado({
-        required this.cabecera,
-        required this.notas,
-    });
+  ProyectosDetallado({
+    required this.cabecera,
+    required this.notas,
+  });
 
-    List<String> cabecera;
-    List<dynamic> notas;
+  List<String> cabecera;
+  List<dynamic> notas;
 
-    factory ProyectosDetallado.fromJson(Map<String, dynamic> json) => ProyectosDetallado(
+  factory ProyectosDetallado.fromJson(Map<String, dynamic> json) => ProyectosDetallado(
         cabecera: List<String>.from(json["cabecera"].map((x) => x)),
         notas: List<dynamic>.from(json["notas"].map((x) => x)),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "cabecera": List<dynamic>.from(cabecera.map((x) => x)),
         "notas": List<dynamic>.from(notas.map((x) => x)),
-    };
+      };
 }
 
 class ProyectosGrafico {
-    ProyectosGrafico({
-        required this.asignatura,
-        required this.promedio,
-    });
+  ProyectosGrafico({
+    required this.asignatura,
+    required this.promedio,
+  });
 
-    List<dynamic> asignatura;
-    List<dynamic> promedio;
+  List<dynamic> asignatura;
+  List<dynamic> promedio;
 
-    factory ProyectosGrafico.fromJson(Map<String, dynamic> json) => ProyectosGrafico(
+  factory ProyectosGrafico.fromJson(Map<String, dynamic> json) => ProyectosGrafico(
         asignatura: List<dynamic>.from(json["asignatura"].map((x) => x)),
         promedio: List<dynamic>.from(json["promedio"].map((x) => x)),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "asignatura": List<dynamic>.from(asignatura.map((x) => x)),
         "promedio": List<dynamic>.from(promedio.map((x) => x)),
-    };
+      };
 }
 
 class Tutorias {
-    Tutorias({
-        required this.detallado,
-        required this.grafico,
-    });
+  Tutorias({
+    required this.detallado,
+    required this.grafico,
+  });
 
-    ProyectosDetallado detallado;
-    TutoriasGrafico grafico;
+  ProyectosDetallado detallado;
+  TutoriasGrafico grafico;
 
-    factory Tutorias.fromJson(Map<String, dynamic> json) => Tutorias(
+  factory Tutorias.fromJson(Map<String, dynamic> json) => Tutorias(
         detallado: ProyectosDetallado.fromJson(json["detallado"]),
         grafico: TutoriasGrafico.fromJson(json["grafico"]),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "detallado": detallado.toJson(),
         "grafico": grafico.toJson(),
-    };
+      };
 }
 
 class TutoriasGrafico {
-    TutoriasGrafico();
+  TutoriasGrafico();
 
-    factory TutoriasGrafico.fromJson(Map<String, dynamic> json) => TutoriasGrafico(
-    );
+  factory TutoriasGrafico.fromJson(Map<String, dynamic> json) => TutoriasGrafico();
 
-    Map<String, dynamic> toJson() => {
-    };
+  Map<String, dynamic> toJson() => {};
 }

@@ -45,9 +45,7 @@ class SelectTabWidget extends StatelessWidget {
                       padding: const EdgeInsets.all(8.0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
-                        color: isFirstActivate.value == index
-                            ? Get.theme.colorScheme.surface
-                            : Colors.transparent,
+                        color: isFirstActivate.value == index ? Get.theme.colorScheme.surface : Colors.transparent,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -56,9 +54,9 @@ class SelectTabWidget extends StatelessWidget {
                           if (icons != null)
                             Icon(
                               icons![index],
-                              color: isFirstActivate.value == index
-                                  ? Get.theme.colorScheme.primary
-                                  : Get.theme.colorScheme.primaryContainer,
+                              // color: isFirstActivate.value == index
+                              //     ? Get.theme.colorScheme.primary
+                              //     : Get.theme.colorScheme.primaryContainer,
                               size: GlobalMemory.to.height < 750 ? 17 : 19,
                             ),
                           if (icons != null) const SizedBox(width: 5),
