@@ -6,7 +6,7 @@ import 'dart:convert';
 
 NoteResponseModel noteResponseModelFromJson(String str) => NoteResponseModel.fromJson(json.decode(str));
 
-String noteResponseModelToJson(NoteResponseModel data) => json.encode(data.toJson());
+// String noteResponseModelToJson(NoteResponseModel data) => json.encode(data.toJson());
 
 class NoteResponseModel {
   NoteResponseModel({
@@ -28,12 +28,12 @@ class NoteResponseModel {
         verNotas: json["ver_notas"],
       );
 
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "observacion": observacion,
-        "datos": datos.toJson(),
-        "ver_notas": verNotas,
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "ok": ok,
+  //       "observacion": observacion,
+  //       "datos": datos.toJson(),
+  //       "ver_notas": verNotas,
+  //     };
 }
 
 class Notes {
@@ -44,6 +44,7 @@ class Notes {
     required this.varios,
     required this.promedioGeneral,
     required this.comportamiento,
+    required this.notaMaxima,
   });
 
   Clases clases;
@@ -52,6 +53,7 @@ class Notes {
   Tutorias varios;
   PromedioGeneral promedioGeneral;
   Comportamiento comportamiento;
+  String notaMaxima;
 
   factory Notes.fromJson(Map<String, dynamic> json) => Notes(
         clases: Clases.fromJson(json["clases"]),
@@ -60,14 +62,15 @@ class Notes {
         varios: Tutorias.fromJson(json["varios"]),
         promedioGeneral: PromedioGeneral.fromJson(json["promedio_general"]),
         comportamiento: Comportamiento.fromJson(json["comportamiento"]),
+        notaMaxima: json["nota_maxima"],
       );
 
-  Map<String, dynamic> toJson() => {
-        "clases": clases.toJson(),
-        "proyectos": proyectos.toJson(),
-        "tutorias": tutorias.toJson(),
-        "varios": varios.toJson(),
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "clases": clases.toJson(),
+  //       "proyectos": proyectos.toJson(),
+  //       "tutorias": tutorias.toJson(),
+  //       "varios": varios.toJson(),
+  //     };
 }
 
 class Clases {
@@ -84,23 +87,26 @@ class Clases {
         grafico: ClasesGrafico.fromJson(json["grafico"]),
       );
 
-  Map<String, dynamic> toJson() => {
-        "detallado": detallado.toJson(),
-        "grafico": grafico.toJson(),
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "detallado": detallado.toJson(),
+  //       "grafico": grafico.toJson(),
+  //     };
 }
 
 class PromedioGeneral {
   PromedioGeneral({
     required this.promedio,
     required this.cualificacion,
+    required this.description,
   });
   String promedio;
   String cualificacion;
+  String description;
 
   factory PromedioGeneral.fromJson(Map<String, dynamic> json) => PromedioGeneral(
         promedio: json["promedio"],
         cualificacion: json["cualificacion"],
+        description: json["descripcion"],
       );
 }
 

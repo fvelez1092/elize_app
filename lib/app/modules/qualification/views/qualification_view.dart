@@ -129,39 +129,50 @@ class QualificationView extends GetView<QualificationController> {
                           ? Container(
                               padding: const EdgeInsets.symmetric(horizontal: 20),
                               // color: Colors.red,
-                              height: controller.notes!.clases.detallado.notas.length * 50.toDouble(),
+                              height: controller.notes!.clases.detallado.notas.length == 1
+                                  ? 75
+                                  : controller.notes!.clases.detallado.notas.length * 50.toDouble(),
                               child: TableStikyWidget(
                                 mydata: controller.notes!.clases.detallado,
                                 // filas: const [],
                               ),
                             )
-                          : SizedBox(
-                              // width: double.infinity,
-                              height: controller.notes!.clases.grafico.alias.length * 60.toDouble(),
-                              // color: Colors.red.shade100,
-                              // child: GraphicWidget(
-                              //     data: controller.notes!.clases.grafico),
-                              child: Stack(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 18.5, right: 18.5),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [0, 2, 4, 6, 8, 10]
-                                          .map((e) => VerticalDivider(
-                                                width: 0.2,
-                                                thickness: 0.2,
-                                                endIndent: 25,
-                                                indent: 5,
-                                                color: Get.theme.colorScheme.primaryContainer,
-                                              ))
-                                          .toList(),
-                                    ),
+                          : controller.notes!.clases.grafico.alias.isEmpty
+                              ? const Center(
+                                  child: DontDataWidget(
+                                  svgDir: 'assets/svgs/check 1.svg',
+                                  textTitle: "Sin Calificaciones",
+                                  textSubtitle: "¡Aún no hay calificaciones asentadas!",
+                                  // height: GlobalMemory.to.height < 750 ? 70 : 80,
+                                  // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                ))
+                              : SizedBox(
+                                  // width: double.infinity,
+                                  height: controller.notes!.clases.grafico.alias.length * 75.toDouble(),
+                                  // color: Colors.red.shade100,
+                                  // child: GraphicWidget(
+                                  //     data: controller.notes!.clases.grafico),
+                                  child: Stack(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(left: 18.5, right: 18.5),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [0, 2, 4, 6, 8, 10]
+                                              .map((e) => VerticalDivider(
+                                                    width: 0.2,
+                                                    thickness: 0.2,
+                                                    endIndent: 25,
+                                                    indent: 5,
+                                                    color: Get.theme.colorScheme.primaryContainer,
+                                                  ))
+                                              .toList(),
+                                        ),
+                                      ),
+                                      GraphicWidget2(data: controller.notes!.clases.grafico)
+                                    ],
                                   ),
-                                  GraphicWidget2(data: controller.notes!.clases.grafico)
-                                ],
-                              ),
-                            ),
+                                ),
                     ),
         ),
         const SizedBox(

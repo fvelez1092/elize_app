@@ -50,8 +50,7 @@ class GraphicWidget2 extends StatelessWidget {
       // domainLabelRotation: 90,
       // measureLabelRotation: 0,
 
-      barValue: (data, index) =>
-          data['domain'] + " ( " + data['measure'].toString() + " )",
+      barValue: (data, index) => data['domain'] + " ( " + data['measure'].toString() + " )",
       borderWidth: 2,
 
       barValueFontSize: 14,
@@ -66,7 +65,10 @@ class GraphicWidget2 extends StatelessWidget {
       showDomainLine: false,
       showMeasureLine: false,
       // measureMax: int.parse(data.notaMaxima[0]),
-      measureMax: 10,
+      // tranform 10.00 to 10
+
+      measureMax: int.parse(
+          data.notaMaxima[0] is int ? data.notaMaxima[0].toString() : data.notaMaxima[0].toString().split(".")[0]),
       measureMin: 0,
     );
   }

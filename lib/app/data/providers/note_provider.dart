@@ -1,7 +1,6 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/note_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class NoteProvider extends GetConnect {
   @override
@@ -20,7 +19,7 @@ class NoteProvider extends GetConnect {
   }
 
   Future<NoteResponseModel> getNotes(
-      {required int idPediodo,  
+      {required int idPediodo,
       required int idPersonaEstudiante,
       required int idmatricula,
       required String idparcial,

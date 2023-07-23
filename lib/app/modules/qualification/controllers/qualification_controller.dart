@@ -179,7 +179,7 @@ class QualificationController extends GetxController {
       if (response.ok) {
         notes = response.datos;
         promedio.value = notes!.promedioGeneral.promedio;
-        promedioTxt.value = notes!.promedioGeneral.cualificacion;
+        promedioTxt.value = notes!.promedioGeneral.description;
         comportamiento.value = notes!.comportamiento.promedio;
         comportamientoTxt.value = notes!.comportamiento.description;
       } else {
