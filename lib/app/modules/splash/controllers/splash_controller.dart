@@ -1,14 +1,13 @@
 import 'dart:async';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
   // on init
@@ -16,8 +15,7 @@ class SplashController extends GetxController {
   void onInit() {
     GlobalMemory.to.height = Get.height;
     GlobalMemory.to.width = Get.width;
-    GlobalMemory.to.padding =
-        EdgeInsets.symmetric(horizontal: Get.width * 0.06);
+    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.06);
     super.onInit();
   }
 
@@ -125,13 +123,13 @@ class SplashController extends GetxController {
       GlobalMemory.to.haveInstitutionSelected();
 
       GlobalMemory.to.haveAccessTypeSelected();
-      var representative = GlobalMemory.to.representatives.firstWhere(
-          (element) => element.idpersonaEstudiante == idRepresentative);
+      var representative =
+          GlobalMemory.to.representatives.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
 
       // var modules = GlobalMemory.to.haveModulesFromRepresentative(
       //     idPerosnaEstudiante: idRepresentative);
-      var index = GlobalMemory.to.representatives.indexWhere(
-          (element) => element.idpersonaEstudiante == idRepresentative);
+      var index =
+          GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
       GlobalMemory.to.representativeSelected = index;
 
       // por lo tanto ya tengo en memoria la institucion y el tipo de acceso
@@ -139,8 +137,7 @@ class SplashController extends GetxController {
       try {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          return showSnackBar('¡No tienes conexión a internet!',
-              type: TypeSnackBar.warning);
+          return showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
           // refreshController.refreshCompleted();
         }
         var response = await fetchInitialData(
@@ -177,10 +174,25 @@ class SplashController extends GetxController {
     } else {
       // si tengo instituciones
       if (GlobalMemory.to.haveInstitutions()) {
+        // si solo tengo una institucion
         while (GlobalMemory.to.userIdDevice == null) {
           await setDeviceId();
         }
-        Get.offAndToNamed(Routes.institutions);
+        if (GlobalMemory.to.institutions!.length == 1) {
+          GlobalMemory.to.saveInstitutionSelected(0);
+          var nextRoute = Routes.accessTypes;
+          if (GlobalMemory.to.institution.tiposAccesos.length < 2) {
+            GlobalMemory.to.saveAccessTypeSelected(0);
+            nextRoute = Routes.representatives;
+          }
+          if (GlobalMemory.to.institutions!.length > 1) {
+            Get.toNamed(nextRoute);
+          } else {
+            Get.offAndToNamed(nextRoute);
+          }
+        } else {
+          Get.offAndToNamed(Routes.institutions);
+        }
       } else {
         GlobalMemory.to.box.erase();
         GlobalMemory.to.institutions = null;
