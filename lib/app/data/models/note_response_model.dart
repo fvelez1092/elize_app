@@ -104,9 +104,9 @@ class PromedioGeneral {
   String description;
 
   factory PromedioGeneral.fromJson(Map<String, dynamic> json) => PromedioGeneral(
-        promedio: json["promedio"],
-        cualificacion: json["cualificacion"],
-        description: json["descripcion"],
+        promedio: json["promedio"] ?? '',
+        cualificacion: json["cualificacion"] ?? '',
+        description: json["descripcion"] ?? '',
       );
 }
 
@@ -121,9 +121,9 @@ class Comportamiento {
   String description;
 
   factory Comportamiento.fromJson(Map<String, dynamic> json) => Comportamiento(
-        promedio: json["promedio"],
-        cualificacion: json["cualificacion"],
-        description: json["descripcion"],
+        promedio: json["promedio"] ?? '',
+        cualificacion: json["cualificacion"] ?? '',
+        description: json["descripcion"] ?? '',
       );
 }
 

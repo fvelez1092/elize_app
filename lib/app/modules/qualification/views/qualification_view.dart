@@ -74,8 +74,9 @@ class QualificationView extends GetView<QualificationController> {
               Obx(
                 () => TotalWidget(
                   textMessage1: "Promedio general",
-                  textTotal: controller.promedioTxt.value,
-                  total: controller.promedio.value,
+                  textTotal: controller.notes?.promedioGeneral.description,
+                  total: controller.notes?.promedioGeneral.promedio,
+                  isLoading: controller.isLoading.value || controller.isLoadingN.value,
                 ),
               ),
               SizedBox(
@@ -84,9 +85,10 @@ class QualificationView extends GetView<QualificationController> {
               Obx(
                 () => TotalWidget(
                   textMessage1: "Comportamiento",
-                  textTotal: controller.comportamientoTxt.value,
+                  textTotal: controller.notes?.comportamiento.description,
                   // total: controller.comportamiento.value,
-                  total: controller.comportamiento.value,
+                  total: controller.notes?.comportamiento.promedio,
+                  isLoading: controller.isLoading.value || controller.isLoadingN.value,
                 ),
               ),
               SizedBox(
@@ -111,7 +113,7 @@ class QualificationView extends GetView<QualificationController> {
           height: GlobalMemory.to.height < 750 ? 7 : 10,
         ),
         Obx(
-          () => controller.isLoadingN.value && controller.idPartialSelected.value != "-1"
+          () => controller.isLoading.value || controller.isLoadingN.value && controller.idPartialSelected.value != "-1"
               ? SkeletonParagraph(
                   style: const SkeletonParagraphStyle(lines: 4),
                 )

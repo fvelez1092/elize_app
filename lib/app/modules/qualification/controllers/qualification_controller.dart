@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class QualificationController extends GetxController {
-  final isLoading = false.obs;
+  final isLoading = true.obs;
   final isLoadingN = true.obs;
   // final refreshController = RefreshController(initialRefresh: false);
 
@@ -55,9 +55,9 @@ class QualificationController extends GetxController {
           return;
         }
       }
-      if (isFirst) {
-        isLoading.value = true;
-      }
+      // if (isFirst) {
+      isLoading.value = true;
+      // }
       var response = await pp.getPartials(
         idPediodo: dashboardController.representativeSelected.idperiodo,
         idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
@@ -100,13 +100,13 @@ class QualificationController extends GetxController {
           i--;
         });
 
-        if (partials.isNotEmpty) {
+        if (partials.isNotEmpty && idPartialSelected.value == "-1") {
           partialSelected =
               // last variable "estado parcial" == "ABIERTO"
               partials.lastWhere((element) => element.estadoParcial == "ABIERTO");
           if (isFirst) idPartialSelected.value = partialSelected.id.toString();
-          await fetchNotes();
         }
+        await fetchNotes();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -155,6 +155,7 @@ class QualificationController extends GetxController {
       notes = null;
       var examen = partialSelected.evaluacion && !partialSelected.supletorio;
       var nFinal = !partialSelected.evaluacion && partialSelected.supletorio;
+      // await 3.delay();
       var response = await np.getNotes(
         idPediodo: dashboardController.representativeSelected.idperiodo,
         idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,

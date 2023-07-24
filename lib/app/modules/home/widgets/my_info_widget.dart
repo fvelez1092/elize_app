@@ -53,7 +53,7 @@ class MyInfoWidget extends StatelessWidget {
                   height: 5,
                 ),
                 Text(
-                  "${dashboardController.representativeSelected.curso} - ${dashboardController.representativeSelected.paralelo} [${dashboardController.representativeSelected.seccion}]]",
+                  "${dashboardController.representativeSelected.curso} - ${dashboardController.representativeSelected.paralelo} [${dashboardController.representativeSelected.seccion}]",
                   style: TextStyle(
                       fontSize: GlobalMemory.to.height < 750 ? 11 : 14,
                       color: Get.theme.colorScheme.onSurface,
