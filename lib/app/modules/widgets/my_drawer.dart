@@ -1,0 +1,382 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/utils/modules.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class MyDrawer extends StatelessWidget {
+  MyDrawer({super.key});
+
+  final DashboardController dc = Get.find();
+  final heightAnimatedContainer = false.obs;
+
+  @override
+  Widget build(BuildContext context) {
+    heightAnimatedContainer.value = false;
+    return SafeArea(
+      child: Drawer(
+        width: Get.width * 0.73,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topRight: Radius.circular(15),
+            bottomRight: Radius.circular(15),
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(height: 15),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Obx(
+                () => ConnectionSubscriptionController.to.status.value ==
+                            ConnecctionStatus.online &&
+                        dashboardController
+                                .representativeSelected.logoPeriodo !=
+                            null
+                    ? Image.network(
+                        "$filesUrl/${dashboardController.representativeSelected.logoPeriodo!.path}",
+                        width: double.infinity,
+                        height: Get.height * 0.08,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        // cacheHeight: 20 ,
+                      )
+                    : Image.asset(
+                        "assets/images/elize_logo.png",
+                        // width: double.infinity,
+                        // height: 50,
+                        fit: BoxFit.contain,
+                        // color: Get.theme.colorScheme.onSurface,
+                      ),
+              ),
+            ),
+            const SizedBox(height: 5),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: GlobalMemory.to.height < 750 ? 12 : 15),
+              child: Text(dashboardController.modules.institucion,
+                  // "unidad educativa san fransisco de sales de rocafuerte fiscomisional y misional salesiano, 2023",
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onPrimary),
+                  textAlign: TextAlign.center),
+            ),
+            const SizedBox(height: 10),
+            const Divider(
+              height: 1,
+              thickness: 1,
+            ),
+
+            const SizedBox(height: 8),
+            // const SizedBox(height: 8),
+
+            // const SizedBox(height: 8),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: GlobalMemory.to.height < 750 ? 12 : 15,
+              ),
+              child: GestureDetector(
+                onTap: () => Get.toNamed(Routes.profile),
+                child: reprentante(dashboardController.modules.nombresUsuario),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Divider(
+              height: 1,
+              thickness: 1,
+            ),
+
+            Expanded(
+              child: ListView(
+                children: <Widget>[
+                  const SizedBox(height: 8),
+                  // MyTitleBarWidget(
+                  //   title: 'Opciones',
+                  //   textColor: Get.theme.colorScheme.primary,
+                  //   lineColor: ColorsApp.lineDrawer,
+                  //   paddingbottom: 8,
+                  // ),
+                  ..._rowOptionModules(),
+                  if (dc.collecting != null)
+                    GestureDetector(
+                      onTap: () {
+                        Get.back();
+                        Get.toNamed(Routes.collecting);
+                      },
+                      child: Container(
+                          margin: EdgeInsets.symmetric(
+                              horizontal:
+                                  GlobalMemory.to.height < 750 ? 12 : 15,
+                              vertical: 5),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: Colors.transparent,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 5),
+                          // margin: const EdgeInsets.symmetric(vertical: 3),
+                          child: _itemRow(
+                            isSelected: false,
+                            icondata: myIconsModules[dc.collecting!.icono] ??
+                                Icons.help_outline,
+                            text: dc.collecting!.modulo,
+                          )),
+                    ),
+                  const SizedBox(height: 8),
+                  // MyTitleBarWidget(
+                  //   title: 'Más',
+                  //   textColor: Get.theme.colorScheme.primary,
+                  //   lineColor: ColorsApp.lineDrawer,
+                  //   paddingbottom: 8,
+                  // ),
+                  const Divider(),
+                  const SizedBox(height: 8),
+                  ..._rowOptionMore(),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+              child: Row(
+                children: [
+                  Text(
+                    'Elize C.L ',
+                    style: TextStyle(
+                      color: Get.theme.colorScheme.primary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.left,
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: ColorsApp.background,
+                    ),
+                    child: Text(
+                      'versión ${dashboardController.modules.version}',
+                      style: const TextStyle(
+                        color: ColorsApp.success,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      textAlign: TextAlign.left,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _rowOptionModules() => dc.modules.modulos
+      .map(
+        (e) => GestureDetector(
+          onTap: () {
+            dc.onItemTapped(dc.modules.modulos.indexOf(e));
+            Get.back();
+          },
+          child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                    ? ColorsApp.background
+                    : Colors.transparent,
+              ),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical:
+                      dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                          ? 7
+                          : 6),
+              // margin: const EdgeInsets.symmetric(vertical: 3),
+              child: _itemRow(
+                isSelected:
+                    dc.modules.modulos.indexOf(e) == dc.selectedIndex.value,
+                icondata: myIconsModules[e.icono] ?? Icons.help_outline,
+                text: e.modulo,
+              )),
+        ),
+      )
+      .toList();
+  // agregar uno mas al final
+
+  List<Widget> _rowOptionMore() => [
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.suggestionMailbox),
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.inbox,
+              text: 'Buzón de sugerencias',
+            ),
+          ),
+        ),
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.termsConditions),
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.info_outline,
+              text: 'Términos y condiciones',
+            ),
+          ),
+        ),
+        GestureDetector(
+          onTap: () => Get.toNamed(Routes.changeRegisters),
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.code,
+              text: 'Registro de cambios',
+            ),
+          ),
+        ),
+        const Divider(),
+        GestureDetector(
+            onTap: () async {
+              logout();
+            },
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 28, vertical: 3),
+              child: Row(
+                children: [
+                  Icon(Icons.logout, color: ColorsApp.red),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Cerrar sesión',
+                      style: TextStyle(
+                          color: ColorsApp.red, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+            )),
+      ];
+
+  Container reprentante(String name) => Container(
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+        // margin: const EdgeInsets.symmetric(vertical: 3),
+        decoration: BoxDecoration(
+          color: ColorsApp.background,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Obx(
+              () => ConnectionSubscriptionController.to.status.value ==
+                          ConnecctionStatus.online &&
+                      GlobalMemory.to.representative.rutaFoto != null
+                  ? Image.network(
+                      "$filesUrl/${GlobalMemory.to.representative.rutaFoto}",
+                      width: 30,
+                      height: 30,
+                      fit: BoxFit.contain,
+                    )
+                  : Image.asset(
+                      "assets/images/boy_1.png",
+                      width: 30,
+                      height: 30,
+                      fit: BoxFit.contain,
+                      // color: Get.theme.colorScheme.onSurface,
+                    ),
+            ),
+            const SizedBox(width: 5),
+            Expanded(
+              child: Text(
+                name,
+                // "alejandro maximiliano zambrano zambrano",
+                style: TextStyle(
+                  color: Get.theme.colorScheme.onPrimary,
+                  fontSize: Get.width > 375 ? 14 : 12,
+                  fontWeight: FontWeight.w700,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                // maxLines: 1,
+                softWrap: false,
+              ),
+            ),
+          ],
+        ),
+      );
+
+  Container _containerItem(Widget child) => Container(
+      // color: Colors.red,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      margin: EdgeInsets.symmetric(
+          vertical: 3, horizontal: GlobalMemory.to.height < 750 ? 12 : 15),
+      child: child);
+
+  Row _itemRow(
+          {required IconData icondata,
+          required String text,
+          bool isSelected = false}) =>
+      Row(
+        children: [
+          Icon(icondata,
+              color: isSelected
+                  ? Get.theme.colorScheme.primary
+                  : Get.theme.colorScheme.onPrimary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                  color: isSelected
+                      ? Get.theme.colorScheme.primary
+                      : Get.theme.colorScheme.onPrimary,
+                  fontWeight: FontWeight.normal),
+            ),
+          ),
+        ],
+      );
+
+  // Widget _animatedContainerRepresentatives() {
+  //   return Obx(
+  //     () => AnimatedContainer(
+  //       duration: const Duration(milliseconds: 200),
+  //       curve: Curves.easeInOut,
+  //       height: heightAnimatedContainer.value ? 200 : 0,
+  //       // width: 100,
+  //       // color: Colors.red,
+  //       child: ListView.builder(
+  //           itemCount: dashboardController.representativesActives.length,
+  //           itemBuilder: (context, index) {
+  //             return GestureDetector(
+  //               onTap: () {
+  //                 dc.onTapCardChangeRepresentative(index);
+  //               },
+  //               child: CardRepresentateWidget(
+  //                 names: dashboardController
+  //                     .representativesActives[index].estudiante,
+  //                 course:
+  //                     dashboardController.representativesActives[index].curso,
+  //                 urlImage: dashboardController
+  //                     .representativesActives[index].rutaFoto,
+  //                 paralelo: dashboardController
+  //                     .representativesActives[index].paralelo,
+  //                 modality:
+  //                     "[${dashboardController.representativesActives[index].seccion}]",
+  //                 isSelected: GlobalMemory.to.representativeSelected == index
+  //               ),
+  //             );
+  //           }),
+  //     ),
+  //   );
+  // }
+}

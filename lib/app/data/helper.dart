@@ -1,0 +1,255 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/providers/modules_provider.dart';
+import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
+// import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+// import 'package:permission_handler/permission_handler.dart';
+import 'package:get/get.dart';
+// ignore: depend_on_referenced_packages
+// import 'package:path_provider/path_provider.dart';
+
+const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'https://api.elize.com.ec';
+// const String apiUrl = 'http://192.168.0.104:3100';
+const String filesUrl = 'https://storage.googleapis.com/elize-app';
+
+const String userUrl = '/usuarios';
+const String comunicationUrl = '/comunicaciones';
+const String classRoomUrl = '/aula';
+const String classRoomResumeUrl = '/aula/resumen-clase';
+const String taskUrl = '/aula/mostrar-tareas';
+const String activitieUrl = '/aula/mostrar-actividades';
+const String refreshActivitieUrl = '/aula/actualizar-actividad';
+const String activitiePendingUrl = '/aula/mostrar-actividades-pendientes';
+const String resourseUrl = '/aula/mostrar-recursos';
+const String partialUrl = '/calificaciones/ver-parciales';
+const String noteUrl = '/calificaciones/ver-notas';
+const String calendarUrl = '/calendario/ver-eventos';
+const String collectingUrl = '/billetera';
+
+const int timeout = 30;
+
+String valorParseado(double number) {
+  // split the number into two parts
+  final intPart = number.toInt();
+  final doublePart = number - intPart;
+  if (doublePart == 0.0) {
+    return intPart.toString();
+  }
+  return number.toStringAsFixed(2);
+}
+
+Future<void> logout({String? text}) async {
+  GlobalMemory.to.isLogout = true;
+  await EasyLoading.show(
+    dismissOnTap: false,
+    status: 'Cargando...',
+    maskType: EasyLoadingMaskType.black,
+  );
+  await Get.find<UserProvider>().logout(
+      idpersona: GlobalMemory.to.institution.idpersona,
+      token: dashboardController.modules.token,
+      idinstitucion: GlobalMemory.to.institution.idinstitucion,
+      serie: GlobalMemory.to.userIdDevice!);
+  await EasyLoading.dismiss();
+  await GlobalMemory.to.logout();
+  if (text != null) {
+    showSnackBar(text, type: TypeSnackBar.warning);
+  }
+  await Get.offAllNamed(Routes.login);
+}
+
+Future<ModulesResponse> fetchInitialData({
+  required int idinstitucion,
+  required int idtipoAcceso,
+  required String tipoAcceso,
+  required int idpersona,
+  required int idperiodo,
+  required int idpersonaEstudiante,
+  required String plataforma,
+  required String serie,
+  bool showLoading = true,
+}) async {
+  // isLoading = true;
+  if (showLoading) {
+    await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Cargando...',
+      maskType: EasyLoadingMaskType.black,
+    );
+  }
+
+  GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante);
+  var respuesta = await Get.find<ModulesProvider>().getModules(
+    idinstitucion: idinstitucion,
+    idtipoAcceso: idtipoAcceso,
+    tipoAcceso: tipoAcceso,
+    idpersona: idpersona,
+    idperiodo: idperiodo,
+    idpersonaEstudiante: idpersonaEstudiante,
+    plataforma: plataforma,
+    serie: serie,
+  );
+  if (showLoading) {
+    await EasyLoading.dismiss();
+  }
+
+  return respuesta;
+  // update();
+}
+
+// Future<void> downloadFile(String urlDown, String name) async {
+//   final status = await Permission.storage.request();
+//   // loading
+//   if (status.isDenied) {
+//     showSnackBar("No se puede descargar el archivo",
+//         type: TypeSnackBar.warning);
+//     return;
+//   }
+//   showSnackBar("Descargando archivo", type: TypeSnackBar.info);
+
+//   // if (status.isGranted) {
+//   final externalDir = await getExternalStorageDirectory();
+//   await FlutterDownloader.enqueue(
+//     url: '$filesUrl/$urlDown',
+//     savedDir: externalDir!.path,
+//     fileName: name,
+//     showNotification: true,
+//     openFileFromNotification: true,
+//     timeout: 4000,
+//     allowCellular: true,
+//   );
+// }
+
+enum MyTime {
+  months,
+  weeks,
+  days,
+  hours,
+  minuts,
+  seconds,
+}
+
+const Map<MyTime, String> timeValues = {
+  MyTime.months: 'meses',
+  MyTime.weeks: 'semanas',
+  MyTime.days: 'días',
+  MyTime.hours: 'horas',
+  MyTime.minuts: 'minutos',
+  MyTime.seconds: 'segundos',
+};
+
+Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
+  // en meses
+  if (fechaEntrega.difference(fechaActual).inHours >= 720) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "strTime2": "finaliza el",
+      "time": (fechaEntrega.difference(fechaActual).inDays / 30).round(),
+      "type": MyTime.months
+    };
+  }
+  // en semanas
+  if (fechaEntrega.difference(fechaActual).inDays >= 168) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "strTime2": "finaliza el",
+      "time": (fechaEntrega.difference(fechaActual).inDays / 7).round(),
+      "type": MyTime.weeks
+    };
+  }
+  if (fechaEntrega.difference(fechaActual).inHours >= 24) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "strTime2": "finaliza el",
+      "time": fechaEntrega.difference(fechaActual).inDays,
+      "type": MyTime.days
+    };
+  } else if (fechaEntrega.difference(fechaActual).inHours > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "strTime2": "finaliza el",
+      "time": fechaEntrega.difference(fechaActual).inHours,
+      "type": MyTime.hours
+    };
+  } else if (fechaEntrega.difference(fechaActual).inMinutes > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "strTime2": "finaliza el",
+      "time": fechaEntrega.difference(fechaActual).inMinutes,
+      "type": MyTime.minuts
+    };
+  } else if (fechaEntrega.difference(fechaActual).inSeconds > 0) {
+    return <String, dynamic>{
+      "strTime": "finaliza en",
+      "strTime2": "finaliza el",
+      "time": fechaEntrega.difference(fechaActual).inSeconds,
+      "type": MyTime.seconds
+    };
+  } else {
+    // meses
+    if (fechaActual.difference(fechaEntrega).inHours > 720) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        "time": (fechaActual.difference(fechaEntrega).inDays / 30).round(),
+        "type": MyTime.months
+      };
+    }
+    if (fechaActual.difference(fechaEntrega).inHours > 168) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        // semanas redondeada a este numero
+        "time": (fechaActual.difference(fechaEntrega).inDays / 7).round(),
+        "type": MyTime.weeks
+      };
+    } else if (fechaActual.difference(fechaEntrega).inHours > 24) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        "time": fechaActual.difference(fechaEntrega).inDays,
+        "type": MyTime.days
+      };
+    } else if (fechaActual.difference(fechaEntrega).inHours > 0) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        "time": fechaActual.difference(fechaEntrega).inHours,
+        "type": MyTime.hours
+      };
+    } else if (fechaActual.difference(fechaEntrega).inMinutes > 0) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        "time": fechaActual.difference(fechaEntrega).inMinutes,
+        "type": MyTime.minuts
+      };
+    } else if (fechaActual.difference(fechaEntrega).inSeconds > 0) {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        "time": fechaActual.difference(fechaEntrega).inSeconds,
+        "type": MyTime.seconds
+      };
+    } else {
+      return <String, dynamic>{
+        "strTime": "finalizó hace",
+        "strTime2": "finalizó el",
+        "time": 0,
+        "type": MyTime.seconds
+      };
+    }
+  }
+}
+
+bool isSameDay(DateTime? date1, DateTime date2) {
+  if (date1 == null) {
+    return false;
+  }
+  return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
+}

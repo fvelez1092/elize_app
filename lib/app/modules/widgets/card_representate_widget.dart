@@ -1,0 +1,144 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class CardRepresentateWidget extends StatelessWidget {
+  const CardRepresentateWidget({
+    super.key,
+    required this.names,
+    this.course,
+    this.paralelo,
+    this.modality,
+    this.urlImage,
+    this.isSelected,
+    // required this.onTap,
+  });
+  final String names;
+  final String? course;
+  final String? paralelo;
+  final String? modality;
+  final String? urlImage;
+  final bool? isSelected;
+  // final Function onTap ;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        // width: 100,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        // height: 100,
+        margin: const EdgeInsets.only(bottom: 15),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          color: isSelected != null && isSelected!
+              ? Get.theme.colorScheme.primary
+              : Get.theme.colorScheme.onBackground,
+          // color: Get.theme.colorScheme.onBackground,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            CircleAvatar(
+                backgroundColor: Colors.transparent,
+                radius: 22,
+                child: urlImage != null
+                    ? Obx(
+                        () =>
+                            ConnectionSubscriptionController.to.status.value ==
+                                    ConnecctionStatus.online
+                                ? Image.network(
+                                    "$filesUrl/$urlImage",
+                                    fit: BoxFit.contain,
+                                  )
+                                : Image.asset(
+                                    "assets/images/boy_1.png",
+                                    width: 80,
+                                    height: 80,
+                                    fit: BoxFit.contain,
+                                    // color: Get.theme.colorScheme.onSurface,
+                                  ),
+                      )
+                    : Image.asset(
+                        'assets/images/perfil 3.png',
+                      )),
+            const SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    names,
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: isSelected != null && isSelected!
+                            ? Get.theme.colorScheme.surface
+                            : Get.theme.colorScheme.secondaryContainer,
+                        fontWeight: FontWeight.w900),
+                    textAlign: TextAlign.start,
+                  ),
+                  if (course != null)
+                    const SizedBox(
+                      height: 5,
+                    ),
+                  // const Text(
+                  //   'Curso:',
+                  //   style: TextStyle(
+                  //       color: Colors.black,
+                  //       fontWeight: FontWeight.bold,
+                  //       fontSize: 13),
+                  // ),
+                  // const SizedBox(
+                  //   height: 4,
+                  // ),
+                  if (course != null)
+                    Wrap(
+                      children: [
+                        Text(
+                          course!,
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                              color: isSelected != null && isSelected!
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.titleDrawer,
+                              fontWeight: isSelected != null && isSelected!
+                                  ? FontWeight.w400
+                                  : FontWeight.normal),
+                        ),
+                        if (paralelo != null)
+                          Text(
+                            " - ",
+                            style: TextStyle(
+                                fontSize:
+                                    GlobalMemory.to.height < 750 ? 10 : 12,
+                                color: isSelected != null && isSelected!
+                                    ? Get.theme.colorScheme.surface
+                                    : ColorsApp.titleDrawer,
+                                fontWeight: isSelected != null && isSelected!
+                                    ? FontWeight.w400
+                                    : FontWeight.normal),
+                          ),
+                        Text(
+                          "${paralelo ?? ""} ${modality ?? ""}",
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                              color: isSelected != null && isSelected!
+                                  ? Get.theme.colorScheme.surface
+                                  : ColorsApp.titleDrawer,
+                              fontWeight: isSelected != null && isSelected!
+                                  ? FontWeight.w400
+                                  : FontWeight.normal),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            )
+          ],
+        ));
+  }
+}

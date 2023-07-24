@@ -1,0 +1,35 @@
+import 'package:elize/app/data/models/total_home_response_model.dart';
+import 'package:get/get.dart';
+
+import 'package:elize/app/data/helper.dart';
+
+class TotalHomeProvider extends GetConnect {
+  @override
+  void onInit() {
+    httpClient.defaultDecoder = (map) {
+      // if (map['ok'] == true) {
+      return TotalHomeResponseModel.fromJson(map);
+      // }
+
+      // return User.fromJson(map);
+    };
+    httpClient.baseUrl = apiUrl ;
+    httpClient.timeout = const Duration(seconds: timeout);
+  }
+
+ Future<TotalHomeResponseModel> getTotal(
+      {required String token,required int idPersonaEstudiante }) async {
+    ////print(body);
+    final response = await get(
+      '/principal?idpersona_estudiante=$idPersonaEstudiante',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+  
+}

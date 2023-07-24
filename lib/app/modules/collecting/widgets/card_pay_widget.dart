@@ -1,0 +1,263 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/collecting_response_model.dart';
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+
+class CardPayWidget extends StatelessWidget {
+  CardPayWidget({super.key, required this.totalPay, required this.producto});
+  final selected = false.obs;
+  final RxMap<int, double> totalPay;
+  final Producto producto;
+  final TextEditingController controller = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    controller.text = producto.estado == "PENDIENTE"
+        ? producto.deudaReal.toString()
+        : producto.deudaRestante.toString();
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      // padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: GlobalMemory.to.height < 750 ? 17 : 20,
+                vertical: GlobalMemory.to.height < 750 ? 10 : 15),
+            child: headInfo(),
+          ),
+          const Divider(
+            height: 0.2,
+            thickness: 0.2,
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: GlobalMemory.to.height < 750 ? 17 : 20,
+                vertical: GlobalMemory.to.height < 750 ? 10 : 15),
+            child: botPrice(),
+          )
+        ],
+      ),
+    );
+  }
+
+  Row headInfo() {
+    var finish = producto.fechaFin.isBefore(DateTime.now());
+    var tiempo = getTiempo(producto.fechaFin, DateTime.now());
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(producto.producto,
+                  style: TextStyle(
+                      fontSize: GlobalMemory.to.height < 750 ? 15 : 18,
+                      fontWeight: FontWeight.w800,
+                      color: Get.theme.colorScheme.primaryContainer)),
+              const SizedBox(height: 3),
+              Row(
+                children: [
+                  // 1 de abr al 31 de abr
+                  producto.recurrente
+                      ? Text("Recurrente",
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                              color: ColorsApp.titleDrawer,
+                              fontWeight: FontWeight.w600))
+                      : Text(
+                          "${DateFormat('dd MMM').format(producto.fechaInicio).toLowerCase()} al ${DateFormat('dd MMM').format(producto.fechaFin).toLowerCase()}",
+                          style: TextStyle(
+                              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                              color: ColorsApp.titleDrawer,
+                              fontWeight: FontWeight.normal)),
+                  const SizedBox(width: 5),
+                  if (producto.aplicaDescuento &&
+                      producto.descuentoMostrarEtiqueta)
+                    disscount("${producto.porcentajeDescuento}%"),
+                ],
+              ),
+              const SizedBox(height: 3),
+              if (!producto.recurrente && finish)
+                // const Text("Con retraso desde hace 41 das",
+                //     style: TextStyle(
+                //         fontSize: 11,
+                //         color: ColorsApp.red,
+                //         fontWeight: FontWeight.w400)),
+                Text(
+                    // "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
+                    "Con retraso de ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                    style: TextStyle(
+                        fontSize: GlobalMemory.to.height < 750 ? 9 : 11,
+                        color: ColorsApp.red,
+                        fontWeight: FontWeight.w400)),
+            ],
+          ),
+        ),
+        // check box
+        Transform.scale(
+          scale: 1.8,
+          child: Obx(
+            () => Checkbox(
+              value: selected.value,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(5)),
+              ),
+              fillColor:
+                  MaterialStateProperty.all(Get.theme.colorScheme.primary),
+              // hoverColor: Get.theme.colorScheme.primary,
+
+              onChanged: (value) {
+                selected.value = value!;
+                if (value) {
+                  // totalPay.value += producto.precio;
+                  controller.text = producto.estado == "PENDIENTE"
+                      ? producto.deudaReal.toString()
+                      : producto.deudaRestante.toString();
+                  totalPay[producto.idproducto] = producto.estado == "PENDIENTE"
+                      ? producto.deudaReal!.toDouble()
+                      : producto.deudaRestante.toDouble();
+                } else {
+                  totalPay.remove(producto.idproducto);
+                }
+              },
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+// descuento
+  Widget disscount(String discount) => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Get.theme.colorScheme.onBackground,
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: Colors.grey.withOpacity(0.5),
+          //     spreadRadius: 1,
+          //     blurRadius: 7,
+          //     offset: const Offset(0, 3), // changes position of shadow
+          //   ),
+          // ],
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        child: Text(discount,
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
+                color: const Color(0xff009EF7),
+                fontWeight: FontWeight.w600)),
+      );
+
+  Row botPrice() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Text(
+            "\$${producto.estado == "PENDIENTE" ? producto.deudaReal : producto.deudaRestante}",
+            style: TextStyle(
+                fontSize: GlobalMemory.to.height < 750 ? 21 : 24,
+                fontWeight: FontWeight.w900,
+                color: Get.theme.colorScheme.primaryContainer),
+          ),
+        ),
+        //  text field to amount abone to price total
+        Expanded(
+          child: Container(
+            // width: 100,
+            height: 45,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: Get.theme.colorScheme.onBackground,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                // icon dolar
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    "\$",
+                    style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.normal,
+                        color: Get.theme.colorScheme.primaryContainer),
+                  ),
+                ),
+                const VerticalDivider(
+                  width: 2,
+                  thickness: 2,
+                ),
+                Expanded(
+                  child: Obx(
+                    () => TextField(
+                      enabled: selected.value,
+                      controller: controller,
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      ),
+                      // que permita ingresar una cantidad menor o igual a 100.54 centavos
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d+\.?\d{0,2}')),
+                        // que sea menor o igual a producto.deudareal
+                      ],
+                      onChanged: (value) {
+                        if (value.isEmpty) {
+                          totalPay.remove(producto.idproducto);
+                          return;
+                        }
+                        if (double.parse(value) > producto.deudaReal!) {
+                          controller.text = producto.estado == "PENDIENTE"
+                              ? producto.deudaReal.toString()
+                              : producto.deudaRestante.toString();
+                          // focus al final
+                          controller.selection = TextSelection.fromPosition(
+                              TextPosition(offset: controller.text.length));
+                          totalPay[producto.idproducto] =
+                              producto.estado == "PENDIENTE"
+                                  ? producto.deudaReal?.toDouble() ?? 0
+                                  : producto.deudaRestante.toDouble();
+                          return;
+                        }
+                        totalPay[producto.idproducto] = double.parse(value);
+                      },
+                      onSubmitted: (value) {
+                        if (value.isEmpty) {
+                          selected.value = false;
+                          return;
+                        }
+                      },
+
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: GlobalMemory.to.height < 750 ? 17 : 20,
+                          fontWeight: FontWeight.normal,
+                          color: !selected.value
+                              ? Get.theme.colorScheme.primaryContainer
+                                  .withOpacity(0.2)
+                              : Get.theme.colorScheme.primaryContainer),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

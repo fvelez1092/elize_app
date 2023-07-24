@@ -1,0 +1,104 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class MyAppBarWidget extends StatelessWidget {
+  const MyAppBarWidget(
+      {super.key,
+      this.text,
+      this.onPressedBack,
+      this.showChangeRepresentative = false});
+  final String? text;
+  final VoidCallback? onPressedBack;
+  final bool showChangeRepresentative;
+
+  @override
+  Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
+    return Container(
+      padding: GlobalMemory.to.padding,
+      height: height * 0.08,
+      alignment: Alignment.center,
+      color: Get.theme.colorScheme.background,
+      child: Row(
+        children: <Widget>[
+          InkWell(
+            onTap: onPressedBack ??
+                () {
+                  // open the drawer
+                  Get.focusScope!.unfocus();
+                  Scaffold.of(context).openDrawer();
+                },
+            child: Container(
+              // padding: const EdgeInsets.all(7),
+              width: GlobalMemory.to.height < 750 ? 38 : 42,
+              height: GlobalMemory.to.height < 750 ? 38 : 42,
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: Icon(
+                onPressedBack != null ? Icons.arrow_back : Icons.menu,
+                size: 22,
+              ),
+            ),
+          ),
+          const SizedBox(
+            width: 10,
+          ),
+          // image fron network,
+          Expanded(
+            child: text != null
+                ? Text(
+                    text!,
+                    style: TextStyle(
+                      color: Get.theme.colorScheme.onPrimary,
+                      fontSize: height < 850 ? 18 : 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    maxLines: 2,
+                  )
+                : Get.isRegistered<DashboardController>() ? Obx(
+                    () => Text(
+                      dashboardController
+                          .modules
+                          .modulos[dashboardController.selectedIndex.value]
+                          .modulo,
+                      style: TextStyle(
+                        color: Get.theme.colorScheme.onPrimary,
+                        fontSize: height < 850 ? 18 : 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 2,
+                    ),
+                  ): Container(),
+          ),
+          if (showChangeRepresentative)
+            InkWell(
+              onTap: () {
+                modalBottomRepresentatives(context,
+                    representatives:
+                        dashboardController.representativesActives);
+              },
+              child: Container(
+                // padding: const EdgeInsets.all(7),
+                width: GlobalMemory.to.height < 750 ? 38 : 42,
+                height: GlobalMemory.to.height < 750 ? 38 : 42,
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: const Icon(
+                  Icons.people,
+                  size: 22,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
