@@ -40,8 +40,7 @@ class LoginController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
       if (emailLController.text.isEmpty || passwordLController.text.isEmpty) {
@@ -54,9 +53,7 @@ class LoginController extends GetxController {
         password: passwordLController.text,
       );
       // await 2.delay();
-      if (loginresponse.ok &&
-          loginresponse.instituciones != null &&
-          loginresponse.instituciones!.isNotEmpty) {
+      if (loginresponse.ok && loginresponse.instituciones != null && loginresponse.instituciones!.isNotEmpty) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         GlobalMemory.to.saveInstitutions(loginresponse);
@@ -68,25 +65,27 @@ class LoginController extends GetxController {
         // }
         var resetresponse = await Get.find<ModulesProvider>().getModules(
           idinstitucion: loginresponse.instituciones![0].idinstitucion,
-          idtipoAcceso:
-              loginresponse.instituciones![0].tiposAccesos[0].idtipoAcceso,
-          tipoAcceso:
-              loginresponse.instituciones![0].tiposAccesos[0].tipoAcceso,
+          idtipoAcceso: loginresponse.instituciones![0].tiposAccesos[0].idtipoAcceso,
+          tipoAcceso: loginresponse.instituciones![0].tiposAccesos[0].tipoAcceso,
           idpersona: loginresponse.instituciones![0].idpersona,
-          idperiodo: loginresponse.instituciones![0].tiposAccesos[0]
-                .representatives?[0].idperiodo ??
-              loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0]
-                  .idperiodo,
-          idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0]
-                  .representatives?[0].idpersonaEstudiante ??
-              loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0]
-                  .idperiodo,
+          idperiodo: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idperiodo ??
+              loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0].idperiodo,
+          idpersonaEstudiante:
+              loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idpersonaEstudiante ??
+                  loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0].idperiodo,
           plataforma: "MOVIL",
           serie: GlobalMemory.to.userIdDevice!,
         );
         isLoading.value = false;
         if (resetresponse.recuperacion) {
           return Get.toNamed(Routes.confirmPassword);
+        }
+        if (GlobalMemory.to.institutions!.length==1&& GlobalMemory.to.institutions![0].tiposAccesos.length == 1 &&
+            GlobalMemory.to.institutions![0].tiposAccesos[0].idtipoAcceso != 3) {
+          // si el unico tipo de acceso que tiene es diferente de representative
+
+          GlobalMemory.to.box.erase();
+          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
         }
         Get.offAllNamed(Routes.splash);
         // showSnackBar("Acceso correcto", "Bienvenido ${user}",
