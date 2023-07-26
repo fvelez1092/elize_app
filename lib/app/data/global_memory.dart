@@ -52,9 +52,7 @@ class GlobalMemory {
     
     await box.erase();
     GlobalMemory.to.isLogout = false;
-    
-    
-    
+    institutions = null;
 
   }
 
