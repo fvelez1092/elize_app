@@ -56,7 +56,7 @@ class LoginController extends GetxController {
       if (loginresponse.ok && loginresponse.instituciones != null && loginresponse.instituciones!.isNotEmpty) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
-        GlobalMemory.to.saveInstitutions(loginresponse);
+        GlobalMemory.to.saveInstitutions(loginresponse.instituciones!);
         while (GlobalMemory.to.userIdDevice == null) {
           await setDeviceId();
         }

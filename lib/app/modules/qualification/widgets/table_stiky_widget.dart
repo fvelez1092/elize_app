@@ -43,7 +43,9 @@ class TableStikyWidget extends StatelessWidget {
         textStyle: TextStyle(
           fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
           fontWeight: FontWeight.w600,
+
         ),
+        
       ),
       contentCellBuilder: (i, j) => HtmlWidget(
         dataReady[j][i],

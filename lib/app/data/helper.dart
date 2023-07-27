@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/user_provider.dart';
@@ -12,8 +13,8 @@ import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-// const String apiUrl = 'https://test.api.elize.com.ec';
-const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
@@ -98,6 +99,11 @@ Future<ModulesResponse> fetchInitialData({
     await EasyLoading.dismiss();
   }
 
+  // vamos a actualizard los representatives del globalmemory y de local storage
+  GlobalMemory.to.accessType.representatives =
+      List.from(respuesta.representados.map((e) => Representative.fromJson(e.toJson())));
+
+    GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   return respuesta;
   // update();
 }

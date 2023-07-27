@@ -60,9 +60,10 @@ class GlobalMemory {
 
   
 
-  Future<void> saveInstitutions(LoginResponse loginResponse) async {
-    institutions = loginResponse.instituciones;
-    await box.write("instituciones", loginResponse.institutionsToJson());
+  Future<void> saveInstitutions(List<Institution> instituciones) async {
+    // institutions = loginResponse.instituciones;
+    institutions = instituciones;
+    await box.write("instituciones", institutionsToJson(instituciones));
   }
 
   void updateRestablecer() async {
