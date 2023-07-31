@@ -22,7 +22,7 @@ class DashboardView extends StatelessWidget {
             // color: Get.theme.colorScheme.surface,
           ),
           const MyAppBarWidget(showChangeRepresentative: true),
-          //  SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+          //  SizedBox(height: Get.height < 750 ? 7 : 10),
           Expanded(
             child: Obx(
               //for repaint page of item bottom navigation bar selected

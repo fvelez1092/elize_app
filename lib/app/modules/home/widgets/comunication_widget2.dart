@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -27,18 +26,18 @@ class NewComunicationWidget extends StatelessWidget {
               children: [
                 titleActivitie(),
                 SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 7 : 10,
                 ),
                 Text(
                   comunication!.asunto,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 750 ? 10 : 12,
                       fontWeight: FontWeight.w400,
                       color: Get.theme.colorScheme.primaryContainer),
                 ),
                 SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 7 : 10,
                 ),
                 // if (comunication!.aulaVirtual.habilitarPlazoExtendido)
 
@@ -71,14 +70,14 @@ class NewComunicationWidget extends StatelessWidget {
                   ],
                 ),
                 SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 7 : 10,
                 ),
                 Text(
                   "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, "
                   // format 24 hours
                   "${DateFormat('HH:mm').format(date)}",
                   style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
+                    fontSize: Get.height < 750 ? 8 : 10,
                     fontWeight: FontWeight.w500,
                     color: Get.theme.colorScheme.onSecondary,
                   ),
@@ -95,40 +94,40 @@ class NewComunicationWidget extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          height: GlobalMemory.to.height < 750 ? 10 : 15,
+          height: Get.height < 750 ? 10 : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
           ),
         ),
         SizedBox(
-          height: GlobalMemory.to.height < 750 ? 7 : 10,
+          height: Get.height < 750 ? 7 : 10,
         ),
         Container(
           width: double.infinity,
-          height: GlobalMemory.to.height < 750 ? 10 : 15,
+          height: Get.height < 750 ? 10 : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
           ),
         ),
         SizedBox(
-          height: GlobalMemory.to.height < 750 ? 7 : 10,
+          height: Get.height < 750 ? 7 : 10,
         ),
         Container(
           width: double.infinity,
-          height: GlobalMemory.to.height < 750 ? 10 : 15,
+          height: Get.height < 750 ? 10 : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
           ),
         ),
         SizedBox(
-          height: GlobalMemory.to.height < 750 ? 7 : 10,
+          height: Get.height < 750 ? 7 : 10,
         ),
         Container(
           width: double.infinity,
-          height: GlobalMemory.to.height < 750 ? 10 : 15,
+          height: Get.height < 750 ? 10 : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
@@ -142,7 +141,7 @@ class NewComunicationWidget extends StatelessWidget {
     return Text(
       comunication!.tipoComunicacion,
       style: TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+        fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.onPrimary,
       ),

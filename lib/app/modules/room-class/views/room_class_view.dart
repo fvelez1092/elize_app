@@ -28,10 +28,9 @@ class RoomClassView extends GetView<RoomClassController> {
                   DontDataWidget(
                     svgDir: 'assets/svgs/work-note 1.svg',
                     textTitle: "Sin asignaturas configuradas",
-                    textSubtitle:
-                        "¡Al parecer aún no tienes asignaturas registradas!",
-                    // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                    // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                    textSubtitle: "¡Al parecer aún no tienes asignaturas registradas!",
+                    // height: Get.height < 750 ? 70 : 80,
+                    // width: Get.height < 750 ? 70 : 80,
                   )
                 ]
               : _list(),

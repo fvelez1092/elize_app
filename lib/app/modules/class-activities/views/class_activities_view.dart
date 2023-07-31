@@ -43,8 +43,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                       searchcontroller: controller.searchController,
                       scrollController: controller.scrollController,
                       titledontData: "Sin actividades pendientes",
-                      subtitleDontData:
-                          "¡Genial!, no tienes actividades por hacer",
+                      subtitleDontData: "¡Genial!, no tienes actividades por hacer",
                       urlSvgDontData: 'assets/svgs/ballot-paper 1.svg',
                     )
                   : columActivities(
@@ -56,8 +55,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
                       titledontData: "Sin actividades finalizadas",
-                      subtitleDontData:
-                          "¡Genial!, por el momento no tienes actividades finalizadas",
+                      subtitleDontData: "¡Genial!, por el momento no tienes actividades finalizadas",
                       urlSvgDontData: 'assets/svgs/check 1.svg',
                     ),
             ),
@@ -67,7 +65,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
     );
   }
 
-   Widget columActivities({
+  Widget columActivities({
     required List<Activitie> list,
     required RxBool isLoading,
     required Function({bool isFirst}) onRefresh,
@@ -87,7 +85,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
         children: [
           // Otros elementos arriba
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           SearchWidget(
             controller: searchcontroller,
@@ -96,19 +94,19 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
             isSearching: isLoading,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ), // Espacio para elementos superiores
 
           Expanded(
-            child:   list.isEmpty
+            child: list.isEmpty
                 ? SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: DontDataWidget(
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(
@@ -116,9 +114,9 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty? list.length + 1 : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
                     itemBuilder: (context, index) {
-                      if ( isLoading.value && index == list.length && list.isNotEmpty) {
+                      if (isLoading.value && index == list.length && list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -126,8 +124,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
                       return CardTaskWidget(
                         activitie: list[index],
                         onTap: () {
-                          Get.toNamed(Routes.classActivityDetail,
-                              arguments: list[index]);
+                          Get.toNamed(Routes.classActivityDetail, arguments: list[index]);
                         },
                         isActivity: true,
                       );

@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/class-activity-detail/widgets/shade_container_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -29,37 +28,35 @@ class SubjectCardWidget extends StatelessWidget {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 15),
       // height: 100,
-      decoration: BoxDecoration(
-          color: Get.theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(10)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(subject,
               style: TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 15 : 17,
+                  fontSize: Get.height < 750 ? 15 : 17,
                   fontWeight: FontWeight.w800,
                   color: Get.theme.colorScheme.primaryContainer)),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 5 : 7,
+            height: Get.height < 750 ? 5 : 7,
           ),
           Text(teacher,
               style: TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                  fontSize: Get.height < 750 ? 10 : 12,
                   fontWeight: FontWeight.w500,
                   color: Get.theme.colorScheme.onPrimary)),
           if (description != null && description!.isNotEmpty)
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 5 : 7,
+              height: Get.height < 750 ? 5 : 7,
             ),
           if (description != null && description!.isNotEmpty)
             Text(description!,
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
                     color: Get.theme.colorScheme.onSecondary)),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 5 : 7,
+            height: Get.height < 750 ? 5 : 7,
           ),
           // if (int.parse(countActivities)>0 )
           rowActivities(),
@@ -73,10 +70,9 @@ class SubjectCardWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
-          countActivities +
-              (int.parse(countActivities) == 1 ? " actividad" : " actividades"),
+          countActivities + (int.parse(countActivities) == 1 ? " actividad" : " actividades"),
           style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+              fontSize: Get.height < 750 ? 10 : 12,
               fontWeight: FontWeight.normal,
               color: Get.theme.colorScheme.onSecondary),
         ),
@@ -94,26 +90,20 @@ class SubjectCardWidget extends StatelessWidget {
             children: [
               if (conutActivitiesActive != 0)
                 ShadeContainerWidget(
-                    text:
-                        "$conutActivitiesActive ${conutActivitiesActive == 1 ? "activa" : "activas"}",
+                    text: "$conutActivitiesActive ${conutActivitiesActive == 1 ? "activa" : "activas"}",
                     style: TextStyle(
-                        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                        fontWeight: FontWeight.w700,
-                        color: ColorsApp.success),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 5)),
+                        fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.w700, color: ColorsApp.success),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5)),
 
               // ),
               if (countActivitiesPending != 0)
                 ShadeContainerWidget(
-                    text:
-                        "$countActivitiesPending ${countActivitiesPending == 1 ? "corrección" : "correcciones"}",
+                    text: "$countActivitiesPending ${countActivitiesPending == 1 ? "corrección" : "correcciones"}",
                     style: TextStyle(
-                        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                        fontSize: Get.height < 750 ? 10 : 12,
                         fontWeight: FontWeight.w700,
                         color: Get.theme.colorScheme.primary.withOpacity(0.8)),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 5)),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5)),
             ],
           ),
         )

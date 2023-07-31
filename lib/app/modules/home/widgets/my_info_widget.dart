@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -22,7 +21,7 @@ class MyInfoWidget extends StatelessWidget {
         children: [
           CircleAvatar(
               backgroundColor: Colors.transparent,
-              radius: GlobalMemory.to.height < 750 ? 30 : 35,
+              radius: Get.height < 750 ? 30 : 35,
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                     ? Image.network(
@@ -46,7 +45,7 @@ class MyInfoWidget extends StatelessWidget {
               children: [
                 Text(dashboardController.representativeSelected.estudiante,
                     style: TextStyle(
-                        fontSize: GlobalMemory.to.height < 750 ? 12 : 15,
+                        fontSize: Get.height < 750 ? 12 : 15,
                         color: Get.theme.colorScheme.onPrimary,
                         fontWeight: FontWeight.w900)),
                 const SizedBox(
@@ -55,7 +54,7 @@ class MyInfoWidget extends StatelessWidget {
                 Text(
                   "${dashboardController.representativeSelected.curso} - ${dashboardController.representativeSelected.paralelo} [${dashboardController.representativeSelected.seccion}]",
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 11 : 14,
+                      fontSize: Get.height < 750 ? 11 : 14,
                       color: Get.theme.colorScheme.onSurface,
                       fontWeight: FontWeight.normal),
                 ),
@@ -78,7 +77,7 @@ class MyInfoWidget extends StatelessWidget {
           children: [
             dropDownPeriod(),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 10 : 15,
+              height: Get.height < 750 ? 10 : 15,
             ),
             buttons(),
           ],
@@ -93,7 +92,7 @@ class MyInfoWidget extends StatelessWidget {
           color: Get.theme.colorScheme.surface.withOpacity(0.5),
           borderRadius: BorderRadius.circular(25),
         ),
-        height: GlobalMemory.to.height < 750 ? 40 : 45,
+        height: Get.height < 750 ? 40 : 45,
         width: double.infinity,
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -120,7 +119,7 @@ class MyInfoWidget extends StatelessWidget {
           style: TextStyle(
             color: Get.theme.colorScheme.surface,
             fontWeight: FontWeight.w500,
-            fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+            fontSize: Get.height < 750 ? 12 : 14,
           ),
         )
         //         ),
@@ -152,7 +151,7 @@ class MyInfoWidget extends StatelessWidget {
         ),
         SizedBox(
           // width: 10,
-          height: GlobalMemory.to.height < 750 ? 30 : 35,
+          height: Get.height < 750 ? 30 : 35,
           child: VerticalDivider(
             color: Get.theme.colorScheme.surface,
             width: 5,
@@ -190,7 +189,7 @@ class MyInfoWidget extends StatelessWidget {
         //   width: 10,
         // ),
         Container(
-          padding: EdgeInsets.all(GlobalMemory.to.height < 750 ? 7 : 12),
+          padding: EdgeInsets.all(Get.height < 750 ? 7 : 12),
           // color: Get.theme.colorScheme.surface.withOpacity(0.5),
           decoration: BoxDecoration(
             color: Get.theme.colorScheme.surface.withOpacity(0.5),
@@ -200,7 +199,7 @@ class MyInfoWidget extends StatelessWidget {
             // icon papel
             icon,
             color: Get.theme.colorScheme.surface,
-            size: GlobalMemory.to.height < 750 ? 20 : 25,
+            size: Get.height < 750 ? 20 : 25,
           ),
         ),
         const SizedBox(
@@ -213,7 +212,7 @@ class MyInfoWidget extends StatelessWidget {
                 ? SkeletonLine(
                     style: SkeletonLineStyle(
                       width: 40,
-                      height: GlobalMemory.to.height < 750 ? 12 : 15,
+                      height: Get.height < 750 ? 12 : 15,
                       borderRadius: BorderRadius.circular(5),
                     ),
                   )
@@ -222,7 +221,7 @@ class MyInfoWidget extends StatelessWidget {
                     style: TextStyle(
                       color: Get.theme.colorScheme.surface,
                       fontWeight: FontWeight.w500,
-                      fontSize: GlobalMemory.to.height < 750 ? 12 : 15,
+                      fontSize: Get.height < 750 ? 12 : 15,
                     ),
                   ),
             const SizedBox(
@@ -232,7 +231,7 @@ class MyInfoWidget extends StatelessWidget {
                 ? SkeletonLine(
                     style: SkeletonLineStyle(
                       width: 30,
-                      height: GlobalMemory.to.height < 750 ? 12 : 15,
+                      height: Get.height < 750 ? 12 : 15,
                       borderRadius: BorderRadius.circular(5),
                     ),
                   )
@@ -241,7 +240,7 @@ class MyInfoWidget extends StatelessWidget {
                     style: TextStyle(
                       color: Get.theme.colorScheme.surface,
                       fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
-                      fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                      fontSize: Get.height < 750 ? 12 : 14,
                     ),
                   ),
           ],

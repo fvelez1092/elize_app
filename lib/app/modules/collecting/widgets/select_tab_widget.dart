@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -57,14 +56,14 @@ class SelectTabWidget extends StatelessWidget {
                               // color: isFirstActivate.value == index
                               //     ? Get.theme.colorScheme.primary
                               //     : Get.theme.colorScheme.primaryContainer,
-                              size: GlobalMemory.to.height < 750 ? 17 : 19,
+                              size: Get.height < 750 ? 17 : 19,
                             ),
                           if (icons != null) const SizedBox(width: 5),
                           Text(
                             e,
                             style: TextStyle(
                               color: Get.theme.colorScheme.primaryContainer,
-                              fontSize: GlobalMemory.to.height < 750 ? 13 : 15,
+                              fontSize: Get.height < 750 ? 13 : 15,
                               fontWeight: FontWeight.w700,
                             ),
                             textAlign: TextAlign.center,

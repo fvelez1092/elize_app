@@ -17,19 +17,20 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
   Widget build(BuildContext context) {
     return Padding(
       padding: GlobalMemory.to.padding,
-      child: Obx(() => columActivities(
-                  list: controller.listActivitiesFinish,
-                  isLoading: controller.isLoading2,
-                  onRefresh: controller.fetchFinishTask,
-                  onSearchChanged: controller.onSearchChanged2,
-                  clearSearch: controller.clearSearch2,
-                  searchcontroller: controller.searchController2,
-                  scrollController: controller.scrollController2,
-                  titledontData: "Sin recursos",
-                  subtitleDontData:
-                      "No se encontraron recursos para esta clase",
-                  urlSvgDontData: 'assets/svgs/wireframe 1.svg',
-                ),),
+      child: Obx(
+        () => columActivities(
+          list: controller.listActivitiesFinish,
+          isLoading: controller.isLoading2,
+          onRefresh: controller.fetchFinishTask,
+          onSearchChanged: controller.onSearchChanged2,
+          clearSearch: controller.clearSearch2,
+          searchcontroller: controller.searchController2,
+          scrollController: controller.scrollController2,
+          titledontData: "Sin recursos",
+          subtitleDontData: "No se encontraron recursos para esta clase",
+          urlSvgDontData: 'assets/svgs/wireframe 1.svg',
+        ),
+      ),
     );
   }
 
@@ -46,12 +47,12 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
     required String subtitleDontData,
   }) {
     return RefreshIndicator(
-      onRefresh: ()=> onRefresh(isFirst: true),
+      onRefresh: () => onRefresh(isFirst: true),
       child: Column(
         children: [
           // Otros elementos arriba
           // SizedBox(
-          //   height: GlobalMemory.to.height < 750 ? 7 : 10,
+          //   height: Get.height < 750 ? 7 : 10,
           // ),
           SearchWidget(
             controller: searchcontroller,
@@ -60,7 +61,7 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
             isSearching: isLoading,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ), // Espacio para elementos superiores
 
           Expanded(
@@ -71,8 +72,8 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(
@@ -80,13 +81,9 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty
-                        ? list.length + 1
-                        : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
                     itemBuilder: (context, index) {
-                      if (isLoading.value &&
-                          index == list.length &&
-                          list.isNotEmpty) {
+                      if (isLoading.value && index == list.length && list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -94,8 +91,7 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
                       return CardResourseWidget(
                         resource: list[index],
                         onTap: () {
-                          Get.toNamed(Routes.classActivityResourceDetail,
-                              arguments: list[index]);
+                          Get.toNamed(Routes.classActivityResourceDetail, arguments: list[index]);
                         },
                       );
                     },

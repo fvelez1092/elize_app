@@ -6,11 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyAppBarWidget extends StatelessWidget {
-  const MyAppBarWidget(
-      {super.key,
-      this.text,
-      this.onPressedBack,
-      this.showChangeRepresentative = false});
+  const MyAppBarWidget({super.key, this.text, this.onPressedBack, this.showChangeRepresentative = false});
   final String? text;
   final VoidCallback? onPressedBack;
   final bool showChangeRepresentative;
@@ -34,8 +30,8 @@ class MyAppBarWidget extends StatelessWidget {
                 },
             child: Container(
               // padding: const EdgeInsets.all(7),
-              width: GlobalMemory.to.height < 750 ? 38 : 42,
-              height: GlobalMemory.to.height < 750 ? 38 : 42,
+              width: Get.height < 750 ? 38 : 42,
+              height: Get.height < 750 ? 38 : 42,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(50),
@@ -61,32 +57,29 @@ class MyAppBarWidget extends StatelessWidget {
                     ),
                     maxLines: 2,
                   )
-                : Get.isRegistered<DashboardController>() ? Obx(
-                    () => Text(
-                      dashboardController
-                          .modules
-                          .modulos[dashboardController.selectedIndex.value]
-                          .modulo,
-                      style: TextStyle(
-                        color: Get.theme.colorScheme.onPrimary,
-                        fontSize: height < 850 ? 18 : 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      maxLines: 2,
-                    ),
-                  ): Container(),
+                : Get.isRegistered<DashboardController>()
+                    ? Obx(
+                        () => Text(
+                          dashboardController.modules.modulos[dashboardController.selectedIndex.value].modulo,
+                          style: TextStyle(
+                            color: Get.theme.colorScheme.onPrimary,
+                            fontSize: height < 850 ? 18 : 20,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          maxLines: 2,
+                        ),
+                      )
+                    : Container(),
           ),
           if (showChangeRepresentative)
             InkWell(
               onTap: () {
-                modalBottomRepresentatives(context,
-                    representatives:
-                        dashboardController.representativesActives);
+                modalBottomRepresentatives(context, representatives: dashboardController.representativesActives);
               },
               child: Container(
                 // padding: const EdgeInsets.all(7),
-                width: GlobalMemory.to.height < 750 ? 38 : 42,
-                height: GlobalMemory.to.height < 750 ? 38 : 42,
+                width: Get.height < 750 ? 38 : 42,
+                height: Get.height < 750 ? 38 : 42,
                 decoration: BoxDecoration(
                   color: Get.theme.colorScheme.surface,
                   borderRadius: BorderRadius.circular(50),

@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -35,22 +34,22 @@ class ComunicationWidget extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: Get.theme.colorScheme.primaryContainer,
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               fontWeight: FontWeight.w600,
             ),
             // textAlign: TextAlign.start,
           ),
-          SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+          SizedBox(height: Get.height < 750 ? 5 : 7),
           Text(
             comunication.asunto,
             style: TextStyle(
                 color: Get.theme.colorScheme.onPrimary,
-                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                fontSize: Get.height < 750 ? 10 : 12,
                 fontWeight: FontWeight.w400),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+          SizedBox(height: Get.height < 750 ? 5 : 7),
           Row(
             children: [
               Expanded(
@@ -58,10 +57,8 @@ class ComunicationWidget extends StatelessWidget {
               ),
               Row(
                 children: [
-                  if ((comunication.archivos is bool &&
-                          comunication.archivos) ||
-                      (comunication.archivos is List &&
-                          comunication.archivos.isNotEmpty))
+                  if ((comunication.archivos is bool && comunication.archivos) ||
+                      (comunication.archivos is List && comunication.archivos.isNotEmpty))
 
                     // rotate 90 degree
                     Transform.rotate(
@@ -69,24 +66,19 @@ class ComunicationWidget extends StatelessWidget {
                       child: Icon(
                         Icons.attach_file,
                         color: ColorsApp.black,
-                        size: GlobalMemory.to.height < 750 ? 15 : 18,
+                        size: Get.height < 750 ? 15 : 18,
                         // bold
                         // fontWeight: FontWeight.bold,
                       ),
                     ),
-                  if (comunication.prioridadComunicacion !=
-                      PrioridadComunicacion.normal)
+                  if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
                     // const SizedBox(width: 5),
                     Icon(
-                      comunication.prioridadComunicacion ==
-                              PrioridadComunicacion.urgente
-                          ? Icons.error
-                          : Icons.warning,
-                      color: comunication.prioridadComunicacion ==
-                              PrioridadComunicacion.urgente
+                      comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error : Icons.warning,
+                      color: comunication.prioridadComunicacion == PrioridadComunicacion.urgente
                           ? Get.theme.colorScheme.onError
                           : ColorsApp.warning,
-                      size: GlobalMemory.to.height < 750 ? 15 : 18,
+                      size: Get.height < 750 ? 15 : 18,
                     )
                 ],
               )
@@ -98,15 +90,14 @@ class ComunicationWidget extends StatelessWidget {
   }
 
   Widget _buildDate() {
-    DateTime date = comunication.fechaComunicacion?? DateTime.now();
+    DateTime date = comunication.fechaComunicacion ?? DateTime.now();
     return Text(
-       comunication.fechaComunicacion == null
+      comunication.fechaComunicacion == null
           ? "Sin fecha"
-          :
-      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('HH:mm').format(date)}",
+          : "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('HH:mm').format(date)}",
       style: TextStyle(
         color: Get.theme.colorScheme.onSecondary,
-        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+        fontSize: Get.height < 750 ? 10 : 12,
         fontWeight: FontWeight.w400,
       ),
     );

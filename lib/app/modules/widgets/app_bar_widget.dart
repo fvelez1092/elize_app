@@ -25,7 +25,7 @@ class AppBarWidget extends StatelessWidget {
       child: Row(
         children: [
           GestureDetector(
-                onTap: onPressedBack,
+            onTap: onPressedBack,
             child: Container(
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.background,
@@ -36,7 +36,7 @@ class AppBarWidget extends StatelessWidget {
                 // remove padding
                 // splashColor: Colors.transparent,
                 // focusColor: Colors.transparent,
-          
+
                 // icon: Icon(
                 Icons.arrow_back_outlined,
                 size: 20,
@@ -51,17 +51,14 @@ class AppBarWidget extends StatelessWidget {
           ),
           // CENTER
           SizedBox(
-            width: GlobalMemory.to.height < 750 ? 10 : 15,
+            width: Get.height < 750 ? 10 : 15,
           ),
           Expanded(
             child: Container(
               alignment: Alignment.centerLeft,
               child: Text(
                 text ?? "",
-                style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: ColorsApp.textAppBarSection),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ColorsApp.textAppBarSection),
               ),
             ),
           ),

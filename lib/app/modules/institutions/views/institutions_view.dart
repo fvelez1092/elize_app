@@ -13,30 +13,29 @@ class InstitutionsView extends GetView<InstitutionsController> {
 
   @override
   Widget build(BuildContext context) {
-
     var height = MediaQuery.of(context).size.height;
     return SafeArea(
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding:  GlobalMemory.to.padding,
+          padding: GlobalMemory.to.padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-               const SizedBox(height: 10),
+              const SizedBox(height: 10),
               InkWell(
                 onTap: () async {
                   // if (GlobalMemory.to.institutions!.length > 1) {
                   //   Get.offAllNamed(Routes.institutions);
                   // } else {
-                    await GlobalMemory.to.logout();
-                    Get.offAllNamed(Routes.login);
+                  await GlobalMemory.to.logout();
+                  Get.offAllNamed(Routes.login);
                   // }
                 },
                 child: Container(
                   // padding: const EdgeInsets.all(7),
-                  width: GlobalMemory.to.height < 750 ? 38 : 42,
-                  height: GlobalMemory.to.height < 750 ? 38 : 42,
+                  width: Get.height < 750 ? 38 : 42,
+                  height: Get.height < 750 ? 38 : 42,
                   decoration: BoxDecoration(
                     color: Get.theme.colorScheme.background,
                     borderRadius: BorderRadius.circular(50),
@@ -82,21 +81,16 @@ class InstitutionsView extends GetView<InstitutionsController> {
               if (GlobalMemory.to.institutions!.isNotEmpty)
                 Expanded(
                   child: ListView.builder(
-                    itemCount:
-                        GlobalMemory.to.institutions!.length,
+                    itemCount: GlobalMemory.to.institutions!.length,
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
                           controller.onTapCard(index);
                         },
                         child: CardRepresentateWidget(
-                          names: GlobalMemory
-                              .to.institutions![index].institucion,
-                          course: GlobalMemory
-                              .to.institutions![index].nombresUsuario,
-                              urlImage: GlobalMemory
-                              .to.institutions![index].ultimoLogo?.path,
-                          
+                          names: GlobalMemory.to.institutions![index].institucion,
+                          course: GlobalMemory.to.institutions![index].nombresUsuario,
+                          urlImage: GlobalMemory.to.institutions![index].ultimoLogo?.path,
                         ),
                       );
                     },

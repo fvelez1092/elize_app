@@ -1,15 +1,13 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
-import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
-import 'package:flutter/material.dart';
-
-import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
 import 'package:elize/app/modules/home/widgets/comunication_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:elize/app/modules/widgets/my_title_bar_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ComunicationsWidget extends StatelessWidget {
@@ -38,9 +36,7 @@ class ComunicationsWidget extends StatelessWidget {
       //   const SizedBox(
       //     height: 10,
       //   ),
-      Obx(() => (all &&
-                  cc.isLoading.value &&
-                  cc.coonicationsDontRead.isEmpty ) ||
+      Obx(() => (all && cc.isLoading.value && cc.coonicationsDontRead.isEmpty) ||
               (!all &&
                   hc.loadingADrComunications.value &&
                   hc.dontReadComunications.isEmpty &&
@@ -48,9 +44,7 @@ class ComunicationsWidget extends StatelessWidget {
           ? const Center(
               child: CircularProgressIndicator(),
             )
-          : Column(
-              children: _buildComunications2(
-                  all ? cc.coonicationsDontRead : hc.dontReadComunications))),
+          : Column(children: _buildComunications2(all ? cc.coonicationsDontRead : hc.dontReadComunications))),
     ]);
   }
 
@@ -65,7 +59,7 @@ class ComunicationsWidget extends StatelessWidget {
               ? Container(
                   margin: const EdgeInsets.symmetric(vertical: 10),
                   child: const Column(
-                    children:  [
+                    children: [
                       SizedBox(
                         height: 10,
                       ),
@@ -95,14 +89,13 @@ class ComunicationsWidget extends StatelessWidget {
                   ),
                 )
               : Column(
-                  children:  [
+                  children: [
                     DontDataWidget(
                       svgDir: 'assets/svgs/check 1.svg',
                       textTitle: "Sin actividades pendientes",
-                      textSubtitle:
-                          "¡Genial!, no tienes actividades pendientes por hacer",
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      textSubtitle: "¡Genial!, no tienes actividades pendientes por hacer",
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                     const SizedBox(
                       height: 10,
@@ -115,19 +108,18 @@ class ComunicationsWidget extends StatelessWidget {
 
     if (!all) {
       // sub list limit 5
-      mysComunications = mysComunications.sublist(
-          0, mysComunications.length > 5 ? 5 : mysComunications.length);
+      mysComunications = mysComunications.sublist(0, mysComunications.length > 5 ? 5 : mysComunications.length);
     }
 
     // var now = DateTime.now();
     for (var item in mysComunications) {
       // var thisDate = item.comunicado.split(".")[0].toLowerCase();
       // var tiempo = getTiempo(
-          // item.fechaComunicacion != null
-          //     ? 
-              // item.fechaComunicacion!,
-              // : item.comunicado2!,
-          // now);
+      // item.fechaComunicacion != null
+      //     ?
+      // item.fechaComunicacion!,
+      // : item.comunicado2!,
+      // now);
       // if (fecha != thisDate) {
       //   items.add(Row(
       //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -135,7 +127,7 @@ class ComunicationsWidget extends StatelessWidget {
       //     children: [
       //       Text(
       //         // item.fechaComunicacion != null
-      //             // ? 
+      //             // ?
       //             item.fechaComunicacion!.day == DateTime.now().day &&
       //                     item.fechaComunicacion!.month == DateTime.now().month
       //                 ? "Hoy"
@@ -176,7 +168,9 @@ class ComunicationsWidget extends StatelessWidget {
 
       items.add(GestureDetector(
         onTap: () {
-          cc.onTapComunication(item, );
+          cc.onTapComunication(
+            item,
+          );
         },
         child: ComunicationWidget(
           comunication: item,

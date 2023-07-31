@@ -29,8 +29,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
           ),
           Expanded(
             child: Obx(
-              () => 
-              controller.isActive.value == 0
+              () => controller.isActive.value == 0
                   ? columActivities(
                       list: controller.listActivitiesActives,
                       isLoading: controller.isLoading,
@@ -40,8 +39,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
                       searchcontroller: controller.searchController,
                       scrollController: controller.scrollController,
                       titledontData: "Sin actividades pendientes",
-                      subtitleDontData:
-                          "¡Genial!, no tienes actividades por hacer",
+                      subtitleDontData: "¡Genial!, no tienes actividades por hacer",
                       urlSvgDontData: 'assets/svgs/ballot-paper 1.svg',
                     )
                   : columActivities(
@@ -53,8 +51,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
                       titledontData: "Sin actividades finalizadas",
-                      subtitleDontData:
-                          "¡Genial!, por el momento no tienes actividades finalizadas",
+                      subtitleDontData: "¡Genial!, por el momento no tienes actividades finalizadas",
                       urlSvgDontData: 'assets/svgs/check 1.svg',
                     ),
             ),
@@ -84,7 +81,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
         children: [
           // Otros elementos arriba
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           SearchWidget(
             controller: searchcontroller,
@@ -93,19 +90,19 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
             isSearching: isLoading,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ), // Espacio para elementos superiores
 
           Expanded(
-            child:   list.isEmpty
+            child: list.isEmpty
                 ? SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: DontDataWidget(
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(
@@ -113,9 +110,9 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty? list.length + 1 : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
                     itemBuilder: (context, index) {
-                      if ( isLoading.value && index == list.length && list.isNotEmpty) {
+                      if (isLoading.value && index == list.length && list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -123,8 +120,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
                       return CardTaskWidget(
                         activitie: list[index],
                         onTap: () {
-                          Get.toNamed(Routes.classActivityDetail,
-                              arguments: list[index]);
+                          Get.toNamed(Routes.classActivityDetail, arguments: list[index]);
                         },
                         isActivity: true,
                       );
@@ -134,7 +130,5 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
         ],
       ),
     );
-
-    
   }
 }

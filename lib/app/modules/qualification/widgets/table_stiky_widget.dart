@@ -1,7 +1,7 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/note_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:get/get.dart';
 import 'package:table_sticky_headers/table_sticky_headers.dart';
 
 class TableStikyWidget extends StatelessWidget {
@@ -34,30 +34,28 @@ class TableStikyWidget extends StatelessWidget {
       columnsTitleBuilder: (i) => Text(
         mydata.cabecera[i + 1],
         style: TextStyle(
-          fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+          fontSize: Get.height < 750 ? 10 : 12,
           fontWeight: FontWeight.w600,
         ),
       ),
       rowsTitleBuilder: (i) => HtmlWidget(
         titlesFilas[i],
         textStyle: TextStyle(
-          fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+          fontSize: Get.height < 750 ? 11 : 13,
           fontWeight: FontWeight.w600,
-
         ),
-        
       ),
       contentCellBuilder: (i, j) => HtmlWidget(
         dataReady[j][i],
         textStyle: TextStyle(
-          fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+          fontSize: Get.height < 750 ? 11 : 13,
           // fontWeight: FontWeight.w600,
         ),
       ),
       legendCell: Text(
         mydata.cabecera[0],
         style: TextStyle(
-          fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+          fontSize: Get.height < 750 ? 12 : 14,
           fontWeight: FontWeight.w800,
         ),
       ),

@@ -25,8 +25,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
                   // pading de la barra de notificaciones
                   MediaQuery.of(context).padding.top,
             ),
-            if (GlobalMemory.to.institution.tiposAccesos.length > 1 ||
-                GlobalMemory.to.institutions!.length > 1)
+            if (GlobalMemory.to.institution.tiposAccesos.length > 1 || GlobalMemory.to.institutions!.length > 1)
               const SizedBox(
                 height: 10,
               ),
@@ -35,8 +34,8 @@ class RepresentativesView extends GetView<RepresentativesController> {
                 onTap: () => Get.back(),
                 child: Container(
                   // padding: const EdgeInsets.all(7),
-                  width: GlobalMemory.to.height < 750 ? 38 : 42,
-                  height: GlobalMemory.to.height < 750 ? 38 : 42,
+                  width: Get.height < 750 ? 38 : 42,
+                  height: Get.height < 750 ? 38 : 42,
                   decoration: BoxDecoration(
                     color: Get.theme.colorScheme.background,
                     borderRadius: BorderRadius.circular(50),
@@ -86,12 +85,9 @@ class RepresentativesView extends GetView<RepresentativesController> {
                         controller.onTapCard(index);
                       },
                       child: CardRepresentateWidget(
-                        names: GlobalMemory
-                            .to.accessType.representatives![index].estudiante,
-                        course: GlobalMemory
-                            .to.accessType.representatives![index].curso,
-                        urlImage: GlobalMemory
-                            .to.accessType.representatives![index].rutaFoto,
+                        names: GlobalMemory.to.accessType.representatives![index].estudiante,
+                        course: GlobalMemory.to.accessType.representatives![index].curso,
+                        urlImage: GlobalMemory.to.accessType.representatives![index].rutaFoto,
                       ),
                     );
                   },

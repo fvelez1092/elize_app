@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/class-activity-detail/controllers/class_activity_detail_controller.dart';
 import 'package:elize/app/modules/class-activity-detail/widgets/shade_container_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -17,11 +16,9 @@ class InfoDeskWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var style = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 14 : 16,
-        fontWeight: FontWeight.w700,
-        color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 14 : 16, fontWeight: FontWeight.w700, color: Get.theme.colorScheme.onPrimary);
     return BodyWidget(children: [
-      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+      SizedBox(height: Get.height < 750 ? 10 : 15),
       ContainerSectionWidget(
         children: [
           GestureDetector(
@@ -30,38 +27,36 @@ class InfoDeskWidget extends StatelessWidget {
                 text: "Ver historial",
                 style: TextStyle(
                     color: Get.theme.colorScheme.primary,
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.w700)),
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           Text("Mi comentario:", style: style),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           controller.activitie.detalleActividad.comentarios &&
                   (controller.activitie.detalleMesaTrabajo.comentario?.isNotEmpty ?? false)
               ? ShadeContainerWidget(
                   text: controller.activitie.detalleMesaTrabajo.comentario!,
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-                      fontWeight: FontWeight.normal,
-                      color: ColorsApp.blue))
+                      fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.normal, color: ColorsApp.blue))
               : !controller.activitie.detalleActividad.comentarios
                   ? ShadeContainerWidget(
                       text: "Esta actividad no permite comentarios",
                       style: TextStyle(
-                          fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                          fontSize: Get.height < 750 ? 10 : 12,
                           fontWeight: FontWeight.normal,
                           color: Get.theme.colorScheme.onSecondary))
                   : const SizedBox(),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           Text("Mis archivos:", style: style),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           // if (controller.activitie.detalleActividad.archivos)
           ...controller.activitie.detalleMesaTrabajo.archivo
@@ -102,20 +97,20 @@ class InfoDeskWidget extends StatelessWidget {
             ShadeContainerWidget(
                 text: "Esta actividad no permite archivos",
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
                     color: Get.theme.colorScheme.onSecondary)),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
 
           Text("Observaciones establecidas:", style: style),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           Text(controller.activitie.detalleActividad.observacion ?? "",
               style: TextStyle(
-                  fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                  fontSize: Get.height < 750 ? 12 : 14,
                   fontWeight: FontWeight.normal,
                   color: Get.theme.colorScheme.onSecondary)),
         ],

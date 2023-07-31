@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
@@ -54,7 +53,7 @@ class ListComunicationsWidget extends StatelessWidget {
             isSearching: isLoading,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ), // Espacio para elementos superiores
 
           Expanded(
@@ -65,8 +64,8 @@ class ListComunicationsWidget extends StatelessWidget {
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : Obx(
@@ -128,7 +127,7 @@ class ListComunicationsWidget extends StatelessWidget {
                                     ],
                                   ),
                                   SizedBox(
-                                    height: GlobalMemory.to.height < 750 ? 7 : 10,
+                                    height: Get.height < 750 ? 7 : 10,
                                   ),
                                   GestureDetector(
                                     onTap: () {

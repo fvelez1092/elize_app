@@ -50,8 +50,7 @@ class TaskView extends GetView<TaskController> {
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
                       titledontData: "Sin tareas finalizadas",
-                      subtitleDontData:
-                          "¡Genial!, por el momento no tienes tareas finalizadas",
+                      subtitleDontData: "¡Genial!, por el momento no tienes tareas finalizadas",
                       urlSvgDontData: 'assets/svgs/check 1.svg',
                     ),
             ),
@@ -79,7 +78,7 @@ class TaskView extends GetView<TaskController> {
         children: [
           // Otros elementos arriba
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           SearchWidget(
             controller: searchcontroller,
@@ -88,7 +87,7 @@ class TaskView extends GetView<TaskController> {
             isSearching: isLoading,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ), // Espacio para elementos superiores
 
           Expanded(
@@ -99,8 +98,8 @@ class TaskView extends GetView<TaskController> {
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(
@@ -108,13 +107,9 @@ class TaskView extends GetView<TaskController> {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty
-                        ? list.length + 1
-                        : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
                     itemBuilder: (context, index) {
-                      if (isLoading.value &&
-                          index == list.length &&
-                          list.isNotEmpty) {
+                      if (isLoading.value && index == list.length && list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -122,8 +117,7 @@ class TaskView extends GetView<TaskController> {
                       return CardTaskWidget(
                         activitie: list[index],
                         onTap: () {
-                          Get.toNamed(Routes.classActivityDetail,
-                              arguments: list[index]);
+                          Get.toNamed(Routes.classActivityDetail, arguments: list[index]);
                         },
                       );
                     },

@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/home/widgets/activitie_pending_widget.dart';
@@ -30,7 +29,7 @@ class HomeView extends GetView<HomeController> {
           children: [
             MyInfoWidget(),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 7 : 10,
+              height: Get.height < 750 ? 7 : 10,
             ),
             RowSeeMoreWidget(
               title: "Actividades pendientes",
@@ -43,18 +42,18 @@ class HomeView extends GetView<HomeController> {
               },
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 7 : 10,
+              height: Get.height < 750 ? 7 : 10,
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 130 : 150,
+              height: Get.height < 750 ? 130 : 150,
               child: Obx(
                 () => controller.pendingActivity.isEmpty && !controller.loadingActivities.value
                     ? DontDataWidget(
                         svgDir: 'assets/svgs/ballot-paper 1.svg',
                         textTitle: "No hay actividades",
                         textSubtitle: "¡Genial!, no tienes actividades pendientes por hacer",
-                        height: GlobalMemory.to.height < 750 ? 70 : 80,
-                        width: GlobalMemory.to.height < 750 ? 70 : 80,
+                        height: Get.height < 750 ? 70 : 80,
+                        width: Get.height < 750 ? 70 : 80,
                       )
                     : ListView.builder(
                         scrollDirection: Axis.horizontal,
@@ -79,7 +78,7 @@ class HomeView extends GetView<HomeController> {
               ),
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 7 : 10,
+              height: Get.height < 750 ? 7 : 10,
             ),
             RowSeeMoreWidget(
               title: "Comunicaciones no leídas",
@@ -92,18 +91,18 @@ class HomeView extends GetView<HomeController> {
               },
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 7 : 10,
+              height: Get.height < 750 ? 7 : 10,
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 130 : 150,
+              height: Get.height < 750 ? 130 : 150,
               child: Obx(
                 () => controller.dontReadComunications.isEmpty && !controller.loadingADrComunications.value
                     ? DontDataWidget(
                         svgDir: 'assets/svgs/si-comunication.svg',
                         textTitle: "No hay comunicaciones no leídas",
                         textSubtitle: "¡Genial!, no tienes comunicaciones por leer",
-                        height: GlobalMemory.to.height < 750 ? 70 : 80,
-                        width: GlobalMemory.to.height < 750 ? 70 : 80,
+                        height: Get.height < 750 ? 70 : 80,
+                        width: Get.height < 750 ? 70 : 80,
                       )
                     : ListView.builder(
                         scrollDirection: Axis.horizontal,
@@ -132,7 +131,7 @@ class HomeView extends GetView<HomeController> {
               ),
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 7 : 10,
+              height: Get.height < 750 ? 7 : 10,
             ),
           ],
         ),

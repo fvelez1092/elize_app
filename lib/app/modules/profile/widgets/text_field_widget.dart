@@ -1,11 +1,9 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class InputFormWidget extends StatelessWidget {
-  const InputFormWidget(
-      {super.key, required this.controller, required this.label});
+  const InputFormWidget({super.key, required this.controller, required this.label});
   final TextEditingController controller;
   final String label;
 
@@ -13,13 +11,12 @@ class InputFormWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       textInputAction: TextInputAction.next,
-      style: TextStyle(fontSize: GlobalMemory.to.height < 750 ? 12 : 14
-      , color: ColorsApp.titleDrawer),
+      style: TextStyle(fontSize: Get.height < 750 ? 12 : 14, color: ColorsApp.titleDrawer),
       decoration: InputDecoration(
         label: Text(
           label,
           style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.bold),
           textAlign: TextAlign.left,

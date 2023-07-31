@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/collecting/widgets/card_made_pay_widget.dart';
 import 'package:elize/app/modules/collecting/widgets/card_pay_widget.dart';
@@ -10,7 +9,6 @@ import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 // import 'package:elize/app/modules/widgets/refresh_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 
 import '../controllers/collecting_controller.dart';
@@ -41,11 +39,8 @@ class CollectingView extends GetView<CollectingController> {
                 child: BodyWidget(children: [
                   Obx(
                     () => Text(
-                      indexTAb.value == 0
-                          ? "Deuda con retraso de pago"
-                          : "Total pagado",
-                      style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.w400),
+                      indexTAb.value == 0 ? "Deuda con retraso de pago" : "Total pagado",
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -55,12 +50,9 @@ class CollectingView extends GetView<CollectingController> {
                     children: [
                       Obx(
                         () => Text(
-                            indexTAb.value == 0
-                                ? "\$${controller.totalExpiredWallet}"
-                                : "\$${controller.totalPayMade}",
+                            indexTAb.value == 0 ? "\$${controller.totalExpiredWallet}" : "\$${controller.totalPayMade}",
                             style: TextStyle(
-                                fontSize:
-                                    GlobalMemory.to.height < 750 ? 32 : 35,
+                                fontSize: Get.height < 750 ? 32 : 35,
                                 fontWeight: FontWeight.w800,
                                 color: Get.theme.colorScheme.primaryContainer)),
                       ),
@@ -69,7 +61,7 @@ class CollectingView extends GetView<CollectingController> {
                         padding: const EdgeInsets.only(top: 8.0, left: 5),
                         child: Text("USD",
                             style: TextStyle(
-                                fontSize: GlobalMemory.to.height < 750 ? 6 : 8,
+                                fontSize: Get.height < 750 ? 6 : 8,
                                 fontWeight: FontWeight.w800,
                                 color: Get.theme.colorScheme.primaryContainer)),
                       ),
@@ -85,45 +77,38 @@ class CollectingView extends GetView<CollectingController> {
                     () => indexTAb.value == 0
                         ? controller.isLoading.value && controller.data == null
                             ? const Center(child: CircularProgressIndicator())
-                            : controller.data == null ||
-                                    controller.data!.productos.isEmpty
+                            : controller.data == null || controller.data!.productos.isEmpty
                                 ? Container(
-                                  margin: const EdgeInsets.symmetric(vertical: 5),
-                                  child: const DontDataWidget(
+                                    margin: const EdgeInsets.symmetric(vertical: 5),
+                                    child: const DontDataWidget(
                                       svgDir: 'assets/svgs/bank-card.svg',
                                       textTitle: "Estás al día",
-                                      textSubtitle:
-                                          "¡Genial!, no tienes deudas pendientes por pagar.",
-                                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                      textSubtitle: "¡Genial!, no tienes deudas pendientes por pagar.",
+                                      // height: Get.height < 750 ? 70 : 80,
+                                      // width: Get.height < 750 ? 70 : 80,
                                     ),
-                                )
+                                  )
                                 : _payP()
-                        : controller.isLoading2.value &&
-                                controller.madePayment == null
+                        : controller.isLoading2.value && controller.madePayment == null
                             ? const Center(child: CircularProgressIndicator())
-                            : controller.madePayment == null ||
-                                    controller.madePayment!.isEmpty
+                            : controller.madePayment == null || controller.madePayment!.isEmpty
                                 ? Container(
-                                  margin: const EdgeInsets.symmetric(vertical: 5),
-                                  child: const DontDataWidget(
+                                    margin: const EdgeInsets.symmetric(vertical: 5),
+                                    child: const DontDataWidget(
                                       svgDir: 'assets/svgs/bill-receipt.svg',
                                       textTitle: "Sin pagos realizados",
-                                      textSubtitle:
-                                          "¡Aún no has realizado pagos!",
-                                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                                      textSubtitle: "¡Aún no has realizado pagos!",
+                                      // height: Get.height < 750 ? 70 : 80,
+                                      // width: Get.height < 750 ? 70 : 80,
                                     ),
-                                )
+                                  )
                                 : _payR(),
                   ),
                 ]),
               ),
             ),
             Obx(
-              () => controller.pays.isNotEmpty && indexTAb.value == 0
-                  ? myFloatinButton()
-                  : const SizedBox.shrink(),
+              () => controller.pays.isNotEmpty && indexTAb.value == 0 ? myFloatinButton() : const SizedBox.shrink(),
             ),
           ],
         ),
@@ -176,26 +161,22 @@ class CollectingView extends GetView<CollectingController> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Text(
-                "\$${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))}",
-                style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: Get.theme.colorScheme.surface)),
+            Text("\$${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))}",
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Get.theme.colorScheme.surface)),
             Row(
               children: [
                 Text(
                   "Registrar",
                   style: TextStyle(
                       color: Get.theme.colorScheme.surface,
-                      fontSize: GlobalMemory.to.height < 750 ? 16 : 18,
+                      fontSize: Get.height < 750 ? 16 : 18,
                       fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(width: 15),
                 Icon(
                   Icons.arrow_forward,
                   color: Get.theme.colorScheme.surface,
-                  size: GlobalMemory.to.height < 750 ? 19 : 22,
+                  size: Get.height < 750 ? 19 : 22,
                 ),
               ],
             ),
@@ -209,8 +190,7 @@ class CollectingView extends GetView<CollectingController> {
     return Column(
       children: [
         ...controller.data!.productos
-            .where((element) =>
-                element.estado == "PENDIENTE" || element.estado == "ABONADO")
+            .where((element) => element.estado == "PENDIENTE" || element.estado == "ABONADO")
             .map((e) {
           return ContainerSectionWidget(
               margin: const EdgeInsets.symmetric(vertical: 5),

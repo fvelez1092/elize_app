@@ -34,7 +34,7 @@ class QualificationView extends GetView<QualificationController> {
           ),
         ),
         SizedBox(
-          height: GlobalMemory.to.height < 750 ? 7 : 10,
+          height: Get.height < 750 ? 7 : 10,
         ),
 
         // Obx(
@@ -68,7 +68,7 @@ class QualificationView extends GetView<QualificationController> {
 
   List<Widget> widgets() => [
         Padding(
-          padding: EdgeInsets.only(right: 20, left: 20, top: GlobalMemory.to.height < 750 ? 17 : 20),
+          padding: EdgeInsets.only(right: 20, left: 20, top: Get.height < 750 ? 17 : 20),
           child: Column(
             children: [
               Obx(
@@ -80,7 +80,7 @@ class QualificationView extends GetView<QualificationController> {
                 ),
               ),
               SizedBox(
-                height: GlobalMemory.to.height < 750 ? 7 : 10,
+                height: Get.height < 750 ? 7 : 10,
               ),
               Obx(
                 () => TotalWidget(
@@ -93,7 +93,7 @@ class QualificationView extends GetView<QualificationController> {
               ),
               SizedBox(
                 // color: Colors.red,
-                height: GlobalMemory.to.height < 750 ? 17 : 20,
+                height: Get.height < 750 ? 17 : 20,
               ),
 
               // Container(
@@ -110,7 +110,7 @@ class QualificationView extends GetView<QualificationController> {
         ),
         SizedBox(
           // color: Colors.red,
-          height: GlobalMemory.to.height < 750 ? 7 : 10,
+          height: Get.height < 750 ? 7 : 10,
         ),
         Obx(
           () => controller.isLoading.value || controller.isLoadingN.value && controller.idPartialSelected.value != "-1"
@@ -125,8 +125,8 @@ class QualificationView extends GetView<QualificationController> {
                       svgDir: 'assets/svgs/check 1.svg',
                       textTitle: "Sin Calificaciones",
                       textSubtitle: "¡Aún no hay calificaciones asentadas!",
-                      // height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      // width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      // height: Get.height < 750 ? 70 : 80,
+                      // width: Get.height < 750 ? 70 : 80,
                     ))
                   : Obx(
                       () => controller.isDetail.value != 1

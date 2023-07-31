@@ -9,10 +9,7 @@ import 'package:get_storage/get_storage.dart';
 
 // enum ScreenSize { small, medium, large }
 class GlobalMemory {
-  // final streamController = StreamController<bool>.broadcast();
-  // Stream get stream => streamController.stream;
-  late double height;
-  late double width;
+  GetStorage box = GetStorage();
 
   late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
@@ -23,42 +20,29 @@ class GlobalMemory {
   List<Institution>? institutions;
   late int institutionSelected;
 
-  // List<TiposAcceso>? tiposAccesos;
   late int tipoAccesoSelected;
-
-  GetStorage box = GetStorage();
-
-  static GlobalMemory get to => Get.find();
 
   Institution get institution => institutions![institutionSelected];
 
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
+  late bool isRepresentative;
   List<Representative> get representatives => accessType.representatives!;
   Representative get representative => representatives[representativeSelected];
   late int representativeSelected;
 
-  List<Representado> representatidesActivos = [];
 
+  List <DatosPersonal> get dataPersonal => accessType.datosPersonal!;
+  DatosPersonal get dataPersonalSelected => dataPersonal[dataPersonalSelectedIndex];
+  late int dataPersonalSelectedIndex;
 
-  // save notification
-  // Future<void> saveNotification(NotificationResponseModel notification) async {
-  //   dataNotification = notification;
-  //   var json = notification.toJson();
-  //   await box.write("notification", json);
-  // }
+  static GlobalMemory get to => Get.find();
 
   Future<void> logout() async {
-    
     await box.erase();
     GlobalMemory.to.isLogout = false;
     institutions = null;
-
   }
-
-  
-
-  
 
   Future<void> saveInstitutions(List<Institution> instituciones) async {
     // institutions = loginResponse.instituciones;
@@ -105,12 +89,12 @@ class GlobalMemory {
   // have institutions
   bool haveInstitutions() {
     if (box.hasData("instituciones")) {
-      institutions =
-          LoginResponse.institutionsFromJson(box.read("instituciones"));
+      institutions = LoginResponse.institutionsFromJson(box.read("instituciones"));
       return true;
     }
     return false;
   }
+
   // se guarda el id des representante mas no el index
   Future<void> saveIdRepresentative({required int idRepresentante}) async {
     await box.write("idRepresentante", idRepresentante);
@@ -123,14 +107,11 @@ class GlobalMemory {
     return null;
   }
 
-  Future<void> saveModulesFromRepresentative(
-      {required ModulesResponse modules, required int id}) async {
+  Future<void> saveModulesFromRepresentative({required ModulesResponse modules, required int id}) async {
     await box.write("modules_$id", modules.toJson());
   }
 
-  Future<void> updateRepresentatives(List<Representado> representatives) async {
-
-  }
+  Future<void> updateRepresentatives(List<Representado> representatives) async {}
 
   // ModulesResponse haveModulesFromRepresentative(
   //     {required int idPerosnaEstudiante}) {

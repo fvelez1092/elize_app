@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/modules/class-activities/widgets/card_task_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
@@ -42,7 +41,7 @@ class ColumnTabSectionWidget extends StatelessWidget {
         children: [
           // Otros elementos arriba
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           SearchWidget(
             controller: searchcontroller,
@@ -51,7 +50,7 @@ class ColumnTabSectionWidget extends StatelessWidget {
             isSearching: isLoading,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ), // Espacio para elementos superiores
 
           Expanded(
@@ -62,8 +61,8 @@ class ColumnTabSectionWidget extends StatelessWidget {
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: GlobalMemory.to.height < 750 ? 70 : 80,
-                      width: GlobalMemory.to.height < 750 ? 70 : 80,
+                      height: Get.height < 750 ? 70 : 80,
+                      width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(
@@ -71,13 +70,9 @@ class ColumnTabSectionWidget extends StatelessWidget {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty
-                        ? list.length + 1
-                        : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
                     itemBuilder: (context, index) {
-                      if (isLoading.value &&
-                          index == list.length &&
-                          list.isNotEmpty) {
+                      if (isLoading.value && index == list.length && list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -85,8 +80,7 @@ class ColumnTabSectionWidget extends StatelessWidget {
                       return CardTaskWidget(
                         activitie: list[index],
                         onTap: () {
-                          Get.toNamed(Routes.classActivityDetail,
-                              arguments: list[index]);
+                          Get.toNamed(Routes.classActivityDetail, arguments: list[index]);
                         },
                       );
                     },

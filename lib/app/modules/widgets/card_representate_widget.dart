@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -33,9 +32,7 @@ class CardRepresentateWidget extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: isSelected != null && isSelected!
-              ? Get.theme.colorScheme.primary
-              : Get.theme.colorScheme.onBackground,
+          color: isSelected != null && isSelected! ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
           // color: Get.theme.colorScheme.onBackground,
         ),
         child: Row(
@@ -46,20 +43,18 @@ class CardRepresentateWidget extends StatelessWidget {
                 radius: 22,
                 child: urlImage != null
                     ? Obx(
-                        () =>
-                            ConnectionSubscriptionController.to.status.value ==
-                                    ConnecctionStatus.online
-                                ? Image.network(
-                                    "$filesUrl/$urlImage",
-                                    fit: BoxFit.contain,
-                                  )
-                                : Image.asset(
-                                    "assets/images/boy_1.png",
-                                    width: 80,
-                                    height: 80,
-                                    fit: BoxFit.contain,
-                                    // color: Get.theme.colorScheme.onSurface,
-                                  ),
+                        () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                            ? Image.network(
+                                "$filesUrl/$urlImage",
+                                fit: BoxFit.contain,
+                              )
+                            : Image.asset(
+                                "assets/images/boy_1.png",
+                                width: 80,
+                                height: 80,
+                                fit: BoxFit.contain,
+                                // color: Get.theme.colorScheme.onSurface,
+                              ),
                       )
                     : Image.asset(
                         'assets/images/perfil 3.png',
@@ -101,37 +96,30 @@ class CardRepresentateWidget extends StatelessWidget {
                         Text(
                           course!,
                           style: TextStyle(
-                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                              fontSize: Get.height < 750 ? 10 : 12,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
-                              fontWeight: isSelected != null && isSelected!
-                                  ? FontWeight.w400
-                                  : FontWeight.normal),
+                              fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
                         ),
                         if (paralelo != null)
                           Text(
                             " - ",
                             style: TextStyle(
-                                fontSize:
-                                    GlobalMemory.to.height < 750 ? 10 : 12,
+                                fontSize: Get.height < 750 ? 10 : 12,
                                 color: isSelected != null && isSelected!
                                     ? Get.theme.colorScheme.surface
                                     : ColorsApp.titleDrawer,
-                                fontWeight: isSelected != null && isSelected!
-                                    ? FontWeight.w400
-                                    : FontWeight.normal),
+                                fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
                           ),
                         Text(
                           "${paralelo ?? ""} ${modality ?? ""}",
                           style: TextStyle(
-                              fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                              fontSize: Get.height < 750 ? 10 : 12,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
-                              fontWeight: isSelected != null && isSelected!
-                                  ? FontWeight.w400
-                                  : FontWeight.normal),
+                              fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
                         ),
                       ],
                     ),

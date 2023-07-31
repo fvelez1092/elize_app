@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 // import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
@@ -26,29 +25,29 @@ class ActivityPendingWidget extends StatelessWidget {
               children: [
                 titleactivity(),
                 SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 7 : 10,
                 ),
                 Text(
                   activity!.detalleActividad.clase,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 750 ? 10 : 12,
                       fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
                 // SizedBox(
-                //   height: GlobalMemory.to.height < 750 ? 7 : 10,
+                //   height: Get.height < 750 ? 7 : 10,
                 // ),
                 Text(
                   activity!.detalleActividad.nombre,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 750 ? 10 : 12,
                       fontWeight: FontWeight.normal,
                       color: Get.theme.colorScheme.onSecondary),
                 ),
                 SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 7 : 10,
                 ),
                 if (activity!.detalleMesaTrabajo.correccion == 1 || activity!.detalleEntrega.entregado)
                   Row(
@@ -65,13 +64,13 @@ class ActivityPendingWidget extends StatelessWidget {
                               Text(
                                 "entregado",
                                 style: TextStyle(
-                                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                                    fontSize: Get.height < 750 ? 10 : 12,
                                     fontWeight: FontWeight.w600,
                                     color: ColorsApp.success),
                               ),
                               if (activity!.detalleEntrega.entregado)
                                 SizedBox(
-                                  width: GlobalMemory.to.height < 750 ? 5 : 7,
+                                  width: Get.height < 750 ? 5 : 7,
                                 ),
                               if (activity!.detalleEntrega.entregado)
                                 Row(
@@ -84,7 +83,7 @@ class ActivityPendingWidget extends StatelessWidget {
                                       ),
                                     if (activity!.detalleMesaTrabajo.comentario?.isNotEmpty ?? false)
                                       SizedBox(
-                                        width: GlobalMemory.to.height < 750 ? 3 : 5,
+                                        width: Get.height < 750 ? 3 : 5,
                                       ),
                                     if (activity!.detalleMesaTrabajo.comentario?.isNotEmpty ?? false)
                                       const Icon(
@@ -109,7 +108,7 @@ class ActivityPendingWidget extends StatelessWidget {
                           child: Text(
                             "con corrección",
                             style: TextStyle(
-                                fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                                fontSize: Get.height < 750 ? 10 : 12,
                                 fontWeight: FontWeight.w600,
                                 color: Get.theme.colorScheme.primary.withOpacity(0.8)),
                           ),
@@ -117,12 +116,12 @@ class ActivityPendingWidget extends StatelessWidget {
                     ],
                   ),
                 SizedBox(
-                  height: GlobalMemory.to.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 7 : 10,
                 ),
                 Text(
                   'finaliza el ${activity!.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity!.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("HH:mm").format(activity!.detalleEntrega.fechaEntrega)} ',
                   style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 8 : 10,
+                    fontSize: Get.height < 750 ? 8 : 10,
                     fontWeight: FontWeight.w500,
                     color: Get.theme.colorScheme.onSecondary,
                   ),
@@ -170,7 +169,7 @@ class ActivityPendingWidget extends StatelessWidget {
           children: [
             Container(
               // width: la mitad
-              width: GlobalMemory.to.height < 750 ? 160 / 2 : 210 / 2,
+              width: Get.height < 750 ? 160 / 2 : 210 / 2,
               height: 12,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
@@ -233,7 +232,7 @@ class ActivityPendingWidget extends StatelessWidget {
           child: Text(
             activity!.detalleActividad.parametroCalificacion,
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary,
             ),

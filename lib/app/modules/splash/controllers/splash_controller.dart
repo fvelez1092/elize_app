@@ -13,8 +13,6 @@ class SplashController extends GetxController {
   // on init
   @override
   void onInit() {
-    GlobalMemory.to.height = Get.height;
-    GlobalMemory.to.width = Get.width;
     GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.06);
     super.onInit();
   }
@@ -99,7 +97,6 @@ class SplashController extends GetxController {
           GlobalMemory.to.saveInstitutionSelected(0);
           var nextRoute = Routes.accessTypes;
           if (GlobalMemory.to.institution.tiposAccesos.length < 2) {
-
             GlobalMemory.to.saveAccessTypeSelected(0);
             nextRoute = Routes.representatives;
           }

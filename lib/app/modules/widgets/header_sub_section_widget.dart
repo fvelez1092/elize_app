@@ -48,9 +48,9 @@ class HeaderSubSectionWidget extends StatelessWidget {
           ),
           // if (!isOnlyTilte)
           //   SizedBox(
-          //     height: GlobalMemory.to.height < 750 ? 7 : 10,
+          //     height: Get.height < 750 ? 7 : 10,
           //   ),
-          // SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+          // SizedBox(height: Get.height < 750 ? 7 : 10),
           if (!isOnlyTilte)
             Padding(
               padding: GlobalMemory.to.padding,
@@ -70,5 +70,4 @@ class HeaderSubSectionWidget extends StatelessWidget {
       ),
     );
   }
-
 }

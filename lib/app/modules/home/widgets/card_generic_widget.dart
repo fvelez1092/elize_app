@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,7 +15,7 @@ class CardGenericWidget extends StatelessWidget {
       margin: margin,
       width: isExpanded
           ? double.infinity
-          : GlobalMemory.to.height < 750
+          : Get.height < 750
               ? 170
               : 220,
       height: double.infinity,

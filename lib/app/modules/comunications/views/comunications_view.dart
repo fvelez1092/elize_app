@@ -22,7 +22,7 @@ class ComunicationsView extends GetView<ComunicationsController> {
             ],
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           Expanded(
             child: Obx(

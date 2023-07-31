@@ -34,8 +34,8 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 },
                 child: Container(
                   // padding: const EdgeInsets.all(7),
-                  width: GlobalMemory.to.height < 750 ? 38 : 42,
-                  height: GlobalMemory.to.height < 750 ? 38 : 42,
+                  width: Get.height < 750 ? 38 : 42,
+                  height: Get.height < 750 ? 38 : 42,
                   decoration: BoxDecoration(
                     color: Get.theme.colorScheme.background,
                     borderRadius: BorderRadius.circular(50),
@@ -85,18 +85,12 @@ class AccesTipesView extends GetView<AccesTipesController> {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          controller.onTapCard(
-                              index,
-                              GlobalMemory.to.institution.tiposAccesos[index]
-                                  .idtipoAcceso);
+                          controller.onTapCard(index, GlobalMemory.to.institution.tiposAccesos[index].idtipoAcceso);
                         },
                         child: CardRepresentateWidget(
-                          names: GlobalMemory
-                              .to.institution.tiposAccesos[index].tipoAcceso,
-                              course: GlobalMemory
-                              .to.institution.nombresUsuario,
-                          urlImage:
-                              GlobalMemory.to.institution.ultimoLogo?.path,
+                          names: GlobalMemory.to.institution.tiposAccesos[index].tipoAcceso,
+                          course: GlobalMemory.to.institution.nombresUsuario,
+                          urlImage: GlobalMemory.to.institution.ultimoLogo?.path,
                         ),
                       );
                     },

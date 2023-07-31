@@ -80,13 +80,13 @@ class LoginController extends GetxController {
         if (resetresponse.recuperacion) {
           return Get.toNamed(Routes.confirmPassword);
         }
-        if (GlobalMemory.to.institutions!.length==1&& GlobalMemory.to.institutions![0].tiposAccesos.length == 1 &&
-            GlobalMemory.to.institutions![0].tiposAccesos[0].idtipoAcceso != 3) {
-          // si el unico tipo de acceso que tiene es diferente de representative
+        // if (GlobalMemory.to.institutions!.length==1&& GlobalMemory.to.institutions![0].tiposAccesos.length == 1 &&
+        //     GlobalMemory.to.institutions![0].tiposAccesos[0].idtipoAcceso != 3) {
+        //   // si el unico tipo de acceso que tiene es diferente de representative
 
-          GlobalMemory.to.box.erase();
-          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
-        }
+        //   GlobalMemory.to.box.erase();
+        //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+        // }
         Get.offAllNamed(Routes.splash);
         // showSnackBar("Acceso correcto", "Bienvenido ${user}",
         //     type: "success");

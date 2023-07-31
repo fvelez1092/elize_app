@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -16,21 +15,15 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
   Widget build(BuildContext context) {
     final DashboardRoomClassController dashboardController = Get.find();
     final styleTitle = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-        fontWeight: FontWeight.w700,
-        color: Get.theme.colorScheme.primary);
+        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w700, color: Get.theme.colorScheme.primary);
     final styleTitle2 = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+        fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.primaryContainer);
     final styleSubTitle = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-        fontWeight: FontWeight.w400,
-        color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
     final styleSubTitle2 = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
-        fontWeight: FontWeight.w400,
-        color: Get.theme.colorScheme.onSecondary);
+        fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onSecondary);
     return RefreshIndicator(
       onRefresh: controller.fetchResume,
       child: Obx(
@@ -42,12 +35,12 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                   'Información de la clase',
                   style: styleTitle,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                SizedBox(height: Get.height < 750 ? 10 : 15),
                 Skeleton(
                   isLoading: controller.isLoading.value,
                   skeleton: Container(
-                    width: GlobalMemory.to.width * 0.4,
-                    height: GlobalMemory.to.height < 750 ? 12 : 14,
+                    width: Get.width * 0.4,
+                    height: Get.height < 750 ? 12 : 14,
                     decoration: BoxDecoration(
                       color: Colors.grey[300],
                       borderRadius: BorderRadius.circular(10),
@@ -58,12 +51,12 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                     style: styleTitle2,
                   ),
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+                SizedBox(height: Get.height < 750 ? 5 : 7),
                 Skeleton(
                   isLoading: controller.isLoading.value,
                   skeleton: Container(
-                    width: GlobalMemory.to.width * 0.4,
-                    height: GlobalMemory.to.height < 750 ? 10 : 12,
+                    width: Get.width * 0.4,
+                    height: Get.height < 750 ? 10 : 12,
                     decoration: BoxDecoration(
                       color: Colors.grey[300],
                       borderRadius: BorderRadius.circular(10),
@@ -74,14 +67,13 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                     style: styleSubTitle,
                   ),
                 ),
-                if (dashboardController.classRoom.descripcionClase != null)
-                  SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+                if (dashboardController.classRoom.descripcionClase != null) SizedBox(height: Get.height < 750 ? 5 : 7),
                 if (dashboardController.classRoom.descripcionClase != null)
                   Skeleton(
                     isLoading: controller.isLoading.value,
                     skeleton: Container(
-                      width: GlobalMemory.to.width * 0.4,
-                      height: GlobalMemory.to.height < 750 ? 10 : 12,
+                      width: Get.width * 0.4,
+                      height: Get.height < 750 ? 10 : 12,
                       decoration: BoxDecoration(
                         color: Colors.grey[300],
                         borderRadius: BorderRadius.circular(10),
@@ -95,7 +87,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
               ],
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 10 : 15,
+              height: Get.height < 750 ? 10 : 15,
             ),
             ContainerSectionWidget(
               children: [
@@ -103,12 +95,12 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                   'Información del estudiante',
                   style: styleTitle,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                SizedBox(height: Get.height < 750 ? 10 : 15),
                 Skeleton(
                   isLoading: controller.isLoading.value,
                   skeleton: Container(
-                    width: GlobalMemory.to.width * 0.4,
-                    height: GlobalMemory.to.height < 750 ? 12 : 14,
+                    width: Get.width * 0.4,
+                    height: Get.height < 750 ? 12 : 14,
                     decoration: BoxDecoration(
                       color: Colors.grey[300],
                       borderRadius: BorderRadius.circular(10),
@@ -119,12 +111,12 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                     style: styleTitle2,
                   ),
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 7),
+                SizedBox(height: Get.height < 750 ? 5 : 7),
                 Skeleton(
                   isLoading: controller.isLoading.value,
                   skeleton: Container(
-                    width: GlobalMemory.to.width * 0.4,
-                    height: GlobalMemory.to.height < 750 ? 10 : 12,
+                    width: Get.width * 0.4,
+                    height: Get.height < 750 ? 10 : 12,
                     decoration: BoxDecoration(
                       color: Colors.grey[300],
                       borderRadius: BorderRadius.circular(10),
@@ -138,7 +130,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
               ],
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 10 : 15,
+              height: Get.height < 750 ? 10 : 15,
             ),
             ContainerSectionWidget(
               children: [
@@ -146,7 +138,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                   'Resumen de mis tareas',
                   style: styleTitle,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                SizedBox(height: Get.height < 750 ? 10 : 15),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -169,7 +161,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                     ),
                   ],
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                SizedBox(height: Get.height < 750 ? 10 : 15),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -191,7 +183,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                     ),
                   ],
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                SizedBox(height: Get.height < 750 ? 10 : 15),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -216,7 +208,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
               ],
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 10 : 15,
+              height: Get.height < 750 ? 10 : 15,
             ),
             ContainerSectionWidget(
               padding: const EdgeInsets.all(0),
@@ -230,7 +222,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                         'Resumen de mis actividades',
                         style: styleTitle,
                       ),
-                      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                      SizedBox(height: Get.height < 750 ? 10 : 15),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -252,7 +244,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                           ),
                         ],
                       ),
-                      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                      SizedBox(height: Get.height < 750 ? 10 : 15),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -277,13 +269,13 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                     ],
                   ),
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 10),
+                SizedBox(height: Get.height < 750 ? 5 : 10),
                 Divider(
                   height: 0.5,
                   color: Get.theme.colorScheme.onSecondary,
                   thickness: 0.5,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 5 : 10),
+                SizedBox(height: Get.height < 750 ? 5 : 10),
                 ContainerSectionWidget(padding: const EdgeInsets.all(0), children: [
                   Padding(
                     padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
@@ -312,7 +304,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                             ),
                           ],
                         ),
-                        SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+                        SizedBox(height: Get.height < 750 ? 10 : 15),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -341,7 +333,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
               ],
             ),
             SizedBox(
-              height: GlobalMemory.to.height < 750 ? 10 : 15,
+              height: Get.height < 750 ? 10 : 15,
             ),
           ],
         ),

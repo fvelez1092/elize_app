@@ -44,11 +44,9 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
 
   Widget _infoDetail() {
     TextStyle style = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-        fontWeight: FontWeight.normal,
-        color: Get.theme.colorScheme.onSecondary);
+        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+        fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.primaryContainer);
     return ContainerSectionWidget(
@@ -62,17 +60,17 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
               Text(controller.resourse.clase, style: style2
                   //  TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ColorsApp.textAppBarSection),
                   ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              SizedBox(height: Get.height < 750 ? 7 : 10),
               Text(controller.resourse.docente,
-                  style: style2.copyWith(fontWeight: FontWeight.w600, fontSize: GlobalMemory.to.height < 750 ? 10 : 12)
+                  style: style2.copyWith(fontWeight: FontWeight.w600, fontSize: Get.height < 750 ? 10 : 12)
                   // const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ColorsApp.textAppBarSection),
                   ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              SizedBox(height: Get.height < 750 ? 7 : 10),
               Text(
                 controller.resourse.parcial,
                 style: style,
               ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              SizedBox(height: Get.height < 750 ? 7 : 10),
               Text(
                 controller.resourse.cursoParalelo,
                 style: style,
@@ -80,13 +78,13 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
             ],
           ),
         ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        SizedBox(height: Get.height < 750 ? 12 : 15),
         Divider(
           color: Get.theme.colorScheme.background,
           thickness: 2,
           height: 2,
         ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        SizedBox(height: Get.height < 750 ? 12 : 15),
         Padding(
           padding: const EdgeInsets.only(right: 20, left: 20, bottom: 20),
           child: Container(
@@ -94,7 +92,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
               color: Get.theme.colorScheme.onBackground,
               borderRadius: BorderRadius.circular(10),
             ),
-            padding: EdgeInsets.all(GlobalMemory.to.height < 750 ? 15 : 17),
+            padding: EdgeInsets.all(Get.height < 750 ? 15 : 17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -102,7 +100,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                   "Título",
                   style: style2,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                SizedBox(height: Get.height < 750 ? 3 : 5),
                 Text(controller.resourse.nombre, style: style
                     //  const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: ColorsApp.textAppBarSection),
                     // maxLines: 1,
@@ -110,29 +108,29 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                     // softWrap: false,
                     ),
                 // const SizedBox(height: 1),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+                SizedBox(height: Get.height < 750 ? 7 : 10),
                 Text(
                   "Descripción:",
                   style: style2,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                SizedBox(height: Get.height < 750 ? 3 : 5),
                 HtmlWidget(controller.resourse.detalles, textStyle: style),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+                SizedBox(height: Get.height < 750 ? 7 : 10),
                 Text(
                   "Fecha de creación:",
                   style: style2,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                SizedBox(height: Get.height < 750 ? 3 : 5),
                 Text(
                   controller.resourse.creado,
                   style: style,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+                SizedBox(height: Get.height < 750 ? 7 : 10),
                 Text(
                   "Arcivos adjuntos:",
                   style: style2,
                 ),
-                SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+                SizedBox(height: Get.height < 750 ? 3 : 5),
                 if (controller.resourse.archivos != null)
                   Wrap(
                     children: controller.resourse.archivos!

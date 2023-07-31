@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -47,19 +46,19 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           Text(
             controller.comunication.tipoComunicacion,
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 14 : 16,
+              fontSize: Get.height < 750 ? 14 : 16,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.bold,
               // letterSpacing: 1,
             ),
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 5 : 7,
+            height: Get.height < 750 ? 5 : 7,
           ),
           Text(
             "REMITENTE: ",
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+              fontSize: Get.height < 750 ? 11 : 13,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.bold,
               // letterSpacing: 1,
@@ -67,12 +66,11 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           ),
 
           Obx(
-            () => !controller.isLoading.value &&
-                    controller.comunication.emisor != null
+            () => !controller.isLoading.value && controller.comunication.emisor != null
                 ? Text(
                     controller.comunication.emisor ?? '',
                     style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 11 : 13,
+                      fontSize: Get.height < 750 ? 11 : 13,
                       // letterSpacing: 1,
                       color: ColorsApp.titleDrawer,
                       // fontWeight: FontWeight.w600,
@@ -81,7 +79,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                 : const SizedBox.shrink(),
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 5 : 7,
+            height: Get.height < 750 ? 5 : 7,
           ),
 
           Text(
@@ -89,7 +87,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
 
             "${mapDays[controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.fechaComunicacion!.year}, ${DateFormat("HH:mm ").format(controller.comunication.fechaComunicacion!)}",
             style: TextStyle(
-                fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                fontSize: Get.height < 750 ? 12 : 14,
                 // letterSpacing: 1,
                 // fontWeight: FontWeight.w600,
                 color: ColorsApp.titleDrawer),
@@ -99,7 +97,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           //   thickness: 1,
           // ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 7 : 10,
+            height: Get.height < 750 ? 7 : 10,
           ),
           Container(
             decoration: BoxDecoration(
@@ -112,7 +110,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             color: Get.theme.colorScheme.primary,
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 5 : 7,
+            height: Get.height < 750 ? 5 : 7,
           ),
           subContainer(),
         ],
@@ -124,8 +122,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     return Container(
       width: Get.width,
       padding: EdgeInsets.symmetric(
-        horizontal: GlobalMemory.to.height < 750 ? 10 : 15,
-        vertical: GlobalMemory.to.height < 750 ? 10 : 15,
+        horizontal: Get.height < 750 ? 10 : 15,
+        vertical: Get.height < 750 ? 10 : 15,
       ),
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.background,
@@ -137,43 +135,41 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           Text(
             "Asunto:",
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.w700,
             ),
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 3 : 5,
+            height: Get.height < 750 ? 3 : 5,
           ),
           Text(
             controller.comunication.asunto,
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
               color: ColorsApp.titleDrawer,
               // fontWeight: FontWeight.w600,
             ),
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 12 : 15,
+            height: Get.height < 750 ? 12 : 15,
           ),
           Text(
             "Detalle:",
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.w700,
             ),
           ),
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 3 : 5,
+            height: Get.height < 750 ? 3 : 5,
           ),
           Obx(
-            () => controller.isLoading.value
-                ? const SizedBox.shrink()
-                : detalleFiles(),
+            () => controller.isLoading.value ? const SizedBox.shrink() : detalleFiles(),
           ),
         ],
       ),
@@ -188,7 +184,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           controller.comunication.detalle ?? "",
           // "<a href:'https://www.google.com'>google</a><h1>hola</h1>",
           // textStyle: TextStyle(
-          //   fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+          //   fontSize: Get.height < 750 ? 12 : 14,
           //   // letterSpacing: 1,
           //   color: ColorsApp.titleDrawer,
           //   // fontWeight: FontWeight.w600,
@@ -196,13 +192,13 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         ),
         if (controller.files.isNotEmpty)
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 12 : 15,
+            height: Get.height < 750 ? 12 : 15,
           ),
         if (controller.files.isNotEmpty)
           Text(
             "Archivos adjuntos:",
             style: TextStyle(
-              fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.w700,
@@ -210,7 +206,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           ),
         if (controller.files.isNotEmpty)
           SizedBox(
-            height: GlobalMemory.to.height < 750 ? 10 : 12,
+            height: Get.height < 750 ? 10 : 12,
           ),
         Wrap(
           children: controller.files
@@ -245,7 +241,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
               //     child: shadeContainer(
               //       element.nombre,
               //       style: TextStyle(
-              //           fontSize: GlobalMemory.to.height < 750 ? 10 : 14,
+              //           fontSize: Get.height < 750 ? 10 : 14,
               //           fontWeight: FontWeight.w700,
               //           color: ColorsApp.blue),
               //     ),
@@ -257,25 +253,18 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     );
   }
 
-  Container shadeContainer(String text,
-      {TextStyle? style, correction = false}) {
+  Container shadeContainer(String text, {TextStyle? style, correction = false}) {
     return Container(
         // width: 10,
         // height: 10,
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-            color: correction
-                ? Get.theme.colorScheme.primary
-                : Get.theme.colorScheme.surface,
+            color: correction ? Get.theme.colorScheme.primary : Get.theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(25)),
         child: Text(
           text,
-          style: style ??
-              const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: ColorsApp.titleDrawer),
+          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
         ));
   }
 

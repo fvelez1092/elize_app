@@ -1,10 +1,8 @@
-import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/modules/widgets/input_form_field_1.dart';
-import 'package:elize/app/modules/widgets/my_button_widget.dart';
 
 import '../controllers/reset_password_controller.dart';
 
@@ -17,7 +15,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
-         backgroundColor: Get.theme.colorScheme.surface,
+        backgroundColor: Get.theme.colorScheme.surface,
         body: Container(
           width: double.infinity,
           // color: Get.theme.colorScheme.secondary,
@@ -36,21 +34,21 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                   height: height * 0.02,
                 ),
                 InkWell(
-                onTap: () => Get.back(),
-                child: Container(
-                  // padding: const EdgeInsets.all(7),
-                  width: GlobalMemory.to.height < 750 ? 38 : 42,
-                  height: GlobalMemory.to.height < 750 ? 38 : 42,
-                  decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.background,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: const Icon(
-                    Icons.arrow_back,
-                    size: 22,
+                  onTap: () => Get.back(),
+                  child: Container(
+                    // padding: const EdgeInsets.all(7),
+                    width: Get.height < 750 ? 38 : 42,
+                    height: Get.height < 750 ? 38 : 42,
+                    decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.background,
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                    child: const Icon(
+                      Icons.arrow_back,
+                      size: 22,
+                    ),
                   ),
                 ),
-              ),
                 Center(child: LogoWidget(height: height * 0.12)),
                 SizedBox(
                   height: height * 0.05,
@@ -96,7 +94,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                   typeKeyboard: TextInputType.number,
                 ),
                 SizedBox(
-                  height:height * 0.08,
+                  height: height * 0.08,
                 ),
                 MyButtonWidget(
                   onPressed: () {

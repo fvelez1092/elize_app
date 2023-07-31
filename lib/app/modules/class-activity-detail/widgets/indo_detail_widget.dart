@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/class-activity-detail/controllers/class_activity_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -17,7 +16,7 @@ class InfoDetailWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BodyWidget(children: [
-      SizedBox(height: GlobalMemory.to.height < 750 ? 10 : 15),
+      SizedBox(height: Get.height < 750 ? 10 : 15),
       ContainerSectionWidget(padding: const EdgeInsets.all(0), children: [
         Padding(
           padding: const EdgeInsets.only(right: 20, left: 20, top: 20),
@@ -27,44 +26,44 @@ class InfoDetailWidget extends StatelessWidget {
               Text(
                 controller.activitie.detalleActividad.clase,
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                    fontSize: Get.height < 750 ? 12 : 14,
                     fontWeight: FontWeight.w800,
                     color: Get.theme.colorScheme.primaryContainer),
               ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 9 : 12),
+              SizedBox(height: Get.height < 750 ? 9 : 12),
               Text(
                 controller.activitie.detalleActividad.docente,
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.w600,
                     color: Get.theme.colorScheme.primaryContainer),
               ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 4 : 7),
+              SizedBox(height: Get.height < 750 ? 4 : 7),
               Text(
                 controller.activitie.detalleActividad.parcial,
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
                     color: Get.theme.colorScheme.onSecondary),
               ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+              SizedBox(height: Get.height < 750 ? 3 : 5),
               Text(
                 controller.activitie.detalleActividad.cursoParalelo,
                 style: TextStyle(
-                    fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                    fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
                     color: Get.theme.colorScheme.onSecondary),
               ),
             ],
           ),
         ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        SizedBox(height: Get.height < 750 ? 12 : 15),
         Divider(
           color: Get.theme.colorScheme.background,
           thickness: 3,
           height: 3,
         ),
-        SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+        SizedBox(height: Get.height < 750 ? 12 : 15),
         Padding(
           padding: const EdgeInsets.only(right: 20, left: 20, bottom: 20),
           child: Column(
@@ -89,12 +88,12 @@ class InfoDetailWidget extends StatelessWidget {
                         ),
                         borderRadius: BorderRadius.circular(10)),
                   ),
-                  SizedBox(width: GlobalMemory.to.height < 750 ? 5 : 8),
+                  SizedBox(width: Get.height < 750 ? 5 : 8),
                   Expanded(
                     child: Text(
                       controller.activitie.detalleActividad.parametroCalificacion,
                       style: TextStyle(
-                          fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+                          fontSize: Get.height < 750 ? 12 : 14,
                           fontWeight: FontWeight.w700,
                           color: Get.theme.colorScheme.primaryContainer),
                       // maxLines: 1,
@@ -104,7 +103,7 @@ class InfoDetailWidget extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: GlobalMemory.to.height < 750 ? 12 : 15),
+              SizedBox(height: Get.height < 750 ? 12 : 15),
               _subContainer(),
             ],
           ),
@@ -115,11 +114,9 @@ class InfoDetailWidget extends StatelessWidget {
 
   Widget _subContainer() {
     TextStyle style = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
-        fontWeight: FontWeight.normal,
-        color: Get.theme.colorScheme.onSecondary);
+        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
-        fontSize: GlobalMemory.to.height < 750 ? 12 : 14,
+        fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.primaryContainer);
     // var tiempo = getTiempo(
@@ -138,31 +135,30 @@ class InfoDetailWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
-        padding: EdgeInsets.all(GlobalMemory.to.height < 750 ? 15 : 17),
+        padding: EdgeInsets.all(Get.height < 750 ? 15 : 17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (controller.activitie.detalleActividad.fechaCreacion != null) Text("Fecha de creación:", style: style2),
-            if (controller.activitie.detalleActividad.fechaCreacion != null)
-              SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            if (controller.activitie.detalleActividad.fechaCreacion != null) SizedBox(height: Get.height < 750 ? 3 : 5),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
               Text(
                   "${mapDays[controller.activitie.detalleActividad.fechaCreacion!.weekday]!} ${controller.activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[controller.activitie.detalleActividad.fechaCreacion!.month]} del ${controller.activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(controller.activitie.detalleActividad.fechaCreacion!)}",
                   style: style),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
-              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Título:", style: style2),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            SizedBox(height: Get.height < 750 ? 3 : 5),
             Text("${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
                 style: style),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+            SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Descripción:", style: style2),
-            SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            SizedBox(height: Get.height < 750 ? 3 : 5),
 
             HtmlWidget(controller.activitie.detalleActividad.instrucciones, textStyle: style),
-            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: Get.height < 750 ? 7 : 10),
             if (controller.activitie.detalleEntrega.entregar) Text("Fecha de entrega:", style: style2),
-            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
 
             if (controller.activitie.detalleEntrega.entregar)
               Text(
@@ -173,21 +169,21 @@ class InfoDetailWidget extends StatelessWidget {
                   //     ? controller.activitie.detalleEntrega.fechaDeberExtendido!
                   //     : controller.activitie.detalleEntrega.fechaEntrega),
                   style: style),
-            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: GlobalMemory.to.height < 750 ? 3 : 5),
+            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
             if (controller.activitie.detalleEntrega.entregar)
               Text(
                   "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                   style: TextStyle(
-                      fontSize: GlobalMemory.to.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 750 ? 10 : 12,
                       fontWeight: FontWeight.normal,
                       fontStyle: FontStyle.normal,
                       color: Get.theme.colorScheme.primary)),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
-              SizedBox(height: GlobalMemory.to.height < 750 ? 7 : 10),
+              SizedBox(height: Get.height < 750 ? 7 : 10),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               Text("Archivo adjunto:", style: style2),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
-              SizedBox(height: GlobalMemory.to.height < 750 ? 6 : 8),
+              SizedBox(height: Get.height < 750 ? 6 : 8),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               // GestureDetector(
               //   onTap: () async => downloadFile(
