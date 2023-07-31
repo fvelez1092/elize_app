@@ -107,7 +107,7 @@ class QualificationController extends GetxController {
         if (partials.isNotEmpty && idPartialSelected.value == "-1") {
           partialSelected =
               // last variable "estado parcial" == "ABIERTO"
-              partials.lastWhere((element) => element.estadoParcial == "ABIERTO");
+              partials.lastWhere((element) => element.enCurso);
           if (isFirst) idPartialSelected.value = partialSelected.id.toString();
         }
         await fetchNotes();
