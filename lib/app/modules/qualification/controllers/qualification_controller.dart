@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 class QualificationController extends GetxController {
   final isLoading = true.obs;
   final isLoadingN = true.obs;
+  final verNotas = true.obs;
   // final refreshController = RefreshController(initialRefresh: false);
 
   final partials = <Partial>[].obs;
@@ -66,8 +67,11 @@ class QualificationController extends GetxController {
       // sort by date desc
       partials.value = [];
       if (response.ok) {
+        verNotas.value = response.verNotas;
+        // verNotas.value = false;
         int i = -1;
         // delete last item in response.datos.sectiones
+
         partialsIdsWithoutFinal = response.datos!.sectiones.values
             .toList()
             .sublist(0, response.datos!.sectiones.length - 1)

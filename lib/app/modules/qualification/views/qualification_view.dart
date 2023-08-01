@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
+import 'package:elize/app/modules/qualification/widgets/dont_cant_see_notes_widget.dart';
 import 'package:elize/app/modules/qualification/widgets/graphic_widget2.dart';
 import 'package:elize/app/modules/qualification/widgets/table_stiky_widget.dart';
 import 'package:elize/app/modules/qualification/widgets/total_widget.dart';
@@ -45,22 +46,27 @@ class QualificationView extends GetView<QualificationController> {
             child: SizedBox(
               height: double.infinity,
               child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: ContainerSectionWidget(
-                  margin: GlobalMemory.to.padding,
-                  padding: EdgeInsets.zero,
-                  children: widgets(),
-                ),
-              ),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Obx(
+                    () => !controller.verNotas.value
+                        ? const DontCantSeeNotesWidget()
+                        : ContainerSectionWidget(
+                            margin: GlobalMemory.to.padding,
+                            padding: EdgeInsets.zero,
+                            children: widgets(),
+                          ),
+                  )),
             ),
           ),
         ),
         // ),
         Obx(
-          () => DropDownButtonWidget(
-              list: controller.partials,
-              itemSelected: controller.idPartialSelected.value,
-              onChanged: (value) => controller.onchangePartial(value)),
+          () => !controller.verNotas.value
+              ? const SizedBox.shrink()
+              : DropDownButtonWidget(
+                  list: controller.partials,
+                  itemSelected: controller.idPartialSelected.value,
+                  onChanged: (value) => controller.onchangePartial(value)),
         )
       ],
     );
