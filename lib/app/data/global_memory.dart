@@ -27,14 +27,17 @@ class GlobalMemory {
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
   late bool isRepresentative;
-  List<Representative> get representatives => accessType.representatives!;
+  List<Representative> get representatives => accessType.representatives ?? [];
   Representative get representative => representatives[representativeSelected];
   late int representativeSelected;
 
+  List<DatosPersonal> get dataPersonal => accessType.datosPersonal!;
+  DatosPersonal get periodSelected => dataPersonal[periodSelectedIndex];
+  late int periodSelectedIndex;
 
-  List <DatosPersonal> get dataPersonal => accessType.datosPersonal!;
-  DatosPersonal get dataPersonalSelected => dataPersonal[dataPersonalSelectedIndex];
-  late int dataPersonalSelectedIndex;
+  int? idRolSelected;
+
+  late bool isPersonal;
 
   static GlobalMemory get to => Get.find();
 
@@ -74,14 +77,44 @@ class GlobalMemory {
   // se guarda el index del tipo de acceso seleccionado
   Future<void> saveAccessTypeSelected(int index) async {
     tipoAccesoSelected = index;
+    isPersonal = accessType.datosPersonal != null;
     await box.write("tipoAccesoSelected", index);
   }
 
-  // GET TIPO ACCESO SELECTED
+  // GET TIPO period SELECTED
   int? haveAccessTypeSelected() {
     if (box.hasData("tipoAccesoSelected")) {
       tipoAccesoSelected = box.read("tipoAccesoSelected");
+      isPersonal = accessType.datosPersonal != null;
       return tipoAccesoSelected;
+    }
+    return null;
+  }
+
+  Future<void> savePeriodSelected(int index) async {
+    periodSelectedIndex = index;
+    await box.write("periodSelected", index);
+  }
+
+  // GET TIPO period SELECTED
+  int? havePeriodSelected() {
+    if (box.hasData("periodSelected")) {
+      periodSelectedIndex = box.read("periodSelected");
+      return periodSelectedIndex;
+    }
+    return null;
+  }
+
+  // se guarda el id del rol mas no el index
+  Future<void> saveIdRolSelected({required int idRol}) async {
+    idRolSelected = idRol;
+    await box.write("idRol", idRol);
+  }
+
+  int? haveIdRol() {
+    if (box.hasData("idRol")) {
+      idRolSelected = box.read("idRol");
+      return idRolSelected;
     }
     return null;
   }
@@ -107,11 +140,11 @@ class GlobalMemory {
     return null;
   }
 
-  Future<void> saveModulesFromRepresentative({required ModulesResponse modules, required int id}) async {
-    await box.write("modules_$id", modules.toJson());
-  }
-
   Future<void> updateRepresentatives(List<Representado> representatives) async {}
+
+  // Future<void> saveModulesFromRepresentative({required ModulesResponse modules, required int id}) async {
+  //   await box.write("modules_$id", modules.toJson());
+  // }
 
   // ModulesResponse haveModulesFromRepresentative(
   //     {required int idPerosnaEstudiante}) {

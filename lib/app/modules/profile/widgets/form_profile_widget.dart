@@ -23,34 +23,19 @@ class FormProfileWidget extends StatelessWidget {
           //   textAlign: TextAlign.left,
           // ),
           const Text("Cédula: ",
-              style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: ColorsApp.titleDrawer),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ColorsApp.titleDrawer),
               textAlign: TextAlign.start),
           const SizedBox(height: 5),
           Text(controller.profile?.cedula ?? "",
-              style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: ColorsApp.titleDrawer),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ColorsApp.titleDrawer),
               textAlign: TextAlign.start),
           const SizedBox(height: 15),
-          InputFormWidget(
-              controller: controller.namesController, label: "Nombre:"),
-          InputFormWidget(
-              controller: controller.lastNamepatherController,
-              label: "Apellido Paterno:"),
-          InputFormWidget(
-              controller: controller.lastNameMotherController,
-              label: "Apellido Materno:"),
-          InputFormWidget(
-              controller: controller.emailController,
-              label: "Correo Electrónico:"),
-          InputFormWidget(
-              controller: controller.phoneController, label: "Teléfono:"),
-          InputFormWidget(
-              controller: controller.addressController, label: "Dirección:"),
+          InputFormWidget(controller: controller.namesController, label: "Nombre:"),
+          InputFormWidget(controller: controller.lastNamepatherController, label: "Apellido Paterno:"),
+          InputFormWidget(controller: controller.lastNameMotherController, label: "Apellido Materno:"),
+          InputFormWidget(controller: controller.emailController, label: "Correo Electrónico:"),
+          InputFormWidget(controller: controller.phoneController, label: "Teléfono:"),
+          InputFormWidget(controller: controller.addressController, label: "Dirección:"),
           MyButtonWidget(
               onPressed: () async {
                 if (_formKey.currentState!.validate()) {

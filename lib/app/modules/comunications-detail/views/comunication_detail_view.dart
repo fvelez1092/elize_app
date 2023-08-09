@@ -9,6 +9,7 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 import 'package:intl/intl.dart';
+
 // import 'package:flutter_html/flutter_html.dart';
 
 import '../controllers/comunication_detail_controller.dart';

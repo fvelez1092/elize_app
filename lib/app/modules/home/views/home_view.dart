@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/home/widgets/activitie_pending_widget.dart';
@@ -26,116 +27,122 @@ class HomeView extends GetView<HomeController> {
         onRefresh: controller.onRefreshData,
         child: BodyWidget(
           // crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            MyInfoWidget(),
-            SizedBox(
-              height: Get.height < 750 ? 7 : 10,
-            ),
-            RowSeeMoreWidget(
-              title: "Actividades pendientes",
-              onPressed: () {
-                // ir a actividades pendientes 22
-                dashboardController.onItemTapped(dashboardController.modules.modulos
-                    .indexOf(dashboardController.modules.modulos.firstWhere((element) =>
-                        // url de aula virtual
-                        element.url == "aula_virtual")));
-              },
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 7 : 10,
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 130 : 150,
-              child: Obx(
-                () => controller.pendingActivity.isEmpty && !controller.loadingActivities.value
-                    ? DontDataWidget(
-                        svgDir: 'assets/svgs/ballot-paper 1.svg',
-                        textTitle: "No hay actividades",
-                        textSubtitle: "¡Genial!, no tienes actividades pendientes por hacer",
-                        height: Get.height < 750 ? 70 : 80,
-                        width: Get.height < 750 ? 70 : 80,
-                      )
-                    : ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: controller.loadingActivities.value ? 5 : controller.pendingActivity.length,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              if (!controller.loadingActivities.value) {
-                                Get.toNamed(Routes.classActivityDetail, arguments: controller.pendingActivity[index]);
-                              }
-                            },
-                            child: CardGenericWidget(
-                              margin: const EdgeInsets.only(right: 15),
-                              child: ActivityPendingWidget(
-                                activity: controller.loadingActivities.value ? null : controller.pendingActivity[index],
-                                loading: controller.loadingActivities.value,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-              ),
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 7 : 10,
-            ),
-            RowSeeMoreWidget(
-              title: "Comunicaciones no leídas",
-              onPressed: () {
-                // ir a comunicaciones 20
-                dashboardController.onItemTapped(dashboardController.modules.modulos
-                    .indexOf(dashboardController.modules.modulos.firstWhere((element) =>
-                        // url de comunicaiones
-                        element.url == "mis_comunicaciones")));
-              },
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 7 : 10,
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 130 : 150,
-              child: Obx(
-                () => controller.dontReadComunications.isEmpty && !controller.loadingADrComunications.value
-                    ? DontDataWidget(
-                        svgDir: 'assets/svgs/si-comunication.svg',
-                        textTitle: "No hay comunicaciones no leídas",
-                        textSubtitle: "¡Genial!, no tienes comunicaciones por leer",
-                        height: Get.height < 750 ? 70 : 80,
-                        width: Get.height < 750 ? 70 : 80,
-                      )
-                    : ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount:
-                            controller.loadingADrComunications.value ? 5 : controller.dontReadComunications.length,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              if (controller.loadingADrComunications.value) return;
-                              Get.find<ComunicationsController>().onTapComunication(
-                                controller.dontReadComunications[index],
-                              );
-                            },
-                            child: CardGenericWidget(
-                              margin: const EdgeInsets.only(right: 15),
-                              child: NewComunicationWidget(
-                                comunication: controller.loadingADrComunications.value
-                                    ? null
-                                    : controller.dontReadComunications[index],
-                                loafing: controller.loadingADrComunications.value,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-              ),
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 7 : 10,
-            ),
-          ],
+          children: GlobalMemory.to.isPersonal ? homePersonal() : homeRepresentative(),
         ),
       ),
     );
+  }
+
+  List<Widget> homeRepresentative() {
+    return [
+      MyInfoWidget(),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      RowSeeMoreWidget(
+        title: "Actividades pendientes",
+        onPressed: () {
+          // ir a actividades pendientes 22
+          dashboardController.onItemTapped(
+              dashboardController.modules.modulos.indexOf(dashboardController.modules.modulos.firstWhere((element) =>
+                  // url de aula virtual
+                  element.url == "aula_virtual")));
+        },
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 130 : 150,
+        child: Obx(
+          () => controller.pendingActivity.isEmpty && !controller.loadingActivities.value
+              ? DontDataWidget(
+                  svgDir: 'assets/svgs/ballot-paper 1.svg',
+                  textTitle: "No hay actividades",
+                  textSubtitle: "¡Genial!, no tienes actividades pendientes por hacer",
+                  height: Get.height < 750 ? 70 : 80,
+                  width: Get.height < 750 ? 70 : 80,
+                )
+              : ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: controller.loadingActivities.value ? 5 : controller.pendingActivity.length,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (!controller.loadingActivities.value) {
+                          Get.toNamed(Routes.classActivityDetail, arguments: controller.pendingActivity[index]);
+                        }
+                      },
+                      child: CardGenericWidget(
+                        margin: const EdgeInsets.only(right: 15),
+                        child: ActivityPendingWidget(
+                          activity: controller.loadingActivities.value ? null : controller.pendingActivity[index],
+                          loading: controller.loadingActivities.value,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      RowSeeMoreWidget(
+        title: "Comunicaciones no leídas",
+        onPressed: () {
+          // ir a comunicaciones 20
+          dashboardController.onItemTapped(
+              dashboardController.modules.modulos.indexOf(dashboardController.modules.modulos.firstWhere((element) =>
+                  // url de comunicaiones
+                  element.url == "mis_comunicaciones")));
+        },
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 130 : 150,
+        child: Obx(
+          () => controller.dontReadComunications.isEmpty && !controller.loadingADrComunications.value
+              ? DontDataWidget(
+                  svgDir: 'assets/svgs/si-comunication.svg',
+                  textTitle: "No hay comunicaciones no leídas",
+                  textSubtitle: "¡Genial!, no tienes comunicaciones por leer",
+                  height: Get.height < 750 ? 70 : 80,
+                  width: Get.height < 750 ? 70 : 80,
+                )
+              : ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: controller.loadingADrComunications.value ? 5 : controller.dontReadComunications.length,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (controller.loadingADrComunications.value) return;
+                        Get.find<ComunicationsController>().onTapComunication(
+                          controller.dontReadComunications[index],
+                        );
+                      },
+                      child: CardGenericWidget(
+                        margin: const EdgeInsets.only(right: 15),
+                        child: NewComunicationWidget(
+                          comunication:
+                              controller.loadingADrComunications.value ? null : controller.dontReadComunications[index],
+                          loafing: controller.loadingADrComunications.value,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      )
+    ];
+  }
+
+  List<Widget> homePersonal() {
+    return [const Text("hola")];
   }
 }

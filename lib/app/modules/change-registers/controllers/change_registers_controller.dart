@@ -30,13 +30,14 @@ class ChangeRegistersController extends GetxController {
     // await 2.delay();
     var response = await vp.getVersions(
       idpersonaEstudiante:
-          dashboardController.representativeSelected.idpersonaEstudiante,
+          GlobalMemory.to.isPersonal ? null : dashboardController.representativeSelected.idpersonaEstudiante,
+      idrol: GlobalMemory.to.isPersonal ? GlobalMemory.to.idRolSelected : null,
       token: dashboardController.modules.token,
     );
     if (response.ok) {
       versions.value = response.datos!;
     } else {
-      if (response.exit == true && GlobalMemory.to.isLogout == false ) {
+      if (response.exit == true && GlobalMemory.to.isLogout == false) {
         logout(text: response.observacion);
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);

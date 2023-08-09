@@ -32,7 +32,7 @@ const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 
-const int timeout = 30;
+const int timeout = 10;
 
 String valorParseado(double number) {
   // split the number into two parts
@@ -70,7 +70,8 @@ Future<ModulesResponse> fetchInitialData({
   required String tipoAcceso,
   required int idpersona,
   required int idperiodo,
-  required int idpersonaEstudiante,
+  required int? idpersonaEstudiante,
+  int? idRol,
   required String plataforma,
   required String serie,
   bool showLoading = true,
@@ -83,8 +84,11 @@ Future<ModulesResponse> fetchInitialData({
       maskType: EasyLoadingMaskType.black,
     );
   }
-
-  GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante);
+  if (!GlobalMemory.to.isPersonal) {
+    GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
+  }else{
+    GlobalMemory.to.saveIdRolSelected(idRol: idRol!);
+  }
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
     idtipoAcceso: idtipoAcceso,
@@ -92,6 +96,7 @@ Future<ModulesResponse> fetchInitialData({
     idpersona: idpersona,
     idperiodo: idperiodo,
     idpersonaEstudiante: idpersonaEstudiante,
+    idRol: idRol,
     plataforma: plataforma,
     serie: serie,
   );
@@ -103,7 +108,7 @@ Future<ModulesResponse> fetchInitialData({
   GlobalMemory.to.accessType.representatives =
       List.from(respuesta.representados.map((e) => Representative.fromJson(e.toJson())));
 
-    GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
+  GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   return respuesta;
   // update();
 }

@@ -1,9 +1,14 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class PeriodController extends GetxController {
-  final count = 0.obs;
+  void onTapCard(
+    int index,
+  ) async {
+    await GlobalMemory.to.savePeriodSelected(index);
+    Get.toNamed(Routes.representatives);
 
-  @override
-  void onClose() {}
-  void increment() => count.value++;
+    // }
+  }
 }

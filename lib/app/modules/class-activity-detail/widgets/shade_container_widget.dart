@@ -4,13 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ShadeContainerWidget extends StatelessWidget {
-  const ShadeContainerWidget({super.key, required this.text, this.style, this.correction = false, this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 10), this.margin = const EdgeInsets.all(0)});
+  const ShadeContainerWidget(
+      {super.key,
+      required this.text,
+      this.style,
+      this.correction = false,
+      this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      this.margin = const EdgeInsets.all(0)});
   final String text;
   final TextStyle? style;
   final bool correction;
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry margin;
-
 
   @override
   Widget build(BuildContext context) {
@@ -20,17 +25,11 @@ class ShadeContainerWidget extends StatelessWidget {
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-            color: correction
-                ? Get.theme.colorScheme.primary
-                : Get.theme.colorScheme.onBackground,
+            color: correction ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
             borderRadius: BorderRadius.circular(borderRadius)),
         child: Text(
           text,
-          style: style ??
-              const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: ColorsApp.titleDrawer),
+          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
         ));
   }
 }

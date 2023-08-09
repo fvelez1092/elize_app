@@ -7,11 +7,9 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-
-import 'package:intl/date_symbol_data_local.dart';
-
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/routes/app_pages.dart';
 
@@ -46,6 +44,7 @@ void main() async {
           // fallbackLocale: const Locale('es', 'ES'),
 
           theme: lightTheme,
+          // darkTheme: darkTheme,
           initialRoute: AppPages.initial,
           getPages: AppPages.routes,
           defaultTransition: Transition.rightToLeft,
@@ -74,7 +73,7 @@ void configLoading() {
     ..textColor = Colors.black
     ..maskColor = Get.theme.colorScheme.primary
     ..userInteractions = false
-    
+
     // ..userInteractions = false
 
     //dont can let back

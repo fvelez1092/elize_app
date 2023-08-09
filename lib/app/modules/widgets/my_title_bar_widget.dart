@@ -39,8 +39,7 @@ class MyTitleBarWidget extends StatelessWidget {
         // color: Colors.red,
         // color: backgroundColor ?? Get.theme.colorScheme.primary,
         border: Border(
-          bottom:
-              BorderSide(color: lineColor ?? ColorsApp.lineDrawer, width: 1),
+          bottom: BorderSide(color: lineColor ?? ColorsApp.lineDrawer, width: 1),
         ),
       ),
       // color: Colors.red,

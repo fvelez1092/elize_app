@@ -162,7 +162,7 @@ class ModulosDetalle {
   int id;
   String moduloDetalle;
   String url;
-  bool agregado;
+  bool? agregado;
   List<Actividade> actividades;
 
   factory ModulosDetalle.fromJson(Map<String, dynamic> json) => ModulosDetalle(

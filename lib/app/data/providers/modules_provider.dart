@@ -23,7 +23,9 @@ class ModulesProvider extends GetConnect {
     required String tipoAcceso,
     required int idpersona,
     required int idperiodo,
-    required int idpersonaEstudiante,
+    required int? idpersonaEstudiante,
+    required int? idRol,
+    
     required String plataforma,
     required String serie,
   }) async {
@@ -34,6 +36,7 @@ class ModulesProvider extends GetConnect {
       "idpersona": idpersona,
       "idperiodo": idperiodo,
       "idpersona_estudiante": idpersonaEstudiante,
+      "idrol": idRol,
       "plataforma": plataforma,
       "serie": serie,
     };

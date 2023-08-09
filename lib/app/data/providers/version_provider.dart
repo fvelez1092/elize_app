@@ -19,11 +19,13 @@ class VersionProvider extends GetConnect {
   }
 
   Future<VerionResponseModel> getVersions({
-    required int idpersonaEstudiante,
+    int? idpersonaEstudiante,
+    int? idrol,
+
     required String token,
   }) async {
     var response = await get(
-      '/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante',
+      '/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
       headers: {
         "x-access-token": token,
       },

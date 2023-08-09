@@ -18,12 +18,20 @@ class RepresentativesController extends GetxController {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
-      GlobalMemory.to.representativeSelected = index;
+      if (!GlobalMemory.to.isPersonal) {
+        GlobalMemory.to.representativeSelected = index;
+      } else {
+        GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
+      }
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        idperiodo: GlobalMemory.to.representatives[index].idperiodo,
+        idperiodo: GlobalMemory.to.isPersonal
+            ? GlobalMemory.to.periodSelected.idperiodo
+            : GlobalMemory.to.representatives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: GlobalMemory.to.representatives[index].idpersonaEstudiante,
+        idpersonaEstudiante:
+            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives[index].idpersonaEstudiante,
+        idRol: GlobalMemory.to.idRolSelected,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",

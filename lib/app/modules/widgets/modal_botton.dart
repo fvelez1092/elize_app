@@ -1,11 +1,15 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:flutter/material.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
-modalBottomRepresentatives(context,
-    {required List<Representado> representatives}) {
+modalBottomRepresentatives(context, {List<Representado>? representatives, List<DatosPersonal>? periodos}) {
+  var length = GlobalMemory.to.isPersonal ? periodos!.length : representatives!.length;
+  // var length = 10;
   showModalBottomSheet(
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
@@ -14,83 +18,148 @@ modalBottomRepresentatives(context,
       )),
       context: context,
       // height 50% screen
-      isScrollControlled:
-          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return Container(
+        return SizedBox(
           // height: Get.size.height * 0.75,
-          height: MediaQuery.of(context).size.height * 0.8,
-          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+          height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+              ? MediaQuery.of(context).size.height * 0.65
+              : (length * 75) + 150,
+          // padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    "Representados",
-                    style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xff494949)),
-                  ),
-                  IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(
-                      Icons.close,
-                      size: 20,
+              Padding(
+                padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      GlobalMemory.to.isPersonal ? "Periodos y roles" : "Representados",
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xff494949)),
                     ),
-                    color: const Color(0xff464646),
-                  ),
-                ],
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      icon: const Icon(
+                        Icons.close,
+                        size: 20,
+                      ),
+                      color: Get.theme.colorScheme.onPrimary,
+                    ),
+                  ],
+                ),
               ),
-              const Divider(
-                color: Color(0xff464646),
-                // thickness: 1,
+              Divider(
+                color: Get.theme.colorScheme.onPrimary,
+                thickness: 1,
                 height: 1,
               ),
               const SizedBox(
                 height: 10,
               ),
-              Text(
-                "Seleccione un estudiante",
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: Theme.of(context).colorScheme.primary,
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                child: Text(
+                  "Seleccione un ${GlobalMemory.to.isPersonal ? "periodo" : "estudiante"}",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  textAlign: TextAlign.start,
                 ),
-                textAlign: TextAlign.start,
               ),
               const SizedBox(
                 height: 15,
               ),
               Expanded(
-                child: ListView.builder(
-                    itemCount: representatives.length,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () {
-                          dashboardController
-                              .onTapCardChangeRepresentative(index);
-                        },
-                        child: CardRepresentateWidget(
-                          names: representatives[index].estudiante,
-                          course: representatives[index].curso,
-                          paralelo: representatives[index].paralelo,
-                          modality: "[${representatives[index].seccion}]",
-                          urlImage: representatives[index].rutaFoto,
-                          isSelected:
-                              representatives[index].idpersonaEstudiante ==
-                                  dashboardController.representativeSelected
-                                      .idpersonaEstudiante,
-                        ),
-                      );
-                    }),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                  child: ListView.builder(
+                      itemCount: GlobalMemory.to.isPersonal ? periodos!.length : representatives!.length,
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () {
+                            representatives != null
+                                ? dashboardController.onTapCardChangeRepresentativeRole(index)
+                                : showModalRoles(
+                                    GlobalMemory.to.periodSelected.roles,
+                                  );
+                          },
+                          child: CardRepresentateWidget(
+                            names: representatives?[index].estudiante ?? periodos![index].periodo,
+                            course: representatives?[index].curso,
+                            paralelo: representatives?[index].paralelo,
+                            modality: "[${representatives?[index].seccion}]",
+                            urlImage: representatives?[index].rutaFoto,
+                            isSelected: (!GlobalMemory.to.isPersonal &&
+                                    representatives?[index].idpersonaEstudiante ==
+                                        dashboardController.representativeSelected.idpersonaEstudiante) ||
+                                (GlobalMemory.to.isPersonal &&
+                                    periodos![index].idperiodo == GlobalMemory.to.periodSelected.idperiodo),
+                          ),
+                        );
+                      }),
+                ),
               )
             ],
           ),
         );
       });
+}
+
+void showModalRoles(List<Rol> roles) {
+  Get.dialog(
+    AlertDialog(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(
+          Radius.circular(20),
+        ),
+      ),
+      title: const Text(
+        "Roles",
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w900,
+          color: Color(0xff494949),
+        ),
+      ),
+      content: SizedBox(
+        height: 160,
+        width: Get.width * 0.6,
+        child: ListView.builder(
+          itemCount: roles.length,
+          itemBuilder: (context, index) {
+            return GestureDetector(
+              onTap: () {
+                // controller.onTapCard(index);
+                dashboardController.onTapCardChangeRepresentativeRole(index);
+              },
+              child: CardRepresentateWidget(
+                names: GlobalMemory.to.periodSelected.roles[index].rol,
+                isSelected: roles[index].idrol == GlobalMemory.to.idRolSelected,
+              ),
+            );
+          },
+        ),
+      ),
+      // actions: [
+      //   TextButton(
+      //     onPressed: () {
+      //       Get.back();
+      //     },
+      //     child: const Text(
+      //       "Cerrar",
+      //       style: TextStyle(
+      //         fontSize: 14,
+      //         fontWeight: FontWeight.w700,
+      //         color: Color(0xff494949),
+      //       ),
+      //     ),
+      //   ),
+      // ],
+    ),
+  );
 }

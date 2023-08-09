@@ -31,29 +31,29 @@ class MyDrawer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 15),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                        dashboardController.representativeSelected.logoPeriodo != null
-                    ? Image.network(
-                        "$filesUrl/${dashboardController.representativeSelected.logoPeriodo!.path}",
-                        width: double.infinity,
-                        height: Get.height * 0.08,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.center,
-                        // cacheHeight: 20 ,
-                      )
-                    : Image.asset(
-                        "assets/images/elize_logo.png",
-                        // width: double.infinity,
-                        // height: 50,
-                        fit: BoxFit.contain,
-                        // color: Get.theme.colorScheme.onSurface,
-                      ),
-              ),
-            ),
+            // const SizedBox(height: 15),
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 15),
+            //   child: Obx(
+            //     () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+            //             dashboardController.representativeSelected.logoPeriodo != null
+            //         ? Image.network(
+            //             "$filesUrl/${dashboardController.representativeSelected.logoPeriodo!.path}",
+            //             width: double.infinity,
+            //             height: Get.height * 0.08,
+            //             fit: BoxFit.contain,
+            //             alignment: Alignment.center,
+            //             // cacheHeight: 20 ,
+            //           )
+            //         : Image.asset(
+            //             "assets/images/elize_logo.png",
+            //             // width: double.infinity,
+            //             // height: 50,
+            //             fit: BoxFit.contain,
+            //             // color: Get.theme.colorScheme.onSurface,
+            //           ),
+            //   ),
+            // ),
             const SizedBox(height: 5),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15),
@@ -72,15 +72,15 @@ class MyDrawer extends StatelessWidget {
             // const SizedBox(height: 8),
 
             // const SizedBox(height: 8),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: Get.height < 750 ? 12 : 15,
-              ),
-              child: GestureDetector(
-                onTap: () => Get.toNamed(Routes.profile),
-                child: reprentante(dashboardController.modules.nombresUsuario),
-              ),
-            ),
+            // Padding(
+            //   padding: EdgeInsets.symmetric(
+            //     horizontal: Get.height < 750 ? 12 : 15,
+            //   ),
+            //   child: GestureDetector(
+            //     onTap: () => Get.toNamed(Routes.profile),
+            //     child: reprentante(dashboardController.modules.nombresUsuario),
+            //   ),
+            // ),
             const SizedBox(height: 8),
             const Divider(
               height: 1,

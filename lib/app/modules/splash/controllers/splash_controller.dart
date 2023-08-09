@@ -29,7 +29,10 @@ class SplashController extends GetxController {
     // nueva logica
     // si ya tengo un estudiante seleccionado
     int? idRepresentative = GlobalMemory.to.haveIdRepresentative();
-    if (idRepresentative != null) {
+    int? idRol = GlobalMemory.to.haveIdRol();
+    
+
+    if (idRepresentative != null || idRol != null) {
       while (GlobalMemory.to.userIdDevice == null) {
         await setDeviceId();
       }
@@ -38,15 +41,19 @@ class SplashController extends GetxController {
       GlobalMemory.to.haveInstitutionSelected();
 
       GlobalMemory.to.haveAccessTypeSelected();
-      var representative =
-          GlobalMemory.to.representatives.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+      var representative = GlobalMemory.to.representatives
+          .firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative);
 
       // var modules = GlobalMemory.to.haveModulesFromRepresentative(
       //     idPerosnaEstudiante: idRepresentative);
-      var index =
-          GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
-      GlobalMemory.to.representativeSelected = index;
 
+      if (idRepresentative != null) {
+        var index =
+            GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        GlobalMemory.to.representativeSelected = index;
+      }else{
+        GlobalMemory.to.havePeriodSelected();
+      }
       // por lo tanto ya tengo en memoria la institucion y el tipo de acceso
 
       try {
@@ -57,9 +64,10 @@ class SplashController extends GetxController {
         }
         var response = await fetchInitialData(
             idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: representative.idperiodo,
+            idperiodo: idRepresentative!=null? representative!.idperiodo: GlobalMemory.to.periodSelected.idperiodo,
             idpersona: GlobalMemory.to.institution.idpersona,
-            idpersonaEstudiante: representative.idpersonaEstudiante,
+            idpersonaEstudiante:representative?.idpersonaEstudiante,
+            idRol: idRol,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             plataforma: "MÓVIL",
@@ -97,8 +105,13 @@ class SplashController extends GetxController {
           GlobalMemory.to.saveInstitutionSelected(0);
           var nextRoute = Routes.accessTypes;
           if (GlobalMemory.to.institution.tiposAccesos.length < 2) {
-            GlobalMemory.to.saveAccessTypeSelected(0);
-            nextRoute = Routes.representatives;
+            await GlobalMemory.to.saveAccessTypeSelected(0);
+
+            if (GlobalMemory.to.accessType.datosPersonal != null) {
+              nextRoute = Routes.period;
+            } else {
+              nextRoute = Routes.representatives;
+            }
           }
           if (GlobalMemory.to.institutions!.length > 1) {
             Get.toNamed(nextRoute);

@@ -24,18 +24,19 @@ class DashboardController extends GetxController {
   @override
   void onInit() async {
     modules = Get.arguments;
-    collecting =
-        modules.modulos.firstWhereOrNull((element) => element.id == 27);
-    if (collecting != null) {
-      modules.modulos.removeWhere((element) => element.id == 27);
+    if (!GlobalMemory.to.isPersonal) {
+      collecting = modules.modulos.firstWhereOrNull((element) => element.id == 27);
+      if (collecting != null) {
+        modules.modulos.removeWhere((element) => element.id == 27);
+      }
+      representativesActives = modules.representados;
+      representativeSelected = representativesActives.firstWhere(
+        (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
+      );
+      periodos.add(
+        representativeSelected.periodo,
+      );
     }
-    representativesActives = modules.representados;
-    representativeSelected = representativesActives.firstWhere(
-      (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
-    );
-    periodos.add(
-      representativeSelected.periodo,
-    );
     super.onInit();
   }
 
@@ -62,52 +63,52 @@ class DashboardController extends GetxController {
   //   }
   // }
 
-  gotoNotification(
-      {required Comunication c,
-      required Tab tab,
-      required int idRepresentative}) async {
+  gotoNotification({required Comunication c, required Tab tab, required int idRepresentative}) async {
     //  showModal("title", "message");
 
     if (tab == Tab.comunicacion) {
-      int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
-      if (idRepresentative != idRepresentativeActual) {
-        var representative = GlobalMemory.to.representatives.firstWhere(
-            (element) => element.idpersonaEstudiante == idRepresentative);
+      if (!GlobalMemory.to.isPersonal) {
+        int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+        if (idRepresentative != idRepresentativeActual) {
+          var representative =
+              GlobalMemory.to.representatives.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
 
-        // var modules = GlobalMemory.to.haveModulesFromRepresentative(
-        //     idPerosnaEstudiante: idRepresentative);
-        var index = GlobalMemory.to.representatives.indexWhere(
-            (element) => element.idpersonaEstudiante == idRepresentative);
-        GlobalMemory.to.representativeSelected = index;
-        var response = await fetchInitialData(
-          idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          idperiodo: representative.idperiodo,
-          idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante: representative.idpersonaEstudiante,
-          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-          plataforma: "MÓVIL",
-          serie: GlobalMemory.to.userIdDevice!,
-        );
+          // var modules = GlobalMemory.to.haveModulesFromRepresentative(
+          //     idPerosnaEstudiante: idRepresentative);
+          var index =
+              GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+          GlobalMemory.to.representativeSelected = index;
+          var response = await fetchInitialData(
+            idinstitucion: GlobalMemory.to.institution.idinstitucion,
+            idperiodo: representative.idperiodo,
+            idpersona: GlobalMemory.to.institution.idpersona,
+            idpersonaEstudiante: representative.idpersonaEstudiante,
+            idRol: null,
+            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+            plataforma: "MÓVIL",
+            serie: GlobalMemory.to.userIdDevice!,
+          );
 
-        if (response.ok) {
-          await GlobalMemory.to.saveModulesFromRepresentative(
-              modules: response, id: representative.idpersonaEstudiante);
-          if (response.recuperacion) {
-            return Get.offAndToNamed(Routes.confirmPassword);
-          }
-          return Get.offAllNamed(Routes.dashboard, arguments: response);
-        } else {
-          if (response.exit == true && GlobalMemory.to.isLogout == false) {
-            logout(text: response.observacion);
+          if (response.ok) {
+            // await GlobalMemory.to.saveModulesFromRepresentative(
+            //     modules: response, id: representative.idpersonaEstudiante);
+            if (response.recuperacion) {
+              return Get.offAndToNamed(Routes.confirmPassword);
+            }
+            return Get.offAllNamed(Routes.dashboard, arguments: response);
           } else {
-            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+            if (response.exit == true && GlobalMemory.to.isLogout == false) {
+              logout(text: response.observacion);
+            } else {
+              showSnackBar(response.observacion, type: TypeSnackBar.warning);
+            }
           }
-        }
 
-        // return Get.offAllNamed(Routes.dashboard, arguments: response);
+          // return Get.offAllNamed(Routes.dashboard, arguments: response);
+        }
+        Get.find<ComunicationsController>().onTapComunication(c);
       }
-      Get.find<ComunicationsController>().onTapComunication(c);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
@@ -118,15 +119,22 @@ class DashboardController extends GetxController {
     selectedIndex.value = index;
   }
 
-  void onTapCardChangeRepresentative(int index) async {
+  void onTapCardChangeRepresentativeRole(int index) async {
     // GlobalMemory.to.representativeSelected = index;
     try {
-      GlobalMemory.to.representativeSelected = index;
+      if (!GlobalMemory.to.isPersonal) {
+        GlobalMemory.to.representativeSelected = index;
+      } else {
+        GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
+      }
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        idperiodo: representativesActives[index].idperiodo,
+        idperiodo: GlobalMemory.to.isPersonal
+            ? GlobalMemory.to.periodSelected.idperiodo
+            :representativesActives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: representativesActives[index].idpersonaEstudiante,
+        idpersonaEstudiante:GlobalMemory.to.isPersonal ? null : representativesActives[index].idpersonaEstudiante,
+        idRol: GlobalMemory.to.idRolSelected,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",
@@ -145,7 +153,7 @@ class DashboardController extends GetxController {
       // );
       // volver a cargar dashboard con nuevos modulos
       if (response.ok) {
-      // GlobalMemory.to.accessType.representatives = response.representados;
+        // GlobalMemory.to.accessType.representatives = response.representados;
         // await GlobalMemory.to.saveModulesFromRepresentative(
         //     modules: response,
         //     id: representativesActives[index].idpersonaEstudiante);
@@ -163,7 +171,10 @@ class DashboardController extends GetxController {
       }
     }
   }
-
+  
+  void onTapCahngePeriod(int index){
+    periodSelected.value = periodos[index];
+  }
   void logOut() {
     GlobalMemory.to.box.erase();
     Get.offAllNamed(Routes.login);

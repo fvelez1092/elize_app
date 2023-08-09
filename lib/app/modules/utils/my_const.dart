@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:get/get.dart';
 
@@ -38,3 +39,4 @@ const Map<int, String> mapMonths = {
 };
 
 DashboardController get dashboardController => Get.find();
+
