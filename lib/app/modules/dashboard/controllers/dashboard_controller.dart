@@ -16,8 +16,8 @@ class DashboardController extends GetxController {
   late ModulesResponse modules;
   List<String> periodos = [];
   final periodSelected = "0".obs;
-  late List<Representado> representativesActives;
-  late Representado representativeSelected;
+  // late List<Representado> representativesActives;
+  Representado? representativeSelected;
   Module? collecting;
 // profile
 
@@ -29,12 +29,12 @@ class DashboardController extends GetxController {
       if (collecting != null) {
         modules.modulos.removeWhere((element) => element.id == 27);
       }
-      representativesActives = modules.representados;
-      representativeSelected = representativesActives.firstWhere(
+      // representativesActives = modules.representados;
+      representativeSelected = modules.representados.firstWhere(
         (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
       );
       periodos.add(
-        representativeSelected.periodo,
+        representativeSelected!.periodo,
       );
     }
     super.onInit();
@@ -75,9 +75,9 @@ class DashboardController extends GetxController {
 
           // var modules = GlobalMemory.to.haveModulesFromRepresentative(
           //     idPerosnaEstudiante: idRepresentative);
-          var index =
-              GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
-          GlobalMemory.to.representativeSelected = index;
+          // var index =
+          //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+          // GlobalMemory.to.representativeSelected = index;
           var response = await fetchInitialData(
             idinstitucion: GlobalMemory.to.institution.idinstitucion,
             idperiodo: representative.idperiodo,
@@ -123,7 +123,7 @@ class DashboardController extends GetxController {
     // GlobalMemory.to.representativeSelected = index;
     try {
       if (!GlobalMemory.to.isPersonal) {
-        GlobalMemory.to.representativeSelected = index;
+        // GlobalMemory.to.representativeSelected = index;
       } else {
         GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
       }
@@ -131,9 +131,9 @@ class DashboardController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
             ? GlobalMemory.to.periodSelected.idperiodo
-            :representativesActives[index].idperiodo,
+            :GlobalMemory.to.representatives[index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:GlobalMemory.to.isPersonal ? null : representativesActives[index].idpersonaEstudiante,
+        idpersonaEstudiante:GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives[index].idpersonaEstudiante,
         idRol: GlobalMemory.to.idRolSelected,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,

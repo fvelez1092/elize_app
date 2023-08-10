@@ -1,13 +1,12 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/login_response_model.dart';
-import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
-modalBottomRepresentatives(context, {List<Representado>? representatives, List<DatosPersonal>? periodos}) {
+modalBottomRepresentatives(context, {List<Representative>? representatives, List<DatosPersonal>? periodos}) {
   var length = GlobalMemory.to.isPersonal ? periodos!.length : representatives!.length;
   // var length = 10;
   showModalBottomSheet(
@@ -91,12 +90,12 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<D
                           child: CardRepresentateWidget(
                             names: representatives?[index].estudiante ?? periodos![index].periodo,
                             course: representatives?[index].curso,
-                            paralelo: representatives?[index].paralelo,
-                            modality: "[${representatives?[index].seccion}]",
+                            // paralelo: representatives?[index].paralelo,
+                            // modality: "[${representatives?[index].}]",
                             urlImage: representatives?[index].rutaFoto,
                             isSelected: (!GlobalMemory.to.isPersonal &&
                                     representatives?[index].idpersonaEstudiante ==
-                                        dashboardController.representativeSelected.idpersonaEstudiante) ||
+                                        dashboardController.representativeSelected!.idpersonaEstudiante) ||
                                 (GlobalMemory.to.isPersonal &&
                                     periodos![index].idperiodo == GlobalMemory.to.periodSelected.idperiodo),
                           ),

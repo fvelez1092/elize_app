@@ -21,7 +21,7 @@ class ComunicationDetailController extends GetxController {
     cp = Get.find();
 
     comunication = Get.arguments;
-   
+
     await getDetail();
     super.onInit();
   }
@@ -31,8 +31,7 @@ class ComunicationDetailController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
       // isloading.value = true;
@@ -42,9 +41,8 @@ class ComunicationDetailController extends GetxController {
         maskType: EasyLoadingMaskType.black,
       );
       var detail = await cp.getDetalle(
-          idPediodo: dashboardController.representativeSelected.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected.idpersonaEstudiante,
+          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id);
@@ -52,9 +50,7 @@ class ComunicationDetailController extends GetxController {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;
-        Get.find<HomeController>()
-            .dontReadComunications
-            .removeWhere((element) => element.id == comunication.id);
+        Get.find<HomeController>().dontReadComunications.removeWhere((element) => element.id == comunication.id);
 
         Get.find<ComunicationsController>()
             .coonicationsDontRead
@@ -78,5 +74,4 @@ class ComunicationDetailController extends GetxController {
       await EasyLoading.dismiss();
     }
   }
-
 }

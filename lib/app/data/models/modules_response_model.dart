@@ -281,7 +281,7 @@ class Representado {
   Logo? logoPeriodoCorto;
   Logo? logoReporte;
   Logo? logoMineduc;
-  String rutaFoto;
+  String? rutaFoto;
 
   factory Representado.fromJson(Map<String, dynamic> json) => Representado(
         idestudiante: json["idestudiante"],

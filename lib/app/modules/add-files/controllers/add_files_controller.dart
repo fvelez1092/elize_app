@@ -122,16 +122,15 @@ class AddFilesController extends GetxController {
           return;
         }
       }
-      if(isLoading.value) return;
+      if (isLoading.value) return;
       isLoading.value = true;
       final response = await refreshActivitieProvider.postActivitieFile(
         comentario: !isFile ? comentController.text : null,
         files: files,
         filesOld: filesOld,
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idestudiante: dashboardController.representativeSelected.idestudiante,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idestudiante: dashboardController.representativeSelected!.idestudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idclase: activitie.detalleActividad.idclase,
         idparcial: activitie.detalleActividad.idparcial,
@@ -146,10 +145,8 @@ class AddFilesController extends GetxController {
           await Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
           await Get.find<RoomClassTaskController>().fetchActiveTask(isFirst: true);
           await Get.find<RoomClassTaskController>().fetchFinishTask(isFirst: true);
-
         } else {
           // i here from home
-
 
           await Get.find<TaskController>().fetchFinishTask(isFirst: true);
           await Get.find<TaskController>().fetchActiveTask(isFirst: true);

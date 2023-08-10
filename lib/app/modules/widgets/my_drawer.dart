@@ -31,30 +31,31 @@ class MyDrawer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // const SizedBox(height: 15),
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 15),
-            //   child: Obx(
-            //     () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-            //             dashboardController.representativeSelected.logoPeriodo != null
-            //         ? Image.network(
-            //             "$filesUrl/${dashboardController.representativeSelected.logoPeriodo!.path}",
-            //             width: double.infinity,
-            //             height: Get.height * 0.08,
-            //             fit: BoxFit.contain,
-            //             alignment: Alignment.center,
-            //             // cacheHeight: 20 ,
-            //           )
-            //         : Image.asset(
-            //             "assets/images/elize_logo.png",
-            //             // width: double.infinity,
-            //             // height: 50,
-            //             fit: BoxFit.contain,
-            //             // color: Get.theme.colorScheme.onSurface,
-            //           ),
-            //   ),
-            // ),
-            const SizedBox(height: 5),
+            if (!GlobalMemory.to.isPersonal) const SizedBox(height: 15),
+            if (!GlobalMemory.to.isPersonal)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Obx(
+                  () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                          dashboardController.representativeSelected!.logoPeriodo != null
+                      ? Image.network(
+                          "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
+                          width: double.infinity,
+                          height: Get.height * 0.08,
+                          fit: BoxFit.contain,
+                          alignment: Alignment.center,
+                          // cacheHeight: 20 ,
+                        )
+                      : Image.asset(
+                          "assets/images/elize_logo.png",
+                          // width: double.infinity,
+                          // height: 50,
+                          fit: BoxFit.contain,
+                          // color: Get.theme.colorScheme.onSurface,
+                        ),
+                ),
+              ),
+            const SizedBox(height: 10),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15),
               child: Text(dashboardController.modules.institucion,
@@ -68,24 +69,26 @@ class MyDrawer extends StatelessWidget {
               thickness: 1,
             ),
 
-            const SizedBox(height: 8),
+            if (!GlobalMemory.to.isPersonal) const SizedBox(height: 8),
             // const SizedBox(height: 8),
 
             // const SizedBox(height: 8),
-            // Padding(
-            //   padding: EdgeInsets.symmetric(
-            //     horizontal: Get.height < 750 ? 12 : 15,
-            //   ),
-            //   child: GestureDetector(
-            //     onTap: () => Get.toNamed(Routes.profile),
-            //     child: reprentante(dashboardController.modules.nombresUsuario),
-            //   ),
-            // ),
-            const SizedBox(height: 8),
-            const Divider(
-              height: 1,
-              thickness: 1,
-            ),
+            if (!GlobalMemory.to.isPersonal)
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: Get.height < 750 ? 12 : 15,
+                ),
+                child: GestureDetector(
+                  onTap: () => Get.toNamed(Routes.profile),
+                  child: reprentante(dashboardController.modules.nombresUsuario),
+                ),
+              ),
+            if (!GlobalMemory.to.isPersonal) const SizedBox(height: 8),
+            if (!GlobalMemory.to.isPersonal)
+              const Divider(
+                height: 1,
+                thickness: 1,
+              ),
 
             Expanded(
               child: ListView(
@@ -260,9 +263,9 @@ class MyDrawer extends StatelessWidget {
           children: [
             Obx(
               () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                      GlobalMemory.to.representative.rutaFoto != null
+                      dashboardController.representativeSelected!.rutaFoto != null
                   ? Image.network(
-                      "$filesUrl/${GlobalMemory.to.representative.rutaFoto}",
+                      "$filesUrl/${dashboardController.representativeSelected!.rutaFoto}",
                       width: 30,
                       height: 30,
                       fit: BoxFit.contain,

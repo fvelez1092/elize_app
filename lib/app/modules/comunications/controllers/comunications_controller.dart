@@ -99,7 +99,7 @@ class ComunicationsController extends GetxController {
       }
       isLoading.value = true;
       var response = await cp.getComunications(
-        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         tipo: 1,
         page: page,
@@ -160,7 +160,7 @@ class ComunicationsController extends GetxController {
       }
       isLoading2.value = true;
       var response = await cp.getComunications(
-        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         tipo: 2,
         page: page2,

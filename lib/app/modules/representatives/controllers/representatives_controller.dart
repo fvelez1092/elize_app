@@ -19,7 +19,7 @@ class RepresentativesController extends GetxController {
         return;
       }
       if (!GlobalMemory.to.isPersonal) {
-        GlobalMemory.to.representativeSelected = index;
+        // GlobalMemory.to.representativeSelected = index;
       } else {
         GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
       }

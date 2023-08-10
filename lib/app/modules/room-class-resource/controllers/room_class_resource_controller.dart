@@ -36,8 +36,7 @@ class RoomClassResourceController extends GetxController {
     // classRoom = Get.arguments as ClassRoom;
 
     scrollController2.addListener(() async {
-      if (scrollController2.position.pixels ==
-          scrollController2.position.maxScrollExtent) {
+      if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
         if (isLoading2.value || noMoreData2) {
           return;
         }
@@ -50,7 +49,7 @@ class RoomClassResourceController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
-     fetchFinishTask(isFirst: true);
+    fetchFinishTask(isFirst: true);
     // fetchResourses(isFirst: true);
   }
 
@@ -60,12 +59,11 @@ class RoomClassResourceController extends GetxController {
   }) async {
     try {
       // if (!isFirst) {
-        final conecction = ConnectionSubscriptionController.to.status.value;
-        if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('¡No tienes conexión a internet!',
-              type: TypeSnackBar.warning);
-          return;
-        }
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return;
+      }
       // }
 
       if (isFirst) {
@@ -74,8 +72,7 @@ class RoomClassResourceController extends GetxController {
       }
       isLoading2.value = true;
       var response = await rp.getResourses(
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         idClase: Get.find<DashboardRoomClassController>().classRoom.id,
         page: page2,
         search: searchController2.text,
@@ -110,7 +107,7 @@ class RoomClassResourceController extends GetxController {
         print(e);
       }
       // if (!isFirst) {
-        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
     }
     isLoading2.value = false;

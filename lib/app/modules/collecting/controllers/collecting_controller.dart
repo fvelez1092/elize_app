@@ -26,8 +26,7 @@ class CollectingController extends GetxController {
   ExpiredWalletProvider ewp;
   MadePaymentsProvider mpp;
 
-  CollectingController(
-      {required this.cp, required this.ewp, required this.mpp});
+  CollectingController({required this.cp, required this.ewp, required this.mpp});
 
   @override
   void onInit() async {
@@ -39,8 +38,7 @@ class CollectingController extends GetxController {
   Future<void> refresPage() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!',
-          type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
@@ -57,8 +55,7 @@ class CollectingController extends GetxController {
       isLoading2.value = true;
       var response = await mpp.getMoviments(
         token: dashboardController.modules.token,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       if (response.ok) {
         madePayment = response.datos!;
@@ -78,8 +75,7 @@ class CollectingController extends GetxController {
     try {
       var response = await ewp.getTotalPay(
         token: dashboardController.modules.token,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       if (response.ok) {
         totalPayMade.value = response.datos![0].total;
@@ -98,8 +94,7 @@ class CollectingController extends GetxController {
     try {
       var response = await ewp.getExpiredWallet(
         token: dashboardController.modules.token,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       if (response.ok) {
         totalExpiredWallet.value = response.datos![0].total;
@@ -122,8 +117,7 @@ class CollectingController extends GetxController {
       }
       pays.clear();
       var response = await cp.getProducts(
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       // sort by date desc

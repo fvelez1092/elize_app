@@ -22,9 +22,8 @@ class SuggestionsMailboxController extends GetxController {
     // await 2.delay();
     var response = await up.setSuggesst(
         idpersona: GlobalMemory.to.institution.idpersona,
-        idPeriodo: dashboardController.representativeSelected.idperiodo,
-        idpersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
+        idpersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         idUsuario: GlobalMemory.to.institution.idusuario,
         token: dashboardController.modules.token,
         sugerencia: text);

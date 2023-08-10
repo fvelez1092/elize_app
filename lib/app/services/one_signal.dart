@@ -22,18 +22,15 @@ Future<void> inicializeOneSignal(String apiKey) async {
     OneSignal.shared.setLogLevel(OSLogLevel.verbose, OSLogLevel.none);
   }
 
-  OneSignal.shared
-      .setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
+  OneSignal.shared.setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
     GlobalMemory.to.haveInstitutions();
     int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
     if (intitutionSelected == null) {
       Get.offAllNamed(Routes.splash);
       return;
     }
-    var map =
-        decript(result.notification, GlobalMemory.to.institution.idinstitucion);
-    var notification =
-        NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+    var map = decript(result.notification, GlobalMemory.to.institution.idinstitucion);
+    var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
     GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
       Get.find<DashboardController>().gotoNotification(
@@ -44,26 +41,21 @@ Future<void> inicializeOneSignal(String apiKey) async {
     }
   });
 
-  OneSignal.shared.setNotificationWillShowInForegroundHandler(
-      (OSNotificationReceivedEvent event) {
+  OneSignal.shared.setNotificationWillShowInForegroundHandler((OSNotificationReceivedEvent event) {
     // print('FOREGROUND HANDLER CALLED WITH: ${event}');
 
     /// Display Notification, send null to not display
     event.complete(event.notification);
 
-    var map =
-        decript(event.notification, GlobalMemory.to.institution.idinstitucion);
+    var map = decript(event.notification, GlobalMemory.to.institution.idinstitucion);
     try {
-      var notification =
-          NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+      var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
       if (Get.isRegistered<HomeController>()) {
-        if (notification.idpersonaEstudiante ==
-            dashboardController.representativeSelected.idpersonaEstudiante) {
+        if (notification.idpersonaEstudiante == dashboardController.representativeSelected!.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
           var cc = Get.find<ComunicationsController>();
           if (notification.tab == Tab.comunicacion) {
-            
             hc.addComunication(notification.datos);
             cc.addComunication(notification.datos);
             // Get.find<ComunicationsController>().comunications.insert(0, nueva);
@@ -101,13 +93,10 @@ decript(OSNotification result, int idInstitution) {
   var mykey = "\$\$elize_es_el_camino\$\$$idInstitution";
 
   final generator = PBKDF2(hashAlgorithm: sha1);
-  final key = aes.Key.fromBase16(
-      HEX.encode(generator.generateKey(mykey, mykey, 1, 32)));
-  final iv =
-      aes.IV.fromBase16(HEX.encode(generator.generateKey(mykey, mykey, 1, 16)));
+  final key = aes.Key.fromBase16(HEX.encode(generator.generateKey(mykey, mykey, 1, 32)));
+  final iv = aes.IV.fromBase16(HEX.encode(generator.generateKey(mykey, mykey, 1, 16)));
 
-  final encrypter =
-      aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
+  final encrypter = aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
 
   final decrypted = encrypter.decrypt64(result.additionalData!["abc"], iv: iv);
 
@@ -121,6 +110,5 @@ decript(OSNotification result, int idInstitution) {
 }
 
 Future<void> setDeviceId() async {
-  GlobalMemory.to.userIdDevice =
-      await OneSignal.shared.getDeviceState().then((value) => value?.userId);
+  GlobalMemory.to.userIdDevice = await OneSignal.shared.getDeviceState().then((value) => value?.userId);
 }

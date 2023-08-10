@@ -83,7 +83,7 @@ class PeriodView extends GetView<PeriodController> {
                       onTap: () => controller.onTapCard(index),
                       child: CardRepresentateWidget(
                         names: GlobalMemory.to.accessType.datosPersonal![index].periodo,
-                        urlImage: GlobalMemory.to.accessType.datosPersonal![index].logoPeriodo.thumbnail,
+                        urlImage: GlobalMemory.to.accessType.datosPersonal![index].logoPeriodo?.thumbnail,
                       ),
                     );
                   },

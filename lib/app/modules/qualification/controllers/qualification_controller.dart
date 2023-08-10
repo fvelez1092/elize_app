@@ -60,8 +60,8 @@ class QualificationController extends GetxController {
       isLoading.value = true;
       // }
       var response = await pp.getPartials(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
+        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       // sort by date desc
@@ -161,9 +161,9 @@ class QualificationController extends GetxController {
       var nFinal = !partialSelected.evaluacion && partialSelected.supletorio;
       // await 3.delay();
       var response = await np.getNotes(
-        idPediodo: dashboardController.representativeSelected.idperiodo,
-        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
-        idmatricula: dashboardController.representativeSelected.idmatricula,
+        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idmatricula: dashboardController.representativeSelected!.idmatricula,
         idmodalidadDetalle: partialSelected.idmodalidadDetalle,
         idparcial: idPartialSelected.value,
         evaluacion: partialSelected.evaluacion,

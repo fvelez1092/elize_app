@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
-// enum ScreenSize { small, medium, large }
 class GlobalMemory {
   GetStorage box = GetStorage();
 
@@ -28,8 +27,8 @@ class GlobalMemory {
 
   late bool isRepresentative;
   List<Representative> get representatives => accessType.representatives ?? [];
-  Representative get representative => representatives[representativeSelected];
-  late int representativeSelected;
+  // Representative get representative => representatives[representativeSelected];
+  // late int representativeSelected;
 
   List<DatosPersonal> get dataPersonal => accessType.datosPersonal!;
   DatosPersonal get periodSelected => dataPersonal[periodSelectedIndex];

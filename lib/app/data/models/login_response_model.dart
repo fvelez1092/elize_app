@@ -222,7 +222,7 @@ class DatosPersonal {
   String anioEscolar;
   String inicio;
   String fin;
-  Logo logoPeriodo;
+  Logo? logoPeriodo;
   Logo logoMinisterio;
   Logo logoPeriodoCorto;
   Logo? logoReporte;
@@ -271,7 +271,7 @@ class DatosPersonal {
         "anio_escolar": anioEscolar,
         "inicio": inicio,
         "fin": fin,
-        "logo_periodo": logoPeriodo.toJson(),
+        "logo_periodo": logoPeriodo?.toJson(),
         "logo_mineduc": logoMinisterio.toJson(),
         "logo_periodo_corto": logoPeriodoCorto.toJson(),
         "logo_reporte": logoReporte?.toJson(),

@@ -24,15 +24,13 @@ class RoomClassHomeController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;
       final response = await rcrp.getResume(
         idCurso: Get.find<DashboardRoomClassController>().classRoom.id,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       if (response.ok) {

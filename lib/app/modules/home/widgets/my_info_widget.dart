@@ -25,7 +25,7 @@ class MyInfoWidget extends StatelessWidget {
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                     ? Image.network(
-                        "$filesUrl/${dashboardController.representativeSelected.rutaFoto}",
+                        "$filesUrl/${dashboardController.representativeSelected!.rutaFoto}",
                         fit: BoxFit.contain,
                       )
                     : Image.asset(
@@ -43,7 +43,7 @@ class MyInfoWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(dashboardController.representativeSelected.estudiante,
+                Text(dashboardController.representativeSelected!.estudiante,
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 12 : 15,
                         color: Get.theme.colorScheme.onPrimary,
@@ -52,7 +52,7 @@ class MyInfoWidget extends StatelessWidget {
                   height: 5,
                 ),
                 Text(
-                  "${dashboardController.representativeSelected.curso} - ${dashboardController.representativeSelected.paralelo} [${dashboardController.representativeSelected.seccion}]",
+                  "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 11 : 14,
                       color: Get.theme.colorScheme.onSurface,
@@ -115,7 +115,7 @@ class MyInfoWidget extends StatelessWidget {
             //       child:
             Text(
           // e,
-          dashboardController.representativeSelected.periodo,
+          dashboardController.representativeSelected!.periodo,
           style: TextStyle(
             color: Get.theme.colorScheme.surface,
             fontWeight: FontWeight.w500,

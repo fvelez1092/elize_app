@@ -63,7 +63,7 @@ class HomeController extends GetxController {
       loadingTotal.value = true;
       var response = await totalHomeProvider.getTotal(
         token: dashboardController.modules.token,
-        idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
+        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       loadingTotal.value = false;
       if (response.ok) {
@@ -90,7 +90,7 @@ class HomeController extends GetxController {
     try {
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
-          idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       if (response.ok) {
@@ -118,10 +118,10 @@ class HomeController extends GetxController {
     loadingActivities.value = true;
     try {
       var response = await app.getActivitiesPending(
-          idPediodo: dashboardController.representativeSelected.idperiodo,
-          idestudiante: dashboardController.representativeSelected.idestudiante,
-          idPersonaEstudiante: dashboardController.representativeSelected.idpersonaEstudiante,
-          idMatricula: dashboardController.representativeSelected.idmatricula,
+          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idestudiante: dashboardController.representativeSelected!.idestudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idMatricula: dashboardController.representativeSelected!.idmatricula,
           token: dashboardController.modules.token);
       if (response.ok == true) {
         pendingActivity.value = response.datos!;

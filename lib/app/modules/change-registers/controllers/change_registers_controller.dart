@@ -30,7 +30,7 @@ class ChangeRegistersController extends GetxController {
     // await 2.delay();
     var response = await vp.getVersions(
       idpersonaEstudiante:
-          GlobalMemory.to.isPersonal ? null : dashboardController.representativeSelected.idpersonaEstudiante,
+          GlobalMemory.to.isPersonal ? null : dashboardController.representativeSelected!.idpersonaEstudiante,
       idrol: GlobalMemory.to.isPersonal ? GlobalMemory.to.idRolSelected : null,
       token: dashboardController.modules.token,
     );

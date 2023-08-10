@@ -75,7 +75,7 @@ class MyAppBarWidget extends StatelessWidget {
             InkWell(
               onTap: () {
                 modalBottomRepresentatives(context,
-                    representatives: !GlobalMemory.to.isPersonal ? dashboardController.representativesActives : null,
+                    representatives:GlobalMemory.to.representatives,
                     periodos: GlobalMemory.to.accessType.datosPersonal);
               },
               child: Container(
