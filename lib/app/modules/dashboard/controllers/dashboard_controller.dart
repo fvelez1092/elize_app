@@ -71,7 +71,7 @@ class DashboardController extends GetxController {
         int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
         if (idRepresentative != idRepresentativeActual) {
           var representative =
-              GlobalMemory.to.representatives.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
 
           // var modules = GlobalMemory.to.haveModulesFromRepresentative(
           //     idPerosnaEstudiante: idRepresentative);
@@ -131,9 +131,9 @@ class DashboardController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
             ? GlobalMemory.to.periodSelected.idperiodo
-            :GlobalMemory.to.representatives[index].idperiodo,
+            :GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives[index].idpersonaEstudiante,
+        idpersonaEstudiante:GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
         idRol: GlobalMemory.to.idRolSelected,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,

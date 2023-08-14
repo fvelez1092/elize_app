@@ -50,7 +50,7 @@ class ProfileController extends GetxController {
     );
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
 
-    var representative = GlobalMemory.to.representatives.firstWhere(
+    var representative = GlobalMemory.to.representatives!.firstWhere(
         (element) => element.idpersonaEstudiante == idRepresentativeActual);
 
     var response = await provider.getPerfil(
@@ -88,7 +88,7 @@ class ProfileController extends GetxController {
     );
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
 
-    var representative = GlobalMemory.to.representatives.firstWhere(
+    var representative = GlobalMemory.to.representatives!.firstWhere(
         (element) => element.idpersonaEstudiante == idRepresentativeActual);
     var profileToSend = Perfil.fromJson(profile!.toJson());
     profileToSend.nombres = namesController.text;

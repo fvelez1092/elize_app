@@ -26,7 +26,7 @@ class GlobalMemory {
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
   late bool isRepresentative;
-  List<Representative> get representatives => accessType.representatives ?? [];
+  List<Representative>? get representatives => accessType.representatives ;
   // Representative get representative => representatives[representativeSelected];
   // late int representativeSelected;
 
