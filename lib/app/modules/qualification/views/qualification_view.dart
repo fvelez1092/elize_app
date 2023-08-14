@@ -147,37 +147,41 @@ class QualificationView extends GetView<QualificationController> {
                                 // filas: const [],
                               ),
                             )
-                          : SizedBox(
-                              // width: double.infinity,
-                              height: controller.notes!.clases.grafico.alias.length * 75.toDouble(),
-                              // color: Colors.red.shade100,
-                              // child: GraphicWidget(
-                              //     data: controller.notes!.clases.grafico),
-                              child: Stack(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 18.5, right: 18.5),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [0, 2, 4, 6, 8, 10]
-                                          .map((e) => VerticalDivider(
-                                                width: 0.2,
-                                                thickness: 0.2,
-                                                endIndent: 25,
-                                                indent: 5,
-                                                color: Get.theme.colorScheme.primaryContainer,
-                                              ))
-                                          .toList(),
-                                    ),
-                                  ),
-                                  GraphicWidget2(data: controller.notes!.clases.grafico)
-                                ],
-                              ),
-                            ),
+                          : graphic(),
                     ),
         ),
         const SizedBox(
           height: 20,
         ),
       ];
+
+  SizedBox graphic() {
+    return SizedBox(
+      // width: double.infinity,
+      height: controller.notes!.clases.grafico.alias.length * 75.toDouble(),
+      // color: Colors.red.shade100,
+      // child: GraphicWidget(
+      //     data: controller.notes!.clases.grafico),
+      child: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 18.5, right: 18.5),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [0, 2, 4, 6, 8, 10]
+                  .map((e) => VerticalDivider(
+                        width: 0.2,
+                        thickness: 0.2,
+                        endIndent: 25,
+                        indent: 5,
+                        color: Get.theme.colorScheme.primaryContainer,
+                      ))
+                  .toList(),
+            ),
+          ),
+          GraphicWidget2(data: controller.notes!.clases.grafico)
+        ],
+      ),
+    );
+  }
 }
