@@ -13,7 +13,7 @@ class SplashController extends GetxController {
   // on init
   @override
   void onInit() {
-    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.06);
+    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.05);
     super.onInit();
   }
 
@@ -22,7 +22,8 @@ class SplashController extends GetxController {
     super.onReady();
 
     // GlobalMemory.to.box.erase();
-    await fechData();
+    Get.offAllNamed(Routes.PLANIFICATION);
+    // await fechData();
   }
 
   Future<void> fechData() async {

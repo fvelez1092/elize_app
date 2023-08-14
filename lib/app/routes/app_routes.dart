@@ -37,6 +37,8 @@ abstract class Routes {
   static const roomClassTask = _Paths.roomClassTask;
   static const roomClassResource = _Paths.roomClassResource;
   static const period = _Paths.period;
+  static const PLANIFICATION = _Paths.PLANIFICATION;
+  static const PLANIFICATION_DETAIL = _Paths.PLANIFICATION_DETAIL;
 }
 
 abstract class _Paths {
@@ -73,4 +75,6 @@ abstract class _Paths {
   static const roomClassTask = '/room-class-task';
   static const roomClassResource = '/room-class-resource';
   static const period = '/period';
+  static const PLANIFICATION = '/planification';
+  static const PLANIFICATION_DETAIL = '/planification-detail';
 }

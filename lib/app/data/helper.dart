@@ -86,7 +86,7 @@ Future<ModulesResponse> fetchInitialData({
   }
   if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
-  }else{
+  } else {
     GlobalMemory.to.saveIdRolSelected(idRol: idRol!);
   }
   var respuesta = await Get.find<ModulesProvider>().getModules(
@@ -105,8 +105,10 @@ Future<ModulesResponse> fetchInitialData({
   }
 
   // vamos a actualizard los representatives del globalmemory y de local storage
-  GlobalMemory.to.accessType.representatives =
-      List.from(respuesta.representados.map((e) => Representative.fromJson(e.toJson())));
+  if (!GlobalMemory.to.isPersonal) {
+    GlobalMemory.to.accessType.representatives =
+        List.from(respuesta.representados.map((e) => Representative.fromJson(e.toJson())));
+  }
 
   GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   return respuesta;

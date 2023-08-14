@@ -9,7 +9,7 @@ class ShadeContainerWidget extends StatelessWidget {
       required this.text,
       this.style,
       this.correction = false,
-      this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
       this.margin = const EdgeInsets.all(0)});
   final String text;
   final TextStyle? style;

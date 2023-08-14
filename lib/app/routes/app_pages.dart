@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
@@ -44,6 +46,10 @@ import 'package:elize/app/modules/pay-register/bindings/pay_register_binding.dar
 import 'package:elize/app/modules/pay-register/views/pay_register_view.dart';
 import 'package:elize/app/modules/period/bindings/period_binding.dart';
 import 'package:elize/app/modules/period/views/period_view.dart';
+import 'package:elize/app/modules/planification-detail/bindings/planification_detail_binding.dart';
+import 'package:elize/app/modules/planification-detail/views/planification_detail_view.dart';
+import 'package:elize/app/modules/planification/bindings/planification_binding.dart';
+import 'package:elize/app/modules/planification/views/planification_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -70,7 +76,6 @@ import 'package:elize/app/modules/task/bindings/task_binding.dart';
 import 'package:elize/app/modules/task/views/task_view.dart';
 import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
 import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
-import 'package:get/get.dart';
 
 part 'app_routes.dart';
 
@@ -253,6 +258,16 @@ class AppPages {
       name: _Paths.period,
       page: () => const PeriodView(),
       binding: PeriodBinding(),
+    ),
+    GetPage(
+      name: _Paths.PLANIFICATION,
+      page: () => PlanificationView(),
+      binding: PlanificationBinding(),
+    ),
+    GetPage(
+      name: _Paths.PLANIFICATION_DETAIL,
+      page: () => PlanificationDetailView(),
+      binding: PlanificationDetailBinding(),
     ),
   ];
 }

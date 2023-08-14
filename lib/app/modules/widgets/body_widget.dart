@@ -2,8 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
 
 class BodyWidget extends StatelessWidget {
-  const BodyWidget(
-      {super.key, required this.children, this.crossAxisAlignment});
+  const BodyWidget({super.key, required this.children, this.crossAxisAlignment});
   final List<Widget> children;
   final CrossAxisAlignment? crossAxisAlignment;
 
