@@ -40,8 +40,10 @@ class SplashController extends GetxController {
       GlobalMemory.to.haveInstitutionSelected();
 
       GlobalMemory.to.haveAccessTypeSelected();
-      var representative = GlobalMemory.to.representatives
-          .firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative);
+      var representative = GlobalMemory.to.representatives != null
+          ? GlobalMemory.to.representatives!
+              .firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative)
+          : null;
 
       // var modules = GlobalMemory.to.haveModulesFromRepresentative(
       //     idPerosnaEstudiante: idRepresentative);

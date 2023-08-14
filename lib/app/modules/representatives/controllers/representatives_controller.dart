@@ -27,10 +27,10 @@ class RepresentativesController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
             ? GlobalMemory.to.periodSelected.idperiodo
-            : GlobalMemory.to.representatives[index].idperiodo,
+            : GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
         idpersonaEstudiante:
-            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives[index].idpersonaEstudiante,
+            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
         idRol: GlobalMemory.to.idRolSelected,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
