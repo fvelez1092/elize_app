@@ -25,7 +25,7 @@ class MyAppBarWidget extends StatelessWidget {
             onTap: onPressedBack ??
                 () {
                   // open the drawer
-                  Get.focusScope!.unfocus();
+                  Get.focusScope?.unfocus();
                   Scaffold.of(context).openDrawer();
                 },
             child: Container(
