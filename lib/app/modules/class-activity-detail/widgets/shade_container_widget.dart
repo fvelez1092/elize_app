@@ -8,12 +8,13 @@ class ShadeContainerWidget extends StatelessWidget {
       {super.key,
       required this.text,
       this.style,
-      this.correction = false,
+      this.color,
       this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
       this.margin = const EdgeInsets.all(0)});
   final String text;
   final TextStyle? style;
-  final bool correction;
+  final Color? color;
+  // final bool correction;
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry margin;
 
@@ -25,7 +26,7 @@ class ShadeContainerWidget extends StatelessWidget {
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-            color: correction ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
+            color: color?? Get.theme.colorScheme.onBackground,
             borderRadius: BorderRadius.circular(borderRadius)),
         child: Text(
           text,

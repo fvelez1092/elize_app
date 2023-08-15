@@ -36,6 +36,12 @@ import 'package:elize/app/modules/home/bindings/home_binding.dart';
 import 'package:elize/app/modules/home/views/home_view.dart';
 import 'package:elize/app/modules/institutions/bindings/institutions_binding.dart';
 import 'package:elize/app/modules/institutions/views/institutions_view.dart';
+import 'package:elize/app/modules/justification-detail/bindings/justification_detail_binding.dart';
+import 'package:elize/app/modules/justification-detail/views/justification_detail_view.dart';
+import 'package:elize/app/modules/justification-register/bindings/justification_register_binding.dart';
+import 'package:elize/app/modules/justification-register/views/justification_register_view.dart';
+import 'package:elize/app/modules/justification/bindings/justification_binding.dart';
+import 'package:elize/app/modules/justification/views/justification_view.dart';
 import 'package:elize/app/modules/login/bindings/login_binding.dart';
 import 'package:elize/app/modules/login/views/login_view.dart';
 import 'package:elize/app/modules/pay-detail/bindings/pay_detail_binding.dart';
@@ -46,10 +52,6 @@ import 'package:elize/app/modules/pay-register/bindings/pay_register_binding.dar
 import 'package:elize/app/modules/pay-register/views/pay_register_view.dart';
 import 'package:elize/app/modules/period/bindings/period_binding.dart';
 import 'package:elize/app/modules/period/views/period_view.dart';
-import 'package:elize/app/modules/planification-detail/bindings/planification_detail_binding.dart';
-import 'package:elize/app/modules/planification-detail/views/planification_detail_view.dart';
-import 'package:elize/app/modules/planification/bindings/planification_binding.dart';
-import 'package:elize/app/modules/planification/views/planification_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -260,14 +262,19 @@ class AppPages {
       binding: PeriodBinding(),
     ),
     GetPage(
-      name: _Paths.PLANIFICATION,
-      page: () => PlanificationView(),
-      binding: PlanificationBinding(),
+      name: _Paths.justification,
+      page: () => const JustificationView(),
+      binding: JustificationBinding(),
     ),
     GetPage(
-      name: _Paths.PLANIFICATION_DETAIL,
-      page: () => PlanificationDetailView(),
-      binding: PlanificationDetailBinding(),
+      name: _Paths.justificationDetail,
+      page: () => JustificationDetailView(),
+      binding: JustificationDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.JUSTIFICATION_REGISTER,
+      page: () => JustificationRegisterView(),
+      binding: JustificationRegisterBinding(),
     ),
   ];
 }

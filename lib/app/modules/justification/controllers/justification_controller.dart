@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class PlanificationController extends GetxController {
-  final planifications = [].obs;
+class JustificationController extends GetxController {
+  final justifications = [].obs;
 
   final searchController2 = TextEditingController();
   Timer? _debounce2;
@@ -13,22 +13,22 @@ class PlanificationController extends GetxController {
 
   @override
   void onInit() {
-    planifications.value = [1, 2, 3, 4, 5];
+    justifications.value = [1, 2, 3, 4, 5];
     super.onInit();
   }
 
-  Future fetchPlanifications({
+  Future fetchJustifications({
     bool isFirst = false,
     bool search = false,
   }) async {
-    planifications.value = [1, 2, 3, 4, 5, 6, 7];
+    justifications.value = [1, 2, 3, 4, 5, 6, 7];
   }
 
   void onSearchChanged2() {
     if (_debounce2?.isActive ?? false) _debounce2!.cancel();
     _debounce2 = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      fetchPlanifications(isFirst: true, search: true);
+      fetchJustifications(isFirst: true, search: true);
     });
   }
 
@@ -37,7 +37,7 @@ class PlanificationController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-    fetchPlanifications(isFirst: true);
+    fetchJustifications(isFirst: true);
   }
 
   // @override

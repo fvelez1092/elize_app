@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/planification/widgets/card_planification_widget.dart';
+import 'package:elize/app/modules/justification/widgets/card_justification_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
@@ -7,10 +7,10 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../controllers/planification_controller.dart';
+import '../controllers/justification_controller.dart';
 
-class PlanificationView extends GetView<PlanificationController> {
-  const PlanificationView({super.key});
+class JustificationView extends GetView<JustificationController> {
+  const JustificationView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class PlanificationView extends GetView<PlanificationController> {
               child: Padding(
                 padding: GlobalMemory.to.padding,
                 child: RefreshIndicator(
-                  onRefresh: controller.fetchPlanifications,
+                  onRefresh: controller.fetchJustifications,
                   child: Obx(
                     () => myList(),
                   ),
@@ -52,7 +52,7 @@ class PlanificationView extends GetView<PlanificationController> {
           height: Get.height < 750 ? 7 : 10,
         ),
         Expanded(
-          child: controller.planifications.isEmpty
+          child: controller.justifications.isEmpty
               ? const SingleChildScrollView(
                   physics: AlwaysScrollableScrollPhysics(),
                   child: DontDataWidget(
@@ -65,15 +65,15 @@ class PlanificationView extends GetView<PlanificationController> {
                 )
               : ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: controller.isLoading.value && controller.planifications.isNotEmpty
-                      ? controller.planifications.length + 1
-                      : controller.planifications.length,
+                  itemCount: controller.isLoading.value && controller.justifications.isNotEmpty
+                      ? controller.justifications.length + 1
+                      : controller.justifications.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
-                      child: CardPlanificationWidget(),
+                      child: CardJustificationWidget(),
                       onTap: () {
                         if (controller.isLoading.value) return;
-                        Get.toNamed(Routes.PLANIFICATION_DETAIL);
+                        Get.toNamed(Routes.justificationDetail);
                       },
                     );
                   },

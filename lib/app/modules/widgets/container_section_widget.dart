@@ -1,9 +1,9 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ContainerSectionWidget extends StatelessWidget {
-  const ContainerSectionWidget(
-      {super.key, required this.children, this.padding, this.margin});
+  const ContainerSectionWidget({super.key, required this.children, this.padding, this.margin});
   final List<Widget> children;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
@@ -13,8 +13,8 @@ class ContainerSectionWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: margin,
-      padding:
-          padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: padding ??
+          EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(15),

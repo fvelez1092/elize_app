@@ -6,7 +6,7 @@ const double heightAppBar360w = 50;
 const double sizeIcons = 27;
 const double sizeIcons360w = 23;
 
-const borderRadius = 15.0;
+const borderRadius = 10.0;
 
 const dontNetwork = '¡¡No tienes conexión a internet!!';
 const String unexpectedError = 'Ocurrió un error inesperado. Por favor contáctate con el administrador de la aplicación.';

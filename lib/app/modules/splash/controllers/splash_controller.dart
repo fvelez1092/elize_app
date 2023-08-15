@@ -13,7 +13,7 @@ class SplashController extends GetxController {
   // on init
   @override
   void onInit() {
-    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.05);
+    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.035);
     super.onInit();
   }
 
@@ -22,7 +22,7 @@ class SplashController extends GetxController {
     super.onReady();
 
     // GlobalMemory.to.box.erase();
-    Get.offAllNamed(Routes.PLANIFICATION);
+    Get.offAllNamed(Routes.justification);
     // await fechData();
   }
 
@@ -82,7 +82,7 @@ class SplashController extends GetxController {
           if (response.recuperacion) {
             return Get.offAndToNamed(Routes.confirmPassword);
           }
-          Get.offAllNamed(Routes.dashboard, arguments: response);
+          return Get.offAllNamed(Routes.dashboard, arguments: response);
         } else {
           if (response.exit == true && GlobalMemory.to.isLogout == false) {
             logout(text: response.observacion);
@@ -91,7 +91,7 @@ class SplashController extends GetxController {
           }
         }
 
-        Get.offAndToNamed(Routes.dashboard, arguments: response);
+        // Get.offAllNamed(Routes.dashboard, arguments: response);
       } catch (e) {
         // print(e);
         showSnackBar("Error al cargar los modulos", type: TypeSnackBar.error);
