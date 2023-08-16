@@ -1,3 +1,4 @@
+import 'package:elize/app/data/providers/justification_provider.dart';
 import 'package:get/get.dart';
 
 import '../controllers/justification_controller.dart';
@@ -6,7 +7,7 @@ class JustificationBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<JustificationController>(
-      () => JustificationController(),
+      () => JustificationController(jp: Get.put(JustificationProvider())),
     );
   }
 }

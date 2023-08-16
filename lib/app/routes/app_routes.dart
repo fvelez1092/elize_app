@@ -39,7 +39,7 @@ abstract class Routes {
   static const period = _Paths.period;
   static const justification = _Paths.justification;
   static const justificationDetail = _Paths.justificationDetail;
-  static const JUSTIFICATION_REGISTER = _Paths.JUSTIFICATION_REGISTER;
+  static const justificationRegister = _Paths.justificationRegister;
 }
 
 abstract class _Paths {
@@ -78,5 +78,5 @@ abstract class _Paths {
   static const period = '/period';
   static const justification = '/justification';
   static const justificationDetail = '/justification-detail';
-  static const JUSTIFICATION_REGISTER = '/justification-register';
+  static const justificationRegister = '/justification-register';
 }

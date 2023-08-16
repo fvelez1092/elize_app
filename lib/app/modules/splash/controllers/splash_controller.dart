@@ -22,8 +22,8 @@ class SplashController extends GetxController {
     super.onReady();
 
     // GlobalMemory.to.box.erase();
-    Get.offAllNamed(Routes.justification);
-    // await fechData();
+    // Get.offAllNamed(Routes.justification);
+    await fechData();
   }
 
   Future<void> fechData() async {

@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/justification_response_model.dart';
 import 'package:elize/app/modules/class-activity-detail/widgets/shade_container_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/dark_theme.dart';
@@ -7,10 +8,11 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class CardJustificationWidget extends StatelessWidget {
-  CardJustificationWidget({
+  const CardJustificationWidget({
     super.key,
+    required this.justification,
   });
-  final date = DateTime.now();
+  final Justification justification;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class CardJustificationWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Justificación por día",
+            justification.idtipojustificacion !=justyClase ? "Justificación por día" : "Justificación por clase",
             style: TextStyle(
                 fontSize: Get.height < 750 ? 12 : 14,
                 fontWeight: FontWeight.w600,
@@ -35,25 +37,35 @@ class CardJustificationWidget extends StatelessWidget {
           SizedBox(
             height: Get.height < 750 ? 7 : 10,
           ),
-          Text("Descripción de la justificación",
+          Text(justification.descripcion,
               style: TextStyle(
                   fontSize: Get.height < 750 ? 11 : 12,
                   fontWeight: FontWeight.w400,
-                  color: Get.theme.colorScheme.primaryContainer)),
+                  color: Get.theme.colorScheme.primaryContainer),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              softWrap: false),
           SizedBox(
             height: Get.height < 750 ? 7 : 10,
           ),
           ShadeContainerWidget(
-            text: "Aprobado",
-            style:
-                TextStyle(fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w600, color: ColorsApp.success),
+            text: justification.estadojustificacion,
+            style: TextStyle(
+              fontSize: Get.height < 750 ? 12 : 14,
+              fontWeight: FontWeight.w600,
+              color: justification.idestadojustificacion == 2
+                  ? ColorsApp.success
+                  : justification.idestadojustificacion == 3
+                      ? ColorsApp.red
+                      : Get.theme.colorScheme.primaryContainer,
+            ),
           ),
           SizedBox(
             height: Get.height < 750 ? 7 : 10,
           ),
           Text(
             // "$strTime ${timeActivitie}  $tipoTiempo",
-            "Enviada el ${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat("HH:mm ").format(date)} ",
+            "Enviada el ${mapDays[justification.fechainicio.weekday]!.toLowerCase()} ${justification.fechainicio.day} de ${mapMonths[justification.fechainicio.month]} del ${justification.fechainicio.year}, ${DateFormat("HH:mm ").format(justification.fechainicio)} ",
 
             style: TextStyle(
                 fontSize: Get.height < 750 ? 10 : 12,

@@ -31,6 +31,8 @@ const String partialUrl = '/calificaciones/ver-parciales';
 const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
+const String justification = '/justificaciones';
+
 
 const int timeout = 10;
 

@@ -2,6 +2,7 @@ import 'package:elize/app/modules/calendar/views/calendar_view.dart';
 import 'package:elize/app/modules/collecting/views/collecting_view.dart';
 import 'package:elize/app/modules/comunications/views/comunications_view.dart';
 import 'package:elize/app/modules/home/views/home_view.dart';
+import 'package:elize/app/modules/justification/views/justification_view.dart';
 import 'package:elize/app/modules/qualification/views/qualification_view.dart';
 import 'package:elize/app/modules/room-class/views/room_class_view.dart';
 import 'package:elize/app/modules/task/views/task_view.dart';
@@ -14,18 +15,19 @@ final Map<String, Widget> myModules = {
   "local_post_office": const ComunicationsView(),
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
-  "note_alt": const TaskView()
+  "note_alt": const TaskView(),
+  "gavel": const JustificationView()
 };
 
-final Map<String, String> modulesString = {
-  "home": "Inicio",
-  "school": "Aula",
-  "emoji_events": "Calificaciones",
-  "local_post_office": "Comunicaciones",
-  "account_balance_wallet": "Colecturía",
-  "calendar_today": "Calendario",
-  "note_alt": "Tareas"
-};
+// final Map<String, String> modulesString = {
+//   "home": "Inicio",
+//   "school": "Aula",
+//   "emoji_events": "Calificaciones",
+//   "local_post_office": "Comunicaciones",
+//   "account_balance_wallet": "Colecturía",
+//   "calendar_today": "Calendario",
+//   "note_alt": "Tareas"
+// };
 
 final Map<String, IconData> myIconsModules = {
   "home": Icons.home_outlined,
@@ -34,5 +36,6 @@ final Map<String, IconData> myIconsModules = {
   "local_post_office": Icons.local_post_office_outlined,
   "account_balance_wallet": Icons.account_balance_wallet_outlined,
   "calendar_today": Icons.calendar_today_outlined,
-  "note_alt": Icons.note_alt_outlined
+  "note_alt": Icons.note_alt_outlined,
+  "gavel": Icons.gavel_outlined
 };

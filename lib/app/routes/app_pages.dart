@@ -1,8 +1,7 @@
-import 'package:get/get.dart';
-
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
+import 'package:elize/app/data/models/justification_response_model.dart';
 import 'package:elize/app/data/models/made_payments_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/resource_response_model.dart';
@@ -78,6 +77,7 @@ import 'package:elize/app/modules/task/bindings/task_binding.dart';
 import 'package:elize/app/modules/task/views/task_view.dart';
 import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
 import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
+import 'package:get/get.dart';
 
 part 'app_routes.dart';
 
@@ -268,12 +268,13 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.justificationDetail,
+      arguments: Justification,
       page: () => JustificationDetailView(),
       binding: JustificationDetailBinding(),
     ),
     GetPage(
-      name: _Paths.JUSTIFICATION_REGISTER,
-      page: () => JustificationRegisterView(),
+      name: _Paths.justificationRegister,
+      page: () => const JustificationRegisterView(),
       binding: JustificationRegisterBinding(),
     ),
   ];

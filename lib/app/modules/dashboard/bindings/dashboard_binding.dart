@@ -32,21 +32,20 @@ class DashboardBinding extends Bindings {
       () => RoomClassController(cp: Get.put(ClassRoomProvider())),
     );
 
-    Get.lazyPut<QualificationController>(() => QualificationController(
-        pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
+    Get.lazyPut<QualificationController>(
+        () => QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
     Get.lazyPut<ComunicationsController>(
       () => ComunicationsController(cp: Get.find()),
     );
 
-    Get.lazyPut<CalendarController>(
-        () => CalendarController(cp: Get.put(CalendarProvider())));
+    Get.lazyPut<CalendarController>(() => CalendarController(cp: Get.put(CalendarProvider())));
 
     // Get.lazyPut<CollectingController>(() => CollectingController(
     //       cp: Get.put(CollectingProvider()),
     //       ewp: Get.put(ExpiredWalletProvider()),
     //       mpp: Get.put(MadePaymentsProvider()),
-    //       ));
+    //     ));
 
     Get.lazyPut<TaskController>(
       () => TaskController(

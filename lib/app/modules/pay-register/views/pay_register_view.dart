@@ -1,8 +1,10 @@
 import 'package:elize/app/data/models/bank_response_model.dart';
 import 'package:elize/app/data/models/payment_type_response_model.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/box_select_files_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -39,13 +41,14 @@ class PayRegisterView extends GetView<PayRegisterController> {
                         "Tipo de pago",
                         style: stileTextBasic,
                       ),
-                      drowpDown(controller.valueTypePay, controller.typePay, PaymentType),
+                      MyDropDownFilledWidget(
+                          selected: controller.valueTypePay, list: controller.typePay, type: PaymentType),
                       SizedBox(height: Get.height < 750 ? 12 : 15),
                       Text(
                         "Entidad bancaria",
                         style: stileTextBasic,
                       ),
-                      drowpDown(controller.valueBanc, controller.banksEntity, Bank),
+                      MyDropDownFilledWidget(selected: controller.valueBanc, list: controller.banksEntity, type: Bank),
                       SizedBox(height: Get.height < 750 ? 12 : 15),
                       Text(
                         "Código del comprobante",
@@ -63,7 +66,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
                         "Comprobante adjunto",
                         style: stileTextBasic,
                       ),
-                      boxFile(),
+                      BoxSelectFileWidget(onTap: controller.pickFiles, title: "Añadir comprobante"),
                       Obx(() => controller.nameFile.value.isNotEmpty
                           ? Row(
                               children: [
@@ -140,41 +143,6 @@ class PayRegisterView extends GetView<PayRegisterController> {
     );
   }
 
-  GestureDetector boxFile() {
-    return GestureDetector(
-      onTap: controller.pickFiles,
-      child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-          margin: const EdgeInsets.symmetric(vertical: 10),
-          height: 40,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Get.theme.colorScheme.onSurface,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                "Añadir comprobante",
-                style: TextStyle(
-                    fontSize: Get.height < 750 ? 14 : 16,
-                    fontWeight: FontWeight.w700,
-                    color: Get.theme.colorScheme.surface,
-                    height: 1),
-              ),
-              const SizedBox(width: 10),
-              Icon(
-                Icons.camera_alt,
-                color: Get.theme.colorScheme.surface,
-                size: 20,
-              )
-            ],
-          )),
-    );
-  }
-
   Widget textField(TextEditingController controller, String label) {
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -199,43 +167,43 @@ class PayRegisterView extends GetView<PayRegisterController> {
         ));
   }
 
-  Widget drowpDown(RxString selected, List list, Type type) {
-    return Obx(
-      () => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        margin: const EdgeInsets.symmetric(vertical: 5),
-        height: 40,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.onBackground,
-        ),
-        child: list.isNotEmpty
-            ? DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  isExpanded: true,
-                  value: selected.value,
-                  onChanged: (value) {
-                    selected.value = value as String;
-                  },
-                  items: list.map((e) {
-                    return DropdownMenuItem(
-                      value: list.indexOf(e).toString(),
-                      child: Text(
-                        type == Bank ? e.nombre : e.tipo,
-                        style: TextStyle(color: Get.theme.colorScheme.onSurface, fontWeight: FontWeight.w600),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              )
-            : const Center(
-                child: CircularProgressIndicator.adaptive(
-                strokeWidth: 2,
-              )),
-      ),
-    );
-  }
+  // Widget drowpDown(RxString selected, List list, Type type) {
+  //   return Obx(
+  //     () => Container(
+  //       padding: const EdgeInsets.symmetric(horizontal: 15),
+  //       margin: const EdgeInsets.symmetric(vertical: 5),
+  //       height: 40,
+  //       width: double.infinity,
+  //       decoration: BoxDecoration(
+  //         borderRadius: BorderRadius.circular(10),
+  //         color: Get.theme.colorScheme.onBackground,
+  //       ),
+  //       child: list.isNotEmpty
+  //           ? DropdownButtonHideUnderline(
+  //               child: DropdownButton(
+  //                 isExpanded: true,
+  //                 value: selected.value,
+  //                 onChanged: (value) {
+  //                   selected.value = value as String;
+  //                 },
+  //                 items: list.map((e) {
+  //                   return DropdownMenuItem(
+  //                     value: list.indexOf(e).toString(),
+  //                     child: Text(
+  //                       type == Bank ? e.nombre : e.tipo,
+  //                       style: TextStyle(color: Get.theme.colorScheme.onSurface, fontWeight: FontWeight.w600),
+  //                     ),
+  //                   );
+  //                 }).toList(),
+  //               ),
+  //             )
+  //           : const Center(
+  //               child: CircularProgressIndicator.adaptive(
+  //               strokeWidth: 2,
+  //             )),
+  //     ),
+  //   );
+  // }
 
   Container myFloatinButton() {
     return Container(

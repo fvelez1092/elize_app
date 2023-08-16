@@ -4,11 +4,9 @@
 
 import 'dart:convert';
 
-ModulesResponse modulosResponseFromJson(String str) =>
-    ModulesResponse.fromJson(json.decode(str));
+ModulesResponse modulosResponseFromJson(String str) => ModulesResponse.fromJson(json.decode(str));
 
-String modulosResponseToJson(ModulesResponse data) =>
-    json.encode(data.toJson());
+String modulosResponseToJson(ModulesResponse data) => json.encode(data.toJson());
 
 class ModulesResponse {
   ModulesResponse({
@@ -51,8 +49,7 @@ class ModulesResponse {
   String rutaFotoPerfil;
   String token;
 
-  factory ModulesResponse.fromJson(Map<String, dynamic> json) =>
-      ModulesResponse(
+  factory ModulesResponse.fromJson(Map<String, dynamic> json) => ModulesResponse(
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
@@ -64,16 +61,13 @@ class ModulesResponse {
         terminosCondiciones: json["terminos_condiciones"] ?? '',
         representados: json["representados"] == null
             ? []
-            : List<Representado>.from(
-                json["representados"].map((x) => Representado.fromJson(x))),
+            : List<Representado>.from(json["representados"].map((x) => Representado.fromJson(x))),
         tipoAcceso: json["tipo_acceso"],
         institucion: json["institucion"] ?? '',
         puedemodificar: json["puedemodificar"] ?? false,
         recuperacion: json["recuperacion"] ?? false,
         version: json["version"] ?? '',
-        modulos: json["modulos"] == null
-            ? []
-            : List<Module>.from(json["modulos"].map((x) => Module.fromJson(x))),
+        modulos: json["modulos"] == null ? [] : List<Module>.from(json["modulos"].map((x) => Module.fromJson(x))),
         rutaFotoPerfil: json["ruta_foto_perfil"] ?? '',
         token: json["token"] ?? '',
       );
@@ -88,8 +82,7 @@ class ModulesResponse {
         "foto_perfil": fotoPerfil,
         "idpersona_estudiante": idpersonaEstudiante,
         "terminos_condiciones": terminosCondiciones,
-        "representados":
-            List<dynamic>.from(representados.map((x) => x.toJson())),
+        "representados": List<dynamic>.from(representados.map((x) => x.toJson())),
         "tipo_acceso": tipoAcceso,
         "institucion": institucion,
         "puedemodificar": puedemodificar,
@@ -111,6 +104,7 @@ class Module {
     required this.menu,
     required this.descripcion,
     required this.modulosDetalle,
+    this.menuMovil = true,
   });
 
   int id;
@@ -121,6 +115,7 @@ class Module {
   bool menu;
   String descripcion;
   List<ModulosDetalle>? modulosDetalle;
+  bool menuMovil;
 
   factory Module.fromJson(Map<String, dynamic> json) => Module(
         id: json["id"],
@@ -131,9 +126,9 @@ class Module {
         menu: json["menu"],
         descripcion: json["descripcion"],
         modulosDetalle: json["modulos_detalle"] != null
-            ? List<ModulosDetalle>.from(
-                json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x)))
+            ? List<ModulosDetalle>.from(json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x)))
             : null,
+        menuMovil: json["menu_movil"] ??true,
       );
 
   Map<String, dynamic> toJson() => {
@@ -144,9 +139,8 @@ class Module {
         "url": url,
         "menu": menu,
         "descripcion": descripcion,
-        "modulos_detalle": modulosDetalle != null
-            ? List<dynamic>.from(modulosDetalle!.map((x) => x.toJson()))
-            : null,
+        "modulos_detalle": modulosDetalle != null ? List<dynamic>.from(modulosDetalle!.map((x) => x.toJson())) : null,
+        "menu_movil": menuMovil,
       };
 }
 
@@ -170,8 +164,7 @@ class ModulosDetalle {
         moduloDetalle: json["modulo_detalle"],
         url: json["url"],
         agregado: json["agregado"],
-        actividades: List<Actividade>.from(
-            json["actividades"].map((x) => Actividade.fromJson(x))),
+        actividades: List<Actividade>.from(json["actividades"].map((x) => Actividade.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -200,8 +193,7 @@ class Actividade {
         id: json["id"],
         actividad: json["actividad"],
         orden: json["orden"],
-        privilegios: List<Privilegio>.from(
-            json["privilegios"].map((x) => Privilegio.fromJson(x))),
+        privilegios: List<Privilegio>.from(json["privilegios"].map((x) => Privilegio.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -298,18 +290,10 @@ class Representado {
         subNivelEstudio: json["sub_nivel_estudio"],
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
-        logoPeriodo: json["logo_periodo"] == null
-            ? null
-            : Logo.fromJson(json["logo_periodo"]),
-        logoPeriodoCorto: json["logo_periodo_corto"] == null
-            ? null
-            : Logo.fromJson(json["logo_periodo_corto"]),
-        logoReporte: json["logo_reporte"] == null
-            ? null
-            : Logo.fromJson(json["logo_reporte"]),
-        logoMineduc: json["logo_mineduc"] == null
-            ? null
-            : Logo.fromJson(json["logo_mineduc"]),
+        logoPeriodo: json["logo_periodo"] == null ? null : Logo.fromJson(json["logo_periodo"]),
+        logoPeriodoCorto: json["logo_periodo_corto"] == null ? null : Logo.fromJson(json["logo_periodo_corto"]),
+        logoReporte: json["logo_reporte"] == null ? null : Logo.fromJson(json["logo_reporte"]),
+        logoMineduc: json["logo_mineduc"] == null ? null : Logo.fromJson(json["logo_mineduc"]),
         rutaFoto: json["ruta_foto"],
       );
 

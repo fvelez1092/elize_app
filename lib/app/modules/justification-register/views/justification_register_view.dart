@@ -1,0 +1,302 @@
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/box_select_files_widget.dart';
+import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/my_button_widget.dart';
+import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../controllers/justification_register_controller.dart';
+
+class JustificationRegisterView extends GetView<JustificationRegisterController> {
+  const JustificationRegisterView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final moreDyas = false.obs;
+    final stileTextBasic = TextStyle(
+        fontSize: Get.height < 750 ? 13 : 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
+    final textcontroller = TextEditingController();
+    // final FocusNode focusNode = FocusNode();
+    return SafeArea(
+      child: WillPopScope(
+        onWillPop: () async => !controller.isLoading.value,
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyAppBarWidget(
+                text: "Registro pago",
+                onPressedBack: () {
+                  if (controller.isLoading.value) return;
+                  Get.back();
+                },
+              ),
+              // const SizedBox(height: 15),
+              Expanded(
+                child: BodyWidget(
+                  children: [
+                    ContainerSectionWidget(children: [
+                      Text(
+                        "Tipo de justificación",
+                        style: stileTextBasic,
+                      ),
+                      SizedBox(height: Get.height < 750 ? 3 : 5),
+                      MyDropDownFilledWidget(
+                        list: controller.listTipoJustificativa,
+                        selected: controller.tipoJustificacionSelected,
+                        type: Map,
+                      ),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      Obx(() => controller.tipoJustificacionSelected.value == "1"
+                          ? MyButtonWidget(
+                              onPressed: () => showRoomClass(context),
+                              text: "seleccionar clases",
+                            )
+                          : const SizedBox.shrink()),
+                      Obx(() =>
+                          controller.tipoJustificacionSelected.value == "1" ? printClases() : const SizedBox.shrink()),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      Text("Descripción", style: stileTextBasic),
+                      SizedBox(height: Get.height < 750 ? 3 : 5),
+                      TextFormField(
+                        controller: textcontroller,
+                        // focusNode: focusNode,
+                        maxLines: 5,
+
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: const EdgeInsets.all(12),
+                          filled: true,
+                          hintText: "Agrega la descripción de la justificación",
+                          fillColor: Get.theme.colorScheme.onBackground,
+                        ),
+                      ),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
+
+                      Row(
+                        children: [
+                          Text(
+                            "Más días",
+                            style: stileTextBasic,
+                          ),
+                          Obx(() => Checkbox(
+                                value: moreDyas.value,
+                                onChanged: (value) => moreDyas.value = value!,
+                              )),
+                        ],
+                      ),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      Obx(() => Text(!moreDyas.value ? "Fecha" : "fecha de inicio", style: stileTextBasic)),
+                      SizedBox(height: Get.height < 750 ? 3 : 5),
+                      TextFormField(
+                        // focusNode: focusNode,
+                        maxLines: 1,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: const EdgeInsets.all(12),
+                          filled: true,
+                          hintText: "Agrega la fecha de inicio",
+                          fillColor: Get.theme.colorScheme.onBackground,
+                        ),
+                      ),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
+
+                      Obx(() => moreDyas.value ? Text("fecha de fin", style: stileTextBasic) : const SizedBox.shrink()),
+
+                      Obx(() => moreDyas.value ? SizedBox(height: Get.height < 750 ? 3 : 5) : const SizedBox.shrink()),
+                      Obx(
+                        () => moreDyas.value
+                            ? TextFormField(
+                                // focusNode: focusNode,
+                                maxLines: 1,
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  contentPadding: const EdgeInsets.all(12),
+                                  filled: true,
+                                  hintText: "Agrega la fecha de fin",
+                                  fillColor: Get.theme.colorScheme.onBackground,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      Text(
+                        "Evidencias",
+                        style: stileTextBasic,
+                      ),
+
+                      BoxSelectFileWidget(onTap: controller.pickFiles, title: "Añadir respaldo"),
+                      // boxFile(),
+                      Obx(
+                        () => printFiles(),
+                      )
+                    ]),
+                  ],
+                ),
+              ),
+              myFloatinButton(),
+              // myFloatinButton(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  showRoomClass(context) {
+    return Get.dialog(
+      AlertDialog(
+        title: const Text("Selecciona las clases"),
+        content: SizedBox(
+          width: Get.width * 0.8,
+          height: Get.height * 0.4,
+          child: ListView.builder(
+            itemCount: controller.listRoomclass.length,
+            itemBuilder: (context, index) => ListTile(
+              title: Text(controller.listRoomclass[index]["name"]),
+              trailing: Obx(
+                () => Checkbox(
+                    value: controller.classSelected.contains(controller.listRoomclass[index]),
+                    onChanged: (value) {
+                      if (value!) {
+                        controller.classSelected.add(controller.listRoomclass[index]);
+                      } else {
+                        controller.classSelected.remove(controller.listRoomclass[index]);
+                      }
+                    }),
+              ),
+            ),
+          ),
+        ),
+        actions: [
+          // TextButton(
+          //   onPressed: () => Get.back(),
+          //   child: const Text("Cancelar"),
+          // ),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text("Aceptar"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Column printClases() => Column(
+        children: controller.classSelected.isNotEmpty
+            ? controller.classSelected
+                .map((element) => Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                            margin: const EdgeInsets.symmetric(vertical: 7),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onBackground),
+                            child: Text(element["name"]),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        CircleAvatar(
+                          backgroundColor: Colors.red,
+                          child: IconButton(
+                              onPressed: () => {},
+                              icon: Icon(
+                                Icons.delete,
+                                color: Get.theme.colorScheme.surface,
+                              )),
+                        )
+                      ],
+                    ))
+                .toList()
+            : [],
+      );
+  Column printFiles() => Column(
+        children: controller.files.isNotEmpty
+            ? controller.files
+                .map((element) => Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                            margin: const EdgeInsets.symmetric(vertical: 7),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onBackground),
+                            child: Text(element.path.split("/").last),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        CircleAvatar(
+                          backgroundColor: Colors.red,
+                          child: IconButton(
+                              onPressed: () => controller.removeFile(element),
+                              icon: Icon(
+                                Icons.delete,
+                                color: Get.theme.colorScheme.surface,
+                              )),
+                        )
+                      ],
+                    ))
+                .toList()
+            : [],
+      );
+
+  Container myFloatinButton() {
+    return Container(
+      // padding: const EdgeInsets.symmetric(horizontal: 15),
+      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      height: 50,
+      child: ElevatedButton(
+        style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.all(
+            Get.theme.colorScheme.primary,
+          ),
+          shape: MaterialStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+        onPressed: () {
+          // quita el focus de los textfield
+          Get.focusScope!.unfocus();
+          controller.registerJustification();
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Text(
+            //     "${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))} USD",
+            //     style: TextStyle(
+            //         fontSize: 20,
+            //         fontWeight: FontWeight.w900,
+            //         color: Get.theme.colorScheme.surface)),
+            Text(
+              "Enviar",
+              style: TextStyle(
+                  color: Get.theme.colorScheme.surface,
+                  fontSize: Get.height < 750 ? 16 : 18,
+                  fontWeight: FontWeight.bold),
+            ),
+            Icon(
+              Icons.arrow_forward_rounded,
+              color: Get.theme.colorScheme.surface,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

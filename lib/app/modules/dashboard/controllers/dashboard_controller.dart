@@ -18,17 +18,17 @@ class DashboardController extends GetxController {
   final periodSelected = "0".obs;
   // late List<Representado> representativesActives;
   Representado? representativeSelected;
-  Module? collecting;
+  // Module? collecting;
 // profile
 
   @override
   void onInit() async {
     modules = Get.arguments;
     if (!GlobalMemory.to.isPersonal) {
-      collecting = modules.modulos.firstWhereOrNull((element) => element.id == 27);
-      if (collecting != null) {
-        modules.modulos.removeWhere((element) => element.id == 27);
-      }
+      // collecting = modules.modulos.firstWhereOrNull((element) => element.id == 27);
+      // if (collecting != null) {
+      //   modules.modulos.removeWhere((element) => element.id == 27);
+      // }
       // representativesActives = modules.representados;
       representativeSelected = modules.representados.firstWhere(
         (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
@@ -131,9 +131,10 @@ class DashboardController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
             ? GlobalMemory.to.periodSelected.idperiodo
-            :GlobalMemory.to.representatives![index].idperiodo,
+            : GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
+        idpersonaEstudiante:
+            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
         idRol: GlobalMemory.to.idRolSelected,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
@@ -171,10 +172,11 @@ class DashboardController extends GetxController {
       }
     }
   }
-  
-  void onTapCahngePeriod(int index){
+
+  void onTapCahngePeriod(int index) {
     periodSelected.value = periodos[index];
   }
+
   void logOut() {
     GlobalMemory.to.box.erase();
     Get.offAllNamed(Routes.login);

@@ -2,7 +2,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/justification/widgets/card_justification_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,41 +15,47 @@ class JustificationView extends GetView<JustificationController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: Column(
-          children: [
-            const MyAppBarWidget(
-              text: "Planificaciones",
-            ),
-            Expanded(
-              child: Padding(
-                padding: GlobalMemory.to.padding,
-                child: RefreshIndicator(
-                  onRefresh: controller.fetchJustifications,
-                  child: Obx(
-                    () => myList(),
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            children: [
+              MyAppBarWidget(
+                text: "Mis justificaciones",
+                onPressedBack: Get.back,
+              ),
+              Expanded(
+                child: Padding(
+                  padding: GlobalMemory.to.padding,
+                  child: RefreshIndicator(
+                    onRefresh: controller.fetchJustifications,
+                    child: Obx(
+                      () => myList(),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
+            ],
+          ),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () {
+              Get.toNamed(Routes.justificationRegister);
+            },
+            child: const Icon(Icons.add),
+          )),
     );
   }
 
   Column myList() {
     return Column(
       children: [
-        SearchWidget(
-          controller: controller.searchController2,
-          onSearchChanged: controller.onSearchChanged2,
-          clearSearch: controller.clearSearch2,
-          isSearching: controller.isLoading,
-        ),
-        SizedBox(
-          height: Get.height < 750 ? 7 : 10,
-        ),
+        // SearchWidget(
+        //   controller: controller.searchController2,
+        //   onSearchChanged: controller.onSearchChanged2,
+        //   clearSearch: controller.clearSearch2,
+        //   isSearching: controller.isLoading,
+        // ),
+        // SizedBox(
+        //   height: Get.height < 750 ? 7 : 10,
+        // ),
         Expanded(
           child: controller.justifications.isEmpty
               ? const SingleChildScrollView(
@@ -65,15 +70,13 @@ class JustificationView extends GetView<JustificationController> {
                 )
               : ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: controller.isLoading.value && controller.justifications.isNotEmpty
-                      ? controller.justifications.length + 1
-                      : controller.justifications.length,
+                  itemCount: controller.justifications.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
-                      child: CardJustificationWidget(),
+                      child: CardJustificationWidget(justification: controller.justifications[index]),
                       onTap: () {
                         if (controller.isLoading.value) return;
-                        Get.toNamed(Routes.justificationDetail);
+                        Get.toNamed(Routes.justificationDetail, arguments: controller.justifications[index]);
                       },
                     );
                   },

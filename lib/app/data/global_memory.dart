@@ -12,7 +12,7 @@ class GlobalMemory {
 
   late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
-  bool isLogout = false;
+  bool isLogout = false;  // esta variable es para saber si se hizo logout o no (para que no se haga doble, tripe, etc, logout). Es para saber que ya me estoy deslogeando (bandera)
 
   String? userIdDevice;
 

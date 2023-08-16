@@ -37,5 +37,7 @@ const Map<int, String> mapMonths = {
   12: 'diciembre',
 };
 
+const int justyClase = 2;
+
 DashboardController get dashboardController => Get.find();
 
