@@ -43,7 +43,7 @@ class DashboardView extends StatelessWidget {
       bottomNavigationBar: Obx(
         () => BottomNavigationBar(
           items: controller.modules.modulos
-          .where((element) => element.menuMovil)
+              .where((element) => element.menuMovil)
               .map(
                 (e) => BottomNavigationBarItem(
                   icon: Icon(

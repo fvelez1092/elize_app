@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/justification/widgets/card_justification_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -35,11 +36,28 @@ class JustificationView extends GetView<JustificationController> {
               ),
             ],
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () {
+          floatingActionButton: InkWell(
+            onTap: () {
               Get.toNamed(Routes.justificationRegister);
             },
-            child: const Icon(Icons.add),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(borderRadius),
+                color: Get.theme.colorScheme.primary,
+
+                // boxShadow: [
+                //   BoxShadow(
+                //     color: Colors.black.withOpacity(0.2),
+                //     spreadRadius: 1,
+                //     blurRadius: 5,
+                //     offset: const Offset(0, 3), // changes position of shadow
+                //   ),
+                // ],
+              ),
+              height: 50,
+              width: 50,
+              child: const Icon(Icons.add),
+            ),
           )),
     );
   }

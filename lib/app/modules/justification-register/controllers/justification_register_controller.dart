@@ -1,10 +1,25 @@
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/providers/justification_provider.dart';
+import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class JustificationRegisterController extends GetxController {
+  JustificationProvider jp;
+
+  JustificationRegisterController({required this.jp});
+
+  late final TextEditingController descriptionController;
+
   final isLoading = false.obs;
 
   final listTipoJustificativa = [
@@ -21,8 +36,17 @@ class JustificationRegisterController extends GetxController {
 
   final files = <File>[].obs;
 
+  final moreDyas = false.obs;
+
+  final dateTextInitial = "".obs;
+  final dateTextfinal = "".obs;
+
+  DateTime? dateInitial;
+  DateTime? dateEnd;
+
   @override
   void onInit() {
+    descriptionController = TextEditingController();
     listRoomclass =
         Get.find<RoomClassController>().list.map((element) => {"name": element.asignatura, "id": element.id}).toList();
     super.onInit();
@@ -50,8 +74,63 @@ class JustificationRegisterController extends GetxController {
     files.remove(file);
   }
 
-  Future<void> registerJustification() {
+  Future<void> registerJustification() async {
+    if (descriptionController.text.isEmpty) {
+      showSnackBar("Ingrese una descripción", type: TypeSnackBar.error);
+      return;
+    }
+    if (dateTextInitial.value.isEmpty || dateInitial == null) {
+      showSnackBar("Ingrese una fecha", type: TypeSnackBar.error);
+      return;
+    }
+    if (moreDyas.value && (dateTextfinal.value.isEmpty || dateEnd == null)) {
+      showSnackBar("Ingrese la fecha final", type: TypeSnackBar.error);
+      return;
+    }
+
+    await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Cargando...',
+      maskType: EasyLoadingMaskType.black,
+    );
+    if (isLoading.value) return;
     isLoading.value = true;
-    return Future.delayed(const Duration(seconds: 2)).then((value) => isLoading.value = false);
+    try {
+      var qController = Get.find<QualificationController>();
+      var response = await jp.registerJustification(
+          idcursoparalelo: dashboardController.representativeSelected!.idcursoparalelo,
+          idparcial: int.parse(qController.idPartialSelected.value),
+          idmatricula: dashboardController.representativeSelected!.idmatricula,
+          idpersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          idtipojustificacion: int.parse(tipoJustificacionSelected.value),
+          clases: classSelected,
+          fecha: [
+            DateFormat('yyyy-MM-dd').format(dateInitial!),
+            if (moreDyas.value) DateFormat('yyyy-MM-dd').format(dateEnd!)
+          ],
+          archivos: files,
+          descripcion: descriptionController.text,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idusuario: GlobalMemory.to.institution.idusuario,
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idPersonaEstudiante: dashboardController.modules.idpersonaEstudiante,
+          token: dashboardController.modules.token);
+
+      if (response.ok) {
+        // var jController = Get.find<JustificationController>();
+        // jController.justifications.add(response.datos);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isLoading.value = false;
+      await EasyLoading.dismiss();
+    }
   }
 }

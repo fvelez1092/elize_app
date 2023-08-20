@@ -4,6 +4,7 @@ import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/modules/widgets/pick_date_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,10 +15,8 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
 
   @override
   Widget build(BuildContext context) {
-    final moreDyas = false.obs;
     final stileTextBasic = TextStyle(
         fontSize: Get.height < 750 ? 13 : 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
-    final textcontroller = TextEditingController();
     // final FocusNode focusNode = FocusNode();
     return SafeArea(
       child: WillPopScope(
@@ -56,13 +55,14 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                               text: "seleccionar clases",
                             )
                           : const SizedBox.shrink()),
+                      SizedBox(height: Get.height < 750 ? 7 : 10),
                       Obx(() =>
                           controller.tipoJustificacionSelected.value == "1" ? printClases() : const SizedBox.shrink()),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
                       Text("Descripción", style: stileTextBasic),
                       SizedBox(height: Get.height < 750 ? 3 : 5),
                       TextFormField(
-                        controller: textcontroller,
+                        controller: controller.descriptionController,
                         // focusNode: focusNode,
                         maxLines: 5,
 
@@ -82,52 +82,50 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                       Row(
                         children: [
                           Text(
-                            "Más días",
+                            "Rango de fechas",
                             style: stileTextBasic,
                           ),
                           Obx(() => Checkbox(
-                                value: moreDyas.value,
-                                onChanged: (value) => moreDyas.value = value!,
+                                value: controller.moreDyas.value,
+                                onChanged: (value) {
+                                  controller.dateTextfinal.value = "";
+                                  controller.dateEnd = null;
+                                  controller.moreDyas.value = value!;
+                                },
                               )),
                         ],
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Obx(() => Text(!moreDyas.value ? "Fecha" : "fecha de inicio", style: stileTextBasic)),
+                      Obx(() => Text(!controller.moreDyas.value ? "Fecha" : "fecha de inicio", style: stileTextBasic)),
                       SizedBox(height: Get.height < 750 ? 3 : 5),
-                      TextFormField(
-                        // focusNode: focusNode,
-                        maxLines: 1,
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide.none,
-                          ),
-                          contentPadding: const EdgeInsets.all(12),
-                          filled: true,
-                          hintText: "Agrega la fecha de inicio",
-                          fillColor: Get.theme.colorScheme.onBackground,
-                        ),
+                      Obx(
+                        () => controller.dateTextfinal.value != "dffd"
+                            ? PickDateWidget(
+                                dateText: controller.dateTextInitial,
+                                changeDate: (DateTime? value) {
+                                  controller.dateInitial = value ?? controller.dateInitial;
+                                },
+                                maxDate: controller.dateEnd,
+                              )
+                            : const SizedBox.shrink(),
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
 
-                      Obx(() => moreDyas.value ? Text("fecha de fin", style: stileTextBasic) : const SizedBox.shrink()),
+                      Obx(() => controller.moreDyas.value
+                          ? Text("fecha de fin", style: stileTextBasic)
+                          : const SizedBox.shrink()),
 
-                      Obx(() => moreDyas.value ? SizedBox(height: Get.height < 750 ? 3 : 5) : const SizedBox.shrink()),
+                      Obx(() => controller.moreDyas.value
+                          ? SizedBox(height: Get.height < 750 ? 3 : 5)
+                          : const SizedBox.shrink()),
                       Obx(
-                        () => moreDyas.value
-                            ? TextFormField(
-                                // focusNode: focusNode,
-                                maxLines: 1,
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                    borderSide: BorderSide.none,
-                                  ),
-                                  contentPadding: const EdgeInsets.all(12),
-                                  filled: true,
-                                  hintText: "Agrega la fecha de fin",
-                                  fillColor: Get.theme.colorScheme.onBackground,
-                                ),
+                        () => controller.moreDyas.value && controller.dateTextInitial.value != "dffd"
+                            ? PickDateWidget(
+                                dateText: controller.dateTextfinal,
+                                changeDate: (DateTime? value) {
+                                  controller.dateEnd = value ?? controller.dateEnd;
+                                },
+                                minDate: controller.dateInitial,
                               )
                             : const SizedBox.shrink(),
                       ),
@@ -212,7 +210,9 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                         CircleAvatar(
                           backgroundColor: Colors.red,
                           child: IconButton(
-                              onPressed: () => {},
+                              onPressed: () => {
+                                    controller.classSelected.remove(element),
+                                  },
                               icon: Icon(
                                 Icons.delete,
                                 color: Get.theme.colorScheme.surface,

@@ -5,6 +5,7 @@ import 'package:elize/app/modules/widgets/box_select_files_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/modules/widgets/pick_date_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -60,7 +61,9 @@ class PayRegisterView extends GetView<PayRegisterController> {
                         "Fecha de pago",
                         style: stileTextBasic,
                       ),
-                      pickerDate(context),
+                      PickDateWidget(dateText: controller.dateText, changeDate: (DateTime? value) {
+                        controller.datePay = value ?? controller.datePay;
+                      }),
                       SizedBox(height: Get.height < 750 ? 12 : 15),
                       Text(
                         "Comprobante adjunto",
@@ -104,44 +107,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
     );
   }
 
-  GestureDetector pickerDate(BuildContext context) {
-    return GestureDetector(
-      onTap: () async {
-        // quitar focus y teclado
-        Get.focusScope!.unfocus();
-        showDatePicker(
-          // ponerlo en español
-          // locale: const Locale('es', 'ES'),
 
-          context: context,
-          initialDate: DateTime.now(),
-          firstDate: DateTime(2018),
-          lastDate: DateTime(2030),
-        ).then((value) {
-          controller.dateText.value = value?.toString().split(" ")[0] ?? controller.dateText.value;
-          controller.datePay = value ?? controller.datePay;
-        });
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        margin: const EdgeInsets.symmetric(vertical: 5),
-        height: 45,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.onBackground,
-        ),
-        alignment: Alignment.centerLeft,
-        child: Obx(
-          () => Text(controller.dateText.value,
-              style: TextStyle(
-                  fontSize: Get.height < 750 ? 16 : 18,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.primaryContainer)),
-        ),
-      ),
-    );
-  }
 
   Widget textField(TextEditingController controller, String label) {
     return Container(

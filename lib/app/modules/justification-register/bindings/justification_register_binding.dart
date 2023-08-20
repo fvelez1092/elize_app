@@ -6,7 +6,7 @@ class JustificationRegisterBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<JustificationRegisterController>(
-      () => JustificationRegisterController(),
+      () => JustificationRegisterController(jp: Get.find()),
     );
   }
 }

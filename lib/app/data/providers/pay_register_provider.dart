@@ -36,28 +36,6 @@ class PayRegisterProvider extends GetConnect {
     required String token,
     required int idPersonaEstudiante
   }) async {
-    // final data = jsonEncode({
-    //   "idCliente": idCliente,
-    //   "total": pago,
-    //   "productos": productos,
-    //   "descuento": descuento,
-    //   "tipoPago": [tipoPago],
-    //   "fecha_movimiento": fechaMovimiento,
-    //   "pago": [
-    //     {
-    //       "valor": pago,
-    //       "fecha": fechaMovimiento,
-    //     }
-    //   ],
-    //   "observacion": "",
-    //   "estado": true,
-    //   "accion": "registrar",
-    //   "activar_facturacion": false,
-    //   "nombres_factura": nombresFactura,
-    //   "celular_factura": celularFactura,
-    //   "correo_factura": correoFactura,
-    //   "direccion_factura": direccioFactura,
-    // });
     MultipartFile fileMP = MultipartFile(
       file,
       filename: file.path.split('/').last,

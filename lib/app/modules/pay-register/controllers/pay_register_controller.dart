@@ -23,7 +23,7 @@ class PayRegisterController extends GetxController {
   final banksEntity = <Bank>[].obs;
 
   TextEditingController codeComprobante = TextEditingController();
-  late final DateTime? datePay;
+  DateTime? datePay;
   final dateText = "".obs;
 
   File? file;
@@ -54,7 +54,7 @@ class PayRegisterController extends GetxController {
       showSnackBar("Ingrese el código del comprobante", type: TypeSnackBar.error);
       return;
     }
-    if (dateText.value.isEmpty) {
+    if (dateText.value.isEmpty || datePay == null) {
       showSnackBar("Ingrese la fecha del comprobante", type: TypeSnackBar.error);
       return;
     }
@@ -82,7 +82,7 @@ class PayRegisterController extends GetxController {
       "banco": banksEntity[int.parse(valueBanc.value)].nombre,
       "codigo": codeComprobante.text,
       "valor": pdc.total,
-      "fecha": DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+      "fecha": DateFormat("yyyy-MM-dd HH:mm:ss").format(datePay!),
       "name": nameFile.value,
     };
     // print(body);
@@ -93,7 +93,7 @@ class PayRegisterController extends GetxController {
         productos: pdc.mysProductsDetails,
         descuento: pdc.disscount,
         pago: pdc.total,
-        fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(now),
+        fechaMovimiento: DateFormat("yyyy-MM-dd HH:mm:ss").format(datePay!),
         celularFactura: cc.data!.datosFacturacion?.celular,
         correoFactura: cc.data!.datosFacturacion?.correo,
         direccioFactura: cc.data!.datosFacturacion?.direccionVivienda,

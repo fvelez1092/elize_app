@@ -269,7 +269,7 @@ class AppPages {
     GetPage(
       name: _Paths.justificationDetail,
       arguments: Justification,
-      page: () => JustificationDetailView(),
+      page: () => const JustificationDetailView(),
       binding: JustificationDetailBinding(),
     ),
     GetPage(
