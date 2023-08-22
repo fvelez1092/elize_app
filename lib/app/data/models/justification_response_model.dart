@@ -16,7 +16,7 @@ class JustificationResponseModel {
   bool? exit;
   dynamic observacion;
   List<Justification>? datos;
-  bool verNotas;
+  bool? verNotas;
 
   JustificationResponseModel({
     required this.ok,

@@ -39,6 +39,7 @@ class JustificationProvider extends GetConnect {
   Future<JustificationResponseModel> registerJustification({
     required int idcursoparalelo,
     required int idparcial,
+    required int idperiodo,
     required int idmatricula,
     required int idpersonaRepresentante,
     required int idtipojustificacion,
@@ -68,6 +69,7 @@ class JustificationProvider extends GetConnect {
     FormData form = FormData({
       "idcursoparalelo": idcursoparalelo,
       "idparcial": idparcial,
+      "idperiodo": idperiodo,
       "idmatricula": idmatricula,
       "idpersona_representante": idpersonaRepresentante,
       "idtipojustificacion": idtipojustificacion,
@@ -75,7 +77,7 @@ class JustificationProvider extends GetConnect {
       "fecha": jsonEncode(fecha),
       "descripcion": descripcion,
       "idpersona": idpersona,
-      "idusuario": idusuario,
+      // "idusuario": idusuario,
       "idinstitucion": idinstitucion,
     });
     for (var element in multipartImageList) {

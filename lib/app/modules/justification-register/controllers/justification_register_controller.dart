@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/providers/justification_provider.dart';
+import 'package:elize/app/modules/justification/controllers/justification_controller.dart';
 import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -100,9 +101,10 @@ class JustificationRegisterController extends GetxController {
       var response = await jp.registerJustification(
           idcursoparalelo: dashboardController.representativeSelected!.idcursoparalelo,
           idparcial: int.parse(qController.idPartialSelected.value),
+          idperiodo: dashboardController.representativeSelected!.idperiodo,
           idmatricula: dashboardController.representativeSelected!.idmatricula,
           idpersonaRepresentante: GlobalMemory.to.institution.idpersona,
-          idtipojustificacion: int.parse(tipoJustificacionSelected.value),
+          idtipojustificacion: int.parse(listTipoJustificativa[int.parse(tipoJustificacionSelected.value)]["id"]!),
           clases: classSelected,
           fecha: [
             DateFormat('yyyy-MM-dd').format(dateInitial!),
@@ -117,8 +119,9 @@ class JustificationRegisterController extends GetxController {
           token: dashboardController.modules.token);
 
       if (response.ok) {
-        // var jController = Get.find<JustificationController>();
-        // jController.justifications.add(response.datos);
+        var jController = Get.find<JustificationController>();
+        jController.justifications.insert(0, response.datos![0]);
+        Get.back();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
