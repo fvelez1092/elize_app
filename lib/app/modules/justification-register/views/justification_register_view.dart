@@ -2,7 +2,6 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/box_select_files_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:elize/app/modules/widgets/pick_date_widget.dart';
 import 'package:flutter/material.dart';
@@ -49,12 +48,41 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                         type: Map,
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Obx(() => controller.tipoJustificacionSelected.value == "1"
-                          ? MyButtonWidget(
-                              onPressed: () => showRoomClass(context),
-                              text: "seleccionar clases",
-                            )
-                          : const SizedBox.shrink()),
+                      Align(
+                        alignment: Alignment.center,
+                        child: Obx(() => controller.tipoJustificacionSelected.value == "1"
+                            ? ElevatedButton(
+                                onPressed: () => showRoomClass(context),
+                                style: ButtonStyle(
+                                  backgroundColor: MaterialStateProperty.all(
+                                    Get.theme.colorScheme.onBackground,
+                                  ),
+                                  // sin elevacion
+                                  shape: MaterialStateProperty.all(
+                                    RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "seleccionar clases",
+                                      style: TextStyle(
+                                          color: Get.theme.colorScheme.onPrimaryContainer,
+                                          fontSize: Get.height < 750 ? 14 : 16,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    Icon(
+                                      Icons.add,
+                                      color: Get.theme.colorScheme.onPrimaryContainer,
+                                    )
+                                  ],
+                                ),
+                              )
+                            : const SizedBox.shrink()),
+                      ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
                       Obx(() =>
                           controller.tipoJustificacionSelected.value == "1" ? printClases() : const SizedBox.shrink()),
@@ -160,34 +188,44 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
         content: SizedBox(
           width: Get.width * 0.8,
           height: Get.height * 0.4,
-          child: ListView.builder(
-            itemCount: controller.listRoomclass.length,
-            itemBuilder: (context, index) => ListTile(
-              title: Text(controller.listRoomclass[index]["name"]),
-              trailing: Obx(
-                () => Checkbox(
-                    value: controller.classSelected.contains(controller.listRoomclass[index]),
-                    onChanged: (value) {
-                      if (value!) {
-                        controller.classSelected.add(controller.listRoomclass[index]);
-                      } else {
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView.builder(
+                  itemCount: controller.listRoomclass.length,
+                  itemBuilder: (context, index) => ListTile(
+                    onTap: () {
+                      if (controller.classSelected.contains(controller.listRoomclass[index])) {
                         controller.classSelected.remove(controller.listRoomclass[index]);
+                      } else {
+                        controller.classSelected.add(controller.listRoomclass[index]);
                       }
-                    }),
+                    },
+                    title: Text(controller.listRoomclass[index]["name"]),
+                    trailing: Obx(
+                      () => Checkbox(
+                          value: controller.classSelected.contains(controller.listRoomclass[index]),
+                          onChanged: (value) {
+                            if (value!) {
+                              controller.classSelected.add(controller.listRoomclass[index]);
+                            } else {
+                              controller.classSelected.remove(controller.listRoomclass[index]);
+                            }
+                          }),
+                    ),
+                  ),
+                ),
               ),
-            ),
+              Align(
+                alignment: Alignment.bottomRight,
+                child: TextButton(
+                  onPressed: () => Get.back(),
+                  child: const Text("Aceptar"),
+                ),
+              ),
+            ],
           ),
         ),
-        actions: [
-          // TextButton(
-          //   onPressed: () => Get.back(),
-          //   child: const Text("Cancelar"),
-          // ),
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text("Aceptar"),
-          ),
-        ],
       ),
     );
   }

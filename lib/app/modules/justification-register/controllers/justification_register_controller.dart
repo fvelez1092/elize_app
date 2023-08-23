@@ -48,8 +48,10 @@ class JustificationRegisterController extends GetxController {
   @override
   void onInit() {
     descriptionController = TextEditingController();
-    listRoomclass =
-        Get.find<RoomClassController>().list.map((element) => {"name": element.asignatura, "id": element.id}).toList();
+    listRoomclass = Get.find<RoomClassController>()
+        .list
+        .map((element) => {"name": element.asignatura, "id": element.id.toString()})
+        .toList();
     super.onInit();
   }
 
@@ -120,7 +122,7 @@ class JustificationRegisterController extends GetxController {
 
       if (response.ok) {
         var jController = Get.find<JustificationController>();
-        jController.justifications.insert(0, response.datos![0]);
+        jController.justifications.insertAll(0, response.datos!);
         Get.back();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
@@ -130,7 +132,7 @@ class JustificationRegisterController extends GetxController {
         }
       }
     } catch (e) {
-      print(e);
+      // print(e);
     } finally {
       isLoading.value = false;
       await EasyLoading.dismiss();

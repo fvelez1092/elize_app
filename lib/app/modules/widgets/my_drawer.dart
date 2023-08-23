@@ -191,14 +191,15 @@ class MyDrawer extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
-                color:
-                    dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ? ColorsApp.background : Colors.transparent,
+                color: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
+                    ? ColorsApp.background
+                    : Colors.transparent,
               ),
               padding: EdgeInsets.symmetric(
                   horizontal: 12, vertical: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ? 7 : 6),
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
-                isSelected: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value,
+                isSelected: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value,
                 icondata: myIconsModules[e.icono] ?? Icons.help_outline,
                 text: e.modulo,
               )),

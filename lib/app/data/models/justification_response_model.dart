@@ -185,18 +185,18 @@ class Justification {
 class Clase {
   String id;
   String asignatura;
-  String value;
+  // String value;
 
   Clase({
     required this.id,
     required this.asignatura,
-    required this.value,
+    // required this.value,
   });
 
   factory Clase.fromJson(Map<String, dynamic> json) => Clase(
         id: json["id"],
         asignatura: json["asignatura"],
-        value: json["value"],
+        // value: json["value"],
       );
 
   // Map<String, dynamic> toJson() => {

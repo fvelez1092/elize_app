@@ -54,9 +54,10 @@ class JustificationView extends GetView<JustificationController> {
                 //   ),
                 // ],
               ),
-              height: 50,
-              width: 50,
-              child: const Icon(Icons.add),
+              height: Get.height < 750 ? 50 : 55,
+              width: Get.height < 750 ? 50 : 55,
+              margin: const EdgeInsets.only(bottom: 15, right: 10),
+              child: Icon(Icons.edit_outlined, color: Get.theme.colorScheme.surface),
             ),
           )),
     );
@@ -75,7 +76,7 @@ class JustificationView extends GetView<JustificationController> {
         //   height: Get.height < 750 ? 7 : 10,
         // ),
         Expanded(
-          child: controller.justifications.isEmpty
+          child: controller.justifications.isEmpty && !controller.isLoading.value
               ? const SingleChildScrollView(
                   physics: AlwaysScrollableScrollPhysics(),
                   child: DontDataWidget(
@@ -88,10 +89,13 @@ class JustificationView extends GetView<JustificationController> {
                 )
               : ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: controller.justifications.length,
+                  itemCount: controller.isLoading.value ? 5 : controller.justifications.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
-                      child: CardJustificationWidget(justification: controller.justifications[index]),
+                      child: CardJustificationWidget(
+                        justification: controller.isLoading.value ? null : controller.justifications[index],
+                        loafing: controller.isLoading.value,
+                      ),
                       onTap: () {
                         if (controller.isLoading.value) return;
                         Get.toNamed(Routes.justificationDetail, arguments: controller.justifications[index]);

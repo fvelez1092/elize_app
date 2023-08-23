@@ -7,8 +7,8 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-// ignore: depend_on_referenced_packages
 import 'package:flutter_localizations/flutter_localizations.dart';
+// ignore: depend_on_referenced_packages
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -46,9 +46,17 @@ void main() async {
           // fallbackLocale: const Locale('es', 'ES'),
 
           localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
+          // supportedLocales: const [
+          //   Locale('es'),
+          //   Locale('en'),
+          // ],
+
+          locale: const Locale('en', ''), // Idioma predeterminado
+          fallbackLocale: const Locale('en', ''), // Idioma de respaldo
           supportedLocales: const [
-            Locale('es'),
-            Locale('en'),
+            Locale('en', ''), // Inglés
+            Locale('es', ''), // Español
+            // Agregue más localizaciones según sea necesario
           ],
 
           theme: lightTheme,

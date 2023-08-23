@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ContainerSectionWidget extends StatelessWidget {
-  const ContainerSectionWidget({super.key, required this.children, this.padding, this.margin});
+  const ContainerSectionWidget(
+      {super.key, required this.children, this.padding, this.margin, this.crossAxisAlignment, this.mainAxisAlignment});
   final List<Widget> children;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
+  final CrossAxisAlignment? crossAxisAlignment;
+  final MainAxisAlignment? mainAxisAlignment;
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +23,8 @@ class ContainerSectionWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment:mainAxisAlignment?? MainAxisAlignment.start,
+        crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.start,
         children: children,
       ),
     );
