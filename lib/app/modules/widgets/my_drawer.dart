@@ -184,7 +184,7 @@ class MyDrawer extends StatelessWidget {
 
               return;
             }
-            dc.onItemTapped(dc.modules.modulos.indexOf(e));
+            dc.onItemTappedDrawer(e);
             Get.back();
           },
           child: Container(

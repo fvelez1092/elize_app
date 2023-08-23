@@ -119,6 +119,11 @@ class DashboardController extends GetxController {
     selectedIndex.value = index;
   }
 
+  void onItemTappedDrawer(Module m) {
+    var modulesMain = modules.modulos.where((e)=>e.menuMovil).toList();
+    selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
+  }
+
   void onTapCardChangeRepresentativeRole(int index) async {
     // GlobalMemory.to.representativeSelected = index;
     try {
