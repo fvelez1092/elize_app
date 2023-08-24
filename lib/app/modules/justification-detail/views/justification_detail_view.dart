@@ -157,7 +157,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                 children: controller.justi.clases
                     .map(
                       (element) => ShadeContainerWidget(
-                          text: "Álgebra",
+                          text: element.asignatura,
                           color: ColorsApp.titles2,
                           style: TextStyle(
                             fontSize: Get.height < 750 ? 10 : 12,

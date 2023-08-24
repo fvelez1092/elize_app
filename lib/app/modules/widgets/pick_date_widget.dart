@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PickDateWidget extends StatelessWidget {
-  const PickDateWidget({super.key, required this.dateText, required this.changeDate, this.minDate, this.maxDate});
+  const PickDateWidget(
+      {super.key, required this.dateText, required this.changeDate, this.minDate, this.maxDate, this.currentDate});
   final RxString dateText;
   final Function changeDate;
   final DateTime? minDate;
   final DateTime? maxDate;
+  final DateTime? currentDate;
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +20,9 @@ class PickDateWidget extends StatelessWidget {
           // ponerlo en español
           locale: const Locale('es', 'ES'),
           context: context,
-          initialDate: minDate ?? DateTime.now(),
-          firstDate: minDate ?? DateTime(2018),
-          lastDate: maxDate ?? DateTime(2030),
+          initialDate: currentDate ?? DateTime.now(),
+          firstDate: minDate ?? DateTime(2022),
+          lastDate: maxDate ?? DateTime(2025),
         ).then((value) {
           dateText.value = value?.toString().split(" ")[0] ?? dateText.value;
           changeDate(value);

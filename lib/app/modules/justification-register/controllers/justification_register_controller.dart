@@ -50,7 +50,7 @@ class JustificationRegisterController extends GetxController {
     descriptionController = TextEditingController();
     listRoomclass = Get.find<RoomClassController>()
         .list
-        .map((element) => {"name": element.asignatura, "id": element.id.toString()})
+        .map((element) => {"asignatura": element.asignatura, "id": element.id.toString()})
         .toList();
     super.onInit();
   }
@@ -122,8 +122,9 @@ class JustificationRegisterController extends GetxController {
 
       if (response.ok) {
         var jController = Get.find<JustificationController>();
-        jController.justifications.insertAll(0, response.datos!);
+        await jController.fetchJustifications();
         Get.back();
+        showSnackBar(response.observacion, type: TypeSnackBar.success);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

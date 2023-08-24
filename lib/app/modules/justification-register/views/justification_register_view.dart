@@ -133,7 +133,8 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                                 changeDate: (DateTime? value) {
                                   controller.dateInitial = value ?? controller.dateInitial;
                                 },
-                                maxDate: controller.dateEnd,
+                                currentDate: controller.dateInitial?.subtract(const Duration(days: 1)),
+                                maxDate: controller.dateEnd?.subtract(const Duration(days: 1)),
                               )
                             : const SizedBox.shrink(),
                       ),
@@ -153,7 +154,8 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                                 changeDate: (DateTime? value) {
                                   controller.dateEnd = value ?? controller.dateEnd;
                                 },
-                                minDate: controller.dateInitial,
+                                currentDate: controller.dateInitial?.add(const Duration(days: 1)),
+                                minDate: controller.dateInitial?.add(const Duration(days: 1)),
                               )
                             : const SizedBox.shrink(),
                       ),
@@ -201,7 +203,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                         controller.classSelected.add(controller.listRoomclass[index]);
                       }
                     },
-                    title: Text(controller.listRoomclass[index]["name"]),
+                    title: Text(controller.listRoomclass[index]["asignatura"]),
                     trailing: Obx(
                       () => Checkbox(
                           value: controller.classSelected.contains(controller.listRoomclass[index]),
@@ -241,7 +243,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onBackground),
-                            child: Text(element["name"]),
+                            child: Text(element["asignatura"]),
                           ),
                         ),
                         const SizedBox(width: 10),
