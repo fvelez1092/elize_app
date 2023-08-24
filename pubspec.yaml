@@ -53,6 +53,7 @@ dependencies:
   skeletons: 0.0.3
   table_calendar: ^3.0.9
   table_sticky_headers: ^2.0.5
+  upgrader: ^8.1.0
 
 dev_dependencies:
   flutter_launcher_icons: "^0.13.1"
