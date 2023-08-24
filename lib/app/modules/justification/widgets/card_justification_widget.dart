@@ -65,7 +65,7 @@ class CardJustificationWidget extends StatelessWidget {
                     ),
                     Text(
                       // "$strTime ${timeActivitie}  $tipoTiempo",
-                      "Enviada el ${mapDays[justification!.fechainicio.weekday]!.toLowerCase()} ${justification!.fechainicio.day} de ${mapMonths[justification!.fechainicio.month]} del ${justification!.fechainicio.year}, ${DateFormat("HH:mm ").format(justification!.fechainicio)} ",
+                      "Enviada el ${mapDays[justification!.fechaCreacion.weekday]!.toLowerCase()} ${justification!.fechaCreacion.day} de ${mapMonths[justification!.fechaCreacion.month]} del ${justification!.fechaCreacion.year}, ${DateFormat("HH:mm ").format(justification!.fechaCreacion)} ",
 
                       style: TextStyle(
                           fontSize: Get.height < 750 ? 10 : 12,

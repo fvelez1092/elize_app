@@ -25,9 +25,10 @@ class ModulesProvider extends GetConnect {
     required int idperiodo,
     required int? idpersonaEstudiante,
     required int? idRol,
+    String accedioLogin = 'no',
     
     required String plataforma,
-    required String serie,
+    String? serie,
   }) async {
     var body = {
       "idinstitucion": idinstitucion,
@@ -39,6 +40,8 @@ class ModulesProvider extends GetConnect {
       "idrol": idRol,
       "plataforma": plataforma,
       "serie": serie,
+      "accedio_login": accedioLogin,
+
     };
     ////print(body);
     final response = await post('/iniciar_modulos', body);

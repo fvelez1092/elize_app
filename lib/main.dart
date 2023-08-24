@@ -61,7 +61,9 @@ void main() async {
 
           theme: lightTheme,
           // darkTheme: darkTheme,
+
           initialRoute: AppPages.initial,
+
           getPages: AppPages.routes,
           defaultTransition: Transition.rightToLeft,
           transitionDuration: const Duration(milliseconds: 300),

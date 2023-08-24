@@ -72,11 +72,13 @@ class Justification {
   // DateTime fechafin;
   List<MyFiles> archivo;
   String descripcion;
-  // String creado;
+  String creado;
   // dynamic modificado;
   // bool estado;
   int idtipojustificacion;
   DateTime? fechaRevision;
+  DateTime fechaCreacion;
+  String? observaciones;
 
   Justification({
     required this.id,
@@ -105,11 +107,13 @@ class Justification {
     // required this.fechafin,
     required this.archivo,
     required this.descripcion,
-    // required this.creado,
+    required this.creado,
     // required this.modificado,
     // required this.estado,
     required this.idtipojustificacion,
     this.fechaRevision,
+    required this.fechaCreacion,
+    this.observaciones,
   });
 
   factory Justification.fromJson(Map<String, dynamic> json) => Justification(
@@ -141,11 +145,13 @@ class Justification {
             ? List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x)))
             : [],
         descripcion: json["descripcion"],
-        // creado: json["creado"],
+        creado: json["creado"],
         // modificado: json["modificado"],
         // estado: json["estado"],
         idtipojustificacion: json["idtipojustificacion"],
         fechaRevision: json["fecha_revision"] != null ? DateTime.parse(json["fecha_revision"]) : null,
+        fechaCreacion: DateTime.parse(json["fecha_creacion"]),
+        observaciones: json["observaciones"],
       );
 
   // Map<String, dynamic> toJson() => {

@@ -5,7 +5,6 @@ import 'package:elize/app/data/providers/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:elize/app/services/one_signal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -57,9 +56,9 @@ class LoginController extends GetxController {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         GlobalMemory.to.saveInstitutions(loginresponse.instituciones!);
-        while (GlobalMemory.to.userIdDevice == null) {
-          await setDeviceId();
-        }
+        // while (GlobalMemory.to.userIdDevice == null) {
+        //   await setDeviceId();
+        // }
         // if (GlobalMemory.to.userIdDevice== null){
         //   await setDeviceId();
         // }
@@ -70,11 +69,10 @@ class LoginController extends GetxController {
           idpersona: loginresponse.instituciones![0].idpersona,
           idperiodo: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idperiodo ??
               loginresponse.instituciones![0].tiposAccesos[0].datosPersonal![0].idperiodo,
-          idpersonaEstudiante:
-              loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idpersonaEstudiante,
+          idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idpersonaEstudiante,
           idRol: loginresponse.instituciones![0].tiposAccesos[0].datosPersonal?[0].roles[0].idrol,
           plataforma: "MOVIL",
-          serie: GlobalMemory.to.userIdDevice!,
+          // serie: GlobalMemory.to.userIdDevice!,
         );
         isLoading.value = false;
         if (resetresponse.recuperacion) {

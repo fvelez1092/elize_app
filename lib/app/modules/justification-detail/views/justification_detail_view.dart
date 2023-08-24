@@ -214,7 +214,9 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                 .map((element) => FileHtmlWidget(
                           name: element.nombre,
                           urlFile: element.path,
-                          margin: const EdgeInsets.only(bottom: 10),
+                          margin: EdgeInsets.only(
+                            bottom: Get.height < 750 ? 7 : 10,
+                          ),
                           isDark: false,
                         )
                     // ShadeContainerWidget(
@@ -228,7 +230,35 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                     //     )),
                     )
                 .toList(),
-          )
+          ),
+          // if (controller.justi.observaciones != null)
+          //   SizedBox(
+          //     height: Get.height < 750 ? 7 : 10,
+          //   ),
+          if (controller.justi.observaciones != null)
+            Text(
+              "Observaciones:",
+              style: TextStyle(
+                fontSize: Get.height < 750 ? 12 : 14,
+                // letterSpacing: 1,
+                color: Get.theme.colorScheme.primaryContainer,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          if (controller.justi.observaciones != null)
+            SizedBox(
+              height: Get.height < 750 ? 5 : 7,
+            ),
+          if (controller.justi.observaciones != null)
+            Text(
+              controller.justi.observaciones!,
+              style: TextStyle(
+                fontSize: Get.height < 750 ? 12 : 14,
+                // letterSpacing: 1,
+                color: ColorsApp.titleDrawer,
+                // fontWeight: FontWeight.w600,
+              ),
+            ),
         ],
       ),
     );

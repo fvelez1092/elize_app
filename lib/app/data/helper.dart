@@ -33,8 +33,7 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 
-
-const int timeout = 10;
+const int timeout = 30;
 
 String valorParseado(double number) {
   // split the number into two parts
@@ -77,6 +76,7 @@ Future<ModulesResponse> fetchInitialData({
   required String plataforma,
   required String serie,
   bool showLoading = true,
+  bool ifFirst = false,
 }) async {
   // isLoading = true;
   if (showLoading) {
@@ -101,6 +101,7 @@ Future<ModulesResponse> fetchInitialData({
     idRol: idRol,
     plataforma: plataforma,
     serie: serie,
+    accedioLogin: ifFirst ? 'si' : 'no',
   );
   if (showLoading) {
     await EasyLoading.dismiss();

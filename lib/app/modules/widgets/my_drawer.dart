@@ -169,11 +169,10 @@ class MyDrawer extends StatelessWidget {
 
   List<Widget> _rowOptionModules() => dc.modules.modulos
       .map(
-        (e) => GestureDetector(
+        (e) => InkWell(
           onTap: () {
             if (!e.menuMovil) {
               // 32 es id de justificaciones
-              Get.back();
               if (e.id == 32) {
                 Get.toNamed(Routes.justification);
               }
@@ -185,8 +184,11 @@ class MyDrawer extends StatelessWidget {
               return;
             }
             dc.onItemTappedDrawer(e);
-            Get.back();
           },
+          splashColor: Colors.transparent,
+          highlightColor: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
+              ? Colors.transparent
+              : null,
           child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
               decoration: BoxDecoration(
@@ -209,8 +211,9 @@ class MyDrawer extends StatelessWidget {
   // agregar uno mas al final
 
   List<Widget> _rowOptionMore() => [
-        GestureDetector(
+        InkWell(
           onTap: () => Get.toNamed(Routes.suggestionMailbox),
+          splashColor: Colors.transparent,
           child: _containerItem(
             _itemRow(
               icondata: Icons.inbox,
@@ -218,8 +221,9 @@ class MyDrawer extends StatelessWidget {
             ),
           ),
         ),
-        GestureDetector(
+        InkWell(
           onTap: () => Get.toNamed(Routes.termsConditions),
+          splashColor: Colors.transparent,
           child: _containerItem(
             _itemRow(
               icondata: Icons.info_outline,
@@ -227,8 +231,9 @@ class MyDrawer extends StatelessWidget {
             ),
           ),
         ),
-        GestureDetector(
+        InkWell(
           onTap: () => Get.toNamed(Routes.changeRegisters),
+          splashColor: Colors.transparent,
           child: _containerItem(
             _itemRow(
               icondata: Icons.code,
@@ -237,13 +242,14 @@ class MyDrawer extends StatelessWidget {
           ),
         ),
         const Divider(),
-        GestureDetector(
+        InkWell(
             onTap: () async {
               logout();
             },
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 28, vertical: 3),
-              child: Row(
+            child: Container(
+              // color: Colors.blue,
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 5),
+              child: const Row(
                 children: [
                   Icon(Icons.logout, color: ColorsApp.red),
                   SizedBox(width: 10),
@@ -306,10 +312,15 @@ class MyDrawer extends StatelessWidget {
       );
 
   Container _containerItem(Widget child) => Container(
-      // color: Colors.red,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      margin: EdgeInsets.symmetric(vertical: 3, horizontal: Get.height < 750 ? 12 : 15),
-      child: child);
+        // color: Colors.red,
+        margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        // margin: const EdgeInsets.symmetric(vertical: 3),
+        child: child,
+      );
 
   Row _itemRow({required IconData icondata, required String text, bool isSelected = false}) => Row(
         children: [

@@ -133,7 +133,7 @@ class JustificationRegisterController extends GetxController {
         }
       }
     } catch (e) {
-      // print(e);
+      print(e);
     } finally {
       isLoading.value = false;
       await EasyLoading.dismiss();

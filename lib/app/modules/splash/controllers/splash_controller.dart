@@ -106,7 +106,7 @@ class SplashController extends GetxController {
         if (GlobalMemory.to.institutions!.length == 1) {
           GlobalMemory.to.saveInstitutionSelected(0);
           var nextRoute = Routes.accessTypes;
-          if (GlobalMemory.to.institution.tiposAccesos.length < 2) {
+          if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
             await GlobalMemory.to.saveAccessTypeSelected(0);
 
             if (GlobalMemory.to.accessType.datosPersonal != null) {

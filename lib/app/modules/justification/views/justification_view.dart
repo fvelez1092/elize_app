@@ -80,9 +80,9 @@ class JustificationView extends GetView<JustificationController> {
               ? const SingleChildScrollView(
                   physics: AlwaysScrollableScrollPhysics(),
                   child: DontDataWidget(
-                    svgDir: 'assets/svgs/work-note 1.svg',
-                    textTitle: "Sin asignaturas configuradas",
-                    textSubtitle: "¡Al parecer aún no tienes asignaturas registradas!",
+                    svgDir: 'assets/svgs/icon-dont-justification.svg',
+                    textTitle: "Sin justificaciones",
+                    textSubtitle: "¡Al parecer aún no has enviado justificaciones!",
                     // height: Get.height < 750 ? 70 : 80,
                     // width: Get.height < 750 ? 70 : 80,
                   ),

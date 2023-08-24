@@ -36,6 +36,8 @@ class RepresentativesController extends GetxController {
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",
         serie: GlobalMemory.to.userIdDevice!,
+        ifFirst: true
+
       );
       if (response.ok) {
         // await GlobalMemory.to.saveModulesFromRepresentative(

@@ -16,7 +16,7 @@ final Map<String, Widget> myModules = {
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
   "note_alt": const TaskView(),
-  "gavel": const JustificationView()
+  "sticky_note_2": const JustificationView()
 };
 
 // final Map<String, String> modulesString = {
@@ -37,5 +37,5 @@ final Map<String, IconData> myIconsModules = {
   "account_balance_wallet": Icons.account_balance_wallet_outlined,
   "calendar_today": Icons.calendar_today_outlined,
   "note_alt": Icons.note_alt_outlined,
-  "gavel": Icons.gavel_outlined
+  "sticky_note_2": Icons.sticky_note_2_outlined
 };
