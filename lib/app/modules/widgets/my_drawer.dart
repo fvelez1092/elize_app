@@ -183,6 +183,7 @@ class MyDrawer extends StatelessWidget {
 
               return;
             }
+            Get.back();
             dc.onItemTappedDrawer(e);
           },
           splashColor: Colors.transparent,

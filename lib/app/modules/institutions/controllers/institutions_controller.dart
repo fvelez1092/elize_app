@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
@@ -32,7 +33,10 @@ class InstitutionsController extends GetxController {
     // GlobalMemory.to.institutionSelected = index; porque ya lo hace el metodo de saveInstitutionSelected
     GlobalMemory.to.saveInstitutionSelected(index);
     var nextRoute = Routes.accessTypes;
-    if (GlobalMemory.to.institution.tiposAccesos.length < 2) {
+    if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
+      if (GlobalMemory.to.institution.tiposAccesos[0].datosPersonal != null) {
+        return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+      }
       GlobalMemory.to.saveAccessTypeSelected(0);
       nextRoute = Routes.representatives;
     }

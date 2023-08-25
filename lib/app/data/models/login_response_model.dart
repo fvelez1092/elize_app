@@ -6,8 +6,7 @@ import 'dart:convert';
 
 import 'package:elize/app/data/models/modules_response_model.dart';
 
-LoginResponse loginResponseFromJson(String str) =>
-    LoginResponse.fromJson(json.decode(str));
+LoginResponse loginResponseFromJson(String str) => LoginResponse.fromJson(json.decode(str));
 
 class LoginResponse {
   LoginResponse({
@@ -28,20 +27,17 @@ class LoginResponse {
         observacion: json["observacion"],
         instituciones: json["instituciones"] == null
             ? null
-            : List<Institution>.from(
-                json["instituciones"].map((x) => Institution.fromJson(x))),
+            : List<Institution>.from(json["instituciones"].map((x) => Institution.fromJson(x))),
       );
 
-  List institutionsToJson() =>
-      List<dynamic>.from(instituciones!.map((x) => x.toJson()));
+  List institutionsToJson() => List<dynamic>.from(instituciones!.map((x) => x.toJson()));
 
   static List<Institution> institutionsFromJson(List<dynamic> json) =>
       List<Institution>.from(json.map((x) => Institution.fromJson(x)));
 }
 
 // institutions to json
-List institutionsToJson(List<Institution> data) =>
-    List<dynamic>.from(data.map((x) => x.toJson()));
+List institutionsToJson(List<Institution> data) => List<dynamic>.from(data.map((x) => x.toJson()));
 
 class Institution {
   Institution({
@@ -76,7 +72,7 @@ class Institution {
   bool terminos;
   String terminosCondiciones;
   List<TiposAcceso> tiposAccesos;
-  String logoInstitucion;
+  String? logoInstitucion;
 
   factory Institution.fromJson(Map<String, dynamic> json) => Institution(
         cedula: json["cedula"],
@@ -85,19 +81,14 @@ class Institution {
         idusuario: json["idusuario"],
         idinstitucion: json["idinstitucion"],
         institucion: json["institucion"],
-        ultimoLogo: json["ultimo_logo"] == null
-            ? null
-            : Logo.fromJson(json["ultimo_logo"]),
-        ultimoLogoCorto: json["ultimo_logo_corto"] == null
-            ? null
-            : Logo.fromJson(json["ultimo_logo_corto"]),
+        ultimoLogo: json["ultimo_logo"] == null ? null : Logo.fromJson(json["ultimo_logo"]),
+        ultimoLogoCorto: json["ultimo_logo_corto"] == null ? null : Logo.fromJson(json["ultimo_logo_corto"]),
         slogan: json["slogan"],
         puedemodificar: json["puedemodificar"],
         recuperacion: json["recuperacion"],
         terminos: json["terminos"],
         terminosCondiciones: json["terminos_condiciones"],
-        tiposAccesos: List<TiposAcceso>.from(
-            json["tipos_accesos"].map((x) => TiposAcceso.fromJson(x))),
+        tiposAccesos: List<TiposAcceso>.from(json["tipos_accesos"].map((x) => TiposAcceso.fromJson(x))),
         logoInstitucion: json["logo_institucion"],
       );
 
@@ -115,8 +106,7 @@ class Institution {
         "recuperacion": recuperacion,
         "terminos": terminos,
         "terminos_condiciones": terminosCondiciones,
-        "tipos_accesos":
-            List<dynamic>.from(tiposAccesos.map((x) => x.toJson())),
+        "tipos_accesos": List<dynamic>.from(tiposAccesos.map((x) => x.toJson())),
         "logo_institucion": logoInstitucion,
       };
 }
@@ -144,12 +134,10 @@ class TiposAcceso {
         idtipoAcceso: json["idtipo_acceso"],
         tipoAcceso: json["tipo_acceso"],
         representatives: json["idtipo_acceso"] == 3
-            ? List<Representative>.from(
-                json["datos"].map((x) => Representative.fromJson(x)))
+            ? List<Representative>.from(json["datos"].map((x) => Representative.fromJson(x)))
             : null,
         datosPersonal: json["idtipo_acceso"] == 2
-            ? List<DatosPersonal>.from(
-                json["datos"].map((x) => DatosPersonal.fromJson(x)))
+            ? List<DatosPersonal>.from(json["datos"].map((x) => DatosPersonal.fromJson(x)))
             : null,
       );
 
@@ -256,9 +244,7 @@ class DatosPersonal {
         logoPeriodo: Logo.fromJson(json["logo_periodo"]),
         logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
         logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
-        logoReporte: json["logo_reporte"] != null
-            ? Logo.fromJson(json["logo_reporte"])
-            : null,
+        logoReporte: json["logo_reporte"] != null ? Logo.fromJson(json["logo_reporte"]) : null,
         slogan: json["slogan"],
         decimales: json["decimales"],
         estado: json["estado"],
