@@ -12,7 +12,8 @@ class GlobalMemory {
 
   late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
-  bool isLogout = false;  // esta variable es para saber si se hizo logout o no (para que no se haga doble, tripe, etc, logout). Es para saber que ya me estoy deslogeando (bandera)
+  bool isLogout =
+      false; // esta variable es para saber si se hizo logout o no (para que no se haga doble, tripe, etc, logout). Es para saber que ya me estoy deslogeando (bandera)
 
   String? userIdDevice;
 
@@ -26,7 +27,7 @@ class GlobalMemory {
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
   late bool isRepresentative;
-  List<Representative>? get representatives => accessType.representatives ;
+  List<Representative>? get representatives => accessType.representatives;
   // Representative get representative => representatives[representativeSelected];
   // late int representativeSelected;
 
