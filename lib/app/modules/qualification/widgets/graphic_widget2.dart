@@ -38,6 +38,7 @@ class GraphicWidget2 extends StatelessWidget {
       domainAxisTitleOutPadding: 0,
       barValueAnchor: BarValueAnchor.start,
       barValuePosition: BarValuePosition.inside,
+
       // barValueColor: Colors.red,
       measureLabelFontSize: 10,
       domainLabelFontSize: 0,
@@ -53,7 +54,7 @@ class GraphicWidget2 extends StatelessWidget {
       barValue: (data, index) => data['domain'] + " ( " + data['measure'].toString() + " )",
       borderWidth: 2,
 
-      barValueFontSize: 14,
+      barValueFontSize: 12,
       axisLineTick: 2,
       axisLinePointTick: 0,
       axisLinePointWidth: 0,

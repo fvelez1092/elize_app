@@ -1,12 +1,12 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/qualification/widgets/dont_cant_see_notes_widget.dart';
+import 'package:elize/app/modules/qualification/widgets/drop_down_button_widget.dart';
 import 'package:elize/app/modules/qualification/widgets/graphic_widget2.dart';
 import 'package:elize/app/modules/qualification/widgets/table_stiky_widget.dart';
 import 'package:elize/app/modules/qualification/widgets/total_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/qualification/widgets/drop_down_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletons/skeletons.dart';
@@ -141,7 +141,7 @@ class QualificationView extends GetView<QualificationController> {
                               // color: Colors.red,
                               height: controller.notes!.clases.detallado.notas.length == 1
                                   ? 75
-                                  : controller.notes!.clases.detallado.notas.length * 50.toDouble(),
+                                  : (controller.notes!.clases.detallado.notas.length * 40.toDouble()) + 40,
                               child: TableStikyWidget(
                                 mydata: controller.notes!.clases.detallado,
                                 // filas: const [],
