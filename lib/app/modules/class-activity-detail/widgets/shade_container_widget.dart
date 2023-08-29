@@ -9,14 +9,16 @@ class ShadeContainerWidget extends StatelessWidget {
       required this.text,
       this.style,
       this.color,
-      this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
-      this.margin = const EdgeInsets.all(0)});
+      this.padding = const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+      this.margin = const EdgeInsets.all(0),
+      this.borderRadios});
   final String text;
   final TextStyle? style;
   final Color? color;
   // final bool correction;
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry margin;
+  final BorderRadiusGeometry? borderRadios;
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +28,9 @@ class ShadeContainerWidget extends StatelessWidget {
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-            color: color?? Get.theme.colorScheme.onBackground,
-            borderRadius: BorderRadius.circular(borderRadius)),
+          color: color ?? Get.theme.colorScheme.onBackground,
+          borderRadius: borderRadios ?? BorderRadius.circular(borderRadius),
+        ),
         child: Text(
           text,
           style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),

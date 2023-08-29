@@ -24,8 +24,8 @@ class JustificationRegisterController extends GetxController {
   final isLoading = false.obs;
 
   final listTipoJustificativa = [
-    {"name": "justificación por día", "id": "1"},
-    {"name": "justificación por clase", "id": "2"},
+    {"name": "Justificación por día", "id": "1"},
+    {"name": "Justificación por clase", "id": "2"},
   ];
 
   late List<Map> listRoomclass;

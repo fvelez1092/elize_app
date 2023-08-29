@@ -37,11 +37,22 @@ class CardJustificationWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(justification!.parcial,
+                        style: TextStyle(
+                            fontSize: Get.height < 750 ? 11 : 12,
+                            fontWeight: FontWeight.w700,
+                            color: Get.theme.colorScheme.onPrimary),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        softWrap: false),
+                    SizedBox(
+                      height: Get.height < 750 ? 7 : 10,
+                    ),
                     Text(justification!.descripcion,
                         style: TextStyle(
                             fontSize: Get.height < 750 ? 11 : 12,
                             fontWeight: FontWeight.w400,
-                            color: Get.theme.colorScheme.primaryContainer),
+                            color: Get.theme.colorScheme.onPrimary),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         softWrap: false),
@@ -57,15 +68,16 @@ class CardJustificationWidget extends StatelessWidget {
                             ? ColorsApp.success
                             : justification!.idestadojustificacion == 3
                                 ? ColorsApp.red
-                                : Get.theme.colorScheme.primaryContainer,
+                                : Get.theme.colorScheme.onPrimary,
                       ),
+                      borderRadios: BorderRadius.circular(100),
                     ),
                     SizedBox(
                       height: Get.height < 750 ? 7 : 10,
                     ),
                     Text(
                       // "$strTime ${timeActivitie}  $tipoTiempo",
-                      "Enviada el ${mapDays[justification!.fechaCreacion.weekday]!.toLowerCase()} ${justification!.fechaCreacion.day} de ${mapMonths[justification!.fechaCreacion.month]} del ${justification!.fechaCreacion.year}, ${DateFormat("HH:mm ").format(justification!.fechaCreacion)} ",
+                      "${mapDays[justification!.fechainicio.weekday]!} ${justification!.fechainicio.day} de ${mapMonths[justification!.fechainicio.month]} del ${justification!.fechainicio.year}, ${DateFormat("HH:mm ").format(justification!.fechainicio)} ",
 
                       style: TextStyle(
                           fontSize: Get.height < 750 ? 10 : 12,

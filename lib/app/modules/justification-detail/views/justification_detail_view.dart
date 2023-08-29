@@ -45,6 +45,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
         children: [
           ShadeContainerWidget(
             text: controller.justi.estadojustificacion,
+            borderRadios: BorderRadius.circular(100),
             style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
               fontWeight: FontWeight.w600,
@@ -52,11 +53,11 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                   ? ColorsApp.success
                   : controller.justi.idestadojustificacion == 3
                       ? ColorsApp.red
-                      : Get.theme.colorScheme.primaryContainer,
+                      : Get.theme.colorScheme.onPrimary,
             ),
           ),
           SizedBox(
-            height: Get.height < 750 ? 15 : 17,
+            height: Get.height < 750 ? 12 : 15,
           ),
           Text(
             controller.justi.idtipojustificacion != justyClase ? "Justificación por día" : "Justificación por clase",
@@ -68,10 +69,20 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
             ),
           ),
           SizedBox(
-            height: Get.height < 750 ? 3 : 4,
+            height: Get.height < 750 ? 7 : 10,
           ),
           Text(
-            "Enviada el ${mapDays[controller.justi.fechainicio.weekday]!.toLowerCase()} ${controller.justi.fechainicio.day} de ${mapMonths[controller.justi.fechainicio.month]} del ${controller.justi.fechainicio.year}, ${DateFormat("HH:mm ").format(controller.justi.fechainicio)} ",
+            controller.justi.parcial,
+            style: TextStyle(
+                fontSize: Get.height < 750 ? 11 : 12,
+                fontWeight: FontWeight.w700,
+                color: Get.theme.colorScheme.onPrimary),
+          ),
+          SizedBox(
+            height: Get.height < 750 ? 7 : 10,
+          ),
+          Text(
+            "${mapDays[controller.justi.fechainicio.weekday]!} ${controller.justi.fechainicio.day} de ${mapMonths[controller.justi.fechainicio.month]} del ${controller.justi.fechainicio.year}, ${DateFormat("HH:mm ").format(controller.justi.fechainicio)} ",
             style: TextStyle(
               fontSize: Get.height < 750 ? 10 : 12,
               // letterSpacing: 1,
@@ -124,7 +135,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
             ),
           if (controller.justi.fechaRevision != null)
             Text(
-              "${mapDays[controller.justi.fechaRevision!.weekday]!.toLowerCase()} ${controller.justi.fechaRevision!.day} de ${mapMonths[controller.justi.fechaRevision!.month]} del ${controller.justi.fechaRevision!.year}, ${DateFormat("HH:mm ").format(controller.justi.fechaRevision!)} ",
+              "${mapDays[controller.justi.fechaRevision!.weekday]!.toLowerCase()} ${controller.justi.fechaRevision!.day} de ${mapMonths[controller.justi.fechaRevision!.month]} del ${controller.justi.fechaRevision!.year}, ${DateFormat("HH:mm").format(controller.justi.fechaRevision!)} ",
               style: TextStyle(
                 fontSize: Get.height < 750 ? 12 : 14,
                 // letterSpacing: 1,
@@ -159,6 +170,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                       (element) => ShadeContainerWidget(
                           text: element.asignatura,
                           color: ColorsApp.titles2,
+                          borderRadios: BorderRadius.circular(100),
                           style: TextStyle(
                             fontSize: Get.height < 750 ? 10 : 12,
                             // letterSpacing: 1,

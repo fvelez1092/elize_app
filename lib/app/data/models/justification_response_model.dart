@@ -58,7 +58,7 @@ class Justification {
   // String tipousuario;
   String estadojustificacion;
   // String colorestado;
-  // String parcial;
+  String parcial;
   // String curso;
   // String paralelo;
   // String seccion;
@@ -93,7 +93,7 @@ class Justification {
     // required this.tipousuario,
     required this.estadojustificacion,
     // required this.colorestado,
-    // required this.parcial,
+    required this.parcial,
     // required this.curso,
     // required this.paralelo,
     // required this.seccion,
@@ -129,7 +129,7 @@ class Justification {
         // tipousuario: json["tipousuario"],
         estadojustificacion: json["estadojustificacion"],
         // colorestado: json["colorestado"],
-        // parcial: json["parcial"],
+        parcial: json["parcial"],
         // curso: json["curso"],
         // paralelo: json["paralelo"],
         // seccion: json["seccion"],

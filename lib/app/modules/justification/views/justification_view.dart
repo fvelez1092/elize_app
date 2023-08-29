@@ -54,10 +54,14 @@ class JustificationView extends GetView<JustificationController> {
                 //   ),
                 // ],
               ),
-              height: Get.height < 750 ? 50 : 55,
+              height: Get.height < 750 ? 45 : 50,
               width: Get.height < 750 ? 50 : 55,
               margin: const EdgeInsets.only(bottom: 15, right: 10),
-              child: Icon(Icons.edit_outlined, color: Get.theme.colorScheme.surface),
+              child: Icon(
+                Icons.edit_outlined,
+                color: Get.theme.colorScheme.surface,
+                size: Get.height < 750 ? 25 : 28,
+              ),
             ),
           )),
     );

@@ -1,5 +1,4 @@
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/modules/utils/my_const.dart';
 // import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
@@ -26,7 +25,7 @@ class FileHtmlWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 8 : 10),
       decoration: BoxDecoration(
           color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(borderRadius)),
+          borderRadius: BorderRadius.circular(100)),
       child: HtmlWidget(
           // desgargar un archivo
 
