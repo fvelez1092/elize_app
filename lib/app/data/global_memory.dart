@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -45,6 +46,7 @@ class GlobalMemory {
     await box.erase();
     GlobalMemory.to.isLogout = false;
     institutions = null;
+    Get.offAllNamed(Routes.login);
   }
 
   Future<void> saveInstitutions(List<Institution> instituciones) async {
