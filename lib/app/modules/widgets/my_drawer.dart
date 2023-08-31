@@ -172,8 +172,8 @@ class MyDrawer extends StatelessWidget {
         (e) => InkWell(
           onTap: () {
             if (!e.menuMovil) {
-              // 32 es id de justificaciones
-              if (e.id == 32) {
+              // 33 es id de justificaciones
+              if (e.id == 33) {
                 Get.toNamed(Routes.justification);
               }
               // 27 es id de justificaciones

@@ -33,7 +33,7 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 
-const int timeout = 30;
+const int timeout = 120;
 
 String valorParseado(double number) {
   // split the number into two parts
