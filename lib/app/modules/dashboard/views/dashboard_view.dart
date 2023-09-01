@@ -40,8 +40,7 @@ class DashboardView extends StatelessWidget {
                 () => IndexedStack(
                   index: controller.selectedIndex.value,
                   children: [
-                    ...controller.modules.modulos
-                        .where((element) => element.menuMovil) // call all my modules
+                    ...controller.modulesMain // call all my modules
                         .map((e) => myModules[e.icono] ?? const Text('no hay widget'))
                         .toList()
                         .cast<Widget>(),
@@ -53,8 +52,7 @@ class DashboardView extends StatelessWidget {
         ),
         bottomNavigationBar: Obx(
           () => BottomNavigationBar(
-            items: controller.modules.modulos
-                .where((element) => element.menuMovil)
+            items: controller.modulesMain
                 .map(
                   (e) => BottomNavigationBarItem(
                     icon: Icon(
@@ -71,7 +69,9 @@ class DashboardView extends StatelessWidget {
                 .cast<BottomNavigationBarItem>(),
             backgroundColor: Get.theme.colorScheme.surface,
             currentIndex: controller.selectedIndex.value,
-            onTap: controller.onItemTapped,
+            onTap: (index) => controller.onItemTappedDrawer(
+              controller.modulesMain[index],
+            ),
             elevation: 0,
             showSelectedLabels: false,
             showUnselectedLabels: false,

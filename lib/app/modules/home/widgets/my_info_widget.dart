@@ -161,10 +161,9 @@ class MyInfoWidget extends StatelessWidget {
         GestureDetector(
           onTap: () {
             // ir a tareas
-            dashboardController.onItemTapped(
-                dashboardController.modules.modulos.indexOf(dashboardController.modules.modulos.firstWhere((element) =>
-                    // url de tareas
-                    element.url == "mis_tareas")));
+            dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+                // url de tareas
+                element.url == "mis_tareas"));
           },
           child: Container(
             color: Colors.transparent,

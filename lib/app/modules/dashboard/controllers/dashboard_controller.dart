@@ -14,6 +14,7 @@ class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
   // final printAppBar = true.obs;
   late ModulesResponse modules;
+  late List<Module> modulesMain;
   List<String> periodos = [];
   final periodSelected = "0".obs;
   // late List<Representado> representativesActives;
@@ -37,6 +38,7 @@ class DashboardController extends GetxController {
         representativeSelected!.periodo,
       );
     }
+    modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
     super.onInit();
   }
 
@@ -115,12 +117,12 @@ class DashboardController extends GetxController {
     }
   }
 
-  void onItemTapped(int index) {
-    selectedIndex.value = index;
-  }
+  // void onItemTapped(Module m) {
+  //   // selectedIndex.value = index;
+  //   selectedIndex.value = modules.modulos .indexWhere((element) => element.id == m.id);
+  // }
 
   void onItemTappedDrawer(Module m) {
-    var modulesMain = modules.modulos.where((e)=>e.menuMovil).toList();
     selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
   }
 

@@ -43,10 +43,9 @@ class HomeView extends GetView<HomeController> {
         title: "Actividades pendientes",
         onPressed: () {
           // ir a actividades pendientes 22
-          dashboardController.onItemTapped(
-              dashboardController.modules.modulos.indexOf(dashboardController.modules.modulos.firstWhere((element) =>
-                  // url de aula virtual
-                  element.url == "aula_virtual")));
+          dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+              // url de aula virtual
+              element.url == "aula_virtual"));
         },
       ),
       SizedBox(
@@ -92,10 +91,9 @@ class HomeView extends GetView<HomeController> {
         title: "Comunicaciones no leídas",
         onPressed: () {
           // ir a comunicaciones 20
-          dashboardController.onItemTapped(
-              dashboardController.modules.modulos.indexOf(dashboardController.modules.modulos.firstWhere((element) =>
-                  // url de comunicaiones
-                  element.url == "mis_comunicaciones")));
+          dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+              // url de comunicaiones
+              element.url == "mis_comunicaciones"));
         },
       ),
       SizedBox(

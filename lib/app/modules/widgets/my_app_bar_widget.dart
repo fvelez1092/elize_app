@@ -60,7 +60,7 @@ class MyAppBarWidget extends StatelessWidget {
                 : Get.isRegistered<DashboardController>()
                     ? Obx(
                         () => Text(
-                          dashboardController.modules.modulos[dashboardController.selectedIndex.value].modulo,
+                          dashboardController.modulesMain[dashboardController.selectedIndex.value].modulo,
                           style: TextStyle(
                             color: Get.theme.colorScheme.onPrimary,
                             fontSize: height < 850 ? 18 : 20,
@@ -75,7 +75,8 @@ class MyAppBarWidget extends StatelessWidget {
           InkWell(
             onTap: () {
               modalBottomRepresentatives(context,
-                  representatives: dashboardController.modules.representados , periodos: GlobalMemory.to.accessType.datosPersonal);
+                  representatives: dashboardController.modules.representados,
+                  periodos: GlobalMemory.to.accessType.datosPersonal);
             },
             child: Container(
               // padding: const EdgeInsets.all(7),
