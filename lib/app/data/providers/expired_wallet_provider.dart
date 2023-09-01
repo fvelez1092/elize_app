@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/expired_wallet_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class ExpiredWalletProvider extends GetConnect {
   @override
@@ -13,12 +13,11 @@ class ExpiredWalletProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + collectingUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + collectingUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
- Future<ExpiredWalletResponseModel> getExpiredWallet(
-      {required String token,required int idPersonaEstudiante }) async {
+  Future<ExpiredWalletResponseModel> getExpiredWallet({required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-cartera-vencida?idpersona_estudiante=$idPersonaEstudiante',
@@ -31,8 +30,8 @@ class ExpiredWalletProvider extends GetConnect {
 
     return response.body;
   }
- Future<ExpiredWalletResponseModel> getTotalPay(
-      {required String token,required int idPersonaEstudiante}) async {
+
+  Future<ExpiredWalletResponseModel> getTotalPay({required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-pago-total?idpersona_estudiante=$idPersonaEstudiante',
@@ -45,5 +44,4 @@ class ExpiredWalletProvider extends GetConnect {
 
     return response.body;
   }
-  
 }

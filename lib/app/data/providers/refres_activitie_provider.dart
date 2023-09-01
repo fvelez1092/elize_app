@@ -1,11 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/refresh_activitie_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
-import 'package:elize/app/data/helper.dart';
 
 class RefreshActivitieProvider extends GetConnect {
   @override
@@ -17,7 +18,7 @@ class RefreshActivitieProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + refreshActivitieUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + refreshActivitieUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

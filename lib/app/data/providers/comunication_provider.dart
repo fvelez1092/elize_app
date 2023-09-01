@@ -1,32 +1,28 @@
-import 'package:get/get.dart';
-
-import 'package:elize/app/data/models/comunication_response_model.dart';
-
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/comunication_response_model.dart';
+import 'package:get/get.dart';
 
 class ComunicationProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
-        // si contiene la clave emisor
-        // if (map['datos'].containsKey("emisor")) {
-        //   return DetalleComunicacion.fromJson(map['datos']);
-        // }
-        return ComunicationResponse.fromJson(map);
+      // si contiene la clave emisor
+      // if (map['datos'].containsKey("emisor")) {
+      //   return DetalleComunicacion.fromJson(map['datos']);
+      // }
+      return ComunicationResponse.fromJson(map);
       // }
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + comunicationUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ComunicationResponse> getDontReadComunication(
-      {
-      required int idPersonaEstudiante,
-      required int idPersonaRepresentante,
-      required String token}) async {
+      {required int idPersonaEstudiante, required int idPersonaRepresentante, required String token}) async {
     ////print(body);
     final response = await get(
       '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',
@@ -41,8 +37,7 @@ class ComunicationProvider extends GetConnect {
   }
 
   Future<ComunicationResponse> getComunications(
-      {
-      required int idPersonaEstudiante,
+      {required int idPersonaEstudiante,
       required int idPersonaRepresentante,
       required int tipo,
       required int page,

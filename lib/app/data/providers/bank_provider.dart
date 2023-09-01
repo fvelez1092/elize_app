@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/bank_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class BankProvider extends GetConnect {
   @override
@@ -13,12 +13,11 @@ class BankProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + collectingUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + collectingUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
- Future<BankResponseModel> getbanks(
-      {required String token,required int idPersonaEstudiante}) async {
+  Future<BankResponseModel> getbanks({required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-bancos?idpersona_estudiante=$idPersonaEstudiante',
@@ -31,5 +30,4 @@ class BankProvider extends GetConnect {
 
     return response.body;
   }
-  
 }

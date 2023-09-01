@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class TaskProvider extends GetConnect {
   @override
@@ -9,13 +9,13 @@ class TaskProvider extends GetConnect {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
       // try {
-        return ActivitieResponse.fromJson(map);
-      
+      return ActivitieResponse.fromJson(map);
+
       // }
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + taskUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + taskUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -27,13 +27,12 @@ class TaskProvider extends GetConnect {
       required int tipo,
       int page = 1,
       String search = '',
-
       int? idClase,
       required String token}) async {
     ////print(body);
     final response = await get(
       '?idpersona_estudiante=$idPersonaEstudiante&dato=$search&pagina=$page&tipo=$tipo&idclase=${idClase ?? ''}',
-     headers: {
+      headers: {
         "x-access-token": token,
       },
       // query: body

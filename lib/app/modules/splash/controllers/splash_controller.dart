@@ -32,10 +32,18 @@ class SplashController extends GetxController {
     int? idRepresentative = GlobalMemory.to.haveIdRepresentative();
     int? idRol = GlobalMemory.to.haveIdRol();
 
+     bool isTest = GlobalMemory.to.box.read("isTest") ?? false;
+      if (isTest) {
+        GlobalMemory.to.apiUrl = apiUrlTest;
+      } else {
+        GlobalMemory.to.apiUrl = apiUrl;
+      }
+
     if (idRepresentative != null || idRol != null) {
       while (GlobalMemory.to.userIdDevice == null) {
         await setDeviceId();
       }
+     
       // si estoy aqui quiere decir que ya tengo en memoria la institucion y el tipo de acceso
       GlobalMemory.to.haveInstitutions();
       GlobalMemory.to.haveInstitutionSelected();

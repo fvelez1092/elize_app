@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/version_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class VersionProvider extends GetConnect {
   @override
@@ -14,14 +14,13 @@ class VersionProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + userUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + userUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<VerionResponseModel> getVersions({
     int? idpersonaEstudiante,
     int? idrol,
-
     required String token,
   }) async {
     var response = await get(

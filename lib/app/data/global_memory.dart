@@ -42,6 +42,8 @@ class GlobalMemory {
 
   static GlobalMemory get to => Get.find();
 
+  String apiUrl = "";
+
   Future<void> logout() async {
     await box.erase();
     GlobalMemory.to.isLogout = false;

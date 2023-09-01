@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:elize/app/data/models/refresh_activitie_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class PayRegisterProvider extends GetConnect {
   @override
@@ -17,25 +17,24 @@ class PayRegisterProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + collectingUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + collectingUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<RefreshActivitieResponseModel> registerPay({
-    required int idCliente,
-    required List<Producto> productos,
-    required double descuento,
-    required Map<String, dynamic> tipoPago,
-    required String fechaMovimiento,
-    required double pago,
-    required String? nombresFactura,
-    required String? celularFactura,
-    required String? correoFactura,
-    required String? direccioFactura,
-    required File file,
-    required String token,
-    required int idPersonaEstudiante
-  }) async {
+  Future<RefreshActivitieResponseModel> registerPay(
+      {required int idCliente,
+      required List<Producto> productos,
+      required double descuento,
+      required Map<String, dynamic> tipoPago,
+      required String fechaMovimiento,
+      required double pago,
+      required String? nombresFactura,
+      required String? celularFactura,
+      required String? correoFactura,
+      required String? direccioFactura,
+      required File file,
+      required String token,
+      required int idPersonaEstudiante}) async {
     MultipartFile fileMP = MultipartFile(
       file,
       filename: file.path.split('/').last,
@@ -65,8 +64,8 @@ class PayRegisterProvider extends GetConnect {
         "direccion_factura": direccioFactura,
       }),
     });
-   form.files.add(MapEntry("archivos", fileMP));
-    var response =await post(
+    form.files.add(MapEntry("archivos", fileMP));
+    var response = await post(
       "/actualizar-movimiento?idpersona_estudiante=$idPersonaEstudiante",
       form,
       headers: {

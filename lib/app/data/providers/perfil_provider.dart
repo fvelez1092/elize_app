@@ -1,19 +1,19 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/perfil_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class PerfilProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map["ok"]) {
-        return PerfilResponseModel.fromJson(map);
+      return PerfilResponseModel.fromJson(map);
       // }
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + userUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + userUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

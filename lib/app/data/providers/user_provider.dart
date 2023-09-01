@@ -1,7 +1,7 @@
-import 'package:get/get.dart';
-
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/login_response_model.dart';
+import 'package:get/get.dart';
 import 'package:password_hash_plus/password_hash_plus.dart';
 
 class UserProvider extends GetConnect {
@@ -12,7 +12,6 @@ class UserProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + userUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -23,7 +22,7 @@ class UserProvider extends GetConnect {
       'contrasena': sha256.convert(password.codeUnits).toString(),
     };
     ////print(body);
-    final response = await post('/acceder', body);
+    final response = await post('${GlobalMemory.to.apiUrl + userUrl}/acceder', body);
     // //print(response.body);
 
     return response.body;
@@ -35,7 +34,7 @@ class UserProvider extends GetConnect {
     required String serie,
     required String token,
   }) async {
-    await post('/salir', {
+    await post('${GlobalMemory.to.apiUrl + userUrl}/salir', {
       'idinstitucion': idinstitucion,
       'idpersona': idpersona,
       'serie': serie,
@@ -49,7 +48,7 @@ class UserProvider extends GetConnect {
       'cedula': email,
     };
     ////print(body);
-    final response = await post('/recuperar-contrasena', body);
+    final response = await post('${GlobalMemory.to.apiUrl + userUrl}/recuperar-contrasena', body);
     // //print(response.body);
 
     return response.body;
@@ -66,12 +65,11 @@ class UserProvider extends GetConnect {
       'idpersona': idpersona,
       'contrasena_actual': sha256.convert(oldPassword.codeUnits).toString(),
       'nueva_contrasena': sha256.convert(newPassword.codeUnits).toString(),
-      'repita_contrasena':
-          sha256.convert(repitaContrasena.codeUnits).toString(),
+      'repita_contrasena': sha256.convert(repitaContrasena.codeUnits).toString(),
       'idinstitucion': idinstitucion,
     };
     ////print(body);
-    final response = await post('/cambiar_contrasena', body);
+    final response = await post('${GlobalMemory.to.apiUrl + userUrl}/cambiar_contrasena', body);
     // //print(response.body);
 
     return response.body;
@@ -103,7 +101,7 @@ class UserProvider extends GetConnect {
   }
 
   Future<Map> getData({required String token}) async {
-    final response = await get('/datos', headers: {
+    final response = await get('${GlobalMemory.to.apiUrl + userUrl}/datos', headers: {
       'authorization': 'bearer $token',
     });
     return response.body;

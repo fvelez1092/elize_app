@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/total_home_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class TotalHomeProvider extends GetConnect {
   @override
@@ -13,12 +13,11 @@ class TotalHomeProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl ;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
- Future<TotalHomeResponseModel> getTotal(
-      {required String token,required int idPersonaEstudiante }) async {
+  Future<TotalHomeResponseModel> getTotal({required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/principal?idpersona_estudiante=$idPersonaEstudiante',
@@ -31,5 +30,4 @@ class TotalHomeProvider extends GetConnect {
 
     return response.body;
   }
-  
 }

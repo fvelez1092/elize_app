@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/collecting_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class CollectingProvider extends GetConnect {
   @override
@@ -13,12 +13,11 @@ class CollectingProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + collectingUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + collectingUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<CollectingResponseModel> getProducts(
-      { required String token, required int idPersonaEstudiante}) async {
+  Future<CollectingResponseModel> getProducts({required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-deudas?idpersona_estudiante=$idPersonaEstudiante',
@@ -31,5 +30,4 @@ class CollectingProvider extends GetConnect {
 
     return response.body;
   }
-  
 }

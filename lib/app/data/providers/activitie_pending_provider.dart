@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_pending_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class ActivitiePendingProvider extends GetConnect {
   @override
@@ -13,7 +13,7 @@ class ActivitiePendingProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + activitiePendingUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + activitiePendingUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

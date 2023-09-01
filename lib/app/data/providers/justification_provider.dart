@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/justification_response_model.dart';
 import 'package:get/get.dart';
@@ -16,7 +17,7 @@ class JustificationProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + justification;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + justification;
     // timeout
     httpClient.timeout = const Duration(seconds: timeout);
   }

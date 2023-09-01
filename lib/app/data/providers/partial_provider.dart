@@ -1,7 +1,7 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/partial_response_model.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/helper.dart';
 
 class PartialProvider extends GetConnect {
   @override
@@ -15,14 +15,12 @@ class PartialProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = apiUrl + partialUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + partialUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<PartialResponseModel> getPartials(
-      {required int idPediodo,
-      required int idPersonaEstudiante,
-      required String token}) async {
+      {required int idPediodo, required int idPersonaEstudiante, required String token}) async {
     ////print(body);
     final response = await get(
       '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante',

@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/user_provider.dart';
@@ -47,6 +48,27 @@ class LoginController extends GetxController {
         return;
       }
       isLoading.value = true;
+
+      var getConnection = GetConnect();
+      getConnection.baseUrl = apiUrlTest + userUrl;
+      getConnection.timeout = const Duration(seconds: timeout);
+
+      var usuariosTest = await getConnection.get('/usuarios-test/');
+      if (usuariosTest.isOk && usuariosTest.body != null) {
+        // usuariosTest.body is a list of users
+        // si el usuario existe en la lista de usuarios test
+        List users = usuariosTest.body;
+        var user = users.firstWhere((element) => element['usuario'] == emailLController.text, orElse: () => null);
+
+        if (user != null) {
+          GlobalMemory.to.box.write("isTest", true);
+          GlobalMemory.to.apiUrl = apiUrlTest;
+        } else {
+          GlobalMemory.to.box.write("isTest", false);
+          GlobalMemory.to.apiUrl = apiUrl;
+        }
+      }
+
       LoginResponse loginresponse = await userProvider.login(
         email: emailLController.text,
         password: passwordLController.text,
