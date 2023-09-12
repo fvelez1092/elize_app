@@ -39,7 +39,7 @@ class ModulesResponse {
   dynamic fotoPerfil;
   int idpersonaEstudiante;
   String terminosCondiciones;
-  List<Representado> representados;
+  List<Representado>? representados;
   String? tipoAcceso;
   String institucion;
   bool puedemodificar;
@@ -60,7 +60,7 @@ class ModulesResponse {
         idpersonaEstudiante: json["idpersona_estudiante"] ?? 0,
         terminosCondiciones: json["terminos_condiciones"] ?? '',
         representados: json["representados"] == null
-            ? []
+            ? null
             : List<Representado>.from(json["representados"].map((x) => Representado.fromJson(x))),
         tipoAcceso: json["tipo_acceso"],
         institucion: json["institucion"] ?? '',
@@ -82,7 +82,7 @@ class ModulesResponse {
         "foto_perfil": fotoPerfil,
         "idpersona_estudiante": idpersonaEstudiante,
         "terminos_condiciones": terminosCondiciones,
-        "representados": List<dynamic>.from(representados.map((x) => x.toJson())),
+        "representados": representados == null ? null : List<dynamic>.from(representados!.map((x) => x.toJson())),
         "tipo_acceso": tipoAcceso,
         "institucion": institucion,
         "puedemodificar": puedemodificar,
@@ -128,7 +128,7 @@ class Module {
         modulosDetalle: json["modulos_detalle"] != null
             ? List<ModulosDetalle>.from(json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x)))
             : null,
-        menuMovil: json["menu_movil"] ??true,
+        menuMovil: json["menu_movil"] ?? true,
       );
 
   Map<String, dynamic> toJson() => {

@@ -1,5 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/widgets/alerts.dart';
 // import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
@@ -29,9 +28,9 @@ class AccesTipesController extends GetxController {
     //     }
     //   }
     // } else {
-    if (idAccessType != 3) {
-      return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
-    }
+    // if (idAccessType != 3) {
+    //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+    // }
     // GlobalMemory.to.tipoAccesoSelected = index; porque ya lo hace el metodo de saveAccessTypeSelected
     await GlobalMemory.to.saveAccessTypeSelected(index);
     var nextRoute = Routes.representatives;

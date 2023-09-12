@@ -41,7 +41,7 @@ class DashboardView extends StatelessWidget {
                   index: controller.selectedIndex.value,
                   children: [
                     ...controller.modulesMain // call all my modules
-                        .map((e) => myModules[e.icono] ?? const Text('no hay widget'))
+                        .map((e) => Center(child: myModules[e.icono] ?? const Text('no hay widget')))
                         .toList()
                         .cast<Widget>(),
                   ],

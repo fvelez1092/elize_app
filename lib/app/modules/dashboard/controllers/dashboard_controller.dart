@@ -31,7 +31,7 @@ class DashboardController extends GetxController {
       //   modules.modulos.removeWhere((element) => element.id == 27);
       // }
       // representativesActives = modules.representados;
-      representativeSelected = modules.representados.firstWhere(
+      representativeSelected = modules.representados!.firstWhere(
         (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
       );
       periodos.add(

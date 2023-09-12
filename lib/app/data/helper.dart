@@ -109,7 +109,7 @@ Future<ModulesResponse> fetchInitialData({
   // vamos a actualizard los representatives del globalmemory y de local storage
   if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.accessType.representatives =
-        List.from(respuesta.representados.map((e) => Representative.fromJson(e.toJson())));
+        List.from(respuesta.representados!.map((e) => Representative.fromJson(e.toJson())));
   }
 
   GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
