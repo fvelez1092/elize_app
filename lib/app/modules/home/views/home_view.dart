@@ -175,8 +175,18 @@ class HomeView extends GetView<HomeController> {
       ),
       RowSeeMoreWidget(title: "Actividades activas", onPressed: () {}),
       SizedBox(
-        height: Get.height < 750 ? 125 : 135,
-        child: const CardGenericWidget(isExpanded: true, child: SendActivitiesWidget()),
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 130 : 140,
+        child: const CardGenericWidget(
+            isExpanded: true,
+            child: SendActivitiesWidget(
+              activeActivities: 10,
+              withoutQualification: 5,
+              correctedActivities: 3,
+              dontSendActivities: 2,
+            )),
       ),
       SizedBox(
         height: Get.height < 750 ? 7 : 10,

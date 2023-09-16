@@ -56,13 +56,14 @@ class DashboardView extends StatelessWidget {
                 .map(
                   (e) => BottomNavigationBarItem(
                     icon: Icon(
-                      myIconsModules[e.icono],
+                      myIconsModules[e.icono] ?? Icons.error,
                       size: 30,
                       color: Get.theme.colorScheme.onPrimary,
                     ),
                     label: e.modulo,
                     backgroundColor: Get.theme.colorScheme.surface,
-                    activeIcon: Icon(myIconsModules[e.icono], size: 30, color: Get.theme.colorScheme.primary),
+                    activeIcon:
+                        Icon(myIconsModules[e.icono] ?? Icons.error, size: 30, color: Get.theme.colorScheme.primary),
                   ),
                 )
                 .toList()
