@@ -5,6 +5,8 @@ import 'package:elize/app/modules/home/widgets/activitie_pending_widget.dart';
 import 'package:elize/app/modules/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/home/widgets/comunication_widget2.dart';
 import 'package:elize/app/modules/home/widgets/my_info_widget.dart';
+import 'package:elize/app/modules/home/widgets/personal/send_activities_widget.dart';
+import 'package:elize/app/modules/home/widgets/personal/send_comunications_widget.dart';
 import 'package:elize/app/modules/home/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -141,6 +143,44 @@ class HomeView extends GetView<HomeController> {
   }
 
   List<Widget> homePersonal() {
-    return [const Text("hola")];
+    return [
+      MyInfoWidget(),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      RowSeeMoreWidget(
+        title: "Comunicaciones",
+        onPressed: () {
+          // ir a actividades pendientes 22
+          // dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+          //     // url de aula virtual
+          //     element.url == "aula_virtual"));
+        },
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 125 : 135,
+        child: const CardGenericWidget(
+            isExpanded: true,
+            child: SendComunicationWidget(
+              percent: 51.0,
+              totalRead: 100,
+              totalSend: 120,
+            )),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      RowSeeMoreWidget(title: "Actividades activas", onPressed: () {}),
+      SizedBox(
+        height: Get.height < 750 ? 125 : 135,
+        child: const CardGenericWidget(isExpanded: true, child: SendActivitiesWidget()),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+    ];
   }
 }
