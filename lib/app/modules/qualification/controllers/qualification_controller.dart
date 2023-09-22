@@ -105,9 +105,14 @@ class QualificationController extends GetxController {
         });
 
         if (partials.isNotEmpty && idPartialSelected.value == "-1") {
+          // var indexSelected = partials.lastIndexWhere((element) => element.enCurso);
+          // if (indexSelected == -1) {
+          //   partialSelected = partials.last;
+          // } else {
           partialSelected =
               // last variable "estado parcial" == "ABIERTO"
               partials.lastWhere((element) => element.enCurso);
+          // }
           if (isFirst) idPartialSelected.value = partialSelected.id.toString();
         }
         await fetchNotes();
