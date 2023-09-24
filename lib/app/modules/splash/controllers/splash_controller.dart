@@ -102,7 +102,7 @@ class SplashController extends GetxController {
         // Get.offAllNamed(Routes.dashboard, arguments: response);
       } catch (e) {
         // print(e);
-        showSnackBar("Error al cargar los modulos", type: TypeSnackBar.error);
+         showSnackBar("Error al cargar los modulos", type: TypeSnackBar.error);
       }
     } else {
       // si tengo instituciones

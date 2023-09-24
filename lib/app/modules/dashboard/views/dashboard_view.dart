@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
@@ -80,6 +82,10 @@ class DashboardView extends StatelessWidget {
           ),
         ),
         drawer: MyDrawer(),
+        floatingActionButton: GlobalMemory.to.isPersonal
+            ? SpeedDialPersonalWidget(
+                modulosDetalle: controller.modulesMain.firstWhere((element) => element.id == 13).modulosDetalle!)
+            : null,
       ),
     );
   }

@@ -44,6 +44,15 @@ String valorParseado(double number) {
   return number.toStringAsFixed(2);
 }
 
+int hexaintFromString(String strCode) {
+  // if has 0x remove it
+  if (strCode.startsWith('0x')) {
+    strCode = strCode.substring(2);
+  }
+
+  return int.parse(strCode, radix: 16);
+}
+
 Future<void> logout({String? text}) async {
   GlobalMemory.to.isLogout = true;
   await EasyLoading.show(

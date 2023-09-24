@@ -39,3 +39,11 @@ final Map<String, IconData> myIconsModules = {
   "note_alt": Icons.note_alt_outlined,
   "sticky_note_2": Icons.sticky_note_2_outlined
 };
+
+// objeto con propiedad numerico o algo parecido que acepte numerico como clave
+final Map<int, int> iconsSpeedPersonal = {
+  // lapisito de edit
+  90: Icons.edit_outlined.codePoint
+};
+// si tengo Icons.edit_outlined.codePoint lo puedo convertir a icono con IconData(0xe3c9, fontFamily: 'MaterialIcons')
+IconData iconDataSpeedPersonal(int codePoint) => IconData(codePoint, fontFamily: 'MaterialIcons');

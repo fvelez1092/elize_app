@@ -1,0 +1,75 @@
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/modules/utils/modules.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:get/get.dart';
+
+class SpeedDialPersonalWidget extends StatelessWidget {
+  const SpeedDialPersonalWidget({super.key, required this.modulosDetalle});
+  final List<ModulosDetalle> modulosDetalle;
+  @override
+  Widget build(BuildContext context) {
+    return SpeedDial(
+      // animatedIcon: AnimatedIcons.menu_close,
+      icon: Icons.add, // cambiar el icono de hamburguesa
+      activeIcon: Icons.close, // cambiar el icono de cerrar
+      animatedIconTheme: const IconThemeData(size: 22.0),
+      closeManually: false,
+      spacing: 15,
+      curve: Curves.bounceIn,
+      overlayColor: Colors.white,
+
+      overlayOpacity: 0.53,
+      onOpen: () {}, //print('OPENING DIAL'),
+      onClose: () {}, //print('DIAL CLOSED'),
+      tooltip: 'Actividades',
+      heroTag: 'speed-dial-hero-tag',
+      backgroundColor: Get.theme.colorScheme.primary,
+      foregroundColor: Colors.white,
+      elevation: 8.0,
+      // childPadding: const EdgeInsets.all(0),
+      // shape: const CircleBorder(),
+      children: modulosDetalle
+          .map((e) =>
+              // este tiene una propiedad que es una lista por cada item quiero un speedDialChild
+              e.actividades.where((element) => element.privilegios.first.visualizar).map((e) => SpeedDialChild(
+                    child: Icon(
+                      iconDataSpeedPersonal(hexaintFromString("0xe038")),
+                      size: 20,
+                      color: Get.theme.colorScheme.onBackground,
+                    ),
+                    backgroundColor: Get.theme.colorScheme.primary,
+                    // label: e.actividad,
+                    labelWidget: Container(
+                      width: Get.width - 80,
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color:
+                            // Colors.transparent
+                            Get.theme.colorScheme.primary,
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Text(
+                        e.actividad,
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.onPrimary,
+                          fontSize: Get.height < 750 ? 13 : 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    onTap: () {
+                      // Get.toNamed(Routes.classActivityDetail, arguments: e);
+                      e.privilegios.first.registrar ? print("registrar") : print("no registrar");
+                    },
+                  )))
+          .expand((element) => element)
+          .toList(),
+
+      child: const Icon(Icons.add),
+    );
+  }
+}
