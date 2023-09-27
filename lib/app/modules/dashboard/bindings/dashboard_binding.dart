@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/providers/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/activitie_provider.dart';
 import 'package:elize/app/data/providers/calendar_provider.dart';
@@ -10,6 +11,7 @@ import 'package:elize/app/data/providers/total_home_provider.dart';
 import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/task/controllers/task_controller.dart';
@@ -23,38 +25,42 @@ class DashboardBinding extends Bindings {
     Get.lazyPut<DashboardController>(
       () => DashboardController(),
     );
-    Get.put<HomeController>(HomeController(
-      app: Get.put(ActivitiePendingProvider()),
-      cp: Get.put(ComunicationProvider()),
-      totalHomeProvider: Get.put(TotalHomeProvider()),
-    ));
-    Get.lazyPut<RoomClassController>(
-      () => RoomClassController(cp: Get.put(ClassRoomProvider())),
-    );
+    if (GlobalMemory.to.isPersonal) {
+      Get.put<HomePersonalController>(HomePersonalController());
+    } else {
+      Get.put<HomeController>(HomeController(
+        app: Get.put(ActivitiePendingProvider()),
+        cp: Get.put(ComunicationProvider()),
+        totalHomeProvider: Get.put(TotalHomeProvider()),
+      ));
+      Get.lazyPut<RoomClassController>(
+        () => RoomClassController(cp: Get.put(ClassRoomProvider())),
+      );
 
-    Get.lazyPut<QualificationController>(
-        () => QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
+      Get.lazyPut<QualificationController>(
+          () => QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
-    Get.lazyPut<ComunicationsController>(
-      () => ComunicationsController(cp: Get.find()),
-    );
+      Get.lazyPut<ComunicationsController>(
+        () => ComunicationsController(cp: Get.find()),
+      );
 
-    Get.lazyPut<CalendarController>(() => CalendarController(cp: Get.put(CalendarProvider())));
+      Get.lazyPut<CalendarController>(() => CalendarController(cp: Get.put(CalendarProvider())));
 
-    // Get.lazyPut<CollectingController>(() => CollectingController(
-    //       cp: Get.put(CollectingProvider()),
-    //       ewp: Get.put(ExpiredWalletProvider()),
-    //       mpp: Get.put(MadePaymentsProvider()),
-    //     ));
+      // Get.lazyPut<CollectingController>(() => CollectingController(
+      //       cp: Get.put(CollectingProvider()),
+      //       ewp: Get.put(ExpiredWalletProvider()),
+      //       mpp: Get.put(MadePaymentsProvider()),
+      //     ));
 
-    Get.lazyPut<TaskController>(
-      () => TaskController(
-        ap: Get.put(TaskProvider()),
-      ),
-    );
-    Get.lazyPut<ActivitieProvider>(
-      () => ActivitieProvider(),
-      fenix: true,
-    );
+      Get.lazyPut<TaskController>(
+        () => TaskController(
+          ap: Get.put(TaskProvider()),
+        ),
+      );
+      Get.lazyPut<ActivitieProvider>(
+        () => ActivitieProvider(),
+        fenix: true,
+      );
+    }
   }
 }

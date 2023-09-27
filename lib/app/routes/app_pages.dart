@@ -51,6 +51,10 @@ import 'package:elize/app/modules/pay-register/bindings/pay_register_binding.dar
 import 'package:elize/app/modules/pay-register/views/pay_register_view.dart';
 import 'package:elize/app/modules/period/bindings/period_binding.dart';
 import 'package:elize/app/modules/period/views/period_view.dart';
+import 'package:elize/app/modules/personal/create-activitie/bindings/create_activitie_binding.dart';
+import 'package:elize/app/modules/personal/create-activitie/views/create_activitie_view.dart';
+import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_binding.dart';
+import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -276,6 +280,16 @@ class AppPages {
       name: _Paths.justificationRegister,
       page: () => const JustificationRegisterView(),
       binding: JustificationRegisterBinding(),
+    ),
+    GetPage(
+      name: _Paths.createActivitie,
+      page: () => const CreateActivitieView(),
+      binding: CreateActivitieBinding(),
+    ),
+    GetPage(
+      name: _Paths.homePersonal,
+      page: () => const HomePersonalView(),
+      binding: HomePersonalBinding(),
     ),
   ];
 }

@@ -1,0 +1,117 @@
+import 'package:elize/app/modules/home/widgets/activitie_pending_widget.dart';
+import 'package:elize/app/modules/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/home/widgets/row_see_more_widget.dart';
+import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
+import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
+import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../controllers/home_personal_controller.dart';
+
+class HomePersonalView extends GetView<HomePersonalController> {
+  const HomePersonalView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      // controller: controller.refreshController,
+      onRefresh: controller.onRefreshData,
+      child: BodyWidget(
+        // crossAxisAlignment: CrossAxisAlignment.end,
+        children: homePersonal(),
+      ),
+    );
+  }
+
+  List<Widget> homePersonal() {
+    return [
+      MyInfoPersonalWidget(loadingTotal: controller.isLoading),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      RowSeeMoreWidget(
+        title: "Comunicaciones",
+        onPressed: () {
+          // ir a actividades pendientes 22
+          // dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+          //     // url de aula virtual
+          //     element.url == "aula_virtual"));
+        },
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 125 : 135,
+        child: CardGenericWidget(
+            isExpanded: true,
+            child: Obx(
+              () => SendComunicationWidget(
+                percent: controller.percent,
+                totalRead: 100,
+                totalSend: 120,
+                loading: controller.isLoading.value,
+              ),
+            )),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      RowSeeMoreWidget(title: "Actividades activas", onPressed: () {}),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 130 : 140,
+        child: const CardGenericWidget(
+            isExpanded: true,
+            child: SendActivitiesWidget(
+              activeActivities: 10,
+              withoutQualification: 5,
+              correctedActivities: 3,
+              dontSendActivities: 2,
+            )),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 130 : 150,
+        child: Obx(
+          () => controller.activities.isEmpty && !controller.isLoading.value
+              ? DontDataWidget(
+                  svgDir: 'assets/svgs/si-comunication.svg',
+                  textTitle: "No hay comunicaciones no leídas",
+                  textSubtitle: "¡Genial!, no tienes comunicaciones por leer",
+                  height: Get.height < 750 ? 70 : 80,
+                  width: Get.height < 750 ? 70 : 80,
+                )
+              : ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: controller.isLoading.value ? 5 : controller.activities.length,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (controller.isLoading.value) return;
+                        // Get.find<ComunicationsController>().onTapComunication(
+                        //   controller.dontReadComunications[index],
+                        // );
+                      },
+                      child: CardGenericWidget(
+                        margin: const EdgeInsets.only(right: 15),
+                        child: ActivityPendingWidget(
+                          activity: controller.isLoading.value ? null : controller.activities[index],
+                          loading: controller.isLoading.value,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ),
+    ];
+  }
+}

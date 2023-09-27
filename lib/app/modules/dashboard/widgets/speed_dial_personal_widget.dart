@@ -1,6 +1,7 @@
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/modules/utils/modules.dart';
+import 'package:elize/app/modules/utils/modules_personal.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
@@ -61,10 +62,13 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                         textAlign: TextAlign.center,
                       ),
                     ),
-                    onTap: () {
-                      // Get.toNamed(Routes.classActivityDetail, arguments: e);
-                      e.privilegios.first.registrar ? print("registrar") : print("no registrar");
-                    },
+                    onTap: e.privilegios.first.registrar
+                        ? () {
+                            if (e.id == 90) {
+                              Get.toNamed(Routes.createActivitie);
+                            }
+                          }
+                        : null,
                   )))
           .expand((element) => element)
           .toList(),

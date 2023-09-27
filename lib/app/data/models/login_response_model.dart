@@ -128,7 +128,7 @@ class TiposAcceso {
   int idtipoAcceso;
   String tipoAcceso;
   List<Representative>? representatives;
-  List<DatosPersonal>? datosPersonal;
+  List<Period>? datosPersonal;
 
   factory TiposAcceso.fromJson(Map<String, dynamic> json) => TiposAcceso(
         idtipoAcceso: json["idtipo_acceso"],
@@ -136,9 +136,8 @@ class TiposAcceso {
         representatives: json["idtipo_acceso"] == 3
             ? List<Representative>.from(json["datos"].map((x) => Representative.fromJson(x)))
             : null,
-        datosPersonal: json["idtipo_acceso"] == 2
-            ? List<DatosPersonal>.from(json["datos"].map((x) => DatosPersonal.fromJson(x)))
-            : null,
+        datosPersonal:
+            json["idtipo_acceso"] == 2 ? List<Period>.from(json["datos"].map((x) => Period.fromJson(x))) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -204,7 +203,7 @@ class Representative {
       };
 }
 
-class DatosPersonal {
+class Period {
   int idperiodo;
   String periodo;
   String anioEscolar;
@@ -219,7 +218,7 @@ class DatosPersonal {
   bool estado;
   List<Rol> roles;
 
-  DatosPersonal({
+  Period({
     required this.idperiodo,
     required this.periodo,
     required this.anioEscolar,
@@ -235,7 +234,7 @@ class DatosPersonal {
     required this.roles,
   });
 
-  factory DatosPersonal.fromJson(Map<String, dynamic> json) => DatosPersonal(
+  factory Period.fromJson(Map<String, dynamic> json) => Period(
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
         anioEscolar: json["anio_escolar"],

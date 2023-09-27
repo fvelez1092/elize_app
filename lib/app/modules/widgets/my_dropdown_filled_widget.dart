@@ -16,7 +16,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
       () => Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         margin: const EdgeInsets.symmetric(vertical: 5),
-        height: 40,
+        height: 45,
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),

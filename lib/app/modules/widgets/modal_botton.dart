@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
-modalBottomRepresentatives(context, {List<Representado>? representatives, List<DatosPersonal>? periodos}) {
+modalBottomRepresentatives(context, {List<Representado>? representatives, List<Period>? periodos}) {
   var length = GlobalMemory.to.isPersonal ? periodos!.length : representatives!.length;
   // var length = 10;
   showModalBottomSheet(
@@ -20,12 +20,14 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<D
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SizedBox(
+        return Container(
           // height: Get.size.height * 0.75,
           height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
               ? MediaQuery.of(context).size.height * 0.65
               : (length * 75) + 150,
-          // padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+          padding: const EdgeInsets.only(
+            top: 20,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -83,9 +85,12 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<D
                         return GestureDetector(
                           onTap: () {
                             representatives != null
-                                ? dashboardController.onTapCardChangeRepresentativeRole(index)
+                                ? dashboardController.onTapCardChangeRepresentativeRole(
+                                    index: index,
+                                  )
                                 : showModalRoles(
-                                    GlobalMemory.to.periodSelected.roles,
+                                    roles: GlobalMemory.to.accessType.datosPersonal![index].roles,
+                                    indexPeriod: index,
                                   );
                           },
                           child: CardRepresentateWidget(
@@ -93,7 +98,7 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<D
                             course: representatives?[index].curso,
                             paralelo: representatives?[index].paralelo,
                             modality: "[${representatives?[index].seccion}]",
-                            urlImage: representatives?[index].rutaFoto,
+                            urlImage: representatives?[index].rutaFoto ?? periodos![index].logoPeriodo!.thumbnail,
                             isSelected: (!GlobalMemory.to.isPersonal &&
                                     representatives?[index].idpersonaEstudiante ==
                                         dashboardController.representativeSelected!.idpersonaEstudiante) ||
@@ -110,7 +115,7 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<D
       });
 }
 
-void showModalRoles(List<Rol> roles) {
+void showModalRoles({required List<Rol> roles, required indexPeriod}) {
   Get.dialog(
     AlertDialog(
       shape: const RoundedRectangleBorder(
@@ -135,11 +140,16 @@ void showModalRoles(List<Rol> roles) {
             return GestureDetector(
               onTap: () {
                 // controller.onTapCard(index);
-                dashboardController.onTapCardChangeRepresentativeRole(index);
+                dashboardController.onTapCardChangeRepresentativeRole(
+                  index: index,
+                  indexPeriod: indexPeriod,
+                );
               },
               child: CardRepresentateWidget(
-                names: GlobalMemory.to.periodSelected.roles[index].rol,
-                isSelected: roles[index].idrol == GlobalMemory.to.idRolSelected,
+                names: GlobalMemory.to.periods[indexPeriod].roles[index].rol,
+                isSelected:
+                    GlobalMemory.to.periodSelected.idperiodo == GlobalMemory.to.periods[indexPeriod].idperiodo &&
+                        GlobalMemory.to.periods[indexPeriod].roles[index].idrol == GlobalMemory.to.rol.idrol,
               ),
             );
           },

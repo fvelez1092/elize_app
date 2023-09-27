@@ -10,9 +10,12 @@ import 'package:skeletons/skeletons.dart';
 // import encrypt
 
 class MyInfoWidget extends StatelessWidget {
-  MyInfoWidget({super.key});
+  const MyInfoWidget({
+    super.key,
+    required this.loadingTotal,
+  });
 
-  final homeController = Get.find<HomeController>();
+  final RxBool loadingTotal;
   @override
   Widget build(BuildContext context) {
     return Column(children: [
@@ -26,7 +29,7 @@ class MyInfoWidget extends StatelessWidget {
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                     ? Image.network(
-                        "$filesUrl/${dashboardController.representativeSelected?.rutaFoto ?? dashboardController.personal!.logoPeriodo!.path}",
+                        "$filesUrl/${dashboardController.representativeSelected?.rutaFoto}",
                         fit: BoxFit.contain,
                       )
                     : Image.asset(
@@ -210,7 +213,7 @@ class MyInfoWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            homeController.loadingTotal.value
+            loadingTotal.value
                 ? SkeletonLine(
                     style: SkeletonLineStyle(
                       width: 40,
@@ -229,7 +232,7 @@ class MyInfoWidget extends StatelessWidget {
             const SizedBox(
               height: 3,
             ),
-            homeController.loadingTotal.value
+            loadingTotal.value
                 ? SkeletonLine(
                     style: SkeletonLineStyle(
                       width: 30,

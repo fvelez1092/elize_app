@@ -7,7 +7,7 @@ class ModulesProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-      // if (map['ok'] == true) {
+      // if (map['ok'] == true) {;
       return ModulesResponse.fromJson(map);
       // }
 

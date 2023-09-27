@@ -4,6 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/utils/modules.dart';
+import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +44,9 @@ class DashboardView extends StatelessWidget {
                   index: controller.selectedIndex.value,
                   children: [
                     ...controller.modulesMain // call all my modules
-                        .map((e) => Center(child: myModules[e.icono] ?? const Text('no hay widget')))
+                        .map((e) => GlobalMemory.to.isPersonal
+                            ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
+                            : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
                         .toList()
                         .cast<Widget>(),
                   ],
@@ -58,14 +61,20 @@ class DashboardView extends StatelessWidget {
                 .map(
                   (e) => BottomNavigationBarItem(
                     icon: Icon(
-                      myIconsModules[e.icono] ?? Icons.error,
+                      GlobalMemory.to.isPersonal
+                          ? myIconsModulesPersonal[e.icono] ?? Icons.error
+                          : myIconsModules[e.icono] ?? Icons.error,
                       size: 30,
                       color: Get.theme.colorScheme.onPrimary,
                     ),
                     label: e.modulo,
                     backgroundColor: Get.theme.colorScheme.surface,
-                    activeIcon:
-                        Icon(myIconsModules[e.icono] ?? Icons.error, size: 30, color: Get.theme.colorScheme.primary),
+                    activeIcon: Icon(
+                        GlobalMemory.to.isPersonal
+                            ? myIconsModulesPersonal[e.icono] ?? Icons.error
+                            : myIconsModules[e.icono] ?? Icons.error,
+                        size: 30,
+                        color: Get.theme.colorScheme.primary),
                   ),
                 )
                 .toList()
@@ -84,7 +93,9 @@ class DashboardView extends StatelessWidget {
         drawer: MyDrawer(),
         floatingActionButton: GlobalMemory.to.isPersonal
             ? SpeedDialPersonalWidget(
-                modulosDetalle: controller.modulesMain.firstWhere((element) => element.id == 13).modulosDetalle!)
+                modulosDetalle:
+                    controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ?? [],
+              )
             : null,
       ),
     );

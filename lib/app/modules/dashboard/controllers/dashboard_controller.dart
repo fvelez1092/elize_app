@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
-import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/notification_response_model.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
@@ -21,7 +20,7 @@ class DashboardController extends GetxController {
   // late List<Representado> representativesActives;
   Representado? representativeSelected;
 
-  DatosPersonal? personal;
+  // DatosPersonal? personal;
 
   // Module? collecting;
 // profile
@@ -42,7 +41,7 @@ class DashboardController extends GetxController {
         representativeSelected!.periodo,
       );
     } else {
-      personal = GlobalMemory.to.periodSelected;
+      // personal = GlobalMemory.to.periodSelected;
     }
     modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
     super.onInit();
@@ -91,7 +90,7 @@ class DashboardController extends GetxController {
             idperiodo: representative.idperiodo,
             idpersona: GlobalMemory.to.institution.idpersona,
             idpersonaEstudiante: representative.idpersonaEstudiante,
-            idRol: null,
+            indexRol: null,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             plataforma: "MÓVIL",
@@ -132,23 +131,19 @@ class DashboardController extends GetxController {
     selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
   }
 
-  void onTapCardChangeRepresentativeRole(int index) async {
+  void onTapCardChangeRepresentativeRole({required int index, int? indexPeriod}) async {
     // GlobalMemory.to.representativeSelected = index;
     try {
-      if (!GlobalMemory.to.isPersonal) {
-        // GlobalMemory.to.representativeSelected = index;
-      } else {
-        GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
-      }
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
-            ? GlobalMemory.to.periodSelected.idperiodo
+            ? GlobalMemory.to.periods[indexPeriod!].idperiodo
             : GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
         idpersonaEstudiante:
             GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
-        idRol: GlobalMemory.to.idRolSelected,
+        indexRol: index,
+        indexPeriod: indexPeriod,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",

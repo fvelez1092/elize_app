@@ -1,0 +1,36 @@
+import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
+import 'package:flutter/material.dart';
+
+final Map<String, Widget> myModulesPersonal = {
+  "home": const HomePersonalView(),
+  // "school": const RoomClassView(),
+};
+
+// final Map<String, String> modulesString = {
+//   "home": "Inicio",
+//   "school": "Aula",
+//   "emoji_events": "Calificaciones",
+//   "local_post_office": "Comunicaciones",
+//   "account_balance_wallet": "Colecturía",
+//   "calendar_today": "Calendario",
+//   "note_alt": "Tareas"
+// };
+
+final Map<String, IconData> myIconsModulesPersonal = {
+  "home": Icons.home_outlined,
+  "school": Icons.school_outlined,
+  "emoji_events": Icons.emoji_events_outlined,
+  "local_post_office": Icons.local_post_office_outlined,
+  "account_balance_wallet": Icons.account_balance_wallet_outlined,
+  "calendar_today": Icons.calendar_today_outlined,
+  "note_alt": Icons.note_alt_outlined,
+  "sticky_note_2": Icons.sticky_note_2_outlined
+};
+
+// objeto con propiedad numerico o algo parecido que acepte numerico como clave
+// final Map<int, int> iconsSpeedPersonal = {
+//   // lapisito de edit
+//   90: Icons.edit_outlined.codePoint
+// };
+// si tengo Icons.edit_outlined.codePoint lo puedo convertir a icono con IconData(0xe3c9, fontFamily: 'MaterialIcons')
+IconData iconDataSpeedPersonal(int codePoint) => IconData(codePoint, fontFamily: 'MaterialIcons');

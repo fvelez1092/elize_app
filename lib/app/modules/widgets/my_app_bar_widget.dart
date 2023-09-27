@@ -71,27 +71,27 @@ class MyAppBarWidget extends StatelessWidget {
                       )
                     : Container(),
           ),
-          // if (showChangeRepresentative)
-          InkWell(
-            onTap: () {
-              modalBottomRepresentatives(context,
-                  representatives: dashboardController.modules.representados,
-                  periodos: GlobalMemory.to.accessType.datosPersonal);
-            },
-            child: Container(
-              // padding: const EdgeInsets.all(7),
-              width: Get.height < 750 ? 38 : 42,
-              height: Get.height < 750 ? 38 : 42,
-              decoration: BoxDecoration(
-                color: Get.theme.colorScheme.surface,
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: const Icon(
-                Icons.people,
-                size: 22,
+          if (showChangeRepresentative)
+            InkWell(
+              onTap: () {
+                modalBottomRepresentatives(context,
+                    representatives: dashboardController.modules.representados,
+                    periodos: GlobalMemory.to.accessType.datosPersonal);
+              },
+              child: Container(
+                // padding: const EdgeInsets.all(7),
+                width: Get.height < 750 ? 38 : 42,
+                height: Get.height < 750 ? 38 : 42,
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: const Icon(
+                  Icons.people,
+                  size: 22,
+                ),
               ),
             ),
-          ),
         ],
       ),
     );

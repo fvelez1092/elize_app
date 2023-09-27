@@ -40,6 +40,8 @@ abstract class Routes {
   static const justification = _Paths.justification;
   static const justificationDetail = _Paths.justificationDetail;
   static const justificationRegister = _Paths.justificationRegister;
+  static const createActivitie = _Paths.createActivitie;
+  static const homePersonal = _Paths.homePersonal;
 }
 
 abstract class _Paths {
@@ -79,4 +81,6 @@ abstract class _Paths {
   static const justification = '/justification';
   static const justificationDetail = '/justification-detail';
   static const justificationRegister = '/justification-register';
+  static const createActivitie = '/create-activitie';
+  static const homePersonal = '/home-personal';
 }

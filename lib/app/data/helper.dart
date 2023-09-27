@@ -80,13 +80,15 @@ Future<ModulesResponse> fetchInitialData({
   required int idpersona,
   required int idperiodo,
   required int? idpersonaEstudiante,
-  int? idRol,
+  int? indexRol,
+  int? indexPeriod,
   required String plataforma,
   required String serie,
   bool showLoading = true,
   bool ifFirst = false,
 }) async {
   // isLoading = true;
+
   if (showLoading) {
     await EasyLoading.show(
       dismissOnTap: false,
@@ -97,7 +99,8 @@ Future<ModulesResponse> fetchInitialData({
   if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
   } else {
-    GlobalMemory.to.saveIdRolSelected(idRol: idRol!);
+    GlobalMemory.to.saveRolSelected(index: indexRol!);
+    GlobalMemory.to.savePeriodSelected(indexPeriod!);
   }
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
@@ -106,7 +109,7 @@ Future<ModulesResponse> fetchInitialData({
     idpersona: idpersona,
     idperiodo: idperiodo,
     idpersonaEstudiante: idpersonaEstudiante,
-    idRol: idRol,
+    idRol: idpersonaEstudiante != null ? null:GlobalMemory.to.rol.idrol,
     plataforma: plataforma,
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
@@ -123,6 +126,7 @@ Future<ModulesResponse> fetchInitialData({
 
   GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   return respuesta;
+
   // update();
 }
 

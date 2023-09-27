@@ -21,24 +21,23 @@ class RepresentativesController extends GetxController {
       if (!GlobalMemory.to.isPersonal) {
         // GlobalMemory.to.representativeSelected = index;
       } else {
-        GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
+        GlobalMemory.to.rolSelectedIndex = index;
       }
       var response = await fetchInitialData(
-        idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        idperiodo: GlobalMemory.to.isPersonal
-            ? GlobalMemory.to.periodSelected.idperiodo
-            : GlobalMemory.to.representatives![index].idperiodo,
-        idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:
-            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
-        idRol: GlobalMemory.to.idRolSelected,
-        idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-        tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-        plataforma: "MÓVIL",
-        serie: GlobalMemory.to.userIdDevice!,
-        ifFirst: true
-
-      );
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idperiodo: GlobalMemory.to.isPersonal
+              ? GlobalMemory.to.periodSelected.idperiodo
+              : GlobalMemory.to.representatives![index].idperiodo,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante:
+              GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
+          indexRol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rolSelectedIndex : null,
+          indexPeriod: GlobalMemory.to.isPersonal ? GlobalMemory.to.periodSelectedIndex : null,
+          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+          plataforma: "MÓVIL",
+          serie: GlobalMemory.to.userIdDevice!,
+          ifFirst: true);
       if (response.ok) {
         // await GlobalMemory.to.saveModulesFromRepresentative(
         //     modules: response,

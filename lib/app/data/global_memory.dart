@@ -31,18 +31,19 @@ class GlobalMemory {
   List<Representative>? get representatives => accessType.representatives;
   // Representative get representative => representatives[representativeSelected];
   // late int representativeSelected;
-
-  List<DatosPersonal> get dataPersonal => accessType.datosPersonal!;
-  DatosPersonal get periodSelected => dataPersonal[periodSelectedIndex];
-  late int periodSelectedIndex;
-
-  int? idRolSelected;
-
-  late bool isPersonal;
-
   static GlobalMemory get to => Get.find();
 
   String apiUrl = "";
+
+  // estos solo se van a poder acceder si es personal
+  List<Period> get periods => accessType.datosPersonal!;
+  Period get periodSelected => periods[periodSelectedIndex];
+  Rol get rol => periodSelected.roles[rolSelectedIndex];
+  late int periodSelectedIndex;
+
+  late int rolSelectedIndex;
+
+  late bool isPersonal;
 
   Future<void> logout() async {
     await box.erase();
@@ -109,16 +110,16 @@ class GlobalMemory {
     return null;
   }
 
-  // se guarda el id del rol mas no el index
-  Future<void> saveIdRolSelected({required int idRol}) async {
-    idRolSelected = idRol;
-    await box.write("idRol", idRol);
+  // se guarda index del rol seleccionado
+  Future<void> saveRolSelected({required int index}) async {
+    rolSelectedIndex = index;
+    await box.write("rolSelected", index);
   }
 
-  int? haveIdRol() {
-    if (box.hasData("idRol")) {
-      idRolSelected = box.read("idRol");
-      return idRolSelected;
+  int? haveRol() {
+    if (box.hasData("rolSelected")) {
+      rolSelectedIndex = box.read("rolSelected");
+      return rolSelectedIndex;
     }
     return null;
   }

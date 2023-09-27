@@ -6,6 +6,7 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -30,20 +31,20 @@ class SplashController extends GetxController {
     // nueva logica
     // si ya tengo un estudiante seleccionado
     int? idRepresentative = GlobalMemory.to.haveIdRepresentative();
-    int? idRol = GlobalMemory.to.haveIdRol();
+    int? indexRol = GlobalMemory.to.haveRol();
 
-     bool isTest = GlobalMemory.to.box.read("isTest") ?? false;
-      if (isTest) {
-        GlobalMemory.to.apiUrl = apiUrlTest;
-      } else {
-        GlobalMemory.to.apiUrl = apiUrl;
-      }
+    bool isTest = GlobalMemory.to.box.read("isTest") ?? false;
+    if (isTest) {
+      GlobalMemory.to.apiUrl = apiUrlTest;
+    } else {
+      GlobalMemory.to.apiUrl = apiUrl;
+    }
 
-    if (idRepresentative != null || idRol != null) {
+    if (idRepresentative != null || indexRol != null) {
       while (GlobalMemory.to.userIdDevice == null) {
         await setDeviceId();
       }
-     
+
       // si estoy aqui quiere decir que ya tengo en memoria la institucion y el tipo de acceso
       GlobalMemory.to.haveInstitutions();
       GlobalMemory.to.haveInstitutionSelected();
@@ -77,7 +78,8 @@ class SplashController extends GetxController {
             idperiodo: idRepresentative != null ? representative!.idperiodo : GlobalMemory.to.periodSelected.idperiodo,
             idpersona: GlobalMemory.to.institution.idpersona,
             idpersonaEstudiante: representative?.idpersonaEstudiante,
-            idRol: idRol,
+            indexRol: indexRol,
+            indexPeriod: indexRol!=null? GlobalMemory.to.periodSelectedIndex : null,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             plataforma: "MÓVIL",
@@ -101,8 +103,10 @@ class SplashController extends GetxController {
 
         // Get.offAllNamed(Routes.dashboard, arguments: response);
       } catch (e) {
-        // print(e);
-         showSnackBar("Error al cargar los modulos", type: TypeSnackBar.error);
+        if (kDebugMode) {
+          print(e);
+        }
+        showSnackBar("Error al cargar los modulos", type: TypeSnackBar.error);
       }
     } else {
       // si tengo instituciones

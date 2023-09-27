@@ -1,12 +1,9 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/home/widgets/activitie_pending_widget.dart';
 import 'package:elize/app/modules/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/home/widgets/comunication_widget2.dart';
 import 'package:elize/app/modules/home/widgets/my_info_widget.dart';
-import 'package:elize/app/modules/home/widgets/personal/send_activities_widget.dart';
-import 'package:elize/app/modules/home/widgets/personal/send_comunications_widget.dart';
 import 'package:elize/app/modules/home/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -29,7 +26,7 @@ class HomeView extends GetView<HomeController> {
         onRefresh: controller.onRefreshData,
         child: BodyWidget(
           // crossAxisAlignment: CrossAxisAlignment.end,
-          children: GlobalMemory.to.isPersonal ? homePersonal() : homeRepresentative(),
+          children: homeRepresentative(),
         ),
       ),
     );
@@ -37,7 +34,9 @@ class HomeView extends GetView<HomeController> {
 
   List<Widget> homeRepresentative() {
     return [
-      MyInfoWidget(),
+      MyInfoWidget(
+        loadingTotal: controller.loadingTotal,
+      ),
       SizedBox(
         height: Get.height < 750 ? 7 : 10,
       ),
@@ -139,58 +138,6 @@ class HomeView extends GetView<HomeController> {
       SizedBox(
         height: Get.height < 750 ? 7 : 10,
       )
-    ];
-  }
-
-  List<Widget> homePersonal() {
-    return [
-      MyInfoWidget(),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
-      RowSeeMoreWidget(
-        title: "Comunicaciones",
-        onPressed: () {
-          // ir a actividades pendientes 22
-          // dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-          //     // url de aula virtual
-          //     element.url == "aula_virtual"));
-        },
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 125 : 135,
-        child: const CardGenericWidget(
-            isExpanded: true,
-            child: SendComunicationWidget(
-              percent: 51.0,
-              totalRead: 100,
-              totalSend: 120,
-            )),
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
-      RowSeeMoreWidget(title: "Actividades activas", onPressed: () {}),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 130 : 140,
-        child: const CardGenericWidget(
-            isExpanded: true,
-            child: SendActivitiesWidget(
-              activeActivities: 10,
-              withoutQualification: 5,
-              correctedActivities: 3,
-              dontSendActivities: 2,
-            )),
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
     ];
   }
 }
