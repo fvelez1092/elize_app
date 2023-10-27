@@ -55,6 +55,9 @@ class CreateActivitieController extends GetxController {
     for (var element in controller.dataPartial!.parametrosCalificacion!) {
       parameterCalification.add({"id": element.idParametroCalificacion, "name": element.nombre});
     }
+    for (var element in controller.dataPartial!.modoCalificacion!) {
+      parameterCalification.add({"id": element.idModo, "name": element.nombre});
+    }
     super.onInit();
   }
 

@@ -36,12 +36,14 @@ class PartialCurse {
   List<CursosParalelo>? cursosParalelos;
   List<Clase>? clases;
   List<ParametrosCalificacion>? parametrosCalificacion;
+  List<ModoCalificacion>? modoCalificacion;
 
   PartialCurse({
     this.parciales,
     this.cursosParalelos,
     this.clases,
     this.parametrosCalificacion,
+    this.modoCalificacion,
   });
 
   factory PartialCurse.fromJson(Map<String, dynamic> json) => PartialCurse(
@@ -55,6 +57,9 @@ class PartialCurse {
             ? []
             : List<ParametrosCalificacion>.from(
                 json["parametrosCalificacion"]!.map((x) => ParametrosCalificacion.fromJson(x))),
+        modoCalificacion: json["modoCalificacion"] == null
+            ? []
+            : List<ModoCalificacion>.from(json["modoCalificacion"]!.map((x) => ModoCalificacion.fromJson(x))),
       );
 
   // Map<String, dynamic> toJson() => {
@@ -213,6 +218,31 @@ class ParametrosCalificacion {
         orden: json["orden"],
         color: json["color"],
         tareas: json["tareas"],
+      );
+
+  // Map<String, dynamic> toJson() => {
+  //     "idParametroCalificacion": idParametroCalificacion,
+  //     "nombre": nombre,
+  //     "alias": alias,
+  //     "valor": valor,
+  //     "orden": orden,
+  //     "color": color,
+  //     "tareas": tareas,
+  // };
+}
+
+class ModoCalificacion {
+  int? idModo;
+  String? nombre;
+
+  ModoCalificacion({
+    this.idModo,
+    this.nombre,
+  });
+
+  factory ModoCalificacion.fromJson(Map<String, dynamic> json) => ModoCalificacion(
+        idModo: json["idModo"],
+        nombre: json["nombre"],
       );
 
   // Map<String, dynamic> toJson() => {
