@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/activitie_pending_response_model.dart';
+import 'package:elize/app/data/models/personal/home_personal_response_model.dart';
 import 'package:get/get.dart';
 
 class HomePersonalProvider extends GetConnect {
@@ -8,24 +8,19 @@ class HomePersonalProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
-      return ActivitiePendingResponseModel.fromJson(map);
+      return HomePersonalResponseModel.fromJson(map);
       // }
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + activitiePendingUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + homePersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<ActivitiePendingResponseModel> getActivitiesPending(
-      {required int idPediodo,
-      required int idPersonaEstudiante,
-      required int idMatricula,
-      required int idestudiante,
-      required String token}) async {
+  Future<HomePersonalResponseModel> getData({required String token, required int idParcial}) async {
     ////print(body);
     final response = await get(
-      '?idpersona_estudiante=$idPersonaEstudiante',
+      '?idparcial=$idParcial',
       headers: {
         "x-access-token": token,
       },

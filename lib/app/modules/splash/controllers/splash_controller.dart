@@ -55,16 +55,10 @@ class SplashController extends GetxController {
               .firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative)
           : null;
 
-      // var modules = GlobalMemory.to.haveModulesFromRepresentative(
-      //     idPerosnaEstudiante: idRepresentative);
-
       if (idRepresentative == null) {
-        // var index =
-        //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
-        // GlobalMemory.to.representativeSelected = index;
         GlobalMemory.to.havePeriodSelected();
-        // }else{
       }
+
       // por lo tanto ya tengo en memoria la institucion y el tipo de acceso
 
       try {
@@ -79,7 +73,7 @@ class SplashController extends GetxController {
             idpersona: GlobalMemory.to.institution.idpersona,
             idpersonaEstudiante: representative?.idpersonaEstudiante,
             indexRol: indexRol,
-            indexPeriod: indexRol!=null? GlobalMemory.to.periodSelectedIndex : null,
+            indexPeriod: indexRol != null ? GlobalMemory.to.periodSelectedIndex : null,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             plataforma: "MÓVIL",

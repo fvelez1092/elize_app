@@ -4,22 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyDropDownFilledWidget extends StatelessWidget {
-  const MyDropDownFilledWidget({super.key, required this.selected, required this.list, required this.type});
+  const MyDropDownFilledWidget({
+    super.key,
+    required this.selected,
+    required this.list,
+    this.type =Map,
+    this.haveMargin = true,
+  });
 
   final RxString selected;
   final List list;
   final Type type;
-
+  final bool haveMargin;
   @override
   Widget build(BuildContext context) {
     return Obx(
       () => Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
-        margin: const EdgeInsets.symmetric(vertical: 5),
+        margin: haveMargin ? const EdgeInsets.symmetric(vertical: 5) : const EdgeInsets.all(0),
         height: 45,
         width: double.infinity,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(5),
           color: Get.theme.colorScheme.onBackground,
         ),
         child: list.isNotEmpty
@@ -39,7 +45,11 @@ class MyDropDownFilledWidget extends StatelessWidget {
                             : type == PaymentType
                                 ? e.tipo
                                 : e["name"],
-                        style: TextStyle(color: Get.theme.colorScheme.onSurface, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.onSurface,
+                          fontWeight: FontWeight.normal,
+                          fontSize: Get.height < 750 ? 11 : 12,
+                        ),
                       ),
                     );
                   }).toList(),

@@ -12,9 +12,14 @@ class MyInfoPersonalWidget extends StatelessWidget {
   const MyInfoPersonalWidget({
     super.key,
     required this.loadingTotal,
+    required this.totalComunications,
+    required this.totalActivities,
   });
 
-  final RxBool loadingTotal;
+  final bool loadingTotal;
+  final int totalComunications;
+  final int totalActivities;
+
   @override
   Widget build(BuildContext context) {
     return Column(children: [
@@ -46,7 +51,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(dashboardController.representativeSelected?.estudiante ?? "Mi nombre de profe",
+                Text(GlobalMemory.to.institution.nombresUsuario,
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 12 : 15,
                         color: Get.theme.colorScheme.onPrimary,
@@ -55,9 +60,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
                   height: 5,
                 ),
                 Text(
-                  GlobalMemory.to.isPersonal
-                      ? "PROFE"
-                      : "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
+                  GlobalMemory.to.rol.rol,
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 11 : 14,
                       color: Get.theme.colorScheme.onSurface,
@@ -119,8 +122,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
             //       value: dashboardController.periodos.indexOf(e).toString(),
             //       child:
             Text(
-          // e,
-          dashboardController.representativeSelected?.periodo ?? "2024---",
+          GlobalMemory.to.periodSelected.periodo,
           style: TextStyle(
             color: Get.theme.colorScheme.surface,
             fontWeight: FontWeight.w500,
@@ -145,16 +147,14 @@ class MyInfoPersonalWidget extends StatelessWidget {
             onTap: () => Get.toNamed(Routes.collecting),
             child: Container(
               color: Colors.transparent,
-              child: Obx(
-                () => subItem(
-                    icon: Icons.account_balance_wallet_outlined,
-                    text:
-                        //  controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
-                        "Comunicaciones",
-                    value:
-                        // controller.totalDeuda.value == 0 ? "deuda" : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
-                        120.toString()),
-              ),
+              child: subItem(
+                  icon: Icons.account_balance_wallet_outlined,
+                  text:
+                      //  controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
+                      "Comunicaciones",
+                  value:
+                      // controller.totalDeuda.value == 0 ? "deuda" : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
+                      totalComunications.toString()),
             ),
           ),
         ),
@@ -178,16 +178,14 @@ class MyInfoPersonalWidget extends StatelessWidget {
             child: Container(
               color: Colors.transparent,
               margin: const EdgeInsets.only(left: 10),
-              child: Obx(
-                () => subItem(
-                    icon: Icons.school_outlined,
-                    text:
-                        //  controller.totalTareas.value == 0 ? "Sin" : "Tareas",
-                        "Actividades",
-                    value:
-                        // controller.totalTareas.value == 0 ? "tareas" : controller.totalTareas.value.toString(),
-                        10.toString()),
-              ),
+              child: subItem(
+                  icon: Icons.school_outlined,
+                  text:
+                      //  controller.totalTareas.value == 0 ? "Sin" : "Tareas",
+                      "Actividades",
+                  value:
+                      // controller.totalTareas.value == 0 ? "tareas" : controller.totalTareas.value.toString(),
+                      totalActivities.toString()),
             ),
           ),
         ),
@@ -223,44 +221,46 @@ class MyInfoPersonalWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                loadingTotal.value
-                    ? SkeletonLine(
-                        style: SkeletonLineStyle(
-                          width: 40,
-                          height: Get.height < 750 ? 12 : 15,
-                          borderRadius: BorderRadius.circular(5),
+                 loadingTotal
+                      ? SkeletonLine(
+                          style: SkeletonLineStyle(
+                            width: 40,
+                            height: Get.height < 750 ? 12 : 15,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        )
+                      : Text(
+                          text,
+                          style: TextStyle(
+                            color: Get.theme.colorScheme.surface,
+                            fontWeight: FontWeight.w500,
+                            fontSize: Get.height < 750 ? 12 : 15,
+                          ),
+                          // softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
-                      )
-                    : Text(
-                        text,
-                        style: TextStyle(
-                          color: Get.theme.colorScheme.surface,
-                          fontWeight: FontWeight.w500,
-                          fontSize: Get.height < 750 ? 12 : 15,
-                        ),
-                        // softWrap: true,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      ),
+                
                 const SizedBox(
                   height: 3,
                 ),
-                loadingTotal.value
-                    ? SkeletonLine(
-                        style: SkeletonLineStyle(
-                          width: 30,
-                          height: Get.height < 750 ? 12 : 15,
-                          borderRadius: BorderRadius.circular(5),
+                 loadingTotal
+                      ? SkeletonLine(
+                          style: SkeletonLineStyle(
+                            width: 30,
+                            height: Get.height < 750 ? 12 : 15,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        )
+                      : Text(
+                          value,
+                          style: TextStyle(
+                            color: Get.theme.colorScheme.surface,
+                            fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
+                            fontSize: Get.height < 750 ? 12 : 14,
+                          ),
                         ),
-                      )
-                    : Text(
-                        value,
-                        style: TextStyle(
-                          color: Get.theme.colorScheme.surface,
-                          fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
-                          fontSize: Get.height < 750 ? 12 : 14,
-                        ),
-                      ),
+                
               ],
             ),
           ),

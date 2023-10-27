@@ -28,7 +28,13 @@ class HomePersonalView extends GetView<HomePersonalController> {
 
   List<Widget> homePersonal() {
     return [
-      MyInfoPersonalWidget(loadingTotal: controller.isLoading),
+      Obx(
+        () => MyInfoPersonalWidget(
+          loadingTotal: controller.isLoading.value,
+          totalActivities: controller.data?.aula.actividadesActivas ?? 0,
+          totalComunications: controller.data?.comunicaciones.enviadas ?? 0,
+        ),
+      ),
       SizedBox(
         height: Get.height < 750 ? 7 : 10,
       ),
@@ -50,9 +56,9 @@ class HomePersonalView extends GetView<HomePersonalController> {
             isExpanded: true,
             child: Obx(
               () => SendComunicationWidget(
-                percent: controller.percent,
-                totalRead: 100,
-                totalSend: 120,
+                percent: controller.data?.comunicaciones.porcentaje ?? 0.0,
+                totalRead: controller.data?.comunicaciones.leidas ?? 0,
+                totalSend: controller.data?.comunicaciones.enviadas ?? 0,
                 loading: controller.isLoading.value,
               ),
             )),
@@ -66,13 +72,16 @@ class HomePersonalView extends GetView<HomePersonalController> {
       ),
       SizedBox(
         height: Get.height < 750 ? 130 : 140,
-        child: const CardGenericWidget(
+        child: CardGenericWidget(
             isExpanded: true,
-            child: SendActivitiesWidget(
-              activeActivities: 10,
-              withoutQualification: 5,
-              correctedActivities: 3,
-              dontSendActivities: 2,
+            child: Obx(
+              () => SendActivitiesWidget(
+                activeActivities: controller.data?.aula.actividadesActivas ?? 0,
+                withoutQualification: controller.data?.aula.estudiantesSinCalificar ?? 0,
+                correctedActivities: controller.data?.aula.estudiantesConCorreccion ?? 0,
+                dontSendActivities: controller.data?.aula.estudiantesSinEntregar ?? 0,
+                loading: controller.isLoading.value,
+              ),
             )),
       ),
       SizedBox(
@@ -81,7 +90,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
       SizedBox(
         height: Get.height < 750 ? 130 : 150,
         child: Obx(
-          () => controller.activities.isEmpty && !controller.isLoading.value
+          () => (controller.data?.aula.actividades.isEmpty ?? true) && !controller.isLoading.value
               ? DontDataWidget(
                   svgDir: 'assets/svgs/si-comunication.svg',
                   textTitle: "No hay comunicaciones no leídas",
@@ -91,7 +100,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
                 )
               : ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: controller.isLoading.value ? 5 : controller.activities.length,
+                  itemCount: controller.isLoading.value ? 5 : controller.data!.aula.actividades.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
@@ -103,7 +112,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
                       child: CardGenericWidget(
                         margin: const EdgeInsets.only(right: 15),
                         child: ActivityPendingWidget(
-                          activity: controller.isLoading.value ? null : controller.activities[index],
+                          activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
                           loading: controller.isLoading.value,
                         ),
                       ),

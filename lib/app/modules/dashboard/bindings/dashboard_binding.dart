@@ -6,6 +6,8 @@ import 'package:elize/app/data/providers/class_room_provider.dart';
 import 'package:elize/app/data/providers/comunication_provider.dart';
 import 'package:elize/app/data/providers/note_provider.dart';
 import 'package:elize/app/data/providers/partial_provider.dart';
+import 'package:elize/app/data/providers/personal/home_personal_provider.dart';
+import 'package:elize/app/data/providers/personal/partiales_curse_provider.dart';
 import 'package:elize/app/data/providers/task_provider.dart';
 import 'package:elize/app/data/providers/total_home_provider.dart';
 import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart';
@@ -26,7 +28,12 @@ class DashboardBinding extends Bindings {
       () => DashboardController(),
     );
     if (GlobalMemory.to.isPersonal) {
-      Get.put<HomePersonalController>(HomePersonalController());
+      Get.put<HomePersonalController>(
+        HomePersonalController(
+          hpp: Get.put(HomePersonalProvider()),
+          pcp: Get.put(PartialCurseProvider()),
+        ),
+      );
     } else {
       Get.put<HomeController>(HomeController(
         app: Get.put(ActivitiePendingProvider()),

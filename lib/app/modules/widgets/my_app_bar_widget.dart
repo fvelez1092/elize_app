@@ -6,10 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyAppBarWidget extends StatelessWidget {
-  const MyAppBarWidget({super.key, this.text, this.onPressedBack, this.showChangeRepresentative = false});
+  const MyAppBarWidget({super.key, this.text, this.onPressedBack, this.showChangeRepresentative = false, this.actions});
   final String? text;
   final VoidCallback? onPressedBack;
   final bool showChangeRepresentative;
+  final List<Widget>? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +92,10 @@ class MyAppBarWidget extends StatelessWidget {
                   size: 22,
                 ),
               ),
+            ),
+          if (actions != null)
+            Row(
+              children: actions!,
             ),
         ],
       ),

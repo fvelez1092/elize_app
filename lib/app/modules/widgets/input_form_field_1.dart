@@ -20,6 +20,7 @@ class InputWidget extends StatelessWidget {
   final bool border;
   final Function? onTapIcon;
   final Function? onSubmitted;
+  final int maxLines;
 
   InputWidget(
       {Key? key,
@@ -38,7 +39,8 @@ class InputWidget extends StatelessWidget {
       this.onTap,
       this.border = false,
       this.onSubmitted,
-      this.selectAllOnTap = false})
+      this.selectAllOnTap = false,
+      this.maxLines = 1})
       : super(key: key) {
     oscureText.value = oscure;
   }
@@ -49,13 +51,12 @@ class InputWidget extends StatelessWidget {
     return Container(
         // margin: const EdgeInsets.symmetric(vertical: 5),
         // padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+        // height: 45,
         decoration: BoxDecoration(
           color: Get.theme.colorScheme.onBackground,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(5),
         ),
-        child: oscureText.value
-            ? Obx(() => inputText(height))
-            : inputText(height));
+        child: oscureText.value ? Obx(() => inputText(height)) : inputText(height));
   }
 
   Widget inputText(double height) => TextFormField(
@@ -64,14 +65,14 @@ class InputWidget extends StatelessWidget {
           if (onSubmitted != null) onSubmitted!();
         },
         onTap: () => selectAllOnTap
-            ? controller.selection = TextSelection(
-                baseOffset: 0, extentOffset: controller.value.text.length)
+            ? controller.selection = TextSelection(baseOffset: 0, extentOffset: controller.value.text.length)
             : onTap != null
                 ? onTap!()
                 : null,
         textInputAction: TextInputAction.next,
         inputFormatters: inputsFormaters,
         onChanged: onChangeF,
+        maxLines: maxLines,
         enabled: isenable,
         validator: (value) => valiator != null ? valiator!(value) : null,
         obscureText: oscureText.value,
@@ -83,7 +84,7 @@ class InputWidget extends StatelessWidget {
           hintText: hintText,
           hintStyle: TextStyle(
             color: Get.theme.colorScheme.onSurface,
-            fontSize: height < 850 ? 12 : 14,
+            fontSize: height < 750 ? 11 : 12,
             height: 1.5,
           ),
           prefixIcon: prefixicon,

@@ -32,7 +32,14 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 
+// personal
+const String homePersonalUrl = '/personal/principal';
+const String partialCursePersonalUrl = '/personal/varios';
+
+
 const int timeout = 120;
+
+int maxWeight = 10 * 1024 * 1024;
 
 String valorParseado(double number) {
   // split the number into two parts

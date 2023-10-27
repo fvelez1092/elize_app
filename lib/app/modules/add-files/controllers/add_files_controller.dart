@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/providers/refres_activitie_provider.dart';
 import 'package:elize/app/modules/class-activities/controllers/class_activities_controller.dart';
@@ -23,7 +24,6 @@ class AddFilesController extends GetxController {
   RxList<File> files = <File>[].obs;
   // int maxFiles = 10;
   // peso maximo en MB
-  int maxWeight = 10 * 1024 * 1024;
   // weight total of files
   int totalWeight = 0;
   final TextEditingController comentController = TextEditingController();

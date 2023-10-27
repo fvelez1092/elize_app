@@ -6,7 +6,7 @@ class HomePersonalBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<HomePersonalController>(
-      () => HomePersonalController(),
+      () => HomePersonalController(hpp: Get.find(), pcp: Get.find()),
     );
   }
 }
