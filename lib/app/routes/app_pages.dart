@@ -53,6 +53,8 @@ import 'package:elize/app/modules/period/bindings/period_binding.dart';
 import 'package:elize/app/modules/period/views/period_view.dart';
 import 'package:elize/app/modules/personal/create-activitie/bindings/create_activitie_binding.dart';
 import 'package:elize/app/modules/personal/create-activitie/views/create_activitie_view.dart';
+import 'package:elize/app/modules/personal/create-resource/bindings/create_resorce_binding.dart';
+import 'package:elize/app/modules/personal/create-resource/views/create_resource_view.dart';
 import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_binding.dart';
 import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
@@ -286,6 +288,12 @@ class AppPages {
       page: () => const CreateActivitieView(),
       binding: CreateActivitieBinding(),
     ),
+    GetPage(
+      name: _Paths.createResource,
+      page: () => const CreateResourceView(),
+      binding: CreateResourceBinding(),
+    ),
+
     GetPage(
       name: _Paths.homePersonal,
       page: () => const HomePersonalView(),

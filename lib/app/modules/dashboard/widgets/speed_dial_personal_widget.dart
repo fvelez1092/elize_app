@@ -66,6 +66,8 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                         ? () {
                             if (e.id == 90) {
                               Get.toNamed(Routes.createActivitie);
+                            } else if (e.id == 109) {
+                              Get.toNamed(Routes.createResource);
                             }
                           }
                         : null,

@@ -67,7 +67,7 @@ class CreateActivitieController extends GetxController {
   void pickFiles() async {
     FilePickerResult? result;
     try {
-      result = await FilePicker.platform.pickFiles(allowMultiple: true);
+      result = await FilePicker.platform.pickFiles(allowMultiple: false);
     } catch (e) {
       if (kDebugMode) {
         print(e);
