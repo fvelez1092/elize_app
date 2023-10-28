@@ -22,7 +22,6 @@ class CreateActivitieController extends GetxController {
     {"id": "0", "name": "Seleccione un curso y paralelo"},
   ];
 
-
   final modalityPartialSelected = "0".obs;
   List modalityPartial = [
     {"id": "0", "name": "Seleccione una modalidad"},
@@ -54,9 +53,6 @@ class CreateActivitieController extends GetxController {
     var controller = Get.find<HomePersonalController>();
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
-    }
-    for (var element in controller.dataPartial!.clases!) {
-      subjects.add({"id": element.idClase, "name": element.asignatura});
     }
     for (var element in controller.dataPartial!.parametrosCalificacion!) {
       parameterCalification.add({"id": element.idParametroCalificacion, "name": element.nombre});
@@ -99,6 +95,22 @@ class CreateActivitieController extends GetxController {
   void removeFile(int index) {
     totalWeight -= files[index].lengthSync();
     files.removeAt(index);
+  }
+
+  void onChangeCurseParalelo(String value) {
+    // find all subjects by idCursoParalelo
+    var controller = Get.find<HomePersonalController>();
+    var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
+    var listSubjects =
+        controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();
+    subjects.clear();
+    subjects.add({"id": "0", "name": "Seleccione una asignatura"});
+    for (var element in listSubjects) {
+      subjects.add({"id": element.idClase, "name": element.asignatura});
+    }
+    subjectSelected.value = "0";
+    // refresh
+    subjectSelected.refresh();
   }
 
   TextEditingController nameActivitie = TextEditingController();

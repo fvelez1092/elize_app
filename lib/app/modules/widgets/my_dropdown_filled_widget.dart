@@ -10,12 +10,15 @@ class MyDropDownFilledWidget extends StatelessWidget {
     required this.list,
     this.type =Map,
     this.haveMargin = true,
+    this.onChanged,
   });
 
   final RxString selected;
   final List list;
   final Type type;
   final bool haveMargin;
+  // onChanged
+  final Function(String)? onChanged;
   @override
   Widget build(BuildContext context) {
     return Obx(
@@ -35,6 +38,9 @@ class MyDropDownFilledWidget extends StatelessWidget {
                   value: selected.value,
                   onChanged: (value) {
                     selected.value = value as String;
+                    if (onChanged != null) {
+                      onChanged!(value);
+                    }
                   },
                   items: list.map((e) {
                     return DropdownMenuItem(

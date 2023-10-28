@@ -14,7 +14,7 @@ class CreateResourceController extends GetxController {
   final subjectSelected = "0".obs;
 
   List subjects = [
-    {"id": "0", "name": "Seleccione un curso y paralelo"},
+    {"id": "0", "name": "Seleccione una asignatura"},
   ];
 
   final curseParaleloSelected = "0".obs;
@@ -35,9 +35,6 @@ class CreateResourceController extends GetxController {
     var controller = Get.find<HomePersonalController>();
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
-    }
-    for (var element in controller.dataPartial!.clases!) {
-      subjects.add({"id": element.idClase, "name": element.asignatura});
     }
 
     super.onInit();
@@ -78,4 +75,20 @@ class CreateResourceController extends GetxController {
   }
 
   TextEditingController nameResource = TextEditingController();
+
+  void onChangeCurseParalelo(String value) {
+    // find all subjects by idCursoParalelo
+    var controller = Get.find<HomePersonalController>();
+    var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
+    var listSubjects =
+        controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();
+    subjects.clear();
+    subjects.add({"id": "0", "name": "Seleccione una asignatura"});
+    for (var element in listSubjects) {
+      subjects.add({"id": element.idClase, "name": element.asignatura});
+    }
+    subjectSelected.value = "0";
+    // refresh
+    subjectSelected.refresh();
+  }
 }

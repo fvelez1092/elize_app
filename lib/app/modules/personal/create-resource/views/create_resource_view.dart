@@ -85,7 +85,11 @@ class CreateResourceView extends GetView<CreateResourceController> {
   List<Widget> myChildren1() {
     return [
       MyDropDownFilledWidget(
-          selected: controller.curseParaleloSelected, list: controller.curseParalelo, haveMargin: false),
+        selected: controller.curseParaleloSelected,
+        list: controller.curseParalelo,
+        haveMargin: false,
+        onChanged: controller.onChangeCurseParalelo,
+      ),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
