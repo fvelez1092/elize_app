@@ -63,7 +63,7 @@ class AddFilesWidget extends StatelessWidget {
                       )
                     : const SizedBox.shrink(),
               ),
-        // const SizedBox(height: 10),
+        !onlyOne ? const SizedBox(height: 10) : const SizedBox.shrink(),
         Obx(() => files.isNotEmpty
             ? Column(
                 children: files.map((file) => itemFileNew(file, files.indexOf(file))).toList(),
