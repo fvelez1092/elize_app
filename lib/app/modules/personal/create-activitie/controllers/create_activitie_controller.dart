@@ -14,20 +14,26 @@ class CreateActivitieController extends GetxController {
   final subjectSelected = "0".obs;
 
   List subjects = [
-    {"id": "0", "name": "Seleccione un curso y paralelo"},
+    {"id": "0", "name": "Seleccione una asignatura"},
   ];
+
+  final curseParaleloSelected = "0".obs;
   List curseParalelo = [
     {"id": "0", "name": "Seleccione un curso y paralelo"},
   ];
 
+
+  final modalityPartialSelected = "0".obs;
   List modalityPartial = [
     {"id": "0", "name": "Seleccione una modalidad"},
   ];
 
+  final parameterCalificationSelected = "0".obs;
   List parameterCalification = [
     {"id": "0", "name": "Seleccione un parámetro de calificación"},
   ];
 
+  final modeCalificationSelected = "0".obs;
   List modeCalification = [
     {"id": "0", "name": "Seleccione un modo de calificación "},
   ];

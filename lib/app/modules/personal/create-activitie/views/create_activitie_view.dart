@@ -127,7 +127,10 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
               "Si activas esta casilla, la actividad será parte de la lista de actividades a calificar, de lo contrario no la podrás calificar",
           child: Obx(() => controller.isCalificable.value
               ? MyDropDownFilledWidget(
-                  selected: controller.subjectSelected, list: controller.modeCalification, type: Map, haveMargin: false)
+                  selected: controller.modeCalificationSelected,
+                  list: controller.modeCalification,
+                  type: Map,
+                  haveMargin: false)
               : const SizedBox.shrink())),
       RowCheckWidget(
         value: controller.showCalicationCalendar,
@@ -216,16 +219,20 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
 
   List<Widget> myChildren1() {
     return [
-      MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.curseParalelo, haveMargin: false),
+      MyDropDownFilledWidget(
+          selected: controller.curseParaleloSelected, list: controller.curseParalelo, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
-      MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.modalityPartial, haveMargin: false),
+      MyDropDownFilledWidget(
+          selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       InputWidget(hintText: "Escribe el nombre de una actividad", controller: controller.nameActivitie),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(
-          selected: controller.subjectSelected, list: controller.parameterCalification, haveMargin: false),
+          selected: controller.parameterCalificationSelected,
+          list: controller.parameterCalification,
+          haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       InputWidget(
         hintText: "Agrega las directrices para realizar la actividad",
