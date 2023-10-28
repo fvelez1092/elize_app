@@ -16,10 +16,13 @@ class CreateResourceController extends GetxController {
   List subjects = [
     {"id": "0", "name": "Seleccione un curso y paralelo"},
   ];
+
+  final curseParaleloSelected = "0".obs;
   List curseParalelo = [
     {"id": "0", "name": "Seleccione un curso y paralelo"},
   ];
 
+  final modalitySelected = "0".obs;
   List modalityPartial = [
     {"id": "0", "name": "Seleccione una modalidad"},
   ];
