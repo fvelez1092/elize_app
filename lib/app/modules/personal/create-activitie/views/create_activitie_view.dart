@@ -38,6 +38,10 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                         : IconButton(
                             onPressed: () async {
                               if (controller.isLoading.value) return;
+                              var response = await confirmAlert(
+                                  text: "Confirmar registro de actividad",
+                                  ask: "¿Estás seguro de registrar la actividad?");
+                              print(response);
                             },
                             icon: const Icon(Icons.save_outlined),
                           ),

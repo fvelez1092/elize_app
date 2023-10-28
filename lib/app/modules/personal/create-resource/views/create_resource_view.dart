@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/add_files_widget.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -36,6 +37,10 @@ class CreateResourceView extends GetView<CreateResourceController> {
                         : IconButton(
                             onPressed: () async {
                               if (controller.isLoading.value) return;
+                              var response = await confirmAlert(
+                                  text: "Confirmar registro de actividad",
+                                  ask: "¿Estás seguro de registrar la actividad?");
+                              print(response);
                             },
                             icon: const Icon(Icons.save_outlined),
                           ),
