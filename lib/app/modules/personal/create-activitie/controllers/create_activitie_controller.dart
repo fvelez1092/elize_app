@@ -24,7 +24,7 @@ class CreateActivitieController extends GetxController {
 
   final modalityPartialSelected = "0".obs;
   List modalityPartial = [
-    {"id": "0", "name": "Seleccione una modalidad"},
+    {"id": "0", "name": "Seleccione una modalidad - parcial"},
   ];
 
   final parameterCalificationSelected = "0".obs;
@@ -58,7 +58,7 @@ class CreateActivitieController extends GetxController {
       parameterCalification.add({"id": element.idParametroCalificacion, "name": element.nombre});
     }
     for (var element in controller.dataPartial!.modoCalificacion!) {
-      parameterCalification.add({"id": element.idModo, "name": element.nombre});
+      modalityPartial.add({"id": element.idModo, "name": element.nombre});
     }
     super.onInit();
   }

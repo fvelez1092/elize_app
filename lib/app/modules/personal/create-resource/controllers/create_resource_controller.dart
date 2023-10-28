@@ -36,6 +36,9 @@ class CreateResourceController extends GetxController {
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
+    for (var element in controller.dataPartial!.modoCalificacion!) {
+      modalityPartial.add({"id": element.idModo, "name": element.nombre});
+    }
 
     super.onInit();
   }
