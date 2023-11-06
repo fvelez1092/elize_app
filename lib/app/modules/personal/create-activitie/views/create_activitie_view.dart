@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/personal/create-activitie/widgets/row_check_widget.dart';
+import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/widgets/add_files_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';

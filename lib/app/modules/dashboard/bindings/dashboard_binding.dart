@@ -14,6 +14,7 @@ import 'package:elize/app/modules/calendar/controllers/calendar_controller.dart'
 import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/task/controllers/task_controller.dart';
@@ -33,6 +34,11 @@ class DashboardBinding extends Bindings {
           hpp: Get.put(HomePersonalProvider()),
           pcp: Get.put(PartialCurseProvider()),
         ),
+      );
+      Get.put<PersonalComunicationController>(
+        PersonalComunicationController(
+            // cp: Get.put(ComunicationProvider()),
+            ),
       );
     } else {
       Get.put<HomeController>(HomeController(

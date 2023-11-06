@@ -17,7 +17,7 @@ class ListComunicationsWidget extends StatelessWidget {
     required this.onSearchChanged,
     required this.clearSearch,
     required this.searchcontroller,
-    required this.scrollController,
+    this.scrollController,
     required this.urlSvgDontData,
     required this.titledontData,
     required this.subtitleDontData,
@@ -29,7 +29,7 @@ class ListComunicationsWidget extends StatelessWidget {
   final VoidCallback onSearchChanged;
   final VoidCallback clearSearch;
   final TextEditingController searchcontroller;
-  final ScrollController scrollController;
+  final ScrollController? scrollController;
   final String urlSvgDontData;
   final String titledontData;
   final String subtitleDontData;

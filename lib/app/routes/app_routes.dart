@@ -43,6 +43,7 @@ abstract class Routes {
   static const createActivitie = _Paths.createActivitie;
   static const createResource = _Paths.createResource;
   static const homePersonal = _Paths.homePersonal;
+  static const personmalComunication = _Paths.personmalComunication;
 }
 
 abstract class _Paths {
@@ -85,4 +86,5 @@ abstract class _Paths {
   static const createActivitie = '/create-activitie';
   static const createResource = '/create-resource';
   static const homePersonal = '/home-personal';
+  static const personmalComunication = '/personal-comunication';
 }

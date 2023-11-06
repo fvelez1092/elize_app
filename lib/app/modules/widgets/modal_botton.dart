@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:flutter/material.dart';
@@ -106,6 +107,92 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
                                     periodos![index].idperiodo == GlobalMemory.to.periodSelected.idperiodo),
                           ),
                         );
+                      }),
+                ),
+              )
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomSelectItems(context, {required List<Map> list, required String title}) {
+  var length = list.length;
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      builder: (builder) {
+        return Container(
+          // height: Get.size.height * 0.75,
+          height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+              ? MediaQuery.of(context).size.height * 0.65
+              : (length * 75) + 150,
+          padding: const EdgeInsets.only(
+            top: 20,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xff494949)),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      icon: const Icon(
+                        Icons.close,
+                        size: 20,
+                      ),
+                      color: Get.theme.colorScheme.onPrimary,
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                color: Get.theme.colorScheme.onPrimary,
+                thickness: 1,
+                height: 1,
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                child: Text(
+                  "Seleccione un ${GlobalMemory.to.isPersonal ? "periodo" : "estudiante"}",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  textAlign: TextAlign.start,
+                ),
+              ),
+              const SizedBox(
+                height: 15,
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                  child: ListView.builder(
+                      itemCount: length,
+                      itemBuilder: (context, index) {
+                        return RowCheckWidget(
+                            value: list[index]["selected"], child: Text(list[index]["name"] as String));
                       }),
                 ),
               )

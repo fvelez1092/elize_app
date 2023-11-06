@@ -8,15 +8,19 @@ class MyDropDownFilledWidget extends StatelessWidget {
     super.key,
     required this.selected,
     required this.list,
-    this.type =Map,
+    this.type = Map,
     this.haveMargin = true,
     this.onChanged,
+    this.height = 45,
+    this.color,
   });
 
   final RxString selected;
   final List list;
   final Type type;
   final bool haveMargin;
+  final double height;
+  final Color? color;
   // onChanged
   final Function(String)? onChanged;
   @override
@@ -25,11 +29,11 @@ class MyDropDownFilledWidget extends StatelessWidget {
       () => Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         margin: haveMargin ? const EdgeInsets.symmetric(vertical: 5) : const EdgeInsets.all(0),
-        height: 45,
+        height: height,
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
-          color: Get.theme.colorScheme.onBackground,
+          color: color ?? Get.theme.colorScheme.onBackground,
         ),
         child: list.isNotEmpty
             ? DropdownButtonHideUnderline(
@@ -56,6 +60,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
                           fontWeight: FontWeight.normal,
                           fontSize: Get.height < 750 ? 11 : 12,
                         ),
+                        maxLines: 1,
                       ),
                     );
                   }).toList(),
