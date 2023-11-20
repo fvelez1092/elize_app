@@ -121,10 +121,10 @@ class QualificationController extends GetxController {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
-          isLoading.value = false;
           // return refreshController.loadNoData();
         }
       }
+          isLoading.value = false;
     } catch (e) {
       if (kDebugMode) {
         print(e);
