@@ -26,43 +26,28 @@ class AddFilesWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        !onlyOne
-            ? GestureDetector(
-                onTap: pickFiles,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(text,
-                        style:
-                            TextStyle(fontSize: 14, color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8))),
-                    Icon(
-                      Icons.add,
-                      color: Get.theme.colorScheme.onPrimaryContainer,
-                      size: 22,
-                    ),
-                  ],
-                ),
-              )
-            : Obx(
-                () => files.isEmpty
-                    ? GestureDetector(
-                        onTap: pickFiles,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(text,
-                                style: TextStyle(
-                                    fontSize: 14, color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8))),
-                            Icon(
-                              Icons.add,
-                              color: Get.theme.colorScheme.onPrimaryContainer,
-                              size: 22,
-                            ),
-                          ],
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+        isOnlyOne(
+            widget: GestureDetector(
+              onTap: pickFiles,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(text,
+                      style: TextStyle(
+                          fontSize: Get.height < 750 ? 12 : 14,
+                          color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8))),
+                  SizedBox(
+                    height: Get.height < 750 ? 5 : 7,
+                  ),
+                  Icon(
+                    Icons.add,
+                    color: Get.theme.colorScheme.onPrimaryContainer,
+                    size: Get.height < 750 ? 20 : 22,
+                  ),
+                ],
               ),
+            ),
+            wrap: onlyOne),
         !onlyOne ? const SizedBox(height: 10) : const SizedBox.shrink(),
         Obx(() => files.isNotEmpty
             ? Column(
@@ -71,6 +56,13 @@ class AddFilesWidget extends StatelessWidget {
             : const SizedBox.shrink()),
       ],
     );
+  }
+
+  Widget isOnlyOne({required Widget widget, required bool wrap}) {
+    if (wrap) {
+      return Obx(() => files.isEmpty ? widget : const SizedBox.shrink());
+    }
+    return widget;
   }
 
   Container itemFileNew(File file, int index) {
