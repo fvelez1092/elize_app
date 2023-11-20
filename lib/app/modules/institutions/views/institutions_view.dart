@@ -15,7 +15,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
     return SafeArea(
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
-        body: Padding(k
+        body: Padding(
           padding: GlobalMemory.to.padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
