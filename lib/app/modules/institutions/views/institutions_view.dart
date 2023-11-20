@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,7 +15,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
     return SafeArea(
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
-        body: Padding(
+        body: Padding(k
           padding: GlobalMemory.to.padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +27,6 @@ class InstitutionsView extends GetView<InstitutionsController> {
                   //   Get.offAllNamed(Routes.institutions);
                   // } else {
                   await GlobalMemory.to.logout();
-                  Get.offAllNamed(Routes.login);
                   // }
                 },
                 child: Container(
