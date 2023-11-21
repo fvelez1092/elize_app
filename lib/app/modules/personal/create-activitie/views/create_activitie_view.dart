@@ -135,7 +135,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                   list: controller.modeCalification,
                   type: Map,
                   haveMargin: false)
-              : const SizedBox.shrink())),
+              : textRowCheck("Calificable"))),
       RowCheckWidget(
         value: controller.showCalicationCalendar,
         tooltipText:
