@@ -47,10 +47,11 @@ class CreateActivitieController extends GetxController {
   final canUploadComment = false.obs;
   final state = true.obs;
 
+  late HomePersonalController controller;
   // on init
   @override
   void onInit() {
-    var controller = Get.find<HomePersonalController>();
+    controller = Get.find<HomePersonalController>();
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
@@ -60,11 +61,91 @@ class CreateActivitieController extends GetxController {
     for (var element in controller.dataPartial!.modoCalificacion!) {
       modeCalification.add({"id": element.idModo, "name": element.nombre});
     }
+    int count = 0;
     for (var element in controller.dataPartial!.parciales!) {
       modalityPartial.add({"id": element.idParcial, "name": "${element.nombre!} ${element.modalidadDetalle!}"});
+      count++;
+      if (element.enCurso == true) {
+        modalityPartialSelected.value = count.toString();
+      }
     }
 
     super.onInit();
+  }
+
+  Future<void> createActivitie() async {
+    if (!validate()) return;
+    isLoading.value = true;
+    var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
+    var idClase = subjects[int.parse(subjectSelected.value)]["id"];
+    var idParcial = modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
+    var idParametroCalificacion = parameterCalification[int.parse(parameterCalificationSelected.value)]["id"];
+    var idModo = modeCalification[int.parse(modeCalificationSelected.value)]["id"];
+   
+
+    var idActividad = await controller.createActivitie(
+        idCursoParalelo,
+        idClase,
+        idParcial,
+        idParametroCalificacion,
+        idModo,
+        fechaEntrega,
+        fechaProgramada,
+        nombre,
+        calificable,
+        enviarComunicacion,
+        subirArchivos,
+        subirComentario,
+        estado);
+    if (idActividad != null) {
+      if (files.isNotEmpty) {
+        await controller.uploadFilesActivitie(idActividad, files);
+      }
+      Get.back();
+    }
+    isLoading.value = false;
+  }
+
+  bool validate() {
+    if (subjectSelected.value == "0") {
+      showModal("Error", "Seleccione una asignatura");
+      return false;
+    }
+    if (curseParaleloSelected.value == "0") {
+      showModal("Error", "Seleccione un curso y paralelo");
+      return false;
+    }
+    if (modalityPartialSelected.value == "0") {
+      showModal("Error", "Seleccione una modalidad - parcial");
+      return false;
+    }
+    if (parameterCalificationSelected.value == "0") {
+      showModal("Error", "Seleccione un parámetro de calificación");
+      return false;
+    }
+    if (modeCalificationSelected.value == "0") {
+      showModal("Error", "Seleccione un modo de calificación");
+      return false;
+    }
+    if (nameActivitie.text.isEmpty) {
+      showModal("Error", "Ingrese un nombre para la actividad");
+      return false;
+    }
+
+    if (setDeadline.value) {
+      if (dateActivitieSelected == null) {
+        showModal("Error", "Ingrese una fecha para la actividad");
+        return false;
+      }
+    }
+    if (isCalificable.value) {
+      if (modeCalificationSelected.value == "0") {
+        showModal("Error", "Seleccione un modo de calificación");
+        return false;
+      }
+    }
+
+    return true;
   }
 
   int totalWeight = 0;
@@ -103,7 +184,6 @@ class CreateActivitieController extends GetxController {
 
   void onChangeCurseParalelo(String value) {
     // find all subjects by idCursoParalelo
-    var controller = Get.find<HomePersonalController>();
     var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
     var listSubjects =
         controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();
