@@ -1,14 +1,21 @@
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/providers/personal/activitie_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class CreateActivitieController extends GetxController {
+  ActivitiePersonalProvider app;
+
+  CreateActivitieController({required this.app});
   final isLoading = false.obs;
 
   final subjectSelected = "0".obs;
@@ -69,41 +76,99 @@ class CreateActivitieController extends GetxController {
         modalityPartialSelected.value = count.toString();
       }
     }
+    app.onInit();
 
     super.onInit();
   }
 
   Future<void> createActivitie() async {
     if (!validate()) return;
-    isLoading.value = true;
-    var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
-    var idClase = subjects[int.parse(subjectSelected.value)]["id"];
-    var idParcial = modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
-    var idParametroCalificacion = parameterCalification[int.parse(parameterCalificationSelected.value)]["id"];
-    var idModo = modeCalification[int.parse(modeCalificationSelected.value)]["id"];
-   
+    try {
+      Get.focusScope!.unfocus();
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      isLoading.value = true;
+      var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
+      var idClase = subjects[int.parse(subjectSelected.value)]["id"];
+      var idParcial = modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
+      var idParametroCalificacion = parameterCalification[int.parse(parameterCalificationSelected.value)]["id"];
+      var idModo = modeCalification[int.parse(modeCalificationSelected.value)]["id"];
+      var showCalendar = showVirtualCalendar.value;
+      var sendComunication = this.sendComunication.value;
+      var setDeadline = this.setDeadline.value;
+      var isCalificable = this.isCalificable.value;
+      var nameActivitie = this.nameActivitie.text;
+      var file = files.isNotEmpty ? files[0] : null;
+      var instructions = this.instructions.text;
+      var showCalicationCalendar = this.showCalicationCalendar.value;
+      var canUploadFiles = this.canUploadFiles.value;
+      var canUploadComment = this.canUploadComment.value;
+      var programatedDate = dateProgramatedSelected;
 
-    var idActividad = await controller.createActivitie(
-        idCursoParalelo,
-        idClase,
-        idParcial,
-        idParametroCalificacion,
-        idModo,
-        fechaEntrega,
-        fechaProgramada,
-        nombre,
-        calificable,
-        enviarComunicacion,
-        subirArchivos,
-        subirComentario,
-        estado);
-    if (idActividad != null) {
-      if (files.isNotEmpty) {
-        await controller.uploadFilesActivitie(idActividad, files);
+      var response = await app.createActivitie(
+        idParcial: idParcial,
+        idClase: idClase,
+        idCursoParalelo: idCursoParalelo,
+        idParametroCalificacion: idParametroCalificacion,
+        idModoCalificacion: isCalificable ? idModo : null,
+        mostrarAgenda: showCalendar,
+        enviarComunicacion: sendComunication,
+        establecerFechaEntrega: setDeadline,
+        fechaEntrega:
+            // dateActivitieSelected?.toIso8601String(),
+            // unir fecha y hora
+            dateActivitieSelected == null || timeActivitieSelected == null
+                ? null
+                : DateTime(
+                    dateActivitieSelected!.year,
+                    dateActivitieSelected!.month,
+                    dateActivitieSelected!.day,
+                    timeActivitieSelected!.hour,
+                    timeActivitieSelected!.minute,
+                  ).toIso8601String(),
+        nombreActividad: nameActivitie,
+        archivoInstruccion: file,
+        instruccionesActividad: instructions,
+        calificar: isCalificable,
+        mostrarCalificacion: showCalicationCalendar,
+        archivos: canUploadFiles,
+        comentarios: canUploadComment,
+        programar: programatedDate == null ? false : true,
+        fechaProgramacion:
+            // programatedDate?.toIso8601String(),
+            // unir fecha y hora
+            programatedDate == null || timeProgramatedSelected == null
+                ? null
+                : DateTime(
+                    programatedDate.year,
+                    programatedDate.month,
+                    programatedDate.day,
+                    timeProgramatedSelected!.hour,
+                    timeProgramatedSelected!.minute,
+                  ).toIso8601String(),
+        idEstudiantes: null,
+        idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
+        idInstitucion: GlobalMemory.to.institution.idinstitucion,
+        token: dashboardController.modules.token,
+      );
+      if (response["ok"]) {
+        Get.back();
+        showSnackBar(response["observacion"], type: TypeSnackBar.success);
+      } else {
+        showSnackBar(response["observacion"], type: TypeSnackBar.error);
       }
-      Get.back();
+      // }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
     }
     isLoading.value = false;
+    await EasyLoading.dismiss();
   }
 
   bool validate() {
@@ -123,10 +188,7 @@ class CreateActivitieController extends GetxController {
       showModal("Error", "Seleccione un parámetro de calificación");
       return false;
     }
-    if (modeCalificationSelected.value == "0") {
-      showModal("Error", "Seleccione un modo de calificación");
-      return false;
-    }
+
     if (nameActivitie.text.isEmpty) {
       showModal("Error", "Ingrese un nombre para la actividad");
       return false;
@@ -198,6 +260,7 @@ class CreateActivitieController extends GetxController {
   }
 
   TextEditingController nameActivitie = TextEditingController();
+  TextEditingController instructions = TextEditingController();
   TextEditingController fechaActivitie = TextEditingController();
   DateTime? dateActivitieSelected;
   TimeOfDay? timeActivitieSelected;

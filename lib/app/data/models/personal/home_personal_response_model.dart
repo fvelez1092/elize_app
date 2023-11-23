@@ -81,7 +81,9 @@ class Aula {
         estudiantesSinCalificar: json["estudiantesSinCalificar"],
         estudiantesSinEntregar: json["estudiantesSinEntregar"],
         estudiantesConCorreccion: json["estudiantesConCorreccion"],
-        actividades: List<Activitie>.from(json["actividades"].map((x) => Activitie.fromJson(x))),
+        actividades: []
+        
+        // List<Activitie>.from(json["actividades"].map((x) => Activitie.fromJson(x))),
       );
 
   // Map<String, dynamic> toJson() => {

@@ -1,14 +1,21 @@
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class CreateResourceController extends GetxController {
+  ResourcePersonalProvider rpp;
+
+  CreateResourceController({required this.rpp});
   final isLoading = false.obs;
 
   final subjectSelected = "0".obs;
@@ -22,25 +29,98 @@ class CreateResourceController extends GetxController {
     {"id": "0", "name": "Seleccione un curso y paralelo"},
   ];
 
-  final modalitySelected = "0".obs;
+  final modalityPartialSelected = "0".obs;
   List modalityPartial = [
-    {"id": "0", "name": "Seleccione una modalidad"},
+    {"id": "0", "name": "Seleccione una modalidad - parcial"},
   ];
+
+  late HomePersonalController controller;
 
   final state = true.obs;
 
   // on init
   @override
   void onInit() {
-    var controller = Get.find<HomePersonalController>();
+    controller = Get.find<HomePersonalController>();
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
-    for (var element in controller.dataPartial!.modoCalificacion!) {
-      modalityPartial.add({"id": element.idModo, "name": element.nombre});
+    int count = 0;
+    for (var element in controller.dataPartial!.parciales!) {
+      modalityPartial.add({"id": element.idParcial, "name": "${element.nombre!} ${element.modalidadDetalle!}"});
+      count++;
+      if (element.enCurso == true) {
+        modalityPartialSelected.value = count.toString();
+      }
+    }
+    rpp.onInit();
+    super.onInit();
+  }
+
+  Future<void> createResource() async {
+    if (!validate()) return;
+    try {
+      Get.focusScope!.unfocus();
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      isLoading.value = true;
+      var idClase = subjects[int.parse(subjectSelected.value)]["id"];
+      var idParcial = modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
+
+      var response = await rpp.createResource(
+        idParcial: idParcial,
+        idClase: idClase,
+        nombre: nameResource.text.trim(),
+        detalles: descripcionResource.text.trim(),
+        archivos: files,
+        idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
+        idInstitucion: GlobalMemory.to.institution.idinstitucion,
+        token: dashboardController.modules.token,
+      );
+      if (response["ok"]) {
+        Get.back();
+        showSnackBar(response["observacion"], type: TypeSnackBar.success);
+      } else {
+        showSnackBar(response["observacion"], type: TypeSnackBar.error);
+      }
+      // }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    }
+    isLoading.value = false;
+    await EasyLoading.dismiss();
+  }
+
+  bool validate() {
+    if (subjectSelected.value == "0") {
+      showModal("Error", "Seleccione una asignatura");
+      return false;
+    }
+    if (curseParaleloSelected.value == "0") {
+      showModal("Error", "Seleccione un curso y paralelo");
+      return false;
+    }
+    if (modalityPartialSelected.value == "0") {
+      showModal("Error", "Seleccione una modalidad - parcial");
+      return false;
+    }
+    if (nameResource.text.isEmpty) {
+      showModal("Error", "Ingrese un nombre para la actividad");
+      return false;
     }
 
-    super.onInit();
+    if (files.isEmpty) {
+      showModal("Error", "Agregue un archivo de instrucciones");
+      return false;
+    }
+
+    return true;
   }
 
   int totalWeight = 0;
@@ -78,10 +158,10 @@ class CreateResourceController extends GetxController {
   }
 
   TextEditingController nameResource = TextEditingController();
+  TextEditingController descripcionResource = TextEditingController();
 
   void onChangeCurseParalelo(String value) {
     // find all subjects by idCursoParalelo
-    var controller = Get.find<HomePersonalController>();
     var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
     var listSubjects =
         controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();

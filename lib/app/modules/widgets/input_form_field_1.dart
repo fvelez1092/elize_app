@@ -21,6 +21,7 @@ class InputWidget extends StatelessWidget {
   final Function? onTapIcon;
   final Function? onSubmitted;
   final int maxLines;
+  final bool next;
 
   InputWidget(
       {Key? key,
@@ -37,6 +38,7 @@ class InputWidget extends StatelessWidget {
       this.valiator,
       this.onTapIcon,
       this.onTap,
+      this.next = true,
       this.border = false,
       this.onSubmitted,
       this.selectAllOnTap = false,
@@ -69,7 +71,7 @@ class InputWidget extends StatelessWidget {
             : onTap != null
                 ? onTap!()
                 : null,
-        textInputAction: TextInputAction.next,
+        textInputAction:next? TextInputAction.next:null,
         inputFormatters: inputsFormaters,
         onChanged: onChangeF,
         maxLines: maxLines,

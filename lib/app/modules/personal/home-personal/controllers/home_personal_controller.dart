@@ -44,7 +44,8 @@ class HomePersonalController extends GetxController {
     try {
       isLoading.value = true;
 
-      var response = await hpp.getData(token: dashboardController.modules.token, idParcial: partialSelected!.idParcial!);
+      var response =
+          await hpp.getData(token: dashboardController.modules.token, idParcial: partialSelected!.idParcial!);
       if (response.ok) {
         data = response.datos[0];
       } else {

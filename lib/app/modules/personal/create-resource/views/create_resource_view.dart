@@ -31,20 +31,22 @@ class CreateResourceView extends GetView<CreateResourceController> {
                 },
                 actions: [
                   // btn save
-                  Obx(
-                    () => controller.isLoading.value
-                        ? const CircularProgressIndicator()
-                        : IconButton(
-                            onPressed: () async {
-                              if (controller.isLoading.value) return;
-                              var response = await confirmAlert(
-                                  text: "Confirmar registro de actividad",
-                                  ask: "¿Estás seguro de registrar la actividad?");
-                              print(response);
-                            },
-                            icon: const Icon(Icons.save_outlined),
-                          ),
+                  // Obx(
+                  //   () => controller.isLoading.value
+                  //       ? const CircularProgressIndicator()
+                  //       :
+                  IconButton(
+                    onPressed: () async {
+                      if (controller.isLoading.value) return;
+                      var response = await confirmAlert(
+                          text: "Confirmar registro de actividad", ask: "¿Estás seguro de registrar la actividad?");
+                      if (response == true) {
+                        controller.createResource();
+                      }
+                    },
+                    icon: const Icon(Icons.save_outlined),
                   ),
+                  // ),
                   // menu de opciones
                 ],
                 showChangeRepresentative: false,
@@ -99,14 +101,19 @@ class CreateResourceView extends GetView<CreateResourceController> {
       MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(
-          selected: controller.modalitySelected, list: controller.modalityPartial, haveMargin: false),
+          selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
-      InputWidget(hintText: "Escribe el nombre del recurso", controller: controller.nameResource),
+      InputWidget(
+        hintText: "Escribe el nombre del recurso",
+        controller: controller.nameResource,
+        next: false,
+      ),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       InputWidget(
         hintText: "Agrega los detalles del recurso",
-        controller: controller.nameResource,
+        controller: controller.descripcionResource,
         maxLines: 2,
+        next: false,
       ),
       SizedBox(height: Get.height < 750 ? 12 : 14),
       AddFilesWidget(
@@ -114,18 +121,18 @@ class CreateResourceView extends GetView<CreateResourceController> {
         files: controller.files,
         removeFile: controller.removeFile,
         showTotalWeight: true,
-        text: "Agregar archivo de instrucciones (opcional)",
+        text: "Agregar archivo de instrucciones",
         onlyOne: false,
       ),
-      Row(
-        children: [
-          Obx(
-            () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
-          ),
-          // const SizedBox(width: 10),
-          textRowCheck("Estado de la actividad"),
-        ],
-      ),
+      // Row(
+      //   children: [
+      //     Obx(
+      //       () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
+      //     ),
+      //     // const SizedBox(width: 10),
+      //     textRowCheck("Estado de la actividad"),
+      //   ],
+      // ),
     ];
   }
 }

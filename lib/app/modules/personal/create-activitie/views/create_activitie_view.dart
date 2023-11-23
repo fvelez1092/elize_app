@@ -32,20 +32,22 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                 },
                 actions: [
                   // btn save
-                  Obx(
-                    () => controller.isLoading.value
-                        ? const CircularProgressIndicator()
-                        : IconButton(
-                            onPressed: () async {
-                              if (controller.isLoading.value) return;
-                              var response = await confirmAlert(
-                                  text: "Confirmar registro de actividad",
-                                  ask: "¿Estás seguro de registrar la actividad?");
-                              print(response);
-                            },
-                            icon: const Icon(Icons.save_outlined),
-                          ),
+                  // Obx(
+                  //   () => controller.isLoading.value
+                  //       ? const CircularProgressIndicator()
+                  //       :
+                  IconButton(
+                    onPressed: () async {
+                      if (controller.isLoading.value) return;
+                      var response = await confirmAlert(
+                          text: "Confirmar registro de actividad", ask: "¿Estás seguro de registrar la actividad?");
+                      if (response == true) {
+                        controller.createActivitie();
+                      }
+                    },
+                    icon: const Icon(Icons.save_outlined),
                   ),
+                  // ),
                   // menu de opciones
                   PopupMenuButton(
                     icon: const Icon(Icons.more_vert),
@@ -215,6 +217,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                   child: InputWidget(
                 hintText: "Fecha de entrega de la actividad",
                 controller: controller.fechaActivitie,
+                next: false,
               )),
             )
           : const SizedBox.shrink())
@@ -235,7 +238,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
       MyDropDownFilledWidget(
           selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
-      InputWidget(hintText: "Escribe el nombre de una actividad", controller: controller.nameActivitie),
+      InputWidget(hintText: "Escribe el nombre de una actividad", controller: controller.nameActivitie, next: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(
           selected: controller.parameterCalificationSelected,
@@ -244,8 +247,9 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
       SizedBox(height: Get.height < 750 ? 6 : 8),
       InputWidget(
         hintText: "Agrega las directrices para realizar la actividad",
-        controller: controller.nameActivitie,
+        controller: controller.instructions,
         maxLines: 2,
+        next: false,
       ),
       SizedBox(height: Get.height < 750 ? 12 : 14),
       AddFilesWidget(

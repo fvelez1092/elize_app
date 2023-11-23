@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
+// const String apiUrlTest = 'http://192.168.100.182:3100';
 const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
@@ -35,7 +36,8 @@ const String justification = '/justificaciones';
 // personal
 const String homePersonalUrl = '/personal/principal';
 const String partialCursePersonalUrl = '/personal/varios';
-
+const String actividadPersonalUrl = '/personal/actualizar-actividad';
+const String resourcePersonalUrl = '/personal/actualizar-recursos';
 
 const int timeout = 120;
 
@@ -116,7 +118,7 @@ Future<ModulesResponse> fetchInitialData({
     idpersona: idpersona,
     idperiodo: idperiodo,
     idpersonaEstudiante: idpersonaEstudiante,
-    idRol: idpersonaEstudiante != null ? null:GlobalMemory.to.rol.idrol,
+    idRol: idpersonaEstudiante != null ? null : GlobalMemory.to.rol.idrol,
     plataforma: plataforma,
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
