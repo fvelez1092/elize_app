@@ -1,6 +1,4 @@
-import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
@@ -36,7 +34,8 @@ class SpeedDialPersonalWidget extends StatelessWidget {
               // este tiene una propiedad que es una lista por cada item quiero un speedDialChild
               e.actividades.where((element) => element.privilegios.first.visualizar).map((e) => SpeedDialChild(
                     child: Icon(
-                      iconDataSpeedPersonal(hexaintFromString("0xe038")),
+                      //iconDataSpeedPersonal(hexaintFromString("0xe038")),
+                      Icons.add,
                       size: 20,
                       color: Get.theme.colorScheme.onBackground,
                     ),
