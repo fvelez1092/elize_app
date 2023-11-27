@@ -6,6 +6,7 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,16 @@ import 'package:get/get.dart';
 import '../controllers/create_activitie_controller.dart';
 
 class CreateActivitieView extends GetView<CreateActivitieController> {
-  const CreateActivitieView({super.key});
+  CreateActivitieView({super.key});
+
+  final List<Map> categories = [
+    {"id": "0", "name": "estudiante demo 1", "selected": false.obs},
+    {"id": "1", "name": "estudiante demo 2", "selected": false.obs},
+    {"id": "2", "name": "estudiante demo 3", "selected": false.obs},
+    {"id": "3", "name": "estudiante demo 4", "selected": false.obs},
+    {"id": "4", "name": "estudiante demo 5", "selected": false.obs},
+    {"id": "5", "name": "estudiante demo 6", "selected": false.obs},
+  ].obs;
 
   @override
   Widget build(BuildContext context) {
@@ -109,11 +119,30 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                         thickness: 3,
                         height: 3,
                       ),
+                      Obx(
+                        () => Padding(
+                          padding: controller.studentSelected.value == "1"
+                              ? EdgeInsets.only(
+                                  left: GlobalMemory.to.padding.left,
+                                  right: GlobalMemory.to.padding.left,
+                                  top: GlobalMemory.to.padding.left)
+                              : EdgeInsets.symmetric(
+                                  horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                          child: Column(
+                            children: myChildren3(),
+                          ),
+                        ),
+                      ),
+                      Divider(
+                        color: Get.theme.colorScheme.background,
+                        thickness: 3,
+                        height: 3,
+                      ),
                       Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
                         child: Column(
-                          children: myChildren3(),
+                          children: myChildren4(),
                         ),
                       ),
                     ]),
@@ -126,6 +155,51 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
   }
 
   List<Widget> myChildren3() {
+    return [
+      MyDropDownFilledWidget(
+          selected: controller.studentSelected, list: controller.students, type: Map, haveMargin: false),
+      controller.studentSelected.value == "1"
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Obx(() => Text(
+                      "${categories.where((element) => element["selected"].value == true).length} estudiantes seleccionados",
+                      style: TextStyle(
+                        color: ColorsApp.black,
+                        fontWeight: FontWeight.normal,
+                        fontSize: Get.height < 750 ? 11 : 12,
+                      ),
+                    )),
+                TextButton(
+                  onPressed: () => Get.toNamed(Routes.STUDENT_PICK, arguments: categories),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Get.theme.colorScheme.onPrimaryContainer,
+                    // backgroundColor: ColorsApp.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text("Agregar",
+                          style: TextStyle(
+                              // color: Get.theme.colorScheme.onPrimaryContainer,
+                              )),
+                      SizedBox(width: 2),
+                      Icon(
+                        Icons.add,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            )
+          : const SizedBox.shrink()
+    ];
+  }
+
+  List<Widget> myChildren4() {
     return [
       RowCheckWidget(
           value: controller.isCalificable,

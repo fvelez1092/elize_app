@@ -44,6 +44,12 @@ class CreateActivitieController extends GetxController {
     {"id": "0", "name": "Seleccione un modo de calificación "},
   ];
 
+  final studentSelected = "0".obs;
+  List students = [
+    {"id": "1", "name": "Actividades para todos los estudiantes"},
+    {"id": "2", "name": "Actividades para estudiantes específicos"},
+  ];
+
   final showVirtualCalendar = false.obs;
   final sendComunication = false.obs;
   final setDeadline = false.obs;
