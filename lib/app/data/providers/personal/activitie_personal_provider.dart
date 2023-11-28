@@ -22,9 +22,13 @@ class ActivitiePersonalProvider extends GetConnect {
 
   Future createActivitie(
       {required int idParcial,
+      required String modalidad,
       required int idClase,
+      required String clase,
       required int idCursoParalelo,
+      required String curso,
       required int idParametroCalificacion,
+      required String parametro,
       required int? idModoCalificacion,
       required bool mostrarAgenda,
       required bool enviarComunicacion,
@@ -48,9 +52,13 @@ class ActivitiePersonalProvider extends GetConnect {
     ////print(body);
     final data = jsonEncode({
       "idParcial": idParcial,
+      "modalidad": modalidad,
       "idClase": idClase,
+      "clase": clase,
       "idCursoParalelo": idCursoParalelo,
+      "curso": curso,
       "idParametroCalificacion": idParametroCalificacion,
+      "parametro": parametro,
       "idModoCalificacion": idModoCalificacion,
       "mostrarAgenda": mostrarAgenda,
       "enviarComunicacion": enviarComunicacion,

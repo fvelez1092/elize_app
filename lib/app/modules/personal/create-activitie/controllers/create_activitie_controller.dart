@@ -154,9 +154,13 @@ class CreateActivitieController extends GetxController {
 
       var response = await app.createActivitie(
         idParcial: idParcial,
+        modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]["name"],
         idClase: idClase,
+        clase: subjects[int.parse(subjectSelected.value)]["name"],
         idCursoParalelo: idCursoParalelo,
+        curso: curseParalelo[int.parse(curseParaleloSelected.value)]["name"],
         idParametroCalificacion: idParametroCalificacion,
+        parametro: parameterCalification[int.parse(parameterCalificationSelected.value)]["name"],
         idModoCalificacion: isCalificable ? idModo : null,
         mostrarAgenda: showCalendar,
         enviarComunicacion: sendComunication,
