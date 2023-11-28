@@ -6,7 +6,6 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,16 +13,7 @@ import 'package:get/get.dart';
 import '../controllers/create_activitie_controller.dart';
 
 class CreateActivitieView extends GetView<CreateActivitieController> {
-  CreateActivitieView({super.key});
-
-  final List<Map> categories = [
-    {"id": "0", "name": "estudiante demo 1", "selected": false.obs},
-    {"id": "1", "name": "estudiante demo 2", "selected": false.obs},
-    {"id": "2", "name": "estudiante demo 3", "selected": false.obs},
-    {"id": "3", "name": "estudiante demo 4", "selected": false.obs},
-    {"id": "4", "name": "estudiante demo 5", "selected": false.obs},
-    {"id": "5", "name": "estudiante demo 6", "selected": false.obs},
-  ].obs;
+  const CreateActivitieView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +154,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Obx(() => Text(
-                      "${categories.where((element) => element["selected"].value == true).length} estudiantes seleccionados",
+                      "${controller.studentsPick.where((element) => element.selected.value == true).length} estudiantes seleccionados",
                       style: TextStyle(
                         color: ColorsApp.black,
                         fontWeight: FontWeight.normal,
@@ -172,7 +162,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                       ),
                     )),
                 TextButton(
-                  onPressed: () => Get.toNamed(Routes.STUDENT_PICK, arguments: categories),
+                  onPressed: () => controller.pickStudents(),
                   style: TextButton.styleFrom(
                     foregroundColor: Get.theme.colorScheme.onPrimaryContainer,
                     // backgroundColor: ColorsApp.white,

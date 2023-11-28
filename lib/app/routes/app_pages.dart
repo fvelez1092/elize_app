@@ -1,5 +1,3 @@
-import 'package:get/get.dart';
-
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
@@ -61,6 +59,8 @@ import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_
 import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
 import 'package:elize/app/modules/personal/personal-comunication/bindings/personal_comunication_binding.dart';
 import 'package:elize/app/modules/personal/personal-comunication/views/personal_comunication_view.dart';
+import 'package:elize/app/modules/personal/student-pick/bindings/student_pick_binding.dart';
+import 'package:elize/app/modules/personal/student-pick/views/student_pick_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -81,14 +81,13 @@ import 'package:elize/app/modules/room_class_dashboard/bindings/room_class_dashb
 import 'package:elize/app/modules/room_class_dashboard/views/room_class_dashboard_view.dart';
 import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
 import 'package:elize/app/modules/splash/views/splash_view.dart';
-import 'package:elize/app/modules/personal/student-pick/bindings/student_pick_binding.dart';
-import 'package:elize/app/modules/personal/student-pick/views/student_pick_view.dart';
 import 'package:elize/app/modules/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
 import 'package:elize/app/modules/suggestions-mailbox/views/suggestions_mailbox_view.dart';
 import 'package:elize/app/modules/task/bindings/task_binding.dart';
 import 'package:elize/app/modules/task/views/task_view.dart';
 import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
 import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
+import 'package:get/get.dart';
 
 part 'app_routes.dart';
 
@@ -290,7 +289,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.createActivitie,
-      page: () => CreateActivitieView(),
+      page: () => const CreateActivitieView(),
       binding: CreateActivitieBinding(),
     ),
     GetPage(
@@ -310,7 +309,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.STUDENT_PICK,
-      page: () => StudentPickView(),
+      page: () => const StudentPickView(),
       binding: StudentPickBinding(),
     ),
   ];

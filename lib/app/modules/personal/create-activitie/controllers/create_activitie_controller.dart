@@ -2,10 +2,13 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
 import 'package:elize/app/data/providers/personal/activitie_personal_provider.dart';
+import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
@@ -14,8 +17,9 @@ import 'package:get/get.dart';
 
 class CreateActivitieController extends GetxController {
   ActivitiePersonalProvider app;
+  StudentPickPersonalProvider sppp;
 
-  CreateActivitieController({required this.app});
+  CreateActivitieController({required this.app, required this.sppp});
   final isLoading = false.obs;
 
   final subjectSelected = "0".obs;
@@ -50,6 +54,8 @@ class CreateActivitieController extends GetxController {
     {"id": "2", "name": "Actividades para estudiantes específicos"},
   ];
 
+  RxList<StudentPick> studentsPick = <StudentPick>[].obs;
+
   final showVirtualCalendar = false.obs;
   final sendComunication = false.obs;
   final setDeadline = false.obs;
@@ -83,8 +89,40 @@ class CreateActivitieController extends GetxController {
       }
     }
     app.onInit();
+    sppp.onInit();
 
     super.onInit();
+  }
+
+  Future pickStudents() async {
+    var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
+    // validate idCursoParalelo
+    if (idCursoParalelo == "0") {
+      showSnackBar("Seleccione un curso-paralelo", type: TypeSnackBar.warning);
+      return;
+    }
+    if (studentsPick.isNotEmpty) {
+      return Get.toNamed(
+        Routes.STUDENT_PICK,
+        arguments: studentsPick,
+      );
+    }
+    var idPeriodo = GlobalMemory.to.periodSelected.idperiodo;
+    var token = dashboardController.modules.token;
+    var response = await sppp.getEstudents(
+      idperiodo: idPeriodo,
+      idcursoparalelo: idCursoParalelo,
+      token: token,
+    );
+    if (response.ok) {
+      studentsPick.value = response.datos;
+      Get.toNamed(
+        Routes.STUDENT_PICK,
+        arguments: studentsPick,
+      );
+    } else {
+      showSnackBar(response.observacion!, type: TypeSnackBar.error);
+    }
   }
 
   Future<void> createActivitie() async {
@@ -155,7 +193,13 @@ class CreateActivitieController extends GetxController {
                     timeProgramatedSelected!.hour,
                     timeProgramatedSelected!.minute,
                   ).toIso8601String(),
-        idEstudiantes: null,
+        idEstudiantes: studentSelected.value == "0"
+            ? null
+            : studentsPick
+                .where((element) => element.selected.value)
+                .map((e) => e.id)
+                .toList()
+                .join(","), // idEstudiantes
         idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
         idInstitucion: GlobalMemory.to.institution.idinstitucion,
         token: dashboardController.modules.token,
@@ -251,6 +295,8 @@ class CreateActivitieController extends GetxController {
   }
 
   void onChangeCurseParalelo(String value) {
+    // clean studentPick
+    studentsPick.clear();
     // find all subjects by idCursoParalelo
     var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
     var listSubjects =

@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ class StudentPickView extends GetView<StudentPickController> {
 
   @override
   Widget build(BuildContext context) {
-    var students = Get.arguments;
+    var students = Get.arguments as List<StudentPick>;
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.background,
       body: SafeArea(
@@ -48,8 +49,8 @@ class StudentPickView extends GetView<StudentPickController> {
                 itemCount: students.length,
                 itemBuilder: (BuildContext context, int index) {
                   return RowCheckWidget(
-                    value: students[index]["selected"],
-                    child: Text(students[index]["name"]),
+                    value: students[index].selected,
+                    child: Text(students[index].estudiante),
                   );
                 },
               ),
