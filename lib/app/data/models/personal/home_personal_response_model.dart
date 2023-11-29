@@ -43,7 +43,7 @@ class HomePersonalResponseModel {
 class HomePersonalData {
   Comunicaciones comunicaciones;
   Aula aula;
-  
+
 
   HomePersonalData({
     required this.comunicaciones,
@@ -81,9 +81,9 @@ class Aula {
         estudiantesSinCalificar: json["estudiantesSinCalificar"],
         estudiantesSinEntregar: json["estudiantesSinEntregar"],
         estudiantesConCorreccion: json["estudiantesConCorreccion"],
-        actividades: []
-        
-        // List<Activitie>.from(json["actividades"].map((x) => Activitie.fromJson(x))),
+        // actividades: []
+      
+        actividades: List<Activitie>.from(json["actividades"].map((x) => Activitie.fromJson(x))),
       );
 
   // Map<String, dynamic> toJson() => {

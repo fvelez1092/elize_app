@@ -161,7 +161,7 @@ class DetalleEntrega {
         calificar: json["calificar"],
         fechaEntrega: DateTime.parse(json["fecha_entrega"]),
         fechaSubir: json["fecha_subir"],
-        fechaActual: DateTime.parse(json["fecha_actual"]),
+        fechaActual: json["fecha_actual"] == null ? DateTime.now() : DateTime.parse(json["fecha_actual"]),
         fechaDeberExtendido:
             json["fecha_deber_extendido"] != null ? DateTime.parse(json["fecha_deber_extendido"]) : null,
         habilitarDeber: json["habilitar_deber"],
