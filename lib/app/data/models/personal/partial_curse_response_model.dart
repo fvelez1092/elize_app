@@ -62,12 +62,13 @@ class PartialCurse {
             : List<ModoCalificacion>.from(json["modoCalificacion"]!.map((x) => ModoCalificacion.fromJson(x))),
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "parciales": parciales == null ? [] : List<dynamic>.from(parciales!.map((x) => x.toJson())),
-  //     "cursosParalelos": cursosParalelos == null ? [] : List<dynamic>.from(cursosParalelos!.map((x) => x.toJson())),
-  //     "clases": clases == null ? [] : List<dynamic>.from(clases!.map((x) => x.toJson())),
-  //     "parametrosCalificacion": parametrosCalificacion == null ? [] : List<dynamic>.from(parametrosCalificacion!.map((x) => x.toJson())),
-  // };
+  Map<String, dynamic> toJson() => {
+        "parciales": parciales == null ? [] : List<dynamic>.from(parciales!.map((x) => x.toJson())),
+        "cursosParalelos": cursosParalelos == null ? [] : List<dynamic>.from(cursosParalelos!.map((x) => x.toJson())),
+        "clases": clases == null ? [] : List<dynamic>.from(clases!.map((x) => x.toJson())),
+        "parametrosCalificacion":
+            parametrosCalificacion == null ? [] : List<dynamic>.from(parametrosCalificacion!.map((x) => x.toJson())),
+      };
 }
 
 class Clase {
@@ -108,18 +109,18 @@ class Clase {
         orden: json["orden"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "idCursoParalelo": idCursoParalelo,
-  //     "idClase": idClase,
-  //     "asignatura": asignatura,
-  //     "aliasAsignatura": aliasAsignatura,
-  //     "areaAsignatura": areaAsignatura,
-  //     "docente": docente,
-  //     "descripcionClase": descripcionClase,
-  //     "fotoClase": fotoClase,
-  //     "idModo": idModo,
-  //     "orden": orden,
-  // };
+  Map<String, dynamic> toJson() => {
+      "idCursoParalelo": idCursoParalelo,
+      "idClase": idClase,
+      "asignatura": asignatura,
+      "aliasAsignatura": aliasAsignatura,
+      "areaAsignatura": areaAsignatura,
+      "docente": docente,
+      "descripcionClase": descripcionClase,
+      "fotoClase": fotoClase,
+      "idModo": idModo,
+      "orden": orden,
+  };
 }
 
 class CursosParalelo {
@@ -155,16 +156,16 @@ class CursosParalelo {
             json["totalesEstudiantes"] == null ? null : TotalesEstudiantes.fromJson(json["totalesEstudiantes"]),
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "idCursoParalelo": idCursoParalelo,
-  //     "cursoParalelo": cursoParalelo,
-  //     "orden": orden,
-  //     "tutor": tutor,
-  //     "inspector": inspector,
-  //     "idTipoCalificacion": idTipoCalificacion,
-  //     "tipoCalificacion": tipoCalificacion,
-  //     "totalesEstudiantes": totalesEstudiantes?.toJson(),
-  // };
+  Map<String, dynamic> toJson() => {
+        "idCursoParalelo": idCursoParalelo,
+        "cursoParalelo": cursoParalelo,
+        "orden": orden,
+        "tutor": tutor,
+        "inspector": inspector,
+        "idTipoCalificacion": idTipoCalificacion,
+        "tipoCalificacion": tipoCalificacion,
+        "totalesEstudiantes": totalesEstudiantes?.toJson(),
+      };
 }
 
 class TotalesEstudiantes {
@@ -184,11 +185,11 @@ class TotalesEstudiantes {
         mujeres: json["mujeres"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "matriculados": matriculados,
-  //     "hombres": hombres,
-  //     "mujeres": mujeres,
-  // };
+  Map<String, dynamic> toJson() => {
+        "matriculados": matriculados,
+        "hombres": hombres,
+        "mujeres": mujeres,
+      };
 }
 
 class ParametrosCalificacion {
@@ -220,15 +221,15 @@ class ParametrosCalificacion {
         tareas: json["tareas"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "idParametroCalificacion": idParametroCalificacion,
-  //     "nombre": nombre,
-  //     "alias": alias,
-  //     "valor": valor,
-  //     "orden": orden,
-  //     "color": color,
-  //     "tareas": tareas,
-  // };
+  Map<String, dynamic> toJson() => {
+        "idParametroCalificacion": idParametroCalificacion,
+        "nombre": nombre,
+        "alias": alias,
+        "valor": valor,
+        "orden": orden,
+        "color": color,
+        "tareas": tareas,
+      };
 }
 
 class ModoCalificacion {
@@ -245,15 +246,10 @@ class ModoCalificacion {
         nombre: json["nombre"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "idParametroCalificacion": idParametroCalificacion,
-  //     "nombre": nombre,
-  //     "alias": alias,
-  //     "valor": valor,
-  //     "orden": orden,
-  //     "color": color,
-  //     "tareas": tareas,
-  // };
+  Map<String, dynamic> toJson() => {
+        "idModo": idModo,
+        "nombre": nombre,
+      };
 }
 
 class Parciales {
@@ -312,22 +308,22 @@ class Parciales {
         idParametroCalificacion: json["idParametroCalificacion"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //     "idParcial": idParcial,
-  //     "nombre": nombre,
-  //     "alias": alias,
-  //     "modalidadDetalle": modalidadDetalle,
-  //     "aliasModalidad": aliasModalidad,
-  //     "idEstadoParcial": idEstadoParcial,
-  //     "estadoParcial": estadoParcial,
-  //     "porcentaje": porcentaje,
-  //     "evaluacion": evaluacion,
-  //     "supletorio": supletorio,
-  //     "fechaInicio": fechaInicio?.toIso8601String(),
-  //     "fechaFin": fechaFin?.toIso8601String(),
-  //     "orden": orden,
-  //     "enCurso": enCurso,
-  //     "diasLaborables": diasLaborables,
-  //     "idParametroCalificacion": idParametroCalificacion,
-  // };
+  Map<String, dynamic> toJson() => {
+        "idParcial": idParcial,
+        "nombre": nombre,
+        "alias": alias,
+        "modalidadDetalle": modalidadDetalle,
+        "aliasModalidad": aliasModalidad,
+        "idEstadoParcial": idEstadoParcial,
+        "estadoParcial": estadoParcial,
+        "porcentaje": porcentaje,
+        "evaluacion": evaluacion,
+        "supletorio": supletorio,
+        "fechaInicio": fechaInicio?.toIso8601String(),
+        "fechaFin": fechaFin?.toIso8601String(),
+        "orden": orden,
+        "enCurso": enCurso,
+        "diasLaborables": diasLaborables,
+        "idParametroCalificacion": idParametroCalificacion,
+      };
 }

@@ -68,11 +68,20 @@ class HomePersonalController extends GetxController {
 
   Future getPartialCurse() async {
     try {
+      var box = GlobalMemory.to.box;
+      // si tyene datos en la base de datos local
+      box.remove('partialCurse');
+      if (box.hasData('partialCurse')) {
+        var data = box.read('partialCurse');
+        dataPartial = PartialCurse.fromJson(data);
+        partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
+        return;
+      }
       isLoading.value = true;
-
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
+        box.write('partialCurse', dataPartial);
         partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

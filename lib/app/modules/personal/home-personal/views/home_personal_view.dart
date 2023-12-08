@@ -92,9 +92,9 @@ class HomePersonalView extends GetView<HomePersonalController> {
         child: Obx(
           () => (controller.data?.aula.actividades.isEmpty ?? true) && !controller.isLoading.value
               ? DontDataWidget(
-                  svgDir: 'assets/svgs/si-comunication.svg',
-                  textTitle: "No hay comunicaciones no leídas",
-                  textSubtitle: "¡Genial!, no tienes comunicaciones por leer",
+                  svgDir: 'assets/svgs/ballot-paper 1.svg',
+                  textTitle: "Sin actividades pendientes",
+                  textSubtitle: "¡Genial!, no tienes actividades por hacer",
                   height: Get.height < 750 ? 70 : 80,
                   width: Get.height < 750 ? 70 : 80,
                 )

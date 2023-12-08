@@ -11,15 +11,15 @@ class SpeedDialPersonalWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SpeedDial(
       // animatedIcon: AnimatedIcons.menu_close,
-      icon: Icons.add, // cambiar el icono de hamburguesa
-      activeIcon: Icons.close, // cambiar el icono de cerrar
+      // icon: Icons.add, // cambiar el icono de hamburguesa
+      // activeIcon: Icons.close, // cambiar el icono de cerrar
       animatedIconTheme: const IconThemeData(size: 22.0),
       closeManually: false,
-      spacing: 15,
+      spacing: 10,
       curve: Curves.bounceIn,
       overlayColor: Colors.white,
 
-      overlayOpacity: 0.53,
+      overlayOpacity: 0.92,
       onOpen: () {}, //print('OPENING DIAL'),
       onClose: () {}, //print('DIAL CLOSED'),
       tooltip: 'Actividades',
@@ -29,27 +29,32 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       elevation: 8.0,
       // childPadding: const EdgeInsets.all(0),
       // shape: const CircleBorder(),
+      animatedIcon: AnimatedIcons.menu_close,
       children: modulosDetalle
           .map((e) =>
               // este tiene una propiedad que es una lista por cada item quiero un speedDialChild
               e.actividades.where((element) => element.privilegios.first.visualizar).map((e) => SpeedDialChild(
+                    // borde rectangular redondeado con padding
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    elevation: 0,
+                    label: e.actividad,
                     child: Icon(
                       //iconDataSpeedPersonal(hexaintFromString("0xe038")),
                       Icons.add,
                       size: 20,
-                      color: Get.theme.colorScheme.onBackground,
+                      color: Get.theme.colorScheme.onPrimary,
                     ),
-                    backgroundColor: Get.theme.colorScheme.primary,
+                    backgroundColor: Get.theme.colorScheme.onSecondary,
                     // label: e.actividad,
                     labelWidget: Container(
-                      width: Get.width - 80,
+                      // width: Get.width - 80,
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color:
-                            // Colors.transparent
-                            Get.theme.colorScheme.primary,
-                      ),
+                      decoration: const BoxDecoration(
+                          // borderRadius: BorderRadius.circular(10),
+                          // color:
+                          // Colors.transparent
+                          // Get.theme.colorScheme.primary,
+                          ),
                       clipBehavior: Clip.antiAlias,
                       child: Text(
                         e.actividad,
