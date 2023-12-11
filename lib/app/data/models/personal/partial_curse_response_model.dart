@@ -33,7 +33,7 @@ class PartialCurseResponseModel {
 
 class PartialCurse {
   List<Parciales>? parciales;
-  List<CursosParalelo>? cursosParalelos;
+  List<CursoParalelo>? cursosParalelos;
   List<Clase>? clases;
   List<ParametrosCalificacion>? parametrosCalificacion;
   List<ModoCalificacion>? modoCalificacion;
@@ -51,7 +51,7 @@ class PartialCurse {
             json["parciales"] == null ? [] : List<Parciales>.from(json["parciales"]!.map((x) => Parciales.fromJson(x))),
         cursosParalelos: json["cursosParalelos"] == null
             ? []
-            : List<CursosParalelo>.from(json["cursosParalelos"]!.map((x) => CursosParalelo.fromJson(x))),
+            : List<CursoParalelo>.from(json["cursosParalelos"]!.map((x) => CursoParalelo.fromJson(x))),
         clases: json["clases"] == null ? [] : List<Clase>.from(json["clases"]!.map((x) => Clase.fromJson(x))),
         parametrosCalificacion: json["parametrosCalificacion"] == null
             ? []
@@ -123,7 +123,7 @@ class Clase {
   };
 }
 
-class CursosParalelo {
+class CursoParalelo {
   int? idCursoParalelo;
   String? cursoParalelo;
   int? orden;
@@ -133,7 +133,7 @@ class CursosParalelo {
   String? tipoCalificacion;
   TotalesEstudiantes? totalesEstudiantes;
 
-  CursosParalelo({
+  CursoParalelo({
     this.idCursoParalelo,
     this.cursoParalelo,
     this.orden,
@@ -144,7 +144,7 @@ class CursosParalelo {
     this.totalesEstudiantes,
   });
 
-  factory CursosParalelo.fromJson(Map<String, dynamic> json) => CursosParalelo(
+  factory CursoParalelo.fromJson(Map<String, dynamic> json) => CursoParalelo(
         idCursoParalelo: json["idCursoParalelo"],
         cursoParalelo: json["cursoParalelo"],
         orden: json["orden"],

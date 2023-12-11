@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 
 class HomePersonalController extends GetxController {
   final isLoading = false.obs;
+  final isLoadingc = false.obs;
   // final loadingTotal = false.obs;
 
   HomePersonalProvider hpp;
@@ -70,14 +71,14 @@ class HomePersonalController extends GetxController {
     try {
       var box = GlobalMemory.to.box;
       // si tyene datos en la base de datos local
-      box.remove('partialCurse');
+      // box.remove('partialCurse');
       if (box.hasData('partialCurse')) {
         var data = box.read('partialCurse');
         dataPartial = PartialCurse.fromJson(data);
         partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
         return;
       }
-      isLoading.value = true;
+      isLoadingc.value = true;
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
@@ -96,7 +97,7 @@ class HomePersonalController extends GetxController {
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
-      isLoading.value = false;
+      isLoadingc.value = false;
     }
   }
 }
