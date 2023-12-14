@@ -12,7 +12,7 @@ class CardCurseWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.toNamed(Routes.SUBJECT_LIST_PERSONAL, arguments: curse.idCursoParalelo),
+      onTap: () => Get.toNamed(Routes.personalSubjectList, arguments: curse.idCursoParalelo),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),

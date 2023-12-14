@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/subject-list-personal/widgets/subjet_card_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -30,7 +31,17 @@ class SubjectListPersonalView extends GetView<SubjectListPersonalController> {
                 child: Padding(
                   padding: GlobalMemory.to.padding,
                   child: Column(
-                    children: controller.clasesView.map((e) => SubjetCarWidget(clase: e)).toList(),
+                    children: controller.clasesView
+                        .map(
+                          (e) => GestureDetector(
+                            onTap: () {
+                              // Get.toNamed(Routes.PERSONAL_CLASSROOM,
+                              //     arguments: {"idclase": e.idClase, "idcursoparalelo": controller.idCursoparalelo});
+                            },
+                            child: SubjetCarWidget(clase: e),
+                          ),
+                        )
+                        .toList(),
                   ),
                 ),
               ),

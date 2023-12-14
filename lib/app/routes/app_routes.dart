@@ -44,8 +44,9 @@ abstract class Routes {
   static const createResource = _Paths.createResource;
   static const homePersonal = _Paths.homePersonal;
   static const personmalComunication = _Paths.personmalComunication;
-  static const STUDENT_PICK = _Paths.STUDENT_PICK;
-  static const PERSONAL_ACTIVITIE = _Paths.PERSONAL_ACTIVITIE;
+  static const studentPick = _Paths.studentPick;
+  static const personalClassRoom = _Paths.personalClassroom;
+  static const personalSubjectList = _Paths.personalSubjetList;
 }
 
 abstract class _Paths {
@@ -89,6 +90,7 @@ abstract class _Paths {
   static const createResource = '/create-resource';
   static const homePersonal = '/home-personal';
   static const personmalComunication = '/personal-comunication';
-  static const STUDENT_PICK = '/student-pick';
-  static const PERSONAL_ACTIVITIE = '/personal-activitie';
+  static const studentPick = '/student-pick';
+  static const personalClassroom = '/personal-classroom';
+  static const personalSubjetList = '/personal-subjet-list';
 }

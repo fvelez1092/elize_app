@@ -1,5 +1,3 @@
-import 'package:get/get.dart';
-
 import 'package:elize/app/data/models/activitie_response_model.dart';
 import 'package:elize/app/data/models/class_room_response_model.dart';
 import 'package:elize/app/data/models/comunication_response_model.dart';
@@ -53,18 +51,20 @@ import 'package:elize/app/modules/pay-register/bindings/pay_register_binding.dar
 import 'package:elize/app/modules/pay-register/views/pay_register_view.dart';
 import 'package:elize/app/modules/period/bindings/period_binding.dart';
 import 'package:elize/app/modules/period/views/period_view.dart';
-import 'package:elize/app/modules/personal/personal-activitie/bindings/personal_activitie_binding.dart';
-import 'package:elize/app/modules/personal/personal-activitie/views/personal_activitie_view.dart';
 import 'package:elize/app/modules/personal/create-activitie/bindings/create_activitie_binding.dart';
 import 'package:elize/app/modules/personal/create-activitie/views/create_activitie_view.dart';
 import 'package:elize/app/modules/personal/create-resource/bindings/create_resorce_binding.dart';
 import 'package:elize/app/modules/personal/create-resource/views/create_resource_view.dart';
 import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_binding.dart';
 import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
+import 'package:elize/app/modules/personal/personal-classroom/bindings/personal_classroom_binding.dart';
+import 'package:elize/app/modules/personal/personal-classroom/views/personal_classroom_view.dart';
 import 'package:elize/app/modules/personal/personal-comunication/bindings/personal_comunication_binding.dart';
 import 'package:elize/app/modules/personal/personal-comunication/views/personal_comunication_view.dart';
 import 'package:elize/app/modules/personal/student-pick/bindings/student_pick_binding.dart';
 import 'package:elize/app/modules/personal/student-pick/views/student_pick_view.dart';
+import 'package:elize/app/modules/personal/subject-list-personal/bindings/subject_list_personal_binding.dart';
+import 'package:elize/app/modules/personal/subject-list-personal/views/subject_list_personal_view.dart';
 import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
 import 'package:elize/app/modules/profile/views/profile_view.dart';
 import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
@@ -91,6 +91,7 @@ import 'package:elize/app/modules/task/bindings/task_binding.dart';
 import 'package:elize/app/modules/task/views/task_view.dart';
 import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
 import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
+import 'package:get/get.dart';
 
 part 'app_routes.dart';
 
@@ -311,14 +312,21 @@ class AppPages {
       binding: PersonalComunicationBinding(),
     ),
     GetPage(
-      name: _Paths.STUDENT_PICK,
+      name: _Paths.studentPick,
       page: () => const StudentPickView(),
       binding: StudentPickBinding(),
     ),
     GetPage(
-      name: _Paths.PERSONAL_ACTIVITIE,
-      page: () => PersonalActivitieView(),
-      binding: PersonalActivitieBinding(),
+      name: _Paths.personalClassroom,
+      page: () => PersonalClassRoomView(),
+      arguments: int,
+      binding: PersonalClassRoomBinding(),
     ),
+    GetPage(
+      name: _Paths.personalSubjetList,
+      page: () => SubjectListPersonalView(),
+      binding: SubjectListPersonalBinding(),
+    ),
+   
   ];
 }
