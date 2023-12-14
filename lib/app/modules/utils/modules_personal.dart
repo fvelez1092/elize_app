@@ -1,12 +1,12 @@
 import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
-import 'package:elize/app/modules/personal/personal-activitie/views/personal_activitie_view.dart';
+import 'package:elize/app/modules/personal/personal-classroom/views/personal_classroom_view.dart';
 import 'package:elize/app/modules/personal/personal-comunication/views/personal_comunication_view.dart';
 import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModulesPersonal = {
   "home": const HomePersonalView(),
   '<span class="material-icons-outlined"> email </span>': PersonalComunicationView(),
-  'school': const PersonalActivitieView(),
+  'school': PersonalClassRoomView(),
 };
 
 // final Map<String, String> modulesString = {

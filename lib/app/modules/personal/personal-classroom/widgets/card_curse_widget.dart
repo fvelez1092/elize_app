@@ -38,7 +38,7 @@ class CardCurseWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(
-              height: 5,
+              height: 10,
             ),
             Text(
               '$totalSubject asignaturas',

@@ -78,7 +78,7 @@ class PartialCurse {
 class Curso {
   int? idCurso;
   String? nombre;
-  String? orden;
+  int? orden;
 
   Curso({
     this.idCurso,
@@ -87,17 +87,16 @@ class Curso {
   });
 
   factory Curso.fromJson(Map<String, dynamic> json) => Curso(
-        idCurso: json["idCurso"],
+        idCurso: json["id"],
         nombre: json["nombre"],
         orden: json["orden"],
       );
 
   Map<String, dynamic> toJson() => {
-        "idCurso": idCurso,
+        "id": idCurso,
         "nombre": nombre,
         "orden": orden,
       };
-
 }
 
 class Clase {
@@ -154,6 +153,7 @@ class Clase {
 
 class CursoParalelo {
   int? idCursoParalelo;
+  int? idCurso;
   String? cursoParalelo;
   int? orden;
   String? tutor;
@@ -164,6 +164,7 @@ class CursoParalelo {
 
   CursoParalelo({
     this.idCursoParalelo,
+    this.idCurso,
     this.cursoParalelo,
     this.orden,
     this.tutor,
@@ -175,6 +176,7 @@ class CursoParalelo {
 
   factory CursoParalelo.fromJson(Map<String, dynamic> json) => CursoParalelo(
         idCursoParalelo: json["idCursoParalelo"],
+        idCurso: json["idCurso"],
         cursoParalelo: json["cursoParalelo"],
         orden: json["orden"],
         tutor: json["tutor"],
@@ -187,6 +189,7 @@ class CursoParalelo {
 
   Map<String, dynamic> toJson() => {
         "idCursoParalelo": idCursoParalelo,
+        "idCurso": idCurso,
         "cursoParalelo": cursoParalelo,
         "orden": orden,
         "tutor": tutor,

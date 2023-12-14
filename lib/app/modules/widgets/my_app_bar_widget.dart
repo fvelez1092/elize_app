@@ -56,7 +56,8 @@ class MyAppBarWidget extends StatelessWidget {
                       fontSize: height < 850 ? 18 : 20,
                       fontWeight: FontWeight.w700,
                     ),
-                    maxLines: 2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   )
                 : Get.isRegistered<DashboardController>()
                     ? Obx(

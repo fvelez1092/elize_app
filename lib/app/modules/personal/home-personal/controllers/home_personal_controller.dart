@@ -71,6 +71,7 @@ class HomePersonalController extends GetxController {
     try {
       var box = GlobalMemory.to.box;
       // si tyene datos en la base de datos local
+      isLoadingc.value = true;
       // box.remove('partialCurse');
       if (box.hasData('partialCurse')) {
         var data = box.read('partialCurse');
@@ -78,7 +79,6 @@ class HomePersonalController extends GetxController {
         partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
         return;
       }
-      isLoadingc.value = true;
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
