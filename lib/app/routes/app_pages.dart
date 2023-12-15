@@ -61,6 +61,8 @@ import 'package:elize/app/modules/personal/personal-classroom/bindings/personal_
 import 'package:elize/app/modules/personal/personal-classroom/views/personal_classroom_view.dart';
 import 'package:elize/app/modules/personal/personal-comunication/bindings/personal_comunication_binding.dart';
 import 'package:elize/app/modules/personal/personal-comunication/views/personal_comunication_view.dart';
+import 'package:elize/app/modules/personal/personal-subject-dashboard/bindings/personal_subject_dashboard_binding.dart';
+import 'package:elize/app/modules/personal/personal-subject-dashboard/views/personal_subject_dashboard_view.dart';
 import 'package:elize/app/modules/personal/student-pick/bindings/student_pick_binding.dart';
 import 'package:elize/app/modules/personal/student-pick/views/student_pick_view.dart';
 import 'package:elize/app/modules/personal/subject-list-personal/bindings/subject_list_personal_binding.dart';
@@ -326,6 +328,12 @@ class AppPages {
       name: _Paths.personalSubjetList,
       page: () => SubjectListPersonalView(),
       binding: SubjectListPersonalBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalSubjectDashboard,
+      page: () => const PersonalSubjectDashboardView(),
+      arguments: int,
+      binding: PersonalSubjectDashboardBinding(),
     ),
    
   ];
