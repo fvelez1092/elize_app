@@ -326,7 +326,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.personalSubjetList,
-      page: () => SubjectListPersonalView(),
+      page: () => const SubjectListPersonalView(),
       binding: SubjectListPersonalBinding(),
     ),
     GetPage(
@@ -335,6 +335,5 @@ class AppPages {
       arguments: int,
       binding: PersonalSubjectDashboardBinding(),
     ),
-   
   ];
 }
