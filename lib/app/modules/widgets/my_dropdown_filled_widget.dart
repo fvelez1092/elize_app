@@ -1,5 +1,5 @@
-import 'package:elize/app/data/models/bank_response_model.dart';
-import 'package:elize/app/data/models/payment_type_response_model.dart';
+import 'package:elize/app/data/models/representative/bank_response_model.dart';
+import 'package:elize/app/data/models/representative/payment_type_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

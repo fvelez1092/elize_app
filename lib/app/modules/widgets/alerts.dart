@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/data/models/representative/calendar_model_response.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';

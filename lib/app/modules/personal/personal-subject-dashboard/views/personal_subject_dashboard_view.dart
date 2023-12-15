@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/filter_widget.dart';
 import 'package:elize/app/modules/personal/subject-list-personal/controllers/subject_list_personal_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';

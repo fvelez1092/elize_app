@@ -1,9 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
-import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';

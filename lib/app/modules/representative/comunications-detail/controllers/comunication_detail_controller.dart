@@ -1,0 +1,77 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+
+class ComunicationDetailController extends GetxController {
+  late Comunication comunication;
+  List files = [];
+  late ComunicationProvider cp;
+  final isLoading = true.obs;
+  @override
+  void onInit() async {
+    cp = Get.find();
+
+    comunication = Get.arguments;
+
+    await getDetail();
+    super.onInit();
+  }
+
+  Future<void> getDetail() async {
+    // await GlobalMemory.to.removeNotification();
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return;
+      }
+      // isloading.value = true;
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      var detail = await cp.getDetalle(
+          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.id);
+      if (detail.ok) {
+        comunication.emisor = detail.datos![0].emisor;
+        comunication.detalle = detail.datos![0].detalle;
+        files = detail.datos![0].archivos;
+        Get.find<HomeController>().dontReadComunications.removeWhere((element) => element.id == comunication.id);
+
+        Get.find<ComunicationsController>()
+            .coonicationsDontRead
+            .removeWhere((element) => element.id == comunication.id);
+
+        // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
+      } else {
+        if (detail.exit == false && GlobalMemory.to.isLogout == false) {
+          logout(text: detail.observacion);
+        } else {
+          showSnackBar(detail.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      isLoading.value = false;
+      await EasyLoading.dismiss();
+    }
+  }
+}

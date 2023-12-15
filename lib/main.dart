@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
-import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:elize/app/themes/light_theme.dart';

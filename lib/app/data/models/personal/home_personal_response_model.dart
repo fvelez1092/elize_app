@@ -4,7 +4,7 @@
 
 // import 'dart:convert';
 
-import 'package:elize/app/data/models/activitie_response_model.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 
 // HomePersonalResponseModel homePersonalResponseModelFromJson(String str) =>
 //     HomePersonalResponseModel.fromJson(json.decode(str));

@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:elize/app/data/models/notification_response_model.dart';
+import 'package:elize/app/data/models/representative/notification_response_model.dart';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize/app/modules/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';

@@ -1,11 +1,11 @@
-import 'package:elize/app/modules/calendar/views/calendar_view.dart';
-import 'package:elize/app/modules/collecting/views/collecting_view.dart';
-import 'package:elize/app/modules/comunications/views/comunications_view.dart';
-import 'package:elize/app/modules/home/views/home_view.dart';
-import 'package:elize/app/modules/justification/views/justification_view.dart';
-import 'package:elize/app/modules/qualification/views/qualification_view.dart';
-import 'package:elize/app/modules/room-class/views/room_class_view.dart';
-import 'package:elize/app/modules/task/views/task_view.dart';
+import 'package:elize/app/modules/representative/calendar/views/calendar_view.dart';
+import 'package:elize/app/modules/representative/collecting/views/collecting_view.dart';
+import 'package:elize/app/modules/representative/comunications/views/comunications_view.dart';
+import 'package:elize/app/modules/representative/home/views/home_view.dart';
+import 'package:elize/app/modules/representative/justification/views/justification_view.dart';
+import 'package:elize/app/modules/representative/qualification/views/qualification_view.dart';
+import 'package:elize/app/modules/representative/room-class/views/room_class_view.dart';
+import 'package:elize/app/modules/representative/task/views/task_view.dart';
 import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModules = {
