@@ -6,7 +6,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 
-class ActivitiePersonalProvider extends GetConnect {
+class CreateActivityProvider extends GetConnect {
   @override
   void onInit() {
     // httpClient.defaultDecoder = (map) {
@@ -16,7 +16,7 @@ class ActivitiePersonalProvider extends GetConnect {
 
     //   // return User.fromJson(map);
     // };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + actividadPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + createActividyPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

@@ -1,11 +1,12 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/filter_widget.dart';
 import 'package:elize/app/modules/personal/subject-list-personal/controllers/subject_list_personal_controller.dart';
+import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -580,7 +581,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
     return controller.resume?.menu?.map((e) {
           return ContainerTag(
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
-            onPressed: e.id == 2 ? () => print("hola") : null,
+            onPressed: e.id == 2 ? () => Get.toNamed(Routes.personalActivitie, arguments: controller.subject.idClase) : null,
             child: Text(
               e.nombre ?? "desconocido",
               style: TextStyle(color: e.id == 1 ? Get.theme.colorScheme.surface : ColorsApp.black),

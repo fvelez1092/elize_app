@@ -1,4 +1,4 @@
-import 'package:elize/app/data/providers/personal/activitie_personal_provider.dart';
+import 'package:elize/app/data/providers/personal/activitypost_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:get/get.dart';
 
@@ -8,7 +8,7 @@ class CreateActivitieBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<CreateActivitieController>(
-      () => CreateActivitieController( app: ActivitiePersonalProvider(), sppp: StudentPickPersonalProvider()),
+      () => CreateActivitieController(app: CreateActivityProvider(), sppp: StudentPickPersonalProvider()),
     );
   }
 }

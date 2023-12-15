@@ -1,9 +1,9 @@
+import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/class_room_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/justification_response_model.dart';
 import 'package:elize/app/data/models/representative/made_payments_response_model.dart';
-import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/representative/resource_response_model.dart';
 import 'package:elize/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize/app/modules/dashboard/views/dashboard_view.dart';
@@ -13,6 +13,8 @@ import 'package:elize/app/modules/personal/create-resource/bindings/create_resor
 import 'package:elize/app/modules/personal/create-resource/views/create_resource_view.dart';
 import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_binding.dart';
 import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
+import 'package:elize/app/modules/personal/personal-activitie/bindings/personal_activitie_binding.dart';
+import 'package:elize/app/modules/personal/personal-activitie/views/personal_activitie_view.dart';
 import 'package:elize/app/modules/personal/personal-classroom/bindings/personal_classroom_binding.dart';
 import 'package:elize/app/modules/personal/personal-classroom/views/personal_classroom_view.dart';
 import 'package:elize/app/modules/personal/personal-comunication/bindings/personal_comunication_binding.dart';
@@ -334,6 +336,12 @@ class AppPages {
       page: () => const PersonalSubjectDashboardView(),
       arguments: int,
       binding: PersonalSubjectDashboardBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalActivitie,
+      page: () => const PersonalActivitieView(),
+      arguments: int,
+      binding: PersonalActivitieBinding(),
     ),
   ];
 }

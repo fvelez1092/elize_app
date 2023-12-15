@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -35,12 +35,12 @@ const String justification = '/justificaciones';
 
 // personal
 const String homePersonalUrl = '/personal/principal';
-const String actividadPersonalUrl = '/personal/actualizar-actividad';
+const String createActividyPersonalUrl = '/personal/actualizar-actividad';
 const String studentPickPersonalUrl = '/personal/cargar-estudiantes';
 const String resourcePersonalUrl = '/personal/actualizar-recursos';
 const String partialCursePersonalUrl = '/personal/varios';
 const String subjectPersonalUrl = '/personal/cargar-clase';
-
+const String activityPersonalUrl = '/personal/cargar-actividades';
 
 const int timeout = 120;
 

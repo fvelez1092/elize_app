@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
-import 'package:elize/app/data/providers/personal/activitie_personal_provider.dart';
+import 'package:elize/app/data/providers/personal/activitypost_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -16,7 +16,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class CreateActivitieController extends GetxController {
-  ActivitiePersonalProvider app;
+  CreateActivityProvider app;
   StudentPickPersonalProvider sppp;
 
   CreateActivitieController({required this.app, required this.sppp});
