@@ -1,9 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import 'package:get/get.dart';
@@ -195,6 +196,131 @@ modalBottomSelectItems(context, {required List<Map> list, required String title}
                             value: list[index]["selected"], child: Text(list[index]["name"] as String));
                       }),
                 ),
+              )
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomActions(
+  context,
+) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      builder: (builder) {
+        return SizedBox(
+          height: Get.height * 0.4,
+          // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+          //     ? MediaQuery.of(context).size.height * 0.65
+          //     : (length * 75) + 150,
+          // padding: const EdgeInsets.only(
+          //   top: 20,
+          // ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Opciones",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            )),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Text("Modifica o califica la actividad seleccionada",
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
+                              color: Get.theme.colorScheme.onPrimary,
+                            ))
+                      ],
+                    ),
+                    GestureDetector(
+                      onTap: () => Get.back(),
+                      child: Container(
+                        height: 35,
+                        width: 35,
+                        decoration: BoxDecoration(
+                          color: ColorsApp.lineDrawer,
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: const Icon(
+                          Icons.close,
+                          color: Colors.black,
+                          // menos ancho
+                          size: 18,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              const Divider(
+                color: ColorsApp.lineDrawer,
+                thickness: 2,
+                height: 2,
+              ),
+              const Expanded(
+                child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.remove_red_eye_outlined),
+                            SizedBox(
+                              width: 15,
+                            ),
+                            Text("Ver actividad"),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.event_available),
+                            SizedBox(
+                              width: 15,
+                            ),
+                            Text("Calificar actividad"),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.edit_outlined),
+                            SizedBox(
+                              width: 15,
+                            ),
+                            Text("Editar actividad"),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.delete_outline),
+                            SizedBox(
+                              width: 15,
+                            ),
+                            Text("Eliminar actividad"),
+                          ],
+                        ),
+                      ],
+                    )),
               )
             ],
           ),

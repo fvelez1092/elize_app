@@ -42,7 +42,8 @@ class PersonalActivitieController extends GetxController {
         showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
       }
     } catch (e) {
-      print(e);
+      // print(e);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;

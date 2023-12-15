@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-activitie/widgets/activity_card_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
@@ -48,9 +49,15 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
                           ? 5
                           : controller.listActivitie.length,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      itemBuilder: (BuildContext context, int index) => ActivityCardWidget(
-                          activity: controller.isLoading.value ? null : controller.listActivitie[index],
-                          isLoading: controller.isLoading),
+                      itemBuilder: (BuildContext context, int index) => GestureDetector(
+                        onTap: () {
+                          if (controller.isLoading.value) return;
+                          modalBottomActions(context);
+                        },
+                        child: ActivityCardWidget(
+                            activity: controller.isLoading.value ? null : controller.listActivitie[index],
+                            isLoading: controller.isLoading),
+                      ),
                     ),
                   ),
                 ),
