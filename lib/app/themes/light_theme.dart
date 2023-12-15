@@ -51,7 +51,7 @@ final lightTheme = ThemeData(
     onSurface: Color(0xff5F6368),
     onBackground: ColorsApp.lightGrey,
     onPrimaryContainer: Color(0xff0080F6),
-    onSecondaryContainer: ColorsApp.cyan,
+    onSecondaryContainer: Color(0xfff0f3fc),
     // onInverseSurface: ColorsApp.success,
     onError: ColorsApp.red,
 

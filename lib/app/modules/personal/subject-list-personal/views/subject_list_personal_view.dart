@@ -35,8 +35,7 @@ class SubjectListPersonalView extends GetView<SubjectListPersonalController> {
                         .map(
                           (e) => GestureDetector(
                             onTap: () {
-                              // Get.toNamed(Routes.PERSONAL_CLASSROOM,
-                              //     arguments: {"idclase": e.idClase, "idcursoparalelo": controller.idCursoparalelo});
+                              Get.toNamed(Routes.personalSubjectDashboard, arguments: e.idClase);
                             },
                             child: SubjetCarWidget(clase: e),
                           ),

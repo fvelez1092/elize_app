@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class ContainerTag extends StatelessWidget {
+  const ContainerTag({super.key, required this.child, this.color, this.onPressed, this.padding});
+  final Widget child;
+  final Color? color;
+  final VoidCallback? onPressed;
+  final EdgeInsets? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return onPressed != null
+        ? GestureDetector(
+            onTap: onPressed,
+            child: _buildTag(),
+          )
+        : _buildTag();
+  }
+
+  Widget _buildTag() {
+    return Container(
+        padding: padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: color ?? Get.theme.colorScheme.background,
+          borderRadius: BorderRadius.circular(50),
+          // border: Border.all(
+          //   color: madePayment.idestadoMovimiento == 2
+          //       ? ColorsApp.success
+          //       : Get.theme.colorScheme.onSurface,
+          //   width: 2,
+          // ),
+        ),
+        child: child);
+  }
+}

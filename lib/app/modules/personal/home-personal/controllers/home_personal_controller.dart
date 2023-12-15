@@ -20,7 +20,8 @@ class HomePersonalController extends GetxController {
 
   HomePersonalData? data;
   PartialCurse? dataPartial;
-  Parciales? partialSelected;
+  final cursosParalelosView = <CursoParalelo>[].obs;
+  Parcial? partialSelected;
 
   HomePersonalController({required this.hpp, required this.pcp});
 
@@ -76,12 +77,14 @@ class HomePersonalController extends GetxController {
       if (box.hasData('partialCurse')) {
         var data = box.read('partialCurse');
         dataPartial = PartialCurse.fromJson(data);
+        cursosParalelosView.value = dataPartial!.cursosParalelos??[];
         partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
         return;
       }
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
+        cursosParalelosView.value = dataPartial!.cursosParalelos??[];
         box.write('partialCurse', dataPartial);
         partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
       } else {

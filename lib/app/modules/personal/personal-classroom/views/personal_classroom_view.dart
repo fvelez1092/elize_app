@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/widgets/card_curse_widget.dart';
+import 'package:elize/app/modules/personal/personal-classroom/widgets/skeleton_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,11 +14,10 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
   PersonalClassRoomView({super.key});
   final TextEditingController searchController = TextEditingController();
   final HomePersonalController homePersonalController = Get.find<HomePersonalController>();
-  final RxList<Curso> cursosView = <Curso>[].obs;
-  final RxList<CursoParalelo> cursoParaleloView = <CursoParalelo>[].obs;
+
   @override
   Widget build(BuildContext context) {
-    var controller = Get.find<HomePersonalController>();
+    var homeController = Get.find<HomePersonalController>();
 
     return Padding(
       padding: GlobalMemory.to.padding,
@@ -27,7 +27,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
             controller: searchController,
             onSearchChanged: onSearchChanged,
             clearSearch: cleanSearch,
-            isSearching: false.obs,
+            isSearching: controller.isLoading,
           ),
           SizedBox(height: Get.height < 750 ? 4 : 5),
           Expanded(
@@ -35,11 +35,17 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
               physics: const AlwaysScrollableScrollPhysics(),
               child: Obx(
                 () => Skeleton(
-                  isLoading: controller.isLoadingc.value,
-                  skeleton: skeleton(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: _buildList(),
+                  isLoading: homeController.isLoadingc.value,
+                  skeleton: const SkeletonWidget(),
+                  child: Obx(
+                    () => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      // ignore: invalid_use_of_protected_member
+                      children: _buildList(
+                          // ignore: invalid_use_of_protected_member
+                          cursosParalelos: homePersonalController.cursosParalelosView.value,
+                          cursos: homePersonalController.dataPartial?.cursos ?? []),
+                    ),
                   ),
                 ),
               ),
@@ -50,124 +56,16 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
     );
   }
 
-  Column skeleton() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: Get.width / 4,
-          height: 20,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          width: Get.width,
-          height: 75,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Container(
-          width: Get.width,
-          height: 75,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Container(
-          width: Get.width,
-          height: 75,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          width: Get.width / 4,
-          height: 20,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          width: Get.width,
-          height: 75,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          width: Get.width / 4,
-          height: 20,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Container(
-          width: Get.width,
-          height: 75,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Container(
-          width: Get.width,
-          height: 75,
-          decoration: BoxDecoration(
-            color: Colors.grey[300],
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-      ],
-    );
-  }
-
-  List<Widget> _buildList() {
+  List<Widget> _buildList({required List<CursoParalelo> cursosParalelos, required List<Curso> cursos}) {
     List<Widget> list = [];
-    cursosView.value = homePersonalController.dataPartial?.cursos ?? <Curso>[];
-    cursoParaleloView.value = homePersonalController.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
     // filtrar por search
-    onSearchChanged(first: true);
     // solo dejar los cursos que tengan paralelos
-    cursosView.value = cursosView
-        .where((element) => cursoParaleloView.any((element2) => element2.idCurso == element.idCurso))
-        .toList();
+    var cursosView =
+        cursos.where((element) => cursosParalelos.any((element2) => element2.idCurso == element.idCurso)).toList();
+    // onSearchChanged();
 
     for (var item in cursosView) {
-      var cursesParaleloFilteredByCurse =
-          cursoParaleloView.where((element) => element.idCurso == item.idCurso).toList();
+      var cursesParaleloFilteredByCurse = cursosParalelos.where((element) => element.idCurso == item.idCurso).toList();
       var text = Text(item.nombre ?? "sin nombre",
           style: TextStyle(
               fontSize: Get.height < 750 ? 13 : 15,
@@ -199,16 +97,21 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
 
   void onSearchChanged({bool first = false}) {
     // filtrar por nombre
-    if (first) return;
-    cursoParaleloView.value = homePersonalController.dataPartial?.cursosParalelos
+    // if (!first) return;
+    controller.isLoading.value = true;
+    homePersonalController.cursosParalelosView.value = homePersonalController.dataPartial?.cursosParalelos
             ?.where((element) =>
                 element.cursoParalelo?.toLowerCase().contains(searchController.text.toLowerCase()) ?? false)
             .toList() ??
         <CursoParalelo>[];
+    controller.isLoading.value = false;
   }
 
   void cleanSearch() {
-    cursoParaleloView.value = homePersonalController.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
+    homePersonalController.cursosParalelosView.value =
+        homePersonalController.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
+    // quitar el foco
+    FocusScope.of(Get.context!).unfocus();
     searchController.clear();
   }
 }

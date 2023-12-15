@@ -35,10 +35,12 @@ const String justification = '/justificaciones';
 
 // personal
 const String homePersonalUrl = '/personal/principal';
-const String partialCursePersonalUrl = '/personal/varios';
 const String actividadPersonalUrl = '/personal/actualizar-actividad';
 const String studentPickPersonalUrl = '/personal/cargar-estudiantes';
 const String resourcePersonalUrl = '/personal/actualizar-recursos';
+const String partialCursePersonalUrl = '/personal/varios';
+const String subjectPersonalUrl = '/personal/cargar-clase';
+
 
 const int timeout = 120;
 

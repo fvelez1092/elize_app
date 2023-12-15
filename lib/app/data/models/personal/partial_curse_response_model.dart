@@ -32,7 +32,7 @@ class PartialCurseResponseModel {
 }
 
 class PartialCurse {
-  List<Parciales>? parciales;
+  List<Parcial>? parciales;
   List<Curso>? cursos;
   List<CursoParalelo>? cursosParalelos;
   List<Clase>? clases;
@@ -50,7 +50,7 @@ class PartialCurse {
 
   factory PartialCurse.fromJson(Map<String, dynamic> json) => PartialCurse(
         parciales:
-            json["parciales"] == null ? [] : List<Parciales>.from(json["parciales"]!.map((x) => Parciales.fromJson(x))),
+            json["parciales"] == null ? [] : List<Parcial>.from(json["parciales"]!.map((x) => Parcial.fromJson(x))),
         cursos: json["arrCursos"] == null ? [] : List<Curso>.from(json["arrCursos"]!.map((x) => Curso.fromJson(x))),
         cursosParalelos: json["cursosParalelos"] == null
             ? []
@@ -284,7 +284,7 @@ class ModoCalificacion {
       };
 }
 
-class Parciales {
+class Parcial {
   int? idParcial;
   String? nombre;
   String? alias;
@@ -302,7 +302,7 @@ class Parciales {
   int? diasLaborables;
   int? idParametroCalificacion;
 
-  Parciales({
+  Parcial({
     this.idParcial,
     this.nombre,
     this.alias,
@@ -321,7 +321,7 @@ class Parciales {
     this.idParametroCalificacion,
   });
 
-  factory Parciales.fromJson(Map<String, dynamic> json) => Parciales(
+  factory Parcial.fromJson(Map<String, dynamic> json) => Parcial(
         idParcial: json["idParcial"],
         nombre: json["nombre"],
         alias: json["alias"],

@@ -26,7 +26,7 @@ class FilterWidget extends StatelessWidget {
 
 Container wrapContainerWithMarginRigth(Widget child) {
   return Container(
-    margin: const EdgeInsets.only(right: 10),
+    margin: const EdgeInsets.only(right: 15),
     child: child,
   );
 }

@@ -18,7 +18,7 @@ class CardGenericWidget extends StatelessWidget {
           : Get.height < 750
               ? 170
               : 220,
-      height: double.infinity,
+      // height: double.infinity,
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(borderRadius),
