@@ -1,18 +1,18 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
-import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CardCurseWidget extends StatelessWidget {
-  const CardCurseWidget({super.key, required this.curse, required this.totalSubject});
+  const CardCurseWidget({super.key, required this.curse, required this.subjects});
 
   final CursoParalelo curse;
-  final int totalSubject;
+  final List<Clase> subjects;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.toNamed(Routes.personalSubjectList, arguments: curse.idCursoParalelo),
+      onTap: () => modalBottomSubjects(context, subjects),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
@@ -41,7 +41,7 @@ class CardCurseWidget extends StatelessWidget {
               height: 10,
             ),
             Text(
-              '$totalSubject asignaturas',
+              '${subjects.length} asignaturas',
               style: TextStyle(
                 fontSize: Get.height < 750 ? 10 : 12,
                 fontWeight: FontWeight.w500,

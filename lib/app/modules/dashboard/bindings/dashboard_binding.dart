@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
 import 'package:elize/app/data/providers/representative/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/representative/activitie_provider.dart';
 import 'package:elize/app/data/providers/representative/calendar_provider.dart';
@@ -34,6 +35,7 @@ class DashboardBinding extends Bindings {
         HomePersonalController(
           hpp: Get.put(HomePersonalProvider()),
           pcp: Get.put(PartialCurseProvider()),
+          rpp: Get.put(ResourcePersonalProvider())
         ),
       );
       Get.put<PersonalComunicationController>(

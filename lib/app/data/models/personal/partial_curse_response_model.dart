@@ -72,6 +72,7 @@ class PartialCurse {
         "clases": clases == null ? [] : List<dynamic>.from(clases!.map((x) => x.toJson())),
         "parametrosCalificacion":
             parametrosCalificacion == null ? [] : List<dynamic>.from(parametrosCalificacion!.map((x) => x.toJson())),
+        "modoCalificacion": modoCalificacion == null ? [] : List<dynamic>.from(modoCalificacion!.map((x) => x.toJson())),
       };
 }
 

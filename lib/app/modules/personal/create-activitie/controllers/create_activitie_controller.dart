@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
 import 'package:elize/app/data/providers/personal/activitypost_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
@@ -18,6 +19,7 @@ import 'package:get/get.dart';
 class CreateActivitieController extends GetxController {
   CreateActivityProvider app;
   StudentPickPersonalProvider sppp;
+  Activity? edit;
 
   CreateActivitieController({required this.app, required this.sppp});
   final isLoading = false.obs;
@@ -71,6 +73,7 @@ class CreateActivitieController extends GetxController {
   @override
   void onInit() {
     controller = Get.find<HomePersonalController>();
+    edit = Get.arguments;
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
@@ -87,6 +90,43 @@ class CreateActivitieController extends GetxController {
       if (element.enCurso == true) {
         modalityPartialSelected.value = count.toString();
       }
+    }
+    if (edit != null) {
+      curseParaleloSelected.value =
+          curseParalelo.indexWhere((element) => element["id"] == edit!.idcursoparalelo).toString();
+      parameterCalificationSelected.value =
+          parameterCalification.indexWhere((element) => element["id"] == edit!.idparametroCalificacion).toString();
+      modeCalificationSelected.value =
+          modeCalification.indexWhere((element) => element["id"] == edit!.idmodoCalificacion).toString();
+      modalityPartialSelected.value =
+          modalityPartial.indexWhere((element) => element["id"] == edit!.idparcial).toString();
+      onChangeCurseParalelo(curseParaleloSelected.value);
+      subjectSelected.value = subjects.indexWhere((element) => element["id"] == edit!.idclase).toString();
+      nameActivitie.text = edit!.nombre!;
+      instructions.text = edit!.instrucciones ?? "";
+      dateActivitieSelected = edit!.fechaEntrega;
+      timeActivitieSelected = edit!.fechaEntrega == null ? null : TimeOfDay.fromDateTime(edit!.fechaEntrega!);
+      fechaActivitie.text =
+          "${edit!.fechaEntrega!.day}-${edit!.fechaEntrega!.month}-${edit!.fechaEntrega!.year}  ${TimeOfDay.fromDateTime(edit!.fechaEntrega!).format(Get.context!)}";
+      dateProgramatedSelected = edit!.fechaProgramacion != null ? DateTime.parse(edit!.fechaProgramacion!) : null;
+      timeProgramatedSelected = dateActivitieSelected == null || edit!.fechaProgramacion == null
+          ? null
+          : TimeOfDay.fromDateTime(dateProgramatedSelected!);
+      showVirtualCalendar.value = edit!.mostrarAgenda ?? false;
+      sendComunication.value = edit!.comunicar ?? false;
+      setDeadline.value = edit!.fechaEntrega != null ? true : false;
+      studentSelected.value = edit!.estudiantes == null
+          ? "0"
+          : edit!.estudiantes!.isEmpty
+              ? "0"
+              : "1";
+      studentsPick.value = edit!.estudiantes == null && edit!.estudiantes!.isEmpty
+          ? []
+          : edit!.estudiantes!.map((e) => StudentPick(id: int.parse(e.id!), estudiante: e.estudiante!)).toList();
+      isCalificable.value = edit!.calificable ?? false;
+      showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
+      canUploadFiles.value = edit!.archivos ?? false;
+      canUploadComment.value = edit!.comentarios ?? false;
     }
     app.onInit();
     sppp.onInit();

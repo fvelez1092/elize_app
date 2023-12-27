@@ -16,7 +16,7 @@ class ResourcePersonalProvider extends GetConnect {
 
     //   // return User.fromJson(map);
     // };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + resourcePersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -61,8 +61,20 @@ class ResourcePersonalProvider extends GetConnect {
     }
 
     final response = await post(
-      "",
+      resourcePersonalUrl,
       form,
+      headers: {
+        "x-access-token": token,
+      },
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<Map<String, dynamic>> getActualPartial({required String token}) async {
+    final response = await get(
+      activePartialPersonalUrl,
       headers: {
         "x-access-token": token,
       },

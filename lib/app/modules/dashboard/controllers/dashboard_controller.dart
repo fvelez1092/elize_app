@@ -1,8 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -17,6 +18,7 @@ class DashboardController extends GetxController {
   late List<Module> modulesMain;
   List<String> periodos = [];
   final periodSelected = "0".obs;
+  final idModuleSelected = 0.obs;
   // late List<Representado> representativesActives;
   Representado? representativeSelected;
 
@@ -44,6 +46,7 @@ class DashboardController extends GetxController {
       // personal = GlobalMemory.to.periodSelected;
     }
     modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
+    idModuleSelected.value = modulesMain.first.id;
     super.onInit();
   }
 
@@ -128,6 +131,14 @@ class DashboardController extends GetxController {
   // }
 
   void onItemTappedDrawer(Module m) {
+    // print(m.id);
+    if (GlobalMemory.to.isPersonal) {
+      if (m.id == 13) {
+        Get.find<PersonalClassRoomController>().getData();
+      }
+    }
+    // aqui hacer peticiones si el el periodo selected
+    idModuleSelected.value = m.id;
     selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
   }
 

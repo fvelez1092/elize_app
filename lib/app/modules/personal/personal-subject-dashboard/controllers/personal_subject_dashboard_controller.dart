@@ -1,14 +1,15 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/models/personal/personal_subject_response_model.dart';
 import 'package:elize/app/data/providers/personal/subject_provider.dart';
-import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:get/get.dart';
 
 class PersonalSubjectDashboardController extends GetxController {
-  var homaController = Get.find<HomePersonalController>();
+  var classroomController = Get.find<PersonalClassRoomController>();
   late final Clase subject;
+  late CursoParalelo cursoParalelo;
   late final Parcial partialSelected;
   SubjectProvider sp;
   final isLoading = false.obs;
@@ -19,8 +20,10 @@ class PersonalSubjectDashboardController extends GetxController {
 
   @override
   void onInit() async {
-    subject = homaController.dataPartial!.clases!.firstWhere((element) => element.idClase == Get.arguments);
-    partialSelected = homaController.partialSelected!;
+    subject = Get.arguments;
+    cursoParalelo = classroomController.dataPartial!.cursosParalelos!
+        .firstWhere((element) => element.idCursoParalelo == subject.idCursoParalelo);
+    partialSelected = classroomController.partialSelected!;
     await getData();
     super.onInit();
   }

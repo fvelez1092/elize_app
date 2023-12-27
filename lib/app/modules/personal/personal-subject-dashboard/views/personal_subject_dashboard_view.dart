@@ -1,6 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/filter_widget.dart';
-import 'package:elize/app/modules/personal/subject-list-personal/controllers/subject_list_personal_controller.dart';
 import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -353,12 +352,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                       height: Get.height < 750 ? 12 : 14,
                     ),
                     child: Text(
-                      Get.find<SubjectListPersonalController>()
-                              .cursoParalelo
-                              .totalesEstudiantes
-                              ?.matriculados
-                              .toString() ??
-                          "0",
+                      controller.cursoParalelo.totalesEstudiantes?.matriculados.toString() ?? "0",
                       style: TextStyle(
                         // color: Get.theme.colorScheme.onSecondary,
                         fontSize: Get.height < 750 ? 12 : 14,
@@ -528,7 +522,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             height: Get.height < 750 ? 5 : 7,
           ),
           Text(
-            Get.find<SubjectListPersonalController>().cursoParalelo.cursoParalelo ?? "desconocido",
+            controller.cursoParalelo.cursoParalelo ?? "desconocido",
             style: TextStyle(
               color: Get.theme.colorScheme.onPrimary,
               fontSize: 12,
@@ -581,7 +575,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
     return controller.resume?.menu?.map((e) {
           return ContainerTag(
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
-            onPressed: e.id == 2 ? () => Get.toNamed(Routes.personalActivitie, arguments: controller.subject.idClase) : null,
+            onPressed:
+                e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
             child: Text(
               e.nombre ?? "desconocido",
               style: TextStyle(color: e.id == 1 ? Get.theme.colorScheme.surface : ColorsApp.black),

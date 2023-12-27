@@ -13,12 +13,10 @@ import '../controllers/personal_classroom_controller.dart';
 class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
   PersonalClassRoomView({super.key});
   final TextEditingController searchController = TextEditingController();
-  final HomePersonalController homePersonalController = Get.find<HomePersonalController>();
 
   @override
   Widget build(BuildContext context) {
     var homeController = Get.find<HomePersonalController>();
-
     return Padding(
       padding: GlobalMemory.to.padding,
       child: Column(
@@ -43,8 +41,8 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
                       // ignore: invalid_use_of_protected_member
                       children: _buildList(
                           // ignore: invalid_use_of_protected_member
-                          cursosParalelos: homePersonalController.cursosParalelosView.value,
-                          cursos: homePersonalController.dataPartial?.cursos ?? []),
+                          cursosParalelos: controller.cursosParalelosView.value,
+                          cursos: controller.dataPartial?.cursos ?? []),
                     ),
                   ),
                 ),
@@ -80,14 +78,14 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
         height: 20,
       ));
       for (var item in cursesParaleloFilteredByCurse) {
-        var totalSubject = homePersonalController.dataPartial?.clases
+        var subjects = controller.dataPartial?.clases
                 ?.where((element) => element.idCursoParalelo == item.idCursoParalelo)
-                .length ??
-            0;
+                .toList() ??
+            <Clase>[];
         list.add(
           CardCurseWidget(
             curse: item,
-            totalSubject: totalSubject,
+            subjects: subjects,
           ),
         );
       }
@@ -98,8 +96,9 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
   void onSearchChanged({bool first = false}) {
     // filtrar por nombre
     // if (!first) return;
+
     controller.isLoading.value = true;
-    homePersonalController.cursosParalelosView.value = homePersonalController.dataPartial?.cursosParalelos
+    controller.cursosParalelosView.value = controller.dataPartial?.cursosParalelos
             ?.where((element) =>
                 element.cursoParalelo?.toLowerCase().contains(searchController.text.toLowerCase()) ?? false)
             .toList() ??
@@ -108,10 +107,11 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
   }
 
   void cleanSearch() {
-    homePersonalController.cursosParalelosView.value =
-        homePersonalController.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
-    // quitar el foco
-    FocusScope.of(Get.context!).unfocus();
     searchController.clear();
+    Get.focusScope!.unfocus();
+    controller.cursosParalelosView.value =
+        controller.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
+    // quitar el foco
+    // clear focus and close keyboard
   }
 }

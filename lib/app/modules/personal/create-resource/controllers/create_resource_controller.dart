@@ -53,7 +53,6 @@ class CreateResourceController extends GetxController {
         modalityPartialSelected.value = count.toString();
       }
     }
-    rpp.onInit();
     super.onInit();
   }
 

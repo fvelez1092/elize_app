@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/dashboard/widgets/speed_dial_personal_widget.dart';
+import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -35,7 +36,22 @@ class DashboardView extends StatelessWidget {
               height: MediaQuery.of(context).padding.top,
               // color: Get.theme.colorScheme.surface,
             ),
-            const MyAppBarWidget(showChangeRepresentative: true),
+            if (GlobalMemory.to.isPersonal)
+              Obx(
+                () => MyAppBarWidget(
+                  showChangeRepresentative: true,
+                  partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
+                      ? null
+                      : Get.find<HomePersonalController>().isLoadingc.value
+                          ? []
+                          : Get.find<HomePersonalController>().dataPartial?.parciales,
+                  
+                ),
+              ),
+            if (!GlobalMemory.to.isPersonal)
+              const MyAppBarWidget(
+                showChangeRepresentative: true,
+              ),
             //  SizedBox(height: Get.height < 750 ? 7 : 10),
             Expanded(
               child: Obx(

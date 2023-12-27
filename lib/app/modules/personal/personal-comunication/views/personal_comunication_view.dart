@@ -81,7 +81,11 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
   List<Widget> itemsFilter() {
     return [
       InkWell(
-          onTap: () => modalBottomSelectItems(Get.context, list: categories, title: "categorias", ),
+          onTap: () => modalBottomSelectItems(
+                Get.context,
+                list: categories,
+                title: "categorias",
+              ),
           child: SizedBox(width: Get.width * 0.26, child: const BoxFilterWidget(text: "Categoría"))),
       SizedBox(width: Get.width * 0.18, child: const BoxFilterWidget(text: "De")),
       SizedBox(width: Get.width * 0.20, child: const BoxFilterWidget(text: "Para")),

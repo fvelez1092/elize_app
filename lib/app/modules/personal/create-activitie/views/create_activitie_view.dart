@@ -273,7 +273,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                 callback: (DateTime date, TimeOfDay time) => {
                   controller.dateActivitieSelected = date,
                   controller.timeActivitieSelected = time,
-                  controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
+                  controller.fechaActivitie.text = "${date.day}-${date.month}-${date.year} ${time.format(Get.context!)}"
                 },
                 time: controller.timeActivitieSelected,
               ),

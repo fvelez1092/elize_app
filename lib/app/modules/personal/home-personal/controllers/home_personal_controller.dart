@@ -4,6 +4,8 @@ import 'package:elize/app/data/models/personal/home_personal_response_model.dart
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/providers/personal/home_personal_provider.dart';
 import 'package:elize/app/data/providers/personal/partiales_curse_provider.dart';
+import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
+import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -17,13 +19,15 @@ class HomePersonalController extends GetxController {
 
   HomePersonalProvider hpp;
   PartialCurseProvider pcp;
+  ResourcePersonalProvider rpp;
 
   HomePersonalData? data;
   PartialCurse? dataPartial;
-  final cursosParalelosView = <CursoParalelo>[].obs;
-  Parcial? partialSelected;
 
-  HomePersonalController({required this.hpp, required this.pcp});
+  Parcial? partialSelected;
+  Parcial? partialSelectedOther;
+
+  HomePersonalController({required this.hpp, required this.pcp, required this.rpp});
 
   @override
   void onReady() async {
@@ -33,7 +37,29 @@ class HomePersonalController extends GetxController {
 
   Future onRefreshData() async {
     await getPartialCurse();
+    await getActivePartial();
     if (partialSelected?.idParcial != null) await getDataResume();
+  }
+
+  Future getActivePartial() async {
+    try {
+      var response = await rpp.getActualPartial(token: dashboardController.modules.token);
+      if (response["ok"] == true) {
+        var data = response["datos"];
+        var personalClassRoomController = Get.find<PersonalClassRoomController>();
+        // find partial selected
+        partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data["id"]);
+        partialSelectedOther = partialSelected;
+        personalClassRoomController.partialSelected = partialSelected;
+      } else {
+        // showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        // if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        //   logout(text: response.observacion);
+        // } else {
+        //   showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        // }
+      }
+    } catch (e) {}
   }
 
   Future getDataResume() async {
@@ -68,25 +94,36 @@ class HomePersonalController extends GetxController {
     }
   }
 
+  void changePartial(Parcial? parcial) {
+    partialSelectedOther = parcial;
+    if (dashboardController.idModuleSelected.value == 13) {
+      Get.find<PersonalClassRoomController>().getData();
+    }
+
+    // getDataResume();
+  }
+
   Future getPartialCurse() async {
     try {
       var box = GlobalMemory.to.box;
       // si tyene datos en la base de datos local
       isLoadingc.value = true;
       // box.remove('partialCurse');
+      var personalClassRoomController = Get.find<PersonalClassRoomController>();
       if (box.hasData('partialCurse')) {
         var data = box.read('partialCurse');
         dataPartial = PartialCurse.fromJson(data);
-        cursosParalelosView.value = dataPartial!.cursosParalelos??[];
-        partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
+        personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
+        personalClassRoomController.dataPartial = dataPartial;
         return;
       }
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
-        cursosParalelosView.value = dataPartial!.cursosParalelos??[];
+        personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
         box.write('partialCurse', dataPartial);
-        partialSelected = dataPartial!.parciales!.firstWhereOrNull((element) => element.enCurso!);
+
+        personalClassRoomController.dataPartial = dataPartial;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

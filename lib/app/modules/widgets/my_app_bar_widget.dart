@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/modal_botton.dart';
@@ -6,11 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyAppBarWidget extends StatelessWidget {
-  const MyAppBarWidget({super.key, this.text, this.onPressedBack, this.showChangeRepresentative = false, this.actions});
+  const MyAppBarWidget(
+      {super.key,
+      this.text,
+      this.onPressedBack,
+      this.showChangeRepresentative = false,
+      this.actions,
+      this.partials,});
   final String? text;
   final VoidCallback? onPressedBack;
   final bool showChangeRepresentative;
   final List<Widget>? actions;
+  final List<Parcial>? partials;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +81,34 @@ class MyAppBarWidget extends StatelessWidget {
                       )
                     : Container(),
           ),
+
+          if (partials != null)
+            InkWell(
+              onTap: () {
+                modalBottomPartials(
+                  context,
+                  partials: partials!,
+                  
+                );
+              },
+              child: Container(
+                // padding: const EdgeInsets.all(7),
+                width: Get.height < 750 ? 38 : 42,
+                height: Get.height < 750 ? 38 : 42,
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: const Icon(
+                  Icons.view_kanban_outlined,
+                  // size: 22,
+                ),
+              ),
+            ),
+          if (partials != null)
+            const SizedBox(
+              width: 10,
+            ),
           if (showChangeRepresentative)
             InkWell(
               onTap: () {
