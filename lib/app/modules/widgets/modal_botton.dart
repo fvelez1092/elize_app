@@ -4,6 +4,7 @@ import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
@@ -314,17 +315,28 @@ modalBottomActions(
                             ],
                           ),
                         ),
-                        const Row(
-                          children: [
-                            Icon(Icons.event_available),
-                            SizedBox(
-                              width: 15,
-                            ),
-                            Text("Calificar actividad"),
-                          ],
+                        InkWell(
+                          onTap: () => {
+                            Get.back(),
+                            Get.toNamed(
+                              Routes.PERSONAL_QUALIFICATION,
+                            )
+                          },
+                          child: const Row(
+                            children: [
+                              Icon(Icons.event_available),
+                              SizedBox(
+                                width: 15,
+                              ),
+                              Text("Calificar actividad"),
+                            ],
+                          ),
                         ),
                         InkWell(
-                          onTap: () => Get.toNamed(Routes.createActivitie, arguments: activity),
+                          onTap: () {
+                            Get.back();
+                            Get.toNamed(Routes.createActivitie, arguments: activity);
+                          },
                           child: const Row(
                             children: [
                               Icon(Icons.edit_outlined),
@@ -335,14 +347,18 @@ modalBottomActions(
                             ],
                           ),
                         ),
-                        const Row(
-                          children: [
-                            Icon(Icons.delete_outline),
-                            SizedBox(
-                              width: 15,
-                            ),
-                            Text("Eliminar actividad"),
-                          ],
+                        InkWell(
+                          onTap: () =>
+                              {Get.back(), Get.find<PersonalActivitieController>().deleteActivity(activity!.id!)},
+                          child: const Row(
+                            children: [
+                              Icon(Icons.delete_outline),
+                              SizedBox(
+                                width: 15,
+                              ),
+                              Text("Eliminar actividad"),
+                            ],
+                          ),
                         ),
                       ],
                     )),

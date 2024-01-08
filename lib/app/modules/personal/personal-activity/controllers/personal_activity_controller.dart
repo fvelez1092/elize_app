@@ -6,7 +6,9 @@ import 'package:elize/app/data/providers/personal/activity_provider.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class PersonalActivitieController extends GetxController {
@@ -16,12 +18,13 @@ class PersonalActivitieController extends GetxController {
 
   final listActivitie = <Activity>[].obs;
   final isLoading = false.obs;
+  final isLoading2 = false.obs;
 
   final ActivityProvider ap;
   TextEditingController serachController = TextEditingController();
 
   final searchController = TextEditingController();
-  
+
   Timer? _debounce;
 
   PersonalActivitieController({required this.ap});
@@ -52,6 +55,13 @@ class PersonalActivitieController extends GetxController {
 
   Future<void> getData() async {
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        // refreshController.refreshCompleted();
+        return;
+      }
+
       isLoading.value = true;
       var response = await ap.getData(
           token: dashboardController.modules.token,
@@ -69,6 +79,38 @@ class PersonalActivitieController extends GetxController {
       // showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> deleteActivity(int idActivity) async {
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        // refreshController.refreshCompleted();
+        return;
+      }
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      isLoading2.value = true;
+      var response = await ap.deleteData(token: dashboardController.modules.token, idactividad: idActivity);
+      if (response.ok ?? false) {
+        showSnackBar(response.observacion ?? 'Se elimino correctamente la actividad', type: TypeSnackBar.success);
+        listActivitie.removeWhere((element) => element.id == idActivity);
+      } else {
+        showSnackBar(response.observacion ?? 'No se pudo eliminar la actividad, intente nuevamente',
+            type: TypeSnackBar.warning);
+      }
+    } catch (e) {
+      // print(e);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      await EasyLoading.dismiss();
+      isLoading2.value = false;
     }
   }
 }

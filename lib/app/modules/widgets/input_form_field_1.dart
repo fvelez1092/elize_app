@@ -22,6 +22,7 @@ class InputWidget extends StatelessWidget {
   final Function? onSubmitted;
   final int maxLines;
   final bool next;
+  final double? sizeText;
 
   InputWidget(
       {Key? key,
@@ -42,6 +43,7 @@ class InputWidget extends StatelessWidget {
       this.border = false,
       this.onSubmitted,
       this.selectAllOnTap = false,
+      this.sizeText,
       this.maxLines = 1})
       : super(key: key) {
     oscureText.value = oscure;
@@ -71,7 +73,7 @@ class InputWidget extends StatelessWidget {
             : onTap != null
                 ? onTap!()
                 : null,
-        textInputAction:next? TextInputAction.next:null,
+        textInputAction: next ? TextInputAction.next : null,
         inputFormatters: inputsFormaters,
         onChanged: onChangeF,
         maxLines: maxLines,
@@ -90,9 +92,8 @@ class InputWidget extends StatelessWidget {
             height: 1.5,
           ),
           prefixIcon: prefixicon,
-
           border: InputBorder.none,
-
+          
           suffixIcon: oscure
               ? Obx(
                   () => IconButton(

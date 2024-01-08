@@ -14,69 +14,75 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Get.theme.colorScheme.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            MyAppBarWidget(
-              text: controller.subject.asignatura ?? '',
-              onPressedBack: () {
-                // if (controller.isLoading.value) return;
-                Get.back();
-              },
-              showChangeRepresentative: false,
-            ),
-            Padding(
-              padding: GlobalMemory.to.padding,
-              child: SearchWidget(
-                controller: controller.searchController,
-                onSearchChanged: controller.onSearchChanged,
-                clearSearch: controller.clearSearch,
-                isSearching: controller.isLoading,
+    return WillPopScope(
+      onWillPop: () async {
+        if (controller.isLoading2.value) return false;
+        return true;
+      },
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.background,
+        body: SafeArea(
+          child: Column(
+            children: [
+              MyAppBarWidget(
+                text: controller.subject.asignatura ?? '',
+                onPressedBack: () {
+                  // if (controller.isLoading.value) return;
+                  Get.back();
+                },
+                showChangeRepresentative: false,
               ),
-            ),
-            SizedBox(height: Get.height < 750 ? 6 : 7),
-            Expanded(
-              child: Padding(
+              Padding(
                 padding: GlobalMemory.to.padding,
-                child: RefreshIndicator(
-                  onRefresh: () async {
-                    await controller.getData();
-                  },
-                  child: Obx(
-                    () => controller.listActivitie.isEmpty && !controller.isLoading.value
-                        ? SingleChildScrollView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            child: DontDataWidget(
-                              svgDir: 'assets/svgs/ballot-paper 1.svg',
-                              textTitle: "Sin actividades pendientes",
-                              textSubtitle: "¡Genial!, no tienes actividades por hacer",
-                              height: Get.height < 750 ? 70 : 80,
-                              width: Get.height < 750 ? 70 : 80,
-                            ),
-                          )
-                        : ListView.builder(
-                            itemCount: controller.listActivitie.isEmpty || controller.isLoading.value
-                                ? 5
-                                : controller.listActivitie.length,
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            itemBuilder: (BuildContext context, int index) => GestureDetector(
-                              onTap: () {
-                                if (controller.isLoading.value) return;
-                                modalBottomActions(context, controller.listActivitie[index]);
-                              },
-                              child: ActivityCardWidget(
-                                activity: controller.isLoading.value ? null : controller.listActivitie[index],
-                                isLoading: controller.isLoading,
-                              ),
-                            ),
-                          ),
-                  ),
+                child: SearchWidget(
+                  controller: controller.searchController,
+                  onSearchChanged: controller.onSearchChanged,
+                  clearSearch: controller.clearSearch,
+                  isSearching: controller.isLoading,
                 ),
               ),
-            )
-          ],
+              SizedBox(height: Get.height < 750 ? 6 : 7),
+              Expanded(
+                child: Padding(
+                  padding: GlobalMemory.to.padding,
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      await controller.getData();
+                    },
+                    child: Obx(
+                      () => controller.listActivitie.isEmpty && !controller.isLoading.value
+                          ? SingleChildScrollView(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              child: DontDataWidget(
+                                svgDir: 'assets/svgs/ballot-paper 1.svg',
+                                textTitle: "Sin actividades pendientes",
+                                textSubtitle: "¡Genial!, no tienes actividades por hacer",
+                                height: Get.height < 750 ? 70 : 80,
+                                width: Get.height < 750 ? 70 : 80,
+                              ),
+                            )
+                          : ListView.builder(
+                              itemCount: controller.listActivitie.isEmpty || controller.isLoading.value
+                                  ? 5
+                                  : controller.listActivitie.length,
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              itemBuilder: (BuildContext context, int index) => GestureDetector(
+                                onTap: () {
+                                  if (controller.isLoading.value) return;
+                                  modalBottomActions(context, controller.listActivitie[index]);
+                                },
+                                child: ActivityCardWidget(
+                                  activity: controller.isLoading.value ? null : controller.listActivitie[index],
+                                  isLoading: controller.isLoading,
+                                ),
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

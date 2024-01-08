@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/add_files_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -9,6 +10,7 @@ import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../controllers/create_activitie_controller.dart';
 
@@ -62,9 +64,9 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                                 showSelectDateTime(
                                     text: "Programar actividad",
                                     fecha: controller.dateProgramatedSelected,
-                                    callback: (DateTime date, TimeOfDay time) => {
+                                    callback: (DateTime? date, TimeOfDay? time) => {
                                           controller.dateProgramatedSelected = date,
-                                          controller.timeProgramatedSelected = time,
+                                          controller.timeProgramatedSelected = time
                                           // controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
                                         },
                                     time: controller.timeProgramatedSelected),
@@ -270,19 +272,35 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
               onTap: () => showSelectDateTime(
                 text: "Fecha de entrega de la actividad",
                 fecha: controller.dateActivitieSelected,
-                callback: (DateTime date, TimeOfDay time) => {
+                callback: (DateTime? date, TimeOfDay? time) => {
                   controller.dateActivitieSelected = date,
                   controller.timeActivitieSelected = time,
-                  controller.fechaActivitie.text = "${date.day}-${date.month}-${date.year} ${time.format(Get.context!)}"
+                  if (date != null && time != null)
+                    controller.fechaActivitie.value =
+                        "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}"
+                  else
+                    controller.fechaActivitie.value = ""
                 },
                 time: controller.timeActivitieSelected,
               ),
-              child: AbsorbPointer(
-                  child: InputWidget(
-                hintText: "Fecha de entrega de la actividad",
-                controller: controller.fechaActivitie,
-                next: false,
-              )),
+              child: Container(
+                width: Get.width,
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.onBackground,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Text(
+                  controller.fechaActivitie.value.isEmpty
+                      ? "Seleccionar fecha de entrega"
+                      : controller.fechaActivitie.value,
+                  style: TextStyle(
+                    color: ColorsApp.black,
+                    fontWeight: FontWeight.normal,
+                    fontSize: Get.height < 750 ? 11 : 12,
+                  ),
+                ),
+              ),
             )
           : const SizedBox.shrink())
     ];

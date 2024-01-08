@@ -7,6 +7,7 @@ import 'package:elize/app/data/models/personal/student_pick_response_model.dart'
 import 'package:elize/app/data/providers/personal/activitypost_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class CreateActivitieController extends GetxController {
   CreateActivityProvider app;
@@ -106,8 +108,11 @@ class CreateActivitieController extends GetxController {
       instructions.text = edit!.instrucciones ?? "";
       dateActivitieSelected = edit!.fechaEntrega;
       timeActivitieSelected = edit!.fechaEntrega == null ? null : TimeOfDay.fromDateTime(edit!.fechaEntrega!);
-      fechaActivitie.text =
-          "${edit!.fechaEntrega!.day}-${edit!.fechaEntrega!.month}-${edit!.fechaEntrega!.year}  ${TimeOfDay.fromDateTime(edit!.fechaEntrega!).format(Get.context!)}";
+      if (edit!.fechaEntrega != null) {
+        fechaActivitie.value =
+            "${mapDays[edit!.fechaEntrega!.weekday]!.toLowerCase()} ${edit!.fechaEntrega!.day} de ${mapMonths[edit!.fechaEntrega!.month]} del ${edit!.fechaEntrega!.year}, ${DateFormat("HH:mm ").format(edit!.fechaEntrega!)}";
+      }
+
       dateProgramatedSelected = edit!.fechaProgramacion != null ? DateTime.parse(edit!.fechaProgramacion!) : null;
       timeProgramatedSelected = dateActivitieSelected == null || edit!.fechaProgramacion == null
           ? null
@@ -193,6 +198,7 @@ class CreateActivitieController extends GetxController {
       var programatedDate = dateProgramatedSelected;
 
       var response = await app.createActivitie(
+        id: edit?.id,
         idParcial: idParcial,
         modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]["name"],
         idClase: idClase,
@@ -250,6 +256,9 @@ class CreateActivitieController extends GetxController {
       );
       if (response["ok"]) {
         Get.back();
+        if (edit != null) {
+          Get.find<PersonalActivitieController>().getData();
+        }
         showSnackBar(response["observacion"], type: TypeSnackBar.success);
       } else {
         showSnackBar(response["observacion"], type: TypeSnackBar.error);
@@ -357,7 +366,7 @@ class CreateActivitieController extends GetxController {
 
   TextEditingController nameActivitie = TextEditingController();
   TextEditingController instructions = TextEditingController();
-  TextEditingController fechaActivitie = TextEditingController();
+  final fechaActivitie = "".obs;
   DateTime? dateActivitieSelected;
   TimeOfDay? timeActivitieSelected;
 

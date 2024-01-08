@@ -152,11 +152,12 @@ Future<TimeOfDay?> pickTime() {
   );
 }
 
-void showSelectDateTime(
-    {required String text,
-    required DateTime? fecha,
-    TimeOfDay? time,
-    required Function(DateTime date, TimeOfDay time) callback}) {
+void showSelectDateTime({
+  required String text,
+  required DateTime? fecha,
+  TimeOfDay? time,
+  required Function(DateTime? date, TimeOfDay? time) callback,
+}) {
   final dateTime = {
     "date": fecha,
     "time": time,
@@ -175,6 +176,8 @@ void showSelectDateTime(
           Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           const SizedBox(height: 15),
           Wrap(
+            // alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 5,
             runSpacing: 5,
             // alignment: WrapAlignment.center,
@@ -230,6 +233,14 @@ void showSelectDateTime(
                   ),
                 ),
               ),
+              InkWell(
+                onTap: () {
+                  // callbackNoProgramar();
+                  dateTime["date"] = null;
+                  dateTime["time"] = null;
+                },
+                child: const Icon(Icons.close),
+              )
             ],
           ),
           const SizedBox(height: 15),
@@ -246,10 +257,10 @@ void showSelectDateTime(
               const SizedBox(width: 10),
               ElevatedButton(
                 onPressed: () {
-                  if (dateTime["date"] != null && dateTime["time"] != null) {
-                    callback(dateTime["date"] as DateTime, dateTime["time"] as TimeOfDay);
-                    // Get.back();
-                  }
+                  // if (dateTime["date"] != null && dateTime["time"] != null) {
+                  callback(dateTime["date"] as DateTime?, dateTime["time"] as TimeOfDay?);
+                  // Get.back();
+                  // }
 
                   Get.back();
                   // }
@@ -268,8 +279,7 @@ void showSelectDateTime(
   );
 }
 
-
-Future <bool?> confirmAlert ({required String text, required String ask}){
+Future<bool?> confirmAlert({required String text, required String ask}) {
   return Get.dialog<bool?>(
     AlertDialog(
       shape: RoundedRectangleBorder(

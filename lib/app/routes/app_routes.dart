@@ -48,6 +48,7 @@ abstract class Routes {
   static const personalClassRoom = _Paths.personalClassroom;
   static const personalSubjectDashboard = _Paths.personalSubjectDashboard;
   static const personalActivity = _Paths.personalActivity;
+  static const PERSONAL_QUALIFICATION = _Paths.PERSONAL_QUALIFICATION;
 }
 
 abstract class _Paths {
@@ -95,4 +96,5 @@ abstract class _Paths {
   static const personalClassroom = '/personal-classroom';
   static const personalSubjectDashboard = '/personal-subject-dashboard';
   static const personalActivity = '/personal-activity';
+  static const PERSONAL_QUALIFICATION = '/personal-qualification';
 }

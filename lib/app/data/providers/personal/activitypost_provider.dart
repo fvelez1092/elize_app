@@ -16,12 +16,13 @@ class CreateActivityProvider extends GetConnect {
 
     //   // return User.fromJson(map);
     // };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + createActividyPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + actividyPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future createActivitie(
-      {required int idParcial,
+      {int? id,
+      required int idParcial,
       required String modalidad,
       required int idClase,
       required String clase,
@@ -51,6 +52,7 @@ class CreateActivityProvider extends GetConnect {
       required String token}) async {
     ////print(body);
     final data = jsonEncode({
+      "id": id,
       "idParcial": idParcial,
       "modalidad": modalidad,
       "idClase": idClase,
@@ -93,16 +95,26 @@ class CreateActivityProvider extends GetConnect {
             contentType: lookupMimeType(archivoInstruccion.path)!,
           )));
     }
+    if (id != null) {
+      var response = await put(
+        "",
+        form,
+        headers: {
+          "x-access-token": token,
+        },
+      );
+      return response.body;
+    } else {
+      var response = await post(
+        "",
+        form,
+        headers: {
+          "x-access-token": token,
+        },
+      );
+      return response.body;
+    }
 
-    final response = await post(
-      "",
-      form,
-      headers: {
-        "x-access-token": token,
-      },
-    );
     // //print(response.body);
-
-    return response.body;
   }
 }

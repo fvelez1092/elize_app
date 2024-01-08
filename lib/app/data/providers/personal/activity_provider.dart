@@ -13,7 +13,7 @@ class ActivityProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + activityPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + actividyPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -25,7 +25,24 @@ class ActivityProvider extends GetConnect {
   }) async {
     ////print(body);
     final response = await get(
-      '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo',
+      '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&search=edit 2',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<ActivityResponseModel> deleteData({
+    required String token,
+    required int idactividad,
+  }) async {
+    ////print(body);
+    final response = await delete(
+      '?id=$idactividad',
       headers: {
         "x-access-token": token,
       },
