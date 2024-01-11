@@ -4,6 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/providers/personal/activitypost_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
@@ -132,6 +133,8 @@ class CreateActivitieController extends GetxController {
       showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
       canUploadFiles.value = edit!.archivos ?? false;
       canUploadComment.value = edit!.comentarios ?? false;
+      filesOldView.value = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
+      filesOld = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
     }
     app.onInit();
     sppp.onInit();
@@ -199,6 +202,7 @@ class CreateActivitieController extends GetxController {
 
       var response = await app.createActivitie(
         id: edit?.id,
+        filesOld: filesOld,
         idParcial: idParcial,
         modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]["name"],
         idClase: idClase,
@@ -315,6 +319,8 @@ class CreateActivitieController extends GetxController {
 
   int totalWeight = 0;
   RxList<File> files = <File>[].obs;
+  RxList<MyFiles> filesOldView = <MyFiles>[].obs;
+  List<MyFiles> filesOld = <MyFiles>[];
 
   void pickFiles() async {
     FilePickerResult? result;
@@ -343,8 +349,14 @@ class CreateActivitieController extends GetxController {
   }
 
   void removeFile(int index) {
-    totalWeight -= files[index].lengthSync();
+    // totalWeight -= files[index].lengthSync();
     files.removeAt(index);
+  }
+
+  void remofeFileOld(int index) {
+    filesOldView.removeAt(index);
+    filesOld[index].eliminado = true;
+    // totalWeight -= filesOld[index].size;
   }
 
   void onChangeCurseParalelo(String value) {

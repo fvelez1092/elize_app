@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 
@@ -22,6 +23,7 @@ class CreateActivityProvider extends GetConnect {
 
   Future createActivitie(
       {int? id,
+      required List<MyFiles> filesOld,
       required int idParcial,
       required String modalidad,
       required int idClase,
@@ -80,6 +82,7 @@ class CreateActivityProvider extends GetConnect {
       "idEstudiantes": idEstudiantes,
       "idPeriodo": idPeriodo,
       "idInstitucion": idInstitucion,
+      "archivos_anteriores": filesOld.isNotEmpty ? filesOld[0] : null,
     });
 
     FormData form = FormData({});

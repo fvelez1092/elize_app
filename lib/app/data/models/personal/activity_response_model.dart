@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+
 ActivityResponseModel personalActivitieResponseModelFromJson(String str) =>
     ActivityResponseModel.fromJson(json.decode(str));
 
@@ -68,7 +70,7 @@ class Activity {
   bool? entregado;
   String? nombre;
   String? alias;
-  String? instruccionesArchivo;
+  MyFiles? instruccionesArchivo;
   String? instrucciones;
   bool? calificable;
   bool? mostrarCalificacion;
@@ -177,7 +179,8 @@ class Activity {
         entregado: json["entregado"],
         nombre: json["nombre"],
         alias: json["alias"],
-        instruccionesArchivo: json["instrucciones_archivo"],
+        instruccionesArchivo:
+            json["instrucciones_archivo"] != null ? MyFiles.fromJson(jsonDecode(json["instrucciones_archivo"])) : null,
         instrucciones: json["instrucciones"],
         calificable: json["calificable"],
         mostrarCalificacion: json["mostrar_calificacion"],

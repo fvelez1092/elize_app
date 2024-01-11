@@ -17,6 +17,7 @@ class PersonalActivitieController extends GetxController {
   late final Parcial partialSelected;
 
   final listActivitie = <Activity>[].obs;
+  final listActivitieView = <Activity>[].obs;
   final isLoading = false.obs;
   final isLoading2 = false.obs;
 

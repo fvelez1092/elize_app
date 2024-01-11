@@ -223,15 +223,15 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
         child: textRowCheck("Permite realizar comentarios"),
       ),
       // switch stated activitie
-      Row(
-        children: [
-          Obx(
-            () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
-          ),
-          // const SizedBox(width: 10),
-          textRowCheck("Estado de la actividad"),
-        ],
-      ),
+      // Row(
+      //   children: [
+      //     Obx(
+      //       () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
+      //     ),
+      //     // const SizedBox(width: 10),
+      //     textRowCheck("Estado de la actividad"),
+      //   ],
+      // ),
     ];
   }
 
@@ -334,14 +334,25 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
         next: false,
       ),
       SizedBox(height: Get.height < 750 ? 12 : 14),
+      // if (controller.edit == null)
       AddFilesWidget(
         pickFiles: controller.pickFiles,
         files: controller.files,
+        filesOld: controller.filesOldView,
         removeFile: controller.removeFile,
+        removeFilesOld: controller.remofeFileOld,
         showTotalWeight: true,
         text: "Agregar archivo de instrucciones (opcional)",
         onlyOne: true,
       ),
+      // if (controller.edit != null)
+      //   FileHtmlWidget(
+      //     name: controller.files.isEmpty
+      //         ? "Agregar archivo de instrucciones (opcional)"
+      //         : controller.files[0].path.split("/").last,
+      //     urlFile: controller.files.isEmpty ? "" : controller.files[0].path,
+      //     isDark: true,
+      //   )
     ];
   }
 }
