@@ -1,0 +1,137 @@
+// To parse this JSON data, do
+//
+//     final qualificationResponseModel = qualificationResponseModelFromJson(jsonString);
+
+import 'dart:convert';
+
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+
+QualificationResponseModel qualificationResponseModelFromJson(String str) =>
+    QualificationResponseModel.fromJson(json.decode(str));
+
+// String qualificationResponseModelToJson(QualificationResponseModel data) => json.encode(data.toJson());
+
+class QualificationResponseModel {
+  bool? ok;
+  dynamic observacion;
+  QualificationData? datos;
+  bool? verNotas;
+
+  QualificationResponseModel({
+    this.ok,
+    this.observacion,
+    this.datos,
+    this.verNotas,
+  });
+
+  factory QualificationResponseModel.fromJson(Map<String, dynamic> json) => QualificationResponseModel(
+        ok: json["ok"],
+        observacion: json["observacion"],
+        datos: json["datos"] == null ? null : QualificationData.fromJson(json["datos"]),
+        verNotas: json["ver_notas"],
+      );
+
+  // Map<String, dynamic> toJson() => {
+  //       "ok": ok,
+  //       "observacion": observacion,
+  //       "datos": datos?.toJson(),
+  //       "ver_notas": verNotas,
+  //     };
+}
+
+class QualificationData {
+  List<Estudiante>? estudiantes;
+  String? notaMinima;
+  String? notaMaxima;
+  Totales? totales;
+
+  QualificationData({
+    this.estudiantes,
+    this.notaMinima,
+    this.notaMaxima,
+    this.totales,
+  });
+
+  factory QualificationData.fromJson(Map<String, dynamic> json) => QualificationData(
+        estudiantes: json["estudiantes"] == null
+            ? []
+            : List<Estudiante>.from(json["estudiantes"]!.map((x) => Estudiante.fromJson(x))),
+        notaMinima: json["notaMinima"],
+        notaMaxima: json["notaMaxima"],
+        totales: json["totales"] == null ? null : Totales.fromJson(json["totales"]),
+      );
+
+  // Map<String, dynamic> toJson() => {
+  //       "estudiantes": estudiantes == null ? [] : List<dynamic>.from(estudiantes!.map((x) => x.toJson())),
+  //       "notaMinima": notaMinima,
+  //       "notaMaxima": notaMaxima,
+  //       "totales": totales?.toJson(),
+  //     };
+}
+
+class Estudiante {
+  int? idmatricula;
+  String? estudiante;
+  bool? comentarioIcono;
+  dynamic comentario;
+  bool? archivoIcono;
+  List<MyFiles>? archivo;
+  String? calificacion;
+  bool selected;
+
+  Estudiante({
+    this.idmatricula,
+    this.estudiante,
+    this.comentarioIcono,
+    this.comentario,
+    this.archivoIcono,
+    this.archivo,
+    this.calificacion,
+    this.selected = false,
+  });
+
+  factory Estudiante.fromJson(Map<String, dynamic> json) => Estudiante(
+        idmatricula: json["idmatricula"],
+        estudiante: json["estudiante"],
+        comentarioIcono: json["comentarioIcono"],
+        comentario: json["comentario"],
+        archivoIcono: json["archivoIcono"],
+        archivo: json["archivo"] == null ? null : List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x))),
+        calificacion: json["calificacion"],
+        // calificacion: "7.50",
+      );
+
+  // Map<String, dynamic> toJson() => {
+  //       "idmatricula": idmatricula,
+  //       "estudiante": estudiante,
+  //       "comentarioIcono": comentarioIcono,
+  //       "comentario": comentario,
+  //       "archivoIcono": archivoIcono,
+  //       "archivo": archivo,
+  //       "calificacion": calificacion,
+  //     };
+}
+
+class Totales {
+  int? promedio;
+  int? entregado;
+  int? calificado;
+
+  Totales({
+    this.promedio,
+    this.entregado,
+    this.calificado,
+  });
+
+  factory Totales.fromJson(Map<String, dynamic> json) => Totales(
+        promedio: json["promedio"],
+        entregado: json["entregado"],
+        calificado: json["calificado"],
+      );
+
+  // Map<String, dynamic> toJson() => {
+  //       "promedio": promedio,
+  //       "entregado": entregado,
+  //       "calificado": calificado,
+  //     };
+}

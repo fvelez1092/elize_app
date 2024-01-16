@@ -1,0 +1,36 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/qualification_response_model.dart';
+import 'package:get/get.dart';
+
+class QualificationProvider extends GetConnect {
+  @override
+  void onInit() {
+    httpClient.defaultDecoder = (map) {
+      // if (map['ok'] == true) {
+      return QualificationResponseModel.fromJson(map);
+      // }
+
+      // return User.fromJson(map);
+    };
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + qualificationsPersonalUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
+  }
+
+  Future<QualificationResponseModel> getData({
+    required String token,
+    required int idactividad,
+  }) async {
+    ////print(body);
+    final response = await get(
+      '?idactividad=$idactividad',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+}
