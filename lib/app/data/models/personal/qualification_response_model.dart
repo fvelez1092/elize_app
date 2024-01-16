@@ -77,6 +77,7 @@ class Estudiante {
   bool? archivoIcono;
   List<MyFiles>? archivo;
   String? calificacion;
+  String? observacion;
   bool selected;
 
   Estudiante({
@@ -87,6 +88,7 @@ class Estudiante {
     this.archivoIcono,
     this.archivo,
     this.calificacion,
+    this.observacion,
     this.selected = false,
   });
 
@@ -99,6 +101,7 @@ class Estudiante {
         archivo: json["archivo"] == null ? null : List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x))),
         calificacion: json["calificacion"],
         // calificacion: "7.50",
+        observacion: json["observacion"],
       );
 
   // Map<String, dynamic> toJson() => {
@@ -109,6 +112,7 @@ class Estudiante {
   //       "archivoIcono": archivoIcono,
   //       "archivo": archivo,
   //       "calificacion": calificacion,
+  //       "observacion": observacion,
   //     };
 }
 

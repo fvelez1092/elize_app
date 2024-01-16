@@ -50,7 +50,7 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
                       await controller.getData();
                     },
                     child: Obx(
-                      () => controller.listActivities.isEmpty && !controller.isLoading.value
+                      () => controller.listActivitiesView.isEmpty && !controller.isLoading.value
                           ? SingleChildScrollView(
                               physics: const AlwaysScrollableScrollPhysics(),
                               child: DontDataWidget(
@@ -62,17 +62,17 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
                               ),
                             )
                           : ListView.builder(
-                              itemCount: controller.listActivities.isEmpty || controller.isLoading.value
+                              itemCount: controller.listActivitiesView.isEmpty || controller.isLoading.value
                                   ? 5
-                                  : controller.listActivities.length,
+                                  : controller.listActivitiesView.length,
                               physics: const AlwaysScrollableScrollPhysics(),
                               itemBuilder: (BuildContext context, int index) => GestureDetector(
                                 onTap: () {
                                   if (controller.isLoading.value) return;
-                                  modalBottomActions(context, controller.listActivities[index]);
+                                  modalBottomActions(context, controller.listActivitiesView[index]);
                                 },
                                 child: ActivityCardWidget(
-                                  activity: controller.isLoading.value ? null : controller.listActivities[index],
+                                  activity: controller.isLoading.value ? null : controller.listActivitiesView[index],
                                   isLoading: controller.isLoading,
                                 ),
                               ),

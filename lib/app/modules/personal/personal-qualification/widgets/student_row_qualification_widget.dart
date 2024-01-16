@@ -11,13 +11,16 @@ class StudentRowQualificationWidget extends StatelessWidget {
     this.student,
     required this.isloading,
     required this.texteditindController,
+    this.delivered,
     required this.maxNote,
   });
 
-  final value = false.obs;
+  final RxBool value = false.obs;
   final Estudiante? student;
   final RxBool isloading;
   final TextEditingController? texteditindController;
+  // entregado si o no
+  final RxBool? delivered;
   final double maxNote;
 
   @override
@@ -32,6 +35,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
           Obx(() => GestureDetector(
                 onTap: () {
                   value.value = !value.value;
+                  student?.selected = value.value;
                 },
                 child: Container(
                   height: 18,
@@ -98,59 +102,68 @@ class StudentRowQualificationWidget extends StatelessWidget {
           Obx(
             () => isloading.value
                 ? const SizedBox.shrink()
-                : Container(
-                    height: 28,
-                    width: 55,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      // border: Border.all(
-                      //   color: ColorsApp.black,
-                      //   width: 1,
-                      // ),
-                      color: Get.theme.colorScheme.onBackground,
-                    ),
-                    child:
-
-                        // input de texto
-                        TextFormField(
-                      textAlign: TextAlign.center,
-                      controller: texteditindController,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        // NUMEROS DECIMALES
-                        FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
-                      ],
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(vertical: 13), // Ajusta este valor para centrar el cursor
-                        hintStyle: TextStyle(
-                          fontSize: 12,
-                          color: ColorsApp.black,
+                : texteditindController != null
+                    ? Container(
+                        height: 28,
+                        width: 55,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          // border: Border.all(
+                          //   color: ColorsApp.black,
+                          //   width: 1,
+                          // ),
+                          color: Get.theme.colorScheme.onBackground,
                         ),
-                      ),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: ColorsApp.black,
-                      ),
-                      // strutStyle: const StrutStyle(
-                      //   fontSize: 14,
-                      //   height: 1,
-                      // ),
-                      onChanged:
-                          // que no permita numeros mayores a 10
-                          (value) {
-                        // si la cadena esta vacia
-                        if (value.isEmpty) return;
-                        if (double.parse(value) > maxNote) {
-                          texteditindController!.text = "10";
-                          // cursor al final
-                          texteditindController!.selection =
-                              TextSelection.fromPosition(TextPosition(offset: texteditindController!.text.length));
-                        }
-                      },
-                    ),
-                  ),
-          ),
+                        child:
+
+                            // input de texto
+                            TextFormField(
+                          textAlign: TextAlign.center,
+                          controller: texteditindController,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            // NUMEROS DECIMALES
+                            FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
+                          ],
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            contentPadding:
+                                EdgeInsets.symmetric(vertical: 13), // Ajusta este valor para centrar el cursor
+                            hintStyle: TextStyle(
+                              fontSize: 12,
+                              color: ColorsApp.black,
+                            ),
+                          ),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: ColorsApp.black,
+                          ),
+                          // strutStyle: const StrutStyle(
+                          //   fontSize: 14,
+                          //   height: 1,
+                          // ),
+                          onChanged:
+                              // que no permita numeros mayores a 10
+                              (value) {
+                            // si la cadena esta vacia
+                            if (value.isEmpty) return;
+                            if (double.parse(value) > maxNote) {
+                              texteditindController!.text = "10";
+                              // cursor al final
+                              texteditindController!.selection =
+                                  TextSelection.fromPosition(TextPosition(offset: texteditindController!.text.length));
+                            }
+                          },
+                        ),
+                      )
+                    : delivered == null
+                        ? const SizedBox.shrink()
+                        : Obx(() => Checkbox(
+                            value: delivered!.value,
+                            onChanged: (value) {
+                              delivered!.value = value!;
+                            })),
+          )
         ],
       ),
     );

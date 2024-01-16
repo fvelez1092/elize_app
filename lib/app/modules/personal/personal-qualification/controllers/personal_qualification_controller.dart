@@ -15,6 +15,7 @@ class PersonalQualificationController extends GetxController {
   QualificationData? data;
   late bool isCuantitative;
   List<TextEditingController> listQualification = [];
+  List<RxBool> deliveredQualification = [];
 
   @override
   void onInit() async {
@@ -46,6 +47,14 @@ class PersonalQualificationController extends GetxController {
         if (isCuantitative) {
           listQualification =
               data!.estudiantes!.map((e) => TextEditingController(text: e.calificacion?.toString())).toList();
+        } else {
+          deliveredQualification = data!.estudiantes!.map((e) {
+            if (e.calificacion == null) {
+              return false.obs;
+            } else {
+              return e.calificacion! == data!.notaMinima ? false.obs : true.obs;
+            }
+          }).toList();
         }
       } else {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
@@ -55,5 +64,22 @@ class PersonalQualificationController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> saveQualifications() async {
+    // recorrer dotos los estudiantes, y los que esten seleccionados hacer el mach con el de delybered
+    for (var element in data!.estudiantes!) {
+      if (element.selected) {
+        if (isCuantitative) {
+          element.calificacion = listQualification[data!.estudiantes!.indexOf(element)].text;
+        } else {
+          element.calificacion =
+              deliveredQualification[data!.estudiantes!.indexOf(element)].value ? data!.notaMaxima : data!.notaMinima;
+        }
+      }
+    }
+    // filtrar los estudiantes que esten seleccionados
+    var students = data!.estudiantes!.where((element) => element.selected).toList();
+    print(students);
   }
 }

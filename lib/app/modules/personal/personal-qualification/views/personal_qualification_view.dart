@@ -41,6 +41,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                             text: "Confirmar registro de actividad", ask: "¿Estás seguro de registrar la actividad?");
                         if (response == true) {
                           // controller.createActivitie();
+                          controller.saveQualifications();
                         }
                       },
                       icon: const Icon(Icons.save_outlined),
@@ -54,9 +55,9 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                   qualified: controller.data?.totales?.calificado ?? 0,
                   isLoading: controller.isLoading,
                 ),
-                // SizedBox(
-                //   height: Get.height < 750 ? 7 : 10,
-                // ),
+                SizedBox(
+                  height: Get.height < 750 ? 7 : 10,
+                ),
                 Expanded(
                   child: Container(
                     width: double.infinity,
@@ -72,31 +73,28 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                               (controller.data == null ||
                                   controller.data?.estudiantes == null ||
                                   controller.data!.estudiantes!.isEmpty)
-                          ? const DontDataWidget(
-                              svgDir: "assets/svgs/si-comunication.svg",
-                              textTitle: "Sin estudiantes",
-                              textSubtitle: "¡ohh!, no tienes estudiantes.",
+                          ? const SingleChildScrollView(
+                              physics: AlwaysScrollableScrollPhysics(),
+                              child: DontDataWidget(
+                                svgDir: "assets/svgs/si-comunication.svg",
+                                textTitle: "Sin estudiantes",
+                                textSubtitle: "¡ohh!, no tienes estudiantes.",
+                              ),
                             )
                           : ListView.builder(
                               itemCount: controller.isLoading.value ? 10 : controller.data?.estudiantes?.length,
                               itemBuilder: (context, index) {
-                                return !controller.isLoading.value &&
-                                        (controller.data == null ||
-                                            controller.data?.estudiantes == null ||
-                                            controller.data!.estudiantes!.isEmpty)
-                                    ? const DontDataWidget(
-                                        svgDir: "assets/svgs/si-comunication.svg",
-                                        textTitle: "Sin estudiantes",
-                                        textSubtitle: "¡ohh!, no tienes estudiantes.",
-                                      )
-                                    : StudentRowQualificationWidget(
-                                        isloading: controller.isLoading,
-                                        student:
-                                            controller.isLoading.value ? null : controller.data?.estudiantes?[index],
-                                        texteditindController:
-                                            controller.isLoading.value ? null : controller.listQualification[index],
-                                        maxNote: (double.parse(controller.data?.notaMaxima ?? "0.0")),
-                                      );
+                                return StudentRowQualificationWidget(
+                                  isloading: controller.isLoading,
+                                  student: controller.isLoading.value ? null : controller.data?.estudiantes?[index],
+                                  texteditindController: controller.isLoading.value || !controller.isCuantitative
+                                      ? null
+                                      : controller.listQualification[index],
+                                  delivered: controller.deliveredQualification.isEmpty
+                                      ? null
+                                      : controller.deliveredQualification[index],
+                                  maxNote: (double.parse(controller.data?.notaMaxima ?? "0.0")),
+                                );
                               },
                             ),
                     ),
