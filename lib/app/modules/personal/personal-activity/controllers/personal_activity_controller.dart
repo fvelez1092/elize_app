@@ -16,8 +16,8 @@ class PersonalActivitieController extends GetxController {
   late final Clase subject;
   late final Parcial partialSelected;
 
-  final listActivities = <Activity>[].obs;
-  final listActivitieView = <Activity>[].obs;
+  List<Activity> listActivities = <Activity>[];
+  final listActivitiesView = <Activity>[].obs;
   final isLoading = false.obs;
   final isLoading2 = false.obs;
 
@@ -43,6 +43,16 @@ class PersonalActivitieController extends GetxController {
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
       // fetchActiveTask(isFirst: true, search: true);
+      isLoading.value = true;
+      if (searchController.text.isEmpty) {
+        listActivitiesView.value = listActivities;
+        isLoading.value = false;
+        return;
+      }
+      listActivitiesView.value = listActivities.where((element) {
+        return element.nombre!.toLowerCase().contains(searchController.text.toLowerCase());
+      }).toList();
+      isLoading.value = false;
     });
   }
 
@@ -50,8 +60,10 @@ class PersonalActivitieController extends GetxController {
     searchController.clear();
 
     // clear focus and close keyboard
+    isLoading.value = true;
     Get.focusScope!.unfocus();
-    // fetchActiveTask(isFirst: true);
+    listActivitiesView.value = listActivities;
+    isLoading.value = false;
   }
 
   Future<void> getData() async {
@@ -70,7 +82,8 @@ class PersonalActivitieController extends GetxController {
           idparcial: partialSelected.idParcial!,
           idcursoparalelo: subject.idCursoParalelo!);
       if (response.ok ?? false) {
-        listActivities.value = response.datos ?? [];
+        listActivitiesView.value = response.datos ?? [];
+        listActivities = response.datos ?? [];
       } else {
         showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
       }
@@ -100,6 +113,7 @@ class PersonalActivitieController extends GetxController {
       var response = await ap.deleteData(token: dashboardController.modules.token, idactividad: idActivity);
       if (response.ok ?? false) {
         showSnackBar(response.observacion ?? 'Se elimino correctamente la actividad', type: TypeSnackBar.success);
+        listActivitiesView.removeWhere((element) => element.id == idActivity);
         listActivities.removeWhere((element) => element.id == idActivity);
       } else {
         showSnackBar(response.observacion ?? 'No se pudo eliminar la actividad, intente nuevamente',
