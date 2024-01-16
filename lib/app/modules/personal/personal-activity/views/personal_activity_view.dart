@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-activity/widgets/activity_card_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/modal_botton.dart';
+import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +50,7 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
                       await controller.getData();
                     },
                     child: Obx(
-                      () => controller.listActivitie.isEmpty && !controller.isLoading.value
+                      () => controller.listActivities.isEmpty && !controller.isLoading.value
                           ? SingleChildScrollView(
                               physics: const AlwaysScrollableScrollPhysics(),
                               child: DontDataWidget(
@@ -62,17 +62,17 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
                               ),
                             )
                           : ListView.builder(
-                              itemCount: controller.listActivitie.isEmpty || controller.isLoading.value
+                              itemCount: controller.listActivities.isEmpty || controller.isLoading.value
                                   ? 5
-                                  : controller.listActivitie.length,
+                                  : controller.listActivities.length,
                               physics: const AlwaysScrollableScrollPhysics(),
                               itemBuilder: (BuildContext context, int index) => GestureDetector(
                                 onTap: () {
                                   if (controller.isLoading.value) return;
-                                  modalBottomActions(context, controller.listActivitie[index]);
+                                  modalBottomActions(context, controller.listActivities[index]);
                                 },
                                 child: ActivityCardWidget(
-                                  activity: controller.isLoading.value ? null : controller.listActivitie[index],
+                                  activity: controller.isLoading.value ? null : controller.listActivities[index],
                                   isLoading: controller.isLoading,
                                 ),
                               ),

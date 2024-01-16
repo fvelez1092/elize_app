@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/box_filter_widget.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/filter_widget.dart';
-import 'package:elize/app/modules/widgets/modal_botton.dart';
+import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
