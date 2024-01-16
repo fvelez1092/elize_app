@@ -16,7 +16,7 @@ class PersonalActivitieController extends GetxController {
   late final Clase subject;
   late final Parcial partialSelected;
 
-  final listActivitie = <Activity>[].obs;
+  final listActivities = <Activity>[].obs;
   final listActivitieView = <Activity>[].obs;
   final isLoading = false.obs;
   final isLoading2 = false.obs;
@@ -70,7 +70,7 @@ class PersonalActivitieController extends GetxController {
           idparcial: partialSelected.idParcial!,
           idcursoparalelo: subject.idCursoParalelo!);
       if (response.ok ?? false) {
-        listActivitie.value = response.datos ?? [];
+        listActivities.value = response.datos ?? [];
       } else {
         showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
       }
@@ -100,7 +100,7 @@ class PersonalActivitieController extends GetxController {
       var response = await ap.deleteData(token: dashboardController.modules.token, idactividad: idActivity);
       if (response.ok ?? false) {
         showSnackBar(response.observacion ?? 'Se elimino correctamente la actividad', type: TypeSnackBar.success);
-        listActivitie.removeWhere((element) => element.id == idActivity);
+        listActivities.removeWhere((element) => element.id == idActivity);
       } else {
         showSnackBar(response.observacion ?? 'No se pudo eliminar la actividad, intente nuevamente',
             type: TypeSnackBar.warning);

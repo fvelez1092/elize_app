@@ -41,6 +41,7 @@ const String resourcePersonalUrl = '/personal/actualizar-recursos';
 const String partialCursePersonalUrl = '/personal/varios';
 const String subjectPersonalUrl = '/personal/cargar-clase';
 const String activePartialPersonalUrl = '/personal/parcial-activo';
+const String qualificationsPersonalUrl = '/personal/calificaciones';
 
 const int timeout = 120;
 
