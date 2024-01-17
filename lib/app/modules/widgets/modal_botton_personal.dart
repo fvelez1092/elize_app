@@ -9,12 +9,15 @@ import 'package:elize/app/modules/personal/personal-subject-dashboard/controller
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
+import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
@@ -519,99 +522,258 @@ modalBottomSubjects(
       });
 }
 
-modalBottomFilesOrComent(
+modalFilesOrComent(
   context,
   Estudiante student,
 ) {
+  TextEditingController observationController = TextEditingController(
+    text: student.observacion ?? "",
+  );
   // var length = 10;
-  showModalBottomSheet(
+  Get.dialog(AlertDialog(
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-        topLeft: Radius.circular(20),
-        topRight: Radius.circular(20),
-      )),
-      context: context,
-      // height 50% screen
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
-      builder: (builder) {
-        return SizedBox(
-          height: Get.height * 0.4,
-          // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
-          //     ? MediaQuery.of(context).size.height * 0.65
-          //     : (length * 75) + 150,
-          // padding: const EdgeInsets.only(
-          //   top: 20,
-          // ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(title: "Archivos y comentarios", subtitle: "De: ${student.estudiante}"),
-              Expanded(
-                child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          if (student.comentario != null)
-                            const Text("Comentario:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                          if (student.comentario != null)
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 5.0,
-                              ),
-                              child: Text(student.comentario ?? ""),
-                            ),
-                          //  if( student.archivos!.isNotEmpty)
-                          if (student.archivos!.isNotEmpty)
-                            const Text("Archivos:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                          ...student.archivos!.map((e) {
-                            return FileHtmlWidget(
-                                urlFile: e.path,
-                                name: e.nombre,
-                                margin: const EdgeInsets.symmetric(
-                                  vertical: 5.0,
-                                ));
-                          }).toList(),
-                        ],
-                      ),
-                    )),
-              )
-            ],
+        borderRadius: BorderRadius.all(
+          Radius.circular(20),
+        ),
+      ),
+      title: SizedBox(
+        // color: Colors.blue.shade100,
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: topModal(
+            title: "Archivos y comentarios",
+            subtitle: "De: ${student.estudiante} asdasdasdasdas aadsasda",
+            paddingZero: true,
+            divider: false,
           ),
-        );
-      });
+        ),
+      ),
+      contentPadding: const EdgeInsets.all(0),
+      content: SizedBox(
+        // color: ColorsApp.red,
+        height: Get.height * 0.35,
+        // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+        //     ? MediaQuery.of(context).size.height * 0.65
+        //     : (length * 75) + 150,
+        // padding: const EdgeInsets.only(
+        //   top: 20,
+        // ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: Get.height < 750 ? 7 : 10),
+            const Divider(
+              color: ColorsApp.lineDrawer,
+              thickness: 2,
+              height: 2,
+            ),
+            Expanded(
+              child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        if (student.comentario != null) SizedBox(height: Get.height < 750 ? 5 : 7),
+                        if (student.comentario != null)
+                          const Text("Comentario:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                        if (student.comentario != null) SizedBox(height: Get.height < 750 ? 2 : 4),
+                        if (student.comentario != null)
+                          Text(student.comentario ?? "", style: const TextStyle(fontSize: 13)),
+                        if (student.archivos!.isNotEmpty) SizedBox(height: Get.height < 750 ? 5 : 7),
+                        if (student.archivos!.isNotEmpty)
+                          const Text("Archivos:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                        SizedBox(height: Get.height < 750 ? 2 : 4),
+                        ...student.archivos!.map((e) {
+                          return FileHtmlWidget(
+                              urlFile: e.path,
+                              name: e.nombre,
+                              margin: const EdgeInsets.symmetric(
+                                vertical: 5.0,
+                              ));
+                        }).toList(),
+                      ],
+                    ),
+                  )),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: InputWidget(
+                hintText: "escriba una observacion para el esrtudiante",
+                maxLines: 2,
+                controller: observationController,
+                onChangeF: (value) {
+                  student.observacion = value;
+                },
+                onSubmitted: (value) {},
+                next: false,
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+        ),
+      )));
 }
 
-List<Widget> topModal({required String title, String? subtitle}) {
+modalQualificationAllStudents(
+  context, {
+  required Function(String, String) onTapSave,
+  required int decimal,
+  required String note,
+  required String observation,
+  required double maxNote,
+}) {
+  TextEditingController observationController = TextEditingController(
+    text: observation,
+  );
+  TextEditingController notesController = TextEditingController(
+    text: note,
+  );
+  // var length = 10;
+  Get.dialog(AlertDialog(
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(
+        Radius.circular(10),
+      ),
+    ),
+    title: const SizedBox(
+        // color: Colors.blue.shade100,
+        width: double.infinity,
+        child: Text("Agregar calificaion rápida",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              color: Color(0xff494949),
+            ))),
+    // contentPadding: const EdgeInsets.all(0),
+    content: SizedBox(
+      width: Get.width * 0.4,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InputWidget(
+            hintText: "Agrega calificación",
+            maxLines: 1,
+            controller: notesController,
+            next: false,
+            inputsFormaters: [
+              // ignore: prefer_interpolation_to_compose_strings
+              FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,' + decimal.toString() + '}')),
+            ],
+            onChangeF:
+                // que no permita numeros mayores a 10
+                (value) {
+              // si la cadena esta vacia
+              if (value.isEmpty) return;
+              if (double.parse(value) > maxNote) {
+                notesController.text = maxNote.toString();
+                // cursor al final
+                notesController.selection =
+                    TextSelection.fromPosition(TextPosition(offset: notesController.text.length));
+              }
+            },
+            typeKeyboard: TextInputType.number,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 10),
+          InputWidget(
+            hintText: "Agrega observacion",
+            maxLines: 2,
+            controller: observationController,
+            next: false,
+          ),
+          const SizedBox(height: 10),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () {
+          Get.back();
+        },
+        child: const Text(
+          "Cancelar",
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: Color(0xff494949),
+          ),
+        ),
+      ),
+      TextButton(
+        onPressed: () {
+          if (notesController.text.isEmpty) {
+            showSnackBar("debes agregar una calificación", type: TypeSnackBar.warning);
+            return;
+          }
+          onTapSave(notesController.text, observationController.text);
+          Get.back();
+        },
+        style: TextButton.styleFrom(
+          backgroundColor: Get.theme.colorScheme.secondary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 10,
+          ),
+          child: Text(
+            "Agregar",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
+              color: Get.theme.colorScheme.surface,
+            ),
+          ),
+        ),
+      ),
+    ],
+  ));
+}
+
+List<Widget> topModal(
+    {required String title,
+    String? subtitle,
+    bool paddingZero = false,
+    bool divider = true,
+    bool centerTitleHeight = false}) {
   return [
-    Padding(
-      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 25),
+    Container(
+      // color: ColorsApp.lineDrawer,
+      padding: paddingZero
+          ? const EdgeInsets.symmetric(vertical: 0, horizontal: 0)
+          : const EdgeInsets.symmetric(vertical: 15, horizontal: 25),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  )),
-              if (subtitle != null)
-                const SizedBox(
-                  height: 5,
-                ),
-              if (subtitle != null)
-                Text(subtitle,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      color: Get.theme.colorScheme.onPrimary,
-                    ))
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    )),
+                if (subtitle != null)
+                  const SizedBox(
+                    height: 5,
+                  ),
+                if (subtitle != null)
+                  Text(subtitle,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: Get.theme.colorScheme.onPrimary,
+                      ))
+              ],
+            ),
           ),
           GestureDetector(
             onTap: () => Get.back(),
@@ -633,11 +795,12 @@ List<Widget> topModal({required String title, String? subtitle}) {
         ],
       ),
     ),
-    const Divider(
-      color: ColorsApp.lineDrawer,
-      thickness: 2,
-      height: 2,
-    ),
+    if (divider)
+      const Divider(
+        color: ColorsApp.lineDrawer,
+        thickness: 2,
+        height: 2,
+      ),
   ];
 }
 

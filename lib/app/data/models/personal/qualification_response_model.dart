@@ -44,12 +44,14 @@ class QualificationData {
   String? notaMinima;
   String? notaMaxima;
   Totales? totales;
+  int? decimals;
 
   QualificationData({
     this.estudiantes,
     this.notaMinima,
     this.notaMaxima,
     this.totales,
+    this.decimals,
   });
 
   factory QualificationData.fromJson(Map<String, dynamic> json) => QualificationData(
@@ -59,6 +61,7 @@ class QualificationData {
         notaMinima: json["notaMinima"],
         notaMaxima: json["notaMaxima"],
         totales: json["totales"] == null ? null : Totales.fromJson(json["totales"]),
+        decimals: json["decimales"],
       );
 
   // Map<String, dynamic> toJson() => {
@@ -109,9 +112,10 @@ class Estudiante {
   Map<String, dynamic> toNotas() => {
         "idmatricula": idmatricula,
         "nota": calificacion,
-        "habilitarDeber": false,
-        "habilitarPlazo ":false,
-        "fechaExtendida ":null
+        "observacion": observacion,
+        // "habilitarDeber": false,
+        // "habilitarPlazo ":false,
+        // "fechaExtendida ":null
       };
 
   // Map<String, dynamic> toJson() => {

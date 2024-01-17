@@ -26,6 +26,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
             onSearchChanged: onSearchChanged,
             clearSearch: cleanSearch,
             isSearching: controller.isLoading,
+            isOffline: true,
           ),
           SizedBox(height: Get.height < 750 ? 4 : 5),
           Expanded(
@@ -97,20 +98,17 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
     // filtrar por nombre
     // if (!first) return;
 
-    controller.isLoading.value = true;
     controller.cursosParalelosView.value = controller.dataPartial?.cursosParalelos
             ?.where((element) =>
                 element.cursoParalelo?.toLowerCase().contains(searchController.text.toLowerCase()) ?? false)
             .toList() ??
         <CursoParalelo>[];
-    controller.isLoading.value = false;
   }
 
   void cleanSearch() {
     searchController.clear();
     Get.focusScope!.unfocus();
-    controller.cursosParalelosView.value =
-        controller.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
+    controller.cursosParalelosView.value = controller.dataPartial?.cursosParalelos ?? <CursoParalelo>[];
     // quitar el foco
     // clear focus and close keyboard
   }

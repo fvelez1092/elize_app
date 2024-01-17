@@ -10,6 +10,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
   StudentRowQualificationWidget({
     super.key,
     this.student,
+    required this.decimals,
     required this.isloading,
     required this.texteditindController,
     this.delivered,
@@ -23,6 +24,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
   // entregado si o no
   final RxBool? delivered;
   final double maxNote;
+  final int decimals;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
       child: InkWell(
         onTap: () {
           if (student?.archivoIcono ?? false) {
-            modalBottomFilesOrComent(context, student!);
+            modalFilesOrComent(context, student!);
           }
         },
         child: Row(
@@ -124,8 +126,10 @@ class StudentRowQualificationWidget extends StatelessWidget {
                             controller: texteditindController,
                             keyboardType: TextInputType.number,
                             inputFormatters: [
-                              // NUMEROS DECIMALES
-                              FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
+                              // NUMEROS DECIMALES CON $decimals DIGITOS
+                              // FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
+                              // ignore: prefer_interpolation_to_compose_strings
+                              FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,' + decimals.toString() + '}')),
                             ],
                             decoration: const InputDecoration(
                               border: InputBorder.none,
@@ -150,7 +154,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                               // si la cadena esta vacia
                               if (value.isEmpty) return;
                               if (double.parse(value) > maxNote) {
-                                texteditindController!.text = "10";
+                                texteditindController!.text = maxNote.toString();
                                 // cursor al final
                                 texteditindController!.selection = TextSelection.fromPosition(
                                     TextPosition(offset: texteditindController!.text.length));

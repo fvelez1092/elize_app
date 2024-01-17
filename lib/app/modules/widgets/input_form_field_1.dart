@@ -23,6 +23,7 @@ class InputWidget extends StatelessWidget {
   final int maxLines;
   final bool next;
   final double? sizeText;
+  final TextAlign? textAlign;
 
   InputWidget(
       {Key? key,
@@ -44,7 +45,8 @@ class InputWidget extends StatelessWidget {
       this.onSubmitted,
       this.selectAllOnTap = false,
       this.sizeText,
-      this.maxLines = 1})
+      this.maxLines = 1,
+      this.textAlign})
       : super(key: key) {
     oscureText.value = oscure;
   }
@@ -81,6 +83,7 @@ class InputWidget extends StatelessWidget {
         validator: (value) => valiator != null ? valiator!(value) : null,
         obscureText: oscureText.value,
         controller: controller,
+        textAlign: textAlign ?? TextAlign.start,
         keyboardType: typeKeyboard,
         decoration: InputDecoration(
           // fillColor: Get.theme.colorScheme.onBackground,
@@ -93,7 +96,7 @@ class InputWidget extends StatelessWidget {
           ),
           prefixIcon: prefixicon,
           border: InputBorder.none,
-          
+
           suffixIcon: oscure
               ? Obx(
                   () => IconButton(

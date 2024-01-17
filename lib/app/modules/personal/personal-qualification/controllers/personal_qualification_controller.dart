@@ -19,6 +19,10 @@ class PersonalQualificationController extends GetxController {
   List<TextEditingController> listQualification = [];
   List<RxBool> deliveredQualification = [];
 
+  final allStudents = false.obs;
+  String noteAllstudents = "";
+  String observationAllstudents = "";
+
   @override
   void onInit() async {
     super.onInit();
@@ -90,6 +94,7 @@ class PersonalQualificationController extends GetxController {
           }
         }
       }
+      isLoading.value = true;
       // filtrar los estudiantes que esten seleccionados
       var notas = data!.estudiantes!.where((element) => element.selected).toList().map((e) => e.toNotas()).toList();
       var response = await qp.postData(
@@ -100,11 +105,19 @@ class PersonalQualificationController extends GetxController {
         notas: notas,
       );
       if (response.ok == true) {
+        // limpiar lista de notas
+        listQualification.clear();
+        deliveredQualification.clear();
         showSnackBar(response.observacion, type: TypeSnackBar.success);
+        await getQualification();
         // await getQualification();
       } else {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
-    } catch (e) {}
+    } catch (e) {
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      isLoading.value = false;
+    }
   }
 }
