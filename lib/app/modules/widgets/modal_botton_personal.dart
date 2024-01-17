@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
+import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
@@ -10,6 +11,7 @@ import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
+import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
@@ -504,6 +506,72 @@ modalBottomSubjects(
                             ),
                           );
                         }).toList(),
+                      ),
+                    )),
+              )
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomFilesOrComent(
+  context,
+  Estudiante student,
+) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      builder: (builder) {
+        return SizedBox(
+          height: Get.height * 0.4,
+          // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+          //     ? MediaQuery.of(context).size.height * 0.65
+          //     : (length * 75) + 150,
+          // padding: const EdgeInsets.only(
+          //   top: 20,
+          // ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...topModal(title: "Archivos y comentarios", subtitle: "De: ${student.estudiante}"),
+              Expanded(
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          if (student.comentario != null)
+                            const Text("Comentario:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                          if (student.comentario != null)
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 5.0,
+                              ),
+                              child: Text(student.comentario ?? ""),
+                            ),
+                          //  if( student.archivos!.isNotEmpty)
+                          if (student.archivos!.isNotEmpty)
+                            const Text("Archivos:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                          ...student.archivos!.map((e) {
+                            return FileHtmlWidget(
+                                urlFile: e.path,
+                                name: e.nombre,
+                                margin: const EdgeInsets.symmetric(
+                                  vertical: 5.0,
+                                ));
+                          }).toList(),
+                        ],
                       ),
                     )),
               )

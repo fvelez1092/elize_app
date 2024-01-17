@@ -28,7 +28,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
             child: Column(
               children: [
                 MyAppBarWidget(
-                  text: "Registrar actividad",
+                  text: "Calificar actividad",
                   onPressedBack: () {
                     // if (controller.isLoading.value) return;
                     Get.back();
@@ -38,7 +38,8 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                       onPressed: () async {
                         if (controller.isLoading.value) return;
                         var response = await confirmAlert(
-                            text: "Confirmar registro de actividad", ask: "¿Estás seguro de registrar la actividad?");
+                            text: "Confirmar calificar actividad",
+                            ask: "¿Estás seguro de registrar calificaciones de la actividad?");
                         if (response == true) {
                           // controller.createActivitie();
                           controller.saveQualifications();
