@@ -14,6 +14,7 @@ class CardCurseWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () => modalBottomSubjects(context, subjects),
       child: Container(
+        width: double.infinity,
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
         decoration: BoxDecoration(
