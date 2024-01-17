@@ -1,9 +1,9 @@
-import 'package:elize/app/modules/representative/home/widgets/activitie_pending_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
+import 'package:elize/app/modules/representative/home/widgets/activitie_pending_widget.dart';
+import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/representative/home/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:flutter/material.dart';
@@ -109,11 +109,18 @@ class HomePersonalView extends GetView<HomePersonalController> {
                         //   controller.dontReadComunications[index],
                         // );
                       },
-                      child: CardGenericWidget(
-                        margin: const EdgeInsets.only(right: 15),
-                        child: ActivityPendingWidget(
-                          activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
-                          loading: controller.isLoading.value,
+                      child: GestureDetector(
+                        onTap: () {
+                          if (controller.isLoading.value) return;
+                          // modalBottomActions(context, activity)
+                          print("object");
+                        },
+                        child: CardGenericWidget(
+                          margin: const EdgeInsets.only(right: 15),
+                          child: ActivityPendingWidget(
+                            activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
+                            loading: controller.isLoading.value,
+                          ),
                         ),
                       ),
                     );
