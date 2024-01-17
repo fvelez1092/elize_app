@@ -75,7 +75,7 @@ class Estudiante {
   bool? comentarioIcono;
   dynamic comentario;
   bool? archivoIcono;
-  List<MyFiles>? archivo;
+  List<MyFiles>? archivos;
   String? calificacion;
   String? observacion;
   bool selected;
@@ -86,22 +86,24 @@ class Estudiante {
     this.comentarioIcono,
     this.comentario,
     this.archivoIcono,
-    this.archivo,
+    this.archivos,
     this.calificacion,
     this.observacion,
     this.selected = false,
   });
 
-  factory Estudiante.fromJson(Map<String, dynamic> json) => Estudiante(
-        idmatricula: json["idmatricula"],
-        estudiante: json["estudiante"],
-        comentarioIcono: json["comentarioIcono"],
-        comentario: json["comentario"],
-        archivoIcono: json["archivoIcono"],
-        archivo: json["archivo"] == null ? null : List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x))),
-        calificacion: json["calificacion"],
+  factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
+        idmatricula: jsonn["idmatricula"],
+        estudiante: jsonn["estudiante"],
+        comentarioIcono: jsonn["comentarioIcono"],
+        comentario: jsonn["comentario"],
+        archivoIcono: jsonn["archivoIcono"],
+        archivos: jsonn["archivo"] == null
+            ? []
+            : List<MyFiles>.from(json.decode(jsonn["archivo"]).map((x) => MyFiles.fromJson(x))),
+        calificacion: jsonn["calificacion"],
         // calificacion: "7.50",
-        observacion: json["observacion"],
+        observacion: jsonn["observacion"],
       );
 
   // Map<String, dynamic> toJson() => {

@@ -4,6 +4,7 @@ import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,71 +21,90 @@ class PersonalActivitieView extends GetView<PersonalActivitieController> {
         return true;
       },
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: SafeArea(
-          child: Column(
-            children: [
-              MyAppBarWidget(
-                text: controller.subject.asignatura ?? '',
-                onPressedBack: () {
-                  // if (controller.isLoading.value) return;
-                  Get.back();
-                },
-                showChangeRepresentative: false,
-              ),
-              Padding(
-                padding: GlobalMemory.to.padding,
-                child: SearchWidget(
-                  controller: controller.searchController,
-                  onSearchChanged: controller.onSearchChanged,
-                  clearSearch: controller.clearSearch,
-                  isSearching: controller.isLoading,
+          backgroundColor: Get.theme.colorScheme.background,
+          body: SafeArea(
+            child: Column(
+              children: [
+                MyAppBarWidget(
+                  text: controller.subject.asignatura ?? '',
+                  onPressedBack: () {
+                    // if (controller.isLoading.value) return;
+                    Get.back();
+                  },
+                  showChangeRepresentative: false,
                 ),
-              ),
-              SizedBox(height: Get.height < 750 ? 6 : 7),
-              Expanded(
-                child: Padding(
+                Padding(
                   padding: GlobalMemory.to.padding,
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      await controller.getData();
-                    },
-                    child: Obx(
-                      () => controller.listActivitiesView.isEmpty && !controller.isLoading.value
-                          ? SingleChildScrollView(
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              child: DontDataWidget(
-                                svgDir: 'assets/svgs/ballot-paper 1.svg',
-                                textTitle: "Sin actividades pendientes",
-                                textSubtitle: "¡Genial!, no tienes actividades por hacer",
-                                height: Get.height < 750 ? 70 : 80,
-                                width: Get.height < 750 ? 70 : 80,
-                              ),
-                            )
-                          : ListView.builder(
-                              itemCount: controller.listActivitiesView.isEmpty || controller.isLoading.value
-                                  ? 5
-                                  : controller.listActivitiesView.length,
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              itemBuilder: (BuildContext context, int index) => GestureDetector(
-                                onTap: () {
-                                  if (controller.isLoading.value) return;
-                                  modalBottomActions(context, controller.listActivitiesView[index]);
-                                },
-                                child: ActivityCardWidget(
-                                  activity: controller.isLoading.value ? null : controller.listActivitiesView[index],
-                                  isLoading: controller.isLoading,
-                                ),
-                              ),
-                            ),
-                    ),
+                  child: SearchWidget(
+                    controller: controller.searchController,
+                    onSearchChanged: controller.onSearchChanged,
+                    clearSearch: controller.clearSearch,
+                    isSearching: controller.isLoading,
                   ),
                 ),
-              )
-            ],
+                SizedBox(height: Get.height < 750 ? 6 : 7),
+                Expanded(
+                  child: Padding(
+                    padding: GlobalMemory.to.padding,
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        await controller.getData();
+                      },
+                      child: Obx(
+                        () => controller.listActivitiesView.isEmpty && !controller.isLoading.value
+                            ? SingleChildScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                child: DontDataWidget(
+                                  svgDir: 'assets/svgs/ballot-paper 1.svg',
+                                  textTitle: "Sin actividades pendientes",
+                                  textSubtitle: "¡Genial!, no tienes actividades por hacer",
+                                  height: Get.height < 750 ? 70 : 80,
+                                  width: Get.height < 750 ? 70 : 80,
+                                ),
+                              )
+                            : ListView.builder(
+                                itemCount: controller.listActivitiesView.isEmpty || controller.isLoading.value
+                                    ? 5
+                                    : controller.listActivitiesView.length,
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                itemBuilder: (BuildContext context, int index) => GestureDetector(
+                                  onTap: () {
+                                    if (controller.isLoading.value) return;
+                                    modalBottomActions(context, controller.listActivitiesView[index]);
+                                  },
+                                  child: ActivityCardWidget(
+                                    activity: controller.isLoading.value ? null : controller.listActivitiesView[index],
+                                    isLoading: controller.isLoading,
+                                  ),
+                                ),
+                              ),
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
-        ),
-      ),
+          floatingActionButton: GestureDetector(
+            onTap: () {
+              if (controller.isLoading.value) return;
+              Get.toNamed(Routes.createActivitie);
+            },
+            child: Container(
+              height: 50,
+              width: 50,
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.primary,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Center(
+                child: Icon(
+                  Icons.edit,
+                  color: Get.theme.colorScheme.surface,
+                ),
+              ),
+            ),
+          )),
     );
   }
 }

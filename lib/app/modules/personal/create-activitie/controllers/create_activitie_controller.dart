@@ -260,7 +260,7 @@ class CreateActivitieController extends GetxController {
       );
       if (response["ok"]) {
         Get.back();
-        if (edit != null) {
+        if (Get.isRegistered<PersonalActivitieController>()) {
           Get.find<PersonalActivitieController>().getData();
         }
         showSnackBar(response["observacion"], type: TypeSnackBar.success);

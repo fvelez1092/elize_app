@@ -51,7 +51,7 @@ class Activity {
   String? paralelo;
   String? seccion;
   String? especialidad;
-  List<Estudiante>? estudiantes;
+  List<EstudianteTarget>? estudiantes;
   int? iddocentePersona;
   String? docente;
   int? idparametroCalificacion;
@@ -160,7 +160,7 @@ class Activity {
         especialidad: json["especialidad"],
         estudiantes: json["estudiantes"] == null
             ? []
-            : List<Estudiante>.from(json["estudiantes"]!.map((x) => Estudiante.fromJson(x))),
+            : List<EstudianteTarget>.from(json["estudiantes"]!.map((x) => EstudianteTarget.fromJson(x))),
         iddocentePersona: json["iddocente_persona"],
         docente: json["docente"],
         idparametroCalificacion: json["idparametro_calificacion"],
@@ -258,14 +258,14 @@ class Activity {
   // };
 }
 
-class Estudiante {
+class EstudianteTarget {
   String? id;
   String? foto;
   String? estudiante;
   String? cursoParalelo;
   String? url;
 
-  Estudiante({
+  EstudianteTarget({
     this.id,
     this.foto,
     this.estudiante,
@@ -273,7 +273,7 @@ class Estudiante {
     this.url,
   });
 
-  factory Estudiante.fromJson(Map<String, dynamic> json) => Estudiante(
+  factory EstudianteTarget.fromJson(Map<String, dynamic> json) => EstudianteTarget(
         id: json["id"],
         foto: json["foto"],
         estudiante: json["estudiante"],
