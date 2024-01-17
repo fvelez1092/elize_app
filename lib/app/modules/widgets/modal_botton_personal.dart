@@ -260,7 +260,11 @@ modalBottomActions(
                             Get.back(),
                             Get.toNamed(
                               Routes.PERSONAL_QUALIFICATION,
-                              arguments: activity.id,
+                              arguments: {
+                                "idactividad": activity.id,
+                                "idclase": activity.idclase,
+                                "idparcial": activity.idparcial,
+                              },
                             )
                           },
                           child: const Row(

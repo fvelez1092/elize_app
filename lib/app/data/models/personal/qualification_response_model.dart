@@ -106,6 +106,14 @@ class Estudiante {
         observacion: jsonn["observacion"],
       );
 
+  Map<String, dynamic> toNotas() => {
+        "idmatricula": idmatricula,
+        "nota": calificacion,
+        "habilitarDeber": false,
+        "habilitarPlazo ":false,
+        "fechaExtendida ":null
+      };
+
   // Map<String, dynamic> toJson() => {
   //       "idmatricula": idmatricula,
   //       "estudiante": estudiante,

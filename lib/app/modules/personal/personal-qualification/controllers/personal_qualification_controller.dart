@@ -12,6 +12,8 @@ class PersonalQualificationController extends GetxController {
   QualificationProvider qp;
   PersonalQualificationController({required this.qp});
   late int idactividad;
+  late int idclase;
+  late int idparcial;
   QualificationData? data;
   late bool isCuantitative;
   List<TextEditingController> listQualification = [];
@@ -20,7 +22,9 @@ class PersonalQualificationController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
-    idactividad = Get.arguments;
+    idactividad = Get.arguments["idactividad"];
+    idclase = Get.arguments["idclase"];
+    idparcial = Get.arguments["idparcial"];
     isCuantitative = Get.find<PersonalActivitieController>()
             .listActivities
             .firstWhere((element) => element.id == idactividad)
@@ -67,19 +71,40 @@ class PersonalQualificationController extends GetxController {
   }
 
   Future<void> saveQualifications() async {
-    // recorrer dotos los estudiantes, y los que esten seleccionados hacer el mach con el de delybered
-    for (var element in data!.estudiantes!) {
-      if (element.selected) {
-        if (isCuantitative) {
-          element.calificacion = listQualification[data!.estudiantes!.indexOf(element)].text;
-        } else {
-          element.calificacion =
-              deliveredQualification[data!.estudiantes!.indexOf(element)].value ? data!.notaMaxima : data!.notaMinima;
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        // refreshController.refreshCompleted();
+        return;
+      }
+
+      // recorrer dotos los estudiantes, y los que esten seleccionados hacer el mach con el de delybered
+      for (var element in data!.estudiantes!) {
+        if (element.selected) {
+          if (isCuantitative) {
+            element.calificacion = listQualification[data!.estudiantes!.indexOf(element)].text;
+          } else {
+            element.calificacion =
+                deliveredQualification[data!.estudiantes!.indexOf(element)].value ? data!.notaMaxima : data!.notaMinima;
+          }
         }
       }
-    }
-    // filtrar los estudiantes que esten seleccionados
-    var students = data!.estudiantes!.where((element) => element.selected).toList();
-    print(students);
+      // filtrar los estudiantes que esten seleccionados
+      var notas = data!.estudiantes!.where((element) => element.selected).toList().map((e) => e.toNotas()).toList();
+      var response = await qp.postData(
+        token: dashboardController.modules.token,
+        idactividad: idactividad,
+        idclase: idclase,
+        idparcial: idparcial,
+        notas: notas,
+      );
+      if (response.ok == true) {
+        showSnackBar(response.observacion, type: TypeSnackBar.success);
+        // await getQualification();
+      } else {
+        showSnackBar(response.observacion!, type: TypeSnackBar.error);
+      }
+    } catch (e) {}
   }
 }

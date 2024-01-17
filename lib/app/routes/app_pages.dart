@@ -344,7 +344,7 @@ class AppPages {
     GetPage(
       name: _Paths.PERSONAL_QUALIFICATION,
       page: () => const PersonalQualificationView(),
-      arguments: int,
+      arguments: Map<String, int>,
       binding: PersonalQualificationBinding(),
     ),
   ];

@@ -61,19 +61,15 @@ class StudentRowQualificationWidget extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(100),
-                color: Get.theme.colorScheme.onSurface,
+                // color: Get.theme.colorScheme.onSurface,
               ),
-              width: Get.height < 750 ? 35 : 40,
-              height: Get.height < 750 ? 35 : 40,
-              child: Center(
-                child: Text(
-                  student?.estudiante?.substring(0, 1) ?? "", // mas de 1 caracter del lasrtname
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: ColorsApp.white,
-                  ),
-                ),
+              width: Get.height < 750 ? 40 : 45,
+              height: Get.height < 750 ? 40 : 45,
+              child:
+                  // image from assets
+                  Image.asset(
+                "assets/images/boy_1.png",
+                fit: BoxFit.cover,
               ),
             ),
             const SizedBox(width: 10),

@@ -33,4 +33,31 @@ class QualificationProvider extends GetConnect {
 
     return response.body;
   }
+
+  Future<QualificationResponseModel> postData({
+    required String token,
+    required int idactividad,
+    required int idclase,
+    required int idparcial,
+    required List<Map<String, dynamic>> notas,
+  }) async {
+    ////print(body);
+    var body = {
+      "idclase": idclase,
+      "idparcial": idparcial,
+      "idactividad": idactividad,
+      "notas": notas,
+    };
+    final response = await post(
+      '',
+      body,
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
 }
