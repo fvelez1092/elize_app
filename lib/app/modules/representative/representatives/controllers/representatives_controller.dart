@@ -21,6 +21,9 @@ class RepresentativesController extends GetxController {
       if (!GlobalMemory.to.isPersonal) {
         // GlobalMemory.to.representativeSelected = index;
       } else {
+        if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
+          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+        }
         GlobalMemory.to.rolSelectedIndex = index;
       }
       var response = await fetchInitialData(
