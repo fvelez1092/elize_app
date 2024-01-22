@@ -124,7 +124,7 @@ class HomePersonalController extends GetxController {
       if (response.ok!) {
         dataPartial = response.datos!;
         personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
-        box.write('partialCurse', dataPartial);
+        box.write('partialCurse', dataPartial!.toJson());
 
         personalClassRoomController.dataPartial = dataPartial;
       } else {
