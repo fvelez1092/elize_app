@@ -61,17 +61,21 @@ class CreateActivitieController extends GetxController {
 
   RxList<StudentPick> studentsPick = <StudentPick>[].obs;
 
-  final showVirtualCalendar = false.obs;
-  final sendComunication = false.obs;
+  final showVirtualCalendar = true.obs;
+  final sendComunication = true.obs;
   final setDeadline = false.obs;
 
-  final isCalificable = false.obs;
-  final showCalicationCalendar = false.obs;
-  final canUploadFiles = false.obs;
-  final canUploadComment = false.obs;
-  final state = true.obs;
+  final isCalificable = true.obs;
+  final showCalicationCalendar = true.obs;
+  final canUploadFiles = true.obs;
+  final canUploadComment = true.obs;
+  // final state = true.obs;
 
   late HomePersonalController controller;
+  bool inSubject = false;
+
+  PersonalActivityController? activityController;
+
   // on init
   @override
   void onInit() {
@@ -93,6 +97,14 @@ class CreateActivitieController extends GetxController {
       if (element.enCurso == true) {
         modalityPartialSelected.value = count.toString();
       }
+    }
+
+    if (Get.isRegistered<PersonalActivityController>()) {
+      activityController = Get.find<PersonalActivityController>();
+      inSubject = true;
+      modeCalificationSelected.value =
+          // al indice donde el id es igual a 1
+          modeCalification.indexWhere((element) => element["id"] == 1).toString();
     }
     if (edit != null) {
       curseParaleloSelected.value =
@@ -128,7 +140,7 @@ class CreateActivitieController extends GetxController {
               : "1";
       studentsPick.value = edit!.estudiantes == null && edit!.estudiantes!.isEmpty
           ? []
-          : edit!.estudiantes!.map((e) => StudentPick(id: int.parse(e.id!), estudiante: e.estudiante!)).toList();
+          : edit!.estudiantes!.map((e) => StudentPick(id: e.id!, estudiante: e.estudiante!)).toList();
       isCalificable.value = edit!.calificable ?? false;
       showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
       canUploadFiles.value = edit!.archivos ?? false;
@@ -183,9 +195,13 @@ class CreateActivitieController extends GetxController {
         maskType: EasyLoadingMaskType.black,
       );
       isLoading.value = true;
-      var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
-      var idClase = subjects[int.parse(subjectSelected.value)]["id"];
-      var idParcial = modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
+      var idCursoParalelo = inSubject
+          ? activityController!.subject.idCursoParalelo!
+          : curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
+      var idClase = inSubject ? activityController!.subject.idClase! : subjects[int.parse(subjectSelected.value)]["id"];
+      var idParcial = inSubject
+          ? activityController!.partialSelected.idParcial!
+          : modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
       var idParametroCalificacion = parameterCalification[int.parse(parameterCalificationSelected.value)]["id"];
       var idModo = modeCalification[int.parse(modeCalificationSelected.value)]["id"];
       var showCalendar = showVirtualCalendar.value;
@@ -206,7 +222,7 @@ class CreateActivitieController extends GetxController {
         idParcial: idParcial,
         modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]["name"],
         idClase: idClase,
-        clase: subjects[int.parse(subjectSelected.value)]["name"],
+        clase: inSubject ? activityController!.subject.asignatura! : subjects[int.parse(subjectSelected.value)]["name"],
         idCursoParalelo: idCursoParalelo,
         curso: curseParalelo[int.parse(curseParaleloSelected.value)]["name"],
         idParametroCalificacion: idParametroCalificacion,
@@ -260,8 +276,8 @@ class CreateActivitieController extends GetxController {
       );
       if (response["ok"]) {
         Get.back();
-        if (Get.isRegistered<PersonalActivitieController>()) {
-          Get.find<PersonalActivitieController>().getData();
+        if (Get.isRegistered<PersonalActivityController>()) {
+          Get.find<PersonalActivityController>().getData();
         }
         showSnackBar(response["observacion"], type: TypeSnackBar.success);
       } else {
@@ -279,17 +295,19 @@ class CreateActivitieController extends GetxController {
   }
 
   bool validate() {
-    if (subjectSelected.value == "0") {
-      showModal("Error", "Seleccione una asignatura");
-      return false;
-    }
-    if (curseParaleloSelected.value == "0") {
-      showModal("Error", "Seleccione un curso y paralelo");
-      return false;
-    }
-    if (modalityPartialSelected.value == "0") {
-      showModal("Error", "Seleccione una modalidad - parcial");
-      return false;
+    if (!inSubject) {
+      if (subjectSelected.value == "0") {
+        showModal("Error", "Seleccione una asignatura");
+        return false;
+      }
+      if (curseParaleloSelected.value == "0") {
+        showModal("Error", "Seleccione un curso y paralelo");
+        return false;
+      }
+      if (modalityPartialSelected.value == "0") {
+        showModal("Error", "Seleccione una modalidad - parcial");
+        return false;
+      }
     }
     if (parameterCalificationSelected.value == "0") {
       showModal("Error", "Seleccione un parámetro de calificación");

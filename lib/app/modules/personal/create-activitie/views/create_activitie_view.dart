@@ -308,18 +308,21 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
 
   List<Widget> myChildren1() {
     return [
-      MyDropDownFilledWidget(
-        selected: controller.curseParaleloSelected,
-        list: controller.curseParalelo,
-        haveMargin: false,
-        onChanged: controller.onChangeCurseParalelo,
-      ),
-      SizedBox(height: Get.height < 750 ? 6 : 8),
-      MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
-      SizedBox(height: Get.height < 750 ? 6 : 8),
-      MyDropDownFilledWidget(
-          selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
-      SizedBox(height: Get.height < 750 ? 6 : 8),
+      if (!controller.inSubject)
+        MyDropDownFilledWidget(
+          selected: controller.curseParaleloSelected,
+          list: controller.curseParalelo,
+          haveMargin: false,
+          onChanged: controller.onChangeCurseParalelo,
+        ),
+      if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+      if (!controller.inSubject)
+        MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
+      if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+      if (!controller.inSubject)
+        MyDropDownFilledWidget(
+            selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
+      if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
       InputWidget(hintText: "Escribe el nombre de una actividad", controller: controller.nameActivitie, next: false),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(
