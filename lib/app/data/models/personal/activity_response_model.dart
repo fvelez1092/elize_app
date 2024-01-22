@@ -91,6 +91,7 @@ class Activity {
   String? totalEntregas;
   String? totalCorrecciones;
   DateTime? fechaActual;
+  bool isActive;
 
   Activity({
     this.id,
@@ -144,6 +145,7 @@ class Activity {
     this.totalEntregas,
     this.totalCorrecciones,
     this.fechaActual,
+    this.isActive = false,
   });
 
   factory Activity.fromJson(Map<String, dynamic> json) => Activity(
@@ -201,6 +203,10 @@ class Activity {
         totalEntregas: json["total_entregas"],
         totalCorrecciones: json["total_correcciones"],
         fechaActual: json["fecha_actual"] == null ? null : DateTime.parse(json["fecha_actual"]),
+        // ESTA ACTIVA SI LA FECHA DE ENTREGA ESTA DESPUES A LA FECHA ACTUAL
+        isActive: json["fecha_entrega"] == null && json["fecha_actual"] == null
+            ? false
+            : DateTime.parse(json["fecha_entrega"]).isAfter(DateTime.parse(json["fecha_actual"])),
       );
 
   // Map<String, dynamic> toJson() => {

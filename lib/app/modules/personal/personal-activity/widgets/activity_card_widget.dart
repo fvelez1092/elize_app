@@ -173,16 +173,33 @@ class ActivityCardWidget extends StatelessWidget {
                 height: Get.height < 750 ? 5 : 7,
               ),
             if (activity?.estudiantes != null)
-              Text(
-                activity!.estudiantes!.isEmpty
-                    ? "Todos los estudiantes"
-                    : "${activity?.estudiantes?.length ?? 0} estudiantes",
-                style: TextStyle(
-                    fontSize: Get.height < 750 ? 10 : 12,
-                    fontWeight: FontWeight.w500,
-                    // italics
-                    fontStyle: FontStyle.normal,
-                    color: Get.theme.colorScheme.onPrimaryContainer),
+              Row(
+                children: [
+                  Text(
+                    activity!.estudiantes!.isEmpty
+                        ? "Todos los estudiantes"
+                        : "${activity?.estudiantes?.length ?? 0} estudiante ${activity?.estudiantes?.length == 1 ? "" : "s"}",
+                    style: TextStyle(
+                        fontSize: Get.height < 750 ? 10 : 12,
+                        fontWeight: FontWeight.w500,
+                        // italics
+                        fontStyle: FontStyle.normal,
+                        color: Get.theme.colorScheme.onPrimaryContainer),
+                  ),
+                  if (activity!.isActive)
+                    const SizedBox(
+                      width: 10,
+                    ),
+                  if (activity!.isActive)
+                    ContainerTag(
+                      color: Get.theme.colorScheme.onSurface,
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      child: Text(
+                        "Actividad activa",
+                        style: TextStyle(color: Get.theme.colorScheme.surface, fontSize: Get.height < 750 ? 10 : 12),
+                      ),
+                    ),
+                ],
               ),
             if (activity?.estudiantes != null)
               SizedBox(
@@ -276,7 +293,7 @@ class ActivityCardWidget extends StatelessWidget {
             // fecha de entrega
             if (activity?.fechaEntrega != null)
               Text(
-                "Entregan hasta el ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}",
+                "${activity!.isActive ? "Entrega hasta el" : "Entregaron hasta el"} ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}",
                 style: TextStyle(
                     fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
