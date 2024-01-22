@@ -24,7 +24,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
           body: Column(
             children: [
               MyAppBarWidget(
-                text: "Registrar actividad",
+                text: "Registrar recurso",
                 onPressedBack: () {
                   // if (controller.isLoading.value) return;
                   Get.back();
@@ -38,8 +38,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
                   IconButton(
                     onPressed: () async {
                       if (controller.isLoading.value) return;
-                      var response = await confirmAlert(
-                          text: "Confirmar registro de actividad", ask: "¿Estás seguro de registrar la actividad?");
+                      var response = await confirmAlert(text: "¿Está seguro de registrar el recurso?");
                       if (response == true) {
                         controller.createResource();
                       }

@@ -41,8 +41,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                       onPressed: () async {
                         if (controller.isLoading.value) return;
                         var response = await confirmAlert(
-                            text: "Confirmar calificar actividad",
-                            ask: "¿Estás seguro de registrar calificaciones de la actividad?");
+                            text:"¿Está seguro de actualizar calificaciones?");
                         if (response == true) {
                           // controller.createActivitie();
                           controller.saveQualifications();

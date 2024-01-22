@@ -305,8 +305,15 @@ modalBottomActions(
                           ),
                         ),
                         InkWell(
-                          onTap: () =>
-                              {Get.back(), Get.find<PersonalActivityController>().deleteActivity(activity.id!)},
+                          onTap: () async {
+                            Get.back();
+                            var confirm = await confirmAlert(
+                              text: "¿Está seguro de eliminar esta actividad?",
+                            );
+                            if (confirm ?? false) {
+                              Get.find<PersonalActivityController>().deleteActivity(activity.id!);
+                            }
+                          },
                           child: const Padding(
                             padding: EdgeInsets.symmetric(vertical: 8.0),
                             child: Row(

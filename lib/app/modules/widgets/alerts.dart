@@ -279,47 +279,33 @@ void showSelectDateTime({
   );
 }
 
-Future<bool?> confirmAlert({required String text, required String ask}) {
+Future<bool?> confirmAlert({required String text}) {
   return Get.dialog<bool?>(
     AlertDialog(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
       ),
       elevation: 0,
-      contentPadding: const EdgeInsets.all(30),
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-          const SizedBox(height: 15),
-          Text(ask, style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 12)),
-          const SizedBox(height: 15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: () {
-                  Get.back(result: false);
-                },
-                child: const Text("Canelar"),
-                // color: ColorsApp.red,
-              ),
-              const SizedBox(width: 10),
-              ElevatedButton(
-                onPressed: () {
-                  Get.back(result: true);
-                },
-                child: const Text("Aceptar"),
-                // color: ColorsApp.green,
-              ),
-            ],
-          )
-        ],
-      ),
-      // actions: [
-
-      // ],
+      // contentPadding: const EdgeInsets.all(30),
+      titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
+      title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Get.back(result: false);
+          },
+          child: const Text("Canelar"),
+          // color: ColorsApp.red,
+        ),
+        const SizedBox(width: 10),
+        ElevatedButton(
+          onPressed: () {
+            Get.back(result: true);
+          },
+          child: const Text("Aceptar"),
+          // color: ColorsApp.green,
+        ),
+      ],
     ),
   );
 }
