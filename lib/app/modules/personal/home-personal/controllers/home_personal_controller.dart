@@ -25,6 +25,7 @@ class HomePersonalController extends GetxController {
   PartialCurse? dataPartial;
 
   Parcial? partialSelected;
+  final partialSelectedTexto = ''.obs;
   Parcial? partialSelectedOther;
 
   HomePersonalController({required this.hpp, required this.pcp, required this.rpp});
@@ -49,8 +50,10 @@ class HomePersonalController extends GetxController {
         var personalClassRoomController = Get.find<PersonalClassRoomController>();
         // find partial selected
         partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data["id"]);
+        partialSelectedTexto.value = partialSelected?.nombre ?? '';
         partialSelectedOther = partialSelected;
         personalClassRoomController.partialSelected = partialSelected;
+        personalClassRoomController.partialSelectedText.value = partialSelected?.nombre ?? '';
       } else {
         // showSnackBar(response.observacion, type: TypeSnackBar.warning);
         // if (response.exit == true && GlobalMemory.to.isLogout == false) {

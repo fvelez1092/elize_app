@@ -29,7 +29,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
         children: [
           CircleAvatar(
               backgroundColor: Colors.transparent,
-              radius: Get.height < 750 ? 30 : 35,
+              radius: Get.height < 750 ? 25 : 30,
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                     ? Image.network(
@@ -38,8 +38,8 @@ class MyInfoPersonalWidget extends StatelessWidget {
                       )
                     : Image.asset(
                         "assets/images/boy_1.png",
-                        width: 80,
-                        height: 80,
+                        width: Get.height < 750 ? 50 : 60,
+                        height: Get.height < 750 ? 50 : 60,
                         fit: BoxFit.contain,
                         // color: Get.theme.colorScheme.onSurface,
                       ),
@@ -221,46 +221,44 @@ class MyInfoPersonalWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                 loadingTotal
-                      ? SkeletonLine(
-                          style: SkeletonLineStyle(
-                            width: 40,
-                            height: Get.height < 750 ? 12 : 15,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        )
-                      : Text(
-                          text,
-                          style: TextStyle(
-                            color: Get.theme.colorScheme.surface,
-                            fontWeight: FontWeight.w500,
-                            fontSize: Get.height < 750 ? 12 : 15,
-                          ),
-                          // softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
+                loadingTotal
+                    ? SkeletonLine(
+                        style: SkeletonLineStyle(
+                          width: 40,
+                          height: Get.height < 750 ? 12 : 15,
+                          borderRadius: BorderRadius.circular(5),
                         ),
-                
+                      )
+                    : Text(
+                        text,
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.surface,
+                          fontWeight: FontWeight.w500,
+                          fontSize: Get.height < 750 ? 12 : 15,
+                        ),
+                        // softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
                 const SizedBox(
                   height: 3,
                 ),
-                 loadingTotal
-                      ? SkeletonLine(
-                          style: SkeletonLineStyle(
-                            width: 30,
-                            height: Get.height < 750 ? 12 : 15,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        )
-                      : Text(
-                          value,
-                          style: TextStyle(
-                            color: Get.theme.colorScheme.surface,
-                            fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
-                            fontSize: Get.height < 750 ? 12 : 14,
-                          ),
+                loadingTotal
+                    ? SkeletonLine(
+                        style: SkeletonLineStyle(
+                          width: 30,
+                          height: Get.height < 750 ? 12 : 15,
+                          borderRadius: BorderRadius.circular(5),
                         ),
-                
+                      )
+                    : Text(
+                        value,
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.surface,
+                          fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
+                          fontSize: Get.height < 750 ? 12 : 14,
+                        ),
+                      ),
               ],
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
+import 'package:elize/app/modules/personal/widgets/partial_selected_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/activitie_pending_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/row_see_more_widget.dart';
@@ -28,6 +29,12 @@ class HomePersonalView extends GetView<HomePersonalController> {
 
   List<Widget> homePersonal() {
     return [
+      PartialSelectedWidget(
+        selectedPartial: controller.partialSelectedTexto,
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
       Obx(
         () => MyInfoPersonalWidget(
           loadingTotal: controller.isLoading.value,
