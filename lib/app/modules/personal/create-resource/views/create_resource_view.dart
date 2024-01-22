@@ -30,11 +30,6 @@ class CreateResourceView extends GetView<CreateResourceController> {
                   Get.back();
                 },
                 actions: [
-                  // btn save
-                  // Obx(
-                  //   () => controller.isLoading.value
-                  //       ? const CircularProgressIndicator()
-                  //       :
                   IconButton(
                     onPressed: () async {
                       if (controller.isLoading.value) return;
@@ -45,8 +40,6 @@ class CreateResourceView extends GetView<CreateResourceController> {
                     },
                     icon: const Icon(Icons.save_outlined),
                   ),
-                  // ),
-                  // menu de opciones
                 ],
                 showChangeRepresentative: false,
               ),
@@ -57,10 +50,6 @@ class CreateResourceView extends GetView<CreateResourceController> {
                     isContainer: true,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      // ContainerSectionWidget(
-                      // children:
-                      // myChildren(),
-
                       Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
@@ -118,6 +107,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
       AddFilesWidget(
         pickFiles: controller.pickFiles,
         files: controller.files,
+        filesOld: controller.filesOld,
         removeFile: controller.removeFile,
         showTotalWeight: true,
         text: "Agregar archivo de instrucciones",

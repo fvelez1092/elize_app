@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -124,6 +125,7 @@ class CreateResourceController extends GetxController {
 
   int totalWeight = 0;
   RxList<File> files = <File>[].obs;
+  RxList<MyFiles> filesOld = <MyFiles>[].obs;
 
   void pickFiles() async {
     FilePickerResult? result;
