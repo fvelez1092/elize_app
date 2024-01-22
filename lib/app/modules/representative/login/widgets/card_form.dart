@@ -60,7 +60,7 @@ class CardFormWidget extends StatelessWidget {
               //   Icons.person,
               //   color: Get.theme.colorScheme.onPrimary,
               // ),
-              valiator: (value) {
+              validator: (value) {
                 //expression regular valiadate email
                 // if (!value!.isEmpty &&
                 //     (value.length >= 10 && value.length <= 13)) {

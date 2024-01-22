@@ -9,69 +9,74 @@ class RowCheckWidget extends StatelessWidget {
     required this.value,
     this.tooltipText,
     this.height = 40,
+    this.withoutHeight = false,
   });
 
   final Widget child;
   final RxBool value;
   final String? tooltipText;
   final double height;
+  final bool withoutHeight;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        value.value = !value.value;
-      },
-      child: Container(
-        color: Colors.transparent,
-        height: height,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Obx(() =>
-                // Checkbox(
-                //   shape: RoundedRectangleBorder(
-                //     borderRadius: BorderRadius.circular(4),
-                //   ),
-                //   // color del recuadro sin check
-                //   side: const BorderSide(
-                //     color: ColorsApp.black,
-                //     width: 1,
-                //   ),
-                //   fillColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
-                //   value: value.value,
-                //   onChanged: (value) {
-                //     this.value.value = value!;
-                //   },
-                // ),
-                Container(
-                  height: 20,
-                  width: 20,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(
-                      color: value.value ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                      width: 1,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          value.value = !value.value;
+        },
+        child: Ink(
+          color: Colors.transparent,
+          height: withoutHeight ? null : height,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Obx(() =>
+                  // Checkbox(
+                  //   shape: RoundedRectangleBorder(
+                  //     borderRadius: BorderRadius.circular(4),
+                  //   ),
+                  //   // color del recuadro sin check
+                  //   side: const BorderSide(
+                  //     color: ColorsApp.black,
+                  //     width: 1,
+                  //   ),
+                  //   fillColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
+                  //   value: value.value,
+                  //   onChanged: (value) {
+                  //     this.value.value = value!;
+                  //   },
+                  // ),
+                  Container(
+                    height: 20,
+                    width: 20,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(
+                        color: value.value ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
+                        width: 1,
+                      ),
+                      color: value.value ? Get.theme.colorScheme.onPrimaryContainer : Colors.transparent,
                     ),
-                    color: value.value ? Get.theme.colorScheme.onPrimaryContainer : Colors.transparent,
-                  ),
-                )),
-            const SizedBox(width: 10),
-            Expanded(child: child),
-            if (tooltipText != null)
-              SizedBox(
-                width: Get.height < 750 ? 10 : 12,
-              ),
-            // tooltip on click show message
-            if (tooltipText != null)
-              Tooltip(
-                message: tooltipText,
-                preferBelow: false,
-                child: const Icon(
-                  Icons.info_outline,
+                  )),
+              const SizedBox(width: 10),
+              Expanded(child: child),
+              if (tooltipText != null)
+                SizedBox(
+                  width: Get.height < 750 ? 10 : 12,
                 ),
-              ),
-          ],
+              // tooltip on click show message
+              if (tooltipText != null)
+                Tooltip(
+                  message: tooltipText,
+                  preferBelow: false,
+                  child: const Icon(
+                    Icons.info_outline,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

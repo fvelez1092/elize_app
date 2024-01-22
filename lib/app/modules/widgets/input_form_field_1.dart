@@ -13,7 +13,7 @@ class InputWidget extends StatelessWidget {
   final bool? isenable;
   final TextInputType? typeKeyboard;
   final Function(String)? onChangeF;
-  final Function? valiator;
+  final Function? validator;
   final List<TextInputFormatter>? inputsFormaters;
   final bool selectAllOnTap;
   final Function? onTap;
@@ -37,7 +37,7 @@ class InputWidget extends StatelessWidget {
       this.typeKeyboard = TextInputType.text,
       this.onChangeF,
       this.inputsFormaters,
-      this.valiator,
+      this.validator,
       this.onTapIcon,
       this.onTap,
       this.next = true,
@@ -80,7 +80,7 @@ class InputWidget extends StatelessWidget {
         onChanged: onChangeF,
         maxLines: maxLines,
         enabled: isenable,
-        validator: (value) => valiator != null ? valiator!(value) : null,
+        validator: (value) => validator != null ? validator!(value) : null,
         obscureText: oscureText.value,
         controller: controller,
         textAlign: textAlign ?? TextAlign.start,

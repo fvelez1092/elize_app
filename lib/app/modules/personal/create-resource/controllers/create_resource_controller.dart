@@ -39,6 +39,8 @@ class CreateResourceController extends GetxController {
 
   final state = true.obs;
 
+  final formKey = GlobalKey<FormState>();
+
   // on init
   @override
   void onInit() {
@@ -58,7 +60,7 @@ class CreateResourceController extends GetxController {
   }
 
   Future<void> createResource() async {
-    if (!validate()) return;
+    if (!formKey.currentState!.validate()) return;
     try {
       Get.focusScope!.unfocus();
       await EasyLoading.show(

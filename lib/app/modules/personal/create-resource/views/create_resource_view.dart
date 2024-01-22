@@ -53,8 +53,11 @@ class CreateResourceView extends GetView<CreateResourceController> {
                       Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
-                        child: Column(
-                          children: myChildren1(),
+                        child: Form(
+                          key: controller.formKey,
+                          child: Column(
+                            children: myChildren1(),
+                          ),
                         ),
                       ),
                     ]),
@@ -94,6 +97,12 @@ class CreateResourceView extends GetView<CreateResourceController> {
       InputWidget(
         hintText: "Escribe el nombre del recurso",
         controller: controller.nameResource,
+        validator: (value) {
+          if (value!.isEmpty) {
+            return "Campo requerido";
+          }
+          return null;
+        },
         next: false,
       ),
       SizedBox(height: Get.height < 750 ? 6 : 8),

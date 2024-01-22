@@ -1,6 +1,6 @@
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
-import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/modules/widgets/alerts_personal.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,38 +28,27 @@ class StudentRowQualificationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    value.value = student?.selected ?? false;
     return Container(
       // color: Colors.blue.shade100,
       // height: height,
-      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+      margin: const EdgeInsets.only(bottom: 10, right: 15),
       child: InkWell(
         onTap: () {
-          if (student?.archivoIcono ?? false) {
-            modalFilesOrComent(context, student!);
-          }
+          // if (student?.archivoIcono ?? false) {
+          modalFilesOrComent(context, student!);
+          // }
         },
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Obx(() => GestureDetector(
-                  onTap: () {
-                    value.value = !value.value;
-                    student?.selected = value.value;
-                  },
-                  child: Container(
-                    height: 18,
-                    width: 18,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(
-                        color: value.value ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                        width: 1,
-                      ),
-                      color: value.value ? Get.theme.colorScheme.onPrimaryContainer : Colors.transparent,
-                    ),
-                  ),
-                )),
-            const SizedBox(width: 10),
+            Obx(() => Checkbox(
+                value: value.value,
+                onChanged: (valuec) {
+                  value.value = valuec!;
+                  student?.selected = valuec;
+                })),
+            // const SizedBox(width: 10),
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(100),
@@ -74,7 +63,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 5),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

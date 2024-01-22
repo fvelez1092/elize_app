@@ -23,6 +23,8 @@ class CreateActivitieController extends GetxController {
   CreateActivityProvider app;
   StudentPickPersonalProvider sppp;
   Activity? edit;
+  // form key
+  final formKey = GlobalKey<FormState>();
 
   CreateActivitieController({required this.app, required this.sppp});
   final isLoading = false.obs;
@@ -49,9 +51,7 @@ class CreateActivitieController extends GetxController {
   ];
 
   final modeCalificationSelected = "0".obs;
-  List modeCalification = [
-    {"id": "0", "name": "Seleccione un modo de calificación "},
-  ];
+  List modeCalification = [];
 
   final studentSelected = "0".obs;
   List students = [
@@ -157,7 +157,7 @@ class CreateActivitieController extends GetxController {
   Future pickStudents() async {
     var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
     // validate idCursoParalelo
-    if (idCursoParalelo == "0") {
+    if (idCursoParalelo == "0" && !inSubject) {
       showSnackBar("Seleccione un curso-paralelo", type: TypeSnackBar.warning);
       return;
     }
@@ -171,7 +171,7 @@ class CreateActivitieController extends GetxController {
     var token = dashboardController.modules.token;
     var response = await sppp.getEstudents(
       idperiodo: idPeriodo,
-      idcursoparalelo: idCursoParalelo,
+      idcursoparalelo: inSubject ? activityController!.subject.idCursoParalelo! : idCursoParalelo,
       token: token,
     );
     if (response.ok) {
@@ -186,7 +186,14 @@ class CreateActivitieController extends GetxController {
   }
 
   Future<void> createActivitie() async {
-    if (!validate()) return;
+    // if (!validate()) return;
+    // validate form
+    if (!formKey.currentState!.validate()) {
+      // poner el focus en el primer campo con error
+      // obtener los controladores del formulario
+
+      return;
+    }
     try {
       Get.focusScope!.unfocus();
       await EasyLoading.show(

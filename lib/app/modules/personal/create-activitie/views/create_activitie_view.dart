@@ -89,8 +89,11 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                       Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
-                        child: Column(
-                          children: myChildren1(),
+                        child: Form(
+                          key: controller.formKey,
+                          child: Column(
+                            children: myChildren1(),
+                          ),
                         ),
                       ),
                       Divider(
@@ -193,6 +196,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
   List<Widget> myChildren4() {
     return [
       RowCheckWidget(
+          withoutHeight: true,
           value: controller.isCalificable,
           tooltipText:
               "Si activas esta casilla, la actividad será parte de la lista de actividades a calificar, de lo contrario no la podrás calificar",
@@ -202,7 +206,10 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                   list: controller.modeCalification,
                   type: Map,
                   haveMargin: false)
-              : textRowCheck("Calificable"))),
+              : textRowCheck(
+                  "Calificable",
+                ))),
+      SizedBox(height: Get.height < 750 ? 5 : 7),
       RowCheckWidget(
         value: controller.showCalicationCalendar,
         tooltipText:
@@ -266,42 +273,74 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
             "Si activas esta casilla, la actividad se habilitará para que los estudiantes puedan subir sus trabajos realizados hasta la fecha establecida, de lo contrario la actividad se mostrará como finalizada",
         child: textRowCheck("Establecer fecha de entrega"),
       ),
+      SizedBox(height: Get.height < 750 ? 2 : 4),
       Obx(() => controller.setDeadline.value
-          ? GestureDetector(
-              onTap: () => showSelectDateTime(
-                text: "Fecha de entrega de la actividad",
-                fecha: controller.dateActivitieSelected,
-                callback: (DateTime? date, TimeOfDay? time) => {
-                  controller.dateActivitieSelected = date,
-                  controller.timeActivitieSelected = time,
-                  if (date != null && time != null)
-                    controller.fechaActivitie.value =
-                        "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}"
-                  else
-                    controller.fechaActivitie.value = ""
-                },
-                time: controller.timeActivitieSelected,
-              ),
-              child: Container(
-                width: Get.width,
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
-                decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.onBackground,
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                child: Text(
-                  controller.fechaActivitie.value.isEmpty
-                      ? "Seleccionar fecha de entrega"
-                      : controller.fechaActivitie.value,
-                  style: TextStyle(
-                    color: ColorsApp.black,
-                    fontWeight: FontWeight.normal,
-                    fontSize: Get.height < 750 ? 11 : 12,
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => showSelectDateTime(
+                    text: "Fecha de entrega de la actividad",
+                    fecha: controller.dateActivitieSelected,
+                    callback: (DateTime? date, TimeOfDay? time) => {
+                      controller.dateActivitieSelected = date,
+                      controller.timeActivitieSelected = time,
+                      if (date != null && time != null)
+                        controller.fechaActivitie.value =
+                            "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}"
+                      else
+                        controller.fechaActivitie.value = ""
+                    },
+                    time: controller.timeActivitieSelected,
+                  ),
+                  child: Ink(
+                    // decoration: BoxDecoration(
+                    //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                    //   borderRadius: BorderRadius.circular(5),
+                    //   // elevacion
+                    // ),
+                    child: Container(
+                      width: Get.width,
+                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(5),
+
+                        // elevacion
+                      ),
+                      child: Text(
+                        controller.fechaActivitie.value.isEmpty
+                            ? "Seleccionar fecha de entrega"
+                            : controller.fechaActivitie.value,
+                        style: TextStyle(
+                          color: ColorsApp.black,
+                          fontWeight: FontWeight.normal,
+                          fontSize: Get.height < 750 ? 11 : 12,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
             )
-          : const SizedBox.shrink())
+          : const SizedBox.shrink()),
+      //  quiero hacer un validador que no tenga un widget de flutter como el textformfield
+      //  y que se pueda validar con el formkey
+
+      Obx(() => controller.setDeadline.value && controller.fechaActivitie.value.isEmpty
+          ? Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "por favor, selecciona una fecha de entrega ",
+                style: TextStyle(
+                  color: ColorsApp.red,
+                  fontWeight: FontWeight.normal,
+                  fontSize: Get.height < 750 ? 11 : 12,
+                ),
+              ),
+            )
+          : const SizedBox.shrink()),
     ];
   }
 
@@ -322,7 +361,15 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
         MyDropDownFilledWidget(
             selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
       if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
-      InputWidget(hintText: "Escribe el nombre de una actividad", controller: controller.nameActivitie, next: false),
+      InputWidget(
+        hintText: "Escribe el nombre de una actividad",
+        controller: controller.nameActivitie,
+        next: false,
+        validator: (value) {
+          if (value!.isEmpty) return "Este campo es obligatorio";
+          return null;
+        },
+      ),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       MyDropDownFilledWidget(
           selected: controller.parameterCalificationSelected,

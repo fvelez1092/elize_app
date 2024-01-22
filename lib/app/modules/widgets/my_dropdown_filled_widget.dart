@@ -29,7 +29,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
       () => Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         margin: haveMargin ? const EdgeInsets.symmetric(vertical: 5) : const EdgeInsets.all(0),
-        height: height,
+        // height: 95,
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
@@ -37,33 +37,45 @@ class MyDropDownFilledWidget extends StatelessWidget {
         ),
         child: list.isNotEmpty
             ? DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  isExpanded: true,
-                  value: selected.value,
-                  onChanged: (value) {
-                    selected.value = value as String;
-                    if (onChanged != null) {
-                      onChanged!(value);
-                    }
-                  },
-                  items: list.map((e) {
-                    return DropdownMenuItem(
-                      value: list.indexOf(e).toString(),
-                      child: Text(
-                        type == Bank
-                            ? e.nombre
-                            : type == PaymentType
-                                ? e.tipo
-                                : e["name"],
-                        style: TextStyle(
-                          color: Get.theme.colorScheme.onSurface,
-                          fontWeight: FontWeight.normal,
-                          fontSize: Get.height < 750 ? 11 : 12,
+                child: InputDecorator(
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  child: DropdownButtonFormField(
+                    validator: (value) {
+                      if (value == null || value == "0") {
+                        return "Campo requerido";
+                      }
+                      return null;
+                    },
+                    isExpanded: true,
+                    value: selected.value,
+                    onChanged: (value) {
+                      selected.value = value as String;
+                      if (onChanged != null) {
+                        onChanged!(value);
+                      }
+                    },
+                    items: list.map((e) {
+                      return DropdownMenuItem(
+                        value: list.indexOf(e).toString(),
+                        child: Text(
+                          type == Bank
+                              ? e.nombre
+                              : type == PaymentType
+                                  ? e.tipo
+                                  : e["name"],
+                          style: TextStyle(
+                            color: Get.theme.colorScheme.onSurface,
+                            fontWeight: FontWeight.normal,
+                            fontSize: Get.height < 750 ? 11 : 12,
+                          ),
+                          maxLines: 1,
                         ),
-                        maxLines: 1,
-                      ),
-                    );
-                  }).toList(),
+                      );
+                    }).toList(),
+                  ),
                 ),
               )
             : const Center(
