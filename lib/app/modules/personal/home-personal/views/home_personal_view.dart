@@ -135,6 +135,9 @@ class HomePersonalView extends GetView<HomePersonalController> {
                 ),
         ),
       ),
+      SizedBox(
+        height: Get.height < 750 ? 7 : 10,
+      ),
     ];
   }
 }
