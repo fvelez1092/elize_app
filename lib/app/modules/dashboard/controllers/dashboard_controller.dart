@@ -5,6 +5,7 @@ import 'package:elize/app/data/models/representative/comunication_response_model
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
@@ -133,7 +134,7 @@ class DashboardController extends GetxController {
   void onItemTappedDrawer(Module m) {
     // print(m.id);
     if (GlobalMemory.to.isPersonal) {
-      if (m.id == 13) {
+      if (m.id == idClassroom) {
         Get.find<PersonalClassRoomController>().getData();
       }
     }

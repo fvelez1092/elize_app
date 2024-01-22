@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -144,7 +144,11 @@ class MyInfoPersonalWidget extends StatelessWidget {
       children: [
         Expanded(
           child: GestureDetector(
-            onTap: () => Get.toNamed(Routes.collecting),
+            onTap: () => dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere(
+              (element) =>
+                  // url de tareas
+                  element.id == idComunications,
+            )),
             child: Container(
               color: Colors.transparent,
               child: subItem(
@@ -171,9 +175,11 @@ class MyInfoPersonalWidget extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               // ir a tareas
-              dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-                  // url de tareas
-                  element.url == "mis_tareas"));
+              dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere(
+                (element) =>
+                    // url de tareas
+                    element.id == idClassroom,
+              ));
             },
             child: Container(
               color: Colors.transparent,
