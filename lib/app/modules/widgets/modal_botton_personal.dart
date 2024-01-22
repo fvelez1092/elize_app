@@ -178,7 +178,7 @@ modalBottomActions(
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SizedBox(
-          height: Get.height * 0.4,
+          height: Get.height * 0.35,
           // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
           //     ? MediaQuery.of(context).size.height * 0.65
           //     : (length * 75) + 150,
@@ -239,23 +239,26 @@ modalBottomActions(
               ),
               Expanded(
                 child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
+                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         InkWell(
                           onTap: () {
                             Get.back();
                             modalShowActivity(context, activity);
                           },
-                          child: const Row(
-                            children: [
-                              Icon(Icons.remove_red_eye_outlined),
-                              SizedBox(
-                                width: 15,
-                              ),
-                              Text("Ver actividad"),
-                            ],
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8.0),
+                            child: Row(
+                              children: [
+                                Icon(Icons.remove_red_eye_outlined),
+                                SizedBox(
+                                  width: 15,
+                                ),
+                                Text("Ver actividad"),
+                              ],
+                            ),
                           ),
                         ),
                         InkWell(
@@ -270,14 +273,17 @@ modalBottomActions(
                               },
                             )
                           },
-                          child: const Row(
-                            children: [
-                              Icon(Icons.event_available),
-                              SizedBox(
-                                width: 15,
-                              ),
-                              Text("Calificar actividad"),
-                            ],
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8.0),
+                            child: Row(
+                              children: [
+                                Icon(Icons.event_available),
+                                SizedBox(
+                                  width: 15,
+                                ),
+                                Text("Calificar actividad"),
+                              ],
+                            ),
                           ),
                         ),
                         InkWell(
@@ -285,27 +291,33 @@ modalBottomActions(
                             Get.back();
                             Get.toNamed(Routes.createActivitie, arguments: activity);
                           },
-                          child: const Row(
-                            children: [
-                              Icon(Icons.edit_outlined),
-                              SizedBox(
-                                width: 15,
-                              ),
-                              Text("Editar actividad"),
-                            ],
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8.0),
+                            child: Row(
+                              children: [
+                                Icon(Icons.edit_outlined),
+                                SizedBox(
+                                  width: 15,
+                                ),
+                                Text("Editar actividad"),
+                              ],
+                            ),
                           ),
                         ),
                         InkWell(
                           onTap: () =>
                               {Get.back(), Get.find<PersonalActivityController>().deleteActivity(activity.id!)},
-                          child: const Row(
-                            children: [
-                              Icon(Icons.delete_outline),
-                              SizedBox(
-                                width: 15,
-                              ),
-                              Text("Eliminar actividad"),
-                            ],
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8.0),
+                            child: Row(
+                              children: [
+                                Icon(Icons.delete_outline),
+                                SizedBox(
+                                  width: 15,
+                                ),
+                                Text("Eliminar actividad"),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -339,6 +351,7 @@ modalShowActivity(context, Activity activity) {
           child: Column(children: [
             ...topModal(
               title: "Detalle de la actividad",
+              centerTitleHeight: true,
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -660,7 +673,7 @@ modalQualificationAllStudents(
             controller: notesController,
             next: false,
             inputsFormaters: [
-              // ignore: prefer_interpolation_to_compose_strings
+              // ignore: pre1r_interpolation_to_compose_strings
               FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,' + decimal.toString() + '}')),
             ],
             onChangeF:
