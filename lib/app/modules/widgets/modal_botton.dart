@@ -5,6 +5,8 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
+
+import 'alerts_personal.dart';
 // import 'package:get/get.dart';
 
 modalBottomRepresentatives(context, {List<Representado>? representatives, List<Period>? periodos}) {

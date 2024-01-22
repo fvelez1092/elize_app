@@ -1,18 +1,14 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
-import 'package:elize/app/data/models/personal/qualification_response_model.dart';
-import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
 import 'package:elize/app/modules/personal/personal-subject-dashboard/controllers/personal_subject_dashboard_controller.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
-import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
-import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
@@ -542,101 +538,6 @@ modalBottomSubjects(
       });
 }
 
-modalFilesOrComent(
-  context,
-  Estudiante student,
-) {
-  TextEditingController observationController = TextEditingController(
-    text: student.observacion ?? "",
-  );
-  // var length = 10;
-  Get.dialog(AlertDialog(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(20),
-        ),
-      ),
-      title: SizedBox(
-        // color: Colors.blue.shade100,
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: topModal(
-            title: "Archivos y comentarios",
-            subtitle: "De: ${student.estudiante} asdasdasdasdas aadsasda",
-            paddingZero: true,
-            divider: false,
-          ),
-        ),
-      ),
-      contentPadding: const EdgeInsets.all(0),
-      content: SizedBox(
-        // color: ColorsApp.red,
-        height: Get.height * 0.35,
-        // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
-        //     ? MediaQuery.of(context).size.height * 0.65
-        //     : (length * 75) + 150,
-        // padding: const EdgeInsets.only(
-        //   top: 20,
-        // ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: Get.height < 750 ? 7 : 10),
-            const Divider(
-              color: ColorsApp.lineDrawer,
-              thickness: 2,
-              height: 2,
-            ),
-            Expanded(
-              child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        if (student.comentario != null) SizedBox(height: Get.height < 750 ? 5 : 7),
-                        if (student.comentario != null)
-                          const Text("Comentario:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                        if (student.comentario != null) SizedBox(height: Get.height < 750 ? 2 : 4),
-                        if (student.comentario != null)
-                          Text(student.comentario ?? "", style: const TextStyle(fontSize: 13)),
-                        if (student.archivos!.isNotEmpty) SizedBox(height: Get.height < 750 ? 5 : 7),
-                        if (student.archivos!.isNotEmpty)
-                          const Text("Archivos:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                        SizedBox(height: Get.height < 750 ? 2 : 4),
-                        ...student.archivos!.map((e) {
-                          return FileHtmlWidget(
-                              urlFile: e.path,
-                              name: e.nombre,
-                              margin: const EdgeInsets.symmetric(
-                                vertical: 5.0,
-                              ));
-                        }).toList(),
-                      ],
-                    ),
-                  )),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              child: InputWidget(
-                hintText: "escriba una observacion para el esrtudiante",
-                maxLines: 2,
-                controller: observationController,
-                onChangeF: (value) {
-                  student.observacion = value;
-                },
-                onSubmitted: (value) {},
-                next: false,
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
-        ),
-      )));
-}
-
 modalQualificationAllStudents(
   context, {
   required Function(String, String) onTapSave,
@@ -822,63 +723,4 @@ List<Widget> topModal(
         height: 2,
       ),
   ];
-}
-
-void showModalRoles({required List<Rol> roles, required indexPeriod}) {
-  Get.dialog(
-    AlertDialog(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(20),
-        ),
-      ),
-      title: const Text(
-        "Roles",
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w900,
-          color: Color(0xff494949),
-        ),
-      ),
-      content: SizedBox(
-        height: 160,
-        width: Get.width * 0.6,
-        child: ListView.builder(
-          itemCount: roles.length,
-          itemBuilder: (context, index) {
-            return GestureDetector(
-              onTap: () {
-                // controller.onTapCard(index);
-                dashboardController.onTapCardChangeRepresentativeRole(
-                  index: index,
-                  indexPeriod: indexPeriod,
-                );
-              },
-              child: CardRepresentateWidget(
-                names: GlobalMemory.to.periods[indexPeriod].roles[index].rol,
-                isSelected:
-                    GlobalMemory.to.periodSelected.idperiodo == GlobalMemory.to.periods[indexPeriod].idperiodo &&
-                        GlobalMemory.to.periods[indexPeriod].roles[index].idrol == GlobalMemory.to.rol.idrol,
-              ),
-            );
-          },
-        ),
-      ),
-      // actions: [
-      //   TextButton(
-      //     onPressed: () {
-      //       Get.back();
-      //     },
-      //     child: const Text(
-      //       "Cerrar",
-      //       style: TextStyle(
-      //         fontSize: 14,
-      //         fontWeight: FontWeight.w700,
-      //         color: Color(0xff494949),
-      //       ),
-      //     ),
-      //   ),
-      // ],
-    ),
-  );
 }
