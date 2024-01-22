@@ -259,7 +259,7 @@ class Activity {
 }
 
 class EstudianteTarget {
-  String? id;
+  int? id;
   String? foto;
   String? estudiante;
   String? cursoParalelo;
@@ -274,7 +274,13 @@ class EstudianteTarget {
   });
 
   factory EstudianteTarget.fromJson(Map<String, dynamic> json) => EstudianteTarget(
-        id: json["id"],
+        id: json["id"] != null
+            ?
+            // si es String lo convierte a int
+            json["id"] is String
+                ? int.parse(json["id"])
+                : json["id"]
+            : null,
         foto: json["foto"],
         estudiante: json["estudiante"],
         cursoParalelo: json["curso_paralelo"],

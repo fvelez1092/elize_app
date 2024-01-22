@@ -44,7 +44,6 @@ class HomePersonalData {
   Comunicaciones comunicaciones;
   Aula aula;
 
-
   HomePersonalData({
     required this.comunicaciones,
     required this.aula,
@@ -82,7 +81,7 @@ class Aula {
         estudiantesSinEntregar: json["estudiantesSinEntregar"],
         estudiantesConCorreccion: json["estudiantesConCorreccion"],
         // actividades: []
-      
+
         actividades: List<Activitie>.from(json["actividades"].map((x) => Activitie.fromJson(x))),
       );
 
@@ -107,9 +106,12 @@ class Comunicaciones {
   });
 
   factory Comunicaciones.fromJson(Map<String, dynamic> json) => Comunicaciones(
-      enviadas: json["enviadas"],
-      leidas: json["leidas"],
-      porcentaje: json["porcentaje"] == 0 ? 0.0 : json["porcentaje"]);
+        enviadas: json["enviadas"],
+        leidas: json["leidas"],
+        porcentaje:
+            // si es un int lo convierte a double
+            json["porcentaje"] is int ? json["porcentaje"].toDouble() : json["porcentaje"],
+      );
 
   // Map<String, dynamic> toJson() => {
   //       "enviadas": enviadas,
