@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_activity_controller.dart';
 
-class PersonalActivitieView extends GetView<PersonalActivitieController> {
+class PersonalActivitieView extends GetView<PersonalActivityController> {
   const PersonalActivitieView({super.key});
 
   @override

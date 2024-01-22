@@ -29,7 +29,7 @@ class PersonalQualificationController extends GetxController {
     idactividad = Get.arguments["idactividad"];
     idclase = Get.arguments["idclase"];
     idparcial = Get.arguments["idparcial"];
-    isCuantitative = Get.find<PersonalActivitieController>()
+    isCuantitative = Get.find<PersonalActivityController>()
             .listActivities
             .firstWhere((element) => element.id == idactividad)
             .modoCalificacion ==

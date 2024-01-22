@@ -297,7 +297,7 @@ modalBottomActions(
                         ),
                         InkWell(
                           onTap: () =>
-                              {Get.back(), Get.find<PersonalActivitieController>().deleteActivity(activity.id!)},
+                              {Get.back(), Get.find<PersonalActivityController>().deleteActivity(activity.id!)},
                           child: const Row(
                             children: [
                               Icon(Icons.delete_outline),
@@ -444,7 +444,7 @@ modalShowActivity(context, Activity activity) {
                             SizedBox(width: Get.height < 750 ? 5 : 8),
                             Expanded(
                               child: Text(
-                                "parametroCalificacion",
+                                activity.parametroCalificacion ?? "sin parametro",
                                 style: TextStyle(
                                     fontSize: Get.height < 750 ? 12 : 14,
                                     fontWeight: FontWeight.w700,

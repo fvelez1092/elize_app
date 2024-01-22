@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
-class PersonalActivitieController extends GetxController {
+class PersonalActivityController extends GetxController {
   var classroomController = Get.find<PersonalClassRoomController>();
   late final Clase subject;
   late final Parcial partialSelected;
@@ -28,7 +28,7 @@ class PersonalActivitieController extends GetxController {
 
   Timer? _debounce;
 
-  PersonalActivitieController({required this.ap});
+  PersonalActivityController({required this.ap});
 
   @override
   void onInit() async {

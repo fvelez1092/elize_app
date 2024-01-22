@@ -6,10 +6,8 @@ import '../controllers/personal_activity_controller.dart';
 class PersonalActivitieBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<PersonalActivitieController>(
-      () => PersonalActivitieController(
-        ap: Get.put(ActivityProvider() )
-      ),
+    Get.lazyPut<PersonalActivityController>(
+      () => PersonalActivityController(ap: Get.put(ActivityProvider())),
     );
   }
 }
