@@ -10,9 +10,9 @@ class CardGenericWidget extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Ink(
       padding: padding ?? const EdgeInsets.all(15),
-      margin: margin,
+      // margin: margin,
       width: isExpanded
           ? double.infinity
           : Get.height < 750

@@ -109,24 +109,26 @@ class HomePersonalView extends GetView<HomePersonalController> {
                   scrollDirection: Axis.horizontal,
                   itemCount: controller.isLoading.value ? 5 : controller.data!.aula.actividades.length,
                   itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () {
-                        if (controller.isLoading.value) return;
-                        // Get.find<ComunicationsController>().onTapComunication(
-                        //   controller.dontReadComunications[index],
-                        // );
-                      },
-                      child: GestureDetector(
-                        onTap: () {
-                          if (controller.isLoading.value) return;
-                          // modalBottomActions(context, activity)
-                          print("object");
-                        },
-                        child: CardGenericWidget(
-                          margin: const EdgeInsets.only(right: 15),
-                          child: ActivityPendingWidget(
-                            activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
-                            loading: controller.isLoading.value,
+                    return Container(
+                      margin: const EdgeInsets.only(right: 10),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(15),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              if (controller.isLoading.value) return;
+                              // Get.find<ComunicationsController>().onTapComunication(
+                              //   controller.dontReadComunications[index],
+                              // );
+                            },
+                            child: CardGenericWidget(
+                              margin: const EdgeInsets.only(right: 15),
+                              child: ActivityPendingWidget(
+                                activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
+                                loading: controller.isLoading.value,
+                              ),
+                            ),
                           ),
                         ),
                       ),

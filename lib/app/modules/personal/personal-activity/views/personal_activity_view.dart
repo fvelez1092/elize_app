@@ -67,14 +67,24 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                     ? 5
                                     : controller.listActivitiesView.length,
                                 physics: const AlwaysScrollableScrollPhysics(),
-                                itemBuilder: (BuildContext context, int index) => GestureDetector(
-                                  onTap: () {
-                                    if (controller.isLoading.value) return;
-                                    modalBottomActions(context, controller.listActivitiesView[index]);
-                                  },
-                                  child: ActivityCardWidget(
-                                    activity: controller.isLoading.value ? null : controller.listActivitiesView[index],
-                                    isLoading: controller.isLoading,
+                                itemBuilder: (BuildContext context, int index) => Container(
+                                  margin: const EdgeInsets.only(bottom: 10),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(15),
+                                    child: Material(
+                                      color: Colors.transparent,
+                                      child: InkWell(
+                                        onTap: () {
+                                          if (controller.isLoading.value) return;
+                                          modalBottomActions(context, controller.listActivitiesView[index]);
+                                        },
+                                        child: ActivityCardWidget(
+                                          activity:
+                                              controller.isLoading.value ? null : controller.listActivitiesView[index],
+                                          isLoading: controller.isLoading,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
