@@ -10,6 +10,7 @@ class RowCheckWidget extends StatelessWidget {
     this.tooltipText,
     this.height = 40,
     this.withoutHeight = false,
+    this.enabled = true,
   });
 
   final Widget child;
@@ -17,6 +18,7 @@ class RowCheckWidget extends StatelessWidget {
   final String? tooltipText;
   final double height;
   final bool withoutHeight;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +26,9 @@ class RowCheckWidget extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          value.value = !value.value;
+          if (enabled) {
+            value.value = !value.value;
+          }
         },
         child: Ink(
           color: Colors.transparent,
