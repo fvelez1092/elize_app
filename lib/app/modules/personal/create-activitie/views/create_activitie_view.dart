@@ -262,6 +262,11 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
       // SizedBox(height: Get.height < 750 ? 6 : 8),
       RowCheckWidget(
         value: controller.sendComunication,
+        enabled: controller.edit != null
+            ? controller.sendComunication.value
+                ? false
+                : true
+            : true,
         tooltipText:
             "Si activas esta casilla, se comunicará en la agenda virtual indicando que tiene una actividad por hacer, al momento de registrar o programada la actividad. ¡Recuerda que esto solo funciona mientras la actividad se muestre en la agenda virtual!",
         child: textRowCheck("Enviar comunicación"),
