@@ -65,7 +65,7 @@ class Activity {
   bool? comunicar;
   DateTime? fechaComunicacion;
   bool? comunicado;
-  bool? entregar;
+  bool entregar;
   DateTime? fechaEntrega;
   bool? entregado;
   String? nombre;
@@ -92,6 +92,7 @@ class Activity {
   String? totalCorrecciones;
   DateTime? fechaActual;
   bool isActive;
+  bool establecerFechaEntrega;
 
   Activity({
     this.id,
@@ -119,7 +120,7 @@ class Activity {
     this.comunicar,
     this.fechaComunicacion,
     this.comunicado,
-    this.entregar,
+    this.entregar = false,
     this.fechaEntrega,
     this.entregado,
     this.nombre,
@@ -146,6 +147,7 @@ class Activity {
     this.totalCorrecciones,
     this.fechaActual,
     this.isActive = false,
+    this.establecerFechaEntrega = false,
   });
 
   factory Activity.fromJson(Map<String, dynamic> json) => Activity(
@@ -176,7 +178,7 @@ class Activity {
       comunicar: json["comunicar"],
       fechaComunicacion: json["fecha_comunicacion"] == null ? null : DateTime.parse(json["fecha_comunicacion"]),
       comunicado: json["comunicado"],
-      entregar: json["entregar"],
+      entregar: json["entregar"] ?? false,
       fechaEntrega: json["fecha_entrega"] == null ? null : DateTime.parse(json["fecha_entrega"]),
       entregado: json["entregado"],
       nombre: json["nombre"] ?? "sin nombre",
@@ -204,7 +206,8 @@ class Activity {
       totalCorrecciones: json["total_correcciones"],
       fechaActual: json["fecha_actual"] == null ? null : DateTime.parse(json["fecha_actual"]),
       // ESTA ACTIVA SI LA FECHA DE ENTREGA ESTA DESPUES A LA FECHA ACTUAL
-      isActive: json["activa"]);
+      isActive: json["activa"] ?? false,
+      establecerFechaEntrega: json["establecer_fecha_entrega"] ?? false);
 
   // Map<String, dynamic> toJson() => {
   //     "id": id,

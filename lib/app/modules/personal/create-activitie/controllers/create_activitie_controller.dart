@@ -132,7 +132,7 @@ class CreateActivitieController extends GetxController {
           : TimeOfDay.fromDateTime(dateProgramatedSelected!);
       showVirtualCalendar.value = edit!.mostrarAgenda ?? false;
       sendComunication.value = edit!.comunicar ?? false;
-      setDeadline.value = edit!.entregar ?? false;
+      setDeadline.value = edit!.entregar ;
       studentSelected.value = edit!.estudiantes == null
           ? "0"
           : edit!.estudiantes!.isEmpty
