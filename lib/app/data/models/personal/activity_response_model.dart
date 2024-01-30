@@ -206,8 +206,7 @@ class Activity {
       totalCorrecciones: json["total_correcciones"],
       fechaActual: json["fecha_actual"] == null ? null : DateTime.parse(json["fecha_actual"]),
       // ESTA ACTIVA SI LA FECHA DE ENTREGA ESTA DESPUES A LA FECHA ACTUAL
-      isActive: json["activa"] ?? false,
-      establecerFechaEntrega: json["establecer_fecha_entrega"] ?? false);
+      isActive: json["activa"] ?? false);
 
   // Map<String, dynamic> toJson() => {
   //     "id": id,
