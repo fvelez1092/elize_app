@@ -81,7 +81,7 @@ class Estudiante {
   List<MyFiles>? archivos;
   String? calificacion;
   String? observacion;
-  bool selected;
+  MyFiles? image;
 
   Estudiante({
     this.idmatricula,
@@ -92,12 +92,13 @@ class Estudiante {
     this.archivos,
     this.calificacion,
     this.observacion,
-    this.selected = false,
+    this.image,
   });
 
   factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
         idmatricula: jsonn["idmatricula"],
         estudiante: jsonn["estudiante"],
+        image: jsonn["foto"] == null ? null : MyFiles.fromJson(jsonn["foto"]),
         comentarioIcono: jsonn["comentarioIcono"],
         comentario: jsonn["comentario"],
         archivoIcono: jsonn["archivoIcono"],
@@ -131,14 +132,14 @@ class Estudiante {
 }
 
 class Totales {
-  int? promedio;
-  int? entregado;
-  int? calificado;
+  num promedio;
+  int entregado;
+  int calificado;
 
   Totales({
-    this.promedio,
-    this.entregado,
-    this.calificado,
+    this.promedio = 0.0,
+    this.entregado = 0,
+    this.calificado = 0,
   });
 
   factory Totales.fromJson(Map<String, dynamic> json) => Totales(
