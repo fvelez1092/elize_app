@@ -4,7 +4,7 @@
 
 // import 'dart:convert';
 
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/personal/activity_response_model.dart';
 
 // HomePersonalResponseModel homePersonalResponseModelFromJson(String str) =>
 //     HomePersonalResponseModel.fromJson(json.decode(str));
@@ -15,7 +15,7 @@ class HomePersonalResponseModel {
   bool ok;
   dynamic observacion;
   bool? exit;
-  List<HomePersonalData> datos;
+  HomePersonalData? datos;
 
   HomePersonalResponseModel({
     required this.ok,
@@ -28,9 +28,7 @@ class HomePersonalResponseModel {
         ok: json["ok"],
         observacion: json["observacion"],
         exit: json["exit"],
-        datos: json["datos"] != null
-            ? List<HomePersonalData>.from(json["datos"].map((x) => HomePersonalData.fromJson(x)))
-            : [],
+        datos: json["datos"] == null ? null : HomePersonalData.fromJson(json["datos"]),
       );
 
   // Map<String, dynamic> toJson() => {
@@ -65,7 +63,7 @@ class Aula {
   int estudiantesSinCalificar;
   int estudiantesSinEntregar;
   int estudiantesConCorreccion;
-  List<Activitie> actividades;
+  List<Activity> actividades;
 
   Aula({
     required this.actividadesActivas,
@@ -82,7 +80,7 @@ class Aula {
         estudiantesConCorreccion: json["estudiantesConCorreccion"],
         // actividades: []
 
-        actividades: List<Activitie>.from(json["actividades"].map((x) => Activitie.fromJson(x))),
+        actividades: List<Activity>.from(json["actividades"].map((x) => Activity.fromJson(x))),
       );
 
   // Map<String, dynamic> toJson() => {
