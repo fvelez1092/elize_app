@@ -74,11 +74,10 @@ class HomePersonalController extends GetxController {
     }
     try {
       isLoading.value = true;
-
       var response =
           await hpp.getData(token: dashboardController.modules.token, idParcial: partialSelected!.idParcial!);
       if (response.ok) {
-        data = response.datos[0];
+        data = response.datos;
       } else {
         // showSnackBar(response.observacion, type: TypeSnackBar.warning);
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
