@@ -140,21 +140,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
             children: [
               Obx(() => Checkbox(
                   value: controller.allStudents.value, onChanged: (value) => controller.onSelectAllStudents(value!))),
-              // const SizedBox(width: 10),
-              // Container(
-              //   decoration: BoxDecoration(
-              //     borderRadius: BorderRadius.circular(100),
-              //     // color: Get.theme.colorScheme.onSurface,
-              //   ),
-              //   width: Get.height < 750 ? 40 : 45,
-              //   height: Get.height < 750 ? 40 : 45,
-              //   child:
-              //       // image from assets
-              //       Image.asset(
-              //     "assets/images/boy_1.png",
-              //     fit: BoxFit.cover,
-              //   ),
-              // ),
+
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -187,32 +173,33 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
               // Obx(
               //   () => controller.studentsSelected.any((element) => element.value == true)
               //       ?
-              GestureDetector(
-                onTap: () {
-                  modalQualificationAllStudents(
-                    context,
-                    onTapSave: (note, observation) {
-                      controller.noteAllstudents = note;
-                      controller.observationAllstudents = observation;
-                    },
-                    decimal: controller.data?.decimals ?? 2,
-                    note: controller.noteAllstudents,
-                    observation: controller.observationAllstudents,
-                    maxNote: (double.parse(controller.data?.notaMaxima ?? "5")),
-                  );
-                },
-                child: Container(
-                    decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.onPrimaryContainer,
-                      borderRadius: BorderRadius.circular(100),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Icon(
-                        Icons.arrow_drop_down,
-                        color: Get.theme.colorScheme.onPrimary,
-                      ),
-                    )),
+              Obx(
+                () => controller.allStudents.value
+                    ? GestureDetector(
+                        onTap: () {
+                          modalQualificationAllStudents(context,
+                              onTapSave: controller.putNoteAllStudents,
+                              decimal: controller.data?.decimals ?? 2,
+                              note: controller.noteAllstudents,
+                              observation: controller.observationAllstudents,
+                              maxNote: (double.parse(controller.data?.notaMaxima ?? "10")),
+                              minNote: (double.parse(controller.data?.notaMinima ?? "0")),
+                              isCuantitative: controller.isCuantitative);
+                        },
+                        child: Container(
+                            decoration: BoxDecoration(
+                              color: Get.theme.colorScheme.onPrimaryContainer,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Icon(
+                                Icons.fact_check_outlined,
+                                color: Get.theme.colorScheme.surface,
+                              ),
+                            )),
+                      )
+                    : const SizedBox.shrink(),
               )
               // : const SizedBox.shrink(),
               // )
