@@ -201,7 +201,9 @@ void showSelectDateTime({
                       // format = 14 oct 2023
                       dateTime["date"] == null
                           ? "Fecha"
-                          : DateFormat('dd MMM yyyy').format((dateTime["date"] as DateTime)),
+                          : DateFormat('dd MMM yyyy', "es_ES").format(
+                              (dateTime["date"] as DateTime),
+                            ),
                       style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 12),
                     ),
                   ),
