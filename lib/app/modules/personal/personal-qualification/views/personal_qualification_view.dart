@@ -7,7 +7,6 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -32,16 +31,24 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
               children: [
                 MyAppBarWidget(
                   text: "Calificar actividad",
-                  onPressedBack: () {
+                  onPressedBack: () async {
                     // if (controller.isLoading.value) return;
-                    Get.back();
+                    var studentsChangedNote = controller.studentsChangedNote();
+                    if (studentsChangedNote.isNotEmpty) {
+                      var response = await confirmAlert(
+                          text: "tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?");
+                      if (response ?? false) {
+                        Get.back();
+                      }
+                    } else {
+                      Get.back();
+                    }
                   },
                   actions: [
                     IconButton(
                       onPressed: () async {
                         if (controller.isLoading.value) return;
-                        var response = await confirmAlert(
-                            text:"¿Está seguro de actualizar calificaciones?");
+                        var response = await confirmAlert(text: "¿Está seguro de actualizar calificaciones?");
                         if (response == true) {
                           // controller.createActivitie();
                           controller.saveQualifications();
@@ -53,9 +60,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                   showChangeRepresentative: false,
                 ),
                 HeaderDataWidget(
-                  average: controller.data?.totales?.promedio ?? 0,
-                  delivered: controller.data?.totales?.entregado ?? 0,
-                  qualified: controller.data?.totales?.calificado ?? 0,
+                  totales: controller.totales,
                   isLoading: controller.isLoading,
                 ),
                 SizedBox(
@@ -105,16 +110,18 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                       ? topAllStudents(context)
                       : StudentRowQualificationWidget(
                           isloading: controller.isLoading,
+                          value: controller.isLoading.value ? null : controller.studentsSelected[index - 1],
                           student: controller.isLoading.value ? null : controller.data?.estudiantes?[index - 1],
                           texteditindController: controller.isLoading.value || !controller.isCuantitative
                               ? null
                               : controller.listQualification[index - 1],
-                          delivered: controller.deliveredQualification.isEmpty
+                          delivered: controller.isLoading.value || controller.isCuantitative
                               ? null
                               : controller.deliveredQualification[index - 1],
-                          maxNote: (double.parse(controller.data?.notaMaxima ?? "0.0")),
+                          maxNote: (double.parse(controller.data?.notaMaxima ?? "10.0")),
+                          minNote: (double.parse(controller.data?.notaMinima ?? "0.0")),
                           decimals: controller.data?.decimals ?? 2,
-                        );
+                          showChecbox: controller.allStudents);
                 },
               ),
       ),
@@ -125,55 +132,37 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
     return Container(
       // color: Colors.blue.shade100,
       // height: height,
-      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+      margin: const EdgeInsets.only(top: 10, bottom: 10, right: 15),
       child: Column(
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Obx(() => GestureDetector(
-                    onTap: () {
-                      controller.allStudents.value = !controller.allStudents.value;
-                    },
-                    child: Container(
-                      height: 18,
-                      width: 18,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(
-                          color:
-                              controller.allStudents.value ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                          width: 1,
-                        ),
-                        color: controller.allStudents.value
-                            ? Get.theme.colorScheme.onPrimaryContainer
-                            : Colors.transparent,
-                      ),
-                    ),
-                  )),
-              const SizedBox(width: 10),
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  // color: Get.theme.colorScheme.onSurface,
-                ),
-                width: Get.height < 750 ? 40 : 45,
-                height: Get.height < 750 ? 40 : 45,
-                child:
-                    // image from assets
-                    Image.asset(
-                  "assets/images/boy_1.png",
-                  fit: BoxFit.cover,
-                ),
-              ),
+              Obx(() => Checkbox(
+                  value: controller.allStudents.value, onChanged: (value) => controller.onSelectAllStudents(value!))),
+              // const SizedBox(width: 10),
+              // Container(
+              //   decoration: BoxDecoration(
+              //     borderRadius: BorderRadius.circular(100),
+              //     // color: Get.theme.colorScheme.onSurface,
+              //   ),
+              //   width: Get.height < 750 ? 40 : 45,
+              //   height: Get.height < 750 ? 40 : 45,
+              //   child:
+              //       // image from assets
+              //       Image.asset(
+              //     "assets/images/boy_1.png",
+              //     fit: BoxFit.cover,
+              //   ),
+              // ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SingleChildScrollView(
+                    const SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child: TextSkeletonAnimatedWidet(isLoading: false.obs, value: "Todos los estudiantes")),
+                        child: TextSkeletonAnimatedWidet(isLoading: false, value: "Todos los estudiantes")),
                     const SizedBox(height: 3),
                     Row(
                       children: [
@@ -195,6 +184,9 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                 ),
               ),
               const SizedBox(width: 10),
+              // Obx(
+              //   () => controller.studentsSelected.any((element) => element.value == true)
+              //       ?
               GestureDetector(
                 onTap: () {
                   modalQualificationAllStudents(
@@ -222,6 +214,8 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                       ),
                     )),
               )
+              // : const SizedBox.shrink(),
+              // )
             ],
           ),
           SizedBox(
