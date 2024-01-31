@@ -266,6 +266,8 @@ modalBottomActions(
                                 "idactividad": activity.id,
                                 "idclase": activity.idclase,
                                 "idparcial": activity.idparcial,
+                                "idcursoparalelo": activity.idcursoparalelo,
+                                "isCuantitative": activity.modoCalificacion == "CUANTITATIVO"
                               },
                             )
                           },
@@ -367,7 +369,7 @@ modalShowActivity(context, Activity activity) {
                         Text(
                           activity.clase ?? "sin clase",
                           style: TextStyle(
-                              fontSize: Get.height < 750 ? 12 : 15,
+                              fontSize: Get.height < 750 ? 12 : 14,
                               fontWeight: FontWeight.w800,
                               color: Get.theme.colorScheme.primary),
                         ),
@@ -375,7 +377,7 @@ modalShowActivity(context, Activity activity) {
                         Text(
                           activity.docente ?? "sin docente",
                           style: TextStyle(
-                              fontSize: Get.height < 750 ? 12 : 14,
+                              fontSize: Get.height < 750 ? 10 : 12,
                               fontWeight: FontWeight.w600,
                               color: Get.theme.colorScheme.primaryContainer),
                         ),
@@ -383,7 +385,7 @@ modalShowActivity(context, Activity activity) {
                         Text(
                           activity.curso ?? "in curso paralelo",
                           style: TextStyle(
-                              fontSize: Get.height < 750 ? 12 : 14,
+                              fontSize: Get.height < 750 ? 10 : 12,
                               fontWeight: FontWeight.normal,
                               color: Get.theme.colorScheme.onSecondary),
                         ),
@@ -462,7 +464,7 @@ modalShowActivity(context, Activity activity) {
                               child: Text(
                                 activity.parametroCalificacion ?? "sin parametro",
                                 style: TextStyle(
-                                    fontSize: Get.height < 750 ? 12 : 14,
+                                    fontSize: Get.height < 750 ? 11 : 13,
                                     fontWeight: FontWeight.w700,
                                     color: Get.theme.colorScheme.primaryContainer),
                                 // maxLines: 1,
