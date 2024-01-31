@@ -1,6 +1,5 @@
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/data/providers/personal/qualification_provider.dart';
-import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -9,15 +8,18 @@ import 'package:get/get.dart';
 
 class PersonalQualificationController extends GetxController {
   final isLoading = true.obs;
+  final totales = Totales().obs;
   QualificationProvider qp;
   PersonalQualificationController({required this.qp});
   late int idactividad;
   late int idclase;
   late int idparcial;
+  late int idcursoparalelo;
   QualificationData? data;
   late bool isCuantitative;
   List<TextEditingController> listQualification = [];
   List<RxBool> deliveredQualification = [];
+  List<RxBool> studentsSelected = [];
 
   final allStudents = false.obs;
   String noteAllstudents = "";
@@ -29,29 +31,75 @@ class PersonalQualificationController extends GetxController {
     idactividad = Get.arguments["idactividad"];
     idclase = Get.arguments["idclase"];
     idparcial = Get.arguments["idparcial"];
-    isCuantitative = Get.find<PersonalActivityController>()
-            .listActivities
-            .firstWhere((element) => element.id == idactividad)
-            .modoCalificacion ==
-        "CUANTITATIVO";
+    idcursoparalelo = Get.arguments["idcursoparalelo"];
+    isCuantitative = Get.arguments["isCuantitative"];
     await getQualification();
   }
 
+  List<Map<String, dynamic>> studentsChangedNote() {
+    List<Map<String, dynamic>> students = [];
+    if (data == null) return [];
+    if (isCuantitative) {
+      for (var i = 0; i < data!.estudiantes!.length; i++) {
+        if ((data!.estudiantes![i].calificacion ?? "") != listQualification[i].text) {
+          var studentNotas = data!.estudiantes![i].toNotas();
+          studentNotas["nota"] = listQualification[i].text;
+          students.add(studentNotas);
+        }
+      }
+    } else {
+      for (var i = 0; i < data!.estudiantes!.length; i++) {
+        // if (data!.estudiantes![i].calificacion != null) {
+        // si la nota del estudiante es nota minima quiere decil que es false
+        // entonces si es diferente a la nota que tiene en deliveredQualification es porque cambio y debo agregarlo
+        if ((data!.estudiantes![i].calificacion ?? data!.notaMinima) == data!.notaMinima) {
+          if (deliveredQualification[i].value) {
+            var studentNotas = data!.estudiantes![i].toNotas();
+            studentNotas["nota"] = data!.notaMaxima;
+            students.add(studentNotas);
+          }
+        } else {
+          if (!deliveredQualification[i].value) {
+            var studentNotas = data!.estudiantes![i].toNotas();
+            studentNotas["nota"] = data!.notaMinima;
+            students.add(studentNotas);
+          }
+        }
+        // }
+      }
+    }
+    return students;
+  }
+
   Future<void> getQualification() async {
+    var studentAlter = studentsChangedNote();
+    if (studentAlter.isNotEmpty) {
+      var response = await confirmAlert(text: "Tiene estudiantes con notas modificadas, ¿Desea refrescar igualmente?");
+      if (!(response ?? false)) {
+        return;
+      }
+    }
+
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
       showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
+    allStudents.value = false;
     try {
       isLoading.value = true;
+      studentsSelected.clear();
+      listQualification.clear();
+      deliveredQualification.clear();
       var response = await qp.getData(
         token: dashboardController.modules.token,
         idactividad: idactividad,
+        idcursoparalelo: idcursoparalelo,
       );
       if (response.ok == true) {
         data = response.datos;
+        totales.value = data!.totales!;
         if (isCuantitative) {
           listQualification =
               data!.estudiantes!.map((e) => TextEditingController(text: e.calificacion?.toString())).toList();
@@ -64,6 +112,7 @@ class PersonalQualificationController extends GetxController {
             }
           }).toList();
         }
+        studentsSelected = data!.estudiantes!.map((e) => false.obs).toList();
       } else {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
@@ -83,31 +132,41 @@ class PersonalQualificationController extends GetxController {
         return;
       }
 
-      // recorrer dotos los estudiantes, y los que esten seleccionados hacer el mach con el de delybered
-      for (var element in data!.estudiantes!) {
-        if (element.selected) {
+      if (allStudents.value) {
+        if (noteAllstudents.isEmpty) {
+          showSnackBar("Debe ingresar una nota para todos los estudiantes", type: TypeSnackBar.warning);
+          return;
+        }
+        for (var element in data!.estudiantes!) {
           if (isCuantitative) {
-            element.calificacion = listQualification[data!.estudiantes!.indexOf(element)].text;
+            element.calificacion = noteAllstudents;
           } else {
             element.calificacion =
                 deliveredQualification[data!.estudiantes!.indexOf(element)].value ? data!.notaMaxima : data!.notaMinima;
           }
         }
       }
+
+      var studentAlter = studentsChangedNote();
+      if (studentAlter.isEmpty) {
+        showSnackBar("No hay notas modificadas", type: TypeSnackBar.warning);
+        return;
+      }
       isLoading.value = true;
       // filtrar los estudiantes que esten seleccionados
-      var notas = data!.estudiantes!.where((element) => element.selected).toList().map((e) => e.toNotas()).toList();
       var response = await qp.postData(
         token: dashboardController.modules.token,
         idactividad: idactividad,
         idclase: idclase,
         idparcial: idparcial,
-        notas: notas,
+        notas: studentAlter,
       );
       if (response.ok == true) {
         // limpiar lista de notas
+        data = null;
         listQualification.clear();
         deliveredQualification.clear();
+        studentsSelected.clear();
         showSnackBar(response.observacion, type: TypeSnackBar.success);
         await getQualification();
         // await getQualification();
@@ -118,6 +177,15 @@ class PersonalQualificationController extends GetxController {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  void onSelectAllStudents(bool value) {
+    allStudents.value = value;
+
+    // seleccionar todos los estudiantes
+    for (var element in studentsSelected) {
+      element.value = value;
     }
   }
 }
