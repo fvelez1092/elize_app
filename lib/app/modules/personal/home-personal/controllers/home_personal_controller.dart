@@ -62,7 +62,14 @@ class HomePersonalController extends GetxController {
         //   showSnackBar(response.observacion, type: TypeSnackBar.warning);
         // }
       }
-    } catch (e) {}
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      // isLoading.value = false;
+    }
   }
 
   Future getDataResume() async {
