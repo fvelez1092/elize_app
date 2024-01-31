@@ -14,7 +14,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextStyle style = TextStyle(
-        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
+        fontSize: Get.height < 750 ? 11 : 13, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
         fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
@@ -24,10 +24,10 @@ class ContainerDetailActivityWidget extends StatelessWidget {
     //         ? activity.detalleEntrega.fechaDeberExtendido!
     //         : activity.detalleEntrega.fechaEntrega,
     //     activity.detalleEntrega.fechaActual);
-    var tiempo = getTiempo( activity.fechaActualizacion != null
-            ? activity.fechaEntrega!
-            : activity.fechaEntrega!,
-        activity.fechaActual!);
+    var tiempo = activity.entregar
+        ? getTiempo(activity.fechaActualizacion != null ? activity.fechaEntrega! : activity.fechaEntrega!,
+            activity.fechaActual!)
+        : {"time": 0, "strTime": "", "type": MyTime.days};
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -45,22 +45,20 @@ class ContainerDetailActivityWidget extends StatelessWidget {
               Text(
                   "${mapDays[activity.fechaCreacion!.weekday]!} ${activity.fechaCreacion!.day} de ${mapMonths[activity.fechaCreacion!.month]} del ${activity.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(activity.fechaCreacion!)}",
                   style: style),
-            if (activity.fechaCreacion != null)
-              SizedBox(height: Get.height < 750 ? 7 : 10),
-            Text("Título:", style: style2),
+            if (activity.fechaCreacion != null) SizedBox(height: Get.height < 750 ? 7 : 10),
+            Text("Nombre:", style: style2),
             SizedBox(height: Get.height < 750 ? 3 : 5),
-            Text("${activity.nombre} (${activity.alias})",
-                style: style),
+            Text("${activity.nombre}", style: style),
             SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Descripción:", style: style2),
             SizedBox(height: Get.height < 750 ? 3 : 5),
 
-            HtmlWidget(activity.instrucciones??"sin instrucciones", textStyle: style),
-            if (activity.entregar ??false) SizedBox(height: Get.height < 750 ? 7 : 10),
-            if (activity.entregar??false) Text("Fecha de entrega:", style: style2),
-            if (activity.entregar??false) SizedBox(height: Get.height < 750 ? 3 : 5),
+            HtmlWidget(activity.instrucciones ?? "sin instrucciones", textStyle: style),
+            if (activity.entregar) SizedBox(height: Get.height < 750 ? 7 : 10),
+            if (activity.entregar) Text("Fecha de entrega:", style: style2),
+            if (activity.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
 
-            if (activity.entregar??false)
+            if (activity.entregar)
               Text(
                   "${activity.fechaEntrega!.day} de ${mapMonths[activity.fechaEntrega!.month]} del ${activity.fechaEntrega!.year}, ${DateFormat('HH:mm ').format(activity.fechaEntrega!)} ",
 
@@ -69,8 +67,8 @@ class ContainerDetailActivityWidget extends StatelessWidget {
                   //     ? activity.detalleEntrega.fechaDeberExtendido!
                   //     : activity.detalleEntrega.fechaEntrega),
                   style: style),
-            if (activity.entregar??false) SizedBox(height: Get.height < 750 ? 3 : 5),
-            if (activity.entregar??false)
+            if (activity.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
+            if (activity.entregar)
               Text(
                   "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                   style: TextStyle(
@@ -78,12 +76,9 @@ class ContainerDetailActivityWidget extends StatelessWidget {
                       fontWeight: FontWeight.normal,
                       fontStyle: FontStyle.normal,
                       color: Get.theme.colorScheme.primary)),
-            if (activity.instruccionesArchivo != null)
-              SizedBox(height: Get.height < 750 ? 7 : 10),
-            if (activity.instruccionesArchivo != null)
-              Text("Archivo adjunto:", style: style2),
-            if (activity.instruccionesArchivo != null)
-              SizedBox(height: Get.height < 750 ? 6 : 8),
+            if (activity.instruccionesArchivo != null) SizedBox(height: Get.height < 750 ? 7 : 10),
+            if (activity.instruccionesArchivo != null) Text("Archivo adjunto:", style: style2),
+            if (activity.instruccionesArchivo != null) SizedBox(height: Get.height < 750 ? 6 : 8),
             if (activity.instruccionesArchivo != null)
               // GestureDetector(
               //   onTap: () async => downloadFile(
