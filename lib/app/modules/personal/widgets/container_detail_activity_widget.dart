@@ -54,19 +54,19 @@ class ContainerDetailActivityWidget extends StatelessWidget {
             SizedBox(height: Get.height < 750 ? 3 : 5),
 
             HtmlWidget(activity.instrucciones ?? "sin instrucciones", textStyle: style),
-            if (activity.entregar) SizedBox(height: Get.height < 750 ? 7 : 10),
-            if (activity.entregar) Text("Fecha de entrega:", style: style2),
-            if (activity.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
+            SizedBox(height: Get.height < 750 ? 7 : 10),
+            Text("Fecha de entrega:", style: style2),
+            SizedBox(height: Get.height < 750 ? 3 : 5),
 
-            if (activity.entregar)
-              Text(
-                  "${activity.fechaEntrega!.day} de ${mapMonths[activity.fechaEntrega!.month]} del ${activity.fechaEntrega!.year}, ${DateFormat('HH:mm ').format(activity.fechaEntrega!)} ",
-
-                  // DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(controller
-                  //         .activitie.detalleEntrega.habilitarPlazoExtendido
-                  //     ? activity.detalleEntrega.fechaDeberExtendido!
-                  //     : activity.detalleEntrega.fechaEntrega),
-                  style: style),
+            Text(
+                activity.entregar
+                    ? "${activity.fechaEntrega!.day} de ${mapMonths[activity.fechaEntrega!.month]} del ${activity.fechaEntrega!.year}, ${DateFormat('HH:mm ').format(activity.fechaEntrega!)} "
+                    : "Sin fecha de entrega",
+                // DateFormat('dd/MM/yyyy, hh:mm:ss a', 'es').format(controller
+                //         .activitie.detalleEntrega.habilitarPlazoExtendido
+                //     ? activity.detalleEntrega.fechaDeberExtendido!
+                //     : activity.detalleEntrega.fechaEntrega),
+                style: style),
             if (activity.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
             if (activity.entregar)
               Text(
