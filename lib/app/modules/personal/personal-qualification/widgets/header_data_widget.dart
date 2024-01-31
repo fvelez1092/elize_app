@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,15 +7,11 @@ import 'package:get/get.dart';
 class HeaderDataWidget extends StatelessWidget {
   const HeaderDataWidget({
     super.key,
-    required this.average,
-    required this.delivered,
-    required this.qualified,
+    required this.totales,
     required this.isLoading,
   });
 
-  final int average;
-  final int delivered;
-  final int qualified;
+  final Rx<Totales> totales;
   final RxBool isLoading;
 
   @override
@@ -32,12 +29,14 @@ class HeaderDataWidget extends StatelessWidget {
               SizedBox(
                 height: Get.height < 750 ? 5 : 7,
               ),
-              TextSkeletonAnimatedWidet(
-                isLoading: isLoading,
-                value: average.toString(),
-                width: 35,
-                height: (Get.height < 750 ? 25 : 30),
-                style: TextStyle(fontSize: Get.height < 750 ? 20 : 25, fontWeight: FontWeight.bold),
+              Obx(
+                () => TextSkeletonAnimatedWidet(
+                  isLoading: isLoading.value,
+                  value: totales.value.promedio.toString() ,
+                  width: 35,
+                  height: (Get.height < 750 ? 25 : 30),
+                  style: TextStyle(fontSize: Get.height < 750 ? 20 : 25, fontWeight: FontWeight.bold),
+                ),
               )
             ],
           ),
@@ -55,12 +54,14 @@ class HeaderDataWidget extends StatelessWidget {
               SizedBox(
                 height: Get.height < 750 ? 5 : 7,
               ),
-              TextSkeletonAnimatedWidet(
-                isLoading: isLoading,
-                value: delivered.toString(),
-                width: 35,
-                height: (Get.height < 750 ? 25 : 30),
-                style: TextStyle(fontSize: Get.height < 750 ? 20 : 25, fontWeight: FontWeight.bold),
+              Obx(
+                () => TextSkeletonAnimatedWidet(
+                  isLoading: isLoading.value,
+                  value: totales.value.entregado.toString(),
+                  width: 35,
+                  height: (Get.height < 750 ? 25 : 30),
+                  style: TextStyle(fontSize: Get.height < 750 ? 20 : 25, fontWeight: FontWeight.bold),
+                ),
               )
             ],
           ),
@@ -78,12 +79,14 @@ class HeaderDataWidget extends StatelessWidget {
               SizedBox(
                 height: Get.height < 750 ? 5 : 7,
               ),
-              TextSkeletonAnimatedWidet(
-                isLoading: isLoading,
-                value: qualified.toString(),
-                width: 35,
-                height: (Get.height < 750 ? 25 : 30),
-                style: TextStyle(fontSize: Get.height < 750 ? 20 : 25, fontWeight: FontWeight.bold),
+              Obx(
+                () => TextSkeletonAnimatedWidet(
+                  isLoading: isLoading.value,
+                  value: totales.value.calificado.toString(),
+                  width: 35,
+                  height: (Get.height < 750 ? 25 : 30),
+                  style: TextStyle(fontSize: Get.height < 750 ? 20 : 25, fontWeight: FontWeight.bold),
+                ),
               )
             ],
           ),
