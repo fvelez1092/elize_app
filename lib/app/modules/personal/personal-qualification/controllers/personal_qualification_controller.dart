@@ -89,6 +89,7 @@ class PersonalQualificationController extends GetxController {
     allStudents.value = false;
     try {
       isLoading.value = true;
+      data = null;
       studentsSelected.clear();
       listQualification.clear();
       deliveredQualification.clear();
@@ -187,5 +188,23 @@ class PersonalQualificationController extends GetxController {
     for (var element in studentsSelected) {
       element.value = value;
     }
+  }
+
+  void putNoteAllStudents(dynamic note, String observation) {
+    // noteAllstudents = note;
+    // observationAllstudents = observation;
+    // ahora poner nota a todos los estudiantes seleccionados
+    for (var element in data!.estudiantes!) {
+      if (studentsSelected[data!.estudiantes!.indexOf(element)].value) {
+        if (isCuantitative) {
+          listQualification[data!.estudiantes!.indexOf(element)].text = note;
+        } else {
+          // element.calificacion = note == data!.notaMaxima ? data!.notaMaxima : data!.notaMinima;
+          deliveredQualification[data!.estudiantes!.indexOf(element)].value = note;
+        }
+        element.observacion = observation;
+      }
+    }
+    allStudents.value = false;
   }
 }
