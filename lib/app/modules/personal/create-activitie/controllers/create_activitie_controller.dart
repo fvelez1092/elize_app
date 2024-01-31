@@ -132,7 +132,7 @@ class CreateActivitieController extends GetxController {
           : TimeOfDay.fromDateTime(dateProgramatedSelected!);
       showVirtualCalendar.value = edit!.mostrarAgenda ?? false;
       sendComunication.value = edit!.comunicar ?? false;
-      setDeadline.value = edit!.entregar ;
+      setDeadline.value = edit!.entregar;
       studentSelected.value = edit!.estudiantes == null
           ? "0"
           : edit!.estudiantes!.isEmpty
@@ -231,7 +231,12 @@ class CreateActivitieController extends GetxController {
         idClase: idClase,
         clase: inSubject ? activityController!.subject.asignatura! : subjects[int.parse(subjectSelected.value)]["name"],
         idCursoParalelo: idCursoParalelo,
-        curso: curseParalelo[int.parse(curseParaleloSelected.value)]["name"],
+        curso:
+            inSubject?
+            // find in curseParalelo el map que tengo el idCursoParalelo
+            curseParalelo.firstWhere((element) => element["id"] == activityController!.subject.idCursoParalelo!)["name"]:
+            // activityController!.subject.idCursoParalelo!:
+            curseParalelo[int.parse(curseParaleloSelected.value)]["name"],
         idParametroCalificacion: idParametroCalificacion,
         parametro: parameterCalification[int.parse(parameterCalificationSelected.value)]["name"],
         idModoCalificacion: isCalificable ? idModo : null,
