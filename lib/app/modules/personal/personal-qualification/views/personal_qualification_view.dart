@@ -36,7 +36,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                     var studentsChangedNote = controller.studentsChangedNote();
                     if (studentsChangedNote.isNotEmpty) {
                       var response = await confirmAlert(
-                          text: "tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?");
+                          text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?");
                       if (response ?? false) {
                         Get.back();
                       }

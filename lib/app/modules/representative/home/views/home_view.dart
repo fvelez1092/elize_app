@@ -75,7 +75,7 @@ class HomeView extends GetView<HomeController> {
                       },
                       child: CardGenericWidget(
                         margin: const EdgeInsets.only(right: 15),
-                        child: ActivityPendingWidget(
+                        child: ActivitiePendingWidget(
                           activity: controller.loadingActivities.value ? null : controller.pendingActivity[index],
                           loading: controller.loadingActivities.value,
                         ),

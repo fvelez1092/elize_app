@@ -7,8 +7,8 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:skeletons/skeletons.dart';
 
-class ActivityPendingWidget extends StatelessWidget {
-  const ActivityPendingWidget({super.key, required this.activity, this.loading = true});
+class ActivitiePendingWidget extends StatelessWidget {
+  const ActivitiePendingWidget({super.key, required this.activity, this.loading = true});
   final Activitie? activity;
   final bool loading;
 
