@@ -1,12 +1,13 @@
+import 'package:elize/app/modules/personal/home-personal/widgets/activity_pending_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
 import 'package:elize/app/modules/personal/widgets/partial_selected_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/activitie_pending_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -96,6 +97,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
       ),
       SizedBox(
         height: Get.height < 750 ? 130 : 150,
+        width: double.infinity,
         child: Obx(
           () => (controller.data?.aula.actividades.isEmpty ?? true) && !controller.isLoading.value
               ? DontDataWidget(
@@ -118,9 +120,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
                           child: InkWell(
                             onTap: () {
                               if (controller.isLoading.value) return;
-                              // Get.find<ComunicationsController>().onTapComunication(
-                              //   controller.dontReadComunications[index],
-                              // );
+                              modalBottomActions(context, controller.data!.aula.actividades[index]);
                             },
                             child: CardGenericWidget(
                               margin: const EdgeInsets.only(right: 15),
