@@ -1,3 +1,4 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/alerts_personal.dart';
@@ -7,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class StudentRowQualificationWidget extends StatelessWidget {
-  StudentRowQualificationWidget({
+  const StudentRowQualificationWidget({
     super.key,
     this.student,
     required this.decimals,
@@ -15,20 +16,25 @@ class StudentRowQualificationWidget extends StatelessWidget {
     required this.texteditindController,
     this.delivered,
     required this.maxNote,
+    required this.minNote,
+    required this.value,
+    required this.showChecbox,
   });
 
-  final RxBool value = false.obs;
+  final RxBool? value;
   final Estudiante? student;
   final RxBool isloading;
   final TextEditingController? texteditindController;
   // entregado si o no
   final RxBool? delivered;
   final double maxNote;
+  final double minNote;
   final int decimals;
+  final RxBool showChecbox;
+  // final text = "".obs;
 
   @override
   Widget build(BuildContext context) {
-    value.value = student?.selected ?? false;
     return Container(
       // color: Colors.blue.shade100,
       // height: height,
@@ -42,27 +48,45 @@ class StudentRowQualificationWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Obx(() => Checkbox(
-                value: value.value,
-                onChanged: (valuec) {
-                  value.value = valuec!;
-                  student?.selected = valuec;
-                })),
+            Obx(() => isloading.value
+                ? const SizedBox(
+                    width: 10,
+                    height: 20,
+                  )
+                : showChecbox.value
+                    ? Checkbox(
+                        value: value?.value,
+                        onChanged: (valuec) {
+                          value?.value = valuec!;
+                        })
+                    : const SizedBox(
+                        width: 10,
+                        height: 20,
+                      )),
             // const SizedBox(width: 10),
             Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                // color: Get.theme.colorScheme.onSurface,
-              ),
-              width: Get.height < 750 ? 40 : 45,
-              height: Get.height < 750 ? 40 : 45,
-              child:
-                  // image from assets
-                  Image.asset(
-                "assets/images/boy_1.png",
-                fit: BoxFit.cover,
-              ),
-            ),
+                decoration: const BoxDecoration(
+                    // borderRadius: BorderRadius.circular(10),
+                    // color: Get.theme.colorScheme.onSurface,
+                    ),
+                width: Get.height < 750 ? 40 : 45,
+                height: Get.height < 750 ? 40 : 45,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 500),
+                  child: isloading.value || student?.image == null
+                      ? Image.asset(
+                          "assets/images/boy_1.png",
+                          fit: BoxFit.cover,
+                        )
+                      : Image.network(
+                          "$filesUrl/${student!.image!.path}",
+                          fit: BoxFit.cover,
+                        ),
+                )
+                // imagen from url
+
+                // image from assets
+                ),
             const SizedBox(width: 5),
             Expanded(
               child: Column(
@@ -70,7 +94,8 @@ class StudentRowQualificationWidget extends StatelessWidget {
                 children: [
                   SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      child: TextSkeletonAnimatedWidet(isLoading: isloading, value: student?.estudiante)),
+                      child:
+                          Obx(() => TextSkeletonAnimatedWidet(isLoading: isloading.value, value: student?.estudiante))),
                   const SizedBox(height: 3),
                   Row(
                     children: [
@@ -141,9 +166,17 @@ class StudentRowQualificationWidget extends StatelessWidget {
                                 // que no permita numeros mayores a 10
                                 (value) {
                               // si la cadena esta vacia
+                              // text.value = value;
                               if (value.isEmpty) return;
                               if (double.parse(value) > maxNote) {
                                 texteditindController!.text = maxNote.toString();
+                                // cursor al final
+                                texteditindController!.selection = TextSelection.fromPosition(
+                                    TextPosition(offset: texteditindController!.text.length));
+                              }
+                              // nota minima
+                              if (double.parse(value) < minNote) {
+                                texteditindController!.text = minNote.toString();
                                 // cursor al final
                                 texteditindController!.selection = TextSelection.fromPosition(
                                     TextPosition(offset: texteditindController!.text.length));
