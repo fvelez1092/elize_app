@@ -289,25 +289,34 @@ Future<bool?> confirmAlert({required String text}) {
       ),
       elevation: 0,
       // contentPadding: const EdgeInsets.all(30),
-      titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
+      // titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
       title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
       actions: [
         TextButton(
           onPressed: () {
             Get.back(result: false);
           },
-          child: const Text("Canelar"),
+          child: Text(
+            "Canelar",
+            style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+          ),
           // color: ColorsApp.red,
         ),
-        const SizedBox(width: 10),
         ElevatedButton(
           onPressed: () {
             Get.back(result: true);
           },
-          child: const Text("Aceptar"),
+          style: TextButton.styleFrom(
+            backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+          ),
+          child: Text("Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
           // color: ColorsApp.green,
         ),
       ],
+      actionsPadding: const EdgeInsets.only(bottom: 10, right: 20),
     ),
   );
 }
