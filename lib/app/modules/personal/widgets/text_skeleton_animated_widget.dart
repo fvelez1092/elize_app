@@ -11,7 +11,7 @@ class TextSkeletonAnimatedWidet extends StatelessWidget {
     this.width,
     this.height,
   });
-  final RxBool isLoading;
+  final bool isLoading;
   final String? value;
   final TextStyle? style;
   final double? width;
@@ -19,26 +19,24 @@ class TextSkeletonAnimatedWidet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => SizedBox(
-        height: height ?? (Get.height < 750 ? 17 : 19),
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: isLoading.value
-              ?
-              // skeleton linea
-              SkeletonLine(
-                  style: SkeletonLineStyle(
-                    width: width ?? (Get.width < 350 ? 100 : 150),
-                    height: height ?? (Get.height < 750 ? 20 : 25),
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                )
-              : Text(
-                  value ?? "",
-                  style: style ?? TextStyle(fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal),
+    return SizedBox(
+      height: height ?? (Get.height < 750 ? 17 : 19),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        child: isLoading
+            ?
+            // skeleton linea
+            SkeletonLine(
+                style: SkeletonLineStyle(
+                  width: width ?? (Get.width < 350 ? 100 : 150),
+                  height: height ?? (Get.height < 750 ? 20 : 25),
+                  borderRadius: BorderRadius.circular(5),
                 ),
-        ),
+              )
+            : Text(
+                value ?? "",
+                style: style ?? TextStyle(fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal),
+              ),
       ),
     );
   }
