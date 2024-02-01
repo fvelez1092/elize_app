@@ -140,8 +140,21 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
             children: [
               Obx(() => Checkbox(
                   value: controller.allStudents.value, onChanged: (value) => controller.onSelectAllStudents(value!))),
+              const SizedBox(width: 5),
+              Container(
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.onBackground,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Icon(
+                      Icons.groups_outlined,
+                      color: Get.theme.colorScheme.onPrimary,
+                    ),
+                  )),
+              const SizedBox(width: 5),
 
-              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
