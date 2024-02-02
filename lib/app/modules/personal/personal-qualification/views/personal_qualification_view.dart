@@ -159,19 +159,34 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: TextSkeletonAnimatedWidet(isLoading: false, value: "Todos los estudiantes")),
+                    const TextSkeletonAnimatedWidet(isLoading: false, value: "Todos los estudiantes"),
                     const SizedBox(height: 3),
                     Row(
                       children: [
                         // if (student?.archivoIcono ?? false)
+                        Obx(
+                          () => Text(controller.filestotal.value.toString(),
+                              style: TextStyle(
+                                  color: Get.theme.colorScheme.onPrimary,
+                                  fontSize: Get.height < 750 ? 10 : 12,
+                                  fontWeight: FontWeight.bold)),
+                        ),
+                        const SizedBox(width: 5),
                         Icon(
                           Icons.attach_file,
                           color: Get.theme.colorScheme.onPrimary,
                           size: Get.height < 750 ? 10 : 12,
                         ),
+                        const SizedBox(width: 10),
                         // if (student?.comentarioIcono ?? false)
+                        Obx(
+                          () => Text(controller.commentstotal.value.toString(),
+                              style: TextStyle(
+                                  color: Get.theme.colorScheme.onPrimary,
+                                  fontSize: Get.height < 750 ? 10 : 12,
+                                  fontWeight: FontWeight.bold)),
+                        ),
+                        const SizedBox(width: 5),
                         Icon(
                           Icons.comment_outlined,
                           color: Get.theme.colorScheme.onPrimary,

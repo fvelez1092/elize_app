@@ -27,6 +27,9 @@ class PersonalQualificationController extends GetxController {
   String noteAllstudents = "";
   String observationAllstudents = "";
 
+  final filestotal = 0.obs;
+  final commentstotal = 0.obs;
+
   @override
   void onInit() async {
     super.onInit();
@@ -111,6 +114,8 @@ class PersonalQualificationController extends GetxController {
       );
       if (response.ok == true) {
         data = response.datos;
+        commentstotal.value = data!.estudiantes!.where((element) => element.comentarioIcono ?? false).length;
+        filestotal.value = data!.estudiantes!.where((element) => element.archivoIcono ?? false).length;
         totales.value = data!.totales!;
         if (isCuantitative) {
           listQualification =

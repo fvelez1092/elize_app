@@ -116,7 +116,7 @@ class Estudiante {
         // calificacion: "7.50",
         observacion: jsonn["observacion"],
         habilitarDeber: jsonn["habilitarDeber"],
-        habilitarPlazoExtendido: jsonn["habilitarPlazoExtendido"],
+        habilitarPlazoExtendido: jsonn["habilitarPlazo"],
         fechaDeberExtendido: jsonn["fechaExtendida"] == null ? null : DateTime.parse(jsonn["fechaExtendida"]),
       );
 
@@ -125,8 +125,8 @@ class Estudiante {
         "nota": calificacion,
         "observacion": observacion,
         "habilitarDeber": habilitarDeber,
-        "habilitarPlazoExtendido": habilitarPlazoExtendido,
-        "fechaDeberExtendido ": fechaDeberExtendido?.toIso8601String(),
+        "habilitarPlazo": habilitarPlazoExtendido,
+        "fechaExtendida": fechaDeberExtendido?.toIso8601String(),
       };
 
   // Map<String, dynamic> toJson() => {
