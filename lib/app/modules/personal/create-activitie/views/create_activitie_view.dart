@@ -27,7 +27,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
           body: Column(
             children: [
               MyAppBarWidget(
-                text: "Registrar actividad",
+                text: "${controller.edit != null ? "Editar" : "Crear"} actividad",
                 onPressedBack: () {
                   // if (controller.isLoading.value) return;
                   Get.back();
