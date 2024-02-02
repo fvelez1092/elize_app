@@ -15,6 +15,8 @@ class PersonalQualificationController extends GetxController {
   late int idclase;
   late int idparcial;
   late int idcursoparalelo;
+  late bool activa;
+  late bool entrego;
   QualificationData? data;
   late bool isCuantitative;
   List<TextEditingController> listQualification = [];
@@ -33,6 +35,8 @@ class PersonalQualificationController extends GetxController {
     idparcial = Get.arguments["idparcial"];
     idcursoparalelo = Get.arguments["idcursoparalelo"];
     isCuantitative = Get.arguments["isCuantitative"];
+    activa = Get.arguments["activa"];
+    entrego = Get.arguments["entrego"];
     await getQualification();
   }
 
@@ -66,6 +70,13 @@ class PersonalQualificationController extends GetxController {
           }
         }
         // }
+      }
+    }
+    // ahora guardar tambien todos los studiantes que tengan la propiedad de changeModal en true
+    for (var element in data!.estudiantes!) {
+      if (element.changeModal) {
+        var studentNotas = element.toNotas();
+        students.add(studentNotas);
       }
     }
     return students;

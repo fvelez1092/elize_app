@@ -2,20 +2,31 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
-modalFilesOrComent(
-  context,
-  Estudiante student,
-) {
+modalFilesOrComent(context, {required Estudiante student, required bool activa, required bool entrego}) {
   TextEditingController observationController = TextEditingController(
     text: student.observacion ?? "",
   );
+  final habilitarDeber = student.habilitarDeber?.obs ?? false.obs;
+  final habilitarPlazoExtendido = student.habilitarPlazoExtendido?.obs ?? false.obs;
+  DateTime? fechaDeberExtendido = student.fechaDeberExtendido;
+  TimeOfDay? timeDeberExtendido = fechaDeberExtendido != null ? TimeOfDay.fromDateTime(fechaDeberExtendido) : null;
+
+  final dateview = "".obs;
+  if (fechaDeberExtendido != null) {
+    dateview.value =
+        "${mapDays[fechaDeberExtendido.weekday]!.toLowerCase()} ${fechaDeberExtendido.day} de ${mapMonths[fechaDeberExtendido.month]} del ${fechaDeberExtendido.year}, ${DateFormat.jm().format(DateTime(fechaDeberExtendido.year, fechaDeberExtendido.month, fechaDeberExtendido.day, fechaDeberExtendido.hour, fechaDeberExtendido.minute))}";
+  }
+
   // var length = 10;
   Get.dialog(AlertDialog(
       scrollable: true,
@@ -39,13 +50,14 @@ modalFilesOrComent(
       ),
       titlePadding: const EdgeInsets.all(0),
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      actionsPadding: const EdgeInsets.only(right: 20, bottom: 10),
       actions: [
         TextButton(
           onPressed: () {
             Get.back();
           },
           child: const Text(
-            "Cerrar",
+            "Cancelar",
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
@@ -55,14 +67,44 @@ modalFilesOrComent(
         ),
         TextButton(
           onPressed: () {
+            if (habilitarPlazoExtendido.value && dateview.value.isEmpty) {
+              showSnackBar("seleccione fecha de plazo extendido", type: TypeSnackBar.warning);
+              return;
+            }
+            // si el habilitar deber ha cambiado, o el habilitar plazo extendido ha cambiado, o la fecha de plazo extendido ha cambiado, o el  comentario
+            if ((student.habilitarDeber ?? false) != habilitarDeber.value ||
+                (student.habilitarPlazoExtendido ?? false) != habilitarPlazoExtendido.value ||
+                student.fechaDeberExtendido != fechaDeberExtendido ||
+                student.observacion != observationController.text) {
+              student.changeModal = true;
+            }
+
+            student.observacion = observationController.text;
+            student.habilitarDeber = habilitarDeber.value;
+            student.habilitarPlazoExtendido = habilitarPlazoExtendido.value;
+            student.fechaDeberExtendido = fechaDeberExtendido != null && habilitarPlazoExtendido.value
+                ? DateTime(
+                    fechaDeberExtendido!.year,
+                    fechaDeberExtendido!.month,
+                    fechaDeberExtendido!.day,
+                    timeDeberExtendido!.hour,
+                    timeDeberExtendido!.minute,
+                  )
+                : null;
             Get.back();
           },
-          child: const Text(
+          style: TextButton.styleFrom(
+            backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+          ),
+          child: Text(
             "Guardar",
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xff494949),
+              color: Get.theme.colorScheme.surface,
             ),
           ),
         ),
@@ -118,11 +160,103 @@ modalFilesOrComent(
                 hintText: "escriba una observación para el estudiante",
                 maxLines: 2,
                 controller: observationController,
-                onChangeF: (value) {
-                  student.observacion = value;
-                },
                 next: false,
               ),
+              if (activa && entrego)
+                Row(
+                  children: [
+                    Obx(
+                      () => Checkbox(
+                        splashRadius: 25,
+                        value: habilitarDeber.value,
+                        onChanged: (value) => habilitarDeber.value = value!,
+                      ),
+                    ),
+                    const Text("Habilitar deber", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  ],
+                ),
+              if (!activa)
+                Row(
+                  children: [
+                    Obx(
+                      () => Checkbox(
+                        value: habilitarPlazoExtendido.value,
+                        onChanged: (value) => habilitarPlazoExtendido.value = value!,
+                      ),
+                    ),
+                    const Expanded(
+                        child: Text(
+                      "Habilitar plazo extendido",
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    )),
+                  ],
+                ),
+              const SizedBox(height: 5),
+              Obx(() => habilitarPlazoExtendido.value
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () => showSelectDateTime(
+                              text: "Selecciona fecha y hora",
+                              fecha: fechaDeberExtendido,
+                              callback: (DateTime? date, TimeOfDay? time) {
+                                fechaDeberExtendido = date;
+                                timeDeberExtendido = time;
+                                if (date != null && time != null) {
+                                  dateview.value =
+                                      "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}";
+                                } else {
+                                  dateview.value = "";
+                                }
+                              },
+                              time: timeDeberExtendido),
+                          child: Ink(
+                            // decoration: BoxDecoration(
+                            //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                            //   borderRadius: BorderRadius.circular(5),
+                            //   // elevacion
+                            // ),
+                            child: Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                              decoration: BoxDecoration(
+                                color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(5),
+
+                                // elevacion
+                              ),
+                              child: Text(
+                                dateview.value.isEmpty ? "Seleccionar fecha para plazo extendido" : dateview.value,
+                                style: TextStyle(
+                                  color: ColorsApp.black,
+                                  fontWeight: FontWeight.normal,
+                                  fontSize: Get.height < 750 ? 11 : 12,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink()),
+              const SizedBox(
+                height: 5,
+              ),
+              Obx(() => habilitarPlazoExtendido.value && dateview.value.isEmpty
+                  ? Align(
+                      alignment: Alignment.center,
+                      child: Text(
+                        "por favor, selecciona una fecha de entrega",
+                        style: TextStyle(
+                          color: ColorsApp.red,
+                          fontWeight: FontWeight.normal,
+                          fontSize: Get.height < 750 ? 11 : 12,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink()),
             ],
           ),
           const SizedBox(height: 10),

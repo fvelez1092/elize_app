@@ -82,6 +82,10 @@ class Estudiante {
   String? calificacion;
   String? observacion;
   MyFiles? image;
+  bool? habilitarDeber;
+  bool? habilitarPlazoExtendido;
+  DateTime? fechaDeberExtendido;
+  bool changeModal = false;
 
   Estudiante({
     this.idmatricula,
@@ -93,6 +97,9 @@ class Estudiante {
     this.calificacion,
     this.observacion,
     this.image,
+    this.habilitarDeber,
+    this.habilitarPlazoExtendido,
+    this.fechaDeberExtendido,
   });
 
   factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
@@ -108,15 +115,18 @@ class Estudiante {
         calificacion: jsonn["calificacion"],
         // calificacion: "7.50",
         observacion: jsonn["observacion"],
+        habilitarDeber: jsonn["habilitarDeber"],
+        habilitarPlazoExtendido: jsonn["habilitarPlazoExtendido"],
+        fechaDeberExtendido: jsonn["fechaExtendida"] == null ? null : DateTime.parse(jsonn["fechaExtendida"]),
       );
 
   Map<String, dynamic> toNotas() => {
         "idmatricula": idmatricula,
         "nota": calificacion,
         "observacion": observacion,
-        // "habilitarDeber": false,
-        // "habilitarPlazo ":false,
-        // "fechaExtendida ":null
+        "habilitarDeber": habilitarDeber,
+        "habilitarPlazoExtendido": habilitarPlazoExtendido,
+        "fechaDeberExtendido ": fechaDeberExtendido?.toIso8601String(),
       };
 
   // Map<String, dynamic> toJson() => {

@@ -267,7 +267,9 @@ modalBottomActions(
                                 "idclase": activity.idclase,
                                 "idparcial": activity.idparcial,
                                 "idcursoparalelo": activity.idcursoparalelo,
-                                "isCuantitative": activity.modoCalificacion == "CUANTITATIVO"
+                                "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
+                                "activa": activity.isActive,
+                                "entrego": activity.entregado,
                               },
                             )
                           },

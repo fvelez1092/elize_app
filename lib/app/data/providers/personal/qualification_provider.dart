@@ -17,11 +17,8 @@ class QualificationProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<QualificationResponseModel> getData({
-    required String token,
-    required int idactividad,
-    required int idcursoparalelo
-  }) async {
+  Future<QualificationResponseModel> getData(
+      {required String token, required int idactividad, required int idcursoparalelo}) async {
     ////print(body);
     final response = await get(
       '?idactividad=$idactividad&idcursoparalelo=$idcursoparalelo',
