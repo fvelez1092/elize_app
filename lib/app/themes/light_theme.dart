@@ -30,6 +30,7 @@ class ColorsApp {
   static const negroTitles = Color(0xff494949);
   static const green = Color(0xff1DD973);
   static const backsnack = Color(0xff231F1F);
+  static const speelchildColor = Color(0xffcdcbcb);
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];

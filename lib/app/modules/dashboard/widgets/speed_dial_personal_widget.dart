@@ -1,5 +1,6 @@
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
@@ -27,6 +28,10 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       backgroundColor: Get.theme.colorScheme.primary,
       foregroundColor: Colors.white,
       elevation: 8.0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      childrenButtonSize: const Size(50, 55),
+      
+
       // childPadding: const EdgeInsets.all(0),
       // shape: const CircleBorder(),
       animatedIcon: AnimatedIcons.menu_close,
@@ -35,16 +40,17 @@ class SpeedDialPersonalWidget extends StatelessWidget {
               // este tiene una propiedad que es una lista por cada item quiero un speedDialChild
               e.actividades.where((element) => element.privilegios.first.visualizar).map((e) => SpeedDialChild(
                     // borde rectangular redondeado con padding
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                     elevation: 0,
+                    
                     label: e.actividad,
                     child: Icon(
                       //iconDataSpeedPersonal(hexaintFromString("0xe038")),
                       Icons.add,
                       size: 20,
-                      color: Get.theme.colorScheme.onPrimary,
+                      color: Get.theme.colorScheme.onSurface,
                     ),
-                    backgroundColor: Get.theme.colorScheme.onSecondary,
+                    backgroundColor: ColorsApp.speelchildColor,
                     // label: e.actividad,
                     labelWidget: Container(
                       // width: Get.width - 80,
