@@ -140,7 +140,9 @@ class CreateActivitieController extends GetxController {
               : "1";
       studentsPick.value = edit!.estudiantes == null && edit!.estudiantes!.isEmpty
           ? []
-          : edit!.estudiantes!.map((e) => StudentPick(id: e.id!, estudiante: e.estudiante!)).toList();
+          : edit!.estudiantes!
+              .map((e) => StudentPick(id: e.id!, estudiante: e.estudiante!, selected: true.obs))
+              .toList();
       isCalificable.value = edit!.calificable ?? false;
       showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
       canUploadFiles.value = edit!.archivos ?? false;
@@ -231,10 +233,11 @@ class CreateActivitieController extends GetxController {
         idClase: idClase,
         clase: inSubject ? activityController!.subject.asignatura! : subjects[int.parse(subjectSelected.value)]["name"],
         idCursoParalelo: idCursoParalelo,
-        curso:
-            inSubject?
+        curso: inSubject
+            ?
             // find in curseParalelo el map que tengo el idCursoParalelo
-            curseParalelo.firstWhere((element) => element["id"] == activityController!.subject.idCursoParalelo!)["name"]:
+            curseParalelo.firstWhere((element) => element["id"] == activityController!.subject.idCursoParalelo!)["name"]
+            :
             // activityController!.subject.idCursoParalelo!:
             curseParalelo[int.parse(curseParaleloSelected.value)]["name"],
         idParametroCalificacion: idParametroCalificacion,

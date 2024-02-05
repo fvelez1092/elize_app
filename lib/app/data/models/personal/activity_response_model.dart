@@ -265,14 +265,14 @@ class Activity {
 
 class EstudianteTarget {
   int? id;
-  String? foto;
+  // String? foto;
   String? estudiante;
   String? cursoParalelo;
   String? url;
 
   EstudianteTarget({
     this.id,
-    this.foto,
+    // this.foto,
     this.estudiante,
     this.cursoParalelo,
     this.url,
@@ -286,7 +286,7 @@ class EstudianteTarget {
                 ? int.parse(json["id"])
                 : json["id"]
             : null,
-        foto: json["foto"],
+        // foto: json["foto"],
         estudiante: json["estudiante"],
         cursoParalelo: json["curso_paralelo"],
         url: json["url"],
