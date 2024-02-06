@@ -178,7 +178,7 @@ class ActivityCardWidget extends StatelessWidget {
                   Text(
                     activity!.estudiantes!.isEmpty
                         ? "Todos los estudiantes"
-                        : "${activity?.estudiantes?.length ?? 0} estudiante ${activity?.estudiantes?.length == 1 ? "" : "s"}",
+                        : "${activity?.estudiantes?.length ?? 0} estudiante${activity?.estudiantes?.length == 1 ? "" : "s"}",
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 10 : 12,
                         fontWeight: FontWeight.w500,
