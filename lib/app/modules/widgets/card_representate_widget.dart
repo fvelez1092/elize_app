@@ -13,6 +13,7 @@ class CardRepresentateWidget extends StatelessWidget {
     this.modality,
     this.urlImage,
     this.isSelected,
+    this.isPartials = false,
     // required this.onTap,
   });
   final String names;
@@ -21,6 +22,7 @@ class CardRepresentateWidget extends StatelessWidget {
   final String? modality;
   final String? urlImage;
   final bool? isSelected;
+  final bool isPartials;
   // final Function onTap ;
 
   @override
@@ -39,7 +41,11 @@ class CardRepresentateWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             CircleAvatar(
-                backgroundColor: Colors.transparent,
+                backgroundColor: isPartials
+                    ? isSelected != null && !isSelected!
+                        ? Get.theme.colorScheme.surface
+                        : Get.theme.colorScheme.primaryContainer
+                    : Colors.transparent,
                 radius: 22,
                 child: urlImage != null
                     ? Obx(
@@ -56,9 +62,20 @@ class CardRepresentateWidget extends StatelessWidget {
                                 // color: Get.theme.colorScheme.onSurface,
                               ),
                       )
-                    : Image.asset(
-                        'assets/images/perfil 3.png',
-                      )),
+                    : isPartials
+                        ? Text(
+                            names.split("-")[0].trim().substring(0, 1).toUpperCase() +
+                                names.split("-")[1].trim().substring(0, 1).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: 20,
+                                color: isSelected != null && isSelected!
+                                    ? Get.theme.colorScheme.surface
+                                    : Get.theme.colorScheme.secondaryContainer,
+                                fontWeight: FontWeight.w900))
+                        : Image.asset(
+                            'assets/images/boy_1.png',
+                          )),
             const SizedBox(
               width: 10,
             ),
