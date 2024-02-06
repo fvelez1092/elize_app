@@ -148,46 +148,60 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
     );
   }
 
+  // wrap with absorber pointer
+  Widget absorberPointer({required Widget child, bool absorber = false}) {
+    return AbsorbPointer(
+      absorbing: absorber,
+      child: child,
+    );
+  }
+
   List<Widget> myChildren3() {
     return [
-      MyDropDownFilledWidget(
-          selected: controller.studentSelected, list: controller.students, type: Map, haveMargin: false),
+      absorberPointer(
+        absorber: controller.edit != null,
+        child: MyDropDownFilledWidget(
+            selected: controller.studentSelected, list: controller.students, type: Map, haveMargin: false),
+      ),
       controller.studentSelected.value == "1"
-          ? Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Obx(() => Text(
-                      "${controller.studentsPick.where((element) => element.selected.value == true).length} estudiantes seleccionados",
-                      style: TextStyle(
-                        color: ColorsApp.black,
-                        fontWeight: FontWeight.normal,
-                        fontSize: Get.height < 750 ? 11 : 12,
-                      ),
-                    )),
-                TextButton(
-                  onPressed: () => controller.pickStudents(),
-                  style: TextButton.styleFrom(
-                    foregroundColor: Get.theme.colorScheme.onPrimaryContainer,
-                    // backgroundColor: ColorsApp.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+          ? absorberPointer(
+              absorber: controller.edit != null,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Obx(() => Text(
+                        "${controller.studentsPick.where((element) => element.selected.value == true).length} estudiantes seleccionados",
+                        style: TextStyle(
+                          color: ColorsApp.black,
+                          fontWeight: FontWeight.normal,
+                          fontSize: Get.height < 750 ? 11 : 12,
+                        ),
+                      )),
+                  TextButton(
+                    onPressed: () => controller.pickStudents(),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Get.theme.colorScheme.onPrimaryContainer,
+                      // backgroundColor: ColorsApp.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                    ),
+                    child: const Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text("Agregar",
+                            style: TextStyle(
+                                // color: Get.theme.colorScheme.onPrimaryContainer,
+                                )),
+                        SizedBox(width: 2),
+                        Icon(
+                          Icons.add,
+                          size: 20,
+                        ),
+                      ],
+                    ),
                   ),
-                  child: const Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text("Agregar",
-                          style: TextStyle(
-                              // color: Get.theme.colorScheme.onPrimaryContainer,
-                              )),
-                      SizedBox(width: 2),
-                      Icon(
-                        Icons.add,
-                        size: 20,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             )
           : const SizedBox.shrink()
     ];

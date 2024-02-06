@@ -24,7 +24,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
         children: [
           PartialSelectedWidget(
             selectedPartial: controller.partialSelectedText,
-            text: "Parcial seleccionado: ",
+            // text: "Parcial seleccionado: ",
           ),
           SizedBox(height: Get.height < 750 ? 5 : 7),
           SearchWidget(
