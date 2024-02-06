@@ -23,33 +23,33 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: SafeArea(
-            child: Column(
-              children: [
-                MyAppBarWidget(
-                  text: controller.subject.asignatura ?? '',
-                  onPressedBack: () {
-                    // if (controller.isLoading.value) return;
-                    Get.back();
-                  },
-                  showChangeRepresentative: false,
-                ),
-                Padding(
-                  padding: GlobalMemory.to.padding,
-                  child: SearchWidget(
-                    controller: controller.searchController,
-                    onSearchChanged: controller.onSearchChanged,
-                    clearSearch: controller.clearSearch,
-                    isSearching: controller.isLoading,
+            child: RefreshIndicator(
+              onRefresh: () async {
+                await controller.getData();
+              },
+              child: Column(
+                children: [
+                  MyAppBarWidget(
+                    text: controller.subject.asignatura ?? '',
+                    onPressedBack: () {
+                      // if (controller.isLoading.value) return;
+                      Get.back();
+                    },
+                    showChangeRepresentative: false,
                   ),
-                ),
-                SizedBox(height: Get.height < 750 ? 6 : 7),
-                Expanded(
-                  child: Padding(
+                  Padding(
                     padding: GlobalMemory.to.padding,
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        await controller.getData();
-                      },
+                    child: SearchWidget(
+                      controller: controller.searchController,
+                      onSearchChanged: controller.onSearchChanged,
+                      clearSearch: controller.clearSearch,
+                      isSearching: controller.isLoading,
+                    ),
+                  ),
+                  SizedBox(height: Get.height < 750 ? 6 : 7),
+                  Expanded(
+                    child: Padding(
+                      padding: GlobalMemory.to.padding,
                       child: Obx(
                         () => controller.listActivitiesView.isEmpty && !controller.isLoading.value
                             ? SingleChildScrollView(
@@ -90,9 +90,9 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                               ),
                       ),
                     ),
-                  ),
-                )
-              ],
+                  )
+                ],
+              ),
             ),
           ),
           floatingActionButton: GestureDetector(
