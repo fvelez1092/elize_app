@@ -111,11 +111,11 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
               Get.toNamed(Routes.createActivitie);
             },
             child: Container(
-              height: 50,
-              width: 50,
+              height: 55,
+              width: 55,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.primary,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Center(
                 child: Icon(

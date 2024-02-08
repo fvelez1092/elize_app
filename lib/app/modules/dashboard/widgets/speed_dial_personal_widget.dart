@@ -30,7 +30,7 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       childrenButtonSize: const Size(50, 55),
-      
+      buttonSize: const Size(55, 55),
 
       // childPadding: const EdgeInsets.all(0),
       // shape: const CircleBorder(),
@@ -42,7 +42,7 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                     // borde rectangular redondeado con padding
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                     elevation: 0,
-                    
+
                     label: e.actividad,
                     child: Icon(
                       //iconDataSpeedPersonal(hexaintFromString("0xe038")),
