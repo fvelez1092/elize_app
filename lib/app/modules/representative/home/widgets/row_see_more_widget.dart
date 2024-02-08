@@ -20,20 +20,20 @@ class RowSeeMoreWidget extends StatelessWidget {
             color: Get.theme.colorScheme.onPrimary,
           ),
         ),
-        InkWell(
-          onTap: onPressed,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
-            child: Text(
-              "Ver más",
-              style: TextStyle(
-                color: Get.theme.colorScheme.onSecondary,
-                fontSize: Get.height < 750 ? 12 : 14,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ),
-        ),
+        // InkWell(
+        //   onTap: onPressed,
+        //   child: Padding(
+        //     padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
+        //     child: Text(
+        //       "Ver más",
+        //       style: TextStyle(
+        //         color: Get.theme.colorScheme.onSecondary,
+        //         fontSize: Get.height < 750 ? 12 : 14,
+        //         fontWeight: FontWeight.w400,
+        //       ),
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }

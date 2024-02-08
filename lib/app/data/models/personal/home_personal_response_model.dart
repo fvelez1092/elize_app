@@ -39,16 +39,16 @@ class HomePersonalResponseModel {
 }
 
 class HomePersonalData {
-  Comunicaciones comunicaciones;
+  // Comunicaciones comunicaciones;
   Aula aula;
 
   HomePersonalData({
-    required this.comunicaciones,
+    // required this.comunicaciones,
     required this.aula,
   });
 
   factory HomePersonalData.fromJson(Map<String, dynamic> json) => HomePersonalData(
-        comunicaciones: Comunicaciones.fromJson(json["comunicaciones"]),
+        // comunicaciones: Comunicaciones.fromJson(json["comunicaciones"]),
         aula: Aula.fromJson(json["aula"]),
       );
 
@@ -92,31 +92,31 @@ class Aula {
   //     };
 }
 
-class Comunicaciones {
-  int enviadas;
-  int leidas;
-  double porcentaje;
+// class Comunicaciones {
+//   int enviadas;
+//   int leidas;
+//   double porcentaje;
 
-  Comunicaciones({
-    required this.enviadas,
-    required this.leidas,
-    required this.porcentaje,
-  });
+//   Comunicaciones({
+//     required this.enviadas,
+//     required this.leidas,
+//     required this.porcentaje,
+//   });
 
-  factory Comunicaciones.fromJson(Map<String, dynamic> json) => Comunicaciones(
-        enviadas: json["enviadas"],
-        leidas: json["leidas"],
-        porcentaje:
-            // si es un int lo convierte a double
-            json["porcentaje"] is int ? json["porcentaje"].toDouble() : json["porcentaje"],
-      );
+//   factory Comunicaciones.fromJson(Map<String, dynamic> json) => Comunicaciones(
+//         enviadas: json["enviadas"],
+//         leidas: json["leidas"],
+//         porcentaje:
+//             // si es un int lo convierte a double
+//             json["porcentaje"] is int ? json["porcentaje"].toDouble() : json["porcentaje"],
+//       );
 
-  // Map<String, dynamic> toJson() => {
-  //       "enviadas": enviadas,
-  //       "leidas": leidas,
-  //       "porcentaje": porcentaje,
-  //     };
-}
+//   // Map<String, dynamic> toJson() => {
+//   //       "enviadas": enviadas,
+//   //       "leidas": leidas,
+//   //       "porcentaje": porcentaje,
+//   //     };
+// }
 
 class Parciale {
   int id;

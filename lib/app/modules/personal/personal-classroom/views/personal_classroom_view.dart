@@ -3,8 +3,8 @@ import 'package:elize/app/data/models/personal/partial_curse_response_model.dart
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/widgets/card_curse_widget.dart';
 import 'package:elize/app/modules/personal/personal-classroom/widgets/skeleton_widget.dart';
-import 'package:elize/app/modules/personal/widgets/partial_selected_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
+import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletons/skeletons.dart';
@@ -22,11 +22,42 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
       padding: GlobalMemory.to.padding,
       child: Column(
         children: [
-          PartialSelectedWidget(
-            selectedPartial: controller.partialSelectedText,
-            // text: "Parcial seleccionado: ",
+          TicketRoundedWidget(
+            backgroundColor: Get.theme.colorScheme.surface,
+            margin: const EdgeInsets.symmetric(
+              horizontal: 15,
+            ),
+            width: double.infinity,
+            // child: Text(
+            text: GlobalMemory.to.periodSelected.periodo,
+            //   style: TextStyle(
+            //     color: Get.theme.colorScheme.onPrimary,
+            //     fontWeight: FontWeight.bold,
+            //     fontSize: Get.height < 750 ? 12 : 14,
+            //   ),
+            // ),
+            style: TextStyle(
+              color: Get.theme.colorScheme.onPrimary,
+              fontWeight: FontWeight.bold,
+              fontSize: Get.height < 750 ? 12 : 14,
+            ),
           ),
-          SizedBox(height: Get.height < 750 ? 5 : 7),
+          SizedBox(
+            height: Get.height < 750 ? 10 : 15,
+          ),
+          Obx(
+            () => Text(
+              controller.partialSelectedText.value,
+              style: TextStyle(
+                color: Get.theme.colorScheme.primaryContainer,
+                fontWeight: FontWeight.bold,
+                fontSize: Get.height < 750 ? 12 : 14,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: Get.height < 750 ? 10 : 15,
+          ),
           SearchWidget(
             controller: searchController,
             onSearchChanged: onSearchChanged,

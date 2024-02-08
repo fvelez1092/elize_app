@@ -109,7 +109,7 @@ class Module {
 
   int id;
   String modulo;
-  String icono;
+  String? icono;
   String gestion;
   String url;
   bool menu;
@@ -120,7 +120,7 @@ class Module {
   factory Module.fromJson(Map<String, dynamic> json) => Module(
         id: json["id"],
         modulo: json["modulo"],
-        icono: json["icono"],
+        icono: json["icono_web"],
         gestion: json["gestion"],
         url: json["url"],
         menu: json["menu"],

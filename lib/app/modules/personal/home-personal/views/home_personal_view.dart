@@ -1,8 +1,6 @@
 import 'package:elize/app/modules/personal/home-personal/widgets/activity_pending_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
-import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
-import 'package:elize/app/modules/personal/widgets/partial_selected_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -30,50 +28,45 @@ class HomePersonalView extends GetView<HomePersonalController> {
 
   List<Widget> homePersonal() {
     return [
-      PartialSelectedWidget(
-        selectedPartial: controller.partialSelectedTexto,
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
       Obx(
         () => MyInfoPersonalWidget(
           loadingTotal: controller.isLoading.value,
           totalActivities: controller.data?.aula.actividadesActivas ?? 0,
-          totalComunications: controller.data?.comunicaciones.enviadas ?? 0,
+          // totalComunications: controller.data?.comunicaciones.enviadas ?? 0,
+          selectedPartial: controller.partialSelectedTexto,
         ),
       ),
       SizedBox(
         height: Get.height < 750 ? 7 : 10,
       ),
-      RowSeeMoreWidget(
-        title: "Comunicaciones",
-        onPressed: () {
-          // ir a actividades pendientes 22
-          // dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-          //     // url de aula virtual
-          //     element.url == "aula_virtual"));
-        },
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 125 : 135,
-        child: CardGenericWidget(
-            isExpanded: true,
-            child: Obx(
-              () => SendComunicationWidget(
-                percent: controller.data?.comunicaciones.porcentaje ?? 0.0,
-                totalRead: controller.data?.comunicaciones.leidas ?? 0,
-                totalSend: controller.data?.comunicaciones.enviadas ?? 0,
-                loading: controller.isLoading.value,
-              ),
-            )),
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
-      ),
+      // RowSeeMoreWidget(
+      //   title: "Comunicaciones",
+      //   onPressed: () {
+      //     // ir a actividades pendientes 22
+      //     // dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+      //     //     // url de aula virtual
+      //     //     element.url == "aula_virtual"));
+      //   },
+      // ),
+      // SizedBox(
+      //   height: Get.height < 750 ? 7 : 10,
+      // ),
+      // SizedBox(
+      //   height: Get.height < 750 ? 125 : 135,
+      //   child: CardGenericWidget(
+      //       isExpanded: true,
+      //       child: Obx(
+      //         () => SendComunicationWidget(
+      //           percent: controller.data?.comunicaciones.porcentaje ?? 0.0,
+      //           totalRead: controller.data?.comunicaciones.leidas ?? 0,
+      //           totalSend: controller.data?.comunicaciones.enviadas ?? 0,
+      //           loading: controller.isLoading.value,
+      //         ),
+      //       )),
+      // ),
+      // SizedBox(
+      //   height: Get.height < 750 ? 7 : 10,
+      // ),
       RowSeeMoreWidget(title: "Actividades activas", onPressed: () {}),
       SizedBox(
         height: Get.height < 750 ? 7 : 10,

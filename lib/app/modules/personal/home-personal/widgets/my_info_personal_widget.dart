@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,13 +13,15 @@ class MyInfoPersonalWidget extends StatelessWidget {
   const MyInfoPersonalWidget({
     super.key,
     required this.loadingTotal,
-    required this.totalComunications,
+    this.totalComunications,
     required this.totalActivities,
+    required this.selectedPartial,
   });
 
   final bool loadingTotal;
-  final int totalComunications;
+  final int? totalComunications;
   final int totalActivities;
+  final RxString selectedPartial;
 
   @override
   Widget build(BuildContext context) {
@@ -74,21 +77,54 @@ class MyInfoPersonalWidget extends StatelessWidget {
       const SizedBox(
         height: 10,
       ),
-      Container(
-        decoration: BoxDecoration(
-          color: Get.theme.colorScheme.primary,
-          borderRadius: BorderRadius.circular(borderRadius),
+      // Container(
+      //   decoration: BoxDecoration(
+      //     color: Get.theme.colorScheme.primary,
+      //     borderRadius: BorderRadius.circular(borderRadius),
+      //   ),
+      //   padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+      //   child: Column(
+      //     crossAxisAlignment: CrossAxisAlignment.start,
+      //     children: [
+      //       dropDownPeriod(),
+      //       SizedBox(
+      //         height: Get.height < 750 ? 10 : 15,
+      //       ),
+      //       buttons(),
+      //     ],
+      //   ),
+      // ),
+      TicketRoundedWidget(
+        backgroundColor: Get.theme.colorScheme.surface,
+        margin: const EdgeInsets.symmetric(
+          horizontal: 15,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            dropDownPeriod(),
-            SizedBox(
-              height: Get.height < 750 ? 10 : 15,
-            ),
-            buttons(),
-          ],
+        width: double.infinity,
+        // child: Text(
+        text: GlobalMemory.to.periodSelected.periodo,
+        //   style: TextStyle(
+        //     color: Get.theme.colorScheme.onPrimary,
+        //     fontWeight: FontWeight.bold,
+        //     fontSize: Get.height < 750 ? 12 : 14,
+        //   ),
+        // ),
+        style: TextStyle(
+          color: Get.theme.colorScheme.onPrimary,
+          fontWeight: FontWeight.bold,
+          fontSize: Get.height < 750 ? 12 : 14,
+        ),
+      ),
+      SizedBox(
+        height: Get.height < 750 ? 10 : 15,
+      ),
+      Obx(
+        () => Text(
+          selectedPartial.value,
+          style: TextStyle(
+            color: Get.theme.colorScheme.primaryContainer,
+            fontWeight: FontWeight.bold,
+            fontSize: Get.height < 750 ? 12 : 14,
+          ),
         ),
       ),
     ]);
@@ -158,7 +194,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
                       "Comunicaciones",
                   value:
                       // controller.totalDeuda.value == 0 ? "deuda" : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
-                      totalComunications.toString()),
+                      totalComunications?.toString() ?? "0"),
             ),
           ),
         ),
