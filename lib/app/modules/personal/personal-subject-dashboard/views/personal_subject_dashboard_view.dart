@@ -40,7 +40,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                   skeleton: skeletonMenu(),
                   child: controller.isLoading.value
                       ? const SizedBox(
-                          height: 30,
+                          height: 32,
                         )
                       : FilterWidget(
                           items: itemsFilter(),
@@ -493,6 +493,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
   List<Widget> itemsFilter() {
     return controller.resume?.menu?.map((e) {
           return ContainerTag(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
             onPressed:
                 e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
