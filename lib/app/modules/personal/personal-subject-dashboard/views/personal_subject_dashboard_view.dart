@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/filter_widget.dart';
+import 'package:elize/app/modules/personal/widgets/info_subject_widget.dart';
 import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -56,7 +57,13 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             },
             child: BodyWidget(
               children: [
-                cardHeader(),
+                InfoSubjectWidget(
+                  title: "información de la clase",
+                  subject: controller.subject.asignatura,
+                  teacher: controller.subject.docente,
+                  cursoParalelo: controller.cursoParalelo.cursoParalelo,
+                  partial: controller.partialSelected,
+                ),
                 SizedBox(
                   height: Get.height < 750 ? 7 : 10,
                 ),
@@ -481,94 +488,6 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             ),
           ],
         ));
-  }
-
-  CardGenericWidget cardHeader() {
-    return CardGenericWidget(
-      isExpanded: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "información de la clase",
-            style: TextStyle(
-              fontSize: 14,
-              color: Get.theme.colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(
-            height: Get.height < 750 ? 7 : 10,
-          ),
-          Text(
-            controller.subject.asignatura ?? "desconocido",
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(
-            height: Get.height < 750 ? 5 : 7,
-          ),
-          Text(
-            controller.subject.docente ?? "desconocido",
-            style: TextStyle(
-              color: Get.theme.colorScheme.onSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(
-            height: Get.height < 750 ? 5 : 7,
-          ),
-          Text(
-            controller.cursoParalelo.cursoParalelo ?? "desconocido",
-            style: TextStyle(
-              color: Get.theme.colorScheme.onPrimary,
-              fontSize: 12,
-              fontWeight: FontWeight.w300,
-            ),
-          ),
-          SizedBox(
-            height: Get.height < 750 ? 5 : 7,
-          ),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              ContainerTag(
-                color: Get.theme.colorScheme.onSecondaryContainer,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                child: Text(
-                  "${controller.partialSelected.nombre!} - ${controller.partialSelected.modalidadDetalle!}",
-                  style: const TextStyle(
-                    // color: Get.theme.colorScheme.onPrimary,
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              // const SizedBox(
-              //   width: 10,
-              // ),
-              if (controller.partialSelected.enCurso ?? false)
-                ContainerTag(
-                  color: Get.theme.colorScheme.onPrimaryContainer,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  child: Text(
-                    "En curso",
-                    style: TextStyle(
-                      color: Get.theme.colorScheme.surface,
-                      fontSize: 10,
-                      // fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
   }
 
   List<Widget> itemsFilter() {

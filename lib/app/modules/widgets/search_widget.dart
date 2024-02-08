@@ -18,11 +18,8 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: Get.height < 750 ? 40 : 50,
-      margin: const EdgeInsets.only(
-        bottom: 2,
-      ),
       child: TextFormField(
         controller: controller,
         onChanged: (value) {

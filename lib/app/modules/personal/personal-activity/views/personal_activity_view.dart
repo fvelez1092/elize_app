@@ -1,5 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-activity/widgets/activity_card_widget.dart';
+import 'package:elize/app/modules/personal/personal-subject-dashboard/controllers/personal_subject_dashboard_controller.dart';
+import 'package:elize/app/modules/personal/widgets/info_subject_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -30,13 +32,21 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
               child: Column(
                 children: [
                   MyAppBarWidget(
-                    text: controller.subject.asignatura ?? '',
+                    text: "Actividades",
                     onPressedBack: () {
                       // if (controller.isLoading.value) return;
                       Get.back();
                     },
                     showChangeRepresentative: false,
                   ),
+                  Padding(
+                      padding: GlobalMemory.to.padding,
+                      child: InfoSubjectWidget(
+                        subject: controller.subject.asignatura,
+                        cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
+                        partial: controller.partialSelected,
+                      )),
+                  SizedBox(height: Get.height < 750 ? 6 : 7),
                   Padding(
                     padding: GlobalMemory.to.padding,
                     child: SearchWidget(
