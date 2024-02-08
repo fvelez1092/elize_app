@@ -417,4 +417,5 @@ class CreateActivitieController extends GetxController {
 
   DateTime? dateProgramatedSelected;
   TimeOfDay? timeProgramatedSelected;
+  final isProgramated = false.obs;
 }

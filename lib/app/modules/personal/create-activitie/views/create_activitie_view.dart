@@ -65,7 +65,8 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                                     fecha: controller.dateProgramatedSelected,
                                     callback: (DateTime? date, TimeOfDay? time) => {
                                           controller.dateProgramatedSelected = date,
-                                          controller.timeProgramatedSelected = time
+                                          controller.timeProgramatedSelected = time,
+                                          controller.isProgramated.value = date != null && time != null
                                           // controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
                                         },
                                     time: controller.timeProgramatedSelected),
@@ -80,11 +81,38 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
                 child: BodyWidget(
                     margin: GlobalMemory.to.padding,
                     isContainer: true,
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       // ContainerSectionWidget(
                       // children:
                       // myChildren(),
+                      Obx(
+                        () => controller.isProgramated.value
+                            ? Container(
+                                width: Get.width,
+                                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                                margin: EdgeInsets.only(
+                                  left: GlobalMemory.to.padding.left,
+                                  right: GlobalMemory.to.padding.left,
+                                  top: GlobalMemory.to.padding.left,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(5),
+
+                                  // elevacion
+                                ),
+                                child: Text(
+                                  "Actividad programada para el: ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat.jm().format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
+                                  style: TextStyle(
+                                    color: ColorsApp.black,
+                                    fontWeight: FontWeight.normal,
+                                    fontSize: Get.height < 750 ? 11 : 12,
+                                  ),
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
 
                       Padding(
                         padding: EdgeInsets.symmetric(
