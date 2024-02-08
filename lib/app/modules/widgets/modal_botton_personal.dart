@@ -236,78 +236,35 @@ modalBottomActions(
               ),
               Expanded(
                 child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-                    child: Column(
-                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            Get.back();
-                            modalShowActivity(context, activity);
-                          },
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8.0),
-                            child: Row(
-                              children: [
-                                Icon(Icons.remove_red_eye_outlined),
-                                SizedBox(
-                                  width: 15,
-                                ),
-                                Text("Ver actividad"),
-                              ],
-                            ),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () => {
-                            Get.back(),
-                            Get.toNamed(
-                              Routes.PERSONAL_QUALIFICATION,
-                              arguments: {
-                                "idactividad": activity.id,
-                                "idclase": activity.idclase,
-                                "idparcial": activity.idparcial,
-                                "idcursoparalelo": activity.idcursoparalelo,
-                                "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
-                                "activa": activity.isActive,
-                                "entrego": activity.entregado,
-                              },
-                            )
-                          },
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8.0),
-                            child: Row(
-                              children: [
-                                Icon(Icons.event_available),
-                                SizedBox(
-                                  width: 15,
-                                ),
-                                Text("Calificar actividad"),
-                              ],
-                            ),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () {
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          itemTap(context,
+                              text: "Ver actividad",
+                              icon: Icons.remove_red_eye_outlined,
+                              onTap: () => modalShowActivity(context, activity)),
+                          itemTap(context,
+                              text: "Calificar actividad",
+                              icon: Icons.event_available,
+                              onTap: () => Get.toNamed(Routes.PERSONAL_QUALIFICATION, arguments: {
+                                    "idactividad": activity.id,
+                                    "idclase": activity.idclase,
+                                    "idparcial": activity.idparcial,
+                                    "idcursoparalelo": activity.idcursoparalelo,
+                                    "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
+                                    "activa": activity.isActive,
+                                    "entrego": activity.entregado,
+                                  })),
+                          itemTap(context, text: "Editar actividad", icon: Icons.edit_outlined, onTap: () {
                             Get.back();
                             Get.toNamed(Routes.createActivitie, arguments: activity);
-                          },
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8.0),
-                            child: Row(
-                              children: [
-                                Icon(Icons.edit_outlined),
-                                SizedBox(
-                                  width: 15,
-                                ),
-                                Text("Editar actividad"),
-                              ],
-                            ),
-                          ),
-                        ),
-                        if (Get.isRegistered<PersonalActivityController>())
-                          InkWell(
-                            onTap: () async {
+                          }),
+                          if (Get.isRegistered<PersonalActivityController>())
+                            itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
                               Get.back();
                               var confirm = await confirmAlert(
                                 text: "¿Está seguro de eliminar esta actividad?",
@@ -315,27 +272,46 @@ modalBottomActions(
                               if (confirm ?? false) {
                                 Get.find<PersonalActivityController>().deleteActivity(activity.id!);
                               }
-                            },
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 8.0),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.delete_outline),
-                                  SizedBox(
-                                    width: 15,
-                                  ),
-                                  Text("Eliminar actividad"),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ],
+                            }),
+                        ],
+                      ),
                     )),
               )
             ],
           ),
         );
       });
+}
+
+InkWell itemTap(context, {required text, IconData? icon, required Function onTap}) {
+  return InkWell(
+    onTap: () {
+      Get.back();
+      onTap();
+    },
+    splashColor: Colors.transparent,
+    // highlightColor: Colors.red,
+    child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: Colors.transparent,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        // margin: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(
+          children: [
+            if (icon != null) Icon(icon, color: Get.theme.colorScheme.onPrimary),
+            if (icon != null) const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.normal),
+              ),
+            ),
+          ],
+        )),
+  );
 }
 
 modalShowActivity(context, Activity activity) {
@@ -520,20 +496,28 @@ modalBottomSubjects(
               ...topModal(title: "Asignaturas", subtitle: "Selecciona una asignatura para continuar"),
               Expanded(
                 child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                    ),
                     child: SingleChildScrollView(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: subjects.map((e) {
-                          return InkWell(
-                            onTap: () => {Get.back(), Get.toNamed(Routes.personalSubjectDashboard, arguments: e)},
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 5.0),
-                              child: Text(e.asignatura ?? ""),
-                            ),
-                          );
+                          return
+
+                              // InkWell(
+                              //   onTap: () => {Get.back(), Get.toNamed(Routes.personalSubjectDashboard, arguments: e)},
+                              //   child: Container(
+                              //     width: double.infinity,
+                              //     padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 5.0),
+                              //     child: Text(e.asignatura ?? ""),
+                              //   ),
+                              // );
+                              itemTap(context,
+                                  text: e.asignatura,
+                                  onTap: () =>
+                                      {Get.back(), Get.toNamed(Routes.personalSubjectDashboard, arguments: e)});
                         }).toList(),
                       ),
                     )),

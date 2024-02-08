@@ -17,6 +17,7 @@ class CardCurseWidget extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
+          splashColor: Colors.transparent,
           onTap: () => modalBottomSubjects(context, subjects),
           child: CardGenericWidget(
             isExpanded: true,

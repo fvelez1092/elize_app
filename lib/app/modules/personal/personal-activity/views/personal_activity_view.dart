@@ -84,6 +84,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                     child: Material(
                                       color: Colors.transparent,
                                       child: InkWell(
+                                        splashColor: Colors.transparent,
                                         onTap: () {
                                           if (controller.isLoading.value) return;
                                           modalBottomActions(context, controller.listActivitiesView[index]);

@@ -111,6 +111,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
                         child: Material(
                           color: Colors.transparent,
                           child: InkWell(
+                            splashColor: Colors.transparent,
                             onTap: () {
                               if (controller.isLoading.value) return;
                               modalBottomActions(context, controller.data!.aula.actividades[index]);
