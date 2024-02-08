@@ -31,30 +31,34 @@ class MyDrawer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (!GlobalMemory.to.isPersonal) const SizedBox(height: 15),
-            if (!GlobalMemory.to.isPersonal)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Obx(
-                  () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                          dashboardController.representativeSelected!.logoPeriodo != null
-                      ? Image.network(
-                          "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
-                          width: double.infinity,
-                          height: Get.height * 0.08,
-                          fit: BoxFit.contain,
-                          alignment: Alignment.center,
-                          // cacheHeight: 20 ,
-                        )
-                      : Image.asset(
-                          "assets/images/elize_logo.png",
-                          // width: double.infinity,
-                          // height: 50,
-                          fit: BoxFit.contain,
-                          // color: Get.theme.colorScheme.onSurface,
-                        ),
-                ),
+            const SizedBox(height: 15),
+            // if (!GlobalMemory.to.isPersonal)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Obx(
+                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                        (GlobalMemory.to.isPersonal
+                            ? GlobalMemory.to.institution.ultimoLogo != null
+                            : dashboardController.representativeSelected!.logoPeriodo != null)
+                    ? Image.network(
+                        GlobalMemory.to.isPersonal
+                            ? "$filesUrl/${GlobalMemory.to.institution.ultimoLogo!.path}"
+                            : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
+                        width: double.infinity,
+                        height: Get.height * 0.08,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        // cacheHeight: 20 ,
+                      )
+                    : Image.asset(
+                        "assets/images/elize_logo.png",
+                        width: double.infinity,
+                        height: Get.height * 0.08,
+                        fit: BoxFit.contain,
+                        // color: Get.theme.colorScheme.onSurface,
+                      ),
               ),
+            ),
             const SizedBox(height: 10),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15),
