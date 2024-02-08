@@ -100,6 +100,9 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
         cursos.where((element) => cursosParalelos.any((element2) => element2.idCurso == element.idCurso)).toList();
     // onSearchChanged();
 
+    list.add(const SizedBox(
+      height: 15,
+    ));
     for (var item in cursosView) {
       var cursesParaleloFilteredByCurse = cursosParalelos.where((element) => element.idCurso == item.idCurso).toList();
       var text = Text(item.nombre ?? "sin nombre",
@@ -107,13 +110,11 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
               fontSize: Get.height < 750 ? 13 : 15,
               fontWeight: FontWeight.w600,
               color: Get.theme.colorScheme.onSecondary));
-      list.add(const SizedBox(
-        height: 10,
-      ));
+
       list.add(text);
       // spacing
       list.add(const SizedBox(
-        height: 20,
+        height: 15,
       ));
       for (var item in cursesParaleloFilteredByCurse) {
         var subjects = controller.dataPartial?.clases
@@ -127,6 +128,9 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
           ),
         );
       }
+      list.add(const SizedBox(
+        height: 15,
+      ));
     }
     return list;
   }
