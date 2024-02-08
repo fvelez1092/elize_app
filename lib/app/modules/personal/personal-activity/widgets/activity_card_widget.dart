@@ -205,76 +205,77 @@ class ActivityCardWidget extends StatelessWidget {
               SizedBox(
                 height: Get.height < 750 ? 7 : 10,
               ),
-            Row(
-              children: [
-                // icon de doble check
-                Icon(
-                  Icons.check,
-                  color: Get.theme.colorScheme.onPrimary,
-                  size: Get.height < 750 ? 12 : 14,
-                ),
-                SizedBox(
-                  width: Get.height < 750 ? 3 : 5,
-                ),
-                Text(activity?.totalEntregas ?? "0",
-                    style: TextStyle(
-                        fontSize: Get.height < 750 ? 10 : 12,
-                        fontWeight: FontWeight.normal,
-                        // italics
-                        fontStyle: FontStyle.normal,
-                        color: Get.theme.colorScheme.onPrimary)),
-                // icon and text tortal archivos
-                SizedBox(
-                  width: Get.height < 750 ? 10 : 15,
-                ),
-                Icon(
-                  Icons.attach_file,
-                  color: Get.theme.colorScheme.onPrimary,
-                  size: Get.height < 750 ? 12 : 14,
-                ),
-                SizedBox(
-                  width: Get.height < 750 ? 3 : 5,
-                ),
-                Text(activity?.totalArchivos ?? "0",
-                    style: TextStyle(
-                        fontSize: Get.height < 750 ? 10 : 12,
-                        fontWeight: FontWeight.normal,
-                        // italics
-                        fontStyle: FontStyle.normal,
-                        color: Get.theme.colorScheme.onPrimary)),
-                // icon and text tortal comentarios
-                SizedBox(
-                  width: Get.height < 750 ? 10 : 15,
-                ),
-                Icon(
-                  Icons.comment_outlined,
-                  color: Get.theme.colorScheme.onPrimary,
-                  size: Get.height < 750 ? 12 : 14,
-                ),
-                SizedBox(
-                  width: Get.height < 750 ? 3 : 5,
-                ),
-                Text(activity?.totalComentarios ?? "0",
-                    style: TextStyle(
-                        fontSize: Get.height < 750 ? 10 : 12,
-                        fontWeight: FontWeight.normal,
-                        // italics
-                        fontStyle: FontStyle.normal,
-                        color: Get.theme.colorScheme.onPrimary)),
-                SizedBox(
-                  width: Get.height < 750 ? 10 : 15,
-                ),
-                if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0)
-                  ContainerTag(
-                    color: Get.theme.colorScheme.background,
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                    child: Text(
-                      "${activity?.totalCorrecciones ?? 0} correccion",
-                      style: TextStyle(color: ColorsApp.warning, fontSize: Get.height < 750 ? 10 : 12),
-                    ),
+            if (!isLoading.value)
+              Row(
+                children: [
+                  // icon de doble check
+                  Icon(
+                    Icons.check,
+                    color: Get.theme.colorScheme.onPrimary,
+                    size: Get.height < 750 ? 12 : 14,
                   ),
-              ],
-            ),
+                  SizedBox(
+                    width: Get.height < 750 ? 3 : 5,
+                  ),
+                  Text(activity?.totalEntregas ?? "0",
+                      style: TextStyle(
+                          fontSize: Get.height < 750 ? 10 : 12,
+                          fontWeight: FontWeight.normal,
+                          // italics
+                          fontStyle: FontStyle.normal,
+                          color: Get.theme.colorScheme.onPrimary)),
+                  // icon and text tortal archivos
+                  SizedBox(
+                    width: Get.height < 750 ? 10 : 15,
+                  ),
+                  Icon(
+                    Icons.attach_file,
+                    color: Get.theme.colorScheme.onPrimary,
+                    size: Get.height < 750 ? 12 : 14,
+                  ),
+                  SizedBox(
+                    width: Get.height < 750 ? 3 : 5,
+                  ),
+                  Text(activity?.totalArchivos ?? "0",
+                      style: TextStyle(
+                          fontSize: Get.height < 750 ? 10 : 12,
+                          fontWeight: FontWeight.normal,
+                          // italics
+                          fontStyle: FontStyle.normal,
+                          color: Get.theme.colorScheme.onPrimary)),
+                  // icon and text tortal comentarios
+                  SizedBox(
+                    width: Get.height < 750 ? 10 : 15,
+                  ),
+                  Icon(
+                    Icons.comment_outlined,
+                    color: Get.theme.colorScheme.onPrimary,
+                    size: Get.height < 750 ? 12 : 14,
+                  ),
+                  SizedBox(
+                    width: Get.height < 750 ? 3 : 5,
+                  ),
+                  Text(activity?.totalComentarios ?? "0",
+                      style: TextStyle(
+                          fontSize: Get.height < 750 ? 10 : 12,
+                          fontWeight: FontWeight.normal,
+                          // italics
+                          fontStyle: FontStyle.normal,
+                          color: Get.theme.colorScheme.onPrimary)),
+                  SizedBox(
+                    width: Get.height < 750 ? 10 : 15,
+                  ),
+                  if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0)
+                    ContainerTag(
+                      color: Get.theme.colorScheme.background,
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      child: Text(
+                        "${activity?.totalCorrecciones ?? 0} correccion",
+                        style: TextStyle(color: ColorsApp.warning, fontSize: Get.height < 750 ? 10 : 12),
+                      ),
+                    ),
+                ],
+              ),
             SizedBox(
               height: Get.height < 750 ? 7 : 10,
             ),
