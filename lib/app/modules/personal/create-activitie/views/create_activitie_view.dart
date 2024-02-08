@@ -379,7 +379,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
           ? Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "por favor, selecciona una fecha de entrega ",
+                "Por favor selecciona una fecha de entrega ",
                 style: TextStyle(
                   color: ColorsApp.red,
                   fontWeight: FontWeight.normal,
