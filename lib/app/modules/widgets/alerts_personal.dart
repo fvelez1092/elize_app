@@ -9,10 +9,11 @@ import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-modalFilesOrComent(context, {required Estudiante student, required bool activa, required bool entrego}) {
+modalFilesOrComent(context, {required Estudiante student, required bool activa}) {
   TextEditingController observationController = TextEditingController(
     text: student.observacion ?? "",
   );
@@ -162,7 +163,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa, 
                 controller: observationController,
                 next: false,
               ),
-              if (activa && entrego)
+              if (activa && student.entrego)
                 Row(
                   children: [
                     Obx(
@@ -262,6 +263,369 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa, 
           const SizedBox(height: 10),
         ],
       )));
+}
+
+modalQualificationAllStudents(
+  context, {
+  required Function(
+    dynamic,
+    String,
+  ) onTapSave,
+  required int decimal,
+  required String note,
+  required String observation,
+  required double maxNote,
+  required double minNote,
+  required bool isCuantitative,
+  required bool activa,
+}) {
+  final habilitarDeber = false.obs;
+  final habilitarPlazoExtendido = false.obs;
+  final dateview = "".obs;
+
+  TextEditingController observationController = TextEditingController(
+    text: observation,
+  );
+  TextEditingController notesController = TextEditingController(
+    text: note,
+  );
+  final value = false.obs;
+  // var length = 10;
+  Get.dialog(AlertDialog(
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(
+        Radius.circular(20),
+      ),
+    ),
+    title: const SizedBox(
+        // color: Colors.blue.shade100,
+        width: double.infinity,
+        child: Text("Agregar calificaion rápida",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              color: Color(0xff494949),
+            ))),
+    content: SizedBox(
+      width: Get.width * 0.4,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          isCuantitative
+              ? InputWidget(
+                  hintText: "Agrega calificación",
+                  maxLines: 1,
+                  controller: notesController,
+                  next: false,
+                  inputsFormaters: [
+                    // ignore: prefer_interpolation_to_compose_strings
+                    FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,' + decimal.toString() + '}')),
+                  ],
+                  onChangeF:
+                      // que no permita numeros mayores a 10
+                      (value) {
+                    // si la cadena esta vacia
+                    if (value.isEmpty) return;
+                    if (double.parse(value) > maxNote) {
+                      notesController.text = maxNote.toString();
+                      // cursor al final
+                      notesController.selection =
+                          TextSelection.fromPosition(TextPosition(offset: notesController.text.length));
+                    }
+                    // nota minima
+                    if (double.parse(value) < minNote) {
+                      notesController.text = minNote.toString();
+                      // cursor al final
+                      notesController.selection =
+                          TextSelection.fromPosition(TextPosition(offset: notesController.text.length));
+                    }
+                  },
+                  typeKeyboard: TextInputType.number,
+                  textAlign: TextAlign.center,
+                )
+              : Obx(() => Center(child: Checkbox(value: value.value, onChanged: (valuec) => value.value = valuec!))),
+          const SizedBox(height: 5),
+          InputWidget(
+            hintText: "Agrega observacion",
+            maxLines: 2,
+            controller: observationController,
+            next: false,
+          ),
+          const SizedBox(
+            height: 5,
+          ),
+          Obx(() => habilitarPlazoExtendido.value && dateview.value.isEmpty
+              ? Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    "por favor, selecciona una fecha de entrega",
+                    style: TextStyle(
+                      color: ColorsApp.red,
+                      fontWeight: FontWeight.normal,
+                      fontSize: Get.height < 750 ? 11 : 12,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink()),
+          const SizedBox(height: 10),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () {
+          Get.back();
+        },
+        child: const Text(
+          "Cancelar",
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: Color(0xff494949),
+          ),
+        ),
+      ),
+      TextButton(
+        onPressed: () {
+          var habilitarDeberValue = habilitarDeber.value;
+          var habilitarPlazoExtendidoValue = habilitarPlazoExtendido.value;
+          if (habilitarDeberValue || habilitarPlazoExtendidoValue) {
+            if (habilitarPlazoExtendidoValue && dateview.value.isEmpty) {
+              showSnackBar("seleccione fecha de plazo extendido", type: TypeSnackBar.warning);
+              return;
+            }
+          } else {
+            if (isCuantitative ? notesController.text.isEmpty : false) {
+              showSnackBar("debes agregar una calificación", type: TypeSnackBar.warning);
+              return;
+            }
+          }
+          onTapSave(
+            isCuantitative ? notesController.text : value.value,
+            observationController.text,
+          );
+          Get.back();
+        },
+        style: TextButton.styleFrom(
+          backgroundColor: Get.theme.colorScheme.secondary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 10,
+          ),
+          child: Text(
+            "Agregar",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
+              color: Get.theme.colorScheme.surface,
+            ),
+          ),
+        ),
+      ),
+    ],
+    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+    actionsPadding: const EdgeInsets.only(right: 20, bottom: 10),
+  ));
+}
+
+modalHabilitarAllStudents(
+  context, {
+  required Function(
+    bool,
+    bool,
+    DateTime?,
+    TimeOfDay?,
+  ) onTapSave,
+  required bool activa,
+}) {
+  final habilitarDeber = false.obs;
+  final habilitarPlazoExtendido = false.obs;
+  DateTime? fechaDeberExtendido;
+  TimeOfDay? timeDeberExtendido;
+  final dateview = "".obs;
+
+  // var length = 10;
+  Get.dialog(AlertDialog(
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(
+        Radius.circular(20),
+      ),
+    ),
+    title: const SizedBox(
+        // color: Colors.blue.shade100,
+        width: double.infinity,
+        child: Text("Agregar calificaion rápida",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              color: Color(0xff494949),
+            ))),
+    content: SizedBox(
+      width: Get.width * 0.4,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (activa)
+            Row(
+              children: [
+                Obx(
+                  () => Checkbox(
+                    splashRadius: 25,
+                    value: habilitarDeber.value,
+                    onChanged: (value) => habilitarDeber.value = value!,
+                  ),
+                ),
+                const Text("Habilitar deber", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+              ],
+            ),
+          if (!activa)
+            Row(
+              children: [
+                Obx(
+                  () => Checkbox(
+                    value: habilitarPlazoExtendido.value,
+                    onChanged: (value) => habilitarPlazoExtendido.value = value!,
+                  ),
+                ),
+                const Expanded(
+                    child: Text(
+                  "Habilitar plazo extendido",
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                )),
+              ],
+            ),
+          const SizedBox(height: 5),
+          Obx(() => habilitarPlazoExtendido.value
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(5),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: () => showSelectDateTime(
+                          text: "Selecciona fecha y hora",
+                          fecha: fechaDeberExtendido,
+                          callback: (DateTime? date, TimeOfDay? time) {
+                            fechaDeberExtendido = date;
+                            timeDeberExtendido = time;
+                            if (date != null && time != null) {
+                              dateview.value =
+                                  "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}";
+                            } else {
+                              dateview.value = "";
+                            }
+                          },
+                          time: timeDeberExtendido),
+                      child: Ink(
+                        // decoration: BoxDecoration(
+                        //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                        //   borderRadius: BorderRadius.circular(5),
+                        //   // elevacion
+                        // ),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(5),
+
+                            // elevacion
+                          ),
+                          child: Text(
+                            dateview.value.isEmpty ? "Seleccionar fecha para plazo extendido" : dateview.value,
+                            style: TextStyle(
+                              color: ColorsApp.black,
+                              fontWeight: FontWeight.normal,
+                              fontSize: Get.height < 750 ? 11 : 12,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink()),
+          const SizedBox(
+            height: 5,
+          ),
+          Obx(() => habilitarPlazoExtendido.value && dateview.value.isEmpty
+              ? Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    "por favor, selecciona una fecha de entrega",
+                    style: TextStyle(
+                      color: ColorsApp.red,
+                      fontWeight: FontWeight.normal,
+                      fontSize: Get.height < 750 ? 11 : 12,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink()),
+          const SizedBox(height: 10),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () {
+          Get.back();
+        },
+        child: const Text(
+          "Cancelar",
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: Color(0xff494949),
+          ),
+        ),
+      ),
+      TextButton(
+        onPressed: () {
+          var habilitarDeberValue = habilitarDeber.value;
+          var habilitarPlazoExtendidoValue = habilitarPlazoExtendido.value;
+          if (habilitarDeberValue || habilitarPlazoExtendidoValue) {
+            if (habilitarPlazoExtendidoValue && dateview.value.isEmpty) {
+              showSnackBar("seleccione fecha de plazo extendido", type: TypeSnackBar.warning);
+              return;
+            }
+          }
+          onTapSave(
+            habilitarDeberValue,
+            habilitarPlazoExtendidoValue,
+            fechaDeberExtendido,
+            timeDeberExtendido,
+          );
+          Get.back();
+        },
+        style: TextButton.styleFrom(
+          backgroundColor: Get.theme.colorScheme.secondary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 10,
+          ),
+          child: Text(
+            "Agregar",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
+              color: Get.theme.colorScheme.surface,
+            ),
+          ),
+        ),
+      ),
+    ],
+    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+    actionsPadding: const EdgeInsets.only(right: 20, bottom: 10),
+  ));
 }
 
 void showModalRoles({required List<Rol> roles, required indexPeriod}) {

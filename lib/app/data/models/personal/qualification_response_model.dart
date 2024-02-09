@@ -86,6 +86,7 @@ class Estudiante {
   bool? habilitarPlazoExtendido;
   DateTime? fechaDeberExtendido;
   bool changeModal = false;
+  bool entrego;
 
   Estudiante({
     this.idmatricula,
@@ -100,6 +101,7 @@ class Estudiante {
     this.habilitarDeber,
     this.habilitarPlazoExtendido,
     this.fechaDeberExtendido,
+    this.entrego = false,
   });
 
   factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
@@ -118,6 +120,7 @@ class Estudiante {
         habilitarDeber: jsonn["habilitarDeber"],
         habilitarPlazoExtendido: jsonn["habilitarPlazo"],
         fechaDeberExtendido: jsonn["fechaExtendida"] == null ? null : DateTime.parse(jsonn["fechaExtendida"]),
+        entrego: jsonn["entregado"] ?? false,
       );
 
   Map<String, dynamic> toNotas() => {

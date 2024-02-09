@@ -3,6 +3,7 @@ import 'package:elize/app/data/providers/personal/qualification_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -134,6 +135,7 @@ class PersonalQualificationController extends GetxController {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
     } catch (e) {
+      if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;
@@ -148,12 +150,7 @@ class PersonalQualificationController extends GetxController {
         // refreshController.refreshCompleted();
         return;
       }
-
-      if (allStudents.value) {
-        if (noteAllstudents.isEmpty) {
-          showSnackBar("Debe ingresar una nota para todos los estudiantes", type: TypeSnackBar.warning);
-          return;
-        }
+      if (allStudents.value && noteAllstudents.isEmpty) {
         for (var element in data!.estudiantes!) {
           if (isCuantitative) {
             element.calificacion = noteAllstudents;
@@ -206,7 +203,10 @@ class PersonalQualificationController extends GetxController {
     }
   }
 
-  void putNoteAllStudents(dynamic note, String observation) {
+  void putNoteAllStudents(
+    dynamic note,
+    String observation,
+  ) {
     // noteAllstudents = note;
     // observationAllstudents = observation;
     // ahora poner nota a todos los estudiantes seleccionados
@@ -222,5 +222,22 @@ class PersonalQualificationController extends GetxController {
       }
     }
     allStudents.value = false;
+  }
+
+  // function for put habilitarDeber habilitar p[lazo extendido]
+  void putHabilitarDeber(bool habilitarDeber, bool habilitarPlazoExtendido, DateTime? fechaPlazoExtendido, TimeOfDay? time) {
+    for (var element in data!.estudiantes!) {
+      if (studentsSelected[data!.estudiantes!.indexOf(element)].value) {
+        // si son diferentes habilitarDeber, habilitarPlazoExtendido, fechaPlazoExtendido, changeModal = true
+        if ((element.habilitarDeber ?? false) != habilitarDeber ||
+            (element.habilitarPlazoExtendido ?? false) != habilitarPlazoExtendido ||
+            element.fechaDeberExtendido != fechaPlazoExtendido) {
+          element.changeModal = true;
+        }
+        element.habilitarDeber = element.entrego ? habilitarDeber : false;
+        element.habilitarPlazoExtendido = habilitarPlazoExtendido;
+        element.fechaDeberExtendido = habilitarPlazoExtendido ? DateTime(fechaPlazoExtendido!.year, fechaPlazoExtendido.month, fechaPlazoExtendido.day, time!.hour, time.minute) : null;
+      }
+    }
   }
 }

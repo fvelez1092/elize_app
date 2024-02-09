@@ -165,7 +165,7 @@ class CreateActivitieController extends GetxController {
     }
     if (studentsPick.isNotEmpty) {
       return Get.toNamed(
-        Routes.studentPick,
+        Routes.personalStudentPick,
         arguments: studentsPick,
       );
     }
@@ -179,7 +179,7 @@ class CreateActivitieController extends GetxController {
     if (response.ok) {
       studentsPick.value = response.datos;
       Get.toNamed(
-        Routes.studentPick,
+        Routes.personalStudentPick,
         arguments: studentsPick,
       );
     } else {

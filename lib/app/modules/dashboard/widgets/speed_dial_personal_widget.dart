@@ -77,9 +77,9 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                     onTap: e.privilegios.first.registrar
                         ? () {
                             if (e.id == 90) {
-                              Get.toNamed(Routes.createActivitie);
+                              Get.toNamed(Routes.personalCreateActivitie);
                             } else if (e.id == 109) {
-                              Get.toNamed(Routes.createResource);
+                              Get.toNamed(Routes.personalCreateResource);
                             }
                           }
                         : null,

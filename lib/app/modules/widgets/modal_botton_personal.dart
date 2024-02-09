@@ -9,11 +9,9 @@ import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
-import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 // import 'package:get/get.dart';
 
@@ -250,7 +248,7 @@ modalBottomActions(
                           itemTap(context,
                               text: "Calificar actividad",
                               icon: Icons.event_available,
-                              onTap: () => Get.toNamed(Routes.PERSONAL_QUALIFICATION, arguments: {
+                              onTap: () => Get.toNamed(Routes.personalQualification, arguments: {
                                     "idactividad": activity.id,
                                     "idclase": activity.idclase,
                                     "idparcial": activity.idparcial,
@@ -261,7 +259,7 @@ modalBottomActions(
                                   })),
                           itemTap(context, text: "Editar actividad", icon: Icons.edit_outlined, onTap: () {
                             Get.back();
-                            Get.toNamed(Routes.createActivitie, arguments: activity);
+                            Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
                           }),
                           if (Get.isRegistered<PersonalActivityController>())
                             itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
@@ -526,141 +524,6 @@ modalBottomSubjects(
           ),
         );
       });
-}
-
-modalQualificationAllStudents(
-  context, {
-  required Function(
-    dynamic,
-    String,
-  ) onTapSave,
-  required int decimal,
-  required String note,
-  required String observation,
-  required double maxNote,
-  required double minNote,
-  required bool isCuantitative,
-}) {
-  TextEditingController observationController = TextEditingController(
-    text: observation,
-  );
-  TextEditingController notesController = TextEditingController(
-    text: note,
-  );
-  final value = false.obs;
-  // var length = 10;
-  Get.dialog(AlertDialog(
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(
-        Radius.circular(20),
-      ),
-    ),
-    title: const SizedBox(
-        // color: Colors.blue.shade100,
-        width: double.infinity,
-        child: Text("Agregar calificaion rápida",
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              color: Color(0xff494949),
-            ))),
-    content: SizedBox(
-      width: Get.width * 0.4,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          isCuantitative
-              ? InputWidget(
-                  hintText: "Agrega calificación",
-                  maxLines: 1,
-                  controller: notesController,
-                  next: false,
-                  inputsFormaters: [
-                    // ignore: prefer_interpolation_to_compose_strings
-                    FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,' + decimal.toString() + '}')),
-                  ],
-                  onChangeF:
-                      // que no permita numeros mayores a 10
-                      (value) {
-                    // si la cadena esta vacia
-                    if (value.isEmpty) return;
-                    if (double.parse(value) > maxNote) {
-                      notesController.text = maxNote.toString();
-                      // cursor al final
-                      notesController.selection =
-                          TextSelection.fromPosition(TextPosition(offset: notesController.text.length));
-                    }
-                    // nota minima
-                    if (double.parse(value) < minNote) {
-                      notesController.text = minNote.toString();
-                      // cursor al final
-                      notesController.selection =
-                          TextSelection.fromPosition(TextPosition(offset: notesController.text.length));
-                    }
-                  },
-                  typeKeyboard: TextInputType.number,
-                  textAlign: TextAlign.center,
-                )
-              : Obx(() => Center(child: Checkbox(value: value.value, onChanged: (valuec) => value.value = valuec!))),
-          const SizedBox(height: 5),
-          InputWidget(
-            hintText: "Agrega observacion",
-            maxLines: 2,
-            controller: observationController,
-            next: false,
-          ),
-          const SizedBox(height: 10),
-        ],
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () {
-          Get.back();
-        },
-        child: const Text(
-          "Cancelar",
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: Color(0xff494949),
-          ),
-        ),
-      ),
-      TextButton(
-        onPressed: () {
-          if (isCuantitative ? notesController.text.isEmpty : false) {
-            showSnackBar("debes agregar una calificación", type: TypeSnackBar.warning);
-            return;
-          }
-          onTapSave(isCuantitative ? notesController.text : value.value, observationController.text);
-          Get.back();
-        },
-        style: TextButton.styleFrom(
-          backgroundColor: Get.theme.colorScheme.secondary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-          ),
-          child: Text(
-            "Agregar",
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.normal,
-              color: Get.theme.colorScheme.surface,
-            ),
-          ),
-        ),
-      ),
-    ],
-    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-    actionsPadding: const EdgeInsets.only(right: 20, bottom: 10),
-  ));
 }
 
 List<Widget> topModal(

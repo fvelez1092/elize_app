@@ -109,7 +109,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
           floatingActionButton: GestureDetector(
             onTap: () {
               if (controller.isLoading.value) return;
-              Get.toNamed(Routes.createActivitie);
+              Get.toNamed(Routes.personalCreateActivitie);
             },
             child: Container(
               height: 45,

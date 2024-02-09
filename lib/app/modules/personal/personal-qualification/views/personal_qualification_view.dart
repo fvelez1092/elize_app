@@ -4,8 +4,8 @@ import 'package:elize/app/modules/personal/personal-qualification/widgets/studen
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/modules/widgets/alerts_personal.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
-import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -203,30 +203,56 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
               //       ?
               Obx(
                 () => controller.allStudents.value
-                    ? GestureDetector(
-                        onTap: () {
-                          modalQualificationAllStudents(context,
+                    ? Wrap(spacing: 5, children: [
+                        GestureDetector(
+                          onTap: () {
+                            modalHabilitarAllStudents(
+                              context,
+                              onTapSave: controller.putHabilitarDeber,
+                              activa: controller.activa,
+                            );
+                          },
+                          child: Container(
+                              decoration: BoxDecoration(
+                                color: Get.theme.colorScheme.onPrimaryContainer,
+                                borderRadius: BorderRadius.circular(100),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Icon(
+                                  Icons.timer_outlined,
+                                  color: Get.theme.colorScheme.surface,
+                                ),
+                              )),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            modalQualificationAllStudents(
+                              context,
                               onTapSave: controller.putNoteAllStudents,
                               decimal: controller.data?.decimals ?? 2,
                               note: controller.noteAllstudents,
                               observation: controller.observationAllstudents,
                               maxNote: (double.parse(controller.data?.notaMaxima ?? "10")),
                               minNote: (double.parse(controller.data?.notaMinima ?? "0")),
-                              isCuantitative: controller.isCuantitative);
-                        },
-                        child: Container(
-                            decoration: BoxDecoration(
-                              color: Get.theme.colorScheme.onPrimaryContainer,
-                              borderRadius: BorderRadius.circular(100),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Icon(
-                                Icons.fact_check_outlined,
-                                color: Get.theme.colorScheme.surface,
+                              isCuantitative: controller.isCuantitative,
+                              activa: controller.activa,
+                            );
+                          },
+                          child: Container(
+                              decoration: BoxDecoration(
+                                color: Get.theme.colorScheme.onPrimaryContainer,
+                                borderRadius: BorderRadius.circular(100),
                               ),
-                            )),
-                      )
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Icon(
+                                  Icons.fact_check_outlined,
+                                  color: Get.theme.colorScheme.surface,
+                                ),
+                              )),
+                        ),
+                      ])
                     : const SizedBox.shrink(),
               )
               // : const SizedBox.shrink(),

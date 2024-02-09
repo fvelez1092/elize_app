@@ -43,10 +43,11 @@ class StudentRowQualificationWidget extends StatelessWidget {
       child: InkWell(
         onTap: () {
           // if (student?.archivoIcono ?? false) {
-          modalFilesOrComent(context,
-              student: student!,
-              activa: Get.find<PersonalQualificationController>().activa,
-              entrego: Get.find<PersonalQualificationController>().entrego);
+          modalFilesOrComent(
+            context,
+            student: student!,
+            activa: Get.find<PersonalQualificationController>().activa,
+          );
           // }
         },
         child: Row(
