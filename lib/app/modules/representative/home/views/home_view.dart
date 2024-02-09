@@ -73,11 +73,13 @@ class HomeView extends GetView<HomeController> {
                           Get.toNamed(Routes.classActivityDetail, arguments: controller.pendingActivity[index]);
                         }
                       },
-                      child: CardGenericWidget(
+                      child: Container(
                         margin: const EdgeInsets.only(right: 15),
-                        child: ActivitiePendingWidget(
-                          activity: controller.loadingActivities.value ? null : controller.pendingActivity[index],
-                          loading: controller.loadingActivities.value,
+                        child: CardGenericWidget(
+                          child: ActivitiePendingWidget(
+                            activity: controller.loadingActivities.value ? null : controller.pendingActivity[index],
+                            loading: controller.loadingActivities.value,
+                          ),
                         ),
                       ),
                     );
@@ -122,12 +124,15 @@ class HomeView extends GetView<HomeController> {
                           controller.dontReadComunications[index],
                         );
                       },
-                      child: CardGenericWidget(
+                      child: Container(
                         margin: const EdgeInsets.only(right: 15),
-                        child: NewComunicationWidget(
-                          comunication:
-                              controller.loadingADrComunications.value ? null : controller.dontReadComunications[index],
-                          loafing: controller.loadingADrComunications.value,
+                        child: CardGenericWidget(
+                          child: NewComunicationWidget(
+                            comunication: controller.loadingADrComunications.value
+                                ? null
+                                : controller.dontReadComunications[index],
+                            loafing: controller.loadingADrComunications.value,
+                          ),
                         ),
                       ),
                     );
