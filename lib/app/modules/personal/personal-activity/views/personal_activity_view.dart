@@ -112,8 +112,8 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
               Get.toNamed(Routes.createActivitie);
             },
             child: Container(
-              height: 55,
-              width: 55,
+              height: 45,
+              width: 45,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.primary,
                 borderRadius: BorderRadius.circular(10),

@@ -14,7 +14,7 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       // animatedIcon: AnimatedIcons.menu_close,
       // icon: Icons.add, // cambiar el icono de hamburguesa
       // activeIcon: Icons.close, // cambiar el icono de cerrar
-      animatedIconTheme: const IconThemeData(size: 22.0),
+      animatedIconTheme: const IconThemeData(size: 25.0),
       closeManually: false,
       spacing: 10,
       curve: Curves.bounceIn,
@@ -29,8 +29,9 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       foregroundColor: Colors.white,
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      childrenButtonSize: const Size(50, 55),
-      buttonSize: const Size(55, 55),
+      childrenButtonSize: const Size(43, 53),
+      buttonSize: const Size(45, 45),
+      spaceBetweenChildren: 7,
 
       // childPadding: const EdgeInsets.all(0),
       // shape: const CircleBorder(),
@@ -40,28 +41,26 @@ class SpeedDialPersonalWidget extends StatelessWidget {
               // este tiene una propiedad que es una lista por cada item quiero un speedDialChild
               e.actividades.where((element) => element.privilegios.first.visualizar).map((e) => SpeedDialChild(
                     // borde rectangular redondeado con padding
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     elevation: 0,
+                    // foregroundColor: Colors.transparent,
 
                     label: e.actividad,
                     child: Icon(
                       //iconDataSpeedPersonal(hexaintFromString("0xe038")),
-                      Icons.add,
-                      size: 20,
-                      color: Get.theme.colorScheme.onSurface,
+                      e.id == 90 || e.id == 109 ? Icons.note_alt_outlined : Icons.add,
+                      size: 25,
+                      color: ColorsApp.black,
                     ),
                     backgroundColor: ColorsApp.speelchildColor,
+
                     // label: e.actividad,
                     labelWidget: Container(
                       // width: Get.width - 80,
+                      margin: const EdgeInsets.only(right: 10),
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: const BoxDecoration(
-                          // borderRadius: BorderRadius.circular(10),
-                          // color:
-                          // Colors.transparent
-                          // Get.theme.colorScheme.primary,
-                          ),
-                      clipBehavior: Clip.antiAlias,
+
+                      // clipBehavior: Clip.antiAlias,
                       child: Text(
                         e.actividad,
                         style: TextStyle(
@@ -72,6 +71,9 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                         textAlign: TextAlign.center,
                       ),
                     ),
+                    // onLongPress: null,
+                    // labelBackgroundColor: Colors.transparent,
+                    visible: true,
                     onTap: e.privilegios.first.registrar
                         ? () {
                             if (e.id == 90) {
