@@ -298,28 +298,28 @@ class AppPages {
       binding: JustificationRegisterBinding(),
     ),
     GetPage(
-      name: _Paths.createActivitie,
+      name: _Paths.personalCreateActivitie,
       page: () => const CreateActivitieView(),
       arguments: Activity,
       binding: CreateActivitieBinding(),
     ),
     GetPage(
-      name: _Paths.createResource,
+      name: _Paths.personalCreateResource,
       page: () => const CreateResourceView(),
       binding: CreateResourceBinding(),
     ),
     GetPage(
-      name: _Paths.homePersonal,
+      name: _Paths.personalHome,
       page: () => const HomePersonalView(),
       binding: HomePersonalBinding(),
     ),
     GetPage(
-      name: _Paths.personmalComunication,
+      name: _Paths.personalComunication,
       page: () => PersonalComunicationView(),
       binding: PersonalComunicationBinding(),
     ),
     GetPage(
-      name: _Paths.studentPick,
+      name: _Paths.personalStudentPick,
       page: () => const StudentPickView(),
       binding: StudentPickBinding(),
     ),
@@ -342,7 +342,7 @@ class AppPages {
       binding: PersonalActivitieBinding(),
     ),
     GetPage(
-      name: _Paths.PERSONAL_QUALIFICATION,
+      name: _Paths.personalQualification,
       page: () => const PersonalQualificationView(),
       arguments: Map<String, int>,
       binding: PersonalQualificationBinding(),
