@@ -65,7 +65,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
             isSearching: controller.isLoading,
             isOffline: true,
           ),
-          SizedBox(height: Get.height < 750 ? 4 : 5),
+          // SizedBox(height: Get.height < 750 ? 4 : 5),
           Expanded(
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),

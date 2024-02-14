@@ -5,6 +5,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import 'alerts_personal.dart';
 // import 'package:get/get.dart';
@@ -45,14 +46,17 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            representatives != null
-                                ? dashboardController.onTapCardChangeRepresentativeRole(
-                                    index: index,
-                                  )
-                                : showModalRoles(
-                                    roles: GlobalMemory.to.accessType.datosPersonal![index].roles,
-                                    indexPeriod: index,
-                                  );
+                            if (representatives != null) {
+                              dashboardController.onTapCardChangeRepresentativeRole(
+                                index: index,
+                              );
+                            } else {
+                              Get.back();
+                              showModalRoles(
+                                roles: GlobalMemory.to.accessType.datosPersonal![index].roles,
+                                indexPeriod: index,
+                              );
+                            }
                           },
                           child: CardRepresentateWidget(
                             names: representatives?[index].estudiante ?? periodos![index].periodo,

@@ -8,6 +8,7 @@ import 'package:elize/app/modules/representative/comunications/controllers/comun
 import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -146,6 +147,19 @@ class DashboardController extends GetxController {
   void onTapCardChangeRepresentativeRole({required int index, int? indexPeriod}) async {
     // GlobalMemory.to.representativeSelected = index;
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return;
+      }
+      if (!GlobalMemory.to.isPersonal) {
+        // GlobalMemory.to.representativeSelected = index;
+      } else {
+        if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
+          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+        }
+        GlobalMemory.to.rolSelectedIndex = index;
+      }
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
