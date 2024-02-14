@@ -120,7 +120,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
 
   Column cardActivities() {
     var styleSubTitle = TextStyle(
-        fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.w300, color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 11 : 13, fontWeight: FontWeight.w300, color: Get.theme.colorScheme.onPrimary);
     return Column(
       children: [
         Container(
@@ -325,7 +325,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
 
   CardGenericWidget cardGeneral() {
     var styleSubTitle = TextStyle(
-        fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 11 : 13, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
     return CardGenericWidget(
         isExpanded: true,
         padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 22),

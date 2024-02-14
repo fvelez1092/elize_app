@@ -31,11 +31,14 @@ Future<void> inicializeOneSignal(String apiKey) async {
     var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
     GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
-      Get.find<DashboardController>().gotoNotification(
-        c: notification.datos,
-        tab: notification.tab,
-        idRepresentative: notification.idpersonaEstudiante,
-      );
+      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+        Get.find<DashboardController>().goToComunicationFromNotification(
+          c: notification.datos,
+          tab: notification.tab,
+          idAccessType: notification.idAccessType,
+          idRepresentative: notification.idpersonaEstudiante,
+        );
+      }
     }
   });
 
@@ -50,7 +53,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
       var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
       if (Get.isRegistered<HomeController>()) {
-        if (notification.idpersonaEstudiante == dashboardController.representativeSelected!.idpersonaEstudiante) {
+        if (notification.idpersonaEstudiante == dashboardController.representativeSelected?.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
           var cc = Get.find<ComunicationsController>();
           if (notification.tab == Tab.comunicacion) {

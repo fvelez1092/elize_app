@@ -10,27 +10,28 @@ import 'package:elize/app/data/models/representative/comunication_response_model
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
     NotificationResponseModel.fromJson(json.decode(str));
 
-String notificationResponseModelToJson(NotificationResponseModel data) =>
-    json.encode(data.toJson());
+String notificationResponseModelToJson(NotificationResponseModel data) => json.encode(data.toJson());
 
 class NotificationResponseModel {
   NotificationResponseModel({
     required this.ok,
     required this.tab,
     required this.idpersonaEstudiante,
+    required this.idAccessType,
     required this.datos,
   });
 
   bool ok;
   Tab tab;
-        int idpersonaEstudiante;
+  int idpersonaEstudiante;
+  int idAccessType;
   dynamic datos;
 
-  factory NotificationResponseModel.fromJson(Map<String, dynamic> json) =>
-      NotificationResponseModel(
+  factory NotificationResponseModel.fromJson(Map<String, dynamic> json) => NotificationResponseModel(
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
         idpersonaEstudiante: json["idpersona_estudiante"],
+        idAccessType: json["id_tipo_acceso"],
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
             ? Comunication.fromJson(json["datos"])
             : Datos.fromJson(json["datos"]),
@@ -40,6 +41,7 @@ class NotificationResponseModel {
         "ok": ok,
         "tab": tapValues.reverse[tab],
         "idpersona_estudiante": idpersonaEstudiante,
+        "id_tipo_acceso": idAccessType,
         "datos": datos.toJson(),
       };
 }
@@ -58,7 +60,7 @@ class Datos {
   });
 
   int id;
-  
+
   String asunto;
   String contenido;
   String tipoComunicacion;
@@ -73,21 +75,17 @@ class Datos {
         asunto: json["asunto"],
         contenido: json["contenido"],
         tipoComunicacion: json["tipo_comunicacion"],
-        prioridadComunicacion:
-            prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
+        prioridadComunicacion: prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
         tab: tapValues.map[json["tab"]]!,
         archivos: json["archivos"] != null && json["archivos"].isNotEmpty
-            ? List<MyFiles>.from(
-                json["archivos"].map((x) => MyFiles.fromJson(x)))
+            ? List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x)))
             : [],
         // archivosUrl: json["archivosUrl"]!=null && json["archivosUrl"].isNotEmpty
         //     ? filesFromJson(json["archivosUrl"])
         //     : [],
       );
-
- 
 }
 
 enum Tab { colecturia, comunicacion, actividad, calendario }

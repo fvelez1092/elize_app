@@ -58,11 +58,14 @@ class DashboardController extends GetxController {
     // 2.5.delay(() => checkNotification());
     if (GlobalMemory.to.dataNotification != null) {
       // showModal("title", "message");
-      gotoNotification(
-        c: GlobalMemory.to.dataNotification!.datos,
-        tab: GlobalMemory.to.dataNotification!.tab,
-        idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
-      );
+      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+        goToComunicationFromNotification(
+          c: GlobalMemory.to.dataNotification!.datos,
+          tab: GlobalMemory.to.dataNotification!.tab,
+          idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
+          idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
+        );
+      }
     }
     super.onReady();
   }
@@ -75,55 +78,98 @@ class DashboardController extends GetxController {
   //   }
   // }
 
-  gotoNotification({required Comunication c, required Tab tab, required int idRepresentative}) async {
+  goToComunicationFromNotification(
+      {required Comunication c, required Tab tab, required int idRepresentative, required int idAccessType}) async {
     //  showModal("title", "message");
 
-    if (tab == Tab.comunicacion) {
-      if (!GlobalMemory.to.isPersonal) {
-        int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
-        if (idRepresentative != idRepresentativeActual) {
-          var representative =
-              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+    if (!GlobalMemory.to.isPersonal) {
+      int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+      if (idRepresentative != idRepresentativeActual) {
+        var representative =
+            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
 
-          // var modules = GlobalMemory.to.haveModulesFromRepresentative(
-          //     idPerosnaEstudiante: idRepresentative);
-          // var index =
-          //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
-          // GlobalMemory.to.representativeSelected = index;
-          var response = await fetchInitialData(
-            idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: representative.idperiodo,
-            idpersona: GlobalMemory.to.institution.idpersona,
-            idpersonaEstudiante: representative.idpersonaEstudiante,
-            indexRol: null,
-            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-            plataforma: "MÓVIL",
-            serie: GlobalMemory.to.userIdDevice!,
-          );
+        // var modules = GlobalMemory.to.haveModulesFromRepresentative(
+        //     idPerosnaEstudiante: idRepresentative);
+        // var index =
+        //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        // GlobalMemory.to.representativeSelected = index;
+        var response = await fetchInitialData(
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idperiodo: representative.idperiodo,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante: representative.idpersonaEstudiante,
+          indexRol: null,
+          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+          plataforma: "MÓVIL",
+          serie: GlobalMemory.to.userIdDevice!,
+        );
 
-          if (response.ok) {
-            // await GlobalMemory.to.saveModulesFromRepresentative(
-            //     modules: response, id: representative.idpersonaEstudiante);
-            if (response.recuperacion) {
-              return Get.offAndToNamed(Routes.confirmPassword);
-            }
-            return Get.offAllNamed(Routes.dashboard, arguments: response);
-          } else {
-            if (response.exit == true && GlobalMemory.to.isLogout == false) {
-              logout(text: response.observacion);
-            } else {
-              showSnackBar(response.observacion, type: TypeSnackBar.warning);
-            }
+        if (response.ok) {
+          // await GlobalMemory.to.saveModulesFromRepresentative(
+          //     modules: response, id: representative.idpersonaEstudiante);
+          if (response.recuperacion) {
+            return Get.offAndToNamed(Routes.confirmPassword);
           }
-
-          // return Get.offAllNamed(Routes.dashboard, arguments: response);
+          return Get.offAllNamed(Routes.dashboard, arguments: response);
+        } else {
+          if (response.exit == true && GlobalMemory.to.isLogout == false) {
+            logout(text: response.observacion);
+          } else {
+            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          }
         }
-        Get.find<ComunicationsController>().onTapComunication(c);
+
+        // return Get.offAllNamed(Routes.dashboard, arguments: response);
       }
+      Get.find<ComunicationsController>().onTapComunication(c);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
+    } else {
+      // primero tengo que validar si estoy en este mismo tipo de acceso
+      if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
+        // tengo que setear el tipo de acceso
+        var index =
+            GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+        GlobalMemory.to.saveAccessTypeSelected(index);
+        // setear el representante
+
+        GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);
+
+        var representative =
+            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        var response = await fetchInitialData(
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idperiodo: representative.idperiodo,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante: representative.idpersonaEstudiante,
+          indexRol: null,
+          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+          plataforma: "MÓVIL",
+          serie: GlobalMemory.to.userIdDevice!,
+        );
+
+        if (response.ok) {
+          // await GlobalMemory.to.saveModulesFromRepresentative(
+          //     modules: response, id: representative.idpersonaEstudiante);
+          if (response.recuperacion) {
+            return Get.offAndToNamed(Routes.confirmPassword);
+          }
+          return Get.offAllNamed(Routes.dashboard, arguments: response);
+        } else {
+          if (response.exit == true && GlobalMemory.to.isLogout == false) {
+            logout(text: response.observacion);
+          } else {
+            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          }
+        }
+        Get.find<ComunicationsController>().onTapComunication(c);
+
+        // remove notification
+        GlobalMemory.to.dataNotification = null;
+      }
     }
   }
 
