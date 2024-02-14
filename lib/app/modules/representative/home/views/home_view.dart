@@ -72,9 +72,11 @@ class HomeView extends GetView<HomeController> {
                         if (!controller.loadingActivities.value) {
                           Get.toNamed(Routes.classActivityDetail, arguments: controller.pendingActivity[index]);
                         }
+                        print("cargando");
                       },
                       child: Container(
                         margin: const EdgeInsets.only(right: 15),
+                        color: Colors.transparent,
                         child: CardGenericWidget(
                           child: ActivitiePendingWidget(
                             activity: controller.loadingActivities.value ? null : controller.pendingActivity[index],
@@ -126,6 +128,7 @@ class HomeView extends GetView<HomeController> {
                       },
                       child: Container(
                         margin: const EdgeInsets.only(right: 15),
+                        color: Colors.transparent,
                         child: CardGenericWidget(
                           child: NewComunicationWidget(
                             comunication: controller.loadingADrComunications.value
