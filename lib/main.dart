@@ -65,7 +65,6 @@ void main() async {
 
           theme: lightTheme,
           // darkTheme: darkTheme,
-
           initialRoute: AppPages.initial,
 
           getPages: AppPages.routes,
@@ -73,7 +72,6 @@ void main() async {
           transitionDuration: const Duration(milliseconds: 300),
           builder: EasyLoading.init(
               // builder: DevicePreview.appBuilder,
-
               ),
         ),
       )));

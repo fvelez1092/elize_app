@@ -217,7 +217,9 @@ class MyDrawer extends StatelessWidget {
 
   List<Widget> _rowOptionMore() => [
         InkWell(
-          onTap: () => Get.toNamed(Routes.suggestionMailbox),
+          onTap: () {
+            if (!GlobalMemory.to.isPersonal) Get.toNamed(Routes.suggestionMailbox);
+          },
           splashColor: Colors.transparent,
           child: _containerItem(
             _itemRow(

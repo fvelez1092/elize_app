@@ -7,10 +7,11 @@ class LogoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      'assets/images/elize_logo.png',
-      // fit: BoxFit.contain,
-      // width: Get.width * 0.7,
+      'assets/images/elize_logo2.png',
+      // fit: BoxFit.none,
+      // width: double.infinity,
       height: height,
+
       // color: Colors.red.shade100,
     );
   }

@@ -65,7 +65,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
         }
       }
     } catch (e) {
-      // print(e);
+      print(e);
     }
   });
 
