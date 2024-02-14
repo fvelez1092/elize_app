@@ -150,7 +150,7 @@ class PersonalQualificationController extends GetxController {
         // refreshController.refreshCompleted();
         return;
       }
-      if (allStudents.value && noteAllstudents.isEmpty) {
+      if (allStudents.value && noteAllstudents.isNotEmpty) {
         for (var element in data!.estudiantes!) {
           if (isCuantitative) {
             element.calificacion = noteAllstudents;
