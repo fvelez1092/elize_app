@@ -258,12 +258,10 @@ modalBottomActions(
                                     "entrego": activity.entregado,
                                   })),
                           itemTap(context, text: "Editar actividad", icon: Icons.edit_outlined, onTap: () {
-                            Get.back();
                             Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
                           }),
                           if (Get.isRegistered<PersonalActivityController>())
                             itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
-                              Get.back();
                               var confirm = await confirmAlert(
                                 text: "¿Está seguro de eliminar esta actividad?",
                               );
