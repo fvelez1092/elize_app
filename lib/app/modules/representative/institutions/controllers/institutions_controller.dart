@@ -7,8 +7,6 @@ class InstitutionsController extends GetxController {
     int index,
   ) async {
     // GlobalMemory.to.representativeSelected = index;
-    GlobalMemory.to.saveInstitutionSelected(index);
-    GlobalMemory.to.institutionSelected = index;
     // if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
     //   var idRepresentative = GlobalMemory.to.haveIdRepresentative();
     //   GlobalMemory.to.tipoAccesoSelected = 0;
