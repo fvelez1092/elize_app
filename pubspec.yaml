@@ -64,12 +64,14 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/app_logo.png"
+  image_path: "assets/images/app_logo3.png"
   min_sdk_android: 21 # android min sdk min:16, default 21
-
-  adaptive_icon_background: "#ffffff" # adaptive icon background color. Must be a six-digit hex value, #rrggbb
-  adaptive_icon_foreground: "assets/images/app_logo_foreground.png" # path to your foreground image file
-
+# rojo: 0xffd32f2f
+  adaptive_icon_background: "#ffffff"
+  
+   # adaptive icon background color. Must be a six-digit hex value, #rrggbb
+  adaptive_icon_foreground: "assets/images/app_logo4.png" # path to your foreground image file
+  remove_alpha_ios: true
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter packages.
