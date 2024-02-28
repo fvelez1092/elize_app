@@ -133,6 +133,9 @@ class DashboardController extends GetxController {
         var index =
             GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
         GlobalMemory.to.saveAccessTypeSelected(index);
+
+        GlobalMemory.to.removeRolSelected();
+
         // setear el representante
 
         GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);

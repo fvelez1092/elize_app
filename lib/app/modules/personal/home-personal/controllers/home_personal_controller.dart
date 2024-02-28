@@ -55,7 +55,7 @@ class HomePersonalController extends GetxController {
         personalClassRoomController.partialSelected = partialSelected;
         personalClassRoomController.partialSelectedText.value = partialSelected?.nombre ?? '';
       } else {
-        // showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        showSnackBar(response["observacion"] ?? unexpectedError, type: TypeSnackBar.warning);
         // if (response.exit == true && GlobalMemory.to.isLogout == false) {
         //   logout(text: response.observacion);
         // } else {

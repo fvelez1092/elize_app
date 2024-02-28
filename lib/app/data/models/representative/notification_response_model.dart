@@ -31,7 +31,7 @@ class NotificationResponseModel {
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
         idpersonaEstudiante: json["idpersona_estudiante"],
-        idAccessType: json["id_tipo_acceso"],
+        idAccessType: json["idTipoAcceso"],
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
             ? Comunication.fromJson(json["datos"])
             : Datos.fromJson(json["datos"]),

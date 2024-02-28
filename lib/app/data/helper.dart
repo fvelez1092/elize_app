@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
 // const String apiUrlTest = 'http://192.168.100.194:3100';
+// const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';

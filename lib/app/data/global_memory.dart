@@ -116,6 +116,13 @@ class GlobalMemory {
     await box.write("rolSelected", index);
   }
 
+  // remove rol selected
+
+  void removeRolSelected() {
+    box.remove("rolSelected");
+    box.remove('partialCurse');
+  }
+
   int? haveRol() {
     if (box.hasData("rolSelected")) {
       rolSelectedIndex = box.read("rolSelected");
