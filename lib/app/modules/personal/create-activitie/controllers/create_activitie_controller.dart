@@ -118,7 +118,7 @@ class CreateActivitieController extends GetxController {
       onChangeCurseParalelo(curseParaleloSelected.value);
       subjectSelected.value = subjects.indexWhere((element) => element["id"] == edit!.idclase).toString();
       nameActivitie.text = edit!.nombre!;
-      instructions.text = edit!.instrucciones ?? "";
+      instructions.value = edit!.instrucciones ?? "";
       dateActivitieSelected = edit!.fechaEntrega;
       timeActivitieSelected = edit!.fechaEntrega == null ? null : TimeOfDay.fromDateTime(edit!.fechaEntrega!);
       if (edit!.fechaEntrega != null) {
@@ -219,7 +219,7 @@ class CreateActivitieController extends GetxController {
       var isCalificable = this.isCalificable.value;
       var nameActivitie = this.nameActivitie.text;
       var file = files.isNotEmpty ? files[0] : null;
-      var instructions = this.instructions.text;
+      var instructions = this.instructions.value;
       var showCalicationCalendar = this.showCalicationCalendar.value;
       var canUploadFiles = this.canUploadFiles.value;
       var canUploadComment = this.canUploadComment.value;
@@ -410,7 +410,8 @@ class CreateActivitieController extends GetxController {
   }
 
   TextEditingController nameActivitie = TextEditingController();
-  TextEditingController instructions = TextEditingController();
+  // TextEditingController instructions = TextEditingController();
+  final instructions = "".obs;
   final fechaActivitie = "".obs;
   DateTime? dateActivitieSelected;
   TimeOfDay? timeActivitieSelected;

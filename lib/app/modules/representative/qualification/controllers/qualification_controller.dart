@@ -124,7 +124,7 @@ class QualificationController extends GetxController {
           // return refreshController.loadNoData();
         }
       }
-          isLoading.value = false;
+      isLoading.value = false;
     } catch (e) {
       if (kDebugMode) {
         print(e);

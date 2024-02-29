@@ -36,6 +36,14 @@ class InstitutionsController extends GetxController {
         //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
         nextRoute = Routes.period;
       } else {
+        // si solo tengo un representante lo mando directo a splash
+        // if(GlobalMemory.to.institution.tiposAccesos[0].representatives!.length == 1){
+        //   GlobalMemory.to.saveRepresentativeSelected(0);
+        //   var modules = GlobalMemory.to.haveModulesFromRepresentative(
+        //       idPerosnaEstudiante: GlobalMemory.to.institution.tiposAccesos[0].representantes[0].idRepresentante);
+        //   Get.offAndToNamed(Routes.dashboard, arguments: modules);
+        //   return;
+        // }
         nextRoute = Routes.representatives;
       }
     }

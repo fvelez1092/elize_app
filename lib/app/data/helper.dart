@@ -12,9 +12,9 @@ import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-const String apiUrlTest = 'https://test.api.elize.com.ec';
+// const String apiUrlTest = 'https://test.api.elize.com.ec';
 // const String apiUrlTest = 'http://192.168.100.194:3100';
-// const String apiUrlTest = 'http://192.168.100.224:3100';
+const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
@@ -44,7 +44,7 @@ const String subjectPersonalUrl = '/personal/cargar-clase';
 const String activePartialPersonalUrl = '/personal/parcial-activo';
 const String qualificationsPersonalUrl = '/personal/calificaciones';
 
-const int timeout = 120;
+const int timeout = 5;
 
 int maxWeight = 10 * 1024 * 1024;
 

@@ -7,8 +7,10 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -327,6 +329,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
+                  splashColor: Colors.transparent,
                   onTap: () => showSelectDateTime(
                     text: "Fecha de entrega de la actividad",
                     fecha: controller.dateActivitieSelected,
@@ -422,13 +425,62 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
           selected: controller.parameterCalificationSelected,
           list: controller.parameterCalification,
           haveMargin: false),
-      SizedBox(height: Get.height < 750 ? 6 : 8),
-      InputWidget(
-        hintText: "Agrega las directrices para realizar la actividad",
-        controller: controller.instructions,
-        maxLines: 2,
-        next: false,
+      SizedBox(height: Get.height < 750 ? 8 : 10),
+      // InputWidget(
+      //   hintText: "Agrega las directrices para realizar la actividad",
+      //   controller: controller.instructions,
+      //   maxLines: 2,
+      //   next: false,
+      // ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Text("Instrucciones para realizar la actividad:",
+            style: TextStyle(
+              color: ColorsApp.black,
+              fontWeight: FontWeight.normal,
+              fontSize: Get.height < 750 ? 12 : 14,
+            )),
       ),
+      SizedBox(height: Get.height < 750 ? 6 : 8),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(5),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            splashColor: Colors.transparent,
+            onTap: () async {
+              var resp = await Get.toNamed(Routes.HTML_EDITOR, arguments: controller.instructions.value);
+              controller.instructions.value = resp;
+            },
+            child: Ink(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(5),
+                  // elevacion
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                child: Obx(() => HtmlWidget(
+                      controller.instructions.value.isEmpty ? "Agregar instrucciones" : controller.instructions.value,
+                      // textStyle: TextStyle(
+                      //   color: ColorsApp.black,
+                      //   fontWeight: FontWeight.normal,
+                      //   fontSize: Get.height < 750 ? 11 : 12,
+                      // ),
+                    )),
+              ),
+            ),
+          ),
+        ),
+      ),
+      // SizedBox(height: Get.height < 750 ? 6 : 8),
+      // MyButtonWidget(
+      //     onPressed: () async {
+      //       var resp = await Get.toNamed(Routes.HTML_EDITOR);
+      //       controller.instructions.value = resp;
+      //     },
+      //     text: "editar"),
       SizedBox(height: Get.height < 750 ? 12 : 14),
       // if (controller.edit == null)
       AddFilesWidget(
