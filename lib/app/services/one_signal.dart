@@ -1,20 +1,16 @@
 import 'dart:convert';
 
-import 'package:elize/app/data/models/notification_response_model.dart';
-
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize/app/modules/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:encrypt/encrypt.dart' as aes;
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
-import 'package:flutter/foundation.dart' show kReleaseMode;
-
-import 'package:encrypt/encrypt.dart' as aes;
-import 'package:hex/hex.dart';
-import 'package:password_hash_plus/password_hash_plus.dart';
 
 Future<void> inicializeOneSignal(String apiKey) async {
   //Remove this method to stop OneSignal Debugging
@@ -29,15 +25,18 @@ Future<void> inicializeOneSignal(String apiKey) async {
       Get.offAllNamed(Routes.splash);
       return;
     }
-    var map = decript(result.notification, GlobalMemory.to.institution.idinstitucion);
+    var map = decript(result.notification.additionalData!["abc"], result.notification.additionalData!["iv"], GlobalMemory.to.institution.idinstitucion);
     var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
     GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
-      Get.find<DashboardController>().gotoNotification(
-        c: notification.datos,
-        tab: notification.tab,
-        idRepresentative: notification.idpersonaEstudiante,
-      );
+      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+        Get.find<DashboardController>().goToComunicationFromNotification(
+          c: notification.datos,
+          tab: notification.tab,
+          idAccessType: notification.idAccessType,
+          idRepresentative: notification.idpersonaEstudiante,
+        );
+      }
     }
   });
 
@@ -47,12 +46,12 @@ Future<void> inicializeOneSignal(String apiKey) async {
     /// Display Notification, send null to not display
     event.complete(event.notification);
 
-    var map = decript(event.notification, GlobalMemory.to.institution.idinstitucion);
     try {
-      var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
-
       if (Get.isRegistered<HomeController>()) {
-        if (notification.idpersonaEstudiante == dashboardController.representativeSelected!.idpersonaEstudiante) {
+        var map = decript(event.notification.additionalData!["abc"],
+            event.notification.additionalData!["iv"], GlobalMemory.to.institution.idinstitucion);
+        var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        if (notification.idpersonaEstudiante == dashboardController.representativeSelected?.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
           var cc = Get.find<ComunicationsController>();
           if (notification.tab == Tab.comunicacion) {
@@ -64,7 +63,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
         }
       }
     } catch (e) {
-      // print(e);
+      print(e);
     }
   });
 
@@ -89,16 +88,19 @@ Future<void> inicializeOneSignal(String apiKey) async {
   // OneSignal.shared.setLaunchURLsInApp(false);
 }
 
-decript(OSNotification result, int idInstitution) {
-  var mykey = "\$\$elize_es_el_camino\$\$$idInstitution";
+decript(String encripted, String ivApi, int idInstitution) {
+  var llave1 = "\$\$elize_es_el_camino\$\$$idInstitution";
+  var mykey =  llave1+ "1234567890".substring(0,32 - llave1.length);
+  // var mykey = "1234567890-=1234567890-=12345678";
+  // var myIv = "1234567890-=1234";
 
-  final generator = PBKDF2(hashAlgorithm: sha1);
-  final key = aes.Key.fromBase16(HEX.encode(generator.generateKey(mykey, mykey, 1, 32)));
-  final iv = aes.IV.fromBase16(HEX.encode(generator.generateKey(mykey, mykey, 1, 16)));
+  // final generator = PBKDF2(hashAlgorithm: sha1);
+  final key = aes.Key.fromUtf8(mykey);
+  final iv = aes.IV.fromUtf8(ivApi);
 
   final encrypter = aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
 
-  final decrypted = encrypter.decrypt64(result.additionalData!["abc"], iv: iv);
+  final decrypted = encrypter.decrypt64(encripted, iv: iv);
 
   // string to map
   var map = json.decode(decrypted);

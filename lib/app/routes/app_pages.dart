@@ -1,83 +1,108 @@
-import 'package:elize/app/data/models/activitie_response_model.dart';
-import 'package:elize/app/data/models/class_room_response_model.dart';
-import 'package:elize/app/data/models/comunication_response_model.dart';
-import 'package:elize/app/data/models/justification_response_model.dart';
-import 'package:elize/app/data/models/made_payments_response_model.dart';
+import 'package:get/get.dart';
+
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/resource_response_model.dart';
-import 'package:elize/app/modules/acces-tipes/bindings/acces_tipes_binding.dart';
-import 'package:elize/app/modules/acces-tipes/views/acces_tipes_view.dart';
-import 'package:elize/app/modules/activity-history/bindings/activity_history_binding.dart';
-import 'package:elize/app/modules/activity-history/views/activity_history_view.dart';
-import 'package:elize/app/modules/add-files/bindings/add_files_binding.dart';
-import 'package:elize/app/modules/add-files/views/add_files_view.dart';
-import 'package:elize/app/modules/calendar/bindings/calendar_binding.dart';
-import 'package:elize/app/modules/calendar/views/calendar_view.dart';
-import 'package:elize/app/modules/change-registers/bindings/change_registers_binding.dart';
-import 'package:elize/app/modules/change-registers/views/change_registers_view.dart';
-import 'package:elize/app/modules/class-activities/bindings/class_activities_binding.dart';
-import 'package:elize/app/modules/class-activities/views/class_activities_view.dart';
-import 'package:elize/app/modules/class-activity-detail/bindings/class_activity_detail_binding.dart';
-import 'package:elize/app/modules/class-activity-detail/views/class_activity_detail_view.dart';
-import 'package:elize/app/modules/class-activity-resourse-detail/bindings/class_activity_resourse_detail_binding.dart';
-import 'package:elize/app/modules/class-activity-resourse-detail/views/class_activity_resourse_detail_view.dart';
-import 'package:elize/app/modules/collecting/bindings/collecting_binding.dart';
-import 'package:elize/app/modules/collecting/views/collecting_view.dart';
-import 'package:elize/app/modules/comunications-detail/bindings/comunication_detail_binding.dart';
-import 'package:elize/app/modules/comunications-detail/views/comunication_detail_view.dart';
-import 'package:elize/app/modules/comunications/bindings/comunications_binding.dart';
-import 'package:elize/app/modules/comunications/views/comunications_view.dart';
-import 'package:elize/app/modules/confirm-password/bindings/confirm_password_binding.dart';
-import 'package:elize/app/modules/confirm-password/views/confirm_password_view.dart';
+import 'package:elize/app/data/models/personal/activity_response_model.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/representative/class_room_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/justification_response_model.dart';
+import 'package:elize/app/data/models/representative/made_payments_response_model.dart';
+import 'package:elize/app/data/models/representative/resource_response_model.dart';
 import 'package:elize/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize/app/modules/dashboard/views/dashboard_view.dart';
-import 'package:elize/app/modules/home/bindings/home_binding.dart';
-import 'package:elize/app/modules/home/views/home_view.dart';
-import 'package:elize/app/modules/institutions/bindings/institutions_binding.dart';
-import 'package:elize/app/modules/institutions/views/institutions_view.dart';
-import 'package:elize/app/modules/justification-detail/bindings/justification_detail_binding.dart';
-import 'package:elize/app/modules/justification-detail/views/justification_detail_view.dart';
-import 'package:elize/app/modules/justification-register/bindings/justification_register_binding.dart';
-import 'package:elize/app/modules/justification-register/views/justification_register_view.dart';
-import 'package:elize/app/modules/justification/bindings/justification_binding.dart';
-import 'package:elize/app/modules/justification/views/justification_view.dart';
-import 'package:elize/app/modules/login/bindings/login_binding.dart';
-import 'package:elize/app/modules/login/views/login_view.dart';
-import 'package:elize/app/modules/pay-detail/bindings/pay_detail_binding.dart';
-import 'package:elize/app/modules/pay-detail/views/pay_detail_view.dart';
-import 'package:elize/app/modules/pay-made-register/bindings/pay_made_register_binding.dart';
-import 'package:elize/app/modules/pay-made-register/views/pay_made_register_view.dart';
-import 'package:elize/app/modules/pay-register/bindings/pay_register_binding.dart';
-import 'package:elize/app/modules/pay-register/views/pay_register_view.dart';
-import 'package:elize/app/modules/period/bindings/period_binding.dart';
-import 'package:elize/app/modules/period/views/period_view.dart';
-import 'package:elize/app/modules/profile/bindings/profile_binding.dart';
-import 'package:elize/app/modules/profile/views/profile_view.dart';
-import 'package:elize/app/modules/qualification/bindings/qualification_binding.dart';
-import 'package:elize/app/modules/qualification/views/qualification_view.dart';
-import 'package:elize/app/modules/representatives/bindings/representatives_binding.dart';
-import 'package:elize/app/modules/representatives/views/representatives_view.dart';
-import 'package:elize/app/modules/reset_password/bindings/reset_password_binding.dart';
-import 'package:elize/app/modules/reset_password/views/reset_password_view.dart';
-import 'package:elize/app/modules/room-class-home/bindings/room_class_home_binding.dart';
-import 'package:elize/app/modules/room-class-home/views/room_class_home_view.dart';
-import 'package:elize/app/modules/room-class-resource/bindings/room_class_resource_binding.dart';
-import 'package:elize/app/modules/room-class-resource/views/room_class_resource_view.dart';
-import 'package:elize/app/modules/room-class-task/bindings/room_class_task_binding.dart';
-import 'package:elize/app/modules/room-class-task/views/room_class_task_view.dart';
-import 'package:elize/app/modules/room-class/bindings/room_class_binding.dart';
-import 'package:elize/app/modules/room-class/views/room_class_view.dart';
-import 'package:elize/app/modules/room_class_dashboard/bindings/room_class_dashboard_binding.dart';
-import 'package:elize/app/modules/room_class_dashboard/views/room_class_dashboard_view.dart';
-import 'package:elize/app/modules/splash/bindings/splash_binding.dart';
-import 'package:elize/app/modules/splash/views/splash_view.dart';
-import 'package:elize/app/modules/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
-import 'package:elize/app/modules/suggestions-mailbox/views/suggestions_mailbox_view.dart';
-import 'package:elize/app/modules/task/bindings/task_binding.dart';
-import 'package:elize/app/modules/task/views/task_view.dart';
-import 'package:elize/app/modules/terms-conditions/bindings/terms_conditions_binding.dart';
-import 'package:elize/app/modules/terms-conditions/views/terms_conditions_view.dart';
-import 'package:get/get.dart';
+import 'package:elize/app/modules/personal/html-editor/bindings/html_editor_binding.dart';
+import 'package:elize/app/modules/personal/html-editor/views/html_editor_view.dart';
+import 'package:elize/app/modules/personal/create-activitie/bindings/create_activitie_binding.dart';
+import 'package:elize/app/modules/personal/create-activitie/views/create_activitie_view.dart';
+import 'package:elize/app/modules/personal/create-resource/bindings/create_resorce_binding.dart';
+import 'package:elize/app/modules/personal/create-resource/views/create_resource_view.dart';
+import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_binding.dart';
+import 'package:elize/app/modules/personal/home-personal/views/home_personal_view.dart';
+import 'package:elize/app/modules/personal/personal-activity/bindings/personal_activity_binding.dart';
+import 'package:elize/app/modules/personal/personal-activity/views/personal_activity_view.dart';
+import 'package:elize/app/modules/personal/personal-classroom/bindings/personal_classroom_binding.dart';
+import 'package:elize/app/modules/personal/personal-classroom/views/personal_classroom_view.dart';
+import 'package:elize/app/modules/personal/personal-comunication/bindings/personal_comunication_binding.dart';
+import 'package:elize/app/modules/personal/personal-comunication/views/personal_comunication_view.dart';
+import 'package:elize/app/modules/personal/personal-qualification/bindings/personal_qualification_binding.dart';
+import 'package:elize/app/modules/personal/personal-qualification/views/personal_qualification_view.dart';
+import 'package:elize/app/modules/personal/personal-subject-dashboard/bindings/personal_subject_dashboard_binding.dart';
+import 'package:elize/app/modules/personal/personal-subject-dashboard/views/personal_subject_dashboard_view.dart';
+import 'package:elize/app/modules/personal/student-pick/bindings/student_pick_binding.dart';
+import 'package:elize/app/modules/personal/student-pick/views/student_pick_view.dart';
+import 'package:elize/app/modules/representative/acces-tipes/bindings/acces_tipes_binding.dart';
+import 'package:elize/app/modules/representative/acces-tipes/views/acces_tipes_view.dart';
+import 'package:elize/app/modules/representative/activity-history/bindings/activity_history_binding.dart';
+import 'package:elize/app/modules/representative/activity-history/views/activity_history_view.dart';
+import 'package:elize/app/modules/representative/add-files/bindings/add_files_binding.dart';
+import 'package:elize/app/modules/representative/add-files/views/add_files_view.dart';
+import 'package:elize/app/modules/representative/calendar/bindings/calendar_binding.dart';
+import 'package:elize/app/modules/representative/calendar/views/calendar_view.dart';
+import 'package:elize/app/modules/representative/change-registers/bindings/change_registers_binding.dart';
+import 'package:elize/app/modules/representative/change-registers/views/change_registers_view.dart';
+import 'package:elize/app/modules/representative/class-activities/bindings/class_activities_binding.dart';
+import 'package:elize/app/modules/representative/class-activities/views/class_activities_view.dart';
+import 'package:elize/app/modules/representative/class-activity-detail/bindings/class_activity_detail_binding.dart';
+import 'package:elize/app/modules/representative/class-activity-detail/views/class_activity_detail_view.dart';
+import 'package:elize/app/modules/representative/class-activity-resourse-detail/bindings/class_activity_resourse_detail_binding.dart';
+import 'package:elize/app/modules/representative/class-activity-resourse-detail/views/class_activity_resourse_detail_view.dart';
+import 'package:elize/app/modules/representative/collecting/bindings/collecting_binding.dart';
+import 'package:elize/app/modules/representative/collecting/views/collecting_view.dart';
+import 'package:elize/app/modules/representative/comunications-detail/bindings/comunication_detail_binding.dart';
+import 'package:elize/app/modules/representative/comunications-detail/views/comunication_detail_view.dart';
+import 'package:elize/app/modules/representative/comunications/bindings/comunications_binding.dart';
+import 'package:elize/app/modules/representative/comunications/views/comunications_view.dart';
+import 'package:elize/app/modules/representative/confirm-password/bindings/confirm_password_binding.dart';
+import 'package:elize/app/modules/representative/confirm-password/views/confirm_password_view.dart';
+import 'package:elize/app/modules/representative/home/bindings/home_binding.dart';
+import 'package:elize/app/modules/representative/home/views/home_view.dart';
+import 'package:elize/app/modules/representative/institutions/bindings/institutions_binding.dart';
+import 'package:elize/app/modules/representative/institutions/views/institutions_view.dart';
+import 'package:elize/app/modules/representative/justification-detail/bindings/justification_detail_binding.dart';
+import 'package:elize/app/modules/representative/justification-detail/views/justification_detail_view.dart';
+import 'package:elize/app/modules/representative/justification-register/bindings/justification_register_binding.dart';
+import 'package:elize/app/modules/representative/justification-register/views/justification_register_view.dart';
+import 'package:elize/app/modules/representative/justification/bindings/justification_binding.dart';
+import 'package:elize/app/modules/representative/justification/views/justification_view.dart';
+import 'package:elize/app/modules/representative/login/bindings/login_binding.dart';
+import 'package:elize/app/modules/representative/login/views/login_view.dart';
+import 'package:elize/app/modules/representative/pay-detail/bindings/pay_detail_binding.dart';
+import 'package:elize/app/modules/representative/pay-detail/views/pay_detail_view.dart';
+import 'package:elize/app/modules/representative/pay-made-register/bindings/pay_made_register_binding.dart';
+import 'package:elize/app/modules/representative/pay-made-register/views/pay_made_register_view.dart';
+import 'package:elize/app/modules/representative/pay-register/bindings/pay_register_binding.dart';
+import 'package:elize/app/modules/representative/pay-register/views/pay_register_view.dart';
+import 'package:elize/app/modules/representative/period/bindings/period_binding.dart';
+import 'package:elize/app/modules/representative/period/views/period_view.dart';
+import 'package:elize/app/modules/representative/profile/bindings/profile_binding.dart';
+import 'package:elize/app/modules/representative/profile/views/profile_view.dart';
+import 'package:elize/app/modules/representative/qualification/bindings/qualification_binding.dart';
+import 'package:elize/app/modules/representative/qualification/views/qualification_view.dart';
+import 'package:elize/app/modules/representative/representatives/bindings/representatives_binding.dart';
+import 'package:elize/app/modules/representative/representatives/views/representatives_view.dart';
+import 'package:elize/app/modules/representative/reset_password/bindings/reset_password_binding.dart';
+import 'package:elize/app/modules/representative/reset_password/views/reset_password_view.dart';
+import 'package:elize/app/modules/representative/room-class-home/bindings/room_class_home_binding.dart';
+import 'package:elize/app/modules/representative/room-class-home/views/room_class_home_view.dart';
+import 'package:elize/app/modules/representative/room-class-resource/bindings/room_class_resource_binding.dart';
+import 'package:elize/app/modules/representative/room-class-resource/views/room_class_resource_view.dart';
+import 'package:elize/app/modules/representative/room-class-task/bindings/room_class_task_binding.dart';
+import 'package:elize/app/modules/representative/room-class-task/views/room_class_task_view.dart';
+import 'package:elize/app/modules/representative/room-class/bindings/room_class_binding.dart';
+import 'package:elize/app/modules/representative/room-class/views/room_class_view.dart';
+import 'package:elize/app/modules/representative/room_class_dashboard/bindings/room_class_dashboard_binding.dart';
+import 'package:elize/app/modules/representative/room_class_dashboard/views/room_class_dashboard_view.dart';
+import 'package:elize/app/modules/representative/splash/bindings/splash_binding.dart';
+import 'package:elize/app/modules/representative/splash/views/splash_view.dart';
+import 'package:elize/app/modules/representative/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
+import 'package:elize/app/modules/representative/suggestions-mailbox/views/suggestions_mailbox_view.dart';
+import 'package:elize/app/modules/representative/task/bindings/task_binding.dart';
+import 'package:elize/app/modules/representative/task/views/task_view.dart';
+import 'package:elize/app/modules/representative/terms-conditions/bindings/terms_conditions_binding.dart';
+import 'package:elize/app/modules/representative/terms-conditions/views/terms_conditions_view.dart';
+
+import 'package:elize/app/data/models/personal/partial_curse_response_model.dart'
+    as personalPartialCurse;
 
 part 'app_routes.dart';
 
@@ -276,6 +301,62 @@ class AppPages {
       name: _Paths.justificationRegister,
       page: () => const JustificationRegisterView(),
       binding: JustificationRegisterBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalCreateActivitie,
+      page: () => const CreateActivitieView(),
+      arguments: Activity,
+      binding: CreateActivitieBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalCreateResource,
+      page: () => const CreateResourceView(),
+      binding: CreateResourceBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalHome,
+      page: () => const HomePersonalView(),
+      binding: HomePersonalBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalComunication,
+      page: () => PersonalComunicationView(),
+      binding: PersonalComunicationBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalStudentPick,
+      page: () => const StudentPickView(),
+      binding: StudentPickBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalClassroom,
+      page: () => PersonalClassRoomView(),
+      arguments: int,
+      binding: PersonalClassRoomBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalSubjectDashboard,
+      page: () => const PersonalSubjectDashboardView(),
+      arguments: personalPartialCurse.Clase,
+      binding: PersonalSubjectDashboardBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalActivity,
+      page: () => const PersonalActivitieView(),
+      arguments: int,
+      binding: PersonalActivitieBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalQualification,
+      page: () => const PersonalQualificationView(),
+      arguments: Map<String, int>,
+      binding: PersonalQualificationBinding(),
+    ),
+    GetPage(
+      name: _Paths.HTML_EDITOR,
+      page: () => HtmlEditorView(),
+      arguments: String,
+      binding: HtmlEditorBinding(),
     ),
   ];
 }

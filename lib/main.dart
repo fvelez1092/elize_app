@@ -1,12 +1,13 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
-import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+// ignore: depend_on_referenced_packages
 import 'package:flutter_localizations/flutter_localizations.dart';
 // ignore: depend_on_referenced_packages
 import 'package:get/get.dart';
@@ -17,6 +18,9 @@ import 'app/routes/app_pages.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  //  ByteData data = await PlatformAssetBundle().load('assets/ca/lets-encrypt-r3.pem');
+  // SecurityContext.defaultContext.setTrustedCertificatesBytes(data.buffer.asUint8List());
+
   await GetStorage.init();
   Get.put(UserProvider());
   Get.put(GlobalMemory());
@@ -61,7 +65,6 @@ void main() async {
 
           theme: lightTheme,
           // darkTheme: darkTheme,
-
           initialRoute: AppPages.initial,
 
           getPages: AppPages.routes,
@@ -69,7 +72,6 @@ void main() async {
           transitionDuration: const Duration(milliseconds: 300),
           builder: EasyLoading.init(
               // builder: DevicePreview.appBuilder,
-
               ),
         ),
       )));

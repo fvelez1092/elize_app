@@ -1,7 +1,11 @@
 import 'dart:io';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/dashboard/widgets/speed_dial_personal_widget.dart';
+import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
+import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +36,22 @@ class DashboardView extends StatelessWidget {
               height: MediaQuery.of(context).padding.top,
               // color: Get.theme.colorScheme.surface,
             ),
-            const MyAppBarWidget(showChangeRepresentative: true),
+            if (GlobalMemory.to.isPersonal)
+              Obx(
+                () => MyAppBarWidget(
+                  showChangeRepresentative: true,
+                  partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
+                      ? null
+                      : Get.find<HomePersonalController>().isLoadingc.value
+                          ? []
+                          : Get.find<HomePersonalController>().dataPartial?.parciales,
+                  
+                ),
+              ),
+            if (!GlobalMemory.to.isPersonal)
+              const MyAppBarWidget(
+                showChangeRepresentative: true,
+              ),
             //  SizedBox(height: Get.height < 750 ? 7 : 10),
             Expanded(
               child: Obx(
@@ -40,9 +59,10 @@ class DashboardView extends StatelessWidget {
                 () => IndexedStack(
                   index: controller.selectedIndex.value,
                   children: [
-                    ...controller.modules.modulos
-                        .where((element) => element.menuMovil) // call all my modules
-                        .map((e) => myModules[e.icono] ?? const Text('no hay widget'))
+                    ...controller.modulesMain // call all my modules
+                        .map((e) => GlobalMemory.to.isPersonal
+                            ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
+                            : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
                         .toList()
                         .cast<Widget>(),
                   ],
@@ -53,25 +73,33 @@ class DashboardView extends StatelessWidget {
         ),
         bottomNavigationBar: Obx(
           () => BottomNavigationBar(
-            items: controller.modules.modulos
-                .where((element) => element.menuMovil)
+            items: controller.modulesMain
                 .map(
                   (e) => BottomNavigationBarItem(
                     icon: Icon(
-                      myIconsModules[e.icono],
+                      GlobalMemory.to.isPersonal
+                          ? myIconsModulesPersonal[e.icono] ?? Icons.error
+                          : myIconsModules[e.icono] ?? Icons.error,
                       size: 30,
                       color: Get.theme.colorScheme.onPrimary,
                     ),
                     label: e.modulo,
                     backgroundColor: Get.theme.colorScheme.surface,
-                    activeIcon: Icon(myIconsModules[e.icono], size: 30, color: Get.theme.colorScheme.primary),
+                    activeIcon: Icon(
+                        GlobalMemory.to.isPersonal
+                            ? myIconsModulesPersonal[e.icono] ?? Icons.error
+                            : myIconsModules[e.icono] ?? Icons.error,
+                        size: 30,
+                        color: Get.theme.colorScheme.primary),
                   ),
                 )
                 .toList()
                 .cast<BottomNavigationBarItem>(),
             backgroundColor: Get.theme.colorScheme.surface,
             currentIndex: controller.selectedIndex.value,
-            onTap: controller.onItemTapped,
+            onTap: (index) => controller.onItemTappedDrawer(
+              controller.modulesMain[index],
+            ),
             elevation: 0,
             showSelectedLabels: false,
             showUnselectedLabels: false,
@@ -79,6 +107,12 @@ class DashboardView extends StatelessWidget {
           ),
         ),
         drawer: MyDrawer(),
+        floatingActionButton: GlobalMemory.to.isPersonal
+            ? SpeedDialPersonalWidget(
+                modulosDetalle:
+                    controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ?? [],
+              )
+            : null,
       ),
     );
   }

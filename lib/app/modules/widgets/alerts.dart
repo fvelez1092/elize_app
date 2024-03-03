@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/calendar_model_response.dart';
+import 'package:elize/app/data/models/representative/calendar_model_response.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -125,6 +125,198 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
       ),
       margin: const EdgeInsets.all(10),
       duration: const Duration(seconds: 3),
+    ),
+  );
+}
+
+Future<DateTime?> showPickDateTime() {
+  // pick date and time
+  return showDatePicker(
+    context: Get.context!,
+    initialDate: DateTime.now(),
+    firstDate: DateTime.now(),
+    lastDate: DateTime.now().add(const Duration(days: 365)),
+    locale: const Locale('es', 'ES'),
+  );
+}
+
+Future<TimeOfDay?> pickTime() {
+  return showTimePicker(
+    context: Get.context!,
+    initialTime: TimeOfDay.now(),
+    helpText: "Selecciona la hora",
+    cancelText: "Cancelar",
+    confirmText: "Aceptar",
+    hourLabelText: "Hora",
+    minuteLabelText: "Minutos",
+  );
+}
+
+void showSelectDateTime({
+  required String text,
+  required DateTime? fecha,
+  TimeOfDay? time,
+  required Function(DateTime? date, TimeOfDay? time) callback,
+}) {
+  final dateTime = {
+    "date": fecha,
+    "time": time,
+  }.obs;
+  Get.dialog(
+    AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      elevation: 0,
+      contentPadding: const EdgeInsets.all(30),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          const SizedBox(height: 15),
+          Wrap(
+            // alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 5,
+            runSpacing: 5,
+            // alignment: WrapAlignment.center,
+            children: [
+              InkWell(
+                onTap: () async {
+                  dateTime["date"] = await showPickDateTime();
+                  dateTime.refresh();
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Get.theme.colorScheme.onBackground,
+                  ),
+                  // height: 45,
+                  // width: 150,
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  // alignment: Alignment.center,
+                  child: Obx(
+                    () => Text(
+                      // format = 14 oct 2023
+                      dateTime["date"] == null
+                          ? "Fecha"
+                          : DateFormat('dd MMM yyyy', "es_ES").format(
+                              (dateTime["date"] as DateTime),
+                            ),
+                      style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 12),
+                    ),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () async {
+                  dateTime["time"] = await pickTime();
+                  dateTime.refresh();
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Get.theme.colorScheme.onBackground,
+                  ),
+                  // height: 45,
+                  // width: 150,
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  // alignment: Alignment.center,
+
+                  child: Obx(
+                    () => Text(
+                      // format = 23:45
+                      // cast() .format(Get.context!),
+                      dateTime["time"] == null ? "Hora" : (dateTime["time"] as TimeOfDay).format(Get.context!),
+                      style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 12),
+                      // textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  // callbackNoProgramar();
+                  dateTime["date"] = null;
+                  dateTime["time"] = null;
+                },
+                child: const Icon(Icons.close),
+              )
+            ],
+          ),
+          const SizedBox(height: 15),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () {
+                  Get.back();
+                },
+                child: const Text("Canelar"),
+                // color: ColorsApp.red,
+              ),
+              const SizedBox(width: 10),
+              ElevatedButton(
+                onPressed: () {
+                  // if (dateTime["date"] != null && dateTime["time"] != null) {
+                  callback(dateTime["date"] as DateTime?, dateTime["time"] as TimeOfDay?);
+                  // Get.back();
+                  // }
+
+                  Get.back();
+                  // }
+                },
+                child: const Text("Aceptar"),
+                // color: ColorsApp.green,
+              ),
+            ],
+          )
+        ],
+      ),
+      // actions: [
+
+      // ],
+    ),
+  );
+}
+
+Future<bool?> confirmAlert({required String text}) {
+  return Get.dialog<bool?>(
+    AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      elevation: 0,
+      // contentPadding: const EdgeInsets.all(30),
+      // titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
+      title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Get.back(result: false);
+          },
+          child: Text(
+            "Canelar",
+            style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+          ),
+          // color: ColorsApp.red,
+        ),
+        ElevatedButton(
+          onPressed: () {
+            Get.back(result: true);
+          },
+          style: TextButton.styleFrom(
+            backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+          ),
+          child: Text("Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
+          // color: ColorsApp.green,
+        ),
+      ],
+      actionsPadding: const EdgeInsets.only(bottom: 10, right: 20),
     ),
   );
 }

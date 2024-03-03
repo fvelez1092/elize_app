@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/collecting/widgets/select_tab_widget.dart';
+import 'package:elize/app/modules/representative/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

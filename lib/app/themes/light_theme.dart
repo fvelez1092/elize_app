@@ -30,6 +30,7 @@ class ColorsApp {
   static const negroTitles = Color(0xff494949);
   static const green = Color(0xff1DD973);
   static const backsnack = Color(0xff231F1F);
+  static const speelchildColor = Color(0xffcdcbcb);
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
@@ -50,8 +51,8 @@ final lightTheme = ThemeData(
     onSecondary: ColorsApp.titlesSecundary,
     onSurface: Color(0xff5F6368),
     onBackground: ColorsApp.lightGrey,
-    onPrimaryContainer: Color(0xff0080F6),
-    onSecondaryContainer: ColorsApp.cyan,
+    onPrimaryContainer: Color(0xff009df6),
+    onSecondaryContainer: Color(0xfff0f3fc),
     // onInverseSurface: ColorsApp.success,
     onError: ColorsApp.red,
 

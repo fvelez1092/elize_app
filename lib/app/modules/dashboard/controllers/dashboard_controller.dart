@@ -1,11 +1,14 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/comunication_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
-import 'package:elize/app/modules/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -14,10 +17,15 @@ class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
   // final printAppBar = true.obs;
   late ModulesResponse modules;
+  late List<Module> modulesMain;
   List<String> periodos = [];
   final periodSelected = "0".obs;
+  final idModuleSelected = 0.obs;
   // late List<Representado> representativesActives;
   Representado? representativeSelected;
+
+  // DatosPersonal? personal;
+
   // Module? collecting;
 // profile
 
@@ -30,13 +38,17 @@ class DashboardController extends GetxController {
       //   modules.modulos.removeWhere((element) => element.id == 27);
       // }
       // representativesActives = modules.representados;
-      representativeSelected = modules.representados.firstWhere(
+      representativeSelected = modules.representados!.firstWhere(
         (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
       );
       periodos.add(
         representativeSelected!.periodo,
       );
+    } else {
+      // personal = GlobalMemory.to.periodSelected;
     }
+    modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
+    idModuleSelected.value = modulesMain.first.id;
     super.onInit();
   }
 
@@ -46,11 +58,14 @@ class DashboardController extends GetxController {
     // 2.5.delay(() => checkNotification());
     if (GlobalMemory.to.dataNotification != null) {
       // showModal("title", "message");
-      gotoNotification(
-        c: GlobalMemory.to.dataNotification!.datos,
-        tab: GlobalMemory.to.dataNotification!.tab,
-        idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
-      );
+      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+        goToComunicationFromNotification(
+          c: GlobalMemory.to.dataNotification!.datos,
+          tab: GlobalMemory.to.dataNotification!.tab,
+          idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
+          idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
+        );
+      }
     }
     super.onReady();
   }
@@ -63,84 +78,147 @@ class DashboardController extends GetxController {
   //   }
   // }
 
-  gotoNotification({required Comunication c, required Tab tab, required int idRepresentative}) async {
+  goToComunicationFromNotification(
+      {required Comunication c, required Tab tab, required int idRepresentative, required int idAccessType}) async {
     //  showModal("title", "message");
 
-    if (tab == Tab.comunicacion) {
-      if (!GlobalMemory.to.isPersonal) {
-        int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
-        if (idRepresentative != idRepresentativeActual) {
-          var representative =
-              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+    if (!GlobalMemory.to.isPersonal) {
+      int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+      if (idRepresentative != idRepresentativeActual) {
+        var representative =
+            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
 
-          // var modules = GlobalMemory.to.haveModulesFromRepresentative(
-          //     idPerosnaEstudiante: idRepresentative);
-          // var index =
-          //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
-          // GlobalMemory.to.representativeSelected = index;
-          var response = await fetchInitialData(
-            idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: representative.idperiodo,
-            idpersona: GlobalMemory.to.institution.idpersona,
-            idpersonaEstudiante: representative.idpersonaEstudiante,
-            idRol: null,
-            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-            plataforma: "MÓVIL",
-            serie: GlobalMemory.to.userIdDevice!,
-          );
+        // var modules = GlobalMemory.to.haveModulesFromRepresentative(
+        //     idPerosnaEstudiante: idRepresentative);
+        // var index =
+        //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        // GlobalMemory.to.representativeSelected = index;
+        var response = await fetchInitialData(
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idperiodo: representative.idperiodo,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante: representative.idpersonaEstudiante,
+          indexRol: null,
+          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+          plataforma: "MÓVIL",
+          serie: GlobalMemory.to.userIdDevice!,
+        );
 
-          if (response.ok) {
-            // await GlobalMemory.to.saveModulesFromRepresentative(
-            //     modules: response, id: representative.idpersonaEstudiante);
-            if (response.recuperacion) {
-              return Get.offAndToNamed(Routes.confirmPassword);
-            }
-            return Get.offAllNamed(Routes.dashboard, arguments: response);
-          } else {
-            if (response.exit == true && GlobalMemory.to.isLogout == false) {
-              logout(text: response.observacion);
-            } else {
-              showSnackBar(response.observacion, type: TypeSnackBar.warning);
-            }
+        if (response.ok) {
+          // await GlobalMemory.to.saveModulesFromRepresentative(
+          //     modules: response, id: representative.idpersonaEstudiante);
+          if (response.recuperacion) {
+            return Get.offAndToNamed(Routes.confirmPassword);
           }
-
-          // return Get.offAllNamed(Routes.dashboard, arguments: response);
+          return Get.offAllNamed(Routes.dashboard, arguments: response);
+        } else {
+          if (response.exit == true && GlobalMemory.to.isLogout == false) {
+            logout(text: response.observacion);
+          } else {
+            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          }
         }
-        Get.find<ComunicationsController>().onTapComunication(c);
+
+        // return Get.offAllNamed(Routes.dashboard, arguments: response);
       }
+      Get.find<ComunicationsController>().onTapComunication(c);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
+    } else {
+      // primero tengo que validar si estoy en este mismo tipo de acceso
+      if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
+        // tengo que setear el tipo de acceso
+        var index =
+            GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+        GlobalMemory.to.saveAccessTypeSelected(index);
+
+        GlobalMemory.to.removeRolSelected();
+
+        // setear el representante
+
+        GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);
+
+        var representative =
+            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        var response = await fetchInitialData(
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          idperiodo: representative.idperiodo,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante: representative.idpersonaEstudiante,
+          indexRol: null,
+          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+          plataforma: "MÓVIL",
+          serie: GlobalMemory.to.userIdDevice!,
+        );
+
+        if (response.ok) {
+          // await GlobalMemory.to.saveModulesFromRepresentative(
+          //     modules: response, id: representative.idpersonaEstudiante);
+          if (response.recuperacion) {
+            return Get.offAndToNamed(Routes.confirmPassword);
+          }
+          return Get.offAllNamed(Routes.dashboard, arguments: response);
+        } else {
+          if (response.exit == true && GlobalMemory.to.isLogout == false) {
+            logout(text: response.observacion);
+          } else {
+            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          }
+        }
+        Get.find<ComunicationsController>().onTapComunication(c);
+
+        // remove notification
+        GlobalMemory.to.dataNotification = null;
+      }
     }
   }
 
-  void onItemTapped(int index) {
-    selectedIndex.value = index;
-  }
+  // void onItemTapped(Module m) {
+  //   // selectedIndex.value = index;
+  //   selectedIndex.value = modules.modulos .indexWhere((element) => element.id == m.id);
+  // }
 
   void onItemTappedDrawer(Module m) {
-    var modulesMain = modules.modulos.where((e)=>e.menuMovil).toList();
+    // print(m.id);
+    if (GlobalMemory.to.isPersonal) {
+      if (m.id == idClassroom) {
+        Get.find<PersonalClassRoomController>().getData();
+      }
+    }
+    // aqui hacer peticiones si el el periodo selected
+    idModuleSelected.value = m.id;
     selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
   }
 
-  void onTapCardChangeRepresentativeRole(int index) async {
+  void onTapCardChangeRepresentativeRole({required int index, int? indexPeriod}) async {
     // GlobalMemory.to.representativeSelected = index;
     try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return;
+      }
       if (!GlobalMemory.to.isPersonal) {
         // GlobalMemory.to.representativeSelected = index;
       } else {
-        GlobalMemory.to.idRolSelected = GlobalMemory.to.periodSelected.roles[index].idrol;
+        if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
+          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+        }
+        GlobalMemory.to.rolSelectedIndex = index;
       }
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
-            ? GlobalMemory.to.periodSelected.idperiodo
+            ? GlobalMemory.to.periods[indexPeriod!].idperiodo
             : GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
         idpersonaEstudiante:
             GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
-        idRol: GlobalMemory.to.idRolSelected,
+        indexRol: index,
+        indexPeriod: indexPeriod,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         plataforma: "MÓVIL",

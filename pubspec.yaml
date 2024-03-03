@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.0.10+12
+version: 2.0.12+14
 
 environment:
   sdk: ">=3.0.5 <4.0.0"
@@ -39,17 +39,19 @@ dependencies:
   # flutter_downloader: ^1.10.2
   flutter_easyloading: ^3.0.5
   flutter_localization: ^0.1.13
+  # flutter_quill: ^8.1.1
   flutter_speed_dial: ^7.0.0
   flutter_widget_from_html: ^0.10.0
   get: ^4.6.5
   get_storage: ^2.1.1
   google_fonts: ^5.1.0
-  hex: ^0.2.0
+  # hex: ^0.2.0
   intl: ^0.18.0
   mime: ^1.0.4
   onesignal_flutter: ^3.5.1
   password_hash_plus: ^4.0.0
   permission_handler: ^10.2.0
+  quill_html_editor: ^2.2.6
   skeletons: 0.0.3
   table_calendar: ^3.0.9
   table_sticky_headers: ^2.0.5
@@ -64,12 +66,14 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/app_logo.png"
+  image_path: "assets/images/app_logo3.png"
   min_sdk_android: 21 # android min sdk min:16, default 21
-
-  adaptive_icon_background: "#ffffff" # adaptive icon background color. Must be a six-digit hex value, #rrggbb
-  adaptive_icon_foreground: "assets/images/app_logo_foreground.png" # path to your foreground image file
-
+# rojo: 0xffd32f2f
+  adaptive_icon_background: "#ffffff"
+  
+   # adaptive icon background color. Must be a six-digit hex value, #rrggbb
+  adaptive_icon_foreground: "assets/images/app_logo4.png" # path to your foreground image file
+  remove_alpha_ios: true
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter packages.

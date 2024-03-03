@@ -6,6 +6,7 @@ class SearchWidget extends StatelessWidget {
       {super.key,
       required this.controller,
       required this.onSearchChanged,
+      this.isOffline = false,
       required this.clearSearch,
       required this.isSearching});
 
@@ -13,18 +14,22 @@ class SearchWidget extends StatelessWidget {
   final Function onSearchChanged;
   final Function clearSearch;
   final RxBool isSearching;
+  final bool isOffline;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: Get.height < 750 ? 40 : 50,
-      margin: const EdgeInsets.only(
-        bottom: 2,
-      ),
       child: TextFormField(
         controller: controller,
         onChanged: (value) {
+          if (isOffline) {
+            isSearching.value = true;
+          }
           onSearchChanged();
+          if (isOffline) {
+            isSearching.value = false;
+          }
         },
         decoration: InputDecoration(
           hintText: "Buscar",
@@ -35,8 +40,13 @@ class SearchWidget extends StatelessWidget {
                 ? IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: () {
-                      // query.value = '';
+                      if (isOffline) {
+                        isSearching.value = true;
+                      }
                       clearSearch();
+                      if (isOffline) {
+                        isSearching.value = false;
+                      }
                     })
                 : const SizedBox(),
           ),

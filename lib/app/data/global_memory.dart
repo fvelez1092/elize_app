@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:elize/app/data/models/login_response_model.dart';
+import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/notification_response_model.dart';
+import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -12,7 +13,8 @@ class GlobalMemory {
 
   late EdgeInsets padding;
   NotificationResponseModel? dataNotification;
-  bool isLogout = false;  // esta variable es para saber si se hizo logout o no (para que no se haga doble, tripe, etc, logout). Es para saber que ya me estoy deslogeando (bandera)
+  bool isLogout =
+      false; // esta variable es para saber si se hizo logout o no (para que no se haga doble, tripe, etc, logout). Es para saber que ya me estoy deslogeando (bandera)
 
   String? userIdDevice;
 
@@ -26,24 +28,28 @@ class GlobalMemory {
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
   late bool isRepresentative;
-  List<Representative>? get representatives => accessType.representatives ;
+  List<Representative>? get representatives => accessType.representatives;
   // Representative get representative => representatives[representativeSelected];
   // late int representativeSelected;
+  static GlobalMemory get to => Get.find();
 
-  List<DatosPersonal> get dataPersonal => accessType.datosPersonal!;
-  DatosPersonal get periodSelected => dataPersonal[periodSelectedIndex];
+  String apiUrl = "";
+
+  // estos solo se van a poder acceder si es personal
+  List<Period> get periods => accessType.datosPersonal!;
+  Period get periodSelected => periods[periodSelectedIndex];
+  Rol get rol => periodSelected.roles[rolSelectedIndex];
   late int periodSelectedIndex;
 
-  int? idRolSelected;
+  late int rolSelectedIndex;
 
   late bool isPersonal;
-
-  static GlobalMemory get to => Get.find();
 
   Future<void> logout() async {
     await box.erase();
     GlobalMemory.to.isLogout = false;
     institutions = null;
+    Get.offAllNamed(Routes.login);
   }
 
   Future<void> saveInstitutions(List<Institution> instituciones) async {
@@ -104,16 +110,23 @@ class GlobalMemory {
     return null;
   }
 
-  // se guarda el id del rol mas no el index
-  Future<void> saveIdRolSelected({required int idRol}) async {
-    idRolSelected = idRol;
-    await box.write("idRol", idRol);
+  // se guarda index del rol seleccionado
+  Future<void> saveRolSelected({required int index}) async {
+    rolSelectedIndex = index;
+    await box.write("rolSelected", index);
   }
 
-  int? haveIdRol() {
-    if (box.hasData("idRol")) {
-      idRolSelected = box.read("idRol");
-      return idRolSelected;
+  // remove rol selected
+
+  void removeRolSelected() {
+    box.remove("rolSelected");
+    box.remove('partialCurse');
+  }
+
+  int? haveRol() {
+    if (box.hasData("rolSelected")) {
+      rolSelectedIndex = box.read("rolSelected");
+      return rolSelectedIndex;
     }
     return null;
   }

@@ -1,0 +1,506 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/add_files_widget.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/themes/dark_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+
+import '../controllers/create_activitie_controller.dart';
+
+class CreateActivitieView extends GetView<CreateActivitieController> {
+  const CreateActivitieView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: WillPopScope(
+        onWillPop: () async => !controller.isLoading.value,
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            children: [
+              MyAppBarWidget(
+                text: "${controller.edit != null ? "Editar" : "Crear"} actividad",
+                onPressedBack: () {
+                  // if (controller.isLoading.value) return;
+                  Get.back();
+                },
+                actions: [
+                  // btn save
+                  // Obx(
+                  //   () => controller.isLoading.value
+                  //       ? const CircularProgressIndicator()
+                  //       :
+                  IconButton(
+                    onPressed: () async {
+                      if (controller.isLoading.value) return;
+                      var response = await confirmAlert(text: "¿Está seguro de registrar la actividad?");
+                      if (response == true) {
+                        controller.createActivitie();
+                      }
+                    },
+                    icon: const Icon(Icons.save_outlined),
+                  ),
+                  // ),
+                  // menu de opciones
+                  PopupMenuButton(
+                    icon: const Icon(Icons.more_vert),
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                          value: 1,
+                          child: const Text("Progranmar actividad"),
+                          onTap: () async => {
+                                await 0.3.delay(),
+                                // Get.back(),
+                                // showModal("title", "message"),
+                                showSelectDateTime(
+                                    text: "Programar actividad",
+                                    fecha: controller.dateProgramatedSelected,
+                                    callback: (DateTime? date, TimeOfDay? time) => {
+                                          controller.dateProgramatedSelected = date,
+                                          controller.timeProgramatedSelected = time,
+                                          controller.isProgramated.value = date != null && time != null
+                                          // controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
+                                        },
+                                    time: controller.timeProgramatedSelected),
+                              })
+                    ],
+                  ),
+                ],
+                showChangeRepresentative: false,
+              ),
+              // const SizedBox(height: 15),
+              Expanded(
+                child: BodyWidget(
+                    margin: GlobalMemory.to.padding,
+                    isContainer: true,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      // ContainerSectionWidget(
+                      // children:
+                      // myChildren(),
+                      Obx(
+                        () => controller.isProgramated.value
+                            ? Container(
+                                width: Get.width,
+                                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                                margin: EdgeInsets.only(
+                                  left: GlobalMemory.to.padding.left,
+                                  right: GlobalMemory.to.padding.left,
+                                  top: GlobalMemory.to.padding.left,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(5),
+
+                                  // elevacion
+                                ),
+                                child: Text(
+                                  "Actividad programada para el: ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat.jm().format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
+                                  style: TextStyle(
+                                    color: ColorsApp.black,
+                                    fontWeight: FontWeight.normal,
+                                    fontSize: Get.height < 750 ? 11 : 12,
+                                  ),
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                        child: Form(
+                          key: controller.formKey,
+                          child: Column(
+                            children: myChildren1(),
+                          ),
+                        ),
+                      ),
+                      Divider(
+                        color: Get.theme.colorScheme.background,
+                        thickness: 3,
+                        height: 3,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                        child: Column(
+                          children: myChildren2(),
+                        ),
+                      ),
+                      Divider(
+                        color: Get.theme.colorScheme.background,
+                        thickness: 3,
+                        height: 3,
+                      ),
+                      Obx(
+                        () => Padding(
+                          padding: controller.studentSelected.value == "1"
+                              ? EdgeInsets.only(
+                                  left: GlobalMemory.to.padding.left,
+                                  right: GlobalMemory.to.padding.left,
+                                  top: GlobalMemory.to.padding.left)
+                              : EdgeInsets.symmetric(
+                                  horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                          child: Column(
+                            children: myChildren3(),
+                          ),
+                        ),
+                      ),
+                      Divider(
+                        color: Get.theme.colorScheme.background,
+                        thickness: 3,
+                        height: 3,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                        child: Column(
+                          children: myChildren4(),
+                        ),
+                      ),
+                    ]),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // wrap with absorber pointer
+  Widget absorberPointer({required Widget child, bool absorber = false}) {
+    return AbsorbPointer(
+      absorbing: absorber,
+      child: child,
+    );
+  }
+
+  List<Widget> myChildren3() {
+    return [
+      absorberPointer(
+        absorber: controller.edit != null,
+        child: MyDropDownFilledWidget(
+            selected: controller.studentSelected, list: controller.students, type: Map, haveMargin: false),
+      ),
+      controller.studentSelected.value == "1"
+          ? absorberPointer(
+              absorber: controller.edit != null,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Obx(() => Text(
+                        "${controller.studentsPick.where((element) => element.selected.value == true).length} estudiantes seleccionados",
+                        style: TextStyle(
+                          color: ColorsApp.black,
+                          fontWeight: FontWeight.normal,
+                          fontSize: Get.height < 750 ? 11 : 12,
+                        ),
+                      )),
+                  TextButton(
+                    onPressed: () => controller.pickStudents(),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Get.theme.colorScheme.onPrimaryContainer,
+                      // backgroundColor: ColorsApp.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                    ),
+                    child: const Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text("Agregar",
+                            style: TextStyle(
+                                // color: Get.theme.colorScheme.onPrimaryContainer,
+                                )),
+                        SizedBox(width: 2),
+                        Icon(
+                          Icons.add,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : const SizedBox.shrink()
+    ];
+  }
+
+  List<Widget> myChildren4() {
+    return [
+      RowCheckWidget(
+          withoutHeight: true,
+          value: controller.isCalificable,
+          tooltipText:
+              "Si activas esta casilla, la actividad será parte de la lista de actividades a calificar, de lo contrario no la podrás calificar",
+          child: Obx(() => controller.isCalificable.value
+              ? MyDropDownFilledWidget(
+                  selected: controller.modeCalificationSelected,
+                  list: controller.modeCalification,
+                  type: Map,
+                  haveMargin: false)
+              : textRowCheck(
+                  "Calificable",
+                ))),
+      SizedBox(height: Get.height < 750 ? 5 : 7),
+      RowCheckWidget(
+        value: controller.showCalicationCalendar,
+        tooltipText:
+            "Si activas esta casilla, la calificación se mostrará en la agenda virtual una vez finalizada y calificada la actividad",
+        child: textRowCheck("Mostrar calificación en la agenda virtual"),
+      ),
+      RowCheckWidget(
+        value: controller.canUploadFiles,
+        tooltipText:
+            "Si activas esta casilla, estás habilitando para que los estudiantes suban archivos antes de finalizar la fecha de entrega de la actividad",
+        child: textRowCheck("Permite subir archivos en esta actividad"),
+      ),
+      RowCheckWidget(
+        value: controller.canUploadComment,
+        tooltipText:
+            "Si activas esta casilla, estás habilitando para que los estudiantes realicen comentarios antes de finalizar la fecha de entrega de la actividad",
+        child: textRowCheck("Permite realizar comentarios"),
+      ),
+      // switch stated activitie
+      // Row(
+      //   children: [
+      //     Obx(
+      //       () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
+      //     ),
+      //     // const SizedBox(width: 10),
+      //     textRowCheck("Estado de la actividad"),
+      //   ],
+      // ),
+    ];
+  }
+
+  Text textRowCheck(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        color: ColorsApp.black,
+        fontWeight: FontWeight.normal,
+        fontSize: Get.height < 750 ? 11 : 12,
+      ),
+    );
+  }
+
+  List<Widget> myChildren2() {
+    return [
+      RowCheckWidget(
+        value: controller.showVirtualCalendar,
+        tooltipText: "Si activas esta casilla, la actividad se mostrará en la agenda virtual",
+        child: textRowCheck("Esta actividad se mostrará en la agenda virtual"),
+      ),
+      // SizedBox(height: Get.height < 750 ? 6 : 8),
+      RowCheckWidget(
+        value: controller.sendComunication,
+        enabled: controller.edit != null
+            ? controller.sendComunication.value
+                ? false
+                : true
+            : true,
+        tooltipText:
+            "Si activas esta casilla, se comunicará en la agenda virtual indicando que tiene una actividad por hacer, al momento de registrar o programada la actividad. ¡Recuerda que esto solo funciona mientras la actividad se muestre en la agenda virtual!",
+        child: textRowCheck("Enviar comunicación"),
+      ),
+      // SizedBox(height: Get.height < 750 ? 6 : 8),
+      RowCheckWidget(
+        value: controller.setDeadline,
+        tooltipText:
+            "Si activas esta casilla, la actividad se habilitará para que los estudiantes puedan subir sus trabajos realizados hasta la fecha establecida, de lo contrario la actividad se mostrará como finalizada",
+        child: textRowCheck("Establecer fecha de entrega"),
+      ),
+      SizedBox(height: Get.height < 750 ? 2 : 4),
+      Obx(() => controller.setDeadline.value
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  onTap: () => showSelectDateTime(
+                    text: "Fecha de entrega de la actividad",
+                    fecha: controller.dateActivitieSelected,
+                    callback: (DateTime? date, TimeOfDay? time) => {
+                      controller.dateActivitieSelected = date,
+                      controller.timeActivitieSelected = time,
+                      if (date != null && time != null)
+                        controller.fechaActivitie.value =
+                            "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}"
+                      else
+                        controller.fechaActivitie.value = ""
+                    },
+                    time: controller.timeActivitieSelected,
+                  ),
+                  child: Ink(
+                    // decoration: BoxDecoration(
+                    //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                    //   borderRadius: BorderRadius.circular(5),
+                    //   // elevacion
+                    // ),
+                    child: Container(
+                      width: Get.width,
+                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(5),
+
+                        // elevacion
+                      ),
+                      child: Text(
+                        controller.fechaActivitie.value.isEmpty
+                            ? "Seleccionar fecha de entrega"
+                            : controller.fechaActivitie.value,
+                        style: TextStyle(
+                          color: ColorsApp.black,
+                          fontWeight: FontWeight.normal,
+                          fontSize: Get.height < 750 ? 11 : 12,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : const SizedBox.shrink()),
+      //  quiero hacer un validador que no tenga un widget de flutter como el textformfield
+      //  y que se pueda validar con el formkey
+
+      Obx(() => controller.setDeadline.value && controller.fechaActivitie.value.isEmpty
+          ? Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Por favor selecciona una fecha de entrega ",
+                style: TextStyle(
+                  color: ColorsApp.red,
+                  fontWeight: FontWeight.normal,
+                  fontSize: Get.height < 750 ? 11 : 12,
+                ),
+              ),
+            )
+          : const SizedBox.shrink()),
+    ];
+  }
+
+  List<Widget> myChildren1() {
+    return [
+      if (!controller.inSubject)
+        MyDropDownFilledWidget(
+          selected: controller.curseParaleloSelected,
+          list: controller.curseParalelo,
+          haveMargin: false,
+          onChanged: controller.onChangeCurseParalelo,
+        ),
+      if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+      if (!controller.inSubject)
+        MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
+      if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+      if (!controller.inSubject)
+        MyDropDownFilledWidget(
+            selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
+      if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+      InputWidget(
+        hintText: "Escribe el nombre de una actividad",
+        controller: controller.nameActivitie,
+        next: false,
+        validator: (value) {
+          if (value!.isEmpty) return "Este campo es obligatorio";
+          return null;
+        },
+      ),
+      SizedBox(height: Get.height < 750 ? 6 : 8),
+      MyDropDownFilledWidget(
+          selected: controller.parameterCalificationSelected,
+          list: controller.parameterCalification,
+          haveMargin: false),
+      SizedBox(height: Get.height < 750 ? 8 : 10),
+      // InputWidget(
+      //   hintText: "Agrega las directrices para realizar la actividad",
+      //   controller: controller.instructions,
+      //   maxLines: 2,
+      //   next: false,
+      // ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Text("Instrucciones para realizar la actividad:",
+            style: TextStyle(
+              color: ColorsApp.black,
+              fontWeight: FontWeight.normal,
+              fontSize: Get.height < 750 ? 12 : 14,
+            )),
+      ),
+      SizedBox(height: Get.height < 750 ? 6 : 8),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(5),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            splashColor: Colors.transparent,
+            onTap: () async {
+              var resp = await Get.toNamed(Routes.HTML_EDITOR, arguments: controller.instructions.value);
+              controller.instructions.value = resp;
+            },
+            child: Ink(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(5),
+                  // elevacion
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                child: Obx(() => HtmlWidget(
+                      controller.instructions.value.isEmpty ? "Agregar instrucciones" : controller.instructions.value,
+                      // textStyle: TextStyle(
+                      //   color: ColorsApp.black,
+                      //   fontWeight: FontWeight.normal,
+                      //   fontSize: Get.height < 750 ? 11 : 12,
+                      // ),
+                    )),
+              ),
+            ),
+          ),
+        ),
+      ),
+      // SizedBox(height: Get.height < 750 ? 6 : 8),
+      // MyButtonWidget(
+      //     onPressed: () async {
+      //       var resp = await Get.toNamed(Routes.HTML_EDITOR);
+      //       controller.instructions.value = resp;
+      //     },
+      //     text: "editar"),
+      SizedBox(height: Get.height < 750 ? 12 : 14),
+      // if (controller.edit == null)
+      AddFilesWidget(
+        pickFiles: controller.pickFiles,
+        files: controller.files,
+        filesOld: controller.filesOldView,
+        removeFile: controller.removeFile,
+        removeFilesOld: controller.remofeFileOld,
+        showTotalWeight: true,
+        text: "Agregar archivo de instrucciones (opcional)",
+        onlyOne: true,
+      ),
+      // if (controller.edit != null)
+      //   FileHtmlWidget(
+      //     name: controller.files.isEmpty
+      //         ? "Agregar archivo de instrucciones (opcional)"
+      //         : controller.files[0].path.split("/").last,
+      //     urlFile: controller.files.isEmpty ? "" : controller.files[0].path,
+      //     isDark: true,
+      //   )
+    ];
+  }
+}

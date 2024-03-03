@@ -40,6 +40,16 @@ abstract class Routes {
   static const justification = _Paths.justification;
   static const justificationDetail = _Paths.justificationDetail;
   static const justificationRegister = _Paths.justificationRegister;
+  static const personalCreateActivitie = _Paths.personalCreateActivitie;
+  static const personalCreateResource = _Paths.personalCreateResource;
+  static const personalHome = _Paths.personalHome;
+  static const personalComunication = _Paths.personalComunication;
+  static const personalStudentPick = _Paths.personalStudentPick;
+  static const personalClassRoom = _Paths.personalClassroom;
+  static const personalSubjectDashboard = _Paths.personalSubjectDashboard;
+  static const personalActivity = _Paths.personalActivity;
+  static const personalQualification = _Paths.personalQualification;
+  static const HTML_EDITOR = _Paths.HTML_EDITOR;
 }
 
 abstract class _Paths {
@@ -79,4 +89,14 @@ abstract class _Paths {
   static const justification = '/justification';
   static const justificationDetail = '/justification-detail';
   static const justificationRegister = '/justification-register';
+  static const personalCreateActivitie = '/personal-create-activitie';
+  static const personalCreateResource = '/personal-create-resource';
+  static const personalHome = '/personal-home';
+  static const personalComunication = '/personal-comunication';
+  static const personalStudentPick = '/personal-student-pick';
+  static const personalClassroom = '/personal-classroom';
+  static const personalSubjectDashboard = '/personal-subject-dashboard';
+  static const personalActivity = '/personal-activity';
+  static const personalQualification = '/personal-qualification';
+  static const HTML_EDITOR = '/html-editor';
 }

@@ -1,11 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
-import 'package:elize/app/data/providers/user_provider.dart';
+import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:elize/app/routes/app_pages.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 // import 'package:permission_handler/permission_handler.dart';
@@ -13,8 +12,10 @@ import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-const String apiUrl = 'https://test.api.elize.com.ec';
-// const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrlTest = 'https://test.api.elize.com.ec';
+// const String apiUrlTest = 'http://192.168.100.194:3100';
+// const String apiUrlTest = 'http://192.168.100.224:3100';
+const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
@@ -33,7 +34,19 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 
-const int timeout = 30;
+// personal
+const String homePersonalUrl = '/personal/principal';
+const String actividyPersonalUrl = '/personal/actualizar-actividad';
+const String studentPickPersonalUrl = '/personal/cargar-estudiantes';
+const String resourcePersonalUrl = '/personal/actualizar-recursos';
+const String partialCursePersonalUrl = '/personal/varios';
+const String subjectPersonalUrl = '/personal/cargar-clase';
+const String activePartialPersonalUrl = '/personal/parcial-activo';
+const String qualificationsPersonalUrl = '/personal/calificaciones';
+
+const int timeout = 5;
+
+int maxWeight = 10 * 1024 * 1024;
 
 String valorParseado(double number) {
   // split the number into two parts
@@ -43,6 +56,15 @@ String valorParseado(double number) {
     return intPart.toString();
   }
   return number.toStringAsFixed(2);
+}
+
+int hexaintFromString(String strCode) {
+  // if has 0x remove it
+  if (strCode.startsWith('0x')) {
+    strCode = strCode.substring(2);
+  }
+
+  return int.parse(strCode, radix: 16);
 }
 
 Future<void> logout({String? text}) async {
@@ -62,7 +84,7 @@ Future<void> logout({String? text}) async {
   if (text != null) {
     showSnackBar(text, type: TypeSnackBar.warning);
   }
-  await Get.offAllNamed(Routes.login);
+  // await Get.offAllNamed(Routes.login);
 }
 
 Future<ModulesResponse> fetchInitialData({
@@ -72,13 +94,15 @@ Future<ModulesResponse> fetchInitialData({
   required int idpersona,
   required int idperiodo,
   required int? idpersonaEstudiante,
-  int? idRol,
+  int? indexRol,
+  int? indexPeriod,
   required String plataforma,
   required String serie,
   bool showLoading = true,
   bool ifFirst = false,
 }) async {
   // isLoading = true;
+
   if (showLoading) {
     await EasyLoading.show(
       dismissOnTap: false,
@@ -89,7 +113,8 @@ Future<ModulesResponse> fetchInitialData({
   if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
   } else {
-    GlobalMemory.to.saveIdRolSelected(idRol: idRol!);
+    GlobalMemory.to.saveRolSelected(index: indexRol!);
+    GlobalMemory.to.savePeriodSelected(indexPeriod!);
   }
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
@@ -98,7 +123,7 @@ Future<ModulesResponse> fetchInitialData({
     idpersona: idpersona,
     idperiodo: idperiodo,
     idpersonaEstudiante: idpersonaEstudiante,
-    idRol: idRol,
+    idRol: idpersonaEstudiante != null ? null : GlobalMemory.to.rol.idrol,
     plataforma: plataforma,
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
@@ -110,11 +135,12 @@ Future<ModulesResponse> fetchInitialData({
   // vamos a actualizard los representatives del globalmemory y de local storage
   if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.accessType.representatives =
-        List.from(respuesta.representados.map((e) => Representative.fromJson(e.toJson())));
+        List.from(respuesta.representados!.map((e) => Representative.fromJson(e.toJson())));
   }
 
   GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   return respuesta;
+
   // update();
 }
 
