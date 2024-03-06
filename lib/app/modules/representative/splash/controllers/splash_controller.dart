@@ -15,6 +15,7 @@ class SplashController extends GetxController {
   @override
   void onInit() {
     GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.035);
+    fechData();
     super.onInit();
   }
 
