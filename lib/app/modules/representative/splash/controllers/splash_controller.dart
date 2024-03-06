@@ -18,15 +18,6 @@ class SplashController extends GetxController {
     super.onInit();
   }
 
-  @override
-  void onReady() async {
-    super.onReady();
-
-    // GlobalMemory.to.box.erase();
-    // Get.offAllNamed(Routes.justification);
-    await fechData();
-  }
-
   Future<void> fechData() async {
     // nueva logica
     // si ya tengo un estudiante seleccionado
