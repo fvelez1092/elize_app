@@ -1,5 +1,6 @@
 import 'package:elize/app/modules/representative/login/controllers/login_controller.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize/app/modules/widgets/label_form_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -40,17 +41,12 @@ class CardFormWidget extends StatelessWidget {
             // SizedBox(
             //   height: height * 0.03,
             // ),
-            Text(
-              "Usuario",
-              style: TextStyle(
-                  fontSize: height < 850 ? 12 : 14,
-                  // height: 1.5,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.onPrimary),
-              textAlign: TextAlign.start,
+            const LabelFormWidget(
+              labelText: "Usuario",
+              isRequired: true,
             ),
             SizedBox(
-              height: height * 0.012,
+              height: height * 0.015,
             ),
             InputWidget(
               onTap: () async => await controller.scroll(),
@@ -77,20 +73,15 @@ class CardFormWidget extends StatelessWidget {
             ),
 
             SizedBox(
-              height: height * 0.024,
+              height: height * 0.03,
             ),
 
-            Text(
-              "Contraseña",
-              style: TextStyle(
-                  fontSize: height < 850 ? 12 : 14,
-                  // height: 1.5,
-                  fontWeight: FontWeight.w700,
-                  color: Get.theme.colorScheme.onPrimary),
-              textAlign: TextAlign.start,
+            const LabelFormWidget(
+              labelText: "Contraseña",
+              isRequired: true,
             ),
             SizedBox(
-              height: height * 0.012,
+              height: height * 0.015,
             ),
             InputWidget(
               hintText: "Contraseña",
@@ -117,7 +108,7 @@ class CardFormWidget extends StatelessWidget {
                 child: Text(
                   "¿Olvidaste tu contraseña?",
                   style: TextStyle(
-                    fontSize: height < 850 ? 12 : 14,
+                    fontSize: height < 800 ? 12 : 14,
                     fontWeight: FontWeight.w800,
 
                     color: Get.theme.colorScheme.onPrimary,

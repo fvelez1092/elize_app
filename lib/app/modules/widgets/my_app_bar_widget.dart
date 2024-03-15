@@ -8,13 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyAppBarWidget extends StatelessWidget {
-  const MyAppBarWidget(
-      {super.key,
-      this.text,
-      this.onPressedBack,
-      this.showChangeRepresentative = false,
-      this.actions,
-      this.partials,});
+  const MyAppBarWidget({
+    super.key,
+    this.text,
+    this.onPressedBack,
+    this.showChangeRepresentative = false,
+    this.actions,
+    this.partials,
+  });
   final String? text;
   final VoidCallback? onPressedBack;
   final bool showChangeRepresentative;
@@ -62,7 +63,7 @@ class MyAppBarWidget extends StatelessWidget {
                     text!,
                     style: TextStyle(
                       color: Get.theme.colorScheme.onPrimary,
-                      fontSize: height < 850 ? 18 : 20,
+                      fontSize: height < 800 ? 18 : 20,
                       fontWeight: FontWeight.w700,
                     ),
                     maxLines: 1,
@@ -74,7 +75,7 @@ class MyAppBarWidget extends StatelessWidget {
                           dashboardController.modulesMain[dashboardController.selectedIndex.value].modulo,
                           style: TextStyle(
                             color: Get.theme.colorScheme.onPrimary,
-                            fontSize: height < 850 ? 18 : 20,
+                            fontSize: height < 800 ? 18 : 20,
                             fontWeight: FontWeight.w700,
                           ),
                           maxLines: 2,
@@ -89,7 +90,6 @@ class MyAppBarWidget extends StatelessWidget {
                 modalBottomPartials(
                   context,
                   partials: partials!,
-                  
                 );
               },
               child: Container(
@@ -125,8 +125,8 @@ class MyAppBarWidget extends StatelessWidget {
                   color: Get.theme.colorScheme.surface,
                   borderRadius: BorderRadius.circular(50),
                 ),
-                child: const Icon(
-                  Icons.people,
+                child: Icon(
+                  GlobalMemory.to.isPersonal ? Icons.dashboard_outlined : Icons.people,
                   size: 22,
                 ),
               ),

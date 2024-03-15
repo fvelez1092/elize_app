@@ -38,7 +38,7 @@ class RepresentativesController extends GetxController {
           indexPeriod: GlobalMemory.to.isPersonal ? GlobalMemory.to.periodSelectedIndex : null,
           idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
           tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-          plataforma: "MÓVIL",
+          // plataforma: "MÓVIL",
           serie: GlobalMemory.to.userIdDevice!,
           ifFirst: true);
       if (response.ok) {

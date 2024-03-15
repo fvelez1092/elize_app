@@ -15,7 +15,7 @@ class RowSeeMoreWidget extends StatelessWidget {
         Text(
           title,
           style: TextStyle(
-            fontSize: Get.height < 750 ? 12 : 14,
+            fontSize: Get.height < 750 ? 14 : 16,
             fontWeight: FontWeight.w600,
             color: Get.theme.colorScheme.onPrimary,
           ),

@@ -195,15 +195,15 @@ class MyDrawer extends StatelessWidget {
               ? Colors.transparent
               : null,
           child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+              margin: const EdgeInsets.only(top: 5, bottom: 5, right: 15),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: const BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
                 color: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
                     ? ColorsApp.background
                     : Colors.transparent,
               ),
               padding: EdgeInsets.symmetric(
-                  horizontal: 12, vertical: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ? 7 : 6),
+                  horizontal: 12, vertical: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ? 10 : 6),
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
                 isSelected: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value,
@@ -218,7 +218,7 @@ class MyDrawer extends StatelessWidget {
   List<Widget> _rowOptionMore() => [
         InkWell(
           onTap: () {
-            if (!GlobalMemory.to.isPersonal) Get.toNamed(Routes.suggestionMailbox);
+            Get.toNamed(Routes.suggestionMailbox);
           },
           splashColor: Colors.transparent,
           child: _containerItem(
@@ -337,8 +337,9 @@ class MyDrawer extends StatelessWidget {
             child: Text(
               text,
               style: TextStyle(
+                  // fontSize: 14,
                   color: isSelected ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.normal),
+                  fontWeight: FontWeight.w500),
             ),
           ),
         ],

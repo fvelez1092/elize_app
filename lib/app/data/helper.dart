@@ -12,11 +12,10 @@ import 'package:get/get.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.100.194:3100';
+  const String apiUrlTest = 'https://test.api.elize.com.ec';
+// const String apiUrlTest = 'http://192.168.1.26:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.0.104:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -44,7 +43,7 @@ const String subjectPersonalUrl = '/personal/cargar-clase';
 const String activePartialPersonalUrl = '/personal/parcial-activo';
 const String qualificationsPersonalUrl = '/personal/calificaciones';
 
-const int timeout = 5;
+const int timeout = 60;
 
 int maxWeight = 10 * 1024 * 1024;
 
@@ -96,7 +95,7 @@ Future<ModulesResponse> fetchInitialData({
   required int? idpersonaEstudiante,
   int? indexRol,
   int? indexPeriod,
-  required String plataforma,
+  // required String plataforma,
   required String serie,
   bool showLoading = true,
   bool ifFirst = false,
@@ -124,7 +123,7 @@ Future<ModulesResponse> fetchInitialData({
     idperiodo: idperiodo,
     idpersonaEstudiante: idpersonaEstudiante,
     idRol: idpersonaEstudiante != null ? null : GlobalMemory.to.rol.idrol,
-    plataforma: plataforma,
+    // plataforma: "MÓVIL",
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
   );

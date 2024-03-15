@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -19,12 +20,13 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
 
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
     return SafeArea(
       child: Scaffold(
         body: Container(
           width: double.infinity,
-          // color: Get.theme.colorScheme.secondary,
-          padding: const EdgeInsets.all(20),
+          // color: ColorsApp.blue,
+          padding: const EdgeInsets.symmetric(horizontal: 30),
           child: Form(
             key: formKey,
             child: SingleChildScrollView(
@@ -32,7 +34,7 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                      // color: Get.theme.colorScheme.secondary,
+                      // color: ColorsApp.blue,
                       height: 30,
                       alignment: Alignment.centerLeft,
                       child: IconButton(
@@ -44,15 +46,11 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                             size: 20,
                             color: ColorsApp.titleDrawer,
                           ))),
-                  const SizedBox(
-                    height: 20,
+                  SizedBox(
+                    // color: Colors.red.shade100,
+                    height: height * 0.02,
                   ),
-                  Image.asset(
-                    'assets/images/elize_logo.png',
-                    // height: 250,
-                    width: 250,
-                    // color: Colors.red,
-                  ),
+                  const LogoWidget(),
                   const SizedBox(
                     height: 20,
                   ),

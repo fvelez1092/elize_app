@@ -50,10 +50,10 @@ class HomePersonalController extends GetxController {
         var personalClassRoomController = Get.find<PersonalClassRoomController>();
         // find partial selected
         partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data["id"]);
-        partialSelectedTexto.value = partialSelected?.nombre ?? '';
+        partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
         partialSelectedOther = partialSelected;
         personalClassRoomController.partialSelected = partialSelected;
-        personalClassRoomController.partialSelectedText.value = partialSelected?.nombre ?? '';
+        personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
       } else {
         showSnackBar(response["observacion"] ?? unexpectedError, type: TypeSnackBar.warning);
         // if (response.exit == true && GlobalMemory.to.isLogout == false) {

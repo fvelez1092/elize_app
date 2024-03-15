@@ -44,7 +44,7 @@ class CardRepresentateWidget extends StatelessWidget {
                 backgroundColor: isPartials
                     ? isSelected != null && !isSelected!
                         ? Get.theme.colorScheme.surface
-                        : Get.theme.colorScheme.primaryContainer
+                        : Get.theme.colorScheme.secondary
                     : Colors.transparent,
                 radius: 22,
                 child: urlImage != null

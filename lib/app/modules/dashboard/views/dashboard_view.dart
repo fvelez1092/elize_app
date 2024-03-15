@@ -45,7 +45,6 @@ class DashboardView extends StatelessWidget {
                       : Get.find<HomePersonalController>().isLoadingc.value
                           ? []
                           : Get.find<HomePersonalController>().dataPartial?.parciales,
-                  
                 ),
               ),
             if (!GlobalMemory.to.isPersonal)

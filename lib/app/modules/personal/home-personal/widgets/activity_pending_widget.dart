@@ -32,7 +32,7 @@ class ActivityPendingWidget extends StatelessWidget {
                   activity!.clase ?? '',
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 750 ? 12 : 14,
                       fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
@@ -43,7 +43,7 @@ class ActivityPendingWidget extends StatelessWidget {
                   activity!.nombre ?? '',
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 750 ? 12 : 14,
                       fontWeight: FontWeight.normal,
                       color: Get.theme.colorScheme.onSecondary),
                 ),
@@ -65,13 +65,14 @@ class ActivityPendingWidget extends StatelessWidget {
                 if (activity?.fechaEntrega != null)
                   Text(
                     activity!.entregar
-                        ? "${activity!.isActive ? "Entrega hasta el" : "Entregaron hasta el"} ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}"
+                        ? "${activity!.isActive ? "Finaliza el" : "Finalizó el"} ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}"
                         : "Sin fecha de entrega",
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 10 : 12,
                         fontWeight: FontWeight.normal,
                         // italics
                         fontStyle: FontStyle.normal,
+                        height: 1.5,
                         color: Get.theme.colorScheme.onSecondary),
                   ),
               ],

@@ -20,58 +20,46 @@ class InfoSubjectWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (title != null)
+          if (title != null) ...[
             Text(
               title!,
               style: TextStyle(
-                fontSize: 14,
-                color: Get.theme.colorScheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
+                  fontSize: Get.height < 750 ? 14 : 16,
+                  color: Get.theme.colorScheme.primary,
+                  fontWeight: FontWeight.bold),
             ),
-          if (title != null)
-            SizedBox(
-              height: Get.height < 750 ? 7 : 10,
-            ),
-          if (subject != null)
+            SizedBox(height: Get.height < 750 ? 5 : 7),
+          ],
+          if (subject != null) ...[
             Text(
-              subject!.capitalizeFirst!,
+              subject!.toUpperCase(),
               style: TextStyle(
-                color: Get.theme.colorScheme.onPrimary,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+                  color: Get.theme.colorScheme.onPrimary,
+                  fontSize: Get.height < 750 ? 17 : 20,
+                  fontWeight: FontWeight.bold),
             ),
-          if (subject != null)
-            SizedBox(
-              height: Get.height < 750 ? 5 : 7,
-            ),
-          if (teacher != null)
+            SizedBox(height: Get.height < 750 ? 5 : 7)
+          ],
+          if (teacher != null) ...[
             Text(
               teacher!,
               style: TextStyle(
-                color: Get.theme.colorScheme.onSecondary,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
+                  color: Get.theme.colorScheme.onSecondary,
+                  fontSize: Get.height < 750 ? 12 : 14,
+                  fontWeight: FontWeight.bold),
             ),
-          if (teacher != null)
-            SizedBox(
-              height: Get.height < 750 ? 5 : 7,
-            ),
-          if (cursoParalelo != null)
+            SizedBox(height: Get.height < 750 ? 5 : 7)
+          ],
+          if (cursoParalelo != null) ...[
             Text(
               cursoParalelo!,
               style: TextStyle(
-                color: Get.theme.colorScheme.onPrimary,
-                fontSize: 12,
-                fontWeight: FontWeight.w300,
-              ),
+                  color: Get.theme.colorScheme.onPrimary,
+                  fontSize: Get.height < 750 ? 12 : 14,
+                  fontWeight: FontWeight.w300),
             ),
-          if (cursoParalelo != null)
-            SizedBox(
-              height: Get.height < 750 ? 5 : 7,
-            ),
+            SizedBox(height: Get.height < 750 ? 8 : 10)
+          ],
           if (partial != null)
             Wrap(
               spacing: 10,
@@ -79,12 +67,12 @@ class InfoSubjectWidget extends StatelessWidget {
               children: [
                 ContainerTag(
                   color: Get.theme.colorScheme.onSecondaryContainer,
-                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
+                  padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
                   child: Text(
                     "${partial!.nombre!} - ${partial!.modalidadDetalle!}",
-                    style: const TextStyle(
+                    style: TextStyle(
                       // color: Get.theme.colorScheme.onPrimary,
-                      fontSize: 11,
+                      fontSize: Get.height < 750 ? 11 : 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -95,12 +83,12 @@ class InfoSubjectWidget extends StatelessWidget {
                 if (partial!.enCurso ?? false)
                   ContainerTag(
                     color: Get.theme.colorScheme.onPrimaryContainer,
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
+                    padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
                     child: Text(
                       "En curso",
                       style: TextStyle(
                         color: Get.theme.colorScheme.surface,
-                        fontSize: 11,
+                        fontSize: Get.height < 750 ? 11 : 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

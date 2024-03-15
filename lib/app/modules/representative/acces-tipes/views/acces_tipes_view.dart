@@ -17,7 +17,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: GlobalMemory.to.padding,
+          padding: const EdgeInsets.symmetric(horizontal: 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -56,7 +56,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
               Text(
                 'Tipo de acceso',
                 style: TextStyle(
-                  fontSize: height < 850 ? 18 : 20,
+                  fontSize: height < 800 ? 18 : 20,
                   color: Get.theme.colorScheme.primary,
                   fontWeight: FontWeight.bold,
                 ),
@@ -68,7 +68,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
               Text(
                 'Selecciona el tipo de acceso con el que deseas trabajar',
                 style: TextStyle(
-                  fontSize: height < 850 ? 12 : 14,
+                  fontSize: height < 800 ? 12 : 14,
                   color: Get.theme.colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
                 ),

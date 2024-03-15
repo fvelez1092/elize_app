@@ -1,8 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,7 +32,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
         children: [
           CircleAvatar(
               backgroundColor: Colors.transparent,
-              radius: Get.height < 750 ? 25 : 30,
+              radius: Get.height < 750 ? 27 : 31,
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                     ? Image.network(
@@ -56,7 +56,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
               children: [
                 Text(GlobalMemory.to.institution.nombresUsuario,
                     style: TextStyle(
-                        fontSize: Get.height < 750 ? 12 : 15,
+                        fontSize: Get.height < 750 ? 14 : 16,
                         color: Get.theme.colorScheme.onPrimary,
                         fontWeight: FontWeight.w900)),
                 const SizedBox(
@@ -65,7 +65,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
                 Text(
                   GlobalMemory.to.rol.rol,
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 11 : 14,
+                      fontSize: Get.height < 750 ? 12 : 14,
                       color: Get.theme.colorScheme.onSurface,
                       fontWeight: FontWeight.normal),
                 ),
@@ -74,57 +74,36 @@ class MyInfoPersonalWidget extends StatelessWidget {
           )
         ],
       ),
-      const SizedBox(
-        height: 10,
-      ),
-      // Container(
-      //   decoration: BoxDecoration(
-      //     color: Get.theme.colorScheme.primary,
-      //     borderRadius: BorderRadius.circular(borderRadius),
-      //   ),
-      //   padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-      //   child: Column(
-      //     crossAxisAlignment: CrossAxisAlignment.start,
-      //     children: [
-      //       dropDownPeriod(),
-      //       SizedBox(
-      //         height: Get.height < 750 ? 10 : 15,
-      //       ),
-      //       buttons(),
-      //     ],
-      //   ),
-      // ),
-      TicketRoundedWidget(
-        backgroundColor: Get.theme.colorScheme.surface,
-        margin: const EdgeInsets.symmetric(
-          horizontal: 15,
-        ),
-        width: double.infinity,
-        // child: Text(
-        text: GlobalMemory.to.periodSelected.periodo,
-        //   style: TextStyle(
-        //     color: Get.theme.colorScheme.onPrimary,
-        //     fontWeight: FontWeight.bold,
-        //     fontSize: Get.height < 750 ? 12 : 14,
-        //   ),
-        // ),
-        style: TextStyle(
-          color: Get.theme.colorScheme.onPrimary,
-          fontWeight: FontWeight.bold,
-          fontSize: Get.height < 750 ? 12 : 14,
-        ),
-      ),
       SizedBox(
-        height: Get.height < 750 ? 10 : 15,
+        height: Get.height < 750 ? 12 : 15,
       ),
-      Obx(
-        () => Text(
-          selectedPartial.value,
-          style: TextStyle(
-            color: Get.theme.colorScheme.primaryContainer,
-            fontWeight: FontWeight.bold,
-            fontSize: Get.height < 750 ? 12 : 14,
-          ),
+      CardGenericWidget(
+        isExpanded: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              GlobalMemory.to.periodSelected.periodo,
+              style: TextStyle(
+                color: Get.theme.colorScheme.onPrimary,
+                fontWeight: FontWeight.bold,
+                fontSize: Get.height < 750 ? 14 : 16,
+              ),
+            ),
+            SizedBox(
+              height: Get.height < 750 ? 5 : 7,
+            ),
+            Obx(
+              () => Text(
+                selectedPartial.value,
+                style: TextStyle(
+                  color: Get.theme.colorScheme.primaryContainer,
+                  fontWeight: FontWeight.w400,
+                  fontSize: Get.height < 750 ? 12 : 14,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     ]);

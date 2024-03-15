@@ -64,7 +64,7 @@ class MyButtonWidget extends StatelessWidget {
                                 color: Get.theme.colorScheme.surface,
                                 fontSize: 16,
                                 fontFamily: Get.theme.textTheme.bodyLarge!.fontFamily,
-                                fontWeight: FontWeight.bold),
+                                fontWeight: FontWeight.normal),
                           ),
                         ],
                       ),

@@ -42,11 +42,13 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                   Padding(
                       padding: GlobalMemory.to.padding,
                       child: InfoSubjectWidget(
+                        // title: "Asignatura",
                         subject: controller.subject.asignatura,
+                        teacher: controller.subject.docente,
                         cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
                         partial: controller.partialSelected,
                       )),
-                  SizedBox(height: Get.height < 750 ? 6 : 7),
+                  SizedBox(height: Get.height < 750 ? 8 : 10),
                   Padding(
                     padding: GlobalMemory.to.padding,
                     child: SearchWidget(
@@ -56,7 +58,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                       isSearching: controller.isLoading,
                     ),
                   ),
-                  SizedBox(height: Get.height < 750 ? 6 : 7),
+                  SizedBox(height: Get.height < 750 ? 6 : 8),
                   Expanded(
                     child: Padding(
                       padding: GlobalMemory.to.padding,
@@ -112,8 +114,8 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
               Get.toNamed(Routes.personalCreateActivitie);
             },
             child: Container(
-              height: 45,
-              width: 45,
+              height: 51,
+              width: 51,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.primary,
                 borderRadius: BorderRadius.circular(10),

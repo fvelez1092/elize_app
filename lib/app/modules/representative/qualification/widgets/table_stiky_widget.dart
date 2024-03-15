@@ -31,19 +31,26 @@ class TableStikyWidget extends StatelessWidget {
     return StickyHeadersTable(
       columnsLength: mydata.cabecera.length - 1,
       rowsLength: titlesFilas.length,
-      columnsTitleBuilder: (i) => Text(
-        mydata.cabecera[i + 1],
-        style: TextStyle(
-          fontSize: Get.height < 750 ? 10 : 12,
-          fontWeight: FontWeight.w600,
+      columnsTitleBuilder: (i) => InkWell(
+        onTap: () {
+          print("Columna $i");
+          print(mydata.cabecera[i + 1]);
+        },
+        child: Text(
+          mydata.cabecera[i + 1],
+          style: TextStyle(
+            fontSize: Get.height < 750 ? 10 : 12,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
-      rowsTitleBuilder: (i) => HtmlWidget(
+      rowsTitleBuilder: (i) => Text(
         titlesFilas[i],
-        textStyle: TextStyle(
+        style: TextStyle(
           fontSize: Get.height < 750 ? 11 : 13,
           fontWeight: FontWeight.w600,
         ),
+        overflow: TextOverflow.fade,
       ),
       contentCellBuilder: (i, j) => HtmlWidget(
         dataReady[j][i],

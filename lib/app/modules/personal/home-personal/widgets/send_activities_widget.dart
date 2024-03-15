@@ -20,15 +20,20 @@ class SendActivitiesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var textoStyle = TextStyle(
+      fontSize: Get.height < 750 ? 12 : 14,
+      color: Get.theme.colorScheme.onPrimary,
+    );
+    var styleNumber = TextStyle(
+      fontSize: Get.height < 750 ? 14 : 16,
+      fontWeight: FontWeight.bold,
+      color: Get.theme.colorScheme.primaryContainer,
+    );
     return Column(
       children: [
         Row(
           children: [
-            Text("Actividades activas",
-                style: TextStyle(
-                  fontSize: Get.height < 750 ? 10 : 12,
-                  color: Get.theme.colorScheme.onPrimary,
-                )),
+            Text("Actividades activas", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -46,7 +51,7 @@ class SendActivitiesWidget extends StatelessWidget {
                     ),
                     child: Text("$activeActivities",
                         style: TextStyle(
-                          fontSize: Get.height < 750 ? 10 : 12,
+                          fontSize: Get.height < 750 ? 14 : 16,
                           fontWeight: FontWeight.bold,
                           height: 1,
                           color: Get.theme.colorScheme.surface,
@@ -67,11 +72,7 @@ class SendActivitiesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text("Actividades y estudiantes sin calificar",
-                style: TextStyle(
-                  fontSize: Get.height < 750 ? 10 : 12,
-                  color: Get.theme.colorScheme.primaryContainer,
-                )),
+            Text("Actividades y estudiantes sin calificar", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -81,12 +82,7 @@ class SendActivitiesWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   )
-                : Text("$withoutQualification",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
-                      fontWeight: FontWeight.bold,
-                      color: Get.theme.colorScheme.primaryContainer,
-                    )),
+                : Text("$withoutQualification", style: styleNumber),
           ],
         ),
         SizedBox(
@@ -94,11 +90,7 @@ class SendActivitiesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text("Estudiantes con correcciones pendientes",
-                style: TextStyle(
-                  fontSize: Get.height < 750 ? 10 : 12,
-                  color: Get.theme.colorScheme.primaryContainer,
-                )),
+            Text("Estudiantes con correcciones pendientes", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -108,12 +100,7 @@ class SendActivitiesWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   )
-                : Text("$correctedActivities",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
-                      fontWeight: FontWeight.bold,
-                      color: Get.theme.colorScheme.primaryContainer,
-                    )),
+                : Text("$correctedActivities", style: styleNumber),
           ],
         ),
         SizedBox(
@@ -121,11 +108,7 @@ class SendActivitiesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text("Estuduantes que no han entregado",
-                style: TextStyle(
-                  fontSize: Get.height < 750 ? 10 : 12,
-                  color: Get.theme.colorScheme.primaryContainer,
-                )),
+            Text("Estuduantes que no han entregado", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -135,12 +118,7 @@ class SendActivitiesWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   )
-                : Text("$dontSendActivities",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
-                      fontWeight: FontWeight.bold,
-                      color: Get.theme.colorScheme.primaryContainer,
-                    )),
+                : Text("$dontSendActivities", style: styleNumber),
           ],
         ),
       ],

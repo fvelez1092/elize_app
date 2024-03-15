@@ -53,7 +53,7 @@ class DontDataWidget extends StatelessWidget {
             textTitle,
             style: TextStyle(
               fontWeight: FontWeight.w700,
-              fontSize: Get.height < 770 ? 12 : 14,
+              fontSize: Get.height < 770 ? 14 : 16,
               color: Get.theme.colorScheme.onPrimary,
             ),
             textAlign: TextAlign.center,
@@ -66,7 +66,7 @@ class DontDataWidget extends StatelessWidget {
               textSubtitle!,
               style: TextStyle(
                 fontWeight: FontWeight.w400,
-                fontSize: Get.height < 750 ? 10 : 12,
+                fontSize: Get.height < 750 ? 12 : 14,
                 color: Get.theme.colorScheme.primaryContainer,
               ),
               textAlign: TextAlign.center,

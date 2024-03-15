@@ -37,56 +37,25 @@ class HomePersonalView extends GetView<HomePersonalController> {
         ),
       ),
       SizedBox(
-        height: Get.height < 750 ? 7 : 10,
+        height: Get.height < 750 ? 17 : 20,
       ),
-      // RowSeeMoreWidget(
-      //   title: "Comunicaciones",
-      //   onPressed: () {
-      //     // ir a actividades pendientes 22
-      //     // dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-      //     //     // url de aula virtual
-      //     //     element.url == "aula_virtual"));
-      //   },
-      // ),
-      // SizedBox(
-      //   height: Get.height < 750 ? 7 : 10,
-      // ),
-      // SizedBox(
-      //   height: Get.height < 750 ? 125 : 135,
-      //   child: CardGenericWidget(
-      //       isExpanded: true,
-      //       child: Obx(
-      //         () => SendComunicationWidget(
-      //           percent: controller.data?.comunicaciones.porcentaje ?? 0.0,
-      //           totalRead: controller.data?.comunicaciones.leidas ?? 0,
-      //           totalSend: controller.data?.comunicaciones.enviadas ?? 0,
-      //           loading: controller.isLoading.value,
-      //         ),
-      //       )),
-      // ),
-      // SizedBox(
-      //   height: Get.height < 750 ? 7 : 10,
-      // ),
-      RowSeeMoreWidget(title: "Actividades activas", onPressed: () {}),
+      RowSeeMoreWidget(title: "Aula de clases", onPressed: () {}),
       SizedBox(
-        height: Get.height < 750 ? 7 : 10,
+        height: Get.height < 750 ? 13 : 15,
       ),
+      CardGenericWidget(
+          isExpanded: true,
+          child: Obx(
+            () => SendActivitiesWidget(
+              activeActivities: controller.data?.aula.actividadesActivas ?? 0,
+              withoutQualification: controller.data?.aula.estudiantesSinCalificar ?? 0,
+              correctedActivities: controller.data?.aula.estudiantesConCorreccion ?? 0,
+              dontSendActivities: controller.data?.aula.estudiantesSinEntregar ?? 0,
+              loading: controller.isLoading.value,
+            ),
+          )),
       SizedBox(
-        height: Get.height < 750 ? 130 : 140,
-        child: CardGenericWidget(
-            isExpanded: true,
-            child: Obx(
-              () => SendActivitiesWidget(
-                activeActivities: controller.data?.aula.actividadesActivas ?? 0,
-                withoutQualification: controller.data?.aula.estudiantesSinCalificar ?? 0,
-                correctedActivities: controller.data?.aula.estudiantesConCorreccion ?? 0,
-                dontSendActivities: controller.data?.aula.estudiantesSinEntregar ?? 0,
-                loading: controller.isLoading.value,
-              ),
-            )),
-      ),
-      SizedBox(
-        height: Get.height < 750 ? 7 : 10,
+        height: Get.height < 750 ? 17 : 20,
       ),
       SizedBox(
         height: Get.height < 750 ? 130 : 150,
@@ -105,7 +74,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
                   itemCount: controller.isLoading.value ? 5 : controller.data!.aula.actividades.length,
                   itemBuilder: (context, index) {
                     return Container(
-                      margin: const EdgeInsets.only(right: 10),
+                      margin: const EdgeInsets.only(right: 20),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(15),
                         child: Material(

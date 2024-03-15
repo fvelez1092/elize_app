@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/representative/login/controllers/login_controller.dart';
 import 'package:elize/app/modules/representative/login/widgets/card_form.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
@@ -19,7 +18,7 @@ class LoginView extends GetView<LoginController> {
         width: width,
         // color: Colors.red,
         // margin: EdgeInsets.symmetric(horizontal: width * 0.08),
-        padding: GlobalMemory.to.padding,
+        padding: const EdgeInsets.symmetric(horizontal: 30),
         child: SingleChildScrollView(
           controller: controller.scrollController,
           physics: const BouncingScrollPhysics(),
@@ -35,11 +34,11 @@ class LoginView extends GetView<LoginController> {
                 // color: Colors.red.shade100,
                 height: height * 0.08,
               ),
-              LogoWidget(height: height * 0.12),
-              Container(
+              LogoWidget(height: height * 0.11),
+              SizedBox(
                 // color:Colors.red,
                 // height: size.height > 850 ? height * 0.05 : height * 0.04,
-                height: height * 0.05,
+                height: height * 0.07,
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,16 +46,16 @@ class LoginView extends GetView<LoginController> {
                   Text(
                     "Hola, ",
                     style: TextStyle(
-                        fontSize: height < 850 ? 17 : 20,
+                        fontSize: height < 800 ? 17 : 20,
                         // height: 1.5,
                         fontWeight: FontWeight.w400,
                         color: Get.theme.colorScheme.primary),
                     textAlign: TextAlign.start,
                   ),
                   Text(
-                    "¡Bienvenidos! ",
+                    "¡Bienvenido(a)! 👋🏼",
                     style: TextStyle(
-                        fontSize: height < 850 ? 17 : 20,
+                        fontSize: height < 800 ? 17 : 20,
                         // height: 1.5,
                         fontWeight: FontWeight.w900,
                         color: Get.theme.colorScheme.primary),
@@ -71,18 +70,18 @@ class LoginView extends GetView<LoginController> {
               SizedBox(
                 width: double.infinity,
                 child: Text(
-                  "Por favor ingresa sus credenciales para iniciar sesión",
+                  "Ingresa sus credenciales para iniciar sesión",
                   style: TextStyle(
-                      fontSize: height < 850 ? 12 : 14,
+                      fontSize: height < 800 ? 12 : 14,
                       // height: 1.5,
                       fontWeight: FontWeight.w400,
                       color: Get.theme.colorScheme.onPrimary),
                   textAlign: TextAlign.start,
                 ),
               ),
-              Container(
+              SizedBox(
                 // color:Colors.red,
-                height: height * 0.02,
+                height: height * 0.05,
               ),
               // SizedBox(
               //   height: size.height > 850 ? height * 0.03 : height * 0.02,
@@ -90,7 +89,7 @@ class LoginView extends GetView<LoginController> {
               CardFormWidget(),
 
               SizedBox(
-                height: height * 0.03,
+                height: height * 0.045,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -98,7 +97,7 @@ class LoginView extends GetView<LoginController> {
                   Text(
                     "Desarrollado por ",
                     style: TextStyle(
-                        fontSize: height < 850 ? 12 : 14,
+                        fontSize: height < 800 ? 12 : 14,
                         // height: 1.5,
                         fontWeight: FontWeight.w400,
                         color: Get.theme.colorScheme.onPrimary),
@@ -106,7 +105,7 @@ class LoginView extends GetView<LoginController> {
                   Text(
                     "Elize C.L.",
                     style: TextStyle(
-                        fontSize: height < 850 ? 12 : 14,
+                        fontSize: height < 800 ? 12 : 14,
                         // height: 1.5,
                         fontWeight: FontWeight.w900,
                         color: Get.theme.colorScheme.primary),

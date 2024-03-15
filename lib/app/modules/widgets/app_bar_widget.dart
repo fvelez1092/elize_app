@@ -18,7 +18,7 @@ class AppBarWidget extends StatelessWidget {
       width: double.infinity,
       height: height * 0.08,
       decoration: const BoxDecoration(
-          // color: Get.theme.colorScheme.secondary,
+          // color: ColorsApp.blue,
           // border:
           //     Border(bottom: BorderSide(color: ColorsApp.lineDrawer, width: 2)),
           ),

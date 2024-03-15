@@ -408,7 +408,7 @@ modalQualificationAllStudents(
           Get.back();
         },
         style: TextButton.styleFrom(
-          backgroundColor: Get.theme.colorScheme.secondary,
+          backgroundColor: ColorsApp.blue,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5),
           ),
@@ -603,7 +603,7 @@ modalHabilitarAllStudents(
           Get.back();
         },
         style: TextButton.styleFrom(
-          backgroundColor: Get.theme.colorScheme.secondary,
+          backgroundColor: ColorsApp.blue,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5),
           ),

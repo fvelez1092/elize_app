@@ -54,7 +54,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
               Text(
                 'Instituciones',
                 style: TextStyle(
-                  fontSize: height < 850 ? 18 : 20,
+                  fontSize: height < 800 ? 18 : 20,
                   color: Get.theme.colorScheme.primary,
                   fontWeight: FontWeight.bold,
                 ),
@@ -66,7 +66,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
               Text(
                 'Selecciona una institución para continuar',
                 style: TextStyle(
-                  fontSize: height < 850 ? 12 : 14,
+                  fontSize: height < 800 ? 12 : 14,
                   color: Get.theme.colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
                 ),

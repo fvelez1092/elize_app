@@ -11,15 +11,24 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SplashController extends GetxController {
+  final loading = true.obs;
   // on init
   @override
-  void onInit() {
+  void onInit() async {
     GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.035);
-    fechData();
+    //  await  GlobalMemory.to.box.erase();
+    // remove box
     super.onInit();
   }
 
+  @override
+  void onReady() async {
+    fechData();
+    super.onReady();
+  }
+
   Future<void> fechData() async {
+    loading.value = true;
     // nueva logica
     // si ya tengo un estudiante seleccionado
     int? idRepresentative = GlobalMemory.to.haveIdRepresentative();
@@ -68,10 +77,10 @@ class SplashController extends GetxController {
             indexPeriod: indexRol != null ? GlobalMemory.to.periodSelectedIndex : null,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-            plataforma: "MÓVIL",
+            // plataforma: "MÓVIL",
             serie: GlobalMemory.to.userIdDevice!,
             showLoading: false);
-
+        loading.value = false;
         if (response.ok) {
           // await GlobalMemory.to.saveModulesFromRepresentative(
           //     modules: response, id: representative.idpersonaEstudiante);
@@ -92,6 +101,7 @@ class SplashController extends GetxController {
         if (kDebugMode) {
           // print(e);
         }
+        loading.value = false;
         showSnackBar("Error al cargar los modulos", type: TypeSnackBar.error);
       }
     } else {

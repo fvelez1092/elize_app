@@ -101,7 +101,7 @@ class DashboardController extends GetxController {
           indexRol: null,
           idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
           tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-          plataforma: "MÓVIL",
+          // plataforma: "MÓVIL",
           serie: GlobalMemory.to.userIdDevice!,
         );
 
@@ -150,7 +150,7 @@ class DashboardController extends GetxController {
           indexRol: null,
           idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
           tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-          plataforma: "MÓVIL",
+          // plataforma: "MÓVIL",
           serie: GlobalMemory.to.userIdDevice!,
         );
 
@@ -221,7 +221,7 @@ class DashboardController extends GetxController {
         indexPeriod: indexPeriod,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-        plataforma: "MÓVIL",
+        // plataforma: "MÓVIL",
         serie: GlobalMemory.to.userIdDevice!,
       );
       // matar todos los controladores de scrroll del la pagina de tareas y comunicaciones

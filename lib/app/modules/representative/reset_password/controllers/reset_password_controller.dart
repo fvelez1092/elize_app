@@ -10,22 +10,27 @@ class ResetPasswordController extends GetxController {
     // quitar teclado
     // FocusScope.of(Get.context!).unfocus();
     // qutar foco
-    if(cedula.isEmpty){
+    if (cedula.isEmpty || cedula.length < 10) {
       showSnackBar('Ingrese su número de identificación', type: TypeSnackBar.warning);
       return;
     }
-    isLoading.value = true;
-    FocusManager.instance.primaryFocus?.unfocus();
-    var loginResponse =
-        await Get.find<UserProvider>().resetPassword(email: cedula);
-    if (loginResponse.ok) {
-      Get.back();
-      showModal("Recuperar contraseña",
-          "Se ha enviado una contraseña temporal al correo registrado. Si no recibió algún mensaje por favor revise su carpeta de spam, o contáctese con su institución para actualizar sus datos.");
-    } else {
-      showModal("Recuperar contraseña", loginResponse.observacion);
+    try {
+      // si estoy cargando
+      if (isLoading.value) return;
+      isLoading.value = true;
+      FocusManager.instance.primaryFocus?.unfocus();
+      var loginResponse = await Get.find<UserProvider>().resetPassword(email: cedula);
+      if (loginResponse.ok) {
+        Get.back();
+        showModal("Recuperar contraseña",
+            "Se ha enviado una contraseña temporal al correo registrado. Si no recibió algún mensaje por favor revise su carpeta de spam, o contáctese con su institución para actualizar sus datos.");
+      } else {
+        showModal("Recuperar contraseña", loginResponse.observacion);
+      }
+    } catch (e) {
+      showSnackBar('Error al recuperar contraseña', type: TypeSnackBar.error);
+    } finally {
+      isLoading.value = false;
     }
-
-    isLoading.value = false;
   }
 }

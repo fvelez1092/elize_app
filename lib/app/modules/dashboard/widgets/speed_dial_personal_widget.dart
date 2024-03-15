@@ -12,7 +12,7 @@ class SpeedDialPersonalWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SpeedDial(
       // animatedIcon: AnimatedIcons.menu_close,
-      // icon: Icons.add, // cambiar el icono de hamburguesa
+      // icon: Icons.edit_outlined, // cambiar el icono de hamburguesa
       // activeIcon: Icons.close, // cambiar el icono de cerrar
       animatedIconTheme: const IconThemeData(size: 25.0),
       closeManually: false,
@@ -30,12 +30,15 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       childrenButtonSize: const Size(43, 53),
-      buttonSize: const Size(45, 45),
+      buttonSize: const Size(51, 51),
       spaceBetweenChildren: 7,
 
       // childPadding: const EdgeInsets.all(0),
       // shape: const CircleBorder(),
       animatedIcon: AnimatedIcons.menu_close,
+      // icon: Icons.edit_outlined,
+      // animatedIcon: AnimatedIcons,
+      // activeIcon: Icons.close,
       children: modulosDetalle
           .map((e) =>
               // este tiene una propiedad que es una lista por cada item quiero un speedDialChild

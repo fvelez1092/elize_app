@@ -1,4 +1,5 @@
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize/app/modules/widgets/label_form_widget.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -13,13 +14,13 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
-    var width = MediaQuery.of(context).size.width;
+    // var width = MediaQuery.of(context).size.width;
     return Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
         body: Container(
           width: double.infinity,
-          // color: Get.theme.colorScheme.secondary,
-          padding: EdgeInsets.symmetric(horizontal: width * 0.065),
+          // color: ColorsApp.blue,
+          padding: const EdgeInsets.symmetric(horizontal: 30),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,7 +30,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                       // pading de la barra de notificaciones
                       MediaQuery.of(context).padding.top,
                 ),
-                Container(
+                SizedBox(
                   // color: Colors.red.shade100,
                   height: height * 0.02,
                 ),
@@ -49,6 +50,9 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                     ),
                   ),
                 ),
+                SizedBox(
+                  height: height * 0.04,
+                ),
                 Center(child: LogoWidget(height: height * 0.12)),
                 SizedBox(
                   height: height * 0.05,
@@ -56,7 +60,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                 Text(
                   'Restablecer acceso',
                   style: TextStyle(
-                    fontSize: height < 850 ? 18 : 20,
+                    fontSize: height < 800 ? 18 : 20,
                     color: Get.theme.colorScheme.primary,
                     fontWeight: FontWeight.bold,
                   ),
@@ -68,25 +72,20 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                 Text(
                   'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
                   style: TextStyle(
-                    fontSize: height < 850 ? 12 : 14,
+                    fontSize: height < 800 ? 12 : 14,
                     color: Get.theme.colorScheme.onPrimary,
                   ),
                   textAlign: TextAlign.start,
                 ),
                 SizedBox(
-                  height: height * 0.03,
+                  height: height * 0.05,
                 ),
-                Text(
-                  "Usuario",
-                  style: TextStyle(
-                      fontSize: height < 850 ? 12 : 14,
-                      // height: 1.5,
-                      fontWeight: FontWeight.w700,
-                      color: Get.theme.colorScheme.onPrimary),
-                  textAlign: TextAlign.start,
+                const LabelFormWidget(
+                  labelText: "Usuario",
+                  isRequired: true,
                 ),
                 SizedBox(
-                  height: height * 0.02,
+                  height: height * 0.015,
                 ),
                 InputWidget(
                   hintText: "Cédula / Pasaporte",

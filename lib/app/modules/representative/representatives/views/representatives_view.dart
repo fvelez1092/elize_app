@@ -15,7 +15,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.surface,
       body: Padding(
-        padding: GlobalMemory.to.padding,
+        padding: const EdgeInsets.symmetric(horizontal: 30),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -62,7 +62,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
             Text(
               !GlobalMemory.to.isPersonal ? 'Mis representados' : 'Mis roles',
               style: TextStyle(
-                fontSize: height < 850 ? 18 : 20,
+                fontSize: height < 800 ? 18 : 20,
                 color: Get.theme.colorScheme.primary,
                 fontWeight: FontWeight.bold,
               ),
@@ -74,7 +74,7 @@ class RepresentativesView extends GetView<RepresentativesController> {
             Text(
               'Selecciona un ${!GlobalMemory.to.isPersonal ? "estudainte" : "rol"} para continuar',
               style: TextStyle(
-                fontSize: height < 850 ? 12 : 14,
+                fontSize: height < 800 ? 12 : 14,
                 color: Get.theme.colorScheme.onPrimary,
                 fontWeight: FontWeight.bold,
               ),

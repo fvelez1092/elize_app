@@ -1,6 +1,7 @@
 import 'package:elize/app/modules/representative/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules_room_class.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -93,7 +94,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           unselectedLabelStyle: TextStyle(
             fontSize: Get.height < 750 ? 10.5 : 12.5,
             fontWeight: FontWeight.w800,
-            color: Get.theme.colorScheme.secondary,
+            color: ColorsApp.blue,
           ),
           currentIndex: controller.selectedIndex.value,
           onTap: controller.onItemTapped,

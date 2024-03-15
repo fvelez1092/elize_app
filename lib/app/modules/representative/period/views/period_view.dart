@@ -56,7 +56,7 @@ class PeriodView extends GetView<PeriodController> {
             Text(
               'Mis periodos lectivos',
               style: TextStyle(
-                fontSize: height < 850 ? 18 : 20,
+                fontSize: height < 800 ? 18 : 20,
                 color: Get.theme.colorScheme.primary,
                 fontWeight: FontWeight.bold,
               ),
@@ -68,7 +68,7 @@ class PeriodView extends GetView<PeriodController> {
             Text(
               'Selecciona un periodo para continuar',
               style: TextStyle(
-                fontSize: height < 850 ? 12 : 14,
+                fontSize: height < 800 ? 12 : 14,
                 color: Get.theme.colorScheme.onPrimary,
                 fontWeight: FontWeight.bold,
               ),

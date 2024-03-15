@@ -86,37 +86,40 @@ void showModalEvent(Event event) {
 void showSnackBar(String message, {required TypeSnackBar type}) {
   ScaffoldMessenger.of(Get.context!).showSnackBar(
     SnackBar(
-      content: Row(
-        children: [
-          Expanded(
-              child: Text(
-            message,
-            style: const TextStyle(fontSize: 12),
-          )),
-          if (type != TypeSnackBar.info)
-            const SizedBox(
-              width: 10,
-            ),
-          if (type != TypeSnackBar.info)
-            GestureDetector(
-              onTap: () {
-                ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-              },
-              child: Text(
-                "Entendido",
-                style: TextStyle(
-                  fontSize: 12,
-                  color: type == TypeSnackBar.error
-                      ? ColorsApp.danger
-                      : type == TypeSnackBar.success
-                          ? ColorsApp.success
-                          : type == TypeSnackBar.warning
-                              ? ColorsApp.warning
-                              : ColorsApp.info,
-                ),
+      content: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(
+          children: [
+            Expanded(
+                child: Text(
+              message,
+              style: const TextStyle(fontSize: 14),
+            )),
+            if (type != TypeSnackBar.info)
+              const SizedBox(
+                width: 10,
               ),
-            )
-        ],
+            if (type != TypeSnackBar.info)
+              GestureDetector(
+                onTap: () {
+                  ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+                },
+                child: Text(
+                  "Entendido",
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: type == TypeSnackBar.error
+                        ? ColorsApp.danger
+                        : type == TypeSnackBar.success
+                            ? ColorsApp.success
+                            : type == TypeSnackBar.warning
+                                ? ColorsApp.warning
+                                : ColorsApp.info,
+                  ),
+                ),
+              )
+          ],
+        ),
       ),
       backgroundColor: Get.theme.colorScheme.secondaryContainer,
       behavior: SnackBarBehavior.floating,

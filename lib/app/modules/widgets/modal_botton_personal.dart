@@ -17,7 +17,7 @@ import 'package:get/get.dart';
 
 modalBottomPartials(
   context, {
-  required List<Parcial> partials,
+  required List<Parcial>? partials,
 }) {
   // var length = 10;
   showModalBottomSheet(
@@ -47,8 +47,9 @@ modalBottomPartials(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                   child: ListView.builder(
-                      itemCount: partials.length,
+                      itemCount: partials?.length ?? 0,
                       itemBuilder: (context, index) {
+                        if (partials == null) return const SizedBox();
                         return GestureDetector(
                           onTap: () {
                             var homecontroller = Get.find<HomePersonalController>();
@@ -57,7 +58,7 @@ modalBottomPartials(
                           },
                           child: CardRepresentateWidget(
                             names: " ${partials[index].nombre} - ${partials[index].modalidadDetalle}",
-                            isSelected: Get.find<HomePersonalController>().partialSelectedOther!.idParcial ==
+                            isSelected: Get.find<HomePersonalController>().partialSelectedOther?.idParcial ==
                                 partials[index].idParcial,
                             isPartials: true,
                           ),

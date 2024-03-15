@@ -29,18 +29,22 @@ class SplashView extends GetView<SplashController> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Get.theme.colorScheme.onPrimary,
-                    ),
-                    strokeWidth: 1.5,
+                  Obx(
+                    () => !controller.loading.value
+                        ? const SizedBox.shrink()
+                        : const CircularProgressIndicator(
+                            // valueColor: AlwaysStoppedAnimation<Color>(
+                            //   Get.theme.colorScheme.onPrimary,
+                            // ),
+                            strokeWidth: 2.5,
+                          ),
                   ),
                   const SizedBox(width: 20),
                   Text(
                     'Cargando...',
                     style: TextStyle(
                       color: Get.theme.colorScheme.onPrimary,
-                      fontSize: 14,
+                      fontSize: 16,
                     ),
                   ),
                 ],
@@ -65,7 +69,7 @@ class SplashView extends GetView<SplashController> {
                 textAlign: TextAlign.center,
               ),
               Text(
-                'Elize C.L ',
+                'Elize C.L.',
                 style: TextStyle(
                   color: Get.theme.colorScheme.primary,
                   fontSize: 14,

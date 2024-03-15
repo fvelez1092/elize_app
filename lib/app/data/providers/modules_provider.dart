@@ -26,7 +26,7 @@ class ModulesProvider extends GetConnect {
     required int? idpersonaEstudiante,
     required int? idRol,
     String accedioLogin = 'no',
-    required String plataforma,
+    // required String plataforma,
     String? serie,
   }) async {
     var body = {
@@ -37,7 +37,7 @@ class ModulesProvider extends GetConnect {
       "idperiodo": idperiodo,
       "idpersona_estudiante": idpersonaEstudiante,
       "idrol": idRol,
-      "plataforma": plataforma,
+      "plataforma": "MÓVIL",
       "serie": serie,
       "accedio_login": accedioLogin,
     };

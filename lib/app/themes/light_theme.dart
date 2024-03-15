@@ -31,6 +31,7 @@ class ColorsApp {
   static const green = Color(0xff1DD973);
   static const backsnack = Color(0xff231F1F);
   static const speelchildColor = Color(0xffcdcbcb);
+  static const secundareElizer = Color(0xff263340);
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
@@ -42,7 +43,7 @@ final lightTheme = ThemeData(
   colorScheme: const ColorScheme(
     primary: ColorsApp.orange,
     primaryContainer: ColorsApp.negroTitles,
-    secondary: ColorsApp.blue,
+    secondary: ColorsApp.secundareElizer,
     secondaryContainer: ColorsApp.backsnack,
     surface: Color(0XFFFFFFFF), //white
     background: ColorsApp.background,

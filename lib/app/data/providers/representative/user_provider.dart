@@ -77,14 +77,14 @@ class UserProvider extends GetConnect {
 
   Future<LoginResponse> setSuggesst({
     required int idpersona,
-    required int idpersonaEstudiante,
+    required int? idpersonaEstudiante,
     required int idUsuario,
     required int idPeriodo,
     required String sugerencia,
     required String token,
   }) async {
     var response = await post(
-      '/sugerencias',
+      '${GlobalMemory.to.apiUrl + userUrl}/sugerencias',
       {
         'sugerencia': sugerencia,
         'idpersona': idpersona,
