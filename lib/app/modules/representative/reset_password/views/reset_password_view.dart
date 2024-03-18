@@ -34,7 +34,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                   // color: Colors.red.shade100,
                   height: height * 0.02,
                 ),
-                InkWell(
+                GestureDetector(
                   onTap: () => Get.back(),
                   child: Container(
                     // padding: const EdgeInsets.all(7),
@@ -70,7 +70,7 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
                   height: height * 0.005,
                 ),
                 Text(
-                  'Por favor, ingrese el número de cédula que utiliza para acceder a la plataforma. Le enviaremos una contraseña temporal al correo registrado.',
+                  'Por favor ingresa el número de cédula que utilizas para acceder a la plataforma. Te enviaremos una contraseña temporal al correo registrado.',
                   style: TextStyle(
                     fontSize: height < 800 ? 12 : 14,
                     color: Get.theme.colorScheme.onPrimary,

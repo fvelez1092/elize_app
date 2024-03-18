@@ -10,8 +10,8 @@ class ResetPasswordController extends GetxController {
     // quitar teclado
     // FocusScope.of(Get.context!).unfocus();
     // qutar foco
-    if (cedula.isEmpty || cedula.length < 10) {
-      showSnackBar('Ingrese su número de identificación', type: TypeSnackBar.warning);
+    if (cedula.isEmpty || cedula.length < 6 || cedula.length > 13) {
+      showSnackBar('Ingresa el número de identificación correctamente', type: TypeSnackBar.warning);
       return;
     }
     try {

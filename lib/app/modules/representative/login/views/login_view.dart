@@ -70,7 +70,7 @@ class LoginView extends GetView<LoginController> {
               SizedBox(
                 width: double.infinity,
                 child: Text(
-                  "Ingresa sus credenciales para iniciar sesión",
+                  "Ingresa tus credenciales para iniciar sesión",
                   style: TextStyle(
                       fontSize: height < 800 ? 12 : 14,
                       // height: 1.5,

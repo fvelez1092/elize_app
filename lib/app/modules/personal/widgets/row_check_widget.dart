@@ -30,6 +30,7 @@ class RowCheckWidget extends StatelessWidget {
             value.value = !value.value;
           }
         },
+        splashColor: Colors.transparent,
         child: Ink(
           color: Colors.transparent,
           height: withoutHeight ? null : height,

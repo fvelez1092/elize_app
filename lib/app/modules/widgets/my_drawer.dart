@@ -38,11 +38,11 @@ class MyDrawer extends StatelessWidget {
               child: Obx(
                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
                         (GlobalMemory.to.isPersonal
-                            ? GlobalMemory.to.institution.ultimoLogo != null
+                            ? dashboardController.modules.logoPeriodo != null
                             : dashboardController.representativeSelected!.logoPeriodo != null)
                     ? Image.network(
                         GlobalMemory.to.isPersonal
-                            ? "$filesUrl/${GlobalMemory.to.institution.ultimoLogo!.path}"
+                            ? "$filesUrl/${dashboardController.modules.logoPeriodo!.path}"
                             : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
                         width: double.infinity,
                         height: Get.height * 0.08,

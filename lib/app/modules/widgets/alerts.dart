@@ -84,6 +84,10 @@ void showModalEvent(Event event) {
 }
 
 void showSnackBar(String message, {required TypeSnackBar type}) {
+  // si tengo un snackbar abierto lo cierro
+  if (ScaffoldMessenger.of(Get.context!).mounted) {
+    ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+  }
   ScaffoldMessenger.of(Get.context!).showSnackBar(
     SnackBar(
       content: Padding(

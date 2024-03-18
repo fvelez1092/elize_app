@@ -15,7 +15,7 @@ class HomePersonalProvider extends GetConnect {
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl + homePersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
-  }
+  } 
 
   Future<HomePersonalResponseModel> getData({required String token, required int idParcial}) async {
     ////print(body);

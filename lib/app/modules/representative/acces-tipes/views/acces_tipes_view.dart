@@ -22,7 +22,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 10),
-              InkWell(
+              GestureDetector(
                 onTap: () async {
                   if (GlobalMemory.to.institutions!.length > 1) {
                     Get.offAllNamed(Routes.institutions);
@@ -54,7 +54,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 height: height * 0.05,
               ),
               Text(
-                'Tipo de acceso',
+                'Tipos de accesos',
                 style: TextStyle(
                   fontSize: height < 800 ? 18 : 20,
                   color: Get.theme.colorScheme.primary,
@@ -70,7 +70,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 style: TextStyle(
                   fontSize: height < 800 ? 12 : 14,
                   color: Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.normal,
                 ),
                 textAlign: TextAlign.start,
               ),
@@ -97,7 +97,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 )
               else
                 const Center(
-                  child: Text('No hay representantes'),
+                  child: Text('No hay tipos de acceso disponibles'),
                 ),
             ],
           ),

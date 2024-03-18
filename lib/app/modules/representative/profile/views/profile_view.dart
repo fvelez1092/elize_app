@@ -1,4 +1,3 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/representative/profile/widgets/form_profile_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -35,14 +34,13 @@ class ProfileView extends GetView<ProfileController> {
                       Center(
                         child: CircleAvatar(
                             backgroundColor: Colors.transparent,
-                            radius: 26,
+                            radius: Get.height < 750 ? 30 : 35,
                             child: Obx(
                               // ignore: unrelated_type_equality_checks
                               () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                                      (dashboardController.modules.fotoPerfil != null ||
-                                          GlobalMemory.to.institution.ultimoLogo != null)
+                                      (dashboardController.modules.fotoPerfil != null)
                                   ? Image.network(
-                                      "$filesUrl/${dashboardController.modules.fotoPerfil ?? GlobalMemory.to.institution.ultimoLogo!.path}",
+                                      "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
 
                                       // width: 50,
                                       // height: 50,
@@ -50,7 +48,7 @@ class ProfileView extends GetView<ProfileController> {
                                       // color: Get.theme.colorScheme.onSurface,
                                     )
                                   : Image.asset(
-                                      "assets/images/boy_1.png",
+                                      "assets/images/icon-elize-sinfondo.png",
                                       width: 80,
                                       height: 80,
                                       fit: BoxFit.contain,

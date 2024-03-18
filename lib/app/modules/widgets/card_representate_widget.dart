@@ -35,7 +35,7 @@ class CardRepresentateWidget extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           color: isSelected != null && isSelected! ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
-          // color: Get.theme.colorScheme.onBackground,
+          // color: Colors.red,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -55,7 +55,7 @@ class CardRepresentateWidget extends StatelessWidget {
                                 fit: BoxFit.contain,
                               )
                             : Image.asset(
-                                "assets/images/boy_1.png",
+                                "assets/images/icon-elize-sinfondo.png",
                                 width: 80,
                                 height: 80,
                                 fit: BoxFit.contain,
@@ -74,7 +74,7 @@ class CardRepresentateWidget extends StatelessWidget {
                                     : Get.theme.colorScheme.secondaryContainer,
                                 fontWeight: FontWeight.w900))
                         : Image.asset(
-                            'assets/images/boy_1.png',
+                            'assets/images/icon-elize-sinfondo.png',
                           )),
             const SizedBox(
               width: 10,
@@ -82,11 +82,12 @@ class CardRepresentateWidget extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     names,
                     style: TextStyle(
-                        fontSize: 12,
+                        fontSize: Get.height < 750 ? 12 : 14,
                         color: isSelected != null && isSelected!
                             ? Get.theme.colorScheme.surface
                             : Get.theme.colorScheme.secondaryContainer,
@@ -112,8 +113,9 @@ class CardRepresentateWidget extends StatelessWidget {
                       children: [
                         Text(
                           course!,
+                          textAlign: TextAlign.start,
                           style: TextStyle(
-                              fontSize: Get.height < 750 ? 10 : 12,
+                              fontSize: Get.height < 750 ? 12 : 14,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
@@ -123,21 +125,22 @@ class CardRepresentateWidget extends StatelessWidget {
                           Text(
                             " - ",
                             style: TextStyle(
-                                fontSize: Get.height < 750 ? 10 : 12,
+                                fontSize: Get.height < 750 ? 12 : 14,
                                 color: isSelected != null && isSelected!
                                     ? Get.theme.colorScheme.surface
                                     : ColorsApp.titleDrawer,
                                 fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
                           ),
-                        Text(
-                          "${paralelo ?? ""} ${modality ?? ""}",
-                          style: TextStyle(
-                              fontSize: Get.height < 750 ? 10 : 12,
-                              color: isSelected != null && isSelected!
-                                  ? Get.theme.colorScheme.surface
-                                  : ColorsApp.titleDrawer,
-                              fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
-                        ),
+                        if (paralelo != null || modality != null)
+                          Text(
+                            "${paralelo ?? ""} ${modality ?? ""}",
+                            style: TextStyle(
+                                fontSize: Get.height < 750 ? 12 : 14,
+                                color: isSelected != null && isSelected!
+                                    ? Get.theme.colorScheme.surface
+                                    : ColorsApp.titleDrawer,
+                                fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
+                          ),
                       ],
                     ),
                 ],

@@ -10,18 +10,18 @@ class InputFormWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      textInputAction: TextInputAction.next,
-      style: TextStyle(fontSize: Get.height < 750 ? 12 : 14, color: ColorsApp.titleDrawer),
+      textInputAction: label == "Dirección:" ? null : TextInputAction.next,
+      style: TextStyle(fontSize: Get.height < 750 ? 14 : 16, color: ColorsApp.titleDrawer),
       decoration: InputDecoration(
         label: Text(
           label,
           style: TextStyle(
-              fontSize: Get.height < 750 ? 12 : 14,
+              fontSize: Get.height < 750 ? 14 : 16,
               color: Get.theme.colorScheme.primaryContainer,
               fontWeight: FontWeight.bold),
           textAlign: TextAlign.left,
         ),
-        border: InputBorder.none,
+        // border: InputBorder.none,
         contentPadding: const EdgeInsets.all(0),
       ),
       maxLines: label == "Dirección:" ? 3 : 1,

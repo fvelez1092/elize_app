@@ -44,7 +44,7 @@ class LoginController extends GetxController {
         return;
       }
       if (emailLController.text.isEmpty || passwordLController.text.isEmpty) {
-        showSnackBar('Ingrese sus credenciales', type: TypeSnackBar.warning);
+        showSnackBar('Ingrese las credenciales de acceso', type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;

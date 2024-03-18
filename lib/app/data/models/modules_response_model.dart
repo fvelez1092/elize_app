@@ -22,11 +22,12 @@ class ModulesResponse {
     required this.representados,
     required this.tipoAcceso,
     required this.institucion,
+    required this.logoPeriodo,
     required this.puedemodificar,
     required this.recuperacion,
     required this.version,
     required this.modulos,
-    required this.rutaFotoPerfil,
+    // required this.rutaFotoPerfil,
     required this.token,
   });
 
@@ -36,17 +37,18 @@ class ModulesResponse {
   String? cedula;
   String nombresUsuario;
   String? sexo;
-  dynamic fotoPerfil;
+  Logo? fotoPerfil;
   int idpersonaEstudiante;
   String terminosCondiciones;
   List<Representado>? representados;
   String? tipoAcceso;
   String institucion;
+  Logo? logoPeriodo;
   bool puedemodificar;
   bool recuperacion;
   String version;
   List<Module> modulos;
-  String rutaFotoPerfil;
+  // String rutaFotoPerfil;
   String token;
 
   factory ModulesResponse.fromJson(Map<String, dynamic> json) => ModulesResponse(
@@ -56,7 +58,7 @@ class ModulesResponse {
         cedula: json["cedula"],
         nombresUsuario: json["nombres_usuario"] ?? '',
         sexo: json["sexo"],
-        fotoPerfil: json["foto_perfil"],
+        fotoPerfil: json["foto_perfil"] == null ? null : Logo.fromJson(json["foto_perfil"]),
         idpersonaEstudiante: json["idpersona_estudiante"] ?? 0,
         terminosCondiciones: json["terminos_condiciones"] ?? '',
         representados: json["representados"] == null
@@ -64,11 +66,12 @@ class ModulesResponse {
             : List<Representado>.from(json["representados"].map((x) => Representado.fromJson(x))),
         tipoAcceso: json["tipo_acceso"],
         institucion: json["institucion"] ?? '',
+        logoPeriodo: json["logo_periodo"] == null ? null : Logo.fromJson(json["logo_periodo"]),
         puedemodificar: json["puedemodificar"] ?? false,
         recuperacion: json["recuperacion"] ?? false,
         version: json["version"] ?? '',
         modulos: json["modulos"] == null ? [] : List<Module>.from(json["modulos"].map((x) => Module.fromJson(x))),
-        rutaFotoPerfil: json["ruta_foto_perfil"] ?? '',
+        // rutaFotoPerfil: json["ruta_foto_perfil"] ?? '',
         token: json["token"] ?? '',
       );
 
@@ -89,7 +92,7 @@ class ModulesResponse {
         "recuperacion": recuperacion,
         "version": version,
         "modulos": List<dynamic>.from(modulos.map((x) => x.toJson())),
-        "ruta_foto_perfil": rutaFotoPerfil,
+        // "ruta_foto_perfil": rutaFotoPerfil,
         "token": token,
       };
 }

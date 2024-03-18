@@ -194,6 +194,7 @@ class DashboardController extends GetxController {
   }
 
   void onTapCardChangeRepresentativeRole({required int index, int? indexPeriod}) async {
+    // si me enviand el index del periodo quiere decir que estoy mostrando los roles osea estoy en personal
     // GlobalMemory.to.representativeSelected = index;
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -241,6 +242,10 @@ class DashboardController extends GetxController {
         // await GlobalMemory.to.saveModulesFromRepresentative(
         //     modules: response,
         //     id: representativesActives[index].idpersonaEstudiante);
+        // si tengo indexPeriod quiere decir que estoy en personal
+        // eliminar la data de partialCurse del box
+        var box = GlobalMemory.to.box;
+        box.remove('partialCurse');
         Get.offAllNamed(Routes.dashboard, arguments: response);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

@@ -15,6 +15,7 @@ import 'package:get/get.dart';
 class HomePersonalController extends GetxController {
   final isLoading = false.obs;
   final isLoadingc = false.obs;
+  final isLoadingAP = false.obs;
   // final loadingTotal = false.obs;
 
   HomePersonalProvider hpp;
@@ -44,6 +45,7 @@ class HomePersonalController extends GetxController {
 
   Future getActivePartial() async {
     try {
+      isLoadingAP.value = true;
       var response = await rpp.getActualPartial(token: dashboardController.modules.token);
       if (response["ok"] == true) {
         var data = response["datos"];
@@ -69,6 +71,7 @@ class HomePersonalController extends GetxController {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
       // isLoading.value = false;
+      isLoadingAP.value = false;
     }
   }
 

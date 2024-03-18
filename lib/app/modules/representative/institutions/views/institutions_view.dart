@@ -16,12 +16,12 @@ class InstitutionsView extends GetView<InstitutionsController> {
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: GlobalMemory.to.padding,
+          padding: const EdgeInsets.symmetric(horizontal: 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 10),
-              InkWell(
+              GestureDetector(
                 onTap: () async {
                   // if (GlobalMemory.to.institutions!.length > 1) {
                   //   Get.offAllNamed(Routes.institutions);
@@ -68,7 +68,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
                 style: TextStyle(
                   fontSize: height < 800 ? 12 : 14,
                   color: Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.normal,
                 ),
                 textAlign: TextAlign.start,
               ),
@@ -86,7 +86,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
                         },
                         child: CardRepresentateWidget(
                           names: GlobalMemory.to.institutions![index].institucion,
-                          course: GlobalMemory.to.institutions![index].nombresUsuario,
+                          course: GlobalMemory.to.institutions![index].slogan,
                           urlImage: GlobalMemory.to.institutions![index].ultimoLogo?.path,
                         ),
                       );

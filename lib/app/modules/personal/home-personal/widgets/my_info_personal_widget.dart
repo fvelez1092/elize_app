@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/personal/widgets/period_partial_widget.dart';
 import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -16,9 +16,11 @@ class MyInfoPersonalWidget extends StatelessWidget {
     this.totalComunications,
     required this.totalActivities,
     required this.selectedPartial,
+    required this.loadingActivePartial,
   });
 
   final bool loadingTotal;
+  final RxBool loadingActivePartial;
   final int? totalComunications;
   final int totalActivities;
   final RxString selectedPartial;
@@ -34,13 +36,14 @@ class MyInfoPersonalWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               radius: Get.height < 750 ? 27 : 31,
               child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                        dashboardController.modules.fotoPerfil != null
                     ? Image.network(
-                        "$filesUrl/${GlobalMemory.to.periodSelected.logoPeriodo!.path}",
+                        "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
                         fit: BoxFit.contain,
                       )
                     : Image.asset(
-                        "assets/images/boy_1.png",
+                        "assets/images/icon-elize-sinfondo.png",
                         width: Get.height < 750 ? 50 : 60,
                         height: Get.height < 750 ? 50 : 60,
                         fit: BoxFit.contain,
@@ -54,6 +57,14 @@ class MyInfoPersonalWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text("Hola, Bienvenido(a) 👋🏽",
+                    style: TextStyle(
+                        fontSize: Get.height < 750 ? 14 : 16,
+                        color: Get.theme.colorScheme.onPrimary,
+                        fontWeight: FontWeight.normal)),
+                const SizedBox(
+                  height: 5,
+                ),
                 Text(GlobalMemory.to.institution.nombresUsuario,
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 14 : 16,
@@ -77,35 +88,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
       SizedBox(
         height: Get.height < 750 ? 12 : 15,
       ),
-      CardGenericWidget(
-        isExpanded: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              GlobalMemory.to.periodSelected.periodo,
-              style: TextStyle(
-                color: Get.theme.colorScheme.onPrimary,
-                fontWeight: FontWeight.bold,
-                fontSize: Get.height < 750 ? 14 : 16,
-              ),
-            ),
-            SizedBox(
-              height: Get.height < 750 ? 5 : 7,
-            ),
-            Obx(
-              () => Text(
-                selectedPartial.value,
-                style: TextStyle(
-                  color: Get.theme.colorScheme.primaryContainer,
-                  fontWeight: FontWeight.w400,
-                  fontSize: Get.height < 750 ? 12 : 14,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+      PeriodPartialWidget(selectedPartial: selectedPartial, isLoading: loadingActivePartial),
     ]);
   }
 

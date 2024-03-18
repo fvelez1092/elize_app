@@ -27,9 +27,10 @@ class MyInfoWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               radius: Get.height < 750 ? 30 : 35,
               child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                        dashboardController.modules.fotoPerfil != null
                     ? Image.network(
-                        "$filesUrl/${dashboardController.representativeSelected?.rutaFoto}",
+                        "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
                         fit: BoxFit.contain,
                       )
                     : Image.asset(
