@@ -77,29 +77,37 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
       var cursesParaleloFilteredByCurse = cursosParalelos.where((element) => element.idCurso == item.idCurso).toList();
       var text = Text(item.nombre ?? "sin nombre",
           style: TextStyle(
-              fontSize: Get.height < 750 ? 13 : 15,
+              fontSize: Get.height < 750 ? 14 : 16,
               fontWeight: FontWeight.w600,
-              color: Get.theme.colorScheme.onSecondary));
+              color: Get.theme.colorScheme.primaryContainer));
 
       list.add(text);
       // spacing
       list.add(const SizedBox(
-        height: 15,
+        height: 10,
       ));
-      for (var item in cursesParaleloFilteredByCurse) {
+      for (var item2 in cursesParaleloFilteredByCurse) {
         var subjects = controller.dataPartial?.clases
-                ?.where((element) => element.idCursoParalelo == item.idCursoParalelo)
+                ?.where((element) => element.idCursoParalelo == item2.idCursoParalelo)
                 .toList() ??
             <Clase>[];
         list.add(
-          CardCurseWidget(
-            curse: item,
-            subjects: subjects,
+          Container(
+            margin: !(cursesParaleloFilteredByCurse.indexOf(item2) == cursesParaleloFilteredByCurse.length - 1)
+                ? EdgeInsets.only(bottom: GlobalMemory.to.padding.right)
+                : null,
+            child: CardCurseWidget(
+              curse: item2,
+              subjects: subjects,
+            ),
           ),
         );
+        // list.add(SizedBox(
+        //   height: GlobalMemory.to.padding.right,
+        // ));
       }
       list.add(const SizedBox(
-        height: 15,
+        height: 20,
       ));
     }
     return list;

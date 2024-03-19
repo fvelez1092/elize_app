@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/activity_pending_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
@@ -38,11 +39,11 @@ class HomePersonalView extends GetView<HomePersonalController> {
         ),
       ),
       SizedBox(
-        height: Get.height < 750 ? 17 : 20,
+        height: GlobalMemory.to.padding.right,
       ),
       RowSeeMoreWidget(title: "Aula de clases", onPressed: () {}),
       SizedBox(
-        height: Get.height < 750 ? 13 : 15,
+        height: GlobalMemory.to.padding.right,
       ),
       CardGenericWidget(
           isExpanded: true,
@@ -56,7 +57,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
             ),
           )),
       SizedBox(
-        height: Get.height < 750 ? 17 : 20,
+        height: GlobalMemory.to.padding.right,
       ),
       SizedBox(
         height: Get.height < 750 ? 130 : 150,
@@ -66,7 +67,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
               ? DontDataWidget(
                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                   textTitle: "Sin actividades pendientes",
-                  textSubtitle: "¡Genial!, no tienes actividades por hacer",
+                  textSubtitle: "¡Genial!, no tienes actividades por revisar",
                   height: Get.height < 750 ? 70 : 80,
                   width: Get.height < 750 ? 70 : 80,
                 )

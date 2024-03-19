@@ -57,7 +57,7 @@ modalBottomPartials(
                             Get.back();
                           },
                           child: CardRepresentateWidget(
-                            names: " ${partials[index].nombre} - ${partials[index].modalidadDetalle}",
+                            names: "${partials[index].modalidadDetalle} - ${partials[index].nombre}",
                             isSelected: Get.find<HomePersonalController>().partialSelectedOther?.idParcial ==
                                 partials[index].idParcial,
                             isPartials: true,
@@ -294,7 +294,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
           borderRadius: BorderRadius.circular(20),
           color: Colors.transparent,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         // margin: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
           children: [
@@ -303,7 +303,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
             Expanded(
               child: Text(
                 text,
-                style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.normal),
+                style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.normal, fontSize: 16),
               ),
             ),
           ],

@@ -33,22 +33,23 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             onPressedBack: Get.back,
             showChangeRepresentative: false,
           ),
-          Padding(
+          Container(
             padding: GlobalMemory.to.padding,
-            child: Obx(() => Skeleton(
-                  isLoading: controller.isLoading.value,
-                  skeleton: skeletonMenu(),
-                  child: controller.isLoading.value
-                      ? const SizedBox(
-                          height: 32,
-                        )
-                      : FilterWidget(
-                          items: itemsFilter(),
-                        ),
-                )),
+            height: 40,
+            // color: Colors.red,
+            child: Obx(
+              () => AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: controller.isLoading.value
+                    ? skeletonMenu()
+                    : FilterWidget(
+                        items: itemsFilter(),
+                      ),
+              ),
+            ),
           ),
           SizedBox(
-            height: Get.height < 750 ? 10 : 15,
+            height: GlobalMemory.to.padding.left,
           ),
           Expanded(
               child: RefreshIndicator(
@@ -65,11 +66,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                   partial: controller.partialSelected,
                 ),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 17 : 15,
                 ),
                 cardGeneral(),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 17 : 15,
                 ),
                 cardActivities()
               ],
@@ -81,41 +82,86 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
     );
   }
 
-  Row skeletonMenu() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(50),
-            color: Get.theme.colorScheme.background,
+  Widget skeletonMenu() {
+    return const SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Container(
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(50),
+          //     color: Get.theme.colorScheme.background,
+          //   ),
+          //   width: 100,
+          //   height: Get.height < 750 ? 30 : 34,
+          // ),
+          // const SizedBox(
+          //   width: 15,
+          // ),
+          // Container(
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(50),
+          //     color: Get.theme.colorScheme.background,
+          //   ),
+          //   width: 100,
+          //   height: Get.height < 750 ? 30 : 34,
+          // ),
+          // const SizedBox(
+          //   width: 15,
+          // ),
+          // Container(
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(50),
+          //     color: Get.theme.colorScheme.background,
+          //   ),
+          //   width: 80,
+          //   height: Get.height < 750 ? 30 : 34,
+          // ),
+          SkeletonItem(
+            child: ContainerTag(
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
+              // onPressed:
+              //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
+              child: Text(
+                "desconocido",
+                style: TextStyle(color: ColorsApp.black, fontSize: 16),
+              ),
+            ),
           ),
-          width: 100,
-          height: Get.height < 750 ? 30 : 34,
-        ),
-        const SizedBox(
-          width: 15,
-        ),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(50),
-            color: Get.theme.colorScheme.background,
+          SizedBox(
+            width: 15,
           ),
-          width: 100,
-          height: Get.height < 750 ? 30 : 34,
-        ),
-        const SizedBox(
-          width: 15,
-        ),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(50),
-            color: Get.theme.colorScheme.background,
+          SkeletonItem(
+            child: ContainerTag(
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
+              // onPressed:
+              //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
+              child: Text(
+                "desconocido",
+                style: TextStyle(color: ColorsApp.black, fontSize: 16),
+              ),
+            ),
           ),
-          width: 80,
-          height: Get.height < 750 ? 30 : 34,
-        ),
-      ],
+          SizedBox(
+            width: 15,
+          ),
+          SkeletonItem(
+            child: ContainerTag(
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
+              // onPressed:
+              //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
+              child: Text(
+                "desconocido",
+                style: TextStyle(color: ColorsApp.black, fontSize: 16),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -130,7 +176,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 22),
+          padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 15),
           decoration: BoxDecoration(
             color: Get.theme.colorScheme.surface,
             borderRadius: const BorderRadius.only(
@@ -201,12 +247,13 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                   Obx(() => Skeleton(
                         isLoading: controller.isLoading.value,
                         skeleton: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              color: Get.theme.colorScheme.background,
-                            ),
-                            width: 30,
-                            height: styleNumber.fontSize),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(50),
+                            color: Get.theme.colorScheme.background,
+                          ),
+                          width: 30,
+                          height: Get.height < 750 ? 14 : 16,
+                        ),
                         child: Text(controller.resume?.actividades?.estudiantesSinEntregar?.toString() ?? "0",
                             style: styleNumber),
                       ))
@@ -237,27 +284,19 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                   Obx(() => Skeleton(
                         isLoading: controller.isLoading.value,
                         skeleton: Container(
-                            width: 25,
-                            height: 25,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              color: Get.theme.colorScheme.background,
-                            )),
-                        child: Container(
-                          alignment: Alignment.center,
-                          height: 25,
-                          width: 25,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(50),
                             color: Get.theme.colorScheme.background,
                           ),
-                          child: Text(
-                            controller.resume?.actividades?.actividadesActivas?.toString() ?? "0",
-                            style: TextStyle(
-                              color: ColorsApp.green,
-                              fontSize: styleNumber.fontSize,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          width: 30,
+                          height: Get.height < 750 ? 14 : 16,
+                        ),
+                        child: Text(
+                          controller.resume?.actividades?.actividadesActivas?.toString() ?? "0",
+                          style: TextStyle(
+                            color: ColorsApp.green,
+                            fontSize: Get.height < 750 ? 16 : 18,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ))
@@ -273,28 +312,19 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                   Obx(() => Skeleton(
                         isLoading: controller.isLoading.value,
                         skeleton: Container(
-                            width: 25,
-                            height: 25,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              color: Get.theme.colorScheme.background,
-                            )),
-                        child: Container(
-                          // padding: const EdgeInsets.all(5),
-                          alignment: Alignment.center,
-                          height: 25,
-                          width: 25,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(50),
                             color: Get.theme.colorScheme.background,
                           ),
-                          child: Text(
-                            controller.resume?.actividades?.actividadesFinalizanHoy?.toString() ?? "0",
-                            style: TextStyle(
-                              color: Get.theme.colorScheme.error,
-                              fontSize: styleNumber.fontSize,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          width: 30,
+                          height: Get.height < 750 ? 14 : 16,
+                        ),
+                        child: Text(
+                          controller.resume?.actividades?.actividadesFinalizanHoy?.toString() ?? "0",
+                          style: TextStyle(
+                            color: Get.theme.colorScheme.error,
+                            fontSize: Get.height < 750 ? 16 : 18,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ))
@@ -320,7 +350,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
         fontWeight: FontWeight.bold);
     return CardGenericWidget(
         isExpanded: true,
-        padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 22),
+        padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

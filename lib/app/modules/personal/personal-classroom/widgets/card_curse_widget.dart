@@ -21,7 +21,6 @@ class CardCurseWidget extends StatelessWidget {
           onTap: () => modalBottomSubjects(context, subjects),
           child: CardGenericWidget(
             isExpanded: true,
-            // margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
             // decoration: BoxDecoration(
             //   color: Colors.white,
@@ -41,18 +40,19 @@ class CardCurseWidget extends StatelessWidget {
                   curse.cursoParalelo ?? '',
                   style: TextStyle(
                     fontSize: Get.height < 750 ? 12 : 14,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
+                    color: Get.theme.colorScheme.primaryContainer,
                   ),
                 ),
                 const SizedBox(
                   height: 10,
                 ),
                 Text(
-                  '${subjects.length} asignaturas',
+                  '${subjects.length} ${subjects.length == 1 ? 'asignatura' : 'asignaturas'}',
                   style: TextStyle(
-                    fontSize: Get.height < 750 ? 10 : 12,
-                    fontWeight: FontWeight.w500,
-                  ),
+                      fontSize: Get.height < 750 ? 12 : 14,
+                      fontWeight: FontWeight.w500,
+                      color: Get.theme.colorScheme.onSecondary),
                 ),
               ],
             ),

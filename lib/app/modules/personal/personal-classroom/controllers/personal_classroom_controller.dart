@@ -22,7 +22,7 @@ class PersonalClassRoomController extends GetxController {
     // el el partialSelected selected del home es diferente al periodo selected de este
     if (homecontroller.partialSelectedOther != partialSelected) {
       partialSelected = homecontroller.partialSelectedOther;
-      partialSelectedText.value = partialSelected?.nombre ?? "";
+      partialSelectedText.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
       // await getDataResume();
     }
     // await 2.delay();
