@@ -72,7 +72,7 @@ class HomeView extends GetView<HomeController> {
                         if (!controller.loadingActivities.value) {
                           Get.toNamed(Routes.classActivityDetail, arguments: controller.pendingActivity[index]);
                         }
-                        print("cargando");
+                        // print("cargando");
                       },
                       child: Container(
                         margin: const EdgeInsets.only(right: 15),

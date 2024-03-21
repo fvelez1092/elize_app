@@ -33,8 +33,8 @@ class TableStikyWidget extends StatelessWidget {
       rowsLength: titlesFilas.length,
       columnsTitleBuilder: (i) => InkWell(
         onTap: () {
-          print("Columna $i");
-          print(mydata.cabecera[i + 1]);
+          // // print("Columna $i");
+          // print(mydata.cabecera[i + 1]);
         },
         child: Text(
           mydata.cabecera[i + 1],

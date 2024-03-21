@@ -449,7 +449,7 @@ class CreateActivitieView extends GetView<CreateActivitieController> {
           child: InkWell(
             splashColor: Colors.transparent,
             onTap: () async {
-              var resp = await Get.toNamed(Routes.HTML_EDITOR, arguments: controller.instructions.value);
+              var resp = await Get.toNamed(Routes.htmlEditor, arguments: controller.instructions.value);
               controller.instructions.value = resp;
             },
             child: Ink(
