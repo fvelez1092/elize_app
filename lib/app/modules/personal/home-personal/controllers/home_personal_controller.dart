@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 class HomePersonalController extends GetxController {
   final isLoading = false.obs;
   final isLoadingc = false.obs;
-  final isLoadingAP = false.obs;
+  // final isLoadingAP = false.obs;
   // final loadingTotal = false.obs;
 
   HomePersonalProvider hpp;
@@ -39,41 +39,42 @@ class HomePersonalController extends GetxController {
 
   Future onRefreshData() async {
     await getPartialCurse();
-    await getActivePartial();
-    if (partialSelected?.idParcial != null) await getDataResume();
+    // await getActivePartial();
+    // if (partialSelected?.idParcial != null)
+    await getDataResume();
   }
 
-  Future getActivePartial() async {
-    try {
-      isLoadingAP.value = true;
-      var response = await rpp.getActualPartial(token: dashboardController.modules.token);
-      if (response["ok"] == true) {
-        var data = response["datos"];
-        var personalClassRoomController = Get.find<PersonalClassRoomController>();
-        // find partial selected
-        partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data["id"]);
-        partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
-        partialSelectedOther = partialSelected;
-        personalClassRoomController.partialSelected = partialSelected;
-        personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
-      } else {
-        showSnackBar(response["observacion"] ?? unexpectedError, type: TypeSnackBar.warning);
-        // if (response.exit == true && GlobalMemory.to.isLogout == false) {
-        //   logout(text: response.observacion);
-        // } else {
-        //   showSnackBar(response.observacion, type: TypeSnackBar.warning);
-        // }
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
-      showSnackBar(unexpectedError, type: TypeSnackBar.error);
-    } finally {
-      // isLoading.value = false;
-      isLoadingAP.value = false;
-    }
-  }
+  // Future getActivePartial() async {
+  //   try {
+  //     isLoadingAP.value = true;
+  //     var response = await rpp.getActualPartial(token: dashboardController.modules.token);
+  //     if (response["ok"] == true) {
+  //       var data = response["datos"];
+  //       var personalClassRoomController = Get.find<PersonalClassRoomController>();
+  //       // find partial selected
+  //       partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data["id"]);
+  //       partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
+  //       partialSelectedOther = partialSelected;
+  //       personalClassRoomController.partialSelected = partialSelected;
+  //       personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
+  //     } else {
+  //       showSnackBar(response["observacion"] ?? unexpectedError, type: TypeSnackBar.warning);
+  //       // if (response.exit == true && GlobalMemory.to.isLogout == false) {
+  //       //   logout(text: response.observacion);
+  //       // } else {
+  //       //   showSnackBar(response.observacion, type: TypeSnackBar.warning);
+  //       // }
+  //     }
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print(e);
+  //     }
+  //     showSnackBar(unexpectedError, type: TypeSnackBar.error);
+  //   } finally {
+  //     // isLoading.value = false;
+  //     isLoadingAP.value = false;
+  //   }
+  // }
 
   Future getDataResume() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
@@ -85,9 +86,15 @@ class HomePersonalController extends GetxController {
     try {
       isLoading.value = true;
       var response =
-          await hpp.getData(token: dashboardController.modules.token, idParcial: partialSelected!.idParcial!);
+          await hpp.getData(token: dashboardController.modules.token, );
       if (response.ok) {
+        var personalClassRoomController = Get.find<PersonalClassRoomController>();
         data = response.datos;
+        partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data!.idParcial);
+        partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
+        partialSelectedOther = partialSelected;
+        personalClassRoomController.partialSelected = partialSelected;
+        personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
       } else {
         // showSnackBar(response.observacion, type: TypeSnackBar.warning);
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

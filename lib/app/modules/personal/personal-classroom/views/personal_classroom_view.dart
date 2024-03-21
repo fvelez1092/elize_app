@@ -23,8 +23,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
       child: Column(
         children: [
           PeriodPartialWidget(
-              selectedPartial: controller.partialSelectedText,
-              isLoading: Get.find<HomePersonalController>().isLoadingAP),
+              selectedPartial: controller.partialSelectedText, isLoading: Get.find<HomePersonalController>().isLoading),
           SizedBox(
             height: Get.height < 750 ? 10 : 15,
           ),

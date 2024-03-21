@@ -15,6 +15,7 @@ class PersonalActivityController extends GetxController {
   var classroomController = Get.find<PersonalClassRoomController>();
   late final Clase subject;
   late final Parcial partialSelected;
+  final activitySelected = 0.obs;
 
   List<Activity> listActivities = <Activity>[];
   final listActivitiesView = <Activity>[].obs;
@@ -74,6 +75,7 @@ class PersonalActivityController extends GetxController {
         // refreshController.refreshCompleted();
         return;
       }
+      activitySelected.value = 0;
 
       isLoading.value = true;
       var response = await ap.getData(

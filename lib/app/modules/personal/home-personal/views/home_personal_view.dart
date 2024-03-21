@@ -35,7 +35,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
           totalActivities: controller.data?.aula.actividadesActivas ?? 0,
           // totalComunications: controller.data?.comunicaciones.enviadas ?? 0,
           selectedPartial: controller.partialSelectedTexto,
-          loadingActivePartial: controller.isLoadingAP,
+          loadingActivePartial: controller.isLoading,
         ),
       ),
       SizedBox(

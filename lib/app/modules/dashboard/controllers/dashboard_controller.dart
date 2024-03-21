@@ -18,7 +18,7 @@ class DashboardController extends GetxController {
   // final printAppBar = true.obs;
   late ModulesResponse modules;
   late List<Module> modulesMain;
-  List<String> periodos = [];
+  // List<String> periodos = [];
   final periodSelected = "0".obs;
   final idModuleSelected = 0.obs;
   // late List<Representado> representativesActives;
@@ -41,9 +41,9 @@ class DashboardController extends GetxController {
       representativeSelected = modules.representados!.firstWhere(
         (element) => element.idpersonaEstudiante == modules.idpersonaEstudiante,
       );
-      periodos.add(
-        representativeSelected!.periodo,
-      );
+      // periodos.add(
+      //   representativeSelected!.periodo,
+      // );
     } else {
       // personal = GlobalMemory.to.periodSelected;
     }
@@ -93,31 +93,38 @@ class DashboardController extends GetxController {
         // var index =
         //     GlobalMemory.to.representatives.indexWhere((element) => element.idpersonaEstudiante == idRepresentative);
         // GlobalMemory.to.representativeSelected = index;
-        var response = await fetchInitialData(
-          idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          idperiodo: representative.idperiodo,
-          idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante: representative.idpersonaEstudiante,
-          indexRol: null,
-          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-          // plataforma: "MÓVIL",
-          serie: GlobalMemory.to.userIdDevice!,
-        );
+        try {
+          var response = await fetchInitialData(
+            idinstitucion: GlobalMemory.to.institution.idinstitucion,
+            idperiodo: representative.idperiodo,
+            idpersona: GlobalMemory.to.institution.idpersona,
+            idpersonaEstudiante: representative.idpersonaEstudiante,
+            indexRol: null,
+            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+            // plataforma: "MÓVIL",
+            serie: GlobalMemory.to.userIdDevice!,
+          );
 
-        if (response.ok) {
-          // await GlobalMemory.to.saveModulesFromRepresentative(
-          //     modules: response, id: representative.idpersonaEstudiante);
-          if (response.recuperacion) {
-            return Get.offAndToNamed(Routes.confirmPassword);
-          }
-          return Get.offAllNamed(Routes.dashboard, arguments: response);
-        } else {
-          if (response.exit == true && GlobalMemory.to.isLogout == false) {
-            logout(text: response.observacion);
+          if (response.ok) {
+            // await GlobalMemory.to.saveModulesFromRepresentative(
+            //     modules: response, id: representative.idpersonaEstudiante);
+            if (response.recuperacion) {
+              return Get.offAndToNamed(Routes.confirmPassword);
+            }
+            return Get.offAllNamed(Routes.dashboard, arguments: response);
           } else {
-            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+            if (response.exit == true && GlobalMemory.to.isLogout == false) {
+              logout(text: response.observacion);
+            } else {
+              showSnackBar(response.observacion, type: TypeSnackBar.warning);
+            }
           }
+        } catch (e) {
+          if (kDebugMode) {
+            print(e);
+          }
+          showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
         }
 
         // return Get.offAllNamed(Routes.dashboard, arguments: response);
@@ -129,49 +136,55 @@ class DashboardController extends GetxController {
     } else {
       // primero tengo que validar si estoy en este mismo tipo de acceso
       if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
-        // tengo que setear el tipo de acceso
-        var index =
-            GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
-        GlobalMemory.to.saveAccessTypeSelected(index);
+        try {
+          var representative =
+              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+          var response = await fetchInitialData(
+            idinstitucion: GlobalMemory.to.institution.idinstitucion,
+            idperiodo: representative.idperiodo,
+            idpersona: GlobalMemory.to.institution.idpersona,
+            idpersonaEstudiante: representative.idpersonaEstudiante,
+            indexRol: null,
+            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+            // plataforma: "MÓVIL",
+            serie: GlobalMemory.to.userIdDevice!,
+          );
+          // tengo que setear el tipo de acceso seleccionado
+          var index =
+              GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+          GlobalMemory.to.saveAccessTypeSelected(index);
 
-        GlobalMemory.to.removeRolSelected();
+          GlobalMemory.to.removeRolSelected();
 
-        // setear el representante
+          // setear el representante
 
-        GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);
+          GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);
 
-        var representative =
-            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
-        var response = await fetchInitialData(
-          idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          idperiodo: representative.idperiodo,
-          idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante: representative.idpersonaEstudiante,
-          indexRol: null,
-          idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-          tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-          // plataforma: "MÓVIL",
-          serie: GlobalMemory.to.userIdDevice!,
-        );
-
-        if (response.ok) {
-          // await GlobalMemory.to.saveModulesFromRepresentative(
-          //     modules: response, id: representative.idpersonaEstudiante);
-          if (response.recuperacion) {
-            return Get.offAndToNamed(Routes.confirmPassword);
-          }
-          return Get.offAllNamed(Routes.dashboard, arguments: response);
-        } else {
-          if (response.exit == true && GlobalMemory.to.isLogout == false) {
-            logout(text: response.observacion);
+          if (response.ok) {
+            // await GlobalMemory.to.saveModulesFromRepresentative(
+            //     modules: response, id: representative.idpersonaEstudiante);
+            if (response.recuperacion) {
+              return Get.offAndToNamed(Routes.confirmPassword);
+            }
+            return Get.offAllNamed(Routes.dashboard, arguments: response);
           } else {
-            showSnackBar(response.observacion, type: TypeSnackBar.warning);
+            if (response.exit == true && GlobalMemory.to.isLogout == false) {
+              logout(text: response.observacion);
+            } else {
+              showSnackBar(response.observacion, type: TypeSnackBar.warning);
+            }
           }
-        }
-        Get.find<ComunicationsController>().onTapComunication(c);
+          Get.find<ComunicationsController>().onTapComunication(c);
 
-        // remove notification
-        GlobalMemory.to.dataNotification = null;
+          // remove notification
+          GlobalMemory.to.dataNotification = null;
+        } catch (e) {
+          if (kDebugMode) {
+            print(e);
+          }
+          showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+        }
       }
     }
   }
@@ -204,12 +217,13 @@ class DashboardController extends GetxController {
       }
       if (!GlobalMemory.to.isPersonal) {
         // GlobalMemory.to.representativeSelected = index;
-      } else {
-        if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
-          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
-        }
-        GlobalMemory.to.rolSelectedIndex = index;
+        return;
       }
+      if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
+        return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+      }
+      GlobalMemory.to.rolSelectedIndex = index;
+
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.isPersonal
@@ -254,16 +268,16 @@ class DashboardController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } on Exception catch (e) {
+    } catch (e) {
       if (kDebugMode) {
         print(e);
       }
     }
   }
 
-  void onTapCahngePeriod(int index) {
-    periodSelected.value = periodos[index];
-  }
+  // void onTapCahngePeriod(int index) {
+  //   periodSelected.value = periodos[index];
+  // }
 
   void logOut() {
     GlobalMemory.to.box.erase();

@@ -15,12 +15,12 @@ class HomePersonalProvider extends GetConnect {
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl + homePersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
-  } 
+  }
 
-  Future<HomePersonalResponseModel> getData({required String token, required int idParcial}) async {
+  Future<HomePersonalResponseModel> getData({required String token}) async {
     ////print(body);
     final response = await get(
-      '?idparcial=$idParcial',
+      '',
       headers: {
         "x-access-token": token,
       },

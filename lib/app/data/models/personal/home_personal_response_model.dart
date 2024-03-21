@@ -41,15 +41,18 @@ class HomePersonalResponseModel {
 class HomePersonalData {
   // Comunicaciones comunicaciones;
   Aula aula;
+  int idParcial;
 
   HomePersonalData({
     // required this.comunicaciones,
     required this.aula,
+    required this.idParcial,
   });
 
   factory HomePersonalData.fromJson(Map<String, dynamic> json) => HomePersonalData(
         // comunicaciones: Comunicaciones.fromJson(json["comunicaciones"]),
         aula: Aula.fromJson(json["aula"]),
+        idParcial: json["parcialActivo"]["id"],
       );
 
   // Map<String, dynamic> toJson() => {

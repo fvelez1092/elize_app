@@ -56,10 +56,11 @@ class RepresentativesController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } on Exception catch (e) {
+    } catch (e) {
       if (kDebugMode) {
         print(e);
       }
+      showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
     }
   }
 }

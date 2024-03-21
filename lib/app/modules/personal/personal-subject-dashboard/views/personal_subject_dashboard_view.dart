@@ -59,7 +59,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             child: BodyWidget(
               children: [
                 InfoSubjectWidget(
-                  title: "información de la clase",
+                  title: "Información de la clase",
                   subject: controller.subject.asignatura,
                   teacher: controller.subject.docente,
                   cursoParalelo: controller.cursoParalelo.cursoParalelo,

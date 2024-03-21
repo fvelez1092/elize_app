@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.40:3100';
+// const String apiUrlTest = 'http://192.168.1.35:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
@@ -43,7 +43,7 @@ const String subjectPersonalUrl = '/personal/cargar-clase';
 const String activePartialPersonalUrl = '/personal/parcial-activo';
 const String qualificationsPersonalUrl = '/personal/calificaciones';
 
-const int timeout = 60;
+const int timeout = 10;
 
 int maxWeight = 10 * 1024 * 1024;
 
@@ -109,12 +109,6 @@ Future<ModulesResponse> fetchInitialData({
       maskType: EasyLoadingMaskType.black,
     );
   }
-  if (!GlobalMemory.to.isPersonal) {
-    GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
-  } else {
-    GlobalMemory.to.saveRolSelected(index: indexRol!);
-    GlobalMemory.to.savePeriodSelected(indexPeriod!);
-  }
   var respuesta = await Get.find<ModulesProvider>().getModules(
     idinstitucion: idinstitucion,
     idtipoAcceso: idtipoAcceso,
@@ -127,17 +121,20 @@ Future<ModulesResponse> fetchInitialData({
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
   );
+  if (!GlobalMemory.to.isPersonal) {
+    GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
+    // vamos a actualizard los representatives del globalmemory y de local storage
+    GlobalMemory.to.accessType.representatives =
+        List.from(respuesta.representados!.map((e) => Representative.fromJson(e.toJson())));
+    GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
+  } else {
+    GlobalMemory.to.saveRolSelected(index: indexRol!);
+    GlobalMemory.to.savePeriodSelected(indexPeriod!);
+  }
   if (showLoading) {
     await EasyLoading.dismiss();
   }
 
-  // vamos a actualizard los representatives del globalmemory y de local storage
-  if (!GlobalMemory.to.isPersonal) {
-    GlobalMemory.to.accessType.representatives =
-        List.from(respuesta.representados!.map((e) => Representative.fromJson(e.toJson())));
-  }
-
-  GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   return respuesta;
 
   // update();

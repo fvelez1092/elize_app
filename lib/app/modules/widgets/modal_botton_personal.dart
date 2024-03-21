@@ -171,17 +171,12 @@ modalBottomActions(
       )),
       context: context,
       // height 50% screen
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+
+      isScrollControlled: false, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SizedBox(
-          height: Get.height * 0.35,
-          // height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
-          //     ? MediaQuery.of(context).size.height * 0.65
-          //     : (length * 75) + 150,
-          // padding: const EdgeInsets.only(
-          //   top: 20,
-          // ),
+        return SingleChildScrollView(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
@@ -233,47 +228,43 @@ modalBottomActions(
                 thickness: 2,
                 height: 2,
               ),
-              Expanded(
-                child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 10,
-                    ),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          itemTap(context,
-                              text: "Ver actividad",
-                              icon: Icons.remove_red_eye_outlined,
-                              onTap: () => modalShowActivity(context, activity)),
-                          itemTap(context,
-                              text: "Calificar actividad",
-                              icon: Icons.event_available,
-                              onTap: () => Get.toNamed(Routes.personalQualification, arguments: {
-                                    "idactividad": activity.id,
-                                    "idclase": activity.idclase,
-                                    "idparcial": activity.idparcial,
-                                    "idcursoparalelo": activity.idcursoparalelo,
-                                    "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
-                                    "activa": activity.isActive,
-                                    "entrego": activity.entregado,
-                                  })),
-                          itemTap(context, text: "Editar actividad", icon: Icons.edit_outlined, onTap: () {
-                            Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
-                          }),
-                          if (Get.isRegistered<PersonalActivityController>())
-                            itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
-                              var confirm = await confirmAlert(
-                                text: "¿Está seguro de eliminar esta actividad?",
-                              );
-                              if (confirm ?? false) {
-                                Get.find<PersonalActivityController>().deleteActivity(activity.id!);
-                              }
-                            }),
-                        ],
-                      ),
-                    )),
-              )
+              Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                  ),
+                  child: Column(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemTap(context,
+                          text: "Ver actividad",
+                          icon: Icons.remove_red_eye_outlined,
+                          onTap: () => modalShowActivity(context, activity)),
+                      itemTap(context,
+                          text: "Calificar actividad",
+                          icon: Icons.event_available,
+                          onTap: () => Get.toNamed(Routes.personalQualification, arguments: {
+                                "idactividad": activity.id,
+                                "idclase": activity.idclase,
+                                "idparcial": activity.idparcial,
+                                "idcursoparalelo": activity.idcursoparalelo,
+                                "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
+                                "activa": activity.isActive,
+                                "entrego": activity.entregado,
+                              })),
+                      itemTap(context, text: "Editar actividad", icon: Icons.edit_outlined, onTap: () {
+                        Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
+                      }),
+                      if (Get.isRegistered<PersonalActivityController>())
+                        itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
+                          var confirm = await confirmAlert(
+                            text: "¿Está seguro de eliminar esta actividad?",
+                          );
+                          if (confirm ?? false) {
+                            Get.find<PersonalActivityController>().deleteActivity(activity.id!);
+                          }
+                        }),
+                    ],
+                  ))
             ],
           ),
         );

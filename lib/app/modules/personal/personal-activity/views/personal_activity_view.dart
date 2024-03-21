@@ -29,39 +29,35 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
               onRefresh: () async {
                 await controller.getData();
               },
-              child: Column(
-                children: [
-                  MyAppBarWidget(
-                    text: "Actividades",
-                    onPressedBack: () {
-                      // if (controller.isLoading.value) return;
-                      Get.back();
-                    },
-                    showChangeRepresentative: false,
-                  ),
-                  Padding(
-                      padding: GlobalMemory.to.padding,
-                      child: InfoSubjectWidget(
-                        // title: "Asignatura",
-                        subject: controller.subject.asignatura,
-                        teacher: controller.subject.docente,
-                        cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
-                        partial: controller.partialSelected,
-                      )),
-                  SizedBox(height: Get.height < 750 ? 8 : 10),
-                  Padding(
-                    padding: GlobalMemory.to.padding,
-                    child: SearchWidget(
+              child: Padding(
+                padding: GlobalMemory.to.padding,
+                child: Column(
+                  children: [
+                    MyAppBarWidget(
+                      text: "Actividades",
+                      onPressedBack: () {
+                        // if (controller.isLoading.value) return;
+                        Get.back();
+                      },
+                      showChangeRepresentative: false,
+                      withPadding: false,
+                    ),
+                    InfoSubjectWidget(
+                      // title: "Asignatura",
+                      subject: controller.subject.asignatura,
+                      teacher: controller.subject.docente,
+                      cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
+                      partial: controller.partialSelected,
+                    ),
+                    SizedBox(height: GlobalMemory.to.padding.right),
+                    SearchWidget(
                       controller: controller.searchController,
                       onSearchChanged: controller.onSearchChanged,
                       clearSearch: controller.clearSearch,
                       isSearching: controller.isLoading,
                     ),
-                  ),
-                  SizedBox(height: Get.height < 750 ? 6 : 8),
-                  Expanded(
-                    child: Padding(
-                      padding: GlobalMemory.to.padding,
+                    SizedBox(height: GlobalMemory.to.padding.right),
+                    Expanded(
                       child: Obx(
                         () => controller.listActivitiesView.isEmpty && !controller.isLoading.value
                             ? SingleChildScrollView(
@@ -80,7 +76,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                     : controller.listActivitiesView.length,
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 itemBuilder: (BuildContext context, int index) => Container(
-                                  margin: const EdgeInsets.only(bottom: 10),
+                                  margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.right),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(15),
                                     child: Material(
@@ -90,11 +86,18 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                         onTap: () {
                                           if (controller.isLoading.value) return;
                                           modalBottomActions(context, controller.listActivitiesView[index]);
+                                          controller.activitySelected.value = controller.listActivitiesView[index].id!;
                                         },
-                                        child: ActivityCardWidget(
-                                          activity:
-                                              controller.isLoading.value ? null : controller.listActivitiesView[index],
-                                          isLoading: controller.isLoading,
+                                        child: Obx(
+                                          () => ActivityCardWidget(
+                                              activity: controller.isLoading.value
+                                                  ? null
+                                                  : controller.listActivitiesView[index],
+                                              isLoading: controller.isLoading,
+                                              selected: controller.isLoading.value
+                                                  ? false
+                                                  : controller.activitySelected.value ==
+                                                      controller.listActivitiesView[index].id),
                                         ),
                                       ),
                                     ),
@@ -102,9 +105,9 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                 ),
                               ),
                       ),
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
             ),
           ),

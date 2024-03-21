@@ -69,7 +69,7 @@ class InfoSubjectWidget extends StatelessWidget {
                   color: Get.theme.colorScheme.onSecondaryContainer,
                   padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
                   child: Text(
-                    "${partial!.nombre!} - ${partial!.modalidadDetalle!}",
+                    "${partial!.modalidadDetalle!} - ${partial!.nombre!}",
                     style: TextStyle(
                       // color: Get.theme.colorScheme.onPrimary,
                       fontSize: Get.height < 750 ? 11 : 12,

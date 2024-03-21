@@ -121,6 +121,7 @@ class GlobalMemory {
   void removeRolSelected() {
     box.remove("rolSelected");
     box.remove('partialCurse');
+    box.remove('periodSelected');
   }
 
   int? haveRol() {

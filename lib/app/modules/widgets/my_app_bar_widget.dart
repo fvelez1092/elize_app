@@ -15,18 +15,20 @@ class MyAppBarWidget extends StatelessWidget {
     this.showChangeRepresentative = false,
     this.actions,
     this.partials,
+    this.withPadding = true,
   });
   final String? text;
   final VoidCallback? onPressedBack;
   final bool showChangeRepresentative;
   final List<Widget>? actions;
   final List<Parcial>? partials;
+  final bool withPadding;
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     return Container(
-      padding: GlobalMemory.to.padding,
+      padding: withPadding ? GlobalMemory.to.padding : null,
       height: height * 0.08,
       alignment: Alignment.center,
       color: Get.theme.colorScheme.background,

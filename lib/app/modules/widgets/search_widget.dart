@@ -18,46 +18,43 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: Get.height < 750 ? 40 : 50,
-      child: TextFormField(
-        controller: controller,
-        onChanged: (value) {
-          if (isOffline) {
-            isSearching.value = true;
-          }
-          onSearchChanged();
-          if (isOffline) {
-            isSearching.value = false;
-          }
-        },
-        decoration: InputDecoration(
-          hintText: "Buscar",
-          hintStyle: const TextStyle(color: Colors.grey, fontSize: 15),
-          prefixIcon: const Icon(Icons.search),
-          suffixIcon: Obx(
-            () => !isSearching.value && controller.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () {
-                      if (isOffline) {
-                        isSearching.value = true;
-                      }
-                      clearSearch();
-                      if (isOffline) {
-                        isSearching.value = false;
-                      }
-                    })
-                : const SizedBox(),
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide.none,
-          ),
-          filled: true,
-          // fillColor: LightTheme.colorGrey,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+    return TextFormField(
+      controller: controller,
+      onChanged: (value) {
+        if (isOffline) {
+          isSearching.value = true;
+        }
+        onSearchChanged();
+        if (isOffline) {
+          isSearching.value = false;
+        }
+      },
+      decoration: InputDecoration(
+        hintText: "Buscar",
+        hintStyle: const TextStyle(color: Colors.grey, fontSize: 15),
+        prefixIcon: const Icon(Icons.search),
+        suffixIcon: Obx(
+          () => !isSearching.value && controller.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () {
+                    if (isOffline) {
+                      isSearching.value = true;
+                    }
+                    clearSearch();
+                    if (isOffline) {
+                      isSearching.value = false;
+                    }
+                  })
+              : const SizedBox(),
         ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide.none,
+        ),
+        filled: true,
+        // fillColor: LightTheme.colorGrey,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
       ),
     );
   }

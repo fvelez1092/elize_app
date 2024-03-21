@@ -23,6 +23,7 @@ void main() async {
 
   await GetStorage.init();
   Get.put(UserProvider());
+  // TODO: crear y implementar logica de globalmemoryRepresentative y globalmemoryPersonal para solo inyectar lo necesario y con un lazyput para que si no se usa no se inyecte
   Get.put(GlobalMemory());
   Get.put(ModulesProvider());
   Get.put(ConnectionSubscriptionController());
