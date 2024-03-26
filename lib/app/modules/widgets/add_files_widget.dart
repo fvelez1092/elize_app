@@ -32,8 +32,8 @@ class AddFilesWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         isOnlyOne(
-            widget: GestureDetector(
-              onTap: pickFiles,
+            widget: TextButton(
+              onPressed: pickFiles,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -53,7 +53,9 @@ class AddFilesWidget extends StatelessWidget {
               ),
             ),
             wrap: onlyOne),
-        !onlyOne ? const SizedBox(height: 10) : const SizedBox.shrink(),
+        !onlyOne
+            ? Obx(() => files.isNotEmpty ? const SizedBox(height: 10) : const SizedBox.shrink())
+            : const SizedBox.shrink(),
         Obx(() => files.isNotEmpty
             ? Column(
                 children: files.map((file) => itemFileNew(file, files.indexOf(file))).toList(),

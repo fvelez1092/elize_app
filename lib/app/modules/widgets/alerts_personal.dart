@@ -42,10 +42,9 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: topModal(
-            title: "Archivos y comentarios",
-            subtitle: "De: ${student.estudiante}",
-            // paddingZero: true,
-            // divider: true,
+            title: "${student.estudiante}",
+            centerTitleHeight: true,
+            // isModalBotton: false,
           ),
         ),
       ),
@@ -132,7 +131,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
           SizedBox(height: Get.height < 750 ? 2 : 4),
           if (student.archivos!.isNotEmpty)
             SizedBox(
-                height: Get.height * 0.19,
+                height: Get.height * 0.10,
                 width: double.infinity,
                 // padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
                 child: SingleChildScrollView(
@@ -155,10 +154,10 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Observaciones:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              const Text("Comentario privado:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               SizedBox(height: Get.height < 750 ? 2 : 4),
               InputWidget(
-                hintText: "escriba una observación para el estudiante",
+                hintText: "Este comentario solo lo podrá ver el estudiante",
                 maxLines: 2,
                 controller: observationController,
                 next: false,
@@ -173,7 +172,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                         onChanged: (value) => habilitarDeber.value = value!,
                       ),
                     ),
-                    const Text("Habilitar deber", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                    const Text("Habilitar plazo", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ],
                 ),
               if (!activa)
@@ -187,7 +186,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                     ),
                     const Expanded(
                         child: Text(
-                      "Habilitar plazo extendido",
+                      "Extender plazo de entrega",
                       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                     )),
                   ],
@@ -229,7 +228,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                                 // elevacion
                               ),
                               child: Text(
-                                dateview.value.isEmpty ? "Seleccionar fecha para plazo extendido" : dateview.value,
+                                dateview.value.isEmpty ? "Seleccionar una fecha" : dateview.value,
                                 style: TextStyle(
                                   color: ColorsApp.black,
                                   fontWeight: FontWeight.normal,
@@ -249,7 +248,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                   ? Align(
                       alignment: Alignment.center,
                       child: Text(
-                        "por favor, selecciona una fecha de entrega",
+                        "Por favor selecciona una fecha de entrega",
                         style: TextStyle(
                           color: ColorsApp.red,
                           fontWeight: FontWeight.normal,
@@ -300,7 +299,7 @@ modalQualificationAllStudents(
     title: const SizedBox(
         // color: Colors.blue.shade100,
         width: double.infinity,
-        child: Text("Agregar calificaion rápida",
+        child: Text("Calificador rápido",
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w900,
@@ -314,7 +313,7 @@ modalQualificationAllStudents(
         children: [
           isCuantitative
               ? InputWidget(
-                  hintText: "Agrega calificación",
+                  hintText: "Escribe una calificación",
                   maxLines: 1,
                   controller: notesController,
                   next: false,
@@ -347,7 +346,7 @@ modalQualificationAllStudents(
               : Obx(() => Center(child: Checkbox(value: value.value, onChanged: (valuec) => value.value = valuec!))),
           const SizedBox(height: 5),
           InputWidget(
-            hintText: "Agrega observacion",
+            hintText: "Escribe una observación (opcional)",
             maxLines: 2,
             controller: observationController,
             next: false,
@@ -459,7 +458,7 @@ modalHabilitarAllStudents(
     title: const SizedBox(
         // color: Colors.blue.shade100,
         width: double.infinity,
-        child: Text("Agregar calificaion rápida",
+        child: Text("Calificador rápido",
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w900,
@@ -481,7 +480,7 @@ modalHabilitarAllStudents(
                     onChanged: (value) => habilitarDeber.value = value!,
                   ),
                 ),
-                const Text("Habilitar deber", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                const Text("Habilitar plazo", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               ],
             ),
           if (!activa)
@@ -495,7 +494,7 @@ modalHabilitarAllStudents(
                 ),
                 const Expanded(
                     child: Text(
-                  "Habilitar plazo extendido",
+                  "Extender plazo de entrega",
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 )),
               ],
@@ -537,7 +536,7 @@ modalHabilitarAllStudents(
                             // elevacion
                           ),
                           child: Text(
-                            dateview.value.isEmpty ? "Seleccionar fecha para plazo extendido" : dateview.value,
+                            dateview.value.isEmpty ? "Seleccionar una fecha" : dateview.value,
                             style: TextStyle(
                               color: ColorsApp.black,
                               fontWeight: FontWeight.normal,
@@ -557,7 +556,7 @@ modalHabilitarAllStudents(
               ? Align(
                   alignment: Alignment.center,
                   child: Text(
-                    "por favor, selecciona una fecha de entrega",
+                    "Por favor selecciona una fecha de entrega",
                     style: TextStyle(
                       color: ColorsApp.red,
                       fontWeight: FontWeight.normal,

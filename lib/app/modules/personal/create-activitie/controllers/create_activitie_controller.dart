@@ -5,7 +5,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/data/providers/personal/activitypost_provider.dart';
+import 'package:elize/app/data/providers/personal/activity_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
@@ -20,13 +20,13 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class CreateActivitieController extends GetxController {
-  CreateActivityProvider app;
+  ActivityProvider ap;
   StudentPickPersonalProvider sppp;
   Activity? edit;
   // form key
   final formKey = GlobalKey<FormState>();
 
-  CreateActivitieController({required this.app, required this.sppp});
+  CreateActivitieController({required this.ap, required this.sppp});
   final isLoading = false.obs;
 
   final subjectSelected = "0".obs;
@@ -149,8 +149,10 @@ class CreateActivitieController extends GetxController {
       canUploadComment.value = edit!.comentarios ?? false;
       filesOldView.value = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
       filesOld = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
+      totalWeightOld = edit!.instruccionesArchivo != null ? edit!.instruccionesArchivo!.size : 0;
+      isProgramated.value = edit!.programado ?? false;
     }
-    app.onInit();
+    ap.onInit();
     sppp.onInit();
 
     super.onInit();
@@ -225,7 +227,7 @@ class CreateActivitieController extends GetxController {
       var canUploadComment = this.canUploadComment.value;
       var programatedDate = dateProgramatedSelected;
 
-      var response = await app.createActivitie(
+      var response = await ap.createActivitie(
         id: edit?.id,
         filesOld: filesOld,
         idParcial: idParcial,
@@ -351,6 +353,7 @@ class CreateActivitieController extends GetxController {
   }
 
   int totalWeight = 0;
+  int totalWeightOld = 0;
   RxList<File> files = <File>[].obs;
   RxList<MyFiles> filesOldView = <MyFiles>[].obs;
   List<MyFiles> filesOld = <MyFiles>[];
@@ -372,7 +375,7 @@ class CreateActivitieController extends GetxController {
         totalWeight += file.lengthSync();
       }
 
-      if (totalWeight > maxWeight) {
+      if ((totalWeight + totalWeightOld) > maxWeight) {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
@@ -382,11 +385,12 @@ class CreateActivitieController extends GetxController {
   }
 
   void removeFile(int index) {
-    // totalWeight -= files[index].lengthSync();
+    totalWeight -= files[index].lengthSync();
     files.removeAt(index);
   }
 
   void remofeFileOld(int index) {
+    totalWeightOld -= filesOld[index].size;
     filesOldView.removeAt(index);
     filesOld[index].eliminado = true;
     // totalWeight -= filesOld[index].size;

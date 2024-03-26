@@ -20,7 +20,7 @@ class ActivityCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(
           color: selected ? Get.theme.colorScheme.primary : Colors.transparent,
-          width: 2,
+          width: selected ? 2 : 0,
         ),
         borderRadius: BorderRadius.circular(15),
 
@@ -204,11 +204,14 @@ class ActivityCardWidget extends StatelessWidget {
                       ),
                     if (activity!.isActive)
                       ContainerTag(
-                        color: Get.theme.colorScheme.onSurface,
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        color: Get.theme.colorScheme.background,
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         child: Text(
-                          "Actividad activa",
-                          style: TextStyle(color: Get.theme.colorScheme.surface, fontSize: Get.height < 750 ? 10 : 12),
+                          "activa",
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: ColorsApp.success,
+                              fontSize: Get.height < 750 ? 10 : 12),
                         ),
                       ),
                   ],
@@ -290,9 +293,9 @@ class ActivityCardWidget extends StatelessWidget {
                     if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0)
                       ContainerTag(
                         color: Get.theme.colorScheme.background,
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         child: Text(
-                          "${activity?.totalCorrecciones ?? 0} correccion",
+                          "${activity?.totalCorrecciones ?? 0} ${activity?.totalCorrecciones == "1" ? "corrección" : "correcciones"}",
                           style: TextStyle(color: ColorsApp.warning, fontSize: Get.height < 750 ? 10 : 12),
                         ),
                       ),

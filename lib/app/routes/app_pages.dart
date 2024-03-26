@@ -1,7 +1,6 @@
-import 'package:get/get.dart';
-
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
+import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/class_room_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
@@ -10,8 +9,6 @@ import 'package:elize/app/data/models/representative/made_payments_response_mode
 import 'package:elize/app/data/models/representative/resource_response_model.dart';
 import 'package:elize/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize/app/modules/dashboard/views/dashboard_view.dart';
-import 'package:elize/app/modules/personal/personal-resource/bindings/personal_resource_binding.dart';
-import 'package:elize/app/modules/personal/personal-resource/views/personal_resource_view.dart';
 import 'package:elize/app/modules/personal/create-activitie/bindings/create_activitie_binding.dart';
 import 'package:elize/app/modules/personal/create-activitie/views/create_activitie_view.dart';
 import 'package:elize/app/modules/personal/create-resource/bindings/create_resorce_binding.dart';
@@ -28,6 +25,8 @@ import 'package:elize/app/modules/personal/personal-comunication/bindings/person
 import 'package:elize/app/modules/personal/personal-comunication/views/personal_comunication_view.dart';
 import 'package:elize/app/modules/personal/personal-qualification/bindings/personal_qualification_binding.dart';
 import 'package:elize/app/modules/personal/personal-qualification/views/personal_qualification_view.dart';
+import 'package:elize/app/modules/personal/personal-resource/bindings/personal_resource_binding.dart';
+import 'package:elize/app/modules/personal/personal-resource/views/personal_resource_view.dart';
 import 'package:elize/app/modules/personal/personal-subject-dashboard/bindings/personal_subject_dashboard_binding.dart';
 import 'package:elize/app/modules/personal/personal-subject-dashboard/views/personal_subject_dashboard_view.dart';
 import 'package:elize/app/modules/personal/student-pick/bindings/student_pick_binding.dart';
@@ -102,16 +101,14 @@ import 'package:elize/app/modules/representative/task/bindings/task_binding.dart
 import 'package:elize/app/modules/representative/task/views/task_view.dart';
 import 'package:elize/app/modules/representative/terms-conditions/bindings/terms_conditions_binding.dart';
 import 'package:elize/app/modules/representative/terms-conditions/views/terms_conditions_view.dart';
-
-import 'package:elize/app/data/models/personal/partial_curse_response_model.dart'
-    as personal_partial_curse;
+import 'package:get/get.dart';
 
 part 'app_routes.dart';
 
 class AppPages {
   AppPages._();
 
-  static const initial = Routes.PERSONAL_RESOURCE;
+  static const initial = Routes.splash;
 
   static final routes = [
     GetPage(
@@ -361,8 +358,8 @@ class AppPages {
       binding: HtmlEditorBinding(),
     ),
     GetPage(
-      name: _Paths.PERSONAL_RESOURCE,
-      page: () => PersonalResourceView(),
+      name: _Paths.personalResource,
+      page: () => const PersonalResourceView(),
       binding: PersonalResourceBinding(),
     ),
   ];

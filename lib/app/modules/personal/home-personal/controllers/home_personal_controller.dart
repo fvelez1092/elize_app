@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/home_personal_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
+import 'package:elize/app/data/providers/personal/activity_provider.dart';
 import 'package:elize/app/data/providers/personal/home_personal_provider.dart';
 import 'package:elize/app/data/providers/personal/partiales_curse_provider.dart';
 import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
@@ -20,7 +21,6 @@ class HomePersonalController extends GetxController {
 
   HomePersonalProvider hpp;
   PartialCurseProvider pcp;
-  ResourcePersonalProvider rpp;
 
   HomePersonalData? data;
   PartialCurse? dataPartial;
@@ -29,10 +29,13 @@ class HomePersonalController extends GetxController {
   final partialSelectedTexto = ''.obs;
   Parcial? partialSelectedOther;
 
-  HomePersonalController({required this.hpp, required this.pcp, required this.rpp});
+  HomePersonalController({required this.hpp, required this.pcp});
 
   @override
   void onReady() async {
+    Get.put(PersonalResourceProvider());
+    Get.put(ActivityProvider());
+
     await onRefreshData();
     super.onReady();
   }
@@ -85,8 +88,9 @@ class HomePersonalController extends GetxController {
     }
     try {
       isLoading.value = true;
-      var response =
-          await hpp.getData(token: dashboardController.modules.token, );
+      var response = await hpp.getData(
+        token: dashboardController.modules.token,
+      );
       if (response.ok) {
         var personalClassRoomController = Get.find<PersonalClassRoomController>();
         data = response.datos;

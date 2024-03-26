@@ -117,6 +117,7 @@ class PersonalActivityController extends GetxController {
         showSnackBar(response.observacion ?? 'Se elimino correctamente la actividad', type: TypeSnackBar.success);
         listActivitiesView.removeWhere((element) => element.id == idActivity);
         listActivities.removeWhere((element) => element.id == idActivity);
+        activitySelected.value = 0;
       } else {
         showSnackBar(response.observacion ?? 'No se pudo eliminar la actividad, intente nuevamente',
             type: TypeSnackBar.warning);

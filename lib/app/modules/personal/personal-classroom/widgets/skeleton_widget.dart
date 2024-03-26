@@ -9,6 +9,9 @@ class SkeletonWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(
+          height: 20,
+        ),
         Container(
           width: Get.width / 4,
           height: 20,

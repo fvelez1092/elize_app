@@ -40,7 +40,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
               physics: const AlwaysScrollableScrollPhysics(),
               child: Obx(
                 () => Skeleton(
-                  isLoading: homeController.isLoadingc.value,
+                  isLoading: homeController.isLoading.value,
                   skeleton: const SkeletonWidget(),
                   child: Obx(
                     () => Column(

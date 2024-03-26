@@ -65,7 +65,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                 child: DontDataWidget(
                                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                                   textTitle: "Sin actividades pendientes",
-                                  textSubtitle: "¡Genial!, no tienes actividades por hacer",
+                                  textSubtitle: "¡Genial!, no tienes actividades por revisar",
                                   height: Get.height < 750 ? 70 : 80,
                                   width: Get.height < 750 ? 70 : 80,
                                 ),

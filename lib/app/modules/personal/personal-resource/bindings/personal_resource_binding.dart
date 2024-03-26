@@ -6,7 +6,7 @@ class PersonalResourceBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<PersonalResourceController>(
-      () => PersonalResourceController(),
+      () => PersonalResourceController(rp: Get.find()),
     );
   }
 }

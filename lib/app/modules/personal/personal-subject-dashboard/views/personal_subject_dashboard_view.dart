@@ -486,8 +486,18 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           return ContainerTag(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
-            onPressed:
-                e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
+            onPressed: () {
+              switch (e.id) {
+                case 2:
+                  Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase);
+                  break;
+                case 7:
+                  Get.toNamed(Routes.personalResource, arguments: controller.subject.idClase);
+                  break;
+                default:
+                  break;
+              }
+            },
             child: Text(
               e.nombre ?? "desconocido",
               style: TextStyle(color: e.id == 1 ? Get.theme.colorScheme.surface : ColorsApp.black, fontSize: 16),

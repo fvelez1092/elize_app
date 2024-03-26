@@ -36,7 +36,8 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                     var studentsChangedNote = controller.studentsChangedNote();
                     if (studentsChangedNote.isNotEmpty) {
                       var response = await confirmAlert(
-                          text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?");
+                          text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
+                          colorBtnConfirm: Get.theme.colorScheme.primary);
                       if (response ?? false) {
                         Get.back();
                       }
@@ -48,7 +49,11 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                     IconButton(
                       onPressed: () async {
                         if (controller.isLoading.value) return;
-                        var response = await confirmAlert(text: "¿Está seguro de actualizar calificaciones?");
+                        var response = await confirmAlert(
+                          text: "¿Estás seguro de guardar las calificaciones?",
+                          colorBtnConfirm: Get.theme.colorScheme.primary,
+                          textBtnConfirm: "Guardar",
+                        );
                         if (response == true) {
                           // controller.createActivitie();
                           controller.saveQualifications();

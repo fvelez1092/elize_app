@@ -23,6 +23,7 @@ class ColorsApp {
   static const titles2 = Color(0xFFCDCBCB);
   static const success = Color(0xFF1DD973);
   static const orange = Color(0xFFFF7F00);
+
   static const botonIcons = Color(0xff969696);
   static const titleDrawer = Color(0xff969696);
   static const lineDrawer = Color(0xffCDCBCB);
@@ -32,6 +33,7 @@ class ColorsApp {
   static const backsnack = Color(0xff231F1F);
   static const speelchildColor = Color(0xffcdcbcb);
   static const secundareElizer = Color(0xff263340);
+
 }
 
 // final gradiantColors = [ColorsApp.green, ColorsApp.yellow];

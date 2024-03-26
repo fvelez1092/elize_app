@@ -252,7 +252,7 @@ void showSelectDateTime({
               )
             ],
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -260,11 +260,24 @@ void showSelectDateTime({
                 onPressed: () {
                   Get.back();
                 },
-                child: const Text("Canelar"),
+                child: const Text(
+                  "Cancelar",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xff494949),
+                  ),
+                ),
                 // color: ColorsApp.red,
               ),
               const SizedBox(width: 10),
               ElevatedButton(
+                style: TextButton.styleFrom(
+                  backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
+                  // shape: RoundedRectangleBorder(
+                  //   borderRadius: BorderRadius.circular(5),
+                  // ),
+                ),
                 onPressed: () {
                   // if (dateTime["date"] != null && dateTime["time"] != null) {
                   callback(dateTime["date"] as DateTime?, dateTime["time"] as TimeOfDay?);
@@ -274,7 +287,7 @@ void showSelectDateTime({
                   Get.back();
                   // }
                 },
-                child: const Text("Aceptar"),
+                child: Text("Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
                 // color: ColorsApp.green,
               ),
             ],
@@ -288,7 +301,7 @@ void showSelectDateTime({
   );
 }
 
-Future<bool?> confirmAlert({required String text}) {
+Future<bool?> confirmAlert({required String text, String? subText, Color? colorBtnConfirm, String? textBtnConfirm}) {
   return Get.dialog<bool?>(
     AlertDialog(
       shape: RoundedRectangleBorder(
@@ -297,7 +310,9 @@ Future<bool?> confirmAlert({required String text}) {
       elevation: 0,
       // contentPadding: const EdgeInsets.all(30),
       // titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
-      title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+      title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+      content:
+          subText != null ? Text(subText, style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 14)) : null,
       actions: [
         TextButton(
           onPressed: () {
@@ -314,12 +329,12 @@ Future<bool?> confirmAlert({required String text}) {
             Get.back(result: true);
           },
           style: TextButton.styleFrom(
-            backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
+            backgroundColor: colorBtnConfirm ?? Get.theme.colorScheme.onPrimaryContainer,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),
           ),
-          child: Text("Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
+          child: Text(textBtnConfirm ?? "Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
           // color: ColorsApp.green,
         ),
       ],

@@ -17,7 +17,7 @@ class CreateActivityProvider extends GetConnect {
 
     //   // return User.fromJson(map);
     // };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + actividyPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + activityPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

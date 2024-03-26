@@ -105,7 +105,7 @@ class Estudiante {
   });
 
   factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
-        idmatricula: jsonn["idmatricula"],
+        idmatricula: jsonn["idMatricula"],
         estudiante: jsonn["estudiante"],
         image: jsonn["foto"] == null ? null : MyFiles.fromJson(jsonn["foto"]),
         comentarioIcono: jsonn["comentarioIcono"],
@@ -124,7 +124,7 @@ class Estudiante {
       );
 
   Map<String, dynamic> toNotas() => {
-        "idmatricula": idmatricula,
+        "idMatricula": idmatricula,
         "nota": calificacion,
         "observacion": observacion,
         "habilitarDeber": habilitarDeber,

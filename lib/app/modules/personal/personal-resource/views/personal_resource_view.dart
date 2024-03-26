@@ -1,6 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
+import 'package:elize/app/modules/personal/personal-resource/resource_card_widget.dart';
+import 'package:elize/app/modules/personal/personal-subject-dashboard/controllers/personal_subject_dashboard_controller.dart';
+import 'package:elize/app/modules/personal/widgets/info_subject_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -37,14 +41,14 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                       showChangeRepresentative: false,
                       withPadding: false,
                     ),
-                    // InfoSubjectWidget(
-                    //   // title: "Asignatura",
-                    //   subject: controller.subject.asignatura,
-                    //   teacher: controller.subject.docente,
-                    //   cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
-                    //   partial: controller.partialSelected,
-                    // ),
-                    // SizedBox(height: GlobalMemory.to.padding.right),
+                    InfoSubjectWidget(
+                      // title: "Asignatura",
+                      subject: controller.subject.asignatura,
+                      teacher: controller.subject.docente,
+                      cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
+                      partial: controller.partialSelected,
+                    ),
+                    SizedBox(height: GlobalMemory.to.padding.right),
                     SearchWidget(
                       controller: controller.searchController,
                       onSearchChanged: controller.onSearchChanged,
@@ -60,8 +64,8 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 child: DontDataWidget(
                                   svgDir: 'assets/svgs/ballot-paper 1.svg',
-                                  textTitle: "Sin actividades pendientes",
-                                  textSubtitle: "¡Genial!, no tienes actividades por hacer",
+                                  textTitle: "Sin recursos creados",
+                                  textSubtitle: "No tienes recursos creados para esta asignatura.",
                                   height: Get.height < 750 ? 70 : 80,
                                   width: Get.height < 750 ? 70 : 80,
                                 ),
@@ -81,7 +85,7 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                                         splashColor: Colors.transparent,
                                         onTap: () {
                                           if (controller.isLoading.value) return;
-                                          // modalBottomActions(context, controller.listResourcesView[index]);
+                                          modalBottomActionsResource(context, controller.listResourcesView[index]);
                                           // controller.activitySelected.value = controller.listResourcesView[index].id!;
                                         },
                                         child:
@@ -96,27 +100,11 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                                             //           : controller.activitySelected.value ==
                                             //               controller.listActivitiesView[index].id),
                                             // ),
-                                            Container(
-                                          padding: const EdgeInsets.all(10),
-                                          decoration: BoxDecoration(
-                                            color: Get.theme.colorScheme.surface,
-                                            borderRadius: BorderRadius.circular(10),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                controller.listResourcesView[index].nombre,
-                                                style: Get.theme.textTheme.titleLarge,
-                                              ),
-                                              const SizedBox(height: 5),
-                                              Text(
-                                                controller.listResourcesView[index].creado,
-                                                style: Get.theme.textTheme.bodyMedium,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                            ResourceCardWidget(
+                                                resoure: controller.isLoading.value
+                                                    ? null
+                                                    : controller.listResourcesView[index],
+                                                isLoading: controller.isLoading),
                                       ),
                                     ),
                                   ),
@@ -132,7 +120,7 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
           floatingActionButton: GestureDetector(
             onTap: () {
               if (controller.isLoading.value) return;
-              Get.toNamed(Routes.personalCreateActivitie);
+              Get.toNamed(Routes.personalCreateResource);
             },
             child: Container(
               height: 51,

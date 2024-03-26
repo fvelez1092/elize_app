@@ -3,40 +3,62 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 
-class ResourcePersonalProvider extends GetConnect {
+class PersonalResourceProvider extends GetConnect {
   @override
   void onInit() {
-    // httpClient.defaultDecoder = (map) {
-    //   // if (map['ok'] == true) {
-    //   // return HomePersonalResponseModel.fromJson(map);
-    //   // }
+    httpClient.defaultDecoder = (map) {
+      return PersonalResourceResponseModel.fromJson(map);
+    };
 
-    //   // return User.fromJson(map);
-    // };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + resourcePersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future createResource(
-      {required int idParcial,
+  Future<PersonalResourceResponseModel> getData({
+    required String token,
+    required int idclase,
+    required int idparcial,
+    required int idcursoparalelo,
+  }) async {
+    ////print(body);
+    final response = await get(
+      '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&search=edit 2',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<PersonalResourceResponseModel> createResource(
+      {int? id,
+      required int idParcial,
       required int idClase,
       required String nombre,
       required String detalles,
       required List<File> archivos,
+      required List<MyFiles> filesOld,
       required int idPeriodo,
       required int idInstitucion,
       required String token}) async {
     ////print(body);
     final data = jsonEncode({
+      "id": id,
       "idParcial": idParcial,
       "idClase": idClase,
       "nombre": nombre,
       "detalles": detalles,
       "idPeriodo": idPeriodo,
       "idInstitucion": idInstitucion,
+      "archivos_anteriores": filesOld.isNotEmpty ? filesOld[0] : null,
     });
 
     FormData form = FormData({});
@@ -60,24 +82,41 @@ class ResourcePersonalProvider extends GetConnect {
       form.files.add(MapEntry("files", element));
     }
 
-    final response = await post(
-      resourcePersonalUrl,
-      form,
-      headers: {
-        "x-access-token": token,
-      },
-    );
-    // //print(response.body);
+    if (id != null) {
+      var response = await put(
+        "",
+        form,
+        headers: {
+          "x-access-token": token,
+        },
+      );
+      return response.body;
+    } else {
+      var response = await post(
+        "",
+        form,
+        headers: {
+          "x-access-token": token,
+        },
+      );
+      return response.body;
+    }
 
-    return response.body;
+    // //print(response.body);
+    // return response.body;
   }
 
-  Future<Map<String, dynamic>> getActualPartial({required String token}) async {
-    final response = await get(
-      activePartialPersonalUrl,
+  Future<PersonalResourceResponseModel> deleteData({
+    required String token,
+    required int idResource,
+  }) async {
+    ////print(body);
+    final response = await delete(
+      '?id=$idResource',
       headers: {
         "x-access-token": token,
       },
+      // query: body
     );
     // //print(response.body);
 

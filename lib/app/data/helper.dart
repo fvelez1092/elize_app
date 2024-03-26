@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.35:3100';
+// const String apiUrlTest = 'http://192.168.1.61:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
@@ -33,17 +33,22 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 
+
+
 // personal
 const String homePersonalUrl = '/personal/principal';
-const String actividyPersonalUrl = '/personal/actualizar-actividad';
-const String studentPickPersonalUrl = '/personal/cargar-estudiantes';
-const String resourcePersonalUrl = '/personal/actualizar-recursos';
 const String partialCursePersonalUrl = '/personal/varios';
-const String subjectPersonalUrl = '/personal/cargar-clase';
-const String activePartialPersonalUrl = '/personal/parcial-activo';
-const String qualificationsPersonalUrl = '/personal/calificaciones';
+// const String activePartialPersonalUrl = '/personal/parcial-activo';
 
-const int timeout = 10;
+const String subjectPersonalUrl = '/personal/aula/resumen';
+const String activityPersonalUrl = '/personal/aula/actividades';
+const String studentPickPersonalUrl = '/personal/aula/actividades/estudiantes';
+
+const String qualificationsPersonalUrl = '/personal/aula/calificaciones';
+
+const String resourcePersonalUrl = '/personal/aula/recursos';
+
+const int timeout = 60;
 
 int maxWeight = 10 * 1024 * 1024;
 

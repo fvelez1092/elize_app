@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
@@ -14,7 +16,11 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class CreateResourceController extends GetxController {
-  ResourcePersonalProvider rpp;
+  PersonalResourceProvider rpp;
+  PersonalResourceController? personalResourceController;
+  bool inSubject = false;
+
+  PersonalResource? edit;
 
   CreateResourceController({required this.rpp});
   final isLoading = false.obs;
@@ -45,6 +51,7 @@ class CreateResourceController extends GetxController {
   @override
   void onInit() {
     controller = Get.find<HomePersonalController>();
+    edit = Get.arguments;
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
@@ -56,11 +63,24 @@ class CreateResourceController extends GetxController {
         modalityPartialSelected.value = count.toString();
       }
     }
+    if (Get.isRegistered<PersonalResourceController>()) {
+      personalResourceController = Get.find<PersonalResourceController>();
+      inSubject = true;
+      // modeCalificationSelected.value =
+      //     // al indice donde el id es igual a 1
+      //     modeCalification.indexWhere((element) => element["id"] == 1).toString();
+    }
+    if (edit != null) {
+      nameResource.text = edit!.nombre!;
+      descripcionResource.text = edit!.detalles ?? "";
+      filesOld = edit!.archivos ?? [];
+      filesOldView.value = edit!.archivos ?? [];
+      totalWeightOld = edit!.archivos!.fold(0, (previousValue, element) => previousValue + element.size);
+    }
     super.onInit();
   }
 
   Future<void> createResource() async {
-    if (!formKey.currentState!.validate()) return;
     try {
       Get.focusScope!.unfocus();
       await EasyLoading.show(
@@ -69,8 +89,12 @@ class CreateResourceController extends GetxController {
         maskType: EasyLoadingMaskType.black,
       );
       isLoading.value = true;
-      var idClase = subjects[int.parse(subjectSelected.value)]["id"];
-      var idParcial = modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
+      // var s: curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
+      var idClase =
+          inSubject ? personalResourceController!.subject.idClase : subjects[int.parse(subjectSelected.value)]["id"];
+      var idParcial = inSubject
+          ? personalResourceController!.partialSelected.idParcial
+          : modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
 
       var response = await rpp.createResource(
         idParcial: idParcial,
@@ -78,15 +102,19 @@ class CreateResourceController extends GetxController {
         nombre: nameResource.text.trim(),
         detalles: descripcionResource.text.trim(),
         archivos: files,
+        filesOld: filesOld,
         idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
         idInstitucion: GlobalMemory.to.institution.idinstitucion,
         token: dashboardController.modules.token,
       );
-      if (response["ok"]) {
+      if (response.ok!) {
         Get.back();
-        showSnackBar(response["observacion"], type: TypeSnackBar.success);
+        if (Get.isRegistered<PersonalResourceController>()) {
+          Get.find<PersonalResourceController>().getData();
+        }
+        showSnackBar(response.observacion, type: TypeSnackBar.success);
       } else {
-        showSnackBar(response["observacion"], type: TypeSnackBar.error);
+        showSnackBar(response.observacion, type: TypeSnackBar.error);
       }
       // }
     } catch (e) {
@@ -126,8 +154,10 @@ class CreateResourceController extends GetxController {
   }
 
   int totalWeight = 0;
+  int totalWeightOld = 0;
   RxList<File> files = <File>[].obs;
-  RxList<MyFiles> filesOld = <MyFiles>[].obs;
+  RxList<MyFiles> filesOldView = <MyFiles>[].obs;
+  List<MyFiles> filesOld = <MyFiles>[];
 
   void pickFiles() async {
     FilePickerResult? result;
@@ -146,7 +176,7 @@ class CreateResourceController extends GetxController {
         totalWeight += file.lengthSync();
       }
 
-      if (totalWeight > maxWeight) {
+      if ((totalWeight +totalWeightOld) > maxWeight) {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
@@ -158,6 +188,13 @@ class CreateResourceController extends GetxController {
   void removeFile(int index) {
     totalWeight -= files[index].lengthSync();
     files.removeAt(index);
+  }
+
+  void removeFilesOld(int index) {
+    totalWeightOld -= filesOld[index].size;
+    filesOldView.removeAt(index);
+    filesOld[index].eliminado = true;
+    // totalWeight -= filesOld[index].size;
   }
 
   TextEditingController nameResource = TextEditingController();

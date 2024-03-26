@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
+import 'package:elize/app/data/providers/personal/home_personal_provider.dart';
+import 'package:elize/app/data/providers/personal/partiales_curse_provider.dart';
 import 'package:elize/app/data/providers/representative/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/representative/activitie_provider.dart';
 import 'package:elize/app/data/providers/representative/calendar_provider.dart';
@@ -7,16 +8,14 @@ import 'package:elize/app/data/providers/representative/class_room_provider.dart
 import 'package:elize/app/data/providers/representative/comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/note_provider.dart';
 import 'package:elize/app/data/providers/representative/partial_provider.dart';
-import 'package:elize/app/data/providers/personal/home_personal_provider.dart';
-import 'package:elize/app/data/providers/personal/partiales_curse_provider.dart';
 import 'package:elize/app/data/providers/representative/task_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
-import 'package:elize/app/modules/representative/calendar/controllers/calendar_controller.dart';
-import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
-import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
+import 'package:elize/app/modules/representative/calendar/controllers/calendar_controller.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/representative/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/representative/task/controllers/task_controller.dart';
@@ -35,7 +34,6 @@ class DashboardBinding extends Bindings {
         HomePersonalController(
           hpp: Get.put(HomePersonalProvider()),
           pcp: Get.put(PartialCurseProvider()),
-          rpp: Get.put(ResourcePersonalProvider())
         ),
       );
       Get.put<PersonalComunicationController>(

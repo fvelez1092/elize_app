@@ -50,7 +50,7 @@ abstract class Routes {
   static const personalActivity = _Paths.personalActivity;
   static const personalQualification = _Paths.personalQualification;
   static const htmlEditor = _Paths.htmlEditor;
-  static const PERSONAL_RESOURCE = _Paths.PERSONAL_RESOURCE;
+  static const personalResource = _Paths.personalResource;
 }
 
 abstract class _Paths {
@@ -100,5 +100,5 @@ abstract class _Paths {
   static const personalActivity = '/personal-activity';
   static const personalQualification = '/personal-qualification';
   static const htmlEditor = '/html-editor';
-  static const PERSONAL_RESOURCE = '/personal-resource';
+  static const personalResource = '/personal-resource';
 }
