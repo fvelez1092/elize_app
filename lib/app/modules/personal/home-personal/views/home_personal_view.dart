@@ -88,6 +88,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
                               modalBottomActions(context, controller.data!.aula.actividades[index]);
                             },
                             child: CardGenericWidget(
+                              padding: const EdgeInsets.all(12),
                               child: ActivityPendingWidget(
                                 activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
                                 loading: controller.isLoading.value,

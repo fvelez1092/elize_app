@@ -83,9 +83,8 @@ class PersonalResource {
         parcial: json["parcial"],
         nombre: json["nombre"],
         detalles: json["detalles"],
-        archivos: json["archivos"] == null
-            ? null
-            : List<MyFiles>.from(jsonDecode(json["archivos"]).map((x) => MyFiles.fromJson(x))),
+        archivos:
+            json["archivos"] == null ? null : List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x))),
         fechaCreacion: json["fecha_creacion"] == null ? null : DateTime.parse(json["fecha_creacion"]),
         fechaActualizacion: json["fecha_actualizacion"],
         creado: json["creado"],
@@ -93,20 +92,20 @@ class PersonalResource {
         estado: json["estado"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //       "id": id,
-  //       "periodo": periodo,
-  //       "idclase": idclase,
-  //       "clase": clase,
-  //       "idparcial": idparcial,
-  //       "parcial": parcial,
-  //       "nombre": nombre,
-  //       "detalles": detalles,
-  //       "archivos": archivos,
-  //       "fecha_creacion": fechaCreacion?.toIso8601String(),
-  //       "fecha_actualizacion": fechaActualizacion,
-  //       "creado": creado,
-  //       "modificado": modificado,
-  //       "estado": estado,
-  //     };
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "periodo": periodo,
+        "idclase": idclase,
+        "clase": clase,
+        "idparcial": idparcial,
+        "parcial": parcial,
+        "nombre": nombre,
+        "detalles": detalles,
+        "archivos": archivos == null ? null : List<dynamic>.from(archivos!.map((x) => x.toJson())),
+        "fecha_creacion": fechaCreacion?.toIso8601String(),
+        "fecha_actualizacion": fechaActualizacion,
+        "creado": creado,
+        "modificado": modificado,
+        "estado": estado,
+      };
 }

@@ -9,8 +9,8 @@ import 'package:elize/app/data/models/representative/made_payments_response_mode
 import 'package:elize/app/data/models/representative/resource_response_model.dart';
 import 'package:elize/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:elize/app/modules/dashboard/views/dashboard_view.dart';
-import 'package:elize/app/modules/personal/create-activitie/bindings/create_activitie_binding.dart';
-import 'package:elize/app/modules/personal/create-activitie/views/create_activitie_view.dart';
+import 'package:elize/app/modules/personal/create-activitie/bindings/create_activity_binding.dart';
+import 'package:elize/app/modules/personal/create-activitie/views/create_activity_view.dart';
 import 'package:elize/app/modules/personal/create-resource/bindings/create_resorce_binding.dart';
 import 'package:elize/app/modules/personal/create-resource/views/create_resource_view.dart';
 import 'package:elize/app/modules/personal/home-personal/bindings/home_personal_binding.dart';
@@ -303,9 +303,9 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.personalCreateActivitie,
-      page: () => const CreateActivitieView(),
+      page: () => const CreateActivityView(),
       arguments: Activity,
-      binding: CreateActivitieBinding(),
+      binding: CreateActivityBinding(),
     ),
     GetPage(
       name: _Paths.personalCreateResource,

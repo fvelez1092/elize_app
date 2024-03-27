@@ -357,7 +357,8 @@ modalBottomActionsResource(
                           icon: Icons.remove_red_eye_outlined,
                           onTap: () => modalShowResource(context, resource)),
                       itemTap(context, text: "Editar recurso", icon: Icons.edit_outlined, onTap: () {
-                        Get.toNamed(Routes.personalCreateResource, arguments: resource);
+                        Get.toNamed(Routes.personalCreateResource,
+                            arguments: PersonalResource.fromJson(resource.toJson()));
                       }),
                       if (Get.isRegistered<PersonalResourceController>())
                         itemTap(context, text: "Eliminar recurso", icon: Icons.delete_outline, onTap: () async {
@@ -646,7 +647,7 @@ List<Widget> topModal(
       // color: ColorsApp.green,
       padding: paddingZero
           ? const EdgeInsets.symmetric(vertical: 0, horizontal: 0)
-          : EdgeInsets.symmetric(vertical:  15, horizontal: 25),
+          : const EdgeInsets.symmetric(vertical: 15, horizontal: 25),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,

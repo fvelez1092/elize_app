@@ -75,7 +75,7 @@ class CreateResourceController extends GetxController {
       descripcionResource.text = edit!.detalles ?? "";
       filesOld = edit!.archivos ?? [];
       filesOldView.value = edit!.archivos ?? [];
-      totalWeightOld = edit!.archivos!.fold(0, (previousValue, element) => previousValue + element.size);
+      totalWeightOld = edit!.archivos?.fold(0, (previousValue, element) => previousValue! + element.size) ?? 0;
     }
     super.onInit();
   }
@@ -97,6 +97,7 @@ class CreateResourceController extends GetxController {
           : modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
 
       var response = await rpp.createResource(
+        id: edit?.id,
         idParcial: idParcial,
         idClase: idClase,
         nombre: nameResource.text.trim(),
@@ -176,7 +177,7 @@ class CreateResourceController extends GetxController {
         totalWeight += file.lengthSync();
       }
 
-      if ((totalWeight +totalWeightOld) > maxWeight) {
+      if ((totalWeight + totalWeightOld) > maxWeight) {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
@@ -193,7 +194,7 @@ class CreateResourceController extends GetxController {
   void removeFilesOld(int index) {
     totalWeightOld -= filesOld[index].size;
     filesOldView.removeAt(index);
-    filesOld[index].eliminado = true;
+    // filesOld[index].eliminado = true;
     // totalWeight -= filesOld[index].size;
   }
 

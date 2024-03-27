@@ -137,8 +137,13 @@ class DashboardController extends GetxController {
       // primero tengo que validar si estoy en este mismo tipo de acceso
       if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
         try {
-          var representative =
-              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+          // no tengo que setearlo solo obtenerlo y hacer la peticion, el tipo de acceso
+          var indexTipoAcceso =
+              GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+          // GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives ;
+
+          var representative = GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives!
+              .firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
           var response = await fetchInitialData(
             idinstitucion: GlobalMemory.to.institution.idinstitucion,
             idperiodo: representative.idperiodo,

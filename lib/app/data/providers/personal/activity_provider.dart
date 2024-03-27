@@ -40,7 +40,8 @@ class ActivityProvider extends GetConnect {
 
     return response.body;
   }
-   Future createActivitie(
+
+  Future<ActivityResponseModel> createActivitie(
       {int? id,
       required List<MyFiles> filesOld,
       required int idParcial,
@@ -101,7 +102,7 @@ class ActivityProvider extends GetConnect {
       "idEstudiantes": idEstudiantes,
       "idPeriodo": idPeriodo,
       "idInstitucion": idInstitucion,
-      "archivos_anteriores": filesOld.isNotEmpty ? filesOld[0] : null,
+      "archivosAnteriores": filesOld.isNotEmpty ? filesOld[0] : null,
     });
 
     FormData form = FormData({});

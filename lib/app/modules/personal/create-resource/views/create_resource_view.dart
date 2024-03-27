@@ -122,7 +122,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
         maxLines: 2,
         next: false,
       ),
-      SizedBox(height: Get.height < 750 ? 12 : 14),
+      SizedBox(height: Get.height < 750 ? 6 : 8),
       AddFilesWidget(
         pickFiles: controller.pickFiles,
         files: controller.files,

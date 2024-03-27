@@ -19,14 +19,14 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class CreateActivitieController extends GetxController {
+class CreateActivityController extends GetxController {
   ActivityProvider ap;
   StudentPickPersonalProvider sppp;
   Activity? edit;
   // form key
   final formKey = GlobalKey<FormState>();
 
-  CreateActivitieController({required this.ap, required this.sppp});
+  CreateActivityController({required this.ap, required this.sppp});
   final isLoading = false.obs;
 
   final subjectSelected = "0".obs;
@@ -126,7 +126,7 @@ class CreateActivitieController extends GetxController {
             "${mapDays[edit!.fechaEntrega!.weekday]!.toLowerCase()} ${edit!.fechaEntrega!.day} de ${mapMonths[edit!.fechaEntrega!.month]} del ${edit!.fechaEntrega!.year}, ${DateFormat("HH:mm ").format(edit!.fechaEntrega!)}";
       }
 
-      dateProgramatedSelected = edit!.fechaProgramacion != null ? DateTime.parse(edit!.fechaProgramacion!) : null;
+      dateProgramatedSelected = edit!.fechaProgramacion;
       timeProgramatedSelected = dateActivitieSelected == null || edit!.fechaProgramacion == null
           ? null
           : TimeOfDay.fromDateTime(dateProgramatedSelected!);
@@ -150,7 +150,7 @@ class CreateActivitieController extends GetxController {
       filesOldView.value = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
       filesOld = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
       totalWeightOld = edit!.instruccionesArchivo != null ? edit!.instruccionesArchivo!.size : 0;
-      isProgramated.value = edit!.programado ?? false;
+      isProgramated.value = edit!.programar ?? false;
     }
     ap.onInit();
     sppp.onInit();
@@ -291,14 +291,15 @@ class CreateActivitieController extends GetxController {
         idInstitucion: GlobalMemory.to.institution.idinstitucion,
         token: dashboardController.modules.token,
       );
-      if (response["ok"]) {
+      if (response.ok ?? false) {
         Get.back();
         if (Get.isRegistered<PersonalActivityController>()) {
           Get.find<PersonalActivityController>().getData();
         }
-        showSnackBar(response["observacion"], type: TypeSnackBar.success);
+        showSnackBar(response.observacion ?? "Actividad ${edit != null ? "modificada" : "creada"} correctamente",
+            type: TypeSnackBar.success);
       } else {
-        showSnackBar(response["observacion"], type: TypeSnackBar.error);
+        showSnackBar(response.observacion ?? "Error", type: TypeSnackBar.error);
       }
       // }
     } catch (e) {

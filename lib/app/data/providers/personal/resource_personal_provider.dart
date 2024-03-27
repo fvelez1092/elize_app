@@ -58,7 +58,7 @@ class PersonalResourceProvider extends GetConnect {
       "detalles": detalles,
       "idPeriodo": idPeriodo,
       "idInstitucion": idInstitucion,
-      "archivos_anteriores": filesOld.isNotEmpty ? filesOld[0] : null,
+      "archivosAnteriores": filesOld.isNotEmpty ? filesOld : null,
     });
 
     FormData form = FormData({});

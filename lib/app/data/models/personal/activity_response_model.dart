@@ -77,7 +77,7 @@ class Activity {
   bool? archivos;
   bool? comentarios;
   bool? programar;
-  dynamic fechaProgramacion;
+  DateTime? fechaProgramacion;
   bool? programado;
   DateTime? fechaCreacion;
   dynamic fechaActualizacion;
@@ -191,7 +191,7 @@ class Activity {
       archivos: json["archivos"],
       comentarios: json["comentarios"],
       programar: json["programar"],
-      fechaProgramacion: json["fecha_programacion"],
+      fechaProgramacion: json["fecha_programacion"] == null ? null : DateTime.parse(json["fecha_programacion"]),
       programado: json["programado"],
       fechaCreacion: json["fecha_creacion"] == null ? null : DateTime.parse(json["fecha_creacion"]),
       fechaActualizacion: json["fecha_actualizacion"],

@@ -216,6 +216,29 @@ class ActivityCardWidget extends StatelessWidget {
                       ),
                   ],
                 ),
+              if (activity != null && activity!.programar != null && activity!.programar!)
+                Padding(
+                  padding: EdgeInsets.only(top: Get.height < 750 ? 5 : 7),
+                  child: Row(
+                    children: [
+                      Icon(Icons.timer_outlined, color: ColorsApp.success, size: Get.height < 750 ? 12 : 14),
+                      SizedBox(
+                        width: Get.height < 750 ? 3 : 5,
+                      ),
+                      Expanded(
+                        child: Text(
+                          "${activity!.programado ?? false ? "Se mostró el " : "Programado para el"} ${mapDays[activity!.fechaProgramacion!.weekday]!.toLowerCase()} ${activity!.fechaProgramacion!.day} de ${mapMonths[activity!.fechaProgramacion!.month]} del ${activity!.fechaProgramacion!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaProgramacion!) : ""}",
+                          style: TextStyle(
+                              fontSize: Get.height < 750 ? 10 : 12,
+                              fontWeight: FontWeight.w500,
+                              // italics
+                              fontStyle: FontStyle.normal,
+                              color: ColorsApp.success),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               if (activity?.estudiantes != null)
                 if ((activity!.totalArchivos != null && int.parse(activity!.totalArchivos!) > 0) ||
                     (activity!.totalEntregas != null && int.parse(activity!.totalEntregas!) > 0) ||

@@ -14,10 +14,10 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../controllers/create_activitie_controller.dart';
+import '../controllers/create_activity_controller.dart';
 
-class CreateActivitieView extends GetView<CreateActivitieController> {
-  const CreateActivitieView({super.key});
+class CreateActivityView extends GetView<CreateActivityController> {
+  const CreateActivityView({super.key});
 
   @override
   Widget build(BuildContext context) {

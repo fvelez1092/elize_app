@@ -26,7 +26,7 @@ class ActivityPendingWidget extends StatelessWidget {
               children: [
                 titleactivity(),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 4 : 6,
                 ),
                 Text(
                   activity!.clase ?? '',
@@ -36,21 +36,22 @@ class ActivityPendingWidget extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
-                // SizedBox(
-                //   height: Get.height < 750 ? 7 : 10,
-                // ),
+                SizedBox(
+                  height: Get.height < 750 ? 4 : 6,
+                ),
                 Text(
                   activity!.nombre ?? '',
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
+                      overflow: TextOverflow.ellipsis,
                       fontSize: Get.height < 750 ? 12 : 14,
                       fontWeight: FontWeight.normal,
                       color: Get.theme.colorScheme.onSecondary),
                 ),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
+                  height: Get.height < 750 ? 2 : 4,
                 ),
-                if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0)
+                if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0) ...[
                   ContainerTag(
                     color: Get.theme.colorScheme.background,
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
@@ -59,9 +60,10 @@ class ActivityPendingWidget extends StatelessWidget {
                       style: TextStyle(color: ColorsApp.warning, fontSize: Get.height < 750 ? 10 : 12),
                     ),
                   ),
-                SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
-                ),
+                  SizedBox(
+                    height: Get.height < 750 ? 2 : 4,
+                  ),
+                ],
                 if (activity?.fechaEntrega != null)
                   Text(
                     activity!.entregar

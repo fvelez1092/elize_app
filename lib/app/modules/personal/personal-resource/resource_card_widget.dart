@@ -18,7 +18,7 @@ class ResourceCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(
           color: selected ? Get.theme.colorScheme.primary : Colors.transparent,
-          width: 2,
+          width: selected ? 2 : 0,
         ),
         borderRadius: BorderRadius.circular(15),
 
