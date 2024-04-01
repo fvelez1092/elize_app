@@ -43,6 +43,7 @@ class ActivityProvider extends GetConnect {
 
   Future<ActivityResponseModel> createActivitie(
       {int? id,
+      required bool estado,
       required List<MyFiles> filesOld,
       required int idParcial,
       required String modalidad,
@@ -75,6 +76,7 @@ class ActivityProvider extends GetConnect {
     ////print(body);
     final data = jsonEncode({
       "id": id,
+      "estado": estado,
       "idParcial": idParcial,
       "modalidad": modalidad,
       "idClase": idClase,

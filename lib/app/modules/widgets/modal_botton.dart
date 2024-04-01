@@ -34,7 +34,9 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ...topModal(title: "Periodos y roles", subtitle: "Selecciona un periodo"),
+              ...topModal(
+                  title: periodos != null ? "Periodos y roles" : "Mis representados",
+                  subtitle: "Selecciona un ${periodos != null ? "periodo" : "representado"}"),
               const SizedBox(
                 height: 15,
               ),

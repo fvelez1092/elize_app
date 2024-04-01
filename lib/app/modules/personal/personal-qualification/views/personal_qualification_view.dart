@@ -19,7 +19,15 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
   Widget build(BuildContext context) {
     return SafeArea(
       child: WillPopScope(
-        onWillPop: () async => !controller.isLoading.value,
+        onWillPop: () async {
+          if (controller.isLoading.value) return true;
+          var studentsChangedNote = controller.studentsChangedNote();
+          if (!studentsChangedNote.isNotEmpty) return true;
+          var response = await confirmAlert(
+              text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
+              colorBtnConfirm: Get.theme.colorScheme.primary);
+          return response ?? false;
+        },
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: RefreshIndicator(

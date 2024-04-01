@@ -66,7 +66,7 @@ class CollectingController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // showSnackBar("", type: TypeSnackBar.warning);
+      showSnackBar(unexpectedError, type: TypeSnackBar.warning);
     }
     isLoading2.value = false;
   }
@@ -86,7 +86,7 @@ class CollectingController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // showSnackBar("", type: TypeSnackBar.warning);
+      showSnackBar(unexpectedError, type: TypeSnackBar.warning);
     }
   }
 

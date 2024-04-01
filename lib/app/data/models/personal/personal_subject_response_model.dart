@@ -14,12 +14,14 @@ class PersonalSubjectResponseModel {
   dynamic observacion;
   ResumenMateria? datos;
   bool? verNotas;
+  bool?exit;
 
   PersonalSubjectResponseModel({
     this.ok,
     this.observacion,
     this.datos,
     this.verNotas,
+    this.exit,
   });
 
   factory PersonalSubjectResponseModel.fromJson(Map<String, dynamic> json) => PersonalSubjectResponseModel(
@@ -27,6 +29,7 @@ class PersonalSubjectResponseModel {
         observacion: json["observacion"],
         datos: json["datos"] == null ? null : ResumenMateria.fromJson(json["datos"]),
         verNotas: json["ver_notas"],
+        exit: json["exit"],
       );
 
   // Map<String, dynamic> toJson() => {

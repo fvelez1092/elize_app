@@ -22,6 +22,7 @@ class CardPayWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       // padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+
       child: Column(
         children: [
           Padding(
@@ -203,7 +204,7 @@ class CardPayWidget extends StatelessWidget {
                           totalPay.remove(producto.idproducto);
                           return;
                         }
-                        if (double.parse(value) > producto.deudaReal!) {
+                        if (double.parse(value) > (producto.deudaReal ?? 0)) {
                           controller.text = producto.estado == "PENDIENTE"
                               ? producto.deudaReal.toString()
                               : producto.deudaRestante.toString();

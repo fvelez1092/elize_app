@@ -1,3 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/models/personal/personal_subject_response_model.dart';
 import 'package:elize/app/data/providers/personal/subject_provider.dart';
@@ -39,7 +41,11 @@ class PersonalSubjectDashboardController extends GetxController {
       if (response.ok ?? false) {
         resume = response.datos;
       } else {
-        showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       // //print(e);

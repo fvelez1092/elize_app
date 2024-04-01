@@ -1,3 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
@@ -78,7 +80,11 @@ class PersonalResourceController extends GetxController {
         listResourcesView.value = response.datos ?? [];
         listResources = response.datos ?? [];
       } else {
-        showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al obtener los recursos", type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       // print(e);
@@ -109,8 +115,11 @@ class PersonalResourceController extends GetxController {
         listResourcesView.removeWhere((element) => element.id == idResource);
         listResources.removeWhere((element) => element.id == idResource);
       } else {
-        showSnackBar(response.observacion ?? 'No se pudo eliminar la actividad, intente nuevamente',
-            type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al eliminar el recurso", type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       // print(e);

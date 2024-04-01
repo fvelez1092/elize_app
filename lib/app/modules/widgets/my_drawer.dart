@@ -195,7 +195,7 @@ class MyDrawer extends StatelessWidget {
               ? Colors.transparent
               : null,
           child: Container(
-              margin: const EdgeInsets.only(top: 5, bottom: 5, right: 15),
+              margin: const EdgeInsets.only(top: 5, bottom: 5, right: 15, left: 15),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
                 color: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
@@ -255,7 +255,7 @@ class MyDrawer extends StatelessWidget {
             },
             child: Container(
               // color: Colors.blue,
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
               child: const Row(
                 children: [
                   Icon(Icons.logout, color: ColorsApp.red),

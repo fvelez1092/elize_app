@@ -38,10 +38,10 @@ class ChangeRegistersController extends GetxController {
       versions.value = response.datos!;
     } else {
       if (response.exit == true && GlobalMemory.to.isLogout == false) {
-        logout(text: response.observacion);
-      } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
-      }
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al obtener el registro de cambios", type: TypeSnackBar.warning);
+        }
     }
 
     await EasyLoading.dismiss();

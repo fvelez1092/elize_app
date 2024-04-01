@@ -16,12 +16,14 @@ class ActivityResponseModel {
   dynamic observacion;
   List<Activity>? datos;
   bool? verNotas;
+  bool? exit;
 
   ActivityResponseModel({
     this.ok,
     this.observacion,
     this.datos,
     this.verNotas,
+    this.exit,
   });
 
   factory ActivityResponseModel.fromJson(Map<String, dynamic> json) => ActivityResponseModel(
@@ -29,6 +31,7 @@ class ActivityResponseModel {
         observacion: json["observacion"],
         datos: json["datos"] == null ? [] : List<Activity>.from(json["datos"]!.map((x) => Activity.fromJson(x))),
         verNotas: json["ver_notas"],
+        exit: json["exit"],
       );
 
   // Map<String, dynamic> toJson() => {

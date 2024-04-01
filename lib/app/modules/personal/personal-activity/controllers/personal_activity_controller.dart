@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/providers/personal/activity_provider.dart';
@@ -87,7 +89,11 @@ class PersonalActivityController extends GetxController {
         listActivitiesView.value = response.datos ?? [];
         listActivities = response.datos ?? [];
       } else {
-        showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al obtener las actividades", type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       // print(e);
@@ -119,8 +125,11 @@ class PersonalActivityController extends GetxController {
         listActivities.removeWhere((element) => element.id == idActivity);
         activitySelected.value = 0;
       } else {
-        showSnackBar(response.observacion ?? 'No se pudo eliminar la actividad, intente nuevamente',
-            type: TypeSnackBar.warning);
+         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al eliminar la actividad", type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       // print(e);

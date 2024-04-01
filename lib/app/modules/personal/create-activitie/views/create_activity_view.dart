@@ -273,15 +273,15 @@ class CreateActivityView extends GetView<CreateActivityController> {
         child: textRowCheck("Permite realizar comentarios"),
       ),
       // switch stated activitie
-      // Row(
-      //   children: [
-      //     Obx(
-      //       () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
-      //     ),
-      //     // const SizedBox(width: 10),
-      //     textRowCheck("Estado de la actividad"),
-      //   ],
-      // ),
+      Row(
+        children: [
+          Obx(
+            () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
+          ),
+          // const SizedBox(width: 10),
+          textRowCheck("Estado de la actividad"),
+        ],
+      ),
     ];
   }
 

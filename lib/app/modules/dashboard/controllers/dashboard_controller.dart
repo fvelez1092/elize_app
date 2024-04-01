@@ -138,23 +138,10 @@ class DashboardController extends GetxController {
       if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
         try {
           // no tengo que setearlo solo obtenerlo y hacer la peticion, el tipo de acceso
-          var indexTipoAcceso =
-              GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
-          // GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives ;
+          // var indexTipoAcceso =
+          //     GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+          // // GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives ;
 
-          var representative = GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives!
-              .firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
-          var response = await fetchInitialData(
-            idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: representative.idperiodo,
-            idpersona: GlobalMemory.to.institution.idpersona,
-            idpersonaEstudiante: representative.idpersonaEstudiante,
-            indexRol: null,
-            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-            // plataforma: "MÓVIL",
-            serie: GlobalMemory.to.userIdDevice!,
-          );
           // tengo que setear el tipo de acceso seleccionado
           var index =
               GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
@@ -165,6 +152,20 @@ class DashboardController extends GetxController {
           // setear el representante
 
           GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);
+
+          var representative =
+              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+          var response = await fetchInitialData(
+              idinstitucion: GlobalMemory.to.institution.idinstitucion,
+              idperiodo: representative.idperiodo,
+              idpersona: GlobalMemory.to.institution.idpersona,
+              idpersonaEstudiante: representative.idpersonaEstudiante,
+              indexRol: null,
+              idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+              tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+              // plataforma: "MÓVIL",
+              serie: GlobalMemory.to.userIdDevice!,
+              changeToRepresentative: true);
 
           if (response.ok) {
             // await GlobalMemory.to.saveModulesFromRepresentative(
@@ -220,14 +221,12 @@ class DashboardController extends GetxController {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
-      if (!GlobalMemory.to.isPersonal) {
-        // GlobalMemory.to.representativeSelected = index;
-        return;
+      if (GlobalMemory.to.isPersonal) {
+        if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
+          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+        }
+        GlobalMemory.to.rolSelectedIndex = index;
       }
-      if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
-        return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
-      }
-      GlobalMemory.to.rolSelectedIndex = index;
 
       var response = await fetchInitialData(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,

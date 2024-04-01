@@ -25,7 +25,7 @@ class ResetPasswordController extends GetxController {
         showModal("Recuperar contraseña",
             "Se ha enviado una contraseña temporal al correo registrado. Si no recibió algún mensaje por favor revise su carpeta de spam, o contáctese con su institución para actualizar sus datos.");
       } else {
-        showModal("Recuperar contraseña", loginResponse.observacion);
+        showModal("Recuperar contraseña", loginResponse.observacion ?? 'Error al recuperar contraseña');
       }
     } catch (e) {
       showSnackBar('Error al recuperar contraseña', type: TypeSnackBar.error);

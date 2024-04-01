@@ -9,8 +9,9 @@ const double sizeIcons360w = 23;
 const borderRadius = 10.0;
 
 const dontNetwork = '¡¡No tienes conexión a internet!!';
-const String unexpectedError = 'Ocurrió un error inesperado. Por favor contáctate con el administrador de la aplicación.';
-
+const String unexpectedError =
+    'Ocurrió un error inesperado. Por favor contáctate con el administrador de la aplicación.';
+const String dontCandoIt = 'Accion denegada, no tienes permisos para realizar esta acción.';
 // map dias de la semana
 const Map<int, String> mapDays = {
   1: 'Lunes',
@@ -40,4 +41,3 @@ const Map<int, String> mapMonths = {
 const int justyClase = 2;
 
 DashboardController get dashboardController => Get.find();
-

@@ -2,6 +2,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/card_made_pay_widget.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/card_pay_widget.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/select_tab_widget.dart';
+import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
@@ -190,17 +191,19 @@ class CollectingView extends GetView<CollectingController> {
     return Column(
       children: [
         ...controller.data!.productos
-            .where((element) => element.estado == "PENDIENTE" || element.estado == "ABONADO")
+            // .where((element) => element.estado == "PENDIENTE" || element.estado == "ABONADO")
             .map((e) {
-          return ContainerSectionWidget(
-              margin: const EdgeInsets.symmetric(vertical: 5),
+          return Container(
+            margin: const EdgeInsets.symmetric(vertical: 5),
+            child: CardGenericWidget(
+              isExpanded: true,
               padding: const EdgeInsets.all(0),
-              children: [
-                CardPayWidget(
-                  totalPay: controller.pays,
-                  producto: e,
-                ),
-              ]);
+              child: CardPayWidget(
+                totalPay: controller.pays,
+                producto: e,
+              ),
+            ),
+          );
         }).toList(),
         const SizedBox(height: 55),
       ],

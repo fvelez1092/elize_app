@@ -18,7 +18,7 @@ class LoginResponse {
 
   bool ok;
   bool? exit;
-  String observacion;
+  String? observacion;
   List<Institution>? instituciones;
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(

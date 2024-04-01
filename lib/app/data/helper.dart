@@ -13,9 +13,10 @@ import 'package:get/get.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.70:3100';
+// const String apiUrlTest = 'http://192.168.1.81:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
+// const String apiUrl = 'http://192.168.1.81:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -32,8 +33,6 @@ const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
-
-
 
 // personal
 const String homePersonalUrl = '/personal/principal';
@@ -104,6 +103,7 @@ Future<ModulesResponse> fetchInitialData({
   required String serie,
   bool showLoading = true,
   bool ifFirst = false,
+  bool changeToRepresentative = false,
 }) async {
   // isLoading = true;
 
@@ -133,8 +133,10 @@ Future<ModulesResponse> fetchInitialData({
         List.from(respuesta.representados!.map((e) => Representative.fromJson(e.toJson())));
     GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   } else {
-    GlobalMemory.to.saveRolSelected(index: indexRol!);
-    GlobalMemory.to.savePeriodSelected(indexPeriod!);
+    if (changeToRepresentative) {
+      GlobalMemory.to.saveRolSelected(index: indexRol!);
+      GlobalMemory.to.savePeriodSelected(indexPeriod!);
+    }
   }
   if (showLoading) {
     await EasyLoading.dismiss();

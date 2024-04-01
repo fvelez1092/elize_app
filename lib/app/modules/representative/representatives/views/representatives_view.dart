@@ -25,37 +25,38 @@ class RepresentativesView extends GetView<RepresentativesController> {
               //       // pading de la barra de notificaciones
               //       MediaQuery.of(context).padding.top,
               // ),
-              if (!GlobalMemory.to.isPersonal &&
-                      (GlobalMemory.to.institution.tiposAccesos.length > 1 ||
-                          GlobalMemory.to.institutions!.length > 1) ||
-                  GlobalMemory.to.isPersonal &&
-                      (GlobalMemory.to.accessType.datosPersonal!.length > 1 ||
-                          GlobalMemory.to.institutions!.length > 1))
-                const SizedBox(
-                  height: 10,
-                ),
-              if (!GlobalMemory.to.isPersonal &&
-                      (GlobalMemory.to.institution.tiposAccesos.length > 1 ||
-                          GlobalMemory.to.institutions!.length > 1) ||
-                  GlobalMemory.to.isPersonal &&
-                      (GlobalMemory.to.accessType.datosPersonal!.length > 1 ||
-                          GlobalMemory.to.institutions!.length > 1))
-                GestureDetector(
-                  onTap: () => Get.back(),
-                  child: Container(
-                    // padding: const EdgeInsets.all(7),
-                    width: Get.height < 750 ? 38 : 42,
-                    height: Get.height < 750 ? 38 : 42,
-                    decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.background,
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                    child: const Icon(
-                      Icons.arrow_back,
-                      size: 22,
-                    ),
+
+              const SizedBox(
+                height: 10,
+              ),
+              GestureDetector(
+                onTap: () async {
+                  if (!GlobalMemory.to.isPersonal &&
+                          (GlobalMemory.to.institution.tiposAccesos.length > 1 ||
+                              GlobalMemory.to.institutions!.length > 1) ||
+                      GlobalMemory.to.isPersonal &&
+                          (GlobalMemory.to.periodSelected.roles.length > 1 ||
+                              GlobalMemory.to.accessType.datosPersonal!.length > 1 ||
+                              GlobalMemory.to.institutions!.length > 1)) {
+                    Get.back();
+                  } else {
+                    await GlobalMemory.to.logout();
+                  }
+                },
+                child: Container(
+                  // padding: const EdgeInsets.all(7),
+                  width: Get.height < 750 ? 38 : 42,
+                  height: Get.height < 750 ? 38 : 42,
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.background,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_back,
+                    size: 22,
                   ),
                 ),
+              ),
               Container(
                 // color: Colors.red.shade100,
                 height: height * 0.05,

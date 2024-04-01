@@ -69,7 +69,7 @@ class CreateActivityController extends GetxController {
   final showCalicationCalendar = true.obs;
   final canUploadFiles = true.obs;
   final canUploadComment = true.obs;
-  // final state = true.obs;
+  final state = true.obs;
 
   late HomePersonalController controller;
   bool inSubject = false;
@@ -151,6 +151,7 @@ class CreateActivityController extends GetxController {
       filesOld = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
       totalWeightOld = edit!.instruccionesArchivo != null ? edit!.instruccionesArchivo!.size : 0;
       isProgramated.value = edit!.programar ?? false;
+      state.value = edit!.estado ?? false;
     }
     ap.onInit();
     sppp.onInit();
@@ -185,7 +186,11 @@ class CreateActivityController extends GetxController {
         arguments: studentsPick,
       );
     } else {
-      showSnackBar(response.observacion!, type: TypeSnackBar.error);
+      if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        logout(text: response.observacion);
+      } else {
+        showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+      }
     }
   }
 
@@ -229,6 +234,7 @@ class CreateActivityController extends GetxController {
 
       var response = await ap.createActivitie(
         id: edit?.id,
+        estado: state.value,
         filesOld: filesOld,
         idParcial: idParcial,
         modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]["name"],
@@ -299,7 +305,12 @@ class CreateActivityController extends GetxController {
         showSnackBar(response.observacion ?? "Actividad ${edit != null ? "modificada" : "creada"} correctamente",
             type: TypeSnackBar.success);
       } else {
-        showSnackBar(response.observacion ?? "Error", type: TypeSnackBar.error);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al ${edit != null ? "modificar" : "crear"} la actividad",
+              type: TypeSnackBar.warning);
+        }
       }
       // }
     } catch (e) {

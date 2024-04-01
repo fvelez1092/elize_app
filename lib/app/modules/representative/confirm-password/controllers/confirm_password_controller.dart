@@ -6,8 +6,7 @@ import 'package:get/get.dart';
 
 class ConfirmPasswordController extends GetxController {
   final isLoading = false.obs;
-  Future<void> changePasswodr(
-      String oldPassword, String newPassword, String repitPassword) async {
+  Future<void> changePasswodr(String oldPassword, String newPassword, String repitPassword) async {
     isLoading(true);
     final response = await Get.find<UserProvider>().changePassword(
       idpersona: GlobalMemory.to.institutions![0].idpersona,
@@ -21,8 +20,9 @@ class ConfirmPasswordController extends GetxController {
       GlobalMemory.to.updateRestablecer();
       Get.offAllNamed(Routes.splash);
       showModal("Bien", "Contraseña cambiada con exito");
-    }{
-      showSnackBar(response.observacion, type: TypeSnackBar.error);
+    }
+    {
+      showSnackBar(response.observacion ?? "Error al cambiar la contraseña", type: TypeSnackBar.error);
     }
     isLoading(false);
   }

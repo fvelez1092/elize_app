@@ -16,12 +16,14 @@ class PersonalResourceResponseModel {
   dynamic observacion;
   List<PersonalResource>? datos;
   bool? verNotas;
+  bool? exit;
 
   PersonalResourceResponseModel({
     this.ok,
     this.observacion,
     this.datos,
     this.verNotas,
+    this.exit,
   });
 
   factory PersonalResourceResponseModel.fromJson(Map<String, dynamic> json) => PersonalResourceResponseModel(
@@ -31,6 +33,7 @@ class PersonalResourceResponseModel {
             ? []
             : List<PersonalResource>.from(json["datos"]!.map((x) => PersonalResource.fromJson(x))),
         verNotas: json["ver_notas"],
+        exit: json["exit"],
       );
 
   // Map<String, dynamic> toJson() => {

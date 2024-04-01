@@ -115,7 +115,12 @@ class CreateResourceController extends GetxController {
         }
         showSnackBar(response.observacion, type: TypeSnackBar.success);
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.error);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
+        } else {
+          showSnackBar(response.observacion ?? "Error al ${edit != null ? "modificar" : "crear"} el recurso",
+              type: TypeSnackBar.warning);
+        }
       }
       // }
     } catch (e) {

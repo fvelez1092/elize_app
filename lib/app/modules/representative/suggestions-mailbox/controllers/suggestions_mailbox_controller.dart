@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -31,12 +32,12 @@ class SuggestionsMailboxController extends GetxController {
       if (response.ok) {
         Get.back();
         Get.back();
-        showSnackBar(response.observacion, type: TypeSnackBar.info);
+        showSnackBar(response.observacion??"Sugerencia enviada correctamente", type: TypeSnackBar.info);
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false) {
-          // logout(text: response.observacion);
+         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? "Error al enviar sugerencia", type: TypeSnackBar.warning);
         }
       }
     } catch (e) {

@@ -352,6 +352,20 @@ class ActivityCardWidget extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       color: Get.theme.colorScheme.onSecondary),
                 ),
+              if (!(activity?.estado ?? true)) ...[
+                SizedBox(
+                  height: Get.height < 750 ? 7 : 10,
+                ),
+                ContainerTag(
+                  color: Get.theme.colorScheme.background,
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  child: Text(
+                    "Inactiva",
+                    style:
+                        TextStyle(color: Get.theme.colorScheme.primaryContainer, fontSize: Get.height < 750 ? 10 : 12),
+                  ),
+                ),
+              ]
             ],
           )),
     );

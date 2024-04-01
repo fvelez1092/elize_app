@@ -14,13 +14,15 @@ class StudentPickResponseModel {
   bool ok;
   dynamic observacion;
   List<StudentPick> datos;
-  bool verNotas;
+  bool? verNotas;
+  bool? exit;
 
   StudentPickResponseModel({
     required this.ok,
     required this.observacion,
     required this.datos,
     required this.verNotas,
+    this.exit,
   });
 
   factory StudentPickResponseModel.fromJson(Map<String, dynamic> json) => StudentPickResponseModel(
@@ -28,6 +30,7 @@ class StudentPickResponseModel {
         observacion: json["observacion"],
         datos: List<StudentPick>.from(json["datos"].map((x) => StudentPick.fromJson(x))),
         verNotas: json["ver_notas"],
+        exit: json["exit"],
       );
 
   // Map<String, dynamic> toJson() => {
@@ -43,17 +46,10 @@ class StudentPick {
   String estudiante;
   RxBool selected;
 
-  StudentPick({
-    required this.id,
-    required this.estudiante,
-    required this.selected
-  });
+  StudentPick({required this.id, required this.estudiante, required this.selected});
 
-  factory StudentPick.fromJson(Map<String, dynamic> json) => StudentPick(
-        id: json["id"],
-        estudiante: json["estudiante"],
-        selected: false.obs
-      );
+  factory StudentPick.fromJson(Map<String, dynamic> json) =>
+      StudentPick(id: json["id"], estudiante: json["estudiante"], selected: false.obs);
 
   // Map<String, dynamic> toJson() => {
   //     "id": id,
