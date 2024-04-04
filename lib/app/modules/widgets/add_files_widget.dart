@@ -34,23 +34,10 @@ class AddFilesWidget extends StatelessWidget {
         isOnlyOne(
             widget: TextButton(
               onPressed: pickFiles,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(text,
-                      style: TextStyle(
-                          fontSize: Get.height < 750 ? 12 : 14,
-                          color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8))),
-                  SizedBox(
-                    height: Get.height < 750 ? 5 : 7,
-                  ),
-                  Icon(
-                    Icons.add,
-                    color: Get.theme.colorScheme.onPrimaryContainer,
-                    size: Get.height < 750 ? 20 : 22,
-                  ),
-                ],
-              ),
+              child: Text(text,
+                  style: TextStyle(
+                      fontSize: Get.height < 750 ? 12 : 14,
+                      color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8))),
             ),
             wrap: onlyOne),
         !onlyOne

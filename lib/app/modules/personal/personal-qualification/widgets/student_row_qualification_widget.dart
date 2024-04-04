@@ -69,29 +69,32 @@ class StudentRowQualificationWidget extends StatelessWidget {
                         height: 20,
                       )),
             // const SizedBox(width: 10),
-            Container(
-                decoration: const BoxDecoration(
-                    // borderRadius: BorderRadius.circular(10),
-                    // color: Get.theme.colorScheme.onSurface,
-                    ),
-                width: Get.height < 750 ? 40 : 45,
-                height: Get.height < 750 ? 40 : 45,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 500),
-                  child: isloading.value || student?.image == null
-                      ? Image.asset(
-                          "assets/images/boy_1.png",
-                          fit: BoxFit.cover,
-                        )
-                      : Image.network(
-                          "$filesUrl/${student!.image!.path}",
-                          fit: BoxFit.cover,
-                        ),
-                )
-                // imagen from url
+            ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: Container(
+                  decoration: const BoxDecoration(
+                      // borderRadius: BorderRadius.circular(10),
+                      // color: Get.theme.colorScheme.onSurface,
+                      ),
+                  width: Get.height < 750 ? 36 : 40,
+                  height: Get.height < 750 ? 36 : 40,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 500),
+                    child: isloading.value || student?.image == null
+                        ? Image.asset(
+                            "assets/images/boy_1.png",
+                            fit: BoxFit.cover,
+                          )
+                        : Image.network(
+                            "$filesUrl/${student!.image!.path}",
+                            fit: BoxFit.cover,
+                          ),
+                  )
+                  // imagen from url
 
-                // image from assets
-                ),
+                  // image from assets
+                  ),
+            ),
             const SizedBox(width: 5),
             Expanded(
               child: Column(

@@ -165,7 +165,7 @@ class DashboardController extends GetxController {
               tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
               // plataforma: "MÓVIL",
               serie: GlobalMemory.to.userIdDevice!,
-              changeToRepresentative: true);
+              );
 
           if (response.ok) {
             // await GlobalMemory.to.saveModulesFromRepresentative(

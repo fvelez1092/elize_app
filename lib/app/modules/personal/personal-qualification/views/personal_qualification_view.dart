@@ -54,8 +54,8 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                     }
                   },
                   actions: [
-                    IconButton(
-                      onPressed: () async {
+                    InkWell(
+                      onTap: () async {
                         if (controller.isLoading.value) return;
                         var response = await confirmAlert(
                           text: "¿Estás seguro de guardar las calificaciones?",
@@ -67,7 +67,14 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                           controller.saveQualifications();
                         }
                       },
-                      icon: const Icon(Icons.save_outlined),
+                      child: Container(
+                          margin: const EdgeInsets.only(right: 5),
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Get.theme.colorScheme.surface,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: const Icon(Icons.save_outlined)),
                     ),
                   ],
                   showChangeRepresentative: false,
@@ -227,14 +234,14 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                           },
                           child: Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onPrimaryContainer,
+                                color: Get.theme.colorScheme.onBackground,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: Icon(
                                   Icons.timer_outlined,
-                                  color: Get.theme.colorScheme.surface,
+                                  color: Get.theme.colorScheme.onPrimary,
                                 ),
                               )),
                         ),
@@ -254,14 +261,14 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                           },
                           child: Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onPrimaryContainer,
+                                color: Get.theme.colorScheme.onBackground,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: Icon(
                                   Icons.fact_check_outlined,
-                                  color: Get.theme.colorScheme.surface,
+                                  color: Get.theme.colorScheme.onPrimary,
                                 ),
                               )),
                         ),

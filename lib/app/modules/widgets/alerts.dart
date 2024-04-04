@@ -1,4 +1,6 @@
 import 'package:elize/app/data/models/representative/calendar_model_response.dart';
+import 'package:elize/app/modules/widgets/button_alert_cancel_widget.dart';
+import 'package:elize/app/modules/widgets/button_alert_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -175,12 +177,21 @@ void showSelectDateTime({
         borderRadius: BorderRadius.circular(20),
       ),
       elevation: 0,
-      contentPadding: const EdgeInsets.all(30),
+      contentPadding: const EdgeInsets.all(20),
+      actionsPadding: const EdgeInsets.only(bottom: 10, right: 20),
+      title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          const Text(
+            "Establece la fecha para enviar la actividad a los estudiantes",
+            style: TextStyle(
+              fontWeight: FontWeight.normal,
+              fontSize: 12,
+            ),
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: 15),
           Wrap(
             // alignment: WrapAlignment.center,
@@ -252,51 +263,23 @@ void showSelectDateTime({
               )
             ],
           ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: () {
-                  Get.back();
-                },
-                child: const Text(
-                  "Cancelar",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xff494949),
-                  ),
-                ),
-                // color: ColorsApp.red,
-              ),
-              const SizedBox(width: 10),
-              ElevatedButton(
-                style: TextButton.styleFrom(
-                  backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
-                  // shape: RoundedRectangleBorder(
-                  //   borderRadius: BorderRadius.circular(5),
-                  // ),
-                ),
-                onPressed: () {
-                  // if (dateTime["date"] != null && dateTime["time"] != null) {
-                  callback(dateTime["date"] as DateTime?, dateTime["time"] as TimeOfDay?);
-                  // Get.back();
-                  // }
-
-                  Get.back();
-                  // }
-                },
-                child: Text("Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
-                // color: ColorsApp.green,
-              ),
-            ],
-          )
         ],
       ),
-      // actions: [
+      actions: [
+        const ButtonAlertCancelWidget(),
+        const SizedBox(width: 5),
+        ButtonAlertWidget(
+          onPressed: () {
+            // if (dateTime["date"] != null && dateTime["time"] != null) {
+            callback(dateTime["date"] as DateTime?, dateTime["time"] as TimeOfDay?);
+            // Get.back();
+            // }
 
-      // ],
+            Get.back();
+            // }
+          },
+        )
+      ],
     ),
   );
 }
@@ -314,29 +297,13 @@ Future<bool?> confirmAlert({required String text, String? subText, Color? colorB
       content:
           subText != null ? Text(subText, style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 14)) : null,
       actions: [
-        TextButton(
-          onPressed: () {
-            Get.back(result: false);
-          },
-          child: Text(
-            "Canelar",
-            style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.bold),
-          ),
-          // color: ColorsApp.red,
-        ),
-        ElevatedButton(
-          onPressed: () {
-            Get.back(result: true);
-          },
-          style: TextButton.styleFrom(
-            backgroundColor: colorBtnConfirm ?? Get.theme.colorScheme.onPrimaryContainer,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(5),
-            ),
-          ),
-          child: Text(textBtnConfirm ?? "Aceptar", style: TextStyle(color: Get.theme.colorScheme.surface)),
-          // color: ColorsApp.green,
-        ),
+        const ButtonAlertCancelWidget(),
+        ButtonAlertWidget(
+            onPressed: () {
+              Get.back(result: true);
+            },
+            colorBtnConfirm: colorBtnConfirm,
+            textBtnConfirm: textBtnConfirm),
       ],
       actionsPadding: const EdgeInsets.only(bottom: 10, right: 20),
     ),

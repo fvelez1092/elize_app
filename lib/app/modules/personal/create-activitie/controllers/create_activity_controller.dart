@@ -29,6 +29,8 @@ class CreateActivityController extends GetxController {
   CreateActivityController({required this.ap, required this.sppp});
   final isLoading = false.obs;
 
+  final studenPickLoading = false.obs;
+
   final subjectSelected = "0".obs;
 
   List subjects = [
@@ -172,25 +174,35 @@ class CreateActivityController extends GetxController {
         arguments: studentsPick,
       );
     }
-    var idPeriodo = GlobalMemory.to.periodSelected.idperiodo;
-    var token = dashboardController.modules.token;
-    var response = await sppp.getEstudents(
-      idperiodo: idPeriodo,
-      idcursoparalelo: inSubject ? activityController!.subject.idCursoParalelo! : idCursoParalelo,
-      token: token,
-    );
-    if (response.ok) {
-      studentsPick.value = response.datos;
-      Get.toNamed(
-        Routes.personalStudentPick,
-        arguments: studentsPick,
+    try {
+      studenPickLoading.value = true;
+      var idPeriodo = GlobalMemory.to.periodSelected.idperiodo;
+      var token = dashboardController.modules.token;
+      var response = await sppp.getEstudents(
+        idperiodo: idPeriodo,
+        idcursoparalelo: inSubject ? activityController!.subject.idCursoParalelo! : idCursoParalelo,
+        token: token,
       );
-    } else {
-      if (response.exit == true && GlobalMemory.to.isLogout == false) {
-        logout(text: response.observacion);
+      if (response.ok) {
+        studentsPick.value = response.datos;
+        Get.toNamed(
+          Routes.personalStudentPick,
+          arguments: studentsPick,
+        );
       } else {
-        showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+        }
       }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      studenPickLoading.value = false;
     }
   }
 

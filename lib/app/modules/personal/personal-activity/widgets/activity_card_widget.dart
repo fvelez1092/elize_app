@@ -202,18 +202,18 @@ class ActivityCardWidget extends StatelessWidget {
                       const SizedBox(
                         width: 10,
                       ),
-                    if (activity!.isActive)
-                      ContainerTag(
-                        color: Get.theme.colorScheme.background,
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        child: Text(
-                          "activa",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: ColorsApp.success,
-                              fontSize: Get.height < 750 ? 10 : 12),
-                        ),
-                      ),
+                    // if (activity!.isActive)
+                    // ContainerTag(
+                    //   color: Get.theme.colorScheme.background,
+                    //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    //   child: Text(
+                    //     "activa",
+                    //     style: TextStyle(
+                    //         fontWeight: FontWeight.bold,
+                    //         color: ColorsApp.success,
+                    //         fontSize: Get.height < 750 ? 10 : 12),
+                    //   ),
+                    // ),
                   ],
                 ),
               if (activity != null && activity!.programar != null && activity!.programar!)
@@ -221,7 +221,9 @@ class ActivityCardWidget extends StatelessWidget {
                   padding: EdgeInsets.only(top: Get.height < 750 ? 5 : 7),
                   child: Row(
                     children: [
-                      Icon(Icons.timer_outlined, color: ColorsApp.success, size: Get.height < 750 ? 12 : 14),
+                      Icon(Icons.timer_outlined,
+                          color: activity!.programado ?? false ? Get.theme.colorScheme.onSecondary : ColorsApp.success,
+                          size: Get.height < 750 ? 12 : 14),
                       SizedBox(
                         width: Get.height < 750 ? 3 : 5,
                       ),
@@ -233,7 +235,9 @@ class ActivityCardWidget extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                               // italics
                               fontStyle: FontStyle.normal,
-                              color: ColorsApp.success),
+                              color: activity!.programado ?? false
+                                  ? Get.theme.colorScheme.onSecondary
+                                  : ColorsApp.success),
                         ),
                       ),
                     ],
@@ -343,14 +347,15 @@ class ActivityCardWidget extends StatelessWidget {
               if (activity?.fechaEntrega != null)
                 Text(
                   activity!.entregar
-                      ? "${activity!.isActive ? "Entrega hasta el" : "Entregaron hasta el"} ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}"
+                      ? "${activity!.isActive ? "Entregan" : "Entregaron"} hasta el ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}"
                       : "Sin fecha de entrega",
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
-                      fontWeight: FontWeight.normal,
-                      // italics
-                      fontStyle: FontStyle.normal,
-                      color: Get.theme.colorScheme.onSecondary),
+                    fontSize: Get.height < 750 ? 10 : 12,
+                    fontWeight: FontWeight.normal,
+                    // italics
+                    fontStyle: FontStyle.normal,
+                    color: activity!.isActive ? ColorsApp.success : Get.theme.colorScheme.onSecondary,
+                  ),
                 ),
               if (!(activity?.estado ?? true)) ...[
                 SizedBox(

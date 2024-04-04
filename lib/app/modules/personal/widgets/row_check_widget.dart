@@ -1,4 +1,3 @@
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +9,7 @@ class RowCheckWidget extends StatelessWidget {
     this.tooltipText,
     this.height = 40,
     this.withoutHeight = false,
-    this.enabled = true,
+    // this.enabled = true,
   });
 
   final Widget child;
@@ -18,7 +17,7 @@ class RowCheckWidget extends StatelessWidget {
   final String? tooltipText;
   final double height;
   final bool withoutHeight;
-  final bool enabled;
+  // final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +25,9 @@ class RowCheckWidget extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          if (enabled) {
+          // if (enabled) {
             value.value = !value.value;
-          }
+          // }
         },
         splashColor: Colors.transparent,
         child: Ink(
@@ -37,35 +36,37 @@ class RowCheckWidget extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Obx(() =>
-                  // Checkbox(
-                  //   shape: RoundedRectangleBorder(
-                  //     borderRadius: BorderRadius.circular(4),
-                  //   ),
-                  //   // color del recuadro sin check
-                  //   side: const BorderSide(
-                  //     color: ColorsApp.black,
-                  //     width: 1,
-                  //   ),
-                  //   fillColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
-                  //   value: value.value,
-                  //   onChanged: (value) {
-                  //     this.value.value = value!;
-                  //   },
+              Obx(
+                () => Checkbox(
+                  // shape: RoundedRectangleBorder(
+                  //   borderRadius: BorderRadius.circular(4),
                   // ),
-                  Container(
-                    height: 20,
-                    width: 20,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(
-                        color: value.value ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                        width: 1,
-                      ),
-                      color: value.value ? Get.theme.colorScheme.onPrimaryContainer : Colors.transparent,
-                    ),
-                  )),
-              const SizedBox(width: 10),
+                  // // color del recuadro sin check
+                  // side: const BorderSide(
+                  //   color: ColorsApp.black,
+                  //   width: 1,
+                  // ),
+
+                  // fillColor: MaterialStateProperty.all(Get.theme.colorScheme.secondary.withOpacity(enabled ? 1 : 0.1)),
+                  value: value.value,
+                  onChanged: (value) {
+                    this.value.value = value!;
+                  },
+                ),
+                //     Container(
+                //   height: 20,
+                //   width: 20,
+                //   decoration: BoxDecoration(
+                //     borderRadius: BorderRadius.circular(4),
+                //     border: Border.all(
+                //       color: value.value ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
+                //       width: 1,
+                //     ),
+                //     color: value.value ? Get.theme.colorScheme.onPrimaryContainer : Colors.transparent,
+                //   ),
+                // ),
+              ),
+              // const SizedBox(width: 10),
               Expanded(child: child),
               if (tooltipText != null)
                 SizedBox(

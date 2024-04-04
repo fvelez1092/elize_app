@@ -641,13 +641,14 @@ List<Widget> topModal(
     bool paddingZero = false,
     bool divider = true,
     // bool isModalBotton = true,
+    double paddinHorizontal = 25,
     bool centerTitleHeight = false}) {
   return [
     Container(
       // color: ColorsApp.green,
       padding: paddingZero
           ? const EdgeInsets.symmetric(vertical: 0, horizontal: 0)
-          : const EdgeInsets.symmetric(vertical: 15, horizontal: 25),
+          : EdgeInsets.symmetric(vertical: 15, horizontal: paddinHorizontal),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,

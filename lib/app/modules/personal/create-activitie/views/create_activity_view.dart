@@ -40,15 +40,21 @@ class CreateActivityView extends GetView<CreateActivityController> {
                   //   () => controller.isLoading.value
                   //       ? const CircularProgressIndicator()
                   //       :
-                  IconButton(
-                    onPressed: () async {
+                  InkWell(
+                    onTap: () async {
                       if (controller.isLoading.value) return;
                       var response = await confirmAlert(text: "¿Está seguro de registrar la actividad?");
                       if (response == true) {
                         controller.createActivitie();
                       }
                     },
-                    icon: const Icon(Icons.save_outlined),
+                    child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: Get.theme.colorScheme.surface,
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: const Icon(Icons.save_outlined)),
                   ),
                   // ),
                   // menu de opciones
@@ -57,9 +63,11 @@ class CreateActivityView extends GetView<CreateActivityController> {
                     itemBuilder: (context) => [
                       PopupMenuItem(
                           value: 1,
-                          child: const Text("Progranmar actividad"),
+                          child: const Text("Programar actividad"),
                           onTap: () async => {
                                 await 0.3.delay(),
+                                // si tengo un foco de teclado cerrarlo
+                                if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
                                 // Get.back(),
                                 // showModal("title", "message"),
                                 showSelectDateTime(
@@ -99,7 +107,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                   top: GlobalMemory.to.padding.left,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                                  // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(5),
 
                                   // elevacion
@@ -182,7 +190,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
   Widget absorberPointer({required Widget child, bool absorber = false}) {
     return AbsorbPointer(
       absorbing: absorber,
-      child: child,
+      child: Opacity(opacity: absorber ? 0.4 : 1, child: child),
     );
   }
 
@@ -215,19 +223,13 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       // backgroundColor: ColorsApp.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
                     ),
-                    child: const Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text("Agregar",
-                            style: TextStyle(
-                                // color: Get.theme.colorScheme.onPrimaryContainer,
-                                )),
-                        SizedBox(width: 2),
-                        Icon(
-                          Icons.add,
-                          size: 20,
-                        ),
-                      ],
+                    child: Obx(
+                      () => controller.studenPickLoading.value
+                          ? const CircularProgressIndicator()
+                          : const Text("Agregar",
+                              style: TextStyle(
+                                  // color: Get.theme.colorScheme.onPrimaryContainer,
+                                  )),
                     ),
                   ),
                 ],
@@ -304,16 +306,23 @@ class CreateActivityView extends GetView<CreateActivityController> {
         child: textRowCheck("Esta actividad se mostrará en la agenda virtual"),
       ),
       // SizedBox(height: Get.height < 750 ? 6 : 8),
-      RowCheckWidget(
-        value: controller.sendComunication,
-        enabled: controller.edit != null
-            ? controller.sendComunication.value
+      absorberPointer(
+        absorber: controller.edit != null && controller.edit?.comunicado != null
+            ? !controller.edit!.comunicado!
                 ? false
                 : true
             : true,
-        tooltipText:
-            "Si activas esta casilla, se comunicará en la agenda virtual indicando que tiene una actividad por hacer, al momento de registrar o programada la actividad. ¡Recuerda que esto solo funciona mientras la actividad se muestre en la agenda virtual!",
-        child: textRowCheck("Enviar comunicación"),
+        child: RowCheckWidget(
+          value: controller.sendComunication,
+          // enabled: controller.edit != null && controller.edit?.comunicado != null
+          //     ? controller.edit!.comunicado!
+          //         ? false
+          //         : true
+          //     : true,
+          tooltipText:
+              "Si activas esta casilla, se comunicará en la agenda virtual indicando que tiene una actividad por hacer, al momento de registrar o programada la actividad. ¡Recuerda que esto solo funciona mientras la actividad se muestre en la agenda virtual!",
+          child: textRowCheck("Enviar comunicación"),
+        ),
       ),
       // SizedBox(height: Get.height < 750 ? 6 : 8),
       RowCheckWidget(
@@ -354,7 +363,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       width: Get.width,
                       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
                       decoration: BoxDecoration(
-                        color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                        color: Get.theme.colorScheme.primary.withOpacity(0.07),
                         borderRadius: BorderRadius.circular(5),
 
                         // elevacion
@@ -432,16 +441,16 @@ class CreateActivityView extends GetView<CreateActivityController> {
       //   maxLines: 2,
       //   next: false,
       // ),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: Text("Instrucciones para realizar la actividad:",
-            style: TextStyle(
-              color: ColorsApp.black,
-              fontWeight: FontWeight.normal,
-              fontSize: Get.height < 750 ? 12 : 14,
-            )),
-      ),
-      SizedBox(height: Get.height < 750 ? 6 : 8),
+      // Align(
+      //   alignment: Alignment.centerLeft,
+      //   child: Text("Instrucciones para realizar la actividad:",
+      //       style: TextStyle(
+      //         color: ColorsApp.black,
+      //         fontWeight: FontWeight.normal,
+      //         fontSize: Get.height < 750 ? 12 : 14,
+      //       )),
+      // ),
+      // SizedBox(height: Get.height < 750 ? 6 : 8),
       ClipRRect(
         borderRadius: BorderRadius.circular(5),
         child: Material(
@@ -456,18 +465,22 @@ class CreateActivityView extends GetView<CreateActivityController> {
               child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                  color: Get.theme.colorScheme.primary.withOpacity(0.07),
                   borderRadius: BorderRadius.circular(5),
                   // elevacion
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                 child: Obx(() => HtmlWidget(
-                      controller.instructions.value.isEmpty ? "Agregar instrucciones" : controller.instructions.value,
-                      // textStyle: TextStyle(
-                      //   color: ColorsApp.black,
-                      //   fontWeight: FontWeight.normal,
-                      //   fontSize: Get.height < 750 ? 11 : 12,
-                      // ),
+                      controller.instructions.value.isEmpty
+                          ? "Agrega las directrices para realizar la actividad"
+                          : controller.instructions.value,
+                      textStyle: controller.instructions.value.isEmpty
+                          ? TextStyle(
+                              color: Get.theme.colorScheme.onPrimary.withOpacity(0.8),
+                              fontWeight: FontWeight.normal,
+                              fontSize: Get.height < 750 ? 11 : 12,
+                            )
+                          : null,
                     )),
               ),
             ),
@@ -481,7 +494,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
       //       controller.instructions.value = resp;
       //     },
       //     text: "editar"),
-      SizedBox(height: Get.height < 750 ? 12 : 14),
+      SizedBox(height: Get.height < 750 ? 8 : 10),
       // if (controller.edit == null)
       AddFilesWidget(
         pickFiles: controller.pickFiles,
@@ -490,7 +503,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
         removeFile: controller.removeFile,
         removeFilesOld: controller.remofeFileOld,
         showTotalWeight: true,
-        text: "Agregar archivo de instrucciones (opcional)",
+        text: "Agregar archivo (opcional)",
         onlyOne: true,
       ),
       // if (controller.edit != null)
