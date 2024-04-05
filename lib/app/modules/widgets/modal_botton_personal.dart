@@ -391,7 +391,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
           borderRadius: BorderRadius.circular(20),
           color: Colors.transparent,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: Get.height < 750 ? 7 : 10),
         // margin: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
           children: [
@@ -400,7 +400,10 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
             Expanded(
               child: Text(
                 text,
-                style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontWeight: FontWeight.normal, fontSize: 16),
+                style: TextStyle(
+                    color: Get.theme.colorScheme.onPrimary,
+                    fontWeight: FontWeight.normal,
+                    fontSize: Get.height < 750 ? 13 : 16),
               ),
             ),
           ],
@@ -422,8 +425,9 @@ modalShowActivity(context, Activity activity) {
         topRight: Radius.circular(20),
       )),
       context: context,
+      useSafeArea: true,
       // height 50% screen
-      isScrollControlled: false, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SingleChildScrollView(
           // height: Get.height * 0.70,
@@ -648,7 +652,7 @@ List<Widget> topModal(
       // color: ColorsApp.green,
       padding: paddingZero
           ? const EdgeInsets.symmetric(vertical: 0, horizontal: 0)
-          : EdgeInsets.symmetric(vertical: 15, horizontal: paddinHorizontal),
+          : EdgeInsets.symmetric(vertical: Get.height < 750 ? 10 : 15, horizontal: paddinHorizontal),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -659,8 +663,8 @@ List<Widget> topModal(
               // mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(title,
-                    style: const TextStyle(
-                      fontSize: 15,
+                    style: TextStyle(
+                      fontSize: Get.height < 750 ? 13 : 15,
                       fontWeight: FontWeight.w600,
                     )),
                 if (subtitle != null) ...[
@@ -669,7 +673,7 @@ List<Widget> topModal(
                   ),
                   Text(subtitle,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: Get.height < 750 ? 11 : 13,
                         fontWeight: FontWeight.w400,
                         color: Get.theme.colorScheme.onPrimary,
                       ))
@@ -680,17 +684,17 @@ List<Widget> topModal(
           GestureDetector(
             onTap: () => Get.back(),
             child: Container(
-              height: 35,
-              width: 35,
+              height: Get.height < 750 ? 30 : 35,
+              width: Get.height < 750 ? 30 : 35,
               decoration: BoxDecoration(
                 color: ColorsApp.lineDrawer,
                 borderRadius: BorderRadius.circular(100),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.close,
                 color: Colors.black,
                 // menos ancho
-                size: 18,
+                size: Get.height < 750 ? 15 : 18,
               ),
             ),
           )
