@@ -75,11 +75,11 @@ class Activity {
   String? alias;
   MyFiles? instruccionesArchivo;
   String? instrucciones;
-  bool? calificable;
+  bool calificable;
   bool? mostrarCalificacion;
-  bool? archivos;
-  bool? comentarios;
-  bool? programar;
+  bool archivos;
+  bool comentarios;
+  bool programar;
   DateTime? fechaProgramacion;
   bool? programado;
   DateTime? fechaCreacion;
@@ -130,11 +130,11 @@ class Activity {
     this.alias,
     this.instruccionesArchivo,
     this.instrucciones,
-    this.calificable,
+    required this.calificable,
     this.mostrarCalificacion,
-    this.archivos,
-    this.comentarios,
-    this.programar,
+    required this.archivos,
+    required this.comentarios,
+    required this.programar,
     this.fechaProgramacion,
     this.programado,
     this.fechaCreacion,
@@ -189,11 +189,11 @@ class Activity {
       instruccionesArchivo:
           json["instrucciones_archivo"] != null ? MyFiles.fromJson(jsonDecode(json["instrucciones_archivo"])) : null,
       instrucciones: json["instrucciones"],
-      calificable: json["calificable"],
+      calificable: json["calificable"]??false,
       mostrarCalificacion: json["mostrar_calificacion"],
-      archivos: json["archivos"],
-      comentarios: json["comentarios"],
-      programar: json["programar"],
+      archivos: json["archivos"]??false,
+      comentarios: json["comentarios"]??false,
+      programar: json["programar"]?? false,
       fechaProgramacion: json["fecha_programacion"] == null ? null : DateTime.parse(json["fecha_programacion"]),
       programado: json["programado"],
       fechaCreacion: json["fecha_creacion"] == null ? null : DateTime.parse(json["fecha_creacion"]),
