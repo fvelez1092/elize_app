@@ -311,7 +311,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
             ? !controller.edit!.comunicado!
                 ? false
                 : true
-            : true,
+            : false,
         child: RowCheckWidget(
           value: controller.sendComunication,
           // enabled: controller.edit != null && controller.edit?.comunicado != null

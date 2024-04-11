@@ -43,15 +43,15 @@ class MyAppBarWidget extends StatelessWidget {
                 },
             child: Container(
               // padding: const EdgeInsets.all(7),
-              width: Get.height < 750 ? 38 : 42,
-              height: Get.height < 750 ? 38 : 42,
+              width: Get.height < 750 ? 35 : 42,
+              height: Get.height < 750 ? 35 : 42,
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(50),
               ),
               child: Icon(
                 onPressedBack != null ? Icons.arrow_back : Icons.menu,
-                size: 22,
+                size: Get.height < 750 ? 18 : 22,
               ),
             ),
           ),
@@ -65,7 +65,7 @@ class MyAppBarWidget extends StatelessWidget {
                     text!,
                     style: TextStyle(
                       color: Get.theme.colorScheme.onPrimary,
-                      fontSize: height < 800 ? 18 : 20,
+                      fontSize: height < 800 ? 17 : 20,
                       fontWeight: FontWeight.w700,
                     ),
                     maxLines: 1,
@@ -77,7 +77,7 @@ class MyAppBarWidget extends StatelessWidget {
                           dashboardController.modulesMain[dashboardController.selectedIndex.value].modulo,
                           style: TextStyle(
                             color: Get.theme.colorScheme.onPrimary,
-                            fontSize: height < 800 ? 18 : 20,
+                            fontSize: height < 800 ? 17 : 20,
                             fontWeight: FontWeight.w700,
                           ),
                           maxLines: 2,
@@ -96,15 +96,15 @@ class MyAppBarWidget extends StatelessWidget {
               },
               child: Container(
                 // padding: const EdgeInsets.all(7),
-                width: Get.height < 750 ? 38 : 42,
-                height: Get.height < 750 ? 38 : 42,
+                width: Get.height < 750 ? 35 : 42,
+                height: Get.height < 750 ? 35 : 42,
                 decoration: BoxDecoration(
                   color: Get.theme.colorScheme.surface,
                   borderRadius: BorderRadius.circular(50),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.view_kanban_outlined,
-                  // size: 22,
+                  size: Get.height < 750 ? 18 : 22,
                 ),
               ),
             ),
@@ -121,15 +121,15 @@ class MyAppBarWidget extends StatelessWidget {
               },
               child: Container(
                 // padding: const EdgeInsets.all(7),
-                width: Get.height < 750 ? 38 : 42,
-                height: Get.height < 750 ? 38 : 42,
+                width: Get.height < 750 ? 35 : 42,
+                height: Get.height < 750 ? 35 : 42,
                 decoration: BoxDecoration(
                   color: Get.theme.colorScheme.surface,
                   borderRadius: BorderRadius.circular(50),
                 ),
                 child: Icon(
                   GlobalMemory.to.isPersonal ? Icons.dashboard_outlined : Icons.people,
-                  size: 22,
+                  size: Get.height < 750 ? 18 : 22,
                 ),
               ),
             ),

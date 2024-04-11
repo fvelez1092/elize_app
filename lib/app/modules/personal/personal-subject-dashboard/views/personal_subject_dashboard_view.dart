@@ -35,7 +35,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           ),
           Container(
             padding: GlobalMemory.to.padding,
-            height: 40,
+            height: Get.height < 750 ? 30 : 34,
             // color: Colors.red,
             child: Obx(
               () => AnimatedSwitcher(
@@ -83,7 +83,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
   }
 
   Widget skeletonMenu() {
-    return const SingleChildScrollView(
+    return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,43 +120,43 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           // ),
           SkeletonItem(
             child: ContainerTag(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
               // onPressed:
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: 16),
+                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             width: 15,
           ),
           SkeletonItem(
             child: ContainerTag(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
               // onPressed:
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: 16),
+                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             width: 15,
           ),
           SkeletonItem(
             child: ContainerTag(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
               // onPressed:
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: 16),
+                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
               ),
             ),
           ),
@@ -500,7 +500,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             },
             child: Text(
               e.nombre ?? "desconocido",
-              style: TextStyle(color: e.id == 1 ? Get.theme.colorScheme.surface : ColorsApp.black, fontSize: 16),
+              style: TextStyle(
+                  color: e.id == 1 ? Get.theme.colorScheme.surface : ColorsApp.black,
+                  fontSize: Get.height < 750 ? 14 : 16),
             ),
           );
         }).toList() ??

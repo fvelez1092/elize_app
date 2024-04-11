@@ -21,7 +21,7 @@ class CardCurseWidget extends StatelessWidget {
           onTap: () => modalBottomSubjects(context, subjects),
           child: CardGenericWidget(
             isExpanded: true,
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+            padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 15 : 18, vertical: Get.height < 750 ? 12 : 15),
             // decoration: BoxDecoration(
             //   color: Colors.white,
             //   borderRadius: BorderRadius.circular(10),

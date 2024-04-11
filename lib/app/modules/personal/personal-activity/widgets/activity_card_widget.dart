@@ -216,7 +216,7 @@ class ActivityCardWidget extends StatelessWidget {
                     // ),
                   ],
                 ),
-              if (activity != null && activity!.programar != null && activity!.programar!)
+              if (activity != null && activity!.programar)
                 Padding(
                   padding: EdgeInsets.only(top: Get.height < 750 ? 5 : 7),
                   child: Row(
