@@ -145,14 +145,14 @@ class CreateActivityController extends GetxController {
           : edit!.estudiantes!
               .map((e) => StudentPick(id: e.id!, estudiante: e.estudiante!, selected: true.obs))
               .toList();
-      isCalificable.value = edit!.calificable ?? false;
+      isCalificable.value = edit!.calificable;
       showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
-      canUploadFiles.value = edit!.archivos ?? false;
-      canUploadComment.value = edit!.comentarios ?? false;
+      canUploadFiles.value = edit!.archivos;
+      canUploadComment.value = edit!.comentarios;
       filesOldView.value = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
       filesOld = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
       totalWeightOld = edit!.instruccionesArchivo != null ? edit!.instruccionesArchivo!.size : 0;
-      isProgramated.value = edit!.programar ?? false;
+      isProgramated.value = edit!.programar;
       state.value = edit!.estado ?? false;
     }
     ap.onInit();
