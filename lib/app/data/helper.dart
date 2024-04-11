@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.108:3100';
+// const String apiUrlTest = 'http://192.168.1.134:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = 'http://192.168.1.81:3100';
@@ -33,6 +33,7 @@ const String noteUrl = '/calificaciones/ver-notas';
 const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
+const String institutionalRepositoryUrl = '/representante/repositorio';
 
 // personal
 const String homePersonalUrl = '/personal/principal';

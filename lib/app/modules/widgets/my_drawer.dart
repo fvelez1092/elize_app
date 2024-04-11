@@ -184,6 +184,12 @@ class MyDrawer extends StatelessWidget {
               if (e.id == 27) {
                 Get.toNamed(Routes.collecting);
               }
+              // repositorio institucional
+              if (e.id == 19) {
+                Get.toNamed(Routes.institutionalRepository);
+              }
+
+              // personal
 
               return;
             }

@@ -1,8 +1,9 @@
 import 'package:elize/app/data/models/representative/resource_response_model.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 
 class CardResourseWidget extends StatelessWidget {
   const CardResourseWidget({super.key, required this.resource, required this.onTap});

@@ -1,0 +1,31 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/institutional_repository_response_model.dart';
+import 'package:get/get.dart';
+
+class InstitutionalRepositoryProvider extends GetConnect {
+  @override
+  void onInit() {
+    httpClient.defaultDecoder = (map) {
+      return InstitutionalRepositoryResponseModel.fromJson(map);
+
+      // return User.fromJson(map);
+    };
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + institutionalRepositoryUrl;
+    httpClient.timeout = const Duration(seconds: timeout);
+  }
+
+  Future<InstitutionalRepositoryResponseModel> getResourses({required String token}) async {
+    ////print(body);
+    final response = await get(
+      '',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+}

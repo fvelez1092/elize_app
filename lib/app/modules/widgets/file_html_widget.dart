@@ -19,24 +19,34 @@ class FileHtmlWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // width: 10,
-      // height: 10,
+      // alignment: Alignment.center,
+      // width: double.infinity,
+      // height: 400,
       margin: margin,
-      padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 8 : 10),
+      padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 5 : 7),
       decoration: BoxDecoration(
           color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(100)),
-      child: HtmlWidget(
-          // desgargar un archivo
 
-          '''<a style="color: #009EF7;
-        text-decoration: none;" 
+      child: HtmlWidget(
+        // desgargar un archivo
+
+        '''
+      
+      <a style="color: #009EF7;  
+        text-decoration: none; color: #009EF7; font-size: 14px ;
+         
+       font-weight: 600; 
+       height: 100%;
+         " 
         href="${Uri.encodeFull("$filesUrl/$urlFile")}" target="_blank
-        }">$name</a>''',
-          textStyle: TextStyle(
-            fontSize: Get.height < 750 ? 10 : 12,
-            fontWeight: FontWeight.w600,
-          )),
+        }">$name</a>
+      ''',
+        // textStyle: TextStyle(
+        //   fontSize: Get.height < 750 ? 10 : 12,
+        //   fontWeight: FontWeight.w600,
+        // ),
+      ),
     );
   }
 }

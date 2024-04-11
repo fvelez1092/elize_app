@@ -2,6 +2,7 @@ import 'package:elize/app/modules/representative/calendar/views/calendar_view.da
 import 'package:elize/app/modules/representative/collecting/views/collecting_view.dart';
 import 'package:elize/app/modules/representative/comunications/views/comunications_view.dart';
 import 'package:elize/app/modules/representative/home/views/home_view.dart';
+import 'package:elize/app/modules/representative/institutional-repository/views/institutional_repository_view.dart';
 import 'package:elize/app/modules/representative/justification/views/justification_view.dart';
 import 'package:elize/app/modules/representative/qualification/views/qualification_view.dart';
 import 'package:elize/app/modules/representative/room-class/views/room_class_view.dart';
@@ -16,6 +17,7 @@ final Map<String, Widget> myModules = {
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
   "note_alt": const TaskView(),
+  "cloud_queue": const InstitutionalRepositoryView(),
   "sticky_note_2": const JustificationView()
 };
 
@@ -37,6 +39,7 @@ final Map<String, IconData> myIconsModules = {
   "account_balance_wallet": Icons.account_balance_wallet_outlined,
   "calendar_today": Icons.calendar_today_outlined,
   "note_alt": Icons.note_alt_outlined,
+  "cloud_queue": Icons.cloud_queue_outlined,
   "sticky_note_2": Icons.sticky_note_2_outlined
 };
 

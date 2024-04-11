@@ -7,6 +7,7 @@ final Map<String, Widget> myModulesPersonal = {
   "home": const HomePersonalView(),
   '<span class="material-icons-outlined"> email </span>': PersonalComunicationView(),
   'school': PersonalClassRoomView(),
+  
 };
 
 // final Map<String, String> modulesString = {
