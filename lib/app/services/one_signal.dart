@@ -25,7 +25,8 @@ Future<void> inicializeOneSignal(String apiKey) async {
       Get.offAllNamed(Routes.splash);
       return;
     }
-    var map = decript(result.notification.additionalData!["abc"], result.notification.additionalData!["iv"], GlobalMemory.to.institution.idinstitucion);
+    var map = decript(result.notification.additionalData!["abc"], result.notification.additionalData!["iv"],
+        GlobalMemory.to.institution.idinstitucion);
     var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
     GlobalMemory.to.dataNotification = notification;
     if (Get.isRegistered<DashboardController>()) {
@@ -48,8 +49,8 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
     try {
       if (Get.isRegistered<HomeController>()) {
-        var map = decript(event.notification.additionalData!["abc"],
-            event.notification.additionalData!["iv"], GlobalMemory.to.institution.idinstitucion);
+        var map = decript(event.notification.additionalData!["abc"], event.notification.additionalData!["iv"],
+            GlobalMemory.to.institution.idinstitucion);
         var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
         if (notification.idpersonaEstudiante == dashboardController.representativeSelected?.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
@@ -90,7 +91,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
 decript(String encripted, String ivApi, int idInstitution) {
   var llave1 = "\$\$elize_es_el_camino\$\$$idInstitution";
-  var mykey =  llave1+ "1234567890".substring(0,32 - llave1.length);
+  var mykey = llave1 + "1234567890".substring(0, 32 - llave1.length);
   // var mykey = "1234567890-=1234567890-=12345678";
   // var myIv = "1234567890-=1234";
 

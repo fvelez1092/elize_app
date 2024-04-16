@@ -1,9 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/representative/institutional-repository/card_resource_institutional_widget.dart';
-import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,54 +13,27 @@ class InstitutionalRepositoryView extends GetView<InstitutionalRepositoryControl
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
-          body: Column(
-            children: [
-              MyAppBarWidget(
-                text: "Mis repositorio institucional",
-                onPressedBack: Get.back,
-              ),
-              Expanded(
-                child: Padding(
-                  padding: GlobalMemory.to.padding,
-                  child: RefreshIndicator(
-                    onRefresh: controller.fetchRepositories,
-                    child: Obx(
-                      () => myList(),
-                    ),
+        backgroundColor: Get.theme.colorScheme.background,
+        body: Column(
+          children: [
+            MyAppBarWidget(
+              text: "Mi repositorio institucional",
+              onPressedBack: Get.back,
+            ),
+            Expanded(
+              child: Padding(
+                padding: GlobalMemory.to.padding,
+                child: RefreshIndicator(
+                  onRefresh: controller.fetchRepositories,
+                  child: Obx(
+                    () => myList(),
                   ),
                 ),
               ),
-            ],
-          ),
-          floatingActionButton: InkWell(
-            onTap: () {
-              Get.toNamed(Routes.justificationRegister);
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(borderRadius),
-                color: Get.theme.colorScheme.primary,
-
-                // boxShadow: [
-                //   BoxShadow(
-                //     color: Colors.black.withOpacity(0.2),
-                //     spreadRadius: 1,
-                //     blurRadius: 5,
-                //     offset: const Offset(0, 3), // changes position of shadow
-                //   ),
-                // ],
-              ),
-              height: Get.height < 750 ? 45 : 50,
-              width: Get.height < 750 ? 50 : 55,
-              margin: const EdgeInsets.only(bottom: 15, right: 10),
-              child: Icon(
-                Icons.edit_outlined,
-                color: Get.theme.colorScheme.surface,
-                size: Get.height < 750 ? 25 : 28,
-              ),
             ),
-          )),
+          ],
+        ),
+      ),
     );
   }
 
