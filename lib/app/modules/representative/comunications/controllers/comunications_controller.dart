@@ -91,6 +91,16 @@ class ComunicationsController extends GetxController {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
+      if (GlobalMemory.to.dataNotification != null) {
+        // esperar a que se monte
+        while (!Get.isRegistered<ComunicationDetailController>()) {
+          await Future.delayed(const Duration(milliseconds: 200));
+          // si estoy cargando aguantarme hasta que termine de cargar
+          while (Get.find<ComunicationDetailController>().isLoading.value) {
+            await Future.delayed(const Duration(milliseconds: 200));
+          }
+        }
+      }
       // }
 
       if (isFirst) {
@@ -151,6 +161,16 @@ class ComunicationsController extends GetxController {
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
+      }
+      if (GlobalMemory.to.dataNotification != null) {
+        // esperar a que se monte
+        while (!Get.isRegistered<ComunicationDetailController>()) {
+          // si estoy cargando aguantarme hasta que termine de cargar
+          await Future.delayed(const Duration(milliseconds: 200));
+          while (Get.find<ComunicationDetailController>().isLoading.value) {
+            await Future.delayed(const Duration(milliseconds: 200));
+          }
+        }
       }
       // }
 

@@ -50,11 +50,23 @@ class ComunicationDetailController extends GetxController {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;
-        Get.find<HomeController>().dontReadComunications.removeWhere((element) => element.id == comunication.id);
+        //  hacer esto luego de 5 seg
 
-        Get.find<ComunicationsController>()
+        // Future.delayed(const Duration(seconds: 3), () {
+        var comunicationToRemove = Get.find<HomeController>()
+            .dontReadComunications
+            .firstWhereOrNull((element) => element.id == comunication.id);
+        if (comunicationToRemove != null) {
+          Get.find<HomeController>().dontReadComunications.remove(comunicationToRemove);
+        }
+
+        var comunicationComunicationToRemove = Get.find<ComunicationsController>()
             .coonicationsDontRead
-            .removeWhere((element) => element.id == comunication.id);
+            .firstWhereOrNull((element) => element.id == comunication.id);
+        if (comunicationComunicationToRemove != null) {
+          Get.find<ComunicationsController>().coonicationsDontRead.remove(comunicationComunicationToRemove);
+        }
+        // });
 
         // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
       } else {
