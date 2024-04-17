@@ -41,10 +41,13 @@ class HomePersonalController extends GetxController {
   }
 
   Future onRefreshData() async {
-    await getPartialCurse();
-    // await getActivePartial();
-    // if (partialSelected?.idParcial != null)
-    await getDataResume();
+    // esperar todo degolpe
+    await Future.wait([
+      getPartialCurse(),
+      // await getActivePartial();
+      // if (partialSelected?.idParcial != null)
+      getDataResume()
+    ]);
   }
 
   // Future getActivePartial() async {
@@ -133,13 +136,13 @@ class HomePersonalController extends GetxController {
       isLoadingc.value = true;
       // box.remove('partialCurse');
       var personalClassRoomController = Get.find<PersonalClassRoomController>();
-      if (box.hasData('partialCurse')) {
-        var data = box.read('partialCurse');
-        dataPartial = PartialCurse.fromJson(data);
-        personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
-        personalClassRoomController.dataPartial = dataPartial;
-        return;
-      }
+      // if (box.hasData('partialCurse')) {
+      //   var data = box.read('partialCurse');
+      //   dataPartial = PartialCurse.fromJson(data);
+      //   personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
+      //   personalClassRoomController.dataPartial = dataPartial;
+      //   return;
+      // }
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
