@@ -125,28 +125,30 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                   controller.resourse.creado,
                   style: style,
                 ),
-                SizedBox(height: Get.height < 750 ? 7 : 10),
-                Text(
-                  "Arcivos adjuntos:",
-                  style: style2,
-                ),
-                SizedBox(height: Get.height < 750 ? 3 : 5),
-                if (controller.resourse.archivos != null)
-                  Wrap(
-                    children: controller.resourse.archivos!
-                        .map(
-                          (element) => FileHtmlWidget(
-                              isDark: false,
-                              margin: const EdgeInsets.symmetric(vertical: 5),
-                              name: element["nombre"],
-                              urlFile: element["path"]),
-                        )
-                        //  GestureDetector(
-                        //     onTap: () async =>
-                        //         _downloadFile(element["path"], element["nombre"]),
-                        //     child: shadeContainer(element["nombre"])))
-                        .toList(),
-                  )
+                if (controller.resourse.archivos != null) ...[
+                  SizedBox(height: Get.height < 750 ? 7 : 10),
+                  Text(
+                    "Archivos adjuntos:",
+                    style: style2,
+                  ),
+                  SizedBox(height: Get.height < 750 ? 3 : 5),
+                  if (controller.resourse.archivos != null)
+                    Wrap(
+                      children: controller.resourse.archivos!
+                          .map(
+                            (element) => FileHtmlWidget(
+                                isDark: false,
+                                margin: const EdgeInsets.symmetric(vertical: 5),
+                                name: element.nombre,
+                                urlFile: element.path),
+                          )
+                          //  GestureDetector(
+                          //     onTap: () async =>
+                          //         _downloadFile(element["path"], element["nombre"]),
+                          //     child: shadeContainer(element["nombre"])))
+                          .toList(),
+                    )
+                ]
               ],
             ),
           ),

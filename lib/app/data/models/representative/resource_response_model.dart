@@ -1,3 +1,4 @@
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 
 class ResourseResponse {
   ResourseResponse({
@@ -16,13 +17,11 @@ class ResourseResponse {
   String? clase;
   bool? verNotas;
 
-  factory ResourseResponse.fromJson(Map<String, dynamic> json) =>
-      ResourseResponse(
+  factory ResourseResponse.fromJson(Map<String, dynamic> json) => ResourseResponse(
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
-        datos:json["datos"]!=null?
-            List<Resource>.from(json["datos"].map((x) => Resource.fromJson(x))):null,
+        datos: json["datos"] != null ? List<Resource>.from(json["datos"].map((x) => Resource.fromJson(x))) : null,
         clase: json["clase"],
         verNotas: json["ver_notas"],
       );
@@ -52,7 +51,7 @@ class Resource {
   String aliasParcial;
   String modalidadDetalle;
   String detalles;
-  List? archivos;
+  List<MyFiles>? archivos;
   String docente;
   String cursoParalelo;
   String creado;
@@ -67,7 +66,7 @@ class Resource {
         modalidadDetalle: json["modalidad_detalle"],
         detalles: json["detalles"],
         archivos:
-            json["archivos"] ,
+            json["archivos"] != null ? List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x))) : null,
         docente: json["docente"],
         cursoParalelo: json["curso_paralelo"],
         creado: json["creado"],
