@@ -292,7 +292,7 @@ class MyDrawer extends StatelessWidget {
               () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
                       dashboardController.representativeSelected!.rutaFoto != null
                   ? Image.network(
-                      "$filesUrl/${dashboardController.representativeSelected!.rutaFoto}",
+                      "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
                       width: 30,
                       height: 30,
                       fit: BoxFit.contain,

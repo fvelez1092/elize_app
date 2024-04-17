@@ -23,24 +23,35 @@ class MyInfoWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          CircleAvatar(
-              backgroundColor: Colors.transparent,
-              radius: Get.height < 750 ? 30 : 35,
-              child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                        dashboardController.modules.fotoPerfil != null
-                    ? Image.network(
-                        "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
-                        fit: BoxFit.contain,
-                      )
-                    : Image.asset(
-                        "assets/images/boy_1.png",
-                        width: 80,
-                        height: 80,
-                        fit: BoxFit.contain,
-                        // color: Get.theme.colorScheme.onSurface,
-                      ),
-              )),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(50),
+            child: CircleAvatar(
+                backgroundColor: Colors.transparent,
+                radius: Get.height < 750 ? 25 : 27,
+                child: Obx(
+                  () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                          dashboardController.modules.fotoPerfil != null
+                      ? FadeInImage.assetNetwork(
+                          fadeInCurve: Curves.easeIn,
+                          placeholder: "assets/images/app_logo2.png",
+                          fit: BoxFit.cover,
+                          image:
+                              // Image.network(
+                              "$filesUrl/${dashboardController.representativeSelected!.rutaFoto}",
+                          // width: 40,
+                          // height: 40,
+                          //   fit: BoxFit.contain,
+                          // ),
+                        )
+                      : Image.asset(
+                          "assets/images/app_logo2.png",
+                          // width: 80,
+                          // height: 80,
+                          fit: BoxFit.contain,
+                          // color: Get.theme.colorScheme.onSurface,
+                        ),
+                )),
+          ),
           const SizedBox(
             width: 10,
           ),
