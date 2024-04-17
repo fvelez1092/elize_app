@@ -10,7 +10,7 @@ import 'package:elize/app/data/models/representative/comunication_response_model
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
     NotificationResponseModel.fromJson(json.decode(str));
 
-String notificationResponseModelToJson(NotificationResponseModel data) => json.encode(data.toJson());
+// String notificationResponseModelToJson(NotificationResponseModel data) => json.encode(data.toJson());
 
 class NotificationResponseModel {
   NotificationResponseModel({
@@ -37,13 +37,13 @@ class NotificationResponseModel {
             : Datos.fromJson(json["datos"]),
       );
 
-  Map<String, dynamic> toJson() => {
-        "ok": ok,
-        "tab": tapValues.reverse[tab],
-        "idpersona_estudiante": idpersonaEstudiante,
-        "id_tipo_acceso": idAccessType,
-        "datos": datos.toJson(),
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "ok": ok,
+  //       "tab": tapValues.reverse[tab],
+  //       "idpersona_estudiante": idpersonaEstudiante,
+  //       "id_tipo_acceso": idAccessType,
+  //       "datos": datos.toJson(),
+  //     };
 }
 
 class Datos {
