@@ -113,8 +113,10 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                   "Descripción:",
                   style: style2,
                 ),
-                SizedBox(height: Get.height < 750 ? 3 : 5),
-                HtmlWidget(controller.resourse.detalles, textStyle: style),
+                if (controller.resourse.detalles != null && controller.resourse.detalles!.isNotEmpty) ...[
+                  SizedBox(height: Get.height < 750 ? 3 : 5),
+                  HtmlWidget(controller.resourse.detalles!, textStyle: style),
+                ],
                 SizedBox(height: Get.height < 750 ? 7 : 10),
                 Text(
                   "Fecha de creación:",

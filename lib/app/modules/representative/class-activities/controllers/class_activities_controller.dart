@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/providers/representative/activitie_provider.dart';
 import 'package:elize/app/data/providers/representative/resource_provider.dart';
 import 'package:elize/app/modules/representative/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -11,8 +12,6 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-
-import 'package:elize/app/data/providers/representative/activitie_provider.dart';
 
 class ClassActivitiesController extends GetxController {
   ActivitieProvider ap;
@@ -101,7 +100,7 @@ class ClassActivitiesController extends GetxController {
       isLoading.value = true;
       var response = await ap.getActivitiesClass(
         idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-        idClase: Get.find<DashboardRoomClassController>().classRoom.id,
+        idClase: Get.find<DashboardRoomClassController>().classRoom.idClase,
         tipo: 1,
         page: page,
         search: searchController.text,
@@ -161,7 +160,7 @@ class ClassActivitiesController extends GetxController {
       isLoading2.value = true;
       var response = await ap.getActivitiesClass(
         idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-        idClase: Get.find<DashboardRoomClassController>().classRoom.id,
+        idClase: Get.find<DashboardRoomClassController>().classRoom.idClase,
         tipo: 2,
         page: page2,
         search: searchController2.text,

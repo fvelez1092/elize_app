@@ -53,8 +53,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
             Text("${activity.nombre}", style: style),
             SizedBox(height: Get.height < 750 ? 7 : 10),
 
-            if (activity.instrucciones != null &&
-                activity.instrucciones!.isNotEmpty &&
+            if (activity.instrucciones != null && activity.instrucciones!.isNotEmpty ||
                 activity.instruccionesArchivo != null) ...[
               Text("Instrucciones:", style: style2),
               if (activity.instrucciones != null && activity.instrucciones!.isNotEmpty) ...[

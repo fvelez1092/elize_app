@@ -48,9 +48,9 @@ class Resource {
   int idclase;
   String clase;
   String parcial;
-  String aliasParcial;
-  String modalidadDetalle;
-  String detalles;
+  String? aliasParcial;
+  String? modalidadDetalle;
+  String? detalles;
   List<MyFiles>? archivos;
   String docente;
   String cursoParalelo;

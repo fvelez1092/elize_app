@@ -50,7 +50,7 @@ class JustificationRegisterController extends GetxController {
     descriptionController = TextEditingController();
     listRoomclass = Get.find<RoomClassController>()
         .list
-        .map((element) => {"asignatura": element.asignatura, "id": element.id.toString()})
+        .map((element) => {"asignatura": element.asignatura, "id": element.idClase.toString()})
         .toList();
     super.onInit();
   }

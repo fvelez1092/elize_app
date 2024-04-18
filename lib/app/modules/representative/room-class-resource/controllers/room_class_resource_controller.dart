@@ -73,7 +73,7 @@ class RoomClassResourceController extends GetxController {
       isLoading2.value = true;
       var response = await rp.getResourses(
         idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-        idClase: Get.find<DashboardRoomClassController>().classRoom.id,
+        idClase: Get.find<DashboardRoomClassController>().classRoom.idClase,
         page: page2,
         search: searchController2.text,
         token: dashboardController.modules.token,

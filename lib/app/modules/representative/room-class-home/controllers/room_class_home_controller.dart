@@ -29,7 +29,7 @@ class RoomClassHomeController extends GetxController {
       }
       isLoading.value = true;
       final response = await rcrp.getResume(
-        idCurso: Get.find<DashboardRoomClassController>().classRoom.id,
+        idCurso: Get.find<DashboardRoomClassController>().classRoom.idClase,
         idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
