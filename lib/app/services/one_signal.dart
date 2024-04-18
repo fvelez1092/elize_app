@@ -8,7 +8,7 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:encrypt/encrypt.dart' as aes;
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart' show kReleaseMode, kDebugMode;
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 
@@ -64,7 +64,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
         }
       }
     } catch (e) {
-      if (kReleaseMode) {
+      if (kDebugMode) {
         print(e);
       }
     }
