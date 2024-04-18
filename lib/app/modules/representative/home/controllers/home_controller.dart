@@ -5,6 +5,7 @@ import 'package:elize/app/data/models/representative/comunication_response_model
 import 'package:elize/app/data/providers/representative/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/representative/comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
+import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -88,6 +89,16 @@ class HomeController extends GetxController {
 
   Future<void> fetchDontReadComunications() async {
     try {
+      if (GlobalMemory.to.dataNotification != null) {
+        // esperar a que se monte
+        while (!Get.isRegistered<ComunicationDetailController>()) {
+          await Future.delayed(const Duration(milliseconds: 200));
+        // si estoy cargando aguantarme hasta que termine de cargar
+          while (Get.find<ComunicationDetailController>().isLoading.value) {
+            await Future.delayed(const Duration(milliseconds: 200));
+          }
+        }
+      }
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
           idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
