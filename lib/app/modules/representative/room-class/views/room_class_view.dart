@@ -54,6 +54,7 @@ class RoomClassView extends GetView<RoomClassController> {
               countActivities: e.actividades.toString(),
               conutActivitiesActive: e.actividadesPendientes,
               countActivitiesPending: e.correcionesPendientes,
+              file: e.fotoClase,
             ),
           ),
         )

@@ -1,3 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/modules/representative/class-activity-detail/widgets/shade_container_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -5,14 +9,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SubjectCardWidget extends StatelessWidget {
-  const SubjectCardWidget(
-      {super.key,
-      required this.subject,
-      required this.teacher,
-      required this.description,
-      required this.countActivities,
-      required this.conutActivitiesActive,
-      required this.countActivitiesPending});
+  const SubjectCardWidget({
+    super.key,
+    required this.subject,
+    required this.teacher,
+    required this.description,
+    required this.countActivities,
+    required this.conutActivitiesActive,
+    required this.countActivitiesPending,
+    this.file,
+  });
 
   final String subject;
   final String teacher;
@@ -20,15 +26,41 @@ class SubjectCardWidget extends StatelessWidget {
   final String countActivities;
   final int conutActivitiesActive;
   final int countActivitiesPending;
+  final MyFiles? file;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(borderRadius),
+      padding: const EdgeInsets.all(borderRadius + 3),
+      margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.right),
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 15),
+
       // height: 100,
-      decoration: BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(
+        color: Get.theme.colorScheme.surface,
+        // degradado
+        gradient: file != null
+            ? LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.center,
+                colors: [
+                  Get.theme.colorScheme.onPrimary,
+                  Get.theme.colorScheme.surface.withOpacity(0.4),
+                ],
+              )
+            : null,
+        // color: Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+        image: file != null
+            ? DecorationImage(
+                // colorFilter: ColorFilter.mode(Colors.black.withOpacity(0.5), BlendMode.darken),
+                // transparencia
+                colorFilter: ColorFilter.mode(Colors.black.withOpacity(0.9), BlendMode.dstATop),
+                image: CachedNetworkImageProvider("$filesUrl/${file?.path}"),
+                fit: BoxFit.cover,
+              )
+            : null,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -36,7 +68,7 @@ class SubjectCardWidget extends StatelessWidget {
               style: TextStyle(
                   fontSize: Get.height < 750 ? 15 : 17,
                   fontWeight: FontWeight.w800,
-                  color: Get.theme.colorScheme.primaryContainer)),
+                  color: file != null ? Get.theme.colorScheme.surface : Get.theme.colorScheme.primaryContainer)),
           SizedBox(
             height: Get.height < 750 ? 5 : 7,
           ),
@@ -44,19 +76,25 @@ class SubjectCardWidget extends StatelessWidget {
               style: TextStyle(
                   fontSize: Get.height < 750 ? 10 : 12,
                   fontWeight: FontWeight.w500,
-                  color: Get.theme.colorScheme.onPrimary)),
-          if (description != null && description!.isNotEmpty)
+                  color: file != null ? Get.theme.colorScheme.surface : Get.theme.colorScheme.onPrimary)),
+          if (description != null && description!.isNotEmpty) ...[
             SizedBox(
               height: Get.height < 750 ? 5 : 7,
             ),
-          if (description != null && description!.isNotEmpty)
-            Text(description!,
-                style: TextStyle(
-                    fontSize: Get.height < 750 ? 10 : 12,
-                    fontWeight: FontWeight.normal,
-                    color: Get.theme.colorScheme.onSecondary)),
+            Text(
+              description!,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: Get.height < 750 ? 10 : 12,
+                  fontWeight: FontWeight.normal,
+                  color: file != null
+                      ? Get.theme.colorScheme.surface.withOpacity(0.7)
+                      : Get.theme.colorScheme.onSecondary),
+            ),
+          ],
           SizedBox(
-            height: Get.height < 750 ? 5 : 7,
+            height: Get.height < 750 ? 12 : 15,
           ),
           // if (int.parse(countActivities)>0 )
           rowActivities(),
@@ -74,7 +112,7 @@ class SubjectCardWidget extends StatelessWidget {
           style: TextStyle(
               fontSize: Get.height < 750 ? 10 : 12,
               fontWeight: FontWeight.normal,
-              color: Get.theme.colorScheme.onSecondary),
+              color: file != null ? Get.theme.colorScheme.surface : Get.theme.colorScheme.onSecondary),
         ),
         const SizedBox(
           width: 7,
