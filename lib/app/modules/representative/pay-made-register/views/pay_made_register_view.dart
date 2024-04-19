@@ -40,7 +40,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     Text(
                       // DateFormat('dd/MM/yyyy hh:mm')
                       //     .format(controller.madePayment.fechaMovimiento),
-                      "${mapDays[controller.madePayment.fechaMovimiento.weekday]!.toLowerCase()} ${controller.madePayment.fechaMovimiento.day} de ${mapMonths[controller.madePayment.fechaMovimiento.month]} del ${controller.madePayment.fechaMovimiento.year}, ${DateFormat("HH:mm ").format(controller.madePayment.fechaMovimiento)}",
+                      "${mapDays[controller.madePayment.fechaMovimiento.weekday]!.toLowerCase()} ${controller.madePayment.fechaMovimiento.day} de ${mapMonths[controller.madePayment.fechaMovimiento.month]} del ${controller.madePayment.fechaMovimiento.year}, ${DateFormat("HH:mm:ss ").format(controller.madePayment.fechaMovimiento)}",
                       style: stileTextBasic,
                     ),
                     const SizedBox(

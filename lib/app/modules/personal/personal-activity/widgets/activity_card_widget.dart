@@ -141,7 +141,7 @@ class ActivityCardWidget extends StatelessWidget {
               if (activity?.fechaCreacion != null)
                 Text(
                   // "$strTime ${timeActivitie}  $tipoTiempo",
-                  "Creado el ${mapDays[activity?.fechaCreacion!.weekday]!.toLowerCase()} ${activity?.fechaCreacion!.day} de ${mapMonths[activity?.fechaCreacion!.month]} del ${activity?.fechaCreacion!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaCreacion!) : ""}",
+                  "Creado el ${mapDays[activity?.fechaCreacion!.weekday]!.toLowerCase()} ${activity?.fechaCreacion!.day} de ${mapMonths[activity?.fechaCreacion!.month]} del ${activity?.fechaCreacion!.year}, ${activity != null ? DateFormat("HH:mm:ss").format(activity!.fechaCreacion!) : ""}",
 
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 10 : 12,
@@ -229,7 +229,7 @@ class ActivityCardWidget extends StatelessWidget {
                       ),
                       Expanded(
                         child: Text(
-                          "${activity!.programado ?? false ? "Se mostró el " : "Programado para el"} ${mapDays[activity!.fechaProgramacion!.weekday]!.toLowerCase()} ${activity!.fechaProgramacion!.day} de ${mapMonths[activity!.fechaProgramacion!.month]} del ${activity!.fechaProgramacion!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaProgramacion!) : ""}",
+                          "${activity!.programado ?? false ? "Se mostró el " : "Programado para el"} ${mapDays[activity!.fechaProgramacion!.weekday]!.toLowerCase()} ${activity!.fechaProgramacion!.day} de ${mapMonths[activity!.fechaProgramacion!.month]} del ${activity!.fechaProgramacion!.year}, ${activity != null ? DateFormat("HH:mm:ss ").format(activity!.fechaProgramacion!) : ""}",
                           style: TextStyle(
                               fontSize: Get.height < 750 ? 10 : 12,
                               fontWeight: FontWeight.w500,
@@ -347,7 +347,7 @@ class ActivityCardWidget extends StatelessWidget {
               if (activity?.fechaEntrega != null)
                 Text(
                   activity!.entregar
-                      ? "${activity!.isActive ? "Entregan" : "Entregaron"} hasta el ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm ").format(activity!.fechaEntrega!) : ""}"
+                      ? "${activity!.isActive ? "Entregan" : "Entregaron"} hasta el ${mapDays[activity?.fechaEntrega!.weekday]!.toLowerCase()} ${activity?.fechaEntrega!.day} de ${mapMonths[activity?.fechaEntrega!.month]} del ${activity?.fechaEntrega!.year}, ${activity != null ? DateFormat("HH:mm:ss ").format(activity!.fechaEntrega!) : ""}"
                       : "Sin fecha de entrega",
                   style: TextStyle(
                     fontSize: Get.height < 750 ? 10 : 12,

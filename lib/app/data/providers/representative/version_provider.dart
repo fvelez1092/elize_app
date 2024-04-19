@@ -14,17 +14,18 @@ class VersionProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + userUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<VerionResponseModel> getVersions({
     int? idpersonaEstudiante,
     int? idrol,
+    required bool isPersonal,
     required String token,
   }) async {
     var response = await get(
-      '/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
+      '${(isPersonal ? personalUserUrl : ("$userUrl/representante"))}/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
       headers: {
         "x-access-token": token,
       },

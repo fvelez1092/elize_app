@@ -52,7 +52,7 @@ class GlobalMemory {
     Get.offAllNamed(Routes.login);
   }
 
-  Future<void> saveInstitutions(List<Institution> instituciones) async {
+  Future<void> saveInstitutions(List<Institution> instituciones) async {  
     // institutions = loginResponse.instituciones;
     institutions = instituciones;
     await box.write("instituciones", institutionsToJson(instituciones));

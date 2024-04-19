@@ -40,22 +40,28 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
                       Obx(() => Column(
                             children: controller.versions
                                 .map(
-                                  (e) => ExpansionTile(
-                                    title: versionMain(e),
-                                    tilePadding: const EdgeInsets.all(0),
-                                    childrenPadding: const EdgeInsets.all(0),
-                                    children: [
-                                      HtmlWidget(
-                                        e.descripcion,
-                                        textStyle: const TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        // overflow: TextOverflow.ellipsis,
-                                        // softWrap: false,
-                                        // maxLines: 2,
-                                      )
-                                    ],
+                                  (e) => Container(
+                                    // color: Colors.red.shade100,
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    child: ExpansionTile(
+                                      title: versionMain(e),
+                                      tilePadding: const EdgeInsets.all(0),
+                                      childrenPadding: const EdgeInsets.only(
+                                        bottom: 10,
+                                      ),
+                                      children: [
+                                        HtmlWidget(
+                                          e.descripcion,
+                                          textStyle: const TextStyle(
+                                            fontSize: 13,
+                                            // fontWeight: FontWeight.bold,
+                                          ),
+                                          // overflow: TextOverflow.ellipsis,
+                                          // softWrap: false,
+                                          // maxLines: 2,
+                                        )
+                                      ],
+                                    ),
                                   ),
                                 )
                                 .toList(),

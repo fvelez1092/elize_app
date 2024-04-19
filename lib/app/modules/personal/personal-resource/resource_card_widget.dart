@@ -89,7 +89,7 @@ class ResourceCardWidget extends StatelessWidget {
               if (resoure?.fechaCreacion != null) ...[
                 Text(
                   // "$strTime ${timeActivitie}  $tipoTiempo",
-                  "Creado el ${mapDays[resoure?.fechaCreacion!.weekday]!.toLowerCase()} ${resoure?.fechaCreacion!.day} de ${mapMonths[resoure?.fechaCreacion!.month]} del ${resoure?.fechaCreacion!.year}, ${resoure != null ? DateFormat("HH:mm ").format(resoure!.fechaCreacion!) : ""}",
+                  "Creado el ${mapDays[resoure?.fechaCreacion!.weekday]!.toLowerCase()} ${resoure?.fechaCreacion!.day} de ${mapMonths[resoure?.fechaCreacion!.month]} del ${resoure?.fechaCreacion!.year}, ${resoure != null ? DateFormat("HH:mm:ss ").format(resoure!.fechaCreacion!) : ""}",
 
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 10 : 12,

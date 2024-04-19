@@ -31,13 +31,13 @@ class RepresentativesView extends GetView<RepresentativesController> {
               ),
               GestureDetector(
                 onTap: () async {
-                  if (!GlobalMemory.to.isPersonal &&
-                          (GlobalMemory.to.institution.tiposAccesos.length > 1 ||
-                              GlobalMemory.to.institutions!.length > 1) ||
-                      GlobalMemory.to.isPersonal &&
-                          (GlobalMemory.to.periodSelected.roles.length > 1 ||
-                              GlobalMemory.to.accessType.datosPersonal!.length > 1 ||
-                              GlobalMemory.to.institutions!.length > 1)) {
+                  var global = GlobalMemory.to;
+                  if (!global.isPersonal &&
+                          (global.institution.tiposAccesos.length > 1 || global.institutions!.length > 1) ||
+                      global.isPersonal &&
+                          (global.accessType.datosPersonal!.length > 1 ||
+                              global.institution.tiposAccesos.length > 1 ||
+                              global.institutions!.length > 1)) {
                     Get.back();
                   } else {
                     await GlobalMemory.to.logout();

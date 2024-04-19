@@ -50,16 +50,20 @@ void main() async {
           // locale: Get.deviceLocale,
           // fallbackLocale: const Locale('es', 'ES'),
 
-          localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
           // supportedLocales: const [
           //   Locale('es'),
           //   Locale('en'),
           // ],
 
-          locale: const Locale('en', ''), // Idioma predeterminado
-          fallbackLocale: const Locale('en', ''), // Idioma de respaldo
+          locale: const Locale('es', ''), // Idioma predeterminado
+          fallbackLocale: const Locale('es', ''), // Idioma de respaldo
           supportedLocales: const [
-            Locale('en', ''), // Inglés
+            // Locale('en', ''), // Inglés
             Locale('es', ''), // Español
             // Agregue más localizaciones según sea necesario
           ],

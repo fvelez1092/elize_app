@@ -125,7 +125,7 @@ class CreateActivityController extends GetxController {
       timeActivitieSelected = edit!.fechaEntrega == null ? null : TimeOfDay.fromDateTime(edit!.fechaEntrega!);
       if (edit!.fechaEntrega != null) {
         fechaActivitie.value =
-            "${mapDays[edit!.fechaEntrega!.weekday]!.toLowerCase()} ${edit!.fechaEntrega!.day} de ${mapMonths[edit!.fechaEntrega!.month]} del ${edit!.fechaEntrega!.year}, ${DateFormat("HH:mm ").format(edit!.fechaEntrega!)}";
+            "${mapDays[edit!.fechaEntrega!.weekday]!.toLowerCase()} ${edit!.fechaEntrega!.day} de ${mapMonths[edit!.fechaEntrega!.month]} del ${edit!.fechaEntrega!.year}, ${DateFormat("HH:mm:ss").format(edit!.fechaEntrega!)}";
       }
 
       dateProgramatedSelected = edit!.fechaProgramacion;
@@ -305,6 +305,7 @@ class CreateActivityController extends GetxController {
                 .map((e) => e.id)
                 .toList()
                 .join(","), // idEstudiantes
+        comunicado: edit?.comunicado,
         idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
         idInstitucion: GlobalMemory.to.institution.idinstitucion,
         token: dashboardController.modules.token,

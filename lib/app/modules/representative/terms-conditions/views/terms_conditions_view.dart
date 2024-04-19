@@ -28,16 +28,6 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
                     children: [
                       const LogoWidget(),
                       const SizedBox(height: 15),
-                      Center(
-                        child: Text("Terminos y condiciones",
-                            style: TextStyle(
-                              fontSize: 17,
-                              color: Get.theme.colorScheme.primary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            textAlign: TextAlign.center),
-                      ),
-                      const SizedBox(height: 15),
                       HtmlWidget(
                         dashboardController.modules.terminosCondiciones,
                       )

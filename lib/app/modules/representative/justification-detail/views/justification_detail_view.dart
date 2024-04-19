@@ -82,7 +82,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
             height: Get.height < 750 ? 7 : 10,
           ),
           Text(
-            "${mapDays[controller.justi.fechainicio.weekday]!} ${controller.justi.fechainicio.day} de ${mapMonths[controller.justi.fechainicio.month]} del ${controller.justi.fechainicio.year}, ${DateFormat("HH:mm ").format(controller.justi.fechainicio)} ",
+            "${mapDays[controller.justi.fechainicio.weekday]!} ${controller.justi.fechainicio.day} de ${mapMonths[controller.justi.fechainicio.month]} del ${controller.justi.fechainicio.year}, ${DateFormat("HH:mm:ss ").format(controller.justi.fechainicio)} ",
             style: TextStyle(
               fontSize: Get.height < 750 ? 10 : 12,
               // letterSpacing: 1,
@@ -135,7 +135,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
             ),
           if (controller.justi.fechaRevision != null)
             Text(
-              "${mapDays[controller.justi.fechaRevision!.weekday]!.toLowerCase()} ${controller.justi.fechaRevision!.day} de ${mapMonths[controller.justi.fechaRevision!.month]} del ${controller.justi.fechaRevision!.year}, ${DateFormat("HH:mm").format(controller.justi.fechaRevision!)} ",
+              "${mapDays[controller.justi.fechaRevision!.weekday]!.toLowerCase()} ${controller.justi.fechaRevision!.day} de ${mapMonths[controller.justi.fechaRevision!.month]} del ${controller.justi.fechaRevision!.year}, ${DateFormat("HH:mm:ss").format(controller.justi.fechaRevision!)} ",
               style: TextStyle(
                 fontSize: Get.height < 750 ? 12 : 14,
                 // letterSpacing: 1,

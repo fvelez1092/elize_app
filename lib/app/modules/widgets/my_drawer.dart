@@ -3,6 +3,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -35,29 +36,21 @@ class MyDrawer extends StatelessWidget {
             // if (!GlobalMemory.to.isPersonal)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                        (GlobalMemory.to.isPersonal
-                            ? dashboardController.modules.logoPeriodo != null
-                            : dashboardController.representativeSelected!.logoPeriodo != null)
-                    ? Image.network(
-                        GlobalMemory.to.isPersonal
-                            ? "$filesUrl/${dashboardController.modules.logoPeriodo!.path}"
-                            : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
-                        width: double.infinity,
-                        height: Get.height * 0.08,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.center,
-                        // cacheHeight: 20 ,
-                      )
-                    : Image.asset(
-                        "assets/images/elize_logo.png",
-                        width: double.infinity,
-                        height: Get.height * 0.08,
-                        fit: BoxFit.contain,
-                        // color: Get.theme.colorScheme.onSurface,
-                      ),
-              ),
+              child: Obx(() => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                      (GlobalMemory.to.isPersonal
+                          ? dashboardController.modules.logoPeriodo != null
+                          : dashboardController.representativeSelected!.logoPeriodo != null)
+                  ? Image.network(
+                      GlobalMemory.to.isPersonal
+                          ? "$filesUrl/${dashboardController.modules.logoPeriodo!.path}"
+                          : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
+                      width: double.infinity,
+                      height: Get.height * 0.08,
+                      fit: BoxFit.contain,
+                      alignment: Alignment.center,
+                      // cacheHeight: 20 ,
+                    )
+                  : const LogoWidget()),
             ),
             const SizedBox(height: 10),
             Padding(

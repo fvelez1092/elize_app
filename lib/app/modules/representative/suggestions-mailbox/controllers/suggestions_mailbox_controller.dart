@@ -28,13 +28,14 @@ class SuggestionsMailboxController extends GetxController {
           idpersonaEstudiante: dashboardController.representativeSelected?.idpersonaEstudiante,
           idUsuario: GlobalMemory.to.institution.idusuario,
           token: dashboardController.modules.token,
+          isPersonal: GlobalMemory.to.isPersonal,
           sugerencia: text);
       if (response.ok) {
         Get.back();
         Get.back();
-        showSnackBar(response.observacion??"Sugerencia enviada correctamente", type: TypeSnackBar.info);
+        showSnackBar(response.observacion ?? "Sugerencia enviada correctamente", type: TypeSnackBar.success);
       } else {
-         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
           showSnackBar(response.observacion ?? "Error al enviar sugerencia", type: TypeSnackBar.warning);

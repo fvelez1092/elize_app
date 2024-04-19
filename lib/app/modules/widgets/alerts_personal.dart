@@ -27,7 +27,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
   final dateview = "".obs;
   if (fechaDeberExtendido != null) {
     dateview.value =
-        "${mapDays[fechaDeberExtendido.weekday]!.toLowerCase()} ${fechaDeberExtendido.day} de ${mapMonths[fechaDeberExtendido.month]} del ${fechaDeberExtendido.year}, ${DateFormat.jm().format(DateTime(fechaDeberExtendido.year, fechaDeberExtendido.month, fechaDeberExtendido.day, fechaDeberExtendido.hour, fechaDeberExtendido.minute))}";
+        "${mapDays[fechaDeberExtendido.weekday]!.toLowerCase()} ${fechaDeberExtendido.day} de ${mapMonths[fechaDeberExtendido.month]} del ${fechaDeberExtendido.year}, ${DateFormat("HH:mm:ss").format(fechaDeberExtendido)}";
   }
 
   // var length = 10;
@@ -184,7 +184,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                                 timeDeberExtendido = time;
                                 if (date != null && time != null) {
                                   dateview.value =
-                                      "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}";
+                                      "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat("HH:mm:ss").format(date)}";
                                 } else {
                                   dateview.value = "";
                                 }
@@ -462,7 +462,7 @@ modalHabilitarAllStudents(
                               timeDeberExtendido = time;
                               if (date != null && time != null) {
                                 dateview.value =
-                                    "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}";
+                                    "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat("HH:mm:ss").format(date)}";
                               } else {
                                 dateview.value = "";
                               }

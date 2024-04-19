@@ -119,7 +119,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                   height: Get.height < 750 ? 7 : 10,
                 ),
                 Text(
-                  'finaliza el ${activity!.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity!.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("HH:mm").format(activity!.detalleEntrega.fechaEntrega)} ',
+                  'finaliza el ${activity!.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity!.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("HH:mm:ss").format(activity!.detalleEntrega.fechaEntrega)} ',
                   style: TextStyle(
                     fontSize: Get.height < 750 ? 8 : 10,
                     fontWeight: FontWeight.w500,

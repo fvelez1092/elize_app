@@ -94,7 +94,7 @@ class CardTaskWidget extends StatelessWidget {
         if (activitie.detalleActividad.fechaCreacion != null)
           Text(
             // "$strTime ${timeActivitie}  $tipoTiempo",
-            "Creado el ${mapDays[activitie.detalleActividad.fechaCreacion!.weekday]!.toLowerCase()} ${activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[activitie.detalleActividad.fechaCreacion!.month]} del ${activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(activitie.detalleActividad.fechaCreacion!)}",
+            "Creado el ${mapDays[activitie.detalleActividad.fechaCreacion!.weekday]!.toLowerCase()} ${activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[activitie.detalleActividad.fechaCreacion!.month]} del ${activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(activitie.detalleActividad.fechaCreacion!)}",
 
             style: TextStyle(
                 fontSize: Get.height < 750 ? 10 : 12,

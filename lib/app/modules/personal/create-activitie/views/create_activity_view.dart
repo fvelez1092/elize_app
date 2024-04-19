@@ -35,11 +35,6 @@ class CreateActivityView extends GetView<CreateActivityController> {
                   Get.back();
                 },
                 actions: [
-                  // btn save
-                  // Obx(
-                  //   () => controller.isLoading.value
-                  //       ? const CircularProgressIndicator()
-                  //       :
                   InkWell(
                     onTap: () async {
                       if (controller.isLoading.value) return;
@@ -74,6 +69,9 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                     text: "Programar actividad",
                                     fecha: controller.dateProgramatedSelected,
                                     callback: (DateTime? date, TimeOfDay? time) => {
+                                          controller.isProgramated.value = false,
+                                          controller.isProgramated.value = true,
+
                                           controller.dateProgramatedSelected = date,
                                           controller.timeProgramatedSelected = time,
                                           controller.isProgramated.value = date != null && time != null
@@ -113,7 +111,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                   // elevacion
                                 ),
                                 child: Text(
-                                  "Actividad programada para el ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat.jm().format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
+                                  "Actividad programada para el ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat("HH:mm:ss").format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
                                   style: TextStyle(
                                     color: ColorsApp.black,
                                     fontWeight: FontWeight.normal,
@@ -347,7 +345,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       controller.timeActivitieSelected = time,
                       if (date != null && time != null)
                         controller.fechaActivitie.value =
-                            "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat.jm().format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}"
+                            "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat("HH:mm:ss").format(DateTime(date.year, date.month, date.day, time.hour, time.minute))}"
                       else
                         controller.fechaActivitie.value = ""
                     },

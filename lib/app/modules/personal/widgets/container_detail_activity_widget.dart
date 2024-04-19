@@ -44,7 +44,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
               Text("Fecha de creación:", style: style2),
               SizedBox(height: Get.height < 750 ? 3 : 5),
               Text(
-                  "${mapDays[activity.fechaCreacion!.weekday]!} ${activity.fechaCreacion!.day} de ${mapMonths[activity.fechaCreacion!.month]} del ${activity.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(activity.fechaCreacion!)}",
+                  "${mapDays[activity.fechaCreacion!.weekday]!} ${activity.fechaCreacion!.day} de ${mapMonths[activity.fechaCreacion!.month]} del ${activity.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(activity.fechaCreacion!)}",
                   style: style),
               SizedBox(height: Get.height < 750 ? 7 : 10)
             ],

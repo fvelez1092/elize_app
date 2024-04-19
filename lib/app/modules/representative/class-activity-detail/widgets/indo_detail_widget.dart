@@ -143,7 +143,7 @@ class InfoDetailWidget extends StatelessWidget {
             if (controller.activitie.detalleActividad.fechaCreacion != null) SizedBox(height: Get.height < 750 ? 3 : 5),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
               Text(
-                  "${mapDays[controller.activitie.detalleActividad.fechaCreacion!.weekday]!} ${controller.activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[controller.activitie.detalleActividad.fechaCreacion!.month]} del ${controller.activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm ").format(controller.activitie.detalleActividad.fechaCreacion!)}",
+                  "${mapDays[controller.activitie.detalleActividad.fechaCreacion!.weekday]!} ${controller.activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[controller.activitie.detalleActividad.fechaCreacion!.month]} del ${controller.activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.activitie.detalleActividad.fechaCreacion!)}",
                   style: style),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
               SizedBox(height: Get.height < 750 ? 7 : 10),

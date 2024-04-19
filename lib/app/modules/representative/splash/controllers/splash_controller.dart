@@ -119,11 +119,16 @@ class SplashController extends GetxController {
 
             if (GlobalMemory.to.accessType.datosPersonal != null) {
               nextRoute = Routes.period;
+              // si tengo solo un periodo
+              if (GlobalMemory.to.accessType.datosPersonal!.length == 1) {
+                await GlobalMemory.to.savePeriodSelected(0);
+                nextRoute = Routes.representatives;
+              }
             } else {
               nextRoute = Routes.representatives;
             }
           }
-          if (GlobalMemory.to.institutions!.length > 1) {
+          if (GlobalMemory.to.institutions!.length > 1 && GlobalMemory.to.institution.tiposAccesos.length > 1) {
             Get.toNamed(nextRoute);
           } else {
             Get.offAndToNamed(nextRoute);

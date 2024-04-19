@@ -63,7 +63,7 @@ class CardMadePayWidget extends StatelessWidget {
       children: [
         Text(
             // DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
-            '${madePayment.fechaMovimiento.day} de ${mapMonths[madePayment.fechaMovimiento.month]} a las ${DateFormat("HH:mm").format(madePayment.fechaMovimiento)} ',
+            '${madePayment.fechaMovimiento.day} de ${mapMonths[madePayment.fechaMovimiento.month]} a las ${DateFormat("HH:mm:ss").format(madePayment.fechaMovimiento)} ',
             style: TextStyle(
                 fontSize: Get.height < 750 ? 12 : 14, color: ColorsApp.lineDrawer, fontWeight: FontWeight.w400)),
         Text("\$${total.toStringAsFixed(2)}",

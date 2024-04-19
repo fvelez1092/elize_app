@@ -41,6 +41,7 @@ class ActivityProvider extends GetConnect {
     return response.body;
   }
 
+  // crear o editar
   Future<ActivityResponseModel> createActivitie(
       {int? id,
       required bool estado,
@@ -67,7 +68,7 @@ class ActivityProvider extends GetConnect {
       required bool comentarios,
       required bool? programar,
       required String? fechaProgramacion,
-      // comunicado,
+      bool? comunicado,
       // required String idTipoComunicacion,
       required String? idEstudiantes,
       required int idPeriodo,
@@ -99,7 +100,7 @@ class ActivityProvider extends GetConnect {
       "comentarios": comentarios,
       "programar": programar,
       "fechaProgramacion": fechaProgramacion,
-      // "comunicado": comunicado,
+      "comunicado": comunicado,
       // "idTipoComunicacion": idTipoComunicacion,
       "idEstudiantes": idEstudiantes,
       "idPeriodo": idPeriodo,
