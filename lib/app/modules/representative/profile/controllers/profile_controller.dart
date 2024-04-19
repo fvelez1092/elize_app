@@ -5,6 +5,7 @@ import 'package:elize/app/data/providers/representative/perfil_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -30,10 +31,8 @@ class ProfileController extends GetxController {
     await getProfile();
     ciController = TextEditingController(text: profile?.cedula ?? "");
     namesController = TextEditingController(text: profile?.nombres ?? "");
-    lastNameMotherController =
-        TextEditingController(text: profile?.apellidoMaterno ?? "");
-    lastNamepatherController =
-        TextEditingController(text: profile?.apellidoPaterno ?? "");
+    lastNameMotherController = TextEditingController(text: profile?.apellidoMaterno ?? "");
+    lastNamepatherController = TextEditingController(text: profile?.apellidoPaterno ?? "");
     emailController = TextEditingController(text: profile?.correo ?? "");
     phoneController = TextEditingController(text: profile?.celular ?? "");
     addressController = TextEditingController(text: profile?.direccion ?? "");
@@ -42,33 +41,44 @@ class ProfileController extends GetxController {
   }
 
   Future<void> getProfile() async {
-    isloading.value = true;
-    await EasyLoading.show(
-      dismissOnTap: false,
-      status: 'Cargando...',
-      maskType: EasyLoadingMaskType.black,
-    );
-    int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+    try {
+      isloading.value = true;
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
 
-    var representative = GlobalMemory.to.representatives!.firstWhere(
-        (element) => element.idpersonaEstudiante == idRepresentativeActual);
+      var representative = GlobalMemory.to.representatives!
+          .firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
 
-    var response = await provider.getPerfil(
-        idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: representative.idpersonaEstudiante,
-        token: dashboardController.modules.token);
-    await EasyLoading.dismiss();
-    if (response.ok) {
-      profile = response.datos![0];
+      var response = await provider.getPerfil(
+          idpersona: GlobalMemory.to.institution.idpersona,
+          idpersonaEstudiante: representative.idpersonaEstudiante,
+          token: dashboardController.modules.token);
+      await EasyLoading.dismiss();
+      if (response.ok) {
+        profile = response.datos![0];
 
-      // showBottomPerfil(Get.context!, profile);
-    } else {
-      if (response.exit == true && GlobalMemory.to.isLogout == false) {
-        logout(text: response.observacion);
+        // showBottomPerfil(Get.context!, profile);
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      await EasyLoading.dismiss();
+      // if (!isFirst) {
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // }
     }
+
     isloading.value = false;
   }
 
@@ -88,8 +98,8 @@ class ProfileController extends GetxController {
     );
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
 
-    var representative = GlobalMemory.to.representatives!.firstWhere(
-        (element) => element.idpersonaEstudiante == idRepresentativeActual);
+    var representative =
+        GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
     var profileToSend = Perfil.fromJson(profile!.toJson());
     profileToSend.nombres = namesController.text;
     profileToSend.apellidoMaterno = lastNameMotherController.text;

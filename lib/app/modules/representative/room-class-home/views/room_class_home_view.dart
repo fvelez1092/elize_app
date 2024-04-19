@@ -32,71 +32,38 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
         () => BodyWidget(
           children: [
             ContainerSectionWidget(
-              file: Get.find<DashboardRoomClassController>().classRoom.fotoClase,
+              file: dashboardController.classRoom.fotoClase,
               children: [
                 Text(
                   'Información de la clase',
                   style: styleTitle,
                 ),
                 SizedBox(height: Get.height < 750 ? 5 : 7),
-                Skeleton(
-                  isLoading: controller.isLoading.value,
-                  skeleton: Container(
-                    width: Get.width * 0.4,
-                    height: Get.height < 750 ? 12 : 14,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: Text(
-                    controller.resume?.detalleClase.clase ?? "",
-                    style: styleTitle2.copyWith(
-                        color: Get.find<DashboardRoomClassController>().classRoom.fotoClase != null
-                            ? Get.theme.colorScheme.surface
-                            : Get.theme.colorScheme.primaryContainer),
-                  ),
+                Text(
+                  controller.resume?.detalleClase.clase ?? "",
+                  style: styleTitle2.copyWith(
+                      color: dashboardController.classRoom.fotoClase != null
+                          ? Get.theme.colorScheme.surface
+                          : Get.theme.colorScheme.primaryContainer),
                 ),
                 SizedBox(height: Get.height < 750 ? 5 : 7),
-                Skeleton(
-                  isLoading: controller.isLoading.value,
-                  skeleton: Container(
-                    width: Get.width * 0.4,
-                    height: Get.height < 750 ? 10 : 12,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: Text(
-                    controller.resume?.detalleClase.docente ?? "",
-                    style: styleSubTitle.copyWith(
-                        color: Get.find<DashboardRoomClassController>().classRoom.fotoClase != null
-                            ? Get.theme.colorScheme.surface
-                            : Get.theme.colorScheme.onPrimary),
-                  ),
+                Text(
+                  controller.resume?.detalleClase.docente ?? "",
+                  style: styleSubTitle.copyWith(
+                      color: dashboardController.classRoom.fotoClase != null
+                          ? Get.theme.colorScheme.surface
+                          : Get.theme.colorScheme.onPrimary),
                 ),
                 if (dashboardController.classRoom.descripcionClase != null) SizedBox(height: Get.height < 750 ? 5 : 7),
                 if (dashboardController.classRoom.descripcionClase != null &&
                     dashboardController.classRoom.descripcionClase!.isNotEmpty)
-                  Skeleton(
-                    isLoading: controller.isLoading.value,
-                    skeleton: Container(
-                      width: Get.width * 0.4,
-                      height: Get.height < 750 ? 10 : 12,
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                  Text(
+                    dashboardController.classRoom.descripcionClase ?? "",
+                    style: styleSubTitle2.copyWith(
+                      color: Get.theme.colorScheme.surface.withOpacity(0.7),
                     ),
-                    child: Text(
-                      dashboardController.classRoom.descripcionClase ?? "",
-                      style: styleSubTitle2.copyWith(
-                        color: Get.theme.colorScheme.surface.withOpacity(0.7),
-                      ),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                   ),
               ],
             ),

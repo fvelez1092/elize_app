@@ -288,22 +288,25 @@ class MyDrawer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Obx(
-              () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                      dashboardController.representativeSelected!.rutaFoto != null
-                  ? Image.network(
-                      "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
-                      width: 30,
-                      height: 30,
-                      fit: BoxFit.contain,
-                    )
-                  : Image.asset(
-                      "assets/images/boy_1.png",
-                      width: 30,
-                      height: 30,
-                      fit: BoxFit.contain,
-                      // color: Get.theme.colorScheme.onSurface,
-                    ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(50),
+              child: Obx(
+                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                        dashboardController.modules.fotoPerfil != null
+                    ? Image.network(
+                        "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
+                        width: 30,
+                        height: 30,
+                        fit: BoxFit.cover,
+                      )
+                    : Image.asset(
+                        "assets/images/app_logo2.png",
+                        width: 30,
+                        height: 30,
+                        fit: BoxFit.contain,
+                        // color: Get.theme.colorScheme.onSurface,
+                      ),
+              ),
             ),
             const SizedBox(width: 5),
             Expanded(

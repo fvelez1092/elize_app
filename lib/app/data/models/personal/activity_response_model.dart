@@ -52,6 +52,7 @@ class Activity {
   int? idcursoparalelo;
   String? curso;
   String? paralelo;
+  String? cursoParalelo;
   String? seccion;
   String? especialidad;
   List<EstudianteTarget>? estudiantes;
@@ -107,6 +108,7 @@ class Activity {
     this.idcursoparalelo,
     this.curso,
     this.paralelo,
+    this.cursoParalelo,
     this.seccion,
     this.especialidad,
     this.estudiantes,
@@ -163,6 +165,7 @@ class Activity {
       idcursoparalelo: json["idcursoparalelo"],
       curso: json["curso"],
       paralelo: json["paralelo"],
+      cursoParalelo: json["curso_paralelo"],
       seccion: json["seccion"],
       especialidad: json["especialidad"],
       estudiantes: json["estudiantes"] == null
@@ -189,11 +192,11 @@ class Activity {
       instruccionesArchivo:
           json["instrucciones_archivo"] != null ? MyFiles.fromJson(jsonDecode(json["instrucciones_archivo"])) : null,
       instrucciones: json["instrucciones"],
-      calificable: json["calificable"]??false,
+      calificable: json["calificable"] ?? false,
       mostrarCalificacion: json["mostrar_calificacion"],
-      archivos: json["archivos"]??false,
-      comentarios: json["comentarios"]??false,
-      programar: json["programar"]?? false,
+      archivos: json["archivos"] ?? false,
+      comentarios: json["comentarios"] ?? false,
+      programar: json["programar"] ?? false,
       fechaProgramacion: json["fecha_programacion"] == null ? null : DateTime.parse(json["fecha_programacion"]),
       programado: json["programado"],
       fechaCreacion: json["fecha_creacion"] == null ? null : DateTime.parse(json["fecha_creacion"]),

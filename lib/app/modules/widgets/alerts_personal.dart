@@ -140,7 +140,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                 controller: observationController,
                 next: false,
               ),
-              if (activa && student.entrego)
+              if (activa)
                 Row(
                   children: [
                     Obx(

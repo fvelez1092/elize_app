@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/representative/partial_response_model.dart';
+import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -44,7 +45,11 @@ class DropDownButtonWidget extends StatelessWidget {
       selectedItemBuilder: (context) {
         return list
             .map((e) => Text(
-                  e is Map ? e['name'] : e.modalidadDetalle + " - " + e.nombre,
+                  e is Map
+                      ? e['name']
+                      :
+                      // aqui entra si es tipo Partial, ya que lo uso ,,, mejorar esto!!!
+                      e.nombre,
                   // overflow: TextOverflow.visible,
                   style: TextStyle(
                       color: Get.theme.colorScheme.primaryContainer,
@@ -68,23 +73,30 @@ class DropDownButtonWidget extends StatelessWidget {
       items: list
           .map((e) => DropdownMenuItem(
                 value: e is Map ? e['id'] : e.id.toString(),
+
                 enabled: e is Map
                     ? true
-                    : e.id < 0
+                    : e.id < 0 && e.id > -100
                         ? false
                         : true,
                 // alignment: Alignment.center,
-                child: Text(
-                  e is Map ? e['name'] : e.nombre,
-                  overflow: TextOverflow.visible,
-                  style: TextStyle(
-                    color: e is Partial && e.id < 0 ? Get.theme.colorScheme.primary : ColorsApp.textAppBarSection,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    overflow: TextOverflow.ellipsis,
+                child: ContainerTag(
+                  color: const Color(0xFFEBECF0),
+                  tag: itemSelected == e.id.toString(),
+                  child: Text(
+                    e is Map ? e['name'] : e.nombre,
+                    overflow: TextOverflow.visible,
+                    style: TextStyle(
+                      color: e is Partial && e.id < 0 && e.id > -100
+                          ? Get.theme.colorScheme.primary
+                          : ColorsApp.textAppBarSection,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    maxLines: 2,
+                    softWrap: true,
                   ),
-                  maxLines: 2,
-                  softWrap: true,
                 ),
               ))
           .toList(),

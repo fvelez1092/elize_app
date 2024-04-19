@@ -4,8 +4,7 @@
 
 import 'dart:convert';
 
-PartialResponseModel partialResponseModelFromJson(String str) =>
-    PartialResponseModel.fromJson(json.decode(str));
+PartialResponseModel partialResponseModelFromJson(String str) => PartialResponseModel.fromJson(json.decode(str));
 
 // String partialResponseModelToJson(PartialResponseModel data) =>
 //     json.encode(data.toJson());
@@ -25,13 +24,12 @@ class PartialResponseModel {
   Partials? datos;
   bool verNotas;
 
-  factory PartialResponseModel.fromJson(Map<String, dynamic> json) =>
-      PartialResponseModel(
+  factory PartialResponseModel.fromJson(Map<String, dynamic> json) => PartialResponseModel(
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
         datos: json["datos"] == null ? null : Partials.fromJson(json["datos"]),
-        verNotas: json["ver_notas"]??false,
+        verNotas: json["ver_notas"] ?? false,
       );
 
   // Map<String, dynamic> toJson() => {
@@ -89,87 +87,90 @@ List<Partial> partislfromJson(List<dynamic> json) {
 class Partial {
   Partial({
     required this.id,
-    required this.periodo,
+    // required this.periodo,
     required this.nombre,
-    required this.alias,
-    required this.idmodalidadDetalle,
-    required this.modalidadDetalle,
-    required this.aliasModalidad,
-    required this.idestadoParcial,
-    required this.estadoParcial,
-    required this.porcentaje,
-    required this.evaluacion,
-    required this.supletorio,
-    required this.fechaInicio,
-    required this.fechaFin,
-    required this.orden,
-    required this.enCurso,
-    required this.estado,
-    required this.creado,
-    required this.modificado,
+    this.tipo="",
+    // required this.alias,
+     this.idmodalidadDetalle=0,
+     this.modalidadDetalle="",
+    // required this.aliasModalidad,
+    // required this.idestadoParcial,
+     this.estadoParcial="",
+    // required this.porcentaje,
+    // required this.evaluacion,
+    // required this.supletorio,
+    // required this.fechaInicio,
+    // required this.fechaFin,
+    // required this.orden,
+     this.enCurso=false,
+    // required this.estado,
+    // required this.creado,
+    // required this.modificado,
   });
 
   int id;
-  int periodo;
+  // int periodo;
   String nombre;
-  String alias;
+  String tipo;
+  // String alias;
   int idmodalidadDetalle;
   String modalidadDetalle;
-  String aliasModalidad;
-  int idestadoParcial;
+  // String aliasModalidad;
+  // int idestadoParcial;
   String estadoParcial;
-  String porcentaje;
-  bool evaluacion;
-  bool supletorio;
-  DateTime fechaInicio;
-  DateTime fechaFin;
-  int orden;
+  // String porcentaje;
+  // bool evaluacion;
+  // bool supletorio;
+  // DateTime fechaInicio;
+  // DateTime fechaFin;
+  // int orden;
   bool enCurso;
-  bool estado;
-  String creado;
-  String? modificado;
+  // bool estado;
+  // String creado;
+  // String? modificado;
 
   factory Partial.fromJson(Map<String, dynamic> json) => Partial(
         id: json["id"],
-        periodo: json["periodo"],
+        // periodo: json["periodo"],
         nombre: json["nombre"],
-        alias: json["alias"],
+        tipo: json["tipo"],
+        // alias: json["alias"],
         idmodalidadDetalle: json["idmodalidad_detalle"],
         modalidadDetalle: json["modalidad_detalle"],
-        aliasModalidad: json["alias_modalidad"],
-        idestadoParcial: json["idestado_parcial"],
+        // aliasModalidad: json["alias_modalidad"],
+        // idestadoParcial: json["idestado_parcial"],
         estadoParcial: json["estado_parcial"],
-        porcentaje: json["porcentaje"],
-        evaluacion: json["evaluacion"],
-        supletorio: json["supletorio"],
-        fechaInicio: DateTime.parse(json["fecha_inicio"]),
-        fechaFin: DateTime.parse(json["fecha_fin"]),
-        orden: json["orden"],
+        // porcentaje: json["porcentaje"],
+        // evaluacion: json["evaluacion"],
+        // supletorio: json["supletorio"],
+        // fechaInicio: DateTime.parse(json["fecha_inicio"]),
+        // fechaFin: DateTime.parse(json["fecha_fin"]),
+        // orden: json["orden"],
         enCurso: json["en_curso"],
-        estado: json["estado"],
-        creado: json["creado"],
-        modificado: json["modificado"],
+        // estado: json["estado"],
+        // creado: json["creado"],
+        // modificado: json["modificado"],
       );
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "periodo": periodo,
-        "nombre": nombre,
-        "alias": alias,
-        "idmodalidad_detalle": idmodalidadDetalle,
-        "modalidad_detalle": modalidadDetalle,
-        "alias_modalidad": aliasModalidad,
-        "idestado_parcial": idestadoParcial,
-        "estado_parcial": estadoParcial,
-        "porcentaje": porcentaje,
-        "evaluacion": evaluacion,
-        "supletorio": supletorio,
-        "fecha_inicio": fechaInicio.toIso8601String(),
-        "fecha_fin": fechaFin.toIso8601String(),
-        "orden": orden,
-        "en_curso": enCurso,
-        "estado": estado,
-        "creado": creado,
-        "modificado": modificado,
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "id": id,
+  //       "periodo": periodo,
+  //       "nombre": nombre,
+  //       "alias": alias,
+  //       "idmodalidad_detalle": idmodalidadDetalle,
+  //       "modalidad_detalle": modalidadDetalle,
+  //       "alias_modalidad": aliasModalidad,
+  //       "idestado_parcial": idestadoParcial,
+  //       "estado_parcial": estadoParcial,
+  //       "porcentaje": porcentaje,
+  //       "evaluacion": evaluacion,
+  //       "supletorio": supletorio,
+  //       "fecha_inicio": fechaInicio.toIso8601String(),
+  //       "fecha_fin": fechaFin.toIso8601String(),
+  //       "orden": orden,
+  //       "en_curso": enCurso,
+  //       "estado": estado,
+  //       "creado": creado,
+  //       "modificado": modificado,
+  //     };
 }

@@ -156,16 +156,16 @@ class DashboardController extends GetxController {
           var representative =
               GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
           var response = await fetchInitialData(
-              idinstitucion: GlobalMemory.to.institution.idinstitucion,
-              idperiodo: representative.idperiodo,
-              idpersona: GlobalMemory.to.institution.idpersona,
-              idpersonaEstudiante: representative.idpersonaEstudiante,
-              indexRol: null,
-              idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-              tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-              // plataforma: "MÓVIL",
-              serie: GlobalMemory.to.userIdDevice!,
-              );
+            idinstitucion: GlobalMemory.to.institution.idinstitucion,
+            idperiodo: representative.idperiodo,
+            idpersona: GlobalMemory.to.institution.idpersona,
+            idpersonaEstudiante: representative.idpersonaEstudiante,
+            indexRol: null,
+            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+            // plataforma: "MÓVIL",
+            serie: GlobalMemory.to.userIdDevice!,
+          );
 
           if (response.ok) {
             // await GlobalMemory.to.saveModulesFromRepresentative(
@@ -222,7 +222,7 @@ class DashboardController extends GetxController {
         return;
       }
       if (GlobalMemory.to.isPersonal) {
-        if (GlobalMemory.to.periodSelected.roles[index].idrol != 10) {
+        if (GlobalMemory.to.periodSelected.roles[index].rol != "DOCENTE") {
           return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
         }
         GlobalMemory.to.rolSelectedIndex = index;

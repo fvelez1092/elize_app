@@ -32,29 +32,29 @@ class ProfileView extends GetView<ProfileController> {
                   ContainerSectionWidget(
                     children: [
                       Center(
-                        child: CircleAvatar(
-                            backgroundColor: Colors.transparent,
-                            radius: Get.height < 750 ? 30 : 35,
-                            child: Obx(
-                              // ignore: unrelated_type_equality_checks
-                              () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                                      (dashboardController.modules.fotoPerfil != null)
-                                  ? Image.network(
-                                      "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(100),
+                          child: Obx(
+                            // ignore: unrelated_type_equality_checks
+                            () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                                    (dashboardController.modules.fotoPerfil != null)
+                                ? Image.network(
+                                    "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
 
-                                      // width: 50,
-                                      // height: 50,
-                                      fit: BoxFit.contain,
-                                      // color: Get.theme.colorScheme.onSurface,
-                                    )
-                                  : Image.asset(
-                                      "assets/images/icon-elize-sinfondo.png",
-                                      width: 80,
-                                      height: 80,
-                                      fit: BoxFit.contain,
-                                      // color: Get.theme.colorScheme.onSurface,
-                                    ),
-                            )),
+                                    width: Get.height < 750 ? 70 : 75,
+                                    height: Get.height < 750 ? 70 : 75,
+                                    fit: BoxFit.cover,
+                                    // color: Get.theme.colorScheme.onSurface,
+                                  )
+                                : Image.asset(
+                                    "assets/images/app_logo2.png",
+                                    width: 80,
+                                    height: 80,
+                                    fit: BoxFit.contain,
+                                    // color: Get.theme.colorScheme.onSurface,
+                                  ),
+                          ),
+                        ),
                       ),
                       Obx(() => controller.isloading.value ? const SizedBox.shrink() : FormProfileWidget()),
                     ],

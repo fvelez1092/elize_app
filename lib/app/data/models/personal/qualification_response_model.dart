@@ -107,7 +107,7 @@ class Estudiante {
   factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
         idmatricula: jsonn["idMatricula"],
         estudiante: jsonn["estudiante"],
-        image: jsonn["foto"] == null ? null : MyFiles.fromJson(jsonn["foto"]),
+        image: jsonn["foto"] != null && jsonn["foto"]["nombre"] != null ? MyFiles.fromJson(jsonn["foto"]) : null,
         comentarioIcono: jsonn["comentarioIcono"],
         comentario: jsonn["comentario"],
         archivoIcono: jsonn["archivoIcono"],

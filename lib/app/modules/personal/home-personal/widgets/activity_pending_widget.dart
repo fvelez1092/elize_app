@@ -36,6 +36,16 @@ class ActivityPendingWidget extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
+                Text(
+                  activity!.cursoParalelo ?? '',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
+                  style: TextStyle(
+                      fontSize: Get.height < 750 ? 12 : 14,
+                      fontWeight: FontWeight.w400,
+                      color: Get.theme.colorScheme.onPrimary),
+                ),
                 SizedBox(
                   height: Get.height < 750 ? 4 : 6,
                 ),

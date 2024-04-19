@@ -19,9 +19,8 @@ class ConfirmPasswordController extends GetxController {
       GlobalMemory.to.institutionSelected = 0;
       GlobalMemory.to.updateRestablecer();
       Get.offAllNamed(Routes.splash);
-      showModal("Bien", "Contraseña cambiada con exito");
-    }
-    {
+      showSnackBar(response.observacion ?? "Error al cambiar la contraseña", type: TypeSnackBar.success);
+    } else {
       showSnackBar(response.observacion ?? "Error al cambiar la contraseña", type: TypeSnackBar.error);
     }
     isLoading(false);

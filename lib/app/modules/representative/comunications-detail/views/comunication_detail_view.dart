@@ -154,6 +154,54 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
               // fontWeight: FontWeight.w600,
             ),
           ),
+          Obx(
+            () => controller.isLoading.value ? const SizedBox.shrink() : detallesText(),
+          ),
+          Obx(() => controller.isLoading.value && controller.files.isNotEmpty
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (controller.files.isNotEmpty)
+                      SizedBox(
+                        height: Get.height < 750 ? 12 : 15,
+                      ),
+                    Text(
+                      "Archivos adjuntos:",
+                      style: TextStyle(
+                        fontSize: Get.height < 750 ? 12 : 14,
+                        // letterSpacing: 1,
+                        color: Get.theme.colorScheme.primaryContainer,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(
+                      height: Get.height < 750 ? 10 : 12,
+                    ),
+                    Wrap(
+                      children: controller.files
+                          .map(
+                            (element) => FileHtmlWidget(
+                              name: element.nombre,
+                              urlFile: element.path,
+                              margin: const EdgeInsets.only(bottom: 10),
+                              isDark: false,
+                            ),
+                          )
+                          .toList(),
+                    )
+                  ],
+                )
+              : const SizedBox.shrink())
+        ],
+      ),
+    );
+  }
+
+  Column detallesText() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (controller.comunication.detalle != null && controller.comunication.detalle!.isNotEmpty) ...[
           SizedBox(
             height: Get.height < 750 ? 12 : 15,
           ),
@@ -169,87 +217,17 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           SizedBox(
             height: Get.height < 750 ? 3 : 5,
           ),
-          Obx(
-            () => controller.isLoading.value ? const SizedBox.shrink() : detalleFiles(),
+          HtmlWidget(
+            controller.comunication.detalle ?? "",
+            // "<a href:'https://www.google.com'>google</a><h1>hola</h1>",
+            // textStyle: TextStyle(
+            //   fontSize: Get.height < 750 ? 12 : 14,
+            //   // letterSpacing: 1,
+            //   color: ColorsApp.titleDrawer,
+            //   // fontWeight: FontWeight.w600,
+            // ),
           ),
         ],
-      ),
-    );
-  }
-
-  Column detalleFiles() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        HtmlWidget(
-          controller.comunication.detalle ?? "",
-          // "<a href:'https://www.google.com'>google</a><h1>hola</h1>",
-          // textStyle: TextStyle(
-          //   fontSize: Get.height < 750 ? 12 : 14,
-          //   // letterSpacing: 1,
-          //   color: ColorsApp.titleDrawer,
-          //   // fontWeight: FontWeight.w600,
-          // ),
-        ),
-        if (controller.files.isNotEmpty)
-          SizedBox(
-            height: Get.height < 750 ? 12 : 15,
-          ),
-        if (controller.files.isNotEmpty)
-          Text(
-            "Archivos adjuntos:",
-            style: TextStyle(
-              fontSize: Get.height < 750 ? 12 : 14,
-              // letterSpacing: 1,
-              color: Get.theme.colorScheme.primaryContainer,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        if (controller.files.isNotEmpty)
-          SizedBox(
-            height: Get.height < 750 ? 10 : 12,
-          ),
-        Wrap(
-          children: controller.files
-              .map(
-                (element) => FileHtmlWidget(
-                  name: element.nombre,
-                  urlFile: element.path,
-                  margin: const EdgeInsets.only(bottom: 10),
-                  isDark: false,
-                ),
-              )
-
-              //    GestureDetector(
-              //     onTap: () async {
-              //       try {
-              //         final conecction =
-              //             ConnectionSubscriptionController.to.status.value;
-              //         if (conecction == ConnecctionStatus.offline) {
-              //           showSnackBar('¡No tienes conexión a internet!',
-              //               type: TypeSnackBar.warning);
-              //           // refreshController.refreshCompleted();
-              //           return;
-              //         }
-              //         _downloadFile(element.path, element.nombre);
-              //       } catch (e) {
-              //         if (kDebugMode) {
-              //           print(e);
-              //         }
-              //         showSnackBar(unexpectedError, type: TypeSnackBar.error);
-              //       }
-              //     },
-              //     child: shadeContainer(
-              //       element.nombre,
-              //       style: TextStyle(
-              //           fontSize: Get.height < 750 ? 10 : 14,
-              //           fontWeight: FontWeight.w700,
-              //           color: ColorsApp.blue),
-              //     ),
-              //   ),
-              // )
-              .toList(),
-        )
       ],
     );
   }

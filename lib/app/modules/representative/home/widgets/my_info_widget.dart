@@ -38,6 +38,8 @@ class MyInfoWidget extends StatelessWidget {
                           image:
                               // Image.network(
                               "$filesUrl/${dashboardController.representativeSelected!.rutaFoto}",
+                          height: Get.height < 750 ? 50 : 54,
+                          width: Get.height < 750 ? 50 : 54,
                           // width: 40,
                           // height: 40,
                           //   fit: BoxFit.contain,

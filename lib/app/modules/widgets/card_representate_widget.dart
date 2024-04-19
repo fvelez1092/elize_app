@@ -40,42 +40,47 @@ class CardRepresentateWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CircleAvatar(
-                backgroundColor: isPartials
-                    ? isSelected != null && !isSelected!
-                        ? Get.theme.colorScheme.surface
-                        : Get.theme.colorScheme.secondary
-                    : Colors.transparent,
-                radius: 22,
-                child: urlImage != null
-                    ? Obx(
-                        () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
-                            ? Image.network(
-                                "$filesUrl/$urlImage",
-                                fit: BoxFit.contain,
-                              )
-                            : Image.asset(
-                                "assets/images/icon-elize-sinfondo.png",
-                                width: 80,
-                                height: 80,
-                                fit: BoxFit.contain,
-                                // color: Get.theme.colorScheme.onSurface,
-                              ),
-                      )
-                    : isPartials
-                        ? Text(
-                            names.split("-")[0].trim().substring(0, 1).toUpperCase() +
-                                names.split("-")[1].trim().substring(0, 1).toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: 20,
-                                color: isSelected != null && isSelected!
-                                    ? Get.theme.colorScheme.surface
-                                    : Get.theme.colorScheme.secondaryContainer,
-                                fontWeight: FontWeight.w900))
-                        : Image.asset(
-                            'assets/images/icon-elize-sinfondo.png',
-                          )),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(50),
+              child: CircleAvatar(
+                  backgroundColor: isPartials
+                      ? isSelected != null && !isSelected!
+                          ? Get.theme.colorScheme.surface
+                          : Get.theme.colorScheme.secondary
+                      : Colors.transparent,
+                  radius: 22,
+                  child: urlImage != null
+                      ? Obx(
+                          () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                              ? Image.network(
+                                  "$filesUrl/$urlImage",
+                                  fit: BoxFit.cover,
+                                  height: 44,
+                                  width: 44,
+                                )
+                              : Image.asset(
+                                  "assets/images/app_logo2.png",
+                                  width: 44,
+                                  height: 44,
+                                  fit: BoxFit.cover,
+                                  // color: Get.theme.colorScheme.onSurface,
+                                ),
+                        )
+                      : isPartials
+                          ? Text(
+                              names.split("-")[0].trim().substring(0, 1).toUpperCase() +
+                                  names.split("-")[1].trim().substring(0, 1).toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontSize: 20,
+                                  color: isSelected != null && isSelected!
+                                      ? Get.theme.colorScheme.surface
+                                      : Get.theme.colorScheme.secondaryContainer,
+                                  fontWeight: FontWeight.w900))
+                          : Image.asset(
+                              'assets/images/icon-elize-sinfondo.png',
+                            )),
+            ),
             const SizedBox(
               width: 10,
             ),

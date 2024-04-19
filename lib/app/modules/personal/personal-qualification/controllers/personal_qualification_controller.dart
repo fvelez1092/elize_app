@@ -225,7 +225,8 @@ class PersonalQualificationController extends GetxController {
   }
 
   // function for put habilitarDeber habilitar p[lazo extendido]
-  void putHabilitarDeber(bool habilitarDeber, bool habilitarPlazoExtendido, DateTime? fechaPlazoExtendido, TimeOfDay? time) {
+  void putHabilitarDeber(
+      bool habilitarDeber, bool habilitarPlazoExtendido, DateTime? fechaPlazoExtendido, TimeOfDay? time) {
     for (var element in data!.estudiantes!) {
       if (studentsSelected[data!.estudiantes!.indexOf(element)].value) {
         // si son diferentes habilitarDeber, habilitarPlazoExtendido, fechaPlazoExtendido, changeModal = true
@@ -234,9 +235,12 @@ class PersonalQualificationController extends GetxController {
             element.fechaDeberExtendido != fechaPlazoExtendido) {
           element.changeModal = true;
         }
-        element.habilitarDeber = element.entrego ? habilitarDeber : false;
+        element.habilitarDeber = habilitarDeber;
         element.habilitarPlazoExtendido = habilitarPlazoExtendido;
-        element.fechaDeberExtendido = habilitarPlazoExtendido ? DateTime(fechaPlazoExtendido!.year, fechaPlazoExtendido.month, fechaPlazoExtendido.day, time!.hour, time.minute) : null;
+        element.fechaDeberExtendido = habilitarPlazoExtendido
+            ? DateTime(
+                fechaPlazoExtendido!.year, fechaPlazoExtendido.month, fechaPlazoExtendido.day, time!.hour, time.minute)
+            : null;
       }
     }
   }

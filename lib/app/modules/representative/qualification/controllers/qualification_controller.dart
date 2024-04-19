@@ -81,26 +81,18 @@ class QualificationController extends GetxController {
           // print(key);
           // print(value);
           partials.add(Partial(
-              id: i,
-              periodo: 5,
-              nombre: key,
-              alias: key,
-              idmodalidadDetalle: -1,
-              modalidadDetalle: "modalidadDetalle",
-              aliasModalidad: "aliasModalidad",
-              idestadoParcial: 11,
-              estadoParcial: "estadoParcial",
-              porcentaje: "60",
-              evaluacion: true,
-              supletorio: true,
-              fechaInicio: DateTime.now(),
-              fechaFin: DateTime.now(),
-              orden: 5,
-              enCurso: false,
-              estado: false,
-              creado: "creado",
-              modificado: "modificado"));
-          partials.addAll(value);
+            id: i,
+            nombre: key,
+          ));
+          for (var element in value) {
+            if (element.id == 0) {
+              element.id = i - 100;
+              partials.add(element);
+            } else {
+              partials.add(element);
+            }
+          }
+          // partials.addAll(value);
           i--;
         });
 
@@ -113,9 +105,11 @@ class QualificationController extends GetxController {
               // last variable "estado parcial" == "ABIERTO"
               partials.lastWhere((element) => element.enCurso);
           // }
-          if (isFirst) idPartialSelected.value = partialSelected.id.toString();
+          if (isFirst) {
+            idPartialSelected.value = partialSelected.id.toString();
+          }
+          await fetchNotes();
         }
-        await fetchNotes();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -162,8 +156,8 @@ class QualificationController extends GetxController {
 
       isLoadingN.value = true;
       notes = null;
-      var examen = partialSelected.evaluacion && !partialSelected.supletorio;
-      var nFinal = !partialSelected.evaluacion && partialSelected.supletorio;
+      // var examen = partialSelected.evaluacion && !partialSelected.supletorio;
+      // var nFinal = !partialSelected.evaluacion && partialSelected.supletorio;
       // await 3.delay();
       var response = await np.getNotes(
         idPediodo: dashboardController.representativeSelected!.idperiodo,
@@ -171,18 +165,7 @@ class QualificationController extends GetxController {
         idmatricula: dashboardController.representativeSelected!.idmatricula,
         idmodalidadDetalle: partialSelected.idmodalidadDetalle,
         idparcial: idPartialSelected.value,
-        evaluacion: partialSelected.evaluacion,
-        acumulado: examen || nFinal,
-        parciales: examen
-            ? [
-                partials
-                    .where((p0) => p0.idmodalidadDetalle == partialSelected.idmodalidadDetalle)
-                    .map((e) => e.id)
-                    .toList()
-              ]
-            : nFinal
-                ? partialsIdsWithoutFinal
-                : [],
+        tipo: partialSelected.tipo,
         token: dashboardController.modules.token,
       );
       // sort by date desc
@@ -200,7 +183,8 @@ class QualificationController extends GetxController {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      isLoadingN.value = false;
     }
-    isLoadingN.value = false;
   }
 }

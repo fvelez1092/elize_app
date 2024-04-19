@@ -55,8 +55,8 @@ class InstitutionalRepositoryView extends GetView<InstitutionalRepositoryControl
                   physics: AlwaysScrollableScrollPhysics(),
                   child: DontDataWidget(
                     svgDir: 'assets/svgs/icon-dont-justification.svg',
-                    textTitle: "Sin justificaciones",
-                    textSubtitle: "¡Al parecer aún no has enviado justificaciones!",
+                    textTitle: "Sin Documentos",
+                    textSubtitle: "¡Al parecer no hay documentos disponibles!",
                     // height: Get.height < 750 ? 70 : 80,
                     // width: Get.height < 750 ? 70 : 80,
                   ),
