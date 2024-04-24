@@ -20,10 +20,12 @@ class DashboardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
+      dialogStyle: Platform.isIOS
+          ? UpgradeDialogStyle.cupertino
+          : UpgradeDialogStyle.material,
+      showIgnore: false,
       upgrader: Upgrader(
-        dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
         durationUntilAlertAgain: const Duration(minutes: 30),
-        showIgnore: false,
       ),
       navigatorKey: Get.key,
       key: const Key('upgrade_alert'),
@@ -40,11 +42,14 @@ class DashboardView extends StatelessWidget {
               Obx(
                 () => MyAppBarWidget(
                   showChangeRepresentative: true,
-                  partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
+                  partials: controller.idModuleSelected.value == 1 ||
+                          controller.idModuleSelected.value == 7
                       ? null
                       : Get.find<HomePersonalController>().isLoadingc.value
                           ? []
-                          : Get.find<HomePersonalController>().dataPartial?.parciales,
+                          : Get.find<HomePersonalController>()
+                              .dataPartial
+                              ?.parciales,
                 ),
               ),
             if (!GlobalMemory.to.isPersonal)
@@ -60,8 +65,10 @@ class DashboardView extends StatelessWidget {
                   children: [
                     ...controller.modulesMain // call all my modules
                         .map((e) => GlobalMemory.to.isPersonal
-                            ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
-                            : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
+                            ? myModulesPersonal[e.icono] ??
+                                const Center(child: Text('no hay widget'))
+                            : myModules[e.icono] ??
+                                const Center(child: Text('no hay widget')))
                         .toList()
                         .cast<Widget>(),
                   ],
@@ -108,8 +115,10 @@ class DashboardView extends StatelessWidget {
         drawer: MyDrawer(),
         floatingActionButton: GlobalMemory.to.isPersonal
             ? SpeedDialPersonalWidget(
-                modulosDetalle:
-                    controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ?? [],
+                modulosDetalle: controller.modulesMain
+                        .firstWhereOrNull((element) => element.id == 13)
+                        ?.modulosDetalle! ??
+                    [],
               )
             : null,
       ),
