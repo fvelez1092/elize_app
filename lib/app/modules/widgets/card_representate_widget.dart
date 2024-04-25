@@ -34,7 +34,9 @@ class CardRepresentateWidget extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: isSelected != null && isSelected! ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
+          color: isSelected != null && isSelected!
+              ? Get.theme.colorScheme.primary
+              : Get.theme.colorScheme.onBackground,
           // color: Colors.red,
         ),
         child: Row(
@@ -51,7 +53,9 @@ class CardRepresentateWidget extends StatelessWidget {
                   radius: 22,
                   child: urlImage != null
                       ? Obx(
-                          () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                          () => ConnectionSubscriptionController
+                                      .to.status.value ==
+                                  ConnecctionStatus.online
                               ? Image.network(
                                   "$filesUrl/$urlImage",
                                   fit: BoxFit.cover,
@@ -68,14 +72,23 @@ class CardRepresentateWidget extends StatelessWidget {
                         )
                       : isPartials
                           ? Text(
-                              names.split("-")[0].trim().substring(0, 1).toUpperCase() +
-                                  names.split("-")[1].trim().substring(0, 1).toUpperCase(),
+                              names
+                                      .split("-")[0]
+                                      .trim()
+                                      .substring(0, 1)
+                                      .toUpperCase() +
+                                  names
+                                      .split("-")[1]
+                                      .trim()
+                                      .substring(0, 1)
+                                      .toUpperCase(),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   fontSize: 20,
                                   color: isSelected != null && isSelected!
                                       ? Get.theme.colorScheme.surface
-                                      : Get.theme.colorScheme.secondaryContainer,
+                                      : Get
+                                          .theme.colorScheme.secondaryContainer,
                                   fontWeight: FontWeight.w900))
                           : Image.asset(
                               'assets/images/icon-elize-sinfondo.png',
@@ -92,7 +105,11 @@ class CardRepresentateWidget extends StatelessWidget {
                   Text(
                     names,
                     style: TextStyle(
-                        fontSize: Get.height < 750 ? 12 : 14,
+                        fontSize: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 12
+                                : 14,
                         color: isSelected != null && isSelected!
                             ? Get.theme.colorScheme.surface
                             : Get.theme.colorScheme.secondaryContainer,
@@ -120,31 +137,49 @@ class CardRepresentateWidget extends StatelessWidget {
                           course!,
                           textAlign: TextAlign.start,
                           style: TextStyle(
-                              fontSize: Get.height < 750 ? 12 : 14,
+                              fontSize: Get.height < 700
+                                  ? 10
+                                  : Get.height < 750
+                                      ? 12
+                                      : 14,
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
-                              fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
+                              fontWeight: isSelected != null && isSelected!
+                                  ? FontWeight.w400
+                                  : FontWeight.normal),
                         ),
                         if (paralelo != null)
                           Text(
                             " - ",
                             style: TextStyle(
-                                fontSize: Get.height < 750 ? 12 : 14,
+                                fontSize: Get.height < 700
+                                    ? 10
+                                    : Get.height < 750
+                                        ? 12
+                                        : 14,
                                 color: isSelected != null && isSelected!
                                     ? Get.theme.colorScheme.surface
                                     : ColorsApp.titleDrawer,
-                                fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
+                                fontWeight: isSelected != null && isSelected!
+                                    ? FontWeight.w400
+                                    : FontWeight.normal),
                           ),
                         if (paralelo != null || modality != null)
                           Text(
                             "${paralelo ?? ""} ${modality ?? ""}",
                             style: TextStyle(
-                                fontSize: Get.height < 750 ? 12 : 14,
+                                fontSize: Get.height < 700
+                                    ? 10
+                                    : Get.height < 750
+                                        ? 12
+                                        : 14,
                                 color: isSelected != null && isSelected!
                                     ? Get.theme.colorScheme.surface
                                     : ColorsApp.titleDrawer,
-                                fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
+                                fontWeight: isSelected != null && isSelected!
+                                    ? FontWeight.w400
+                                    : FontWeight.normal),
                           ),
                       ],
                     ),

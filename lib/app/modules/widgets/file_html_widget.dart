@@ -23,9 +23,13 @@ class FileHtmlWidget extends StatelessWidget {
       // width: double.infinity,
       // height: 400,
       margin: margin,
-      padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 5 : 7),
+      padding: EdgeInsets.symmetric(
+          horizontal: Get.height < 750 ? 12 : 15,
+          vertical: Get.height < 750 ? 5 : 7),
       decoration: BoxDecoration(
-          color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
+          color: isDark
+              ? Get.theme.colorScheme.onBackground
+              : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(100)),
 
       child: HtmlWidget(
@@ -34,7 +38,7 @@ class FileHtmlWidget extends StatelessWidget {
         '''
       
       <a style="color: #009EF7;  
-        text-decoration: none; color: #009EF7; font-size: 14px ;
+        text-decoration: none; color: #009EF7;  ;
          
        font-weight: 600; 
        height: 100%;
@@ -42,10 +46,10 @@ class FileHtmlWidget extends StatelessWidget {
         href="${Uri.encodeFull("$filesUrl/$urlFile")}" target="_blank
         }">$name</a>
       ''',
-        // textStyle: TextStyle(
-        //   fontSize: Get.height < 750 ? 10 : 12,
-        //   fontWeight: FontWeight.w600,
-        // ),
+        textStyle: TextStyle(
+          fontSize: Get.height < 750 ? 10 : 12,
+          // fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

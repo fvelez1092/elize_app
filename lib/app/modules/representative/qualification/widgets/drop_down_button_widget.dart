@@ -6,7 +6,11 @@ import 'package:get/get.dart';
 
 // ignore: must_be_immutable
 class DropDownButtonWidget extends StatelessWidget {
-  DropDownButtonWidget({super.key, required this.list, required this.itemSelected, this.onChanged});
+  DropDownButtonWidget(
+      {super.key,
+      required this.list,
+      required this.itemSelected,
+      this.onChanged});
 
   final List<dynamic> list;
   String itemSelected;
@@ -38,6 +42,7 @@ class DropDownButtonWidget extends StatelessWidget {
       iconSize: 35,
       style: TextStyle(
         color: Get.theme.colorScheme.primary,
+        // color: Colors.red,
         fontSize: 14,
         fontWeight: FontWeight.w600,
         // overflow: TextOverflow.ellipsis,
@@ -53,7 +58,11 @@ class DropDownButtonWidget extends StatelessWidget {
                   // overflow: TextOverflow.visible,
                   style: TextStyle(
                       color: Get.theme.colorScheme.primaryContainer,
-                      fontSize: 14,
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 12
+                              : 14,
                       fontWeight: FontWeight.w600,
                       overflow: TextOverflow.fade
 
@@ -90,7 +99,11 @@ class DropDownButtonWidget extends StatelessWidget {
                       color: e is Partial && e.id < 0 && e.id > -100
                           ? Get.theme.colorScheme.primary
                           : ColorsApp.textAppBarSection,
-                      fontSize: 14,
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 12
+                              : 14,
                       fontWeight: FontWeight.w600,
                       overflow: TextOverflow.ellipsis,
                     ),

@@ -67,31 +67,51 @@ class SubjectCardWidget extends StatelessWidget {
         children: [
           Text(subject,
               style: TextStyle(
-                  fontSize: Get.height < 750 ? 15 : 17,
+                  fontSize: Get.height < 700
+                      ? 13
+                      : Get.height < 750
+                          ? 15
+                          : 17,
                   fontWeight: FontWeight.w800,
                   color: file != null
                       ? Get.theme.colorScheme.surface
                       : Get.theme.colorScheme.primaryContainer)),
           SizedBox(
-            height: Get.height < 750 ? 5 : 7,
+            height: Get.height < 700
+                ? 3
+                : Get.height < 750
+                    ? 5
+                    : 7,
           ),
           Text(teacher,
               style: TextStyle(
-                  fontSize: Get.height < 750 ? 10 : 12,
+                  fontSize: Get.height < 700
+                      ? 8
+                      : Get.height < 750
+                          ? 10
+                          : 12,
                   fontWeight: FontWeight.w500,
                   color: file != null
                       ? Get.theme.colorScheme.surface
                       : Get.theme.colorScheme.onPrimary)),
           if (description != null && description!.isNotEmpty) ...[
             SizedBox(
-              height: Get.height < 750 ? 5 : 7,
+              height: Get.height < 700
+                  ? 3
+                  : Get.height < 750
+                      ? 5
+                      : 7,
             ),
             Text(
               description!,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  fontSize: Get.height < 750 ? 10 : 12,
+                  fontSize: Get.height < 700
+                      ? 8
+                      : Get.height < 750
+                          ? 10
+                          : 12,
                   fontWeight: FontWeight.normal,
                   color: file != null
                       ? Get.theme.colorScheme.surface.withOpacity(0.7)
@@ -99,7 +119,11 @@ class SubjectCardWidget extends StatelessWidget {
             ),
           ],
           SizedBox(
-            height: Get.height < 750 ? 12 : 15,
+            height: Get.height < 700
+                ? 10
+                : Get.height < 750
+                    ? 12
+                    : 15,
           ),
           // if (int.parse(countActivities)>0 )
           rowActivities(),
@@ -116,7 +140,11 @@ class SubjectCardWidget extends StatelessWidget {
           countActivities +
               (int.parse(countActivities) == 1 ? " actividad" : " actividades"),
           style: TextStyle(
-              fontSize: Get.height < 750 ? 10 : 12,
+              fontSize: Get.height < 700
+                  ? 8
+                  : Get.height < 750
+                      ? 10
+                      : 12,
               fontWeight: FontWeight.normal,
               color: file != null
                   ? Get.theme.colorScheme.surface
@@ -139,7 +167,11 @@ class SubjectCardWidget extends StatelessWidget {
                     text:
                         "$conutActivitiesActive ${conutActivitiesActive == 1 ? "activa" : "activas"}",
                     style: TextStyle(
-                        fontSize: Get.height < 750 ? 10 : 12,
+                        fontSize: Get.height < 700
+                            ? 8
+                            : Get.height < 750
+                                ? 10
+                                : 12,
                         fontWeight: FontWeight.w700,
                         color: ColorsApp.success),
                     padding: const EdgeInsets.symmetric(

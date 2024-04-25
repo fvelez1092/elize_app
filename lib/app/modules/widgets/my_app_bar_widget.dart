@@ -65,7 +65,11 @@ class MyAppBarWidget extends StatelessWidget {
                     text!,
                     style: TextStyle(
                       color: Get.theme.colorScheme.onPrimary,
-                      fontSize: height < 800 ? 17 : 20,
+                      fontSize: height < 700
+                          ? 15
+                          : height < 750
+                              ? 17
+                              : 20,
                       fontWeight: FontWeight.w700,
                     ),
                     maxLines: 1,
@@ -74,10 +78,17 @@ class MyAppBarWidget extends StatelessWidget {
                 : Get.isRegistered<DashboardController>()
                     ? Obx(
                         () => Text(
-                          dashboardController.modulesMain[dashboardController.selectedIndex.value].modulo,
+                          dashboardController
+                              .modulesMain[
+                                  dashboardController.selectedIndex.value]
+                              .modulo,
                           style: TextStyle(
                             color: Get.theme.colorScheme.onPrimary,
-                            fontSize: height < 800 ? 17 : 20,
+                            fontSize: height < 750
+                                ? 15
+                                : height < 800
+                                    ? 17
+                                    : 20,
                             fontWeight: FontWeight.w700,
                           ),
                           maxLines: 2,
@@ -128,7 +139,9 @@ class MyAppBarWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(50),
                 ),
                 child: Icon(
-                  GlobalMemory.to.isPersonal ? Icons.dashboard_outlined : Icons.people,
+                  GlobalMemory.to.isPersonal
+                      ? Icons.dashboard_outlined
+                      : Icons.people,
                   size: Get.height < 750 ? 18 : 22,
                 ),
               ),

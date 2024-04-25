@@ -46,7 +46,11 @@ class LoginView extends GetView<LoginController> {
                   Text(
                     "Hola, ",
                     style: TextStyle(
-                        fontSize: height < 800 ? 17 : 20,
+                        fontSize: height < 700
+                            ? 14
+                            : height < 800
+                                ? 17
+                                : 20,
                         // height: 1.5,
                         fontWeight: FontWeight.w400,
                         color: Get.theme.colorScheme.primary),
@@ -55,7 +59,11 @@ class LoginView extends GetView<LoginController> {
                   Text(
                     "¡Bienvenido(a)! 👋🏼",
                     style: TextStyle(
-                        fontSize: height < 800 ? 17 : 20,
+                        fontSize: height < 700
+                            ? 14
+                            : height < 800
+                                ? 17
+                                : 20,
                         // height: 1.5,
                         fontWeight: FontWeight.w900,
                         color: Get.theme.colorScheme.primary),
@@ -72,7 +80,11 @@ class LoginView extends GetView<LoginController> {
                 child: Text(
                   "Ingresa tus credenciales para iniciar sesión",
                   style: TextStyle(
-                      fontSize: height < 800 ? 12 : 14,
+                      fontSize: height < 700
+                          ? 10
+                          : height < 750
+                              ? 12
+                              : 14,
                       // height: 1.5,
                       fontWeight: FontWeight.w400,
                       color: Get.theme.colorScheme.onPrimary),
