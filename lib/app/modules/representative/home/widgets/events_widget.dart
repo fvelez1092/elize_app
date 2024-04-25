@@ -58,10 +58,19 @@ class EventsWidget extends StatelessWidget {
           const SizedBox(
             height: 10,
           ),
-          
+
         if (events.isEmpty)
-          const Center(
-            child: Text("No hay eventos para hoy"),
+          Center(
+            child: Text(
+              "No hay eventos para hoy",
+              style: TextStyle(
+                fontSize: Get.height < 700
+                    ? 10
+                    : Get.height < 750
+                        ? 12
+                        : 14,
+              ),
+            ),
           ),
 
         ...listActivities(),
@@ -144,7 +153,11 @@ class EventsWidget extends StatelessWidget {
                             Text(
                               event.nombre,
                               style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: Get.height < 700
+                                      ? 10
+                                      : Get.height < 750
+                                          ? 12
+                                          : 14,
                                   fontWeight: FontWeight.w400,
                                   color: Get.theme.colorScheme.onPrimary),
                             ),
@@ -153,7 +166,11 @@ class EventsWidget extends StatelessWidget {
                             ),
                             HtmlWidget(event.descripcion,
                                 textStyle: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: Get.height < 700
+                                        ? 10
+                                        : Get.height < 750
+                                            ? 12
+                                            : 14,
                                     fontWeight: FontWeight.w700,
                                     color: Get.theme.colorScheme.onPrimary)),
                           ],

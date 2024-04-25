@@ -4,6 +4,7 @@ import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -14,7 +15,7 @@ class PayDetailView extends GetView<PayDetailController> {
   PayDetailView({Key? key}) : super(key: key);
 
   final stileTextBasic = TextStyle(
-      fontSize: 15,
+      fontSize: Get.height < 750 ? 13 : 12,
       fontWeight: FontWeight.w400,
       color: Get.theme.colorScheme.onPrimary);
   @override
@@ -104,7 +105,8 @@ class PayDetailView extends GetView<PayDetailController> {
                         children: [
                           Text("Total",
                               style: stileTextBasic.copyWith(
-                                  fontWeight: FontWeight.w800, fontSize: 17)),
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: Get.height < 750 ? 14 : 17)),
                           const Spacer(),
                           Text("\$${controller.total.toStringAsFixed(2)}",
                               style: stileTextBasic.copyWith(
@@ -149,9 +151,14 @@ class PayDetailView extends GetView<PayDetailController> {
               "Continuar",
               style: TextStyle(
                   color: Get.theme.colorScheme.surface,
-                  fontSize: 18,
+                  fontSize: Get.height < 700
+                      ? 14
+                      : Get.height < 750
+                          ? 16
+                          : 18,
                   fontWeight: FontWeight.bold),
             ),
+            const SizedBox(width: 5),
             Icon(
               Icons.arrow_forward_rounded,
               color: Get.theme.colorScheme.surface,
@@ -175,7 +182,8 @@ class PayDetailView extends GetView<PayDetailController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Productos"),
+          Text("Productos",
+              style: TextStyle(fontSize: Get.height < 750 ? 12 : 14)),
           const SizedBox(height: 8),
           // linea entrecortada de izq a derecha
           const SizedBox(
@@ -191,9 +199,11 @@ class PayDetailView extends GetView<PayDetailController> {
           ...products(),
           const SizedBox(height: 8),
 
-          const Text(
+          Text(
             "Detalle de pago",
-            // style: stileTextBasic.copyWith(fontWeight: FontWeight.w600),
+            style: TextStyle(
+                fontSize: Get.height < 750 ? 12 : 14,
+                fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 8),
           const SizedBox(
@@ -221,7 +231,10 @@ class PayDetailView extends GetView<PayDetailController> {
   Row otherItems(String text, String value) {
     return Row(
       children: [
-        Text(text, style: stileTextBasic),
+        Text(text,
+            style: stileTextBasic.copyWith(
+              fontSize: Get.height < 750 ? 12 : 14,
+            )),
         const Spacer(),
         Text(value,
             style: stileTextBasic.copyWith(fontWeight: FontWeight.w800)),
@@ -241,9 +254,11 @@ class PayDetailView extends GetView<PayDetailController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  p.producto,
-                  style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                Expanded(
+                  child: Text(
+                    p.producto,
+                    style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                  ),
                 ),
                 Text(
                   "\$${controller.collectingController.pays[e]!.toStringAsFixed(2)}",
@@ -278,6 +293,7 @@ class PayDetailView extends GetView<PayDetailController> {
             Text(
                 "${DateFormat('dd MMM').format(p.fechaInicio)} al ${DateFormat('dd MMM').format(p.fechaFin)}",
                 style: stileTextBasic.copyWith(
+                    fontSize: Get.height < 750 ? 11 : 13,
                     color: Get.theme.colorScheme.onSecondary)),
           ],
         ),

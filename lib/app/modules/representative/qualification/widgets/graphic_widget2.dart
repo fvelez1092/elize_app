@@ -1,6 +1,7 @@
 import 'package:d_chart/d_chart.dart';
 import 'package:elize/app/data/models/representative/note_response_model.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class GraphicWidget2 extends StatelessWidget {
   const GraphicWidget2({super.key, required this.data});
@@ -51,10 +52,15 @@ class GraphicWidget2 extends StatelessWidget {
       // domainLabelRotation: 90,
       // measureLabelRotation: 0,
 
-      barValue: (data, index) => data['domain'] + " ( " + data['measure'].toString() + " )",
+      barValue: (data, index) =>
+          data['domain'] + " ( " + data['measure'].toString() + " )",
       borderWidth: 2,
 
-      barValueFontSize: 12,
+      barValueFontSize: Get.height < 700
+          ? 6
+          : Get.height < 750
+              ? 9
+              : 12,
       axisLineTick: 2,
       axisLinePointTick: 0,
       axisLinePointWidth: 0,
@@ -68,8 +74,9 @@ class GraphicWidget2 extends StatelessWidget {
       // measureMax: int.parse(data.notaMaxima[0]),
       // tranform 10.00 to 10
 
-      measureMax: int.parse(
-          data.notaMaxima[0] is int ? data.notaMaxima[0].toString() : data.notaMaxima[0].toString().split(".")[0]),
+      measureMax: int.parse(data.notaMaxima[0] is int
+          ? data.notaMaxima[0].toString()
+          : data.notaMaxima[0].toString().split(".")[0]),
       measureMin: 0,
     );
   }

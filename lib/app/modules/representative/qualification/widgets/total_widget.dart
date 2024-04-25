@@ -5,7 +5,11 @@ import 'package:skeletons/skeletons.dart';
 
 class TotalWidget extends StatelessWidget {
   const TotalWidget(
-      {super.key, required this.textMessage1, required this.textTotal, required this.total, required this.isLoading});
+      {super.key,
+      required this.textMessage1,
+      required this.textTotal,
+      required this.total,
+      required this.isLoading});
   final String textMessage1;
   final String? textTotal;
   final String? total;
@@ -22,7 +26,11 @@ class TotalWidget extends StatelessWidget {
             children: [
               Text(textMessage1,
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 12 : 14,
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 12
+                              : 14,
                       fontWeight: FontWeight.w600,
                       color: Get.theme.colorScheme.onPrimary)),
               SizedBox(
@@ -31,18 +39,35 @@ class TotalWidget extends StatelessWidget {
               Skeleton(
                 isLoading: isLoading,
                 skeleton: Container(
-                  height: Get.height < 750 ? 12 : 14,
-                  width: Get.height < 750 ? 70 : 80,
+                  height: Get.height < 700
+                      ? 10
+                      : Get.height < 750
+                          ? 12
+                          : 14,
+                  width: Get.height < 700
+                      ? 60
+                      : Get.height < 750
+                          ? 70
+                          : 80,
                   decoration: BoxDecoration(
                     color: Colors.grey[300],
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
                 child: textTotal == null
-                    ? SizedBox(height: Get.height < 750 ? 12 : 14)
+                    ? SizedBox(
+                        height: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 12
+                                : 14)
                     : HtmlWidget(textTotal!,
                         textStyle: TextStyle(
-                          fontSize: Get.height < 750 ? 12 : 14,
+                          fontSize: Get.height < 700
+                              ? 10
+                              : Get.height < 750
+                                  ? 12
+                                  : 14,
                         )),
               ),
             ],
@@ -51,8 +76,16 @@ class TotalWidget extends StatelessWidget {
         Skeleton(
           isLoading: isLoading,
           skeleton: Container(
-            height: Get.height < 750 ? 22 : 16,
-            width: Get.height < 750 ? 36 : 40,
+            height: Get.height < 700
+                ? 12
+                : Get.height < 750
+                    ? 16
+                    : 22,
+            width: Get.height < 700
+                ? 30
+                : Get.height < 750
+                    ? 36
+                    : 40,
             decoration: BoxDecoration(
               color: Colors.grey[300],
               borderRadius: BorderRadius.circular(5),
@@ -63,7 +96,11 @@ class TotalWidget extends StatelessWidget {
               : HtmlWidget(
                   total!,
                   textStyle: TextStyle(
-                    fontSize: Get.height < 750 ? 22 : 26,
+                    fontSize: Get.height < 700
+                        ? 18
+                        : Get.height < 750
+                            ? 22
+                            : 26,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

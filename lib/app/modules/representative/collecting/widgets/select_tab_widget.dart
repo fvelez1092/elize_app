@@ -45,7 +45,9 @@ class SelectTabWidget extends StatelessWidget {
                       padding: const EdgeInsets.all(8.0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
-                        color: isFirstActivate.value == index ? Get.theme.colorScheme.surface : Colors.transparent,
+                        color: isFirstActivate.value == index
+                            ? Get.theme.colorScheme.surface
+                            : Colors.transparent,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -64,7 +66,11 @@ class SelectTabWidget extends StatelessWidget {
                             e,
                             style: TextStyle(
                               color: Get.theme.colorScheme.primaryContainer,
-                              fontSize: Get.height < 750 ? 13 : 15,
+                              fontSize: Get.height < 700
+                                  ? 9
+                                  : Get.height < 750
+                                      ? 13
+                                      : 15,
                               fontWeight: FontWeight.w700,
                             ),
                             textAlign: TextAlign.center,

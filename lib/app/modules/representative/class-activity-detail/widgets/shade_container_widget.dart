@@ -33,7 +33,11 @@ class ShadeContainerWidget extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
+          style: style ??
+              const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: ColorsApp.titleDrawer),
         ));
   }
 }

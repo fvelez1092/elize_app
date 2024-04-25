@@ -7,7 +7,8 @@ import 'package:intl/intl.dart';
 import 'package:skeletons/skeletons.dart';
 
 class NewComunicationWidget extends StatelessWidget {
-  const NewComunicationWidget({super.key, required this.comunication, this.loafing = true});
+  const NewComunicationWidget(
+      {super.key, required this.comunication, this.loafing = true});
   final Comunication? comunication;
   final bool loafing;
 
@@ -26,19 +27,29 @@ class NewComunicationWidget extends StatelessWidget {
               children: [
                 titleActivitie(),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
-                ),
+                    height: Get.height < 700
+                        ? 4
+                        : Get.height < 750
+                            ? 7
+                            : 10),
                 Text(
                   comunication!.asunto,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
+                      fontSize: Get.height < 700
+                          ? 8
+                          : Get.height < 750
+                              ? 10
+                              : 12,
                       fontWeight: FontWeight.w400,
                       color: Get.theme.colorScheme.primaryContainer),
                 ),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
-                ),
+                    height: Get.height < 700
+                        ? 4
+                        : Get.height < 750
+                            ? 7
+                            : 10),
                 // if (comunication!.aulaVirtual.habilitarPlazoExtendido)
 
                 Row(
@@ -56,13 +67,16 @@ class NewComunicationWidget extends StatelessWidget {
                           // fontWeight: FontWeight.bold,
                         ),
                       ),
-                    if (comunication!.prioridadComunicacion != PrioridadComunicacion.normal)
+                    if (comunication!.prioridadComunicacion !=
+                        PrioridadComunicacion.normal)
                       // const SizedBox(width: 5),
                       Icon(
-                        comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
+                        comunication!.prioridadComunicacion ==
+                                PrioridadComunicacion.urgente
                             ? Icons.error
                             : Icons.warning,
-                        color: comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
+                        color: comunication!.prioridadComunicacion ==
+                                PrioridadComunicacion.urgente
                             ? Get.theme.colorScheme.onError
                             : ColorsApp.warning,
                         size: 15,
@@ -70,14 +84,21 @@ class NewComunicationWidget extends StatelessWidget {
                   ],
                 ),
                 SizedBox(
-                  height: Get.height < 750 ? 7 : 10,
-                ),
+                    height: Get.height < 700
+                        ? 4
+                        : Get.height < 750
+                            ? 7
+                            : 10),
                 Text(
                   "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, "
                   // format 24 hours
                   "${DateFormat('HH:mm').format(date)}",
                   style: TextStyle(
-                    fontSize: Get.height < 750 ? 8 : 10,
+                    fontSize: Get.height < 750
+                        ? 7
+                        : Get.height < 750
+                            ? 8
+                            : 10,
                     fontWeight: FontWeight.w500,
                     color: Get.theme.colorScheme.onSecondary,
                   ),
@@ -94,40 +115,65 @@ class NewComunicationWidget extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          height: Get.height < 750 ? 10 : 15,
+          height: Get.height < 700
+              ? 8
+              : Get.height < 750
+                  ? 10
+                  : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
           ),
         ),
         SizedBox(
-          height: Get.height < 750 ? 7 : 10,
-        ),
+            height: Get.height < 700
+                ? 4
+                : Get.height < 750
+                    ? 7
+                    : 10),
         Container(
           width: double.infinity,
-          height: Get.height < 750 ? 10 : 15,
+          height: Get.height < 700
+              ? 8
+              : Get.height < 750
+                  ? 10
+                  : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
           ),
         ),
         SizedBox(
-          height: Get.height < 750 ? 7 : 10,
-        ),
+            height: Get.height < 700
+                ? 4
+                : Get.height < 750
+                    ? 7
+                    : 10),
         Container(
           width: double.infinity,
-          height: Get.height < 750 ? 10 : 15,
+          height: Get.height < 700
+              ? 8
+              : Get.height < 750
+                  ? 10
+                  : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
           ),
         ),
         SizedBox(
-          height: Get.height < 750 ? 7 : 10,
-        ),
+            height: Get.height < 700
+                ? 4
+                : Get.height < 750
+                    ? 7
+                    : 10),
         Container(
           width: double.infinity,
-          height: Get.height < 750 ? 10 : 15,
+          height: Get.height < 700
+              ? 8
+              : Get.height < 750
+                  ? 10
+                  : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
             color: Get.theme.colorScheme.background,
@@ -141,7 +187,11 @@ class NewComunicationWidget extends StatelessWidget {
     return Text(
       comunication!.tipoComunicacion,
       style: TextStyle(
-        fontSize: Get.height < 750 ? 12 : 14,
+        fontSize: Get.height < 700
+            ? 10
+            : Get.height < 750
+                ? 12
+                : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.onPrimary,
       ),

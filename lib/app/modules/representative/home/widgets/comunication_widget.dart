@@ -34,22 +34,40 @@ class ComunicationWidget extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: Get.theme.colorScheme.primaryContainer,
-              fontSize: Get.height < 750 ? 12 : 14,
+              fontSize: Get.height < 700
+                  ? 10
+                  : Get.height < 750
+                      ? 12
+                      : 14,
               fontWeight: FontWeight.w600,
             ),
             // textAlign: TextAlign.start,
           ),
-          SizedBox(height: Get.height < 750 ? 5 : 7),
+          SizedBox(
+              height: Get.height < 700
+                  ? 3
+                  : Get.height < 750
+                      ? 5
+                      : 7),
           Text(
             comunication.asunto,
             style: TextStyle(
                 color: Get.theme.colorScheme.onPrimary,
-                fontSize: Get.height < 750 ? 10 : 12,
+                fontSize: Get.height < 700
+                    ? 8
+                    : Get.height < 750
+                        ? 10
+                        : 12,
                 fontWeight: FontWeight.w400),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: Get.height < 750 ? 5 : 7),
+          SizedBox(
+              height: Get.height < 700
+                  ? 3
+                  : Get.height < 750
+                      ? 5
+                      : 7),
           Row(
             children: [
               Expanded(
@@ -57,8 +75,10 @@ class ComunicationWidget extends StatelessWidget {
               ),
               Row(
                 children: [
-                  if ((comunication.archivos is bool && comunication.archivos) ||
-                      (comunication.archivos is List && comunication.archivos.isNotEmpty))
+                  if ((comunication.archivos is bool &&
+                          comunication.archivos) ||
+                      (comunication.archivos is List &&
+                          comunication.archivos.isNotEmpty))
 
                     // rotate 90 degree
                     Transform.rotate(
@@ -66,19 +86,32 @@ class ComunicationWidget extends StatelessWidget {
                       child: Icon(
                         Icons.attach_file,
                         color: ColorsApp.black,
-                        size: Get.height < 750 ? 15 : 18,
+                        size: Get.height < 700
+                            ? 13
+                            : Get.height < 750
+                                ? 15
+                                : 18,
                         // bold
                         // fontWeight: FontWeight.bold,
                       ),
                     ),
-                  if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
+                  if (comunication.prioridadComunicacion !=
+                      PrioridadComunicacion.normal)
                     // const SizedBox(width: 5),
                     Icon(
-                      comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error : Icons.warning,
-                      color: comunication.prioridadComunicacion == PrioridadComunicacion.urgente
+                      comunication.prioridadComunicacion ==
+                              PrioridadComunicacion.urgente
+                          ? Icons.error
+                          : Icons.warning,
+                      color: comunication.prioridadComunicacion ==
+                              PrioridadComunicacion.urgente
                           ? Get.theme.colorScheme.onError
                           : ColorsApp.warning,
-                      size: Get.height < 750 ? 15 : 18,
+                      size: Get.height < 700
+                          ? 13
+                          : Get.height < 750
+                              ? 15
+                              : 18,
                     )
                 ],
               )
@@ -97,7 +130,11 @@ class ComunicationWidget extends StatelessWidget {
           : "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat('HH:mm').format(date)}",
       style: TextStyle(
         color: Get.theme.colorScheme.onSecondary,
-        fontSize: Get.height < 750 ? 10 : 12,
+        fontSize: Get.height < 700
+            ? 8
+            : Get.height < 750
+                ? 10
+                : 12,
         fontWeight: FontWeight.w400,
       ),
     );

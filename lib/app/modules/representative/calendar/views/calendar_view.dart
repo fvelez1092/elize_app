@@ -42,7 +42,11 @@ class CalendarView extends GetView<CalendarController> {
                 formatButtonVisible: false,
                 titleCentered: true,
                 titleTextStyle: TextStyle(
-                  fontSize: 16,
+                  fontSize: Get.height < 700
+                      ? 12
+                      : Get.height < 750
+                          ? 14
+                          : 16,
                   fontWeight: FontWeight.w700,
                   color: Get.theme.colorScheme.onSurface,
                 ),
@@ -70,12 +74,20 @@ class CalendarView extends GetView<CalendarController> {
               ),
               daysOfWeekStyle: DaysOfWeekStyle(
                 weekdayStyle: TextStyle(
-                  fontSize: 14,
+                  fontSize: Get.height < 700
+                      ? 10
+                      : Get.height < 750
+                          ? 12
+                          : 14,
                   fontWeight: FontWeight.w900,
                   color: Get.theme.colorScheme.onSurface,
                 ),
                 weekendStyle: TextStyle(
-                  fontSize: 14,
+                  fontSize: Get.height < 700
+                      ? 10
+                      : Get.height < 750
+                          ? 12
+                          : 14,
                   fontWeight: FontWeight.w900,
                   color: Get.theme.colorScheme.onSurface,
                 ),
@@ -99,6 +111,22 @@ class CalendarView extends GetView<CalendarController> {
                     ),
                   );
                 },
+                defaultBuilder: (context, date, _) {
+                  return Center(
+                    child: Text(
+                      date.day.toString(),
+                      style: TextStyle(
+                        // color: Get.theme.colorScheme.surface,
+                        fontWeight: FontWeight.normal,
+                        fontSize: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 12
+                                : 14,
+                      ),
+                    ),
+                  );
+                },
                 selectedBuilder: (context, date, _) {
                   return Container(
                     // margin: const EdgeInsets.all(4.0),
@@ -114,7 +142,11 @@ class CalendarView extends GetView<CalendarController> {
                         style: TextStyle(
                           color: Get.theme.colorScheme.surface,
                           fontWeight: FontWeight.w900,
-                          fontSize: 16,
+                          fontSize: Get.height < 700
+                              ? 10
+                              : Get.height < 750
+                                  ? 12
+                                  : 14,
                         ),
                       ),
                     ),

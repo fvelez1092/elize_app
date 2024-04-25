@@ -3,7 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class LabelFormWidget extends StatelessWidget {
-  const LabelFormWidget({super.key, required this.labelText, this.color, this.fontWeight, this.isRequired = false});
+  const LabelFormWidget(
+      {super.key,
+      required this.labelText,
+      this.color,
+      this.fontWeight,
+      this.isRequired = false});
   final String labelText;
   final Color? color;
   final FontWeight? fontWeight;
@@ -17,7 +22,11 @@ class LabelFormWidget extends StatelessWidget {
         Text(
           labelText,
           style: TextStyle(
-              fontSize: height < 800 ? 12 : 14,
+              fontSize: height < 700
+                  ? 10
+                  : height < 800
+                      ? 12
+                      : 14,
               // height: 1.5,
               fontWeight: fontWeight ?? FontWeight.w700,
               color: color ?? Get.theme.colorScheme.onPrimary),

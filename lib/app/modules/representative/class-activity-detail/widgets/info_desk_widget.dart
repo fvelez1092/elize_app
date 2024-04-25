@@ -16,13 +16,20 @@ class InfoDeskWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var style = TextStyle(
-        fontSize: Get.height < 750 ? 14 : 16, fontWeight: FontWeight.w700, color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 700
+            ? 12
+            : Get.height < 750
+                ? 14
+                : 16,
+        fontWeight: FontWeight.w700,
+        color: Get.theme.colorScheme.onPrimary);
     return BodyWidget(children: [
       SizedBox(height: Get.height < 750 ? 10 : 15),
       ContainerSectionWidget(
         children: [
           GestureDetector(
-            onTap: () => Get.toNamed(Routes.activityHistory, arguments: controller.activitie),
+            onTap: () => Get.toNamed(Routes.activityHistory,
+                arguments: controller.activitie),
             child: ShadeContainerWidget(
                 text: "Ver historial",
                 style: TextStyle(
@@ -38,11 +45,15 @@ class InfoDeskWidget extends StatelessWidget {
             height: Get.height < 750 ? 7 : 10,
           ),
           controller.activitie.detalleActividad.comentarios &&
-                  (controller.activitie.detalleMesaTrabajo.comentario?.isNotEmpty ?? false)
+                  (controller.activitie.detalleMesaTrabajo.comentario
+                          ?.isNotEmpty ??
+                      false)
               ? ShadeContainerWidget(
                   text: controller.activitie.detalleMesaTrabajo.comentario!,
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12, fontWeight: FontWeight.normal, color: ColorsApp.blue))
+                      fontSize: Get.height < 750 ? 10 : 12,
+                      fontWeight: FontWeight.normal,
+                      color: ColorsApp.blue))
               : !controller.activitie.detalleActividad.comentarios
                   ? ShadeContainerWidget(
                       text: "Esta actividad no permite comentarios",
@@ -66,7 +77,8 @@ class InfoDeskWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: FileHtmlWidget(name: element.nombre, urlFile: element.path),
+                          child: FileHtmlWidget(
+                              name: element.nombre, urlFile: element.path),
                         ),
                         const SizedBox(width: 10),
                         if (element.correccion != null &&
@@ -93,26 +105,30 @@ class InfoDeskWidget extends StatelessWidget {
                     ),
                   ))
               .toList(),
-          if (!controller.activitie.detalleActividad.archivos)
+          if (!controller.activitie.detalleActividad.archivos) ...[
             ShadeContainerWidget(
                 text: "Esta actividad no permite archivos",
                 style: TextStyle(
                     fontSize: Get.height < 750 ? 10 : 12,
                     fontWeight: FontWeight.normal,
                     color: Get.theme.colorScheme.onSecondary)),
-          SizedBox(
-            height: Get.height < 750 ? 7 : 10,
-          ),
+            SizedBox(
+              height: Get.height < 750 ? 7 : 10,
+            ),
+          ],
 
-          Text("Observaciones establecidas:", style: style),
-          SizedBox(
-            height: Get.height < 750 ? 7 : 10,
-          ),
-          Text(controller.activitie.detalleActividad.observacion ?? "",
-              style: TextStyle(
-                  fontSize: Get.height < 750 ? 12 : 14,
-                  fontWeight: FontWeight.normal,
-                  color: Get.theme.colorScheme.onSecondary)),
+          if (controller.activitie.detalleActividad.observacion != null &&
+              controller.activitie.detalleActividad.observacion != "") ...[
+            Text("Observaciones establecidas:", style: style),
+            SizedBox(
+              height: Get.height < 750 ? 7 : 10,
+            ),
+            Text(controller.activitie.detalleActividad.observacion ?? "",
+                style: TextStyle(
+                    fontSize: Get.height < 750 ? 12 : 14,
+                    fontWeight: FontWeight.normal,
+                    color: Get.theme.colorScheme.onSecondary)),
+          ]
         ],
       ),
     ]);

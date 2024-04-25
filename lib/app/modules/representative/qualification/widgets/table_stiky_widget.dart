@@ -39,7 +39,11 @@ class TableStikyWidget extends StatelessWidget {
         child: Text(
           mydata.cabecera[i + 1],
           style: TextStyle(
-            fontSize: Get.height < 750 ? 10 : 12,
+            fontSize: Get.height < 700
+                ? 8
+                : Get.height < 750
+                    ? 10
+                    : 12,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -47,7 +51,11 @@ class TableStikyWidget extends StatelessWidget {
       rowsTitleBuilder: (i) => Text(
         titlesFilas[i],
         style: TextStyle(
-          fontSize: Get.height < 750 ? 11 : 13,
+          fontSize: Get.height < 700
+              ? 9
+              : Get.height < 750
+                  ? 11
+                  : 13,
           fontWeight: FontWeight.w600,
         ),
         overflow: TextOverflow.fade,
@@ -55,14 +63,22 @@ class TableStikyWidget extends StatelessWidget {
       contentCellBuilder: (i, j) => HtmlWidget(
         dataReady[j][i],
         textStyle: TextStyle(
-          fontSize: Get.height < 750 ? 11 : 13,
+          fontSize: Get.height < 700
+              ? 9
+              : Get.height < 750
+                  ? 11
+                  : 13,
           // fontWeight: FontWeight.w600,
         ),
       ),
       legendCell: Text(
         mydata.cabecera[0],
         style: TextStyle(
-          fontSize: Get.height < 750 ? 12 : 14,
+          fontSize: Get.height < 700
+              ? 10
+              : Get.height < 750
+                  ? 12
+                  : 14,
           fontWeight: FontWeight.w800,
         ),
       ),

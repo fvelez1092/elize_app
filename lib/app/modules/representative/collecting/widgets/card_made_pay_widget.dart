@@ -37,13 +37,20 @@ class CardMadePayWidget extends StatelessWidget {
           Text(
             "Movimiento #${madePayment.numero}",
             style: TextStyle(
-                fontSize: Get.height < 750 ? 17 : 20,
+                fontSize: Get.height < 700
+                    ? 15
+                    : Get.height < 750
+                        ? 17
+                        : 20,
                 fontWeight: FontWeight.w800,
                 color: Get.theme.colorScheme.primaryContainer),
           ),
           if (complete > 0 || abonado > 0)
             Text(productos,
-                style: const TextStyle(fontSize: 14, color: ColorsApp.titleDrawer, fontWeight: FontWeight.w400)),
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: ColorsApp.titleDrawer,
+                    fontWeight: FontWeight.w400)),
           const SizedBox(
             height: 5,
           ),
@@ -65,7 +72,9 @@ class CardMadePayWidget extends StatelessWidget {
             // DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
             '${madePayment.fechaMovimiento.day} de ${mapMonths[madePayment.fechaMovimiento.month]} a las ${DateFormat("HH:mm:ss").format(madePayment.fechaMovimiento)} ',
             style: TextStyle(
-                fontSize: Get.height < 750 ? 12 : 14, color: ColorsApp.lineDrawer, fontWeight: FontWeight.w400)),
+                fontSize: Get.height < 750 ? 12 : 14,
+                color: ColorsApp.lineDrawer,
+                fontWeight: FontWeight.w400)),
         Text("\$${total.toStringAsFixed(2)}",
             style: TextStyle(
                 fontSize: Get.height < 750 ? 14 : 16,
