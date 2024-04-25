@@ -67,104 +67,104 @@ class ActivitiePendingWidget extends StatelessWidget {
                           ? 7
                           : 10,
                 ),
-                // if (activity!.detalleMesaTrabajo.correccion == 1 ||
-                //     activity!.detalleEntrega.entregado) ...[
-                Row(
-                  // direction: Axis.horizontal,
-                  children: [
-                    // if (activity!.detalleEntrega.entregado)
-                    IntrinsicWidth(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(
-                              Radius.circular(borderRadius)),
-                          color: Get.theme.colorScheme.background,
-                        ),
-                        padding: EdgeInsets.symmetric(
-                            horizontal: Get.height < 700 ? 8 : 10,
-                            vertical: Get.height < 700 ? 2 : 5),
-                        child: Row(
-                          children: [
-                            Text(
-                              "entregado",
-                              style: TextStyle(
-                                  fontSize: Get.height < 700
-                                      ? 8
-                                      : Get.height < 750
-                                          ? 10
-                                          : 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: ColorsApp.success),
+                if (activity!.detalleMesaTrabajo.correccion == 1 ||
+                    activity!.detalleEntrega.entregado) ...[
+                  Row(
+                    // direction: Axis.horizontal,
+                    children: [
+                      if (activity!.detalleEntrega.entregado)
+                        IntrinsicWidth(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: const BorderRadius.all(
+                                  Radius.circular(borderRadius)),
+                              color: Get.theme.colorScheme.background,
                             ),
-                            if (activity!.detalleEntrega.entregado)
-                              SizedBox(
-                                width: Get.height < 750 ? 5 : 7,
-                              ),
-                            // if (activity!.detalleEntrega.entregado)
-                            Row(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: Get.height < 700 ? 8 : 10,
+                                vertical: Get.height < 700 ? 2 : 5),
+                            child: Row(
                               children: [
-                                // if (activity!
-                                //     .detalleMesaTrabajo.archivo.isNotEmpty)
-                                Icon(
-                                  Icons.attach_file,
-                                  color: ColorsApp.black,
-                                  size: Get.height < 700 ? 12 : 14,
+                                Text(
+                                  "entregado",
+                                  style: TextStyle(
+                                      fontSize: Get.height < 700
+                                          ? 8
+                                          : Get.height < 750
+                                              ? 10
+                                              : 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: ColorsApp.success),
                                 ),
-                                if (activity!.detalleMesaTrabajo.comentario
-                                        ?.isNotEmpty ??
-                                    false) ...[
+                                if (activity!.detalleEntrega.entregado)
                                   SizedBox(
-                                    width: Get.height < 750 ? 3 : 5,
+                                    width: Get.height < 750 ? 5 : 7,
                                   ),
-                                  Icon(
-                                    Icons.comment_outlined,
-                                    color: ColorsApp.black,
-                                    size: Get.height < 700 ? 12 : 14,
-                                  ),
-                                ]
+                                // if (activity!.detalleEntrega.entregado)
+                                Row(
+                                  children: [
+                                    // if (activity!
+                                    //     .detalleMesaTrabajo.archivo.isNotEmpty)
+                                    Icon(
+                                      Icons.attach_file,
+                                      color: ColorsApp.black,
+                                      size: Get.height < 700 ? 12 : 14,
+                                    ),
+                                    if (activity!.detalleMesaTrabajo.comentario
+                                            ?.isNotEmpty ??
+                                        false) ...[
+                                      SizedBox(
+                                        width: Get.height < 750 ? 3 : 5,
+                                      ),
+                                      Icon(
+                                        Icons.comment_outlined,
+                                        color: ColorsApp.black,
+                                        size: Get.height < 700 ? 12 : 14,
+                                      ),
+                                    ]
+                                  ],
+                                )
                               ],
-                            )
-                          ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                    // if (activity!.detalleEntrega.entregado &&
-                    //     activity!.detalleMesaTrabajo.correccion == 1) ...[
-                    SizedBox(width: Get.height < 700 ? 5 : 10),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(
-                            Radius.circular(borderRadius)),
-                        color: Get.theme.colorScheme.background,
-                      ),
-                      padding: EdgeInsets.symmetric(
-                          horizontal: Get.height < 700 ? 8 : 10,
-                          vertical: Get.height < 700 ? 2 : 5),
-                      child: Text(
-                        "con corrección",
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: Get.height < 700
-                                ? 8
-                                : Get.height < 750
-                                    ? 10
-                                    : 12,
-                            fontWeight: FontWeight.w600,
-                            color:
-                                Get.theme.colorScheme.primary.withOpacity(0.8)),
-                      ),
-                    )
-                    // ],
-                  ],
-                ),
-                SizedBox(
-                  height: Get.height < 700
-                      ? 4
-                      : Get.height < 750
-                          ? 7
-                          : 10,
-                ),
-                // ],
+                      if (activity!.detalleEntrega.entregado &&
+                          activity!.detalleMesaTrabajo.correccion == 1) ...[
+                        SizedBox(width: Get.height < 700 ? 5 : 10),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(borderRadius)),
+                            color: Get.theme.colorScheme.background,
+                          ),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Get.height < 700 ? 8 : 10,
+                              vertical: Get.height < 700 ? 2 : 5),
+                          child: Text(
+                            "con corrección",
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: Get.height < 700
+                                    ? 8
+                                    : Get.height < 750
+                                        ? 10
+                                        : 12,
+                                fontWeight: FontWeight.w600,
+                                color: Get.theme.colorScheme.primary
+                                    .withOpacity(0.8)),
+                          ),
+                        )
+                      ],
+                    ],
+                  ),
+                  SizedBox(
+                    height: Get.height < 700
+                        ? 4
+                        : Get.height < 750
+                            ? 7
+                            : 10,
+                  ),
+                ],
 
                 Text(
                   'finaliza el ${activity!.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity!.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("HH:mm:ss").format(activity!.detalleEntrega.fechaEntrega)} ',
