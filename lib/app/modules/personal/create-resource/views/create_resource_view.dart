@@ -17,8 +17,12 @@ class CreateResourceView extends GetView<CreateResourceController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: WillPopScope(
-        onWillPop: () async => !controller.isLoading.value,
+      child: PopScope(
+        canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
@@ -124,7 +128,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
       ),
       SizedBox(height: Get.height < 750 ? 6 : 8),
       AddFilesWidget(
-        pickFiles: controller.pickFiles,
+        pickFilesAction: controller.pickFilesAction,
         files: controller.files,
         filesOld: controller.filesOldView,
         removeFile: controller.removeFile,

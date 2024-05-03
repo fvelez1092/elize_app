@@ -16,11 +16,12 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        if (controller.isLoading.value) return false;
-        return true;
-      },
+    return PopScope(
+      canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: SafeArea(

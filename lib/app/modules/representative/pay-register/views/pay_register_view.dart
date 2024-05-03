@@ -19,8 +19,12 @@ class PayRegisterView extends GetView<PayRegisterController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: WillPopScope(
-        onWillPop: () async => !controller.isLoading.value,
+      child: PopScope(
+        canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
@@ -61,15 +65,21 @@ class PayRegisterView extends GetView<PayRegisterController> {
                         "Fecha de pago",
                         style: stileTextBasic,
                       ),
-                      PickDateWidget(dateText: controller.dateText, changeDate: (DateTime? value) {
-                        controller.datePay = value ?? controller.datePay;
-                      }),
+                      PickDateWidget(
+                          dateText: controller.dateText,
+                          changeDate: (DateTime? value) {
+                            controller.datePay = value ?? controller.datePay;
+                          }),
                       SizedBox(height: Get.height < 750 ? 12 : 15),
                       Text(
                         "Comprobante adjunto",
                         style: stileTextBasic,
                       ),
-                      BoxSelectFileWidget(onTap: controller.pickFiles, title: "Añadir comprobante"),
+                      BoxSelectFileWidget(
+                        onTap: controller.pickFiles,
+                        title: "Añadir comprobante",
+                        multiple: false,
+                      ),
                       Obx(() => controller.nameFile.value.isNotEmpty
                           ? Row(
                               children: [
@@ -106,8 +116,6 @@ class PayRegisterView extends GetView<PayRegisterController> {
       ),
     );
   }
-
-
 
   Widget textField(TextEditingController controller, String label) {
     return Container(

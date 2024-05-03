@@ -18,8 +18,12 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
         fontSize: Get.height < 750 ? 13 : 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
     // final FocusNode focusNode = FocusNode();
     return SafeArea(
-      child: WillPopScope(
-        onWillPop: () async => !controller.isLoading.value,
+      child: PopScope(
+       canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
@@ -165,7 +169,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                         style: stileTextBasic,
                       ),
 
-                      BoxSelectFileWidget(onTap: controller.pickFiles, title: "Añadir respaldo"),
+                      BoxSelectFileWidget(onTap: controller.pickFilesAction, title: "Añadir respaldo", multiple: true,),
                       // boxFile(),
                       Obx(
                         () => printFiles(),

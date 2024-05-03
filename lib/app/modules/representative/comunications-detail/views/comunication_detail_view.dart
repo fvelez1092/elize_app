@@ -19,8 +19,12 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => !controller.isLoading.value,
+    return PopScope(
+      canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
@@ -157,41 +161,43 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           Obx(
             () => controller.isLoading.value ? const SizedBox.shrink() : detallesText(),
           ),
-          Obx(() => controller.isLoading.value && controller.files.isNotEmpty
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (controller.files.isNotEmpty)
+          Obx(
+            () => !controller.isLoading.value && controller.files.isNotEmpty
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (controller.files.isNotEmpty)
+                        SizedBox(
+                          height: Get.height < 750 ? 12 : 15,
+                        ),
+                      Text(
+                        "Archivos adjuntos:",
+                        style: TextStyle(
+                          fontSize: Get.height < 750 ? 12 : 14,
+                          // letterSpacing: 1,
+                          color: Get.theme.colorScheme.primaryContainer,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       SizedBox(
-                        height: Get.height < 750 ? 12 : 15,
+                        height: Get.height < 750 ? 10 : 12,
                       ),
-                    Text(
-                      "Archivos adjuntos:",
-                      style: TextStyle(
-                        fontSize: Get.height < 750 ? 12 : 14,
-                        // letterSpacing: 1,
-                        color: Get.theme.colorScheme.primaryContainer,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(
-                      height: Get.height < 750 ? 10 : 12,
-                    ),
-                    Wrap(
-                      children: controller.files
-                          .map(
-                            (element) => FileHtmlWidget(
-                              name: element.nombre,
-                              urlFile: element.path,
-                              margin: const EdgeInsets.only(bottom: 10),
-                              isDark: false,
-                            ),
-                          )
-                          .toList(),
-                    )
-                  ],
-                )
-              : const SizedBox.shrink())
+                      Wrap(
+                        children: controller.files
+                            .map(
+                              (element) => FileHtmlWidget(
+                                name: element.nombre,
+                                urlFile: element.path,
+                                margin: const EdgeInsets.only(bottom: 10),
+                                isDark: false,
+                              ),
+                            )
+                            .toList(),
+                      )
+                    ],
+                  )
+                : const SizedBox.shrink(),
+          )
         ],
       ),
     );

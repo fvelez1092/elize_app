@@ -22,8 +22,12 @@ class CreateActivityView extends GetView<CreateActivityController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: WillPopScope(
-        onWillPop: () async => !controller.isLoading.value,
+      child: PopScope(
+        canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
@@ -62,6 +66,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                           onTap: () async => {
                                 await 0.3.delay(),
                                 // si tengo un foco de teclado cerrarlo
+                                // si el widget esta montado
                                 if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
                                 // Get.back(),
                                 // showModal("title", "message"),
@@ -495,7 +500,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
       SizedBox(height: Get.height < 750 ? 8 : 10),
       // if (controller.edit == null)
       AddFilesWidget(
-        pickFiles: controller.pickFiles,
+        pickFilesAction:controller.pickFilesAction,
         files: controller.files,
         filesOld: controller.filesOldView,
         removeFile: controller.removeFile,
