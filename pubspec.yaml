@@ -47,6 +47,7 @@ dependencies:
   get_storage: ^2.1.1
   google_fonts: ^6.2.1
   # hex: ^0.2.0
+  image_picker: ^1.1.1
   intl: ^0.18.0
   mime: ^1.0.4
   onesignal_flutter: ^3.5.0
