@@ -14,6 +14,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AddFilesController extends GetxController {
   bool isFile = false;
@@ -51,16 +52,7 @@ class AddFilesController extends GetxController {
     super.onInit();
   }
 
-  void pickFiles() async {
-    FilePickerResult? result;
-    try {
-      result = await FilePicker.platform.pickFiles(allowMultiple: true);
-    } catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
-    }
-
+  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
     if (result != null) {
       var listFiles = result.paths.map((path) => File(path!)).toList();
       // if (files.length + listFiles.length > maxFiles) {
@@ -94,6 +86,16 @@ class AddFilesController extends GetxController {
       if (totalWeight > maxWeight) {
         // Si el peso total de los archivos supera el peso máximo permitido,
         // muestra un mensaje de error
+        showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                "Elimina algunos archivos porfavor.");
+      }
+    }
+    if (imageCamera != null) {
+      files.add(File(imageCamera.path));
+      totalWeight += File(imageCamera.path).lengthSync();
+      if ((totalWeight + totalWeight) > maxWeight) {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "

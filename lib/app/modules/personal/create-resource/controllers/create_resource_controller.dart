@@ -14,6 +14,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class CreateResourceController extends GetxController {
   PersonalResourceProvider rpp;
@@ -165,16 +166,7 @@ class CreateResourceController extends GetxController {
   RxList<MyFiles> filesOldView = <MyFiles>[].obs;
   List<MyFiles> filesOld = <MyFiles>[];
 
-  void pickFiles() async {
-    FilePickerResult? result;
-    try {
-      result = await FilePicker.platform.pickFiles(allowMultiple: true);
-    } catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
-    }
-
+  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
     if (result != null) {
       var listFiles = result.paths.map((path) => File(path!)).toList();
       for (final file in listFiles) {
@@ -182,6 +174,16 @@ class CreateResourceController extends GetxController {
         totalWeight += file.lengthSync();
       }
 
+      if ((totalWeight + totalWeightOld) > maxWeight) {
+        showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                "Elimina algunos archivos porfavor.");
+      }
+    }
+    if (imageCamera != null) {
+      files.add(File(imageCamera.path));
+      totalWeight += File(imageCamera.path).lengthSync();
       if ((totalWeight + totalWeightOld) > maxWeight) {
         showModal(
             "Error",

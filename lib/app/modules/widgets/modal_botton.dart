@@ -2,10 +2,14 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/themes/light_theme.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'alerts_personal.dart';
 // import 'package:get/get.dart';
@@ -76,6 +80,104 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
                       }),
                 ),
               )
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomPickFilesOptions(context,
+    {bool multiple = false, required void Function({FilePickerResult? result, XFile? imageCamera}) action}) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+
+      isScrollControlled: false,
+      builder: (builder) {
+        return SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Opciones",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            )),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Text("Opciones para subir archivos",
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
+                              color: Get.theme.colorScheme.onPrimary,
+                            ))
+                      ],
+                    ),
+                    GestureDetector(
+                      onTap: () => Get.back(),
+                      child: Container(
+                        height: 35,
+                        width: 35,
+                        decoration: BoxDecoration(
+                          color: ColorsApp.lineDrawer,
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: const Icon(
+                          Icons.close,
+                          color: Colors.black,
+                          // menos ancho
+                          size: 18,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              const Divider(
+                color: ColorsApp.lineDrawer,
+                thickness: 2,
+                height: 2,
+              ),
+              Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                  ),
+                  child: Column(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemTap(context,
+                          text: "De la galería",
+                          icon: Icons.photo_outlined,
+                          onTap: () => pickFilesManager(
+                                action: action,
+                                galery: true,
+                                multiple: multiple,
+                              )),
+                      itemTap(context, text: "De la cámara", icon: Icons.camera_alt_outlined, onTap: () {
+                        pickFilesManager(
+                          action: action,
+                          galery: false,
+                          multiple: multiple,
+                        );
+                      }),
+                    ],
+                  ))
             ],
           ),
         );

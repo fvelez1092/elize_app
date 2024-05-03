@@ -1,15 +1,23 @@
+import 'package:elize/app/modules/widgets/modal_botton.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class BoxSelectFileWidget extends StatelessWidget {
-  const BoxSelectFileWidget({super.key, required this.onTap, required this.title});
-  final VoidCallback onTap;
+  const BoxSelectFileWidget({super.key, required this.onTap, required this.title, this.multiple = false});
+  final void Function({FilePickerResult? result, XFile? imageCamera}) onTap;
   final String title;
+  final bool multiple;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () => modalBottomPickFilesOptions(
+        context,
+        action: onTap,
+        multiple: multiple,
+      ),
       child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
           margin: const EdgeInsets.symmetric(vertical: 10),

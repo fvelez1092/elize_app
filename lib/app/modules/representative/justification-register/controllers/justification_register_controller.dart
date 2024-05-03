@@ -12,6 +12,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 class JustificationRegisterController extends GetxController {
@@ -55,22 +56,22 @@ class JustificationRegisterController extends GetxController {
     super.onInit();
   }
 
-  void pickFiles() async {
-    FilePickerResult? result;
-    try {
-      result = await FilePicker.platform.pickFiles(allowMultiple: true);
-    } catch (e) {
-      // if (kDebugMode) {
-      //   print(e);
+  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
+    if (result != null) {
+      files.addAll(result.paths.map((path) => File(path!)));
+    }
+    if (imageCamera != null) {
+      files.add(File(imageCamera.path));
+      // totalWeight += File(imageCamera.path).lengthSync();
+      // if ((totalWeight + totalWeightOld) > maxWeight) {
+      //   showModal(
+      //       "Error",
+      //       "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+      //           "Elimina algunos archivos porfavor.");
       // }
     }
 
-    if (result != null) {
-      files.addAll(result.paths.map((path) => File(path!)));
-      // print(file!.path);
-    } else {
-      // User canceled the picker
-    }
+    // print(file!.path);
   }
 
   void removeFile(File file) {

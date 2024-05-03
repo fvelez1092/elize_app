@@ -13,6 +13,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 class PayRegisterController extends GetxController {
@@ -167,23 +168,12 @@ class PayRegisterController extends GetxController {
     }
   }
 
-  void pickFiles() async {
-    FilePickerResult? result;
-    try {
-      result = await FilePicker.platform.pickFiles(allowMultiple: false);
-    } catch (e) {
-      // if (kDebugMode) {
-      //   print(e);
-      // }
-    }
-
+  void pickFiles({FilePickerResult? result, XFile? imageCamera}) async {
     if (result != null) {
       file = File(result.files.single.path!);
       nameFile.value = result.files.single.name;
-      // print(file!.path);
-    } else {
-      // User canceled the picker
     }
+    // print(file!.path);
   }
 
   void deleteFile() {

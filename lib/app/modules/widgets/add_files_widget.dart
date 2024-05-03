@@ -1,13 +1,16 @@
 import 'dart:io';
 
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AddFilesWidget extends StatelessWidget {
   const AddFilesWidget({
     super.key,
-    required this.pickFiles,
+    required this.pickFilesAction,
     required this.files,
     this.filesOld,
     this.removeFilesOld,
@@ -17,7 +20,7 @@ class AddFilesWidget extends StatelessWidget {
     this.onlyOne = false,
   });
 
-  final VoidCallback pickFiles;
+  final void Function({FilePickerResult? result, XFile? imageCamera}) pickFilesAction;
   final RxList files;
   final RxList<MyFiles>? filesOld;
   final Function removeFile;
@@ -33,7 +36,11 @@ class AddFilesWidget extends StatelessWidget {
       children: [
         isOnlyOne(
             widget: TextButton(
-              onPressed: pickFiles,
+              onPressed: () => modalBottomPickFilesOptions(
+                context,
+                action: pickFilesAction,
+                multiple: !onlyOne,
+              ),
               child: Text(text,
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 12 : 14,
