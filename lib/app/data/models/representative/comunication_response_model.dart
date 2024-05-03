@@ -24,15 +24,11 @@ class ComunicationResponse {
   List<Comunication>? datos;
   bool verNotas;
 
-  factory ComunicationResponse.fromJson(Map<String, dynamic> json) =>
-      ComunicationResponse(
+  factory ComunicationResponse.fromJson(Map<String, dynamic> json) => ComunicationResponse(
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
-        datos: json["datos"] == null
-            ? []
-            : List<Comunication>.from(
-                json["datos"].map((x) => Comunication.fromJson(x))),
+        datos: json["datos"] == null ? [] : List<Comunication>.from(json["datos"].map((x) => Comunication.fromJson(x))),
         verNotas: json["ver_notas"] ?? false,
       );
 }
@@ -71,19 +67,15 @@ class Comunication {
         tipoComunicacion: json["tipo_comunicacion"],
         detalle: json["detalle"],
         // comunicado: json["comunicado"],
-        fechaComunicacion: json["fecha_comunicacion"] == null
-            ? null
-            : DateTime.parse(json["fecha_comunicacion"]),
+        fechaComunicacion: json["fecha_comunicacion"] == null ? null : DateTime.parse(json["fecha_comunicacion"]),
         // comunicado2: json["comunicado2"] == null
         //     ? null
         //     : DateTime.parse(json["comunicado2"]),
-        prioridadComunicacion:
-            prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
+        prioridadComunicacion: prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         visto: json["visto"] ?? false,
         archivos: json["archivos"] is bool
             ? json["archivos"]
-            : List<MyFiles>.from(
-                json["archivos"].map((x) => MyFiles.fromJson(x))),
+            : List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -93,13 +85,10 @@ class Comunication {
         "tipo_comunicacion": tipoComunicacion,
         "detalle": detalle,
         // "comunicado": comunicado,
-        "fecha_comunicacion": fechaComunicacion == null
-            ? null
-            : fechaComunicacion!.toIso8601String(),
+        "fecha_comunicacion": fechaComunicacion?.toIso8601String(),
         // "comunicado2":
         //     comunicado2 == null ? null : comunicado2!.toIso8601String(),
-        "prioridad_comunicacion":
-            prioridadComunicacionValues.reverse[prioridadComunicacion],
+        "prioridad_comunicacion": prioridadComunicacionValues.reverse[prioridadComunicacion],
         "visto": visto,
         "archivos": List<dynamic>.from(archivos.map((x) => x.toJson())),
       };
@@ -130,8 +119,7 @@ class DetalleComunicacion {
   bool visto;
   String archivos;
 
-  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
-      DetalleComunicacion(
+  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) => DetalleComunicacion(
         id: json["id"],
         emisor: json["emisor"],
         asunto: json["asunto"],

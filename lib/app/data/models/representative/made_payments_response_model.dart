@@ -44,7 +44,7 @@ class MadePayment {
   String cliente;
   bool estadoCliente;
   DatosFacturacion? datosFacturacion;
-  List<dynamic> tipoPago;
+  List<dynamic>? tipoPago;
   String total;
   List<TotalPago> totalPago;
   List<MovimientoDetalle> movimientoDetalle;
@@ -134,7 +134,7 @@ class MadePayment {
         estadoCliente: json["estado_cliente"],
         datosFacturacion:
             json["datos_facturacion"] != null ? DatosFacturacion.fromJson(json["datos_facturacion"]) : null,
-        tipoPago: List<dynamic>.from(json["tipo_pago"].map((x) => x)),
+        tipoPago: json["tipo_pago"] is List<dynamic> ? List<dynamic>.from(json["tipo_pago"].map((x) => x)) : null,
         total: json["total"],
         totalPago: List<TotalPago>.from(json["total_pago"].map((x) => TotalPago.fromJson(x))),
         movimientoDetalle:
