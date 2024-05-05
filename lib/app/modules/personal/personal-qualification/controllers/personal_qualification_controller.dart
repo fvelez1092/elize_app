@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 
 class PersonalQualificationController extends GetxController {
   final isLoading = true.obs;
+  final canPop = true.obs;
   final totales = Totales().obs;
   QualificationProvider qp;
   PersonalQualificationController({required this.qp});

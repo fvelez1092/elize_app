@@ -2,16 +2,13 @@ import 'package:elize/app/data/models/representative/activitie_response_model.da
 import 'package:elize/app/modules/utils/my_const.dart';
 // import 'package:elize/app/modules/widgets/tikect_rounded_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:skeletons/skeletons.dart';
 
 class ActivitiePendingWidget extends StatelessWidget {
-  const ActivitiePendingWidget(
-      {super.key, required this.activity, this.loading = true});
+  const ActivitiePendingWidget({super.key, required this.activity, this.loading = true});
   final Activitie? activity;
   final bool loading;
 
@@ -35,13 +32,16 @@ class ActivitiePendingWidget extends StatelessWidget {
                             : 10),
                 Text(
                   activity!.detalleActividad.clase,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
                       fontSize: Get.height < 700
                           ? 7.5
                           : Get.height < 750
                               ? 10
-                              : 12,
+                              : 11,
+                      height: 1,
                       fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
@@ -67,8 +67,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                           ? 7
                           : 10,
                 ),
-                if (activity!.detalleMesaTrabajo.correccion == 1 ||
-                    activity!.detalleEntrega.entregado) ...[
+                if (activity!.detalleMesaTrabajo.correccion == 1 || activity!.detalleEntrega.entregado) ...[
                   Row(
                     // direction: Axis.horizontal,
                     children: [
@@ -76,13 +75,11 @@ class ActivitiePendingWidget extends StatelessWidget {
                         IntrinsicWidth(
                           child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.all(
-                                  Radius.circular(borderRadius)),
+                              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
                               color: Get.theme.colorScheme.background,
                             ),
                             padding: EdgeInsets.symmetric(
-                                horizontal: Get.height < 700 ? 8 : 10,
-                                vertical: Get.height < 700 ? 2 : 5),
+                                horizontal: Get.height < 700 ? 8 : 10, vertical: Get.height < 700 ? 2 : 4),
                             child: Row(
                               children: [
                                 Text(
@@ -103,16 +100,13 @@ class ActivitiePendingWidget extends StatelessWidget {
                                 // if (activity!.detalleEntrega.entregado)
                                 Row(
                                   children: [
-                                    // if (activity!
-                                    //     .detalleMesaTrabajo.archivo.isNotEmpty)
-                                    Icon(
-                                      Icons.attach_file,
-                                      color: ColorsApp.black,
-                                      size: Get.height < 700 ? 12 : 14,
-                                    ),
-                                    if (activity!.detalleMesaTrabajo.comentario
-                                            ?.isNotEmpty ??
-                                        false) ...[
+                                    if (activity!.detalleMesaTrabajo.archivo.isNotEmpty)
+                                      Icon(
+                                        Icons.attach_file,
+                                        color: ColorsApp.black,
+                                        size: Get.height < 700 ? 12 : 14,
+                                      ),
+                                    if (activity!.detalleMesaTrabajo.comentario?.isNotEmpty ?? false) ...[
                                       SizedBox(
                                         width: Get.height < 750 ? 3 : 5,
                                       ),
@@ -128,18 +122,15 @@ class ActivitiePendingWidget extends StatelessWidget {
                             ),
                           ),
                         ),
-                      if (activity!.detalleEntrega.entregado &&
-                          activity!.detalleMesaTrabajo.correccion == 1) ...[
+                      if (activity!.detalleEntrega.entregado && activity!.detalleMesaTrabajo.correccion == 1) ...[
                         SizedBox(width: Get.height < 700 ? 5 : 10),
                         Container(
                           decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.all(
-                                Radius.circular(borderRadius)),
+                            borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
                             color: Get.theme.colorScheme.background,
                           ),
                           padding: EdgeInsets.symmetric(
-                              horizontal: Get.height < 700 ? 8 : 10,
-                              vertical: Get.height < 700 ? 2 : 5),
+                              horizontal: Get.height < 700 ? 8 : 10, vertical: Get.height < 700 ? 2 : 5),
                           child: Text(
                             "con corrección",
                             overflow: TextOverflow.ellipsis,
@@ -150,8 +141,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                                         ? 10
                                         : 12,
                                 fontWeight: FontWeight.w600,
-                                color: Get.theme.colorScheme.primary
-                                    .withOpacity(0.8)),
+                                color: Get.theme.colorScheme.primary.withOpacity(0.8)),
                           ),
                         )
                       ],
@@ -174,6 +164,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                         : Get.height < 750
                             ? 8
                             : 10,
+                    height: 1.2,
                     fontWeight: FontWeight.w500,
                     color: Get.theme.colorScheme.onSecondary,
                   ),
@@ -278,24 +269,24 @@ class ActivitiePendingWidget extends StatelessWidget {
           ),
         ),
         SizedBox(
-          width: Get.height < 700 ? 5 : 10,
+          width: Get.height < 700 ? 5 : 7,
         ),
         Expanded(
           child: Text(
             activity!.detalleActividad.parametroCalificacion,
             style: TextStyle(
               fontSize: Get.height < 700
-                  ? 10
+                  ? 9
                   : Get.height < 750
-                      ? 12
-                      : 14,
+                      ? 11
+                      : 13,
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary,
             ),
             // textAlign: TextAlign.end,
             maxLines: 1,
             softWrap: false,
-            overflow: TextOverflow.clip,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],

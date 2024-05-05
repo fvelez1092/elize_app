@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 
 import '../controllers/add_files_controller.dart';
@@ -17,15 +17,18 @@ class AddFilesView extends GetView<AddFilesController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: WillPopScope(
-        onWillPop: () async => !controller.isLoading.value,
+      child: PopScope(
+        canPop: false,
+        onPopInvoked: (value) {
+          if (value) return;
+          !controller.isLoading.value ? Get.back() : null;
+        },
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: Column(
             children: [
               MyAppBarWidget(
-                text:
-                    "Actualización de ${controller.isFile ? "archivos" : "comentario"}",
+                text: "Actualización de ${controller.isFile ? "archivos" : "comentario"}",
                 onPressedBack: () {
                   if (controller.isLoading.value) return;
                   Get.back();
@@ -38,15 +41,13 @@ class AddFilesView extends GetView<AddFilesController> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     ContainerSectionWidget(
-                      children: controller.isFile ? _addFiles() : _addComent(),
+                      children: controller.isFile ? _addFiles(context) : _addComent(),
                     ),
                     const SizedBox(height: 15),
                     SizedBox(
                       width: 150,
                       child: MyButtonWidget(
-                        onPressed: !controller.isLoading.value
-                            ? controller.sendFiles
-                            : null,
+                        onPressed: !controller.isLoading.value ? controller.sendFiles : null,
                         text: "Guardar",
                         height: 50,
                         isLoading: controller.isLoading,
@@ -62,10 +63,14 @@ class AddFilesView extends GetView<AddFilesController> {
     );
   }
 
-  List<Widget> _addFiles() {
+  List<Widget> _addFiles(context) {
     return [
       GestureDetector(
-        onTap: () => controller.pickFiles(),
+        onTap: () => modalBottomPickFilesOptions(
+          context,
+          action: controller.pickFilesAction,
+          multiple: true,
+        ),
         child: const Row(
           children: [
             Text("Agrega archivos", style: TextStyle(fontSize: 16)),
@@ -78,23 +83,18 @@ class AddFilesView extends GetView<AddFilesController> {
         ),
       ),
       const SizedBox(height: 15),
-      Obx(() =>
-          controller.files.isNotEmpty || controller.filesOldView.isNotEmpty
-              ? SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      ...controller.filesOldView
-                          .map((file) => itemFileOld(
-                              file, controller.filesOldView.indexOf(file)))
-                          .toList(),
-                      ...controller.files
-                          .map((file) =>
-                              itemFileNew(file, controller.files.indexOf(file)))
-                          .toList(),
-                    ],
-                  ),
-                )
-              : const Text("No hay archivos")),
+      Obx(() => controller.files.isNotEmpty || controller.filesOldView.isNotEmpty
+          ? SingleChildScrollView(
+              child: Column(
+                children: [
+                  ...controller.filesOldView
+                      .map((file) => itemFileOld(file, controller.filesOldView.indexOf(file)))
+                      .toList(),
+                  ...controller.files.map((file) => itemFileNew(file, controller.files.indexOf(file))).toList(),
+                ],
+              ),
+            )
+          : const Text("No hay archivos")),
     ];
   }
 
@@ -123,8 +123,7 @@ class AddFilesView extends GetView<AddFilesController> {
           IconButton(
             onPressed: () {
               controller.files.removeAt(index);
-              controller.totalWeight =
-                  controller.totalWeight - file.lengthSync();
+              controller.totalWeight = controller.totalWeight - file.lengthSync();
             },
             icon: const Icon(Icons.delete, color: Colors.red),
           )
@@ -176,8 +175,7 @@ class AddFilesView extends GetView<AddFilesController> {
             IconButton(
               onPressed: () {
                 controller.filesOldView.removeAt(index);
-                controller.filesOld[controller.filesOld.indexOf(file)]
-                    .eliminado = true;
+                controller.filesOld[controller.filesOld.indexOf(file)].eliminado = true;
                 controller.totalWeight = controller.totalWeight - file.size;
               },
               icon: const Icon(Icons.delete, color: Colors.red),

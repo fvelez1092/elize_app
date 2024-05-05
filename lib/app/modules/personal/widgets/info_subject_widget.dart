@@ -35,7 +35,7 @@ class InfoSubjectWidget extends StatelessWidget {
               subject!.toUpperCase(),
               style: TextStyle(
                   color: Get.theme.colorScheme.onPrimary,
-                  fontSize: Get.height < 750 ? 17 : 20,
+                  fontSize: Get.height < 750 ? 15 : 18,
                   fontWeight: FontWeight.bold),
             ),
             SizedBox(height: Get.height < 750 ? 5 : 7)
@@ -83,7 +83,7 @@ class InfoSubjectWidget extends StatelessWidget {
                 if (partial!.enCurso ?? false)
                   ContainerTag(
                     color: Get.theme.colorScheme.onPrimaryContainer,
-                    padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
+                    padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 7),
                     child: Text(
                       "En curso",
                       style: TextStyle(

@@ -60,7 +60,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
         height: GlobalMemory.to.padding.right,
       ),
       SizedBox(
-        height: Get.height < 750 ? 130 : 150,
+        height: 160,
         width: double.infinity,
         child: Obx(
           () => (controller.data?.aula.actividades.isEmpty ?? true) && !controller.isLoading.value

@@ -269,6 +269,7 @@ modalQualificationAllStudents(
   final value = false.obs;
   // var length = 10;
   Get.dialog(AlertDialog(
+    elevation: 0,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(
         Radius.circular(20),
@@ -397,7 +398,8 @@ modalHabilitarAllStudents(
   final dateview = "".obs;
 
   // var length = 10;
-  Get.dialog(AlertDialog(
+  Get.dialog<void>(AlertDialog(
+    elevation: 0,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(
         Radius.circular(20),

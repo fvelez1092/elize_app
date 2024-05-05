@@ -484,7 +484,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
   List<Widget> itemsFilter() {
     return controller.resume?.menu?.map((e) {
           return ContainerTag(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
             onPressed: () {
               switch (e.id) {
