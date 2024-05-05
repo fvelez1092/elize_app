@@ -151,13 +151,16 @@ class StudentRowQualificationWidget extends StatelessWidget {
                               // NUMEROS DECIMALES CON $decimals DIGITOS
                               // FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
                               // ignore: prefer_interpolation_to_compose_strings
-                              FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,' + decimals.toString() + '}')),
+
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^(\d+)?[.,]?\d{0,' + decimals.toString() + '}'),
+                              ),
                             ],
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               border: InputBorder.none,
-                              contentPadding:
-                                  EdgeInsets.symmetric(vertical: 13), // Ajusta este valor para centrar el cursor
-                              hintStyle: TextStyle(
+                              contentPadding: EdgeInsets.symmetric(
+                                  vertical: Get.height < 700 ? 13 : 12), // Ajusta este valor para centrar el cursor
+                              hintStyle: const TextStyle(
                                 fontSize: 12,
                                 color: ColorsApp.black,
                               ),
@@ -176,6 +179,14 @@ class StudentRowQualificationWidget extends StatelessWidget {
                               // si la cadena esta vacia
                               // text.value = value;
                               if (value.isEmpty) return;
+                              // si es coma cambiarla por punto
+                              if (value.contains(",")) {
+                                value = value.replaceAll(",", ".");
+                                texteditindController!.text = value;
+                                // cursor al final
+                                texteditindController!.selection = TextSelection.fromPosition(
+                                    TextPosition(offset: texteditindController!.text.length));
+                              }
                               if (double.parse(value) > maxNote) {
                                 texteditindController!.text = maxNote.toString();
                                 // cursor al final

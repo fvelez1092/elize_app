@@ -15,9 +15,8 @@ class CardPayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    controller.text = producto.estado == "PENDIENTE"
-        ? producto.deudaReal.toString()
-        : producto.deudaRestante.toString();
+    controller.text =
+        producto.estado == "PENDIENTE" ? producto.deudaReal.toString() : producto.deudaRestante.toString();
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -27,9 +26,7 @@ class CardPayWidget extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: Get.height < 750 ? 17 : 20,
-                vertical: Get.height < 750 ? 10 : 15),
+            padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 17 : 20, vertical: Get.height < 750 ? 10 : 15),
             child: headInfo(),
           ),
           const Divider(
@@ -37,9 +34,7 @@ class CardPayWidget extends StatelessWidget {
             thickness: 0.2,
           ),
           Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: Get.height < 750 ? 17 : 20,
-                vertical: Get.height < 750 ? 10 : 15),
+            padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 17 : 20, vertical: Get.height < 750 ? 10 : 15),
             child: botPrice(context),
           )
         ],
@@ -90,8 +85,7 @@ class CardPayWidget extends StatelessWidget {
                               color: ColorsApp.titleDrawer,
                               fontWeight: FontWeight.normal)),
                   const SizedBox(width: 5),
-                  if (producto.aplicaDescuento &&
-                      producto.descuentoMostrarEtiqueta)
+                  if (producto.aplicaDescuento && producto.descuentoMostrarEtiqueta)
                     disscount("${producto.porcentajeDescuento}%"),
                 ],
               ),
@@ -125,8 +119,7 @@ class CardPayWidget extends StatelessWidget {
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(5)),
               ),
-              fillColor:
-                  MaterialStateProperty.all(Get.theme.colorScheme.primary),
+              fillColor: MaterialStateProperty.all(Get.theme.colorScheme.primary),
               // hoverColor: Get.theme.colorScheme.primary,
 
               onChanged: (value) {
@@ -168,9 +161,7 @@ class CardPayWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
         child: Text(discount,
             style: TextStyle(
-                fontSize: Get.height < 750 ? 8 : 10,
-                color: const Color(0xff009EF7),
-                fontWeight: FontWeight.w600)),
+                fontSize: Get.height < 750 ? 8 : 10, color: const Color(0xff009EF7), fontWeight: FontWeight.w600)),
       );
 
   Row botPrice(BuildContext context) {
@@ -233,13 +224,11 @@ class CardPayWidget extends StatelessWidget {
                         //   onPressed: () => FocusScope.of(context).unfocus(),
                         //   icon: Icon(Icons.done),
                         // ),
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                       ),
                       // que permita ingresar una cantidad menor o igual a 100.54 centavos
                       inputFormatters: [
-                        FilteringTextInputFormatter.allow(
-                            RegExp(r'^\d+[.,]?\d{0,2}')),
+                        FilteringTextInputFormatter.allow(RegExp(r'^\d+[.,]?\d{0,2}')),
                         // que sea menor o igual a producto.deudareal
                       ],
                       onChanged: (value) {
@@ -247,17 +236,24 @@ class CardPayWidget extends StatelessWidget {
                           totalPay.remove(producto.idproducto);
                           return;
                         }
+                        // si es una coma cambiarlo por un punto
+                        if (value.contains(",")) {
+                          value = value.replaceAll(",", ".");
+                          controller.text = value;
+                          // focus al final
+                          controller.selection =
+                              TextSelection.fromPosition(TextPosition(offset: controller.text.length));
+                        }
                         if (double.parse(value) > (producto.deudaReal ?? 0)) {
                           controller.text = producto.estado == "PENDIENTE"
                               ? producto.deudaReal.toString()
                               : producto.deudaRestante.toString();
                           // focus al final
-                          controller.selection = TextSelection.fromPosition(
-                              TextPosition(offset: controller.text.length));
-                          totalPay[producto.idproducto] =
-                              producto.estado == "PENDIENTE"
-                                  ? producto.deudaReal?.toDouble() ?? 0
-                                  : producto.deudaRestante.toDouble();
+                          controller.selection =
+                              TextSelection.fromPosition(TextPosition(offset: controller.text.length));
+                          totalPay[producto.idproducto] = producto.estado == "PENDIENTE"
+                              ? producto.deudaReal?.toDouble() ?? 0
+                              : producto.deudaRestante.toDouble();
                           return;
                         }
                         totalPay[producto.idproducto] = double.parse(value);
@@ -271,7 +267,7 @@ class CardPayWidget extends StatelessWidget {
 
                       keyboardType:
                           // numeros con decimales, con punto ios
-                          TextInputType.numberWithOptions(
+                          const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
                       textAlign: TextAlign.center,
@@ -279,8 +275,7 @@ class CardPayWidget extends StatelessWidget {
                           fontSize: Get.height < 750 ? 17 : 20,
                           fontWeight: FontWeight.normal,
                           color: !selected.value
-                              ? Get.theme.colorScheme.primaryContainer
-                                  .withOpacity(0.2)
+                              ? Get.theme.colorScheme.primaryContainer.withOpacity(0.2)
                               : Get.theme.colorScheme.primaryContainer),
                     ),
                   ),
