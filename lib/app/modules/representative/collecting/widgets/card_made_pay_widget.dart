@@ -45,6 +45,21 @@ class CardMadePayWidget extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 color: Get.theme.colorScheme.primaryContainer),
           ),
+          Text(
+            madePayment.movimientoDetalle.length > 1
+                ? "Mas de un producto"
+                : madePayment.movimientoDetalle[0].producto,
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            style: TextStyle(
+                fontSize: Get.height < 700
+                    ? 12
+                    : Get.height < 750
+                        ? 14
+                        : 17,
+                fontWeight: FontWeight.w800,
+                color: Get.theme.colorScheme.primaryContainer.withOpacity(0.5)),
+          ),
           if (complete > 0 || abonado > 0)
             Text(productos,
                 style: const TextStyle(
@@ -68,13 +83,15 @@ class CardMadePayWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-            // DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
-            '${madePayment.fechaMovimiento.day} de ${mapMonths[madePayment.fechaMovimiento.month]} a las ${DateFormat("HH:mm:ss").format(madePayment.fechaMovimiento)} ',
-            style: TextStyle(
-                fontSize: Get.height < 750 ? 12 : 14,
-                color: ColorsApp.lineDrawer,
-                fontWeight: FontWeight.w400)),
+        Expanded(
+          child: Text(
+              // DateFormat('dd/MM/yyyy hh:mm').format(madePayment.fechaMovimiento),
+              '${madePayment.fechaMovimiento.day} de ${mapMonths[madePayment.fechaMovimiento.month]} a las ${DateFormat("HH:mm:ss").format(madePayment.fechaMovimiento)} ',
+              style: TextStyle(
+                  fontSize: Get.height < 750 ? 12 : 14,
+                  color: ColorsApp.lineDrawer,
+                  fontWeight: FontWeight.w400)),
+        ),
         Text("\$${total.toStringAsFixed(2)}",
             style: TextStyle(
                 fontSize: Get.height < 750 ? 14 : 16,

@@ -29,7 +29,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Necesita acceso a la biblioteca de fotos para guardar y cargar imágenes</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Necesita acceso a la camara</string>
+	<string>Necesita acceso a la camara para poder capturar imagen</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Necesita acceso al micrófono</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

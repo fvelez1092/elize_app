@@ -4,15 +4,22 @@ import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../controllers/pay_made_register_controller.dart';
 
 class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
-  final stileTextBasic = TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
-
   PayMadeRegisterView({super.key});
+  final stileTextBasic = TextStyle(
+      fontSize: Get.height < 700
+          ? 13
+          : Get.height < 750
+              ? 14
+              : 15,
+      fontWeight: FontWeight.w400,
+      color: Get.theme.colorScheme.onPrimary);
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -20,7 +27,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
         backgroundColor: Get.theme.colorScheme.background,
         body: Column(
           children: [
-            MyAppBarWidget(text: "Detalle del pago", onPressedBack: () => Get.back()),
+            MyAppBarWidget(
+                text: "Detalle del pago", onPressedBack: () => Get.back()),
             // const SizedBox(height: 15),
             Expanded(
               child: BodyWidget(
@@ -32,7 +40,13 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     ),
                     Text(
                       "Movimiento #${controller.madePayment.numero}",
-                      style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 17),
+                      style: stileTextBasic.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontSize: Get.height < 700
+                              ? 15
+                              : Get.height < 750
+                                  ? 16
+                                  : 17),
                     ),
                     const SizedBox(
                       height: 4,
@@ -55,7 +69,13 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     ),
                     Text(
                       controller.madePayment.cliente,
-                      style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 17),
+                      style: stileTextBasic.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontSize: Get.height < 700
+                              ? 15
+                              : Get.height < 750
+                                  ? 16
+                                  : 17),
                     ),
                     const SizedBox(
                       height: 4,
@@ -76,7 +96,13 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     ),
                     Text(
                       controller.madePayment.auditor,
-                      style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 17),
+                      style: stileTextBasic.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontSize: Get.height < 700
+                              ? 15
+                              : Get.height < 750
+                                  ? 16
+                                  : 17),
                     ),
                     if (controller.madePayment.datosFacturacion != null)
                       const SizedBox(
@@ -93,30 +119,42 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     if (controller.madePayment.datosFacturacion != null)
                       Text(
                         "${controller.madePayment.datosFacturacion!.nombres} ${controller.madePayment.datosFacturacion!.apellidoPaterno} ${controller.madePayment.datosFacturacion!.apellidoMaterno}",
-                        style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 16),
+                        style: stileTextBasic.copyWith(
+                            fontWeight: FontWeight.w800,
+                            fontSize: Get.height < 700
+                                ? 14
+                                : Get.height < 750
+                                    ? 15
+                                    : 16),
                       ),
                     if (controller.madePayment.datosFacturacion != null)
                       const SizedBox(
                         height: 4,
                       ),
                     if (controller.madePayment.datosFacturacion != null)
-                      Text(controller.madePayment.datosFacturacion!.correo, style: stileTextBasic),
+                      Text(controller.madePayment.datosFacturacion!.correo,
+                          style: stileTextBasic),
                     const SizedBox(height: 15),
                     main(),
                     Container(
                       height: 55,
                       decoration: const BoxDecoration(
                         color: Color(0xffEBECF0),
-                        borderRadius:
-                            BorderRadius.only(bottomLeft: Radius.circular(10), bottomRight: Radius.circular(10)),
+                        borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(10),
+                            bottomRight: Radius.circular(10)),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 15),
                       child: Row(
                         children: [
-                          Text("Total", style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 17)),
+                          Text("Total",
+                              style: stileTextBasic.copyWith(
+                                  fontWeight: FontWeight.w800, fontSize: 17)),
                           const Spacer(),
-                          Text("\$${double.parse(controller.madePayment.total).toStringAsFixed(2)}",
-                              style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 18)),
+                          Text(
+                              "\$${double.parse(controller.madePayment.total).toStringAsFixed(2)}",
+                              style: stileTextBasic.copyWith(
+                                  fontWeight: FontWeight.w800, fontSize: 18)),
                         ],
                       ),
                     )
@@ -137,7 +175,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       decoration: const BoxDecoration(
         color: Color(0xffF0F3FC),
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)),
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(10), topRight: Radius.circular(10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,7 +215,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
           otherItems("Iva", "\$${0.0.toStringAsFixed(2)}"),
 
           const SizedBox(height: 4),
-          otherItems("Descuento", "\$${controller.disscount.toStringAsFixed(2)}"),
+          otherItems(
+              "Descuento", "\$${controller.disscount.toStringAsFixed(2)}"),
         ],
       ),
     );
@@ -187,7 +227,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       children: [
         Text(text, style: stileTextBasic),
         const Spacer(),
-        Text(value, style: stileTextBasic.copyWith(fontWeight: FontWeight.w800)),
+        Text(value,
+            style: stileTextBasic.copyWith(fontWeight: FontWeight.w800)),
       ],
     );
   }
@@ -203,20 +244,29 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      e.producto,
-                      style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                    Expanded(
+                      child: Text(
+                        e.producto,
+                        style: stileTextBasic.copyWith(
+                            fontWeight: FontWeight.w800),
+                      ),
                     ),
                     Text(
                       "\$${e.deuda.toStringAsFixed(2)}",
-                      style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                      style:
+                          stileTextBasic.copyWith(fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text(
                   "${DateFormat('dd MMM').format(e.fechaInicio)} al ${DateFormat('dd MMM').format(e.fechaFin)}",
-                  style: stileTextBasic.copyWith(fontSize: 14),
+                  style: stileTextBasic.copyWith(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 12
+                              : 14),
                 ),
               ],
             ),

@@ -26,8 +26,11 @@ class StatePayWidget extends StatelessWidget {
           child: Text(
             madePayment.estadoMovimiento,
             style: TextStyle(
-              color: madePayment.idestadoMovimiento == 2 ? ColorsApp.success : Get.theme.colorScheme.onSurface,
+              color: madePayment.idestadoMovimiento == 2
+                  ? ColorsApp.success
+                  : Get.theme.colorScheme.onSurface,
               fontWeight: FontWeight.w700,
+              fontSize: 12,
             ),
           ),
         ),

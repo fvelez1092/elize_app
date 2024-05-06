@@ -3,19 +3,43 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 
 void pickFilesManager(
-    {bool multiple = false, required void Function({FilePickerResult? result, XFile? imageCamera}) action, required bool galery}) async {
-      if (galery) {
-        pickFilesGalery(multiple: multiple, action: action);
-      } else {
-        pickCameraImage(action: action);
-      }
-    }
+    {bool multiple = false,
+    bool allDocuments = false,
+    required void Function({FilePickerResult? result, XFile? imageCamera})
+        action,
+    required bool galery}) async {
+  if (galery) {
+    pickFilesGalery(
+        multiple: multiple, action: action, allDocuments: allDocuments);
+  } else {
+    pickCameraImage(action: action);
+  }
+}
 
 void pickFilesGalery(
-    {bool multiple = false, required void Function({FilePickerResult? result, XFile? imageCamera}) action}) async {
+    {bool multiple = false,
+    bool allDocuments = false,
+    required void Function({FilePickerResult? result, XFile? imageCamera})
+        action}) async {
   FilePickerResult? result;
   try {
-    result = await FilePicker.platform.pickFiles(allowMultiple: multiple, type: FileType.any);
+    result = await FilePicker.platform.pickFiles(
+      allowMultiple: multiple,
+      // custom media mas docs
+
+      type: allDocuments ? FileType.any : FileType.media,
+      // allowedExtensions: [
+      //   "png",
+      //   "doc",
+      //   "docx",
+      //   "jpg",
+      //   "jpeg",
+      //   "xlsx",
+      //   "xls",
+      //   "ppt",
+      //   "pptx"
+      // ],
+    );
   } catch (e) {
     if (kDebugMode) {
       print(e);
@@ -27,7 +51,9 @@ void pickFilesGalery(
   }
 }
 
-void pickCameraImage({required void Function({FilePickerResult? result, XFile? imageCamera}) action}) async {
+void pickCameraImage(
+    {required void Function({FilePickerResult? result, XFile? imageCamera})
+        action}) async {
   XFile? photo;
   try {
     final ImagePicker picker = ImagePicker();
