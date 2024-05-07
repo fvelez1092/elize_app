@@ -53,12 +53,11 @@ class HomeView extends GetView<HomeController> {
         height: Get.height < 750 ? 7 : 10,
       ),
       SizedBox(
-        height: 160,
-        //  Get.height < 700
-        //     ? 150
-        //     : Get.height < 750
-        //         ? 140
-        //         : 155,
+        height: Get.height < 700
+            ? 150
+            : Get.height < 750
+                ? 140
+                : 155,
         child: Obx(
           () => controller.pendingActivity.isEmpty && !controller.loadingActivities.value
               ? DontDataWidget(

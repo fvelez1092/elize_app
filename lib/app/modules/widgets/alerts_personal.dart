@@ -549,6 +549,8 @@ modalHabilitarAllStudents(
 void showModalRoles({required List<Rol> roles, required indexPeriod}) {
   Get.dialog(
     AlertDialog(
+      // elevation: 1,
+      backgroundColor: Get.theme.colorScheme.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(
           Radius.circular(20),

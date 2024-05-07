@@ -7,8 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:skeletons/skeletons.dart';
 
 class NewComunicationWidget extends StatelessWidget {
-  const NewComunicationWidget(
-      {super.key, required this.comunication, this.loafing = true});
+  const NewComunicationWidget({super.key, required this.comunication, this.loafing = true});
   final Comunication? comunication;
   final bool loafing;
 
@@ -34,10 +33,10 @@ class NewComunicationWidget extends StatelessWidget {
                             : 10),
                 Text(
                   comunication!.asunto,
-                  // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
+                  maxLines: 2,
                   style: TextStyle(
                       fontSize: Get.height < 700
-                          ? 8
+                          ? 9
                           : Get.height < 750
                               ? 10
                               : 12,
@@ -67,16 +66,13 @@ class NewComunicationWidget extends StatelessWidget {
                           // fontWeight: FontWeight.bold,
                         ),
                       ),
-                    if (comunication!.prioridadComunicacion !=
-                        PrioridadComunicacion.normal)
+                    if (comunication!.prioridadComunicacion != PrioridadComunicacion.normal)
                       // const SizedBox(width: 5),
                       Icon(
-                        comunication!.prioridadComunicacion ==
-                                PrioridadComunicacion.urgente
+                        comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
                             ? Icons.error
                             : Icons.warning,
-                        color: comunication!.prioridadComunicacion ==
-                                PrioridadComunicacion.urgente
+                        color: comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
                             ? Get.theme.colorScheme.onError
                             : ColorsApp.warning,
                         size: 15,
@@ -95,7 +91,7 @@ class NewComunicationWidget extends StatelessWidget {
                   "${DateFormat('HH:mm').format(date)}",
                   style: TextStyle(
                     fontSize: Get.height < 750
-                        ? 7
+                        ? 8
                         : Get.height < 750
                             ? 8
                             : 10,
@@ -188,7 +184,7 @@ class NewComunicationWidget extends StatelessWidget {
       comunication!.tipoComunicacion,
       style: TextStyle(
         fontSize: Get.height < 700
-            ? 10
+            ? 11
             : Get.height < 750
                 ? 12
                 : 14,

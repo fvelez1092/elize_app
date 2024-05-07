@@ -37,7 +37,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
                       fontSize: Get.height < 700
-                          ? 7.5
+                          ? 9
                           : Get.height < 750
                               ? 10
                               : 11,
@@ -53,7 +53,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
                       fontSize: Get.height < 700
-                          ? 7.5
+                          ? 8
                           : Get.height < 750
                               ? 10
                               : 12,
@@ -160,7 +160,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                   'finaliza el ${activity!.detalleEntrega.fechaEntrega.day} de ${mapMonths[activity!.detalleEntrega.fechaEntrega.month]} a las ${DateFormat("HH:mm:ss").format(activity!.detalleEntrega.fechaEntrega)} ',
                   style: TextStyle(
                     fontSize: Get.height < 700
-                        ? 6
+                        ? 7
                         : Get.height < 750
                             ? 8
                             : 10,
@@ -276,7 +276,7 @@ class ActivitiePendingWidget extends StatelessWidget {
             activity!.detalleActividad.parametroCalificacion,
             style: TextStyle(
               fontSize: Get.height < 700
-                  ? 9
+                  ? 10
                   : Get.height < 750
                       ? 11
                       : 13,

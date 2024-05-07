@@ -3,12 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CardGenericWidget extends StatelessWidget {
-  const CardGenericWidget(
-      {super.key,
-      required this.child,
-      this.isExpanded = false,
-      this.margin,
-      this.padding});
+  const CardGenericWidget({super.key, required this.child, this.isExpanded = false, this.margin, this.padding});
   final Widget child;
   final bool isExpanded;
   final EdgeInsetsGeometry? margin;
@@ -16,7 +11,7 @@ class CardGenericWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Ink(
-      padding: padding ?? const EdgeInsets.all(15),
+      padding: padding ?? EdgeInsets.all(Get.height < 700 ? 13 : 15),
       // margin: margin,
       width: isExpanded
           ? double.infinity

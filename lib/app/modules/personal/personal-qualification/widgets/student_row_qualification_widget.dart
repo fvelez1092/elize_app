@@ -165,8 +165,12 @@ class StudentRowQualificationWidget extends StatelessWidget {
                                 color: ColorsApp.black,
                               ),
                             ),
-                            style: const TextStyle(
-                              fontSize: 14,
+                            style: TextStyle(
+                              fontSize: Get.height < 700
+                                  ? 12
+                                  : Get.height < 750
+                                      ? 13
+                                      : 14,
                               color: ColorsApp.black,
                             ),
                             // strutStyle: const StrutStyle(
