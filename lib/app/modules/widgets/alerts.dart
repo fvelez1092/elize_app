@@ -138,13 +138,13 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
   );
 }
 
-Future<DateTime?> showPickDateTime() {
+Future<DateTime?> showPickDateTime({DateTime? lastDate, DateTime? firstDate}) {
   // pick date and time
   return showDatePicker(
     context: Get.context!,
     initialDate: DateTime.now(),
-    firstDate: DateTime.now(),
-    lastDate: DateTime.now().add(const Duration(days: 365)),
+    firstDate: firstDate ?? DateTime.now(),
+    lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365)),
     locale: const Locale('es', 'ES'),
   );
 }
