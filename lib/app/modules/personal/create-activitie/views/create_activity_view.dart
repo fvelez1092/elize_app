@@ -4,6 +4,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/add_files_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
+import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
@@ -190,22 +191,16 @@ class CreateActivityView extends GetView<CreateActivityController> {
   }
 
   // wrap with absorber pointer
-  Widget absorberPointer({required Widget child, bool absorber = false}) {
-    return AbsorbPointer(
-      absorbing: absorber,
-      child: Opacity(opacity: absorber ? 0.4 : 1, child: child),
-    );
-  }
-
+ 
   List<Widget> myChildren3() {
     return [
-      absorberPointer(
+      EnableWidget(
         absorber: controller.edit != null,
         child: MyDropDownFilledWidget(
             selected: controller.studentSelected, list: controller.students, type: Map, haveMargin: false),
       ),
       controller.studentSelected.value == "1"
-          ? absorberPointer(
+          ? EnableWidget(
               absorber: controller.edit != null,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -309,7 +304,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
         child: textRowCheck("Esta actividad se mostrará en la agenda virtual"),
       ),
       // SizedBox(height: Get.height < 750 ? 6 : 8),
-      absorberPointer(
+      EnableWidget(
         absorber: controller.edit != null && controller.edit?.comunicado != null
             ? !controller.edit!.comunicado!
                 ? false
