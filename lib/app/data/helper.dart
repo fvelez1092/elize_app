@@ -9,6 +9,7 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 // import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
@@ -136,8 +137,8 @@ Future<ModulesResponse> fetchInitialData({
     GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   } else {
     // if (changeToRepresentative) {
-      GlobalMemory.to.saveRolSelected(index: indexRol!);
-      GlobalMemory.to.savePeriodSelected(indexPeriod!);
+    GlobalMemory.to.saveRolSelected(index: indexRol!);
+    GlobalMemory.to.savePeriodSelected(indexPeriod!);
     // }
   }
   if (showLoading) {
@@ -299,4 +300,13 @@ bool isSameDay(DateTime? date1, DateTime date2) {
     return false;
   }
   return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
+}
+
+String formatDate({required DateTime date, String initialText = "", bool showTime = true}) {
+  var parsedCapitaliseDayOfWeekend =
+      initialText.isNotEmpty ? " ${mapDays[date.weekday]!.toLowerCase()}" : mapDays[date.weekday]!;
+  var timeParseado = showTime ? ", ${DateFormat("HH:mm:ss").format(date)}" : "";
+  var dateParseada =
+      "$initialText$parsedCapitaliseDayOfWeekend ${date.day} de ${mapMonths[date.month]} del ${date.year}$timeParseado";
+  return dateParseada;
 }
