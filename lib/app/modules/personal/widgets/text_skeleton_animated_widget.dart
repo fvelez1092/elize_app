@@ -23,12 +23,13 @@ class TextSkeletonAnimatedWidet extends StatelessWidget {
       height: height ?? (Get.height < 750 ? 17 : 19),
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 200),
+        switchInCurve: Curves.easeIn,
         child: isLoading
             ?
             // skeleton linea
             SkeletonLine(
                 style: SkeletonLineStyle(
-                  width: width ?? (Get.width < 350 ? 100 : 150),
+                  width: width ?? (Get.width * 0.50),
                   height: height ?? (Get.height < 750 ? 20 : 25),
                   borderRadius: BorderRadius.circular(5),
                 ),
