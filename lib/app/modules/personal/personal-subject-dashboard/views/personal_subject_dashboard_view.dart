@@ -482,7 +482,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
   }
 
   List<Widget> itemsFilter() {
-    return controller.resume?.menu?.map((e) {
+    List<Widget> items = controller.resume?.menu?.map((e) {
           return ContainerTag(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
@@ -507,5 +507,21 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           );
         }).toList() ??
         [];
+    items.add(ContainerTag(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
+      color: ColorsApp.titles2,
+      onPressed: () {
+        Get.toNamed(Routes.perosnalAttendace, arguments: {
+          "idclase": controller.subject.idClase,
+          "idparcial": controller.partialSelected.idParcial,
+          "idcursoparalelo": controller.cursoParalelo.idCursoParalelo
+        });
+      },
+      child: Text(
+        "Asistencia",
+        style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+      ),
+    ));
+    return items;
   }
 }

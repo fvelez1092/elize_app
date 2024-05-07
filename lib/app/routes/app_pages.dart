@@ -1,4 +1,6 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
+import 'package:elize/app/modules/personal-attendance/bindings/personal_attendance_binding.dart';
+import 'package:elize/app/modules/personal-attendance/views/personal_attendance_view.dart';
 import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
@@ -19,8 +21,6 @@ import '../modules/personal/home-personal/bindings/home_personal_binding.dart';
 import '../modules/personal/home-personal/views/home_personal_view.dart';
 import '../modules/personal/html-editor/bindings/html_editor_binding.dart';
 import '../modules/personal/html-editor/views/html_editor_view.dart';
-import '../modules/representative/institutional-repository/bindings/institutional_repository_binding.dart';
-import '../modules/representative/institutional-repository/views/institutional_repository_view.dart';
 import '../modules/personal/personal-activity/bindings/personal_activity_binding.dart';
 import '../modules/personal/personal-activity/views/personal_activity_view.dart';
 import '../modules/personal/personal-classroom/bindings/personal_classroom_binding.dart';
@@ -61,6 +61,8 @@ import '../modules/representative/confirm-password/bindings/confirm_password_bin
 import '../modules/representative/confirm-password/views/confirm_password_view.dart';
 import '../modules/representative/home/bindings/home_binding.dart';
 import '../modules/representative/home/views/home_view.dart';
+import '../modules/representative/institutional-repository/bindings/institutional_repository_binding.dart';
+import '../modules/representative/institutional-repository/views/institutional_repository_view.dart';
 import '../modules/representative/institutions/bindings/institutions_binding.dart';
 import '../modules/representative/institutions/views/institutions_view.dart';
 import '../modules/representative/justification-detail/bindings/justification_detail_binding.dart';
@@ -369,6 +371,11 @@ class AppPages {
       name: _Paths.institutionalRepository,
       page: () => const InstitutionalRepositoryView(),
       binding: InstitutionalRepositoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.perosnalAttendace,
+      page: () => PersonalAttendanceView(),
+      binding: PersonalAttendanceBinding(),
     ),
   ];
 }
