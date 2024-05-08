@@ -14,7 +14,8 @@ import 'package:skeletons/skeletons.dart';
 
 import '../controllers/personal_subject_dashboard_controller.dart';
 
-class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardController> {
+class PersonalSubjectDashboardView
+    extends GetView<PersonalSubjectDashboardController> {
   const PersonalSubjectDashboardView({super.key});
 
   @override
@@ -126,7 +127,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+                style: TextStyle(
+                    color: ColorsApp.black,
+                    fontSize: Get.height < 750 ? 14 : 16),
               ),
             ),
           ),
@@ -141,7 +144,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+                style: TextStyle(
+                    color: ColorsApp.black,
+                    fontSize: Get.height < 750 ? 14 : 16),
               ),
             ),
           ),
@@ -156,7 +161,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+                style: TextStyle(
+                    color: ColorsApp.black,
+                    fontSize: Get.height < 750 ? 14 : 16),
               ),
             ),
           ),
@@ -167,7 +174,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
 
   Column cardActivities() {
     var styleSubTitle = TextStyle(
-        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 12 : 14,
+        fontWeight: FontWeight.w400,
+        color: Get.theme.colorScheme.onPrimary);
 
     var styleNumber = TextStyle(
         // color: Get.theme.colorScheme.onSecondary,
@@ -176,11 +185,13 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 15),
+          padding:
+              const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 15),
           decoration: BoxDecoration(
             color: Get.theme.colorScheme.surface,
             borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(borderRadius), topRight: Radius.circular(borderRadius)),
+                topLeft: Radius.circular(borderRadius),
+                topRight: Radius.circular(borderRadius)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,7 +210,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Actividades y estudiantes sin calificar", style: styleSubTitle),
+                  Text("Actividades y estudiantes sin calificar",
+                      style: styleSubTitle),
                   Obx(() => Skeleton(
                         isLoading: controller.isLoading.value,
                         skeleton: Container(
@@ -210,7 +222,10 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                             width: 30,
                             height: styleNumber.fontSize),
                         child: Text(
-                          controller.resume?.actividades?.estudiantesSinCalificar?.toString() ?? "0",
+                          controller
+                                  .resume?.actividades?.estudiantesSinCalificar
+                                  ?.toString() ??
+                              "0",
                           style: styleNumber,
                         ),
                       ))
@@ -222,7 +237,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Estudiantes con correcciones pendientes", style: styleSubTitle),
+                  Text("Estudiantes con correcciones pendientes",
+                      style: styleSubTitle),
                   Obx(() => Skeleton(
                         isLoading: controller.isLoading.value,
                         skeleton: Container(
@@ -232,7 +248,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                             ),
                             width: 30,
                             height: styleNumber.fontSize),
-                        child: Text(controller.resume?.actividades?.estudiantesConCorreccion?.toString() ?? "0",
+                        child: Text(
+                            controller.resume?.actividades
+                                    ?.estudiantesConCorreccion
+                                    ?.toString() ??
+                                "0",
                             style: styleNumber),
                       ))
                 ],
@@ -243,7 +263,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Estudiantes que no han entregado", style: styleSubTitle),
+                  Text("Estudiantes que no han entregado",
+                      style: styleSubTitle),
                   Obx(() => Skeleton(
                         isLoading: controller.isLoading.value,
                         skeleton: Container(
@@ -254,7 +275,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                           width: 30,
                           height: Get.height < 750 ? 14 : 16,
                         ),
-                        child: Text(controller.resume?.actividades?.estudiantesSinEntregar?.toString() ?? "0",
+                        child: Text(
+                            controller
+                                    .resume?.actividades?.estudiantesSinEntregar
+                                    ?.toString() ??
+                                "0",
                             style: styleNumber),
                       ))
                 ],
@@ -272,7 +297,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           decoration: BoxDecoration(
             color: Get.theme.colorScheme.surface,
             borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(borderRadius), bottomRight: Radius.circular(borderRadius)),
+                bottomLeft: Radius.circular(borderRadius),
+                bottomRight: Radius.circular(borderRadius)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -292,7 +318,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                           height: Get.height < 750 ? 14 : 16,
                         ),
                         child: Text(
-                          controller.resume?.actividades?.actividadesActivas?.toString() ?? "0",
+                          controller.resume?.actividades?.actividadesActivas
+                                  ?.toString() ??
+                              "0",
                           style: TextStyle(
                             color: ColorsApp.green,
                             fontSize: Get.height < 750 ? 16 : 18,
@@ -320,7 +348,10 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                           height: Get.height < 750 ? 14 : 16,
                         ),
                         child: Text(
-                          controller.resume?.actividades?.actividadesFinalizanHoy?.toString() ?? "0",
+                          controller
+                                  .resume?.actividades?.actividadesFinalizanHoy
+                                  ?.toString() ??
+                              "0",
                           style: TextStyle(
                             color: Get.theme.colorScheme.error,
                             fontSize: Get.height < 750 ? 16 : 18,
@@ -342,7 +373,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
 
   CardGenericWidget cardGeneral() {
     var styleSubTitle = TextStyle(
-        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 12 : 14,
+        fontWeight: FontWeight.w400,
+        color: Get.theme.colorScheme.onPrimary);
 
     var styleNumber = TextStyle(
         // color: Get.theme.colorScheme.onSecondary,
@@ -350,7 +383,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
         fontWeight: FontWeight.bold);
     return CardGenericWidget(
         isExpanded: true,
-        padding: const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 15),
+        padding:
+            const EdgeInsets.only(top: 15, left: 15, bottom: 15, right: 15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -381,7 +415,9 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                       height: Get.height < 750 ? 14 : 16,
                     ),
                     child: Text(
-                      controller.cursoParalelo.totalesEstudiantes?.matriculados.toString() ?? "0",
+                      controller.cursoParalelo.totalesEstudiantes?.matriculados
+                              .toString() ??
+                          "0",
                       style: styleNumber,
                     ),
                   ),
@@ -406,8 +442,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                       width: 30,
                       height: Get.height < 750 ? 14 : 16,
                     ),
-                    child:
-                        Text(controller.resume?.actividades?.totalActividades?.toString() ?? "0", style: styleNumber),
+                    child: Text(
+                        controller.resume?.actividades?.totalActividades
+                                ?.toString() ??
+                            "0",
+                        style: styleNumber),
                   ),
                 ),
               ],
@@ -430,7 +469,10 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                       width: 30,
                       height: Get.height < 750 ? 14 : 16,
                     ),
-                    child: Text(controller.resume?.resumen?.incidencias?.toString() ?? "0", style: styleNumber),
+                    child: Text(
+                        controller.resume?.resumen?.incidencias?.toString() ??
+                            "0",
+                        style: styleNumber),
                   ),
                 ),
               ],
@@ -452,7 +494,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                         width: 30,
                         height: Get.height < 750 ? 14 : 16,
                       ),
-                      child: Text(controller.resume?.resumen?.justificaciones?.toString() ?? "0", style: styleNumber),
+                      child: Text(
+                          controller.resume?.resumen?.justificaciones
+                                  ?.toString() ??
+                              "0",
+                          style: styleNumber),
                     ))
               ],
             ),
@@ -473,7 +519,10 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                         width: 30,
                         height: Get.height < 750 ? 14 : 16,
                       ),
-                      child: Text(controller.resume?.resumen?.recursos?.toString() ?? "0", style: styleNumber),
+                      child: Text(
+                          controller.resume?.resumen?.recursos?.toString() ??
+                              "0",
+                          style: styleNumber),
                     ))
               ],
             ),
@@ -485,14 +534,17 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
     List<Widget> items = controller.resume?.menu?.map((e) {
           return ContainerTag(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
-            color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
+            color:
+                e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
             onPressed: () {
               switch (e.id) {
                 case 2:
-                  Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase);
+                  Get.toNamed(Routes.personalActivity,
+                      arguments: controller.subject.idClase);
                   break;
                 case 7:
-                  Get.toNamed(Routes.personalResource, arguments: controller.subject.idClase);
+                  Get.toNamed(Routes.personalResource,
+                      arguments: controller.subject.idClase);
                   break;
                 default:
                   break;
@@ -501,27 +553,29 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
             child: Text(
               e.nombre ?? "desconocido",
               style: TextStyle(
-                  color: e.id == 1 ? Get.theme.colorScheme.surface : ColorsApp.black,
+                  color: e.id == 1
+                      ? Get.theme.colorScheme.surface
+                      : ColorsApp.black,
                   fontSize: Get.height < 750 ? 14 : 16),
             ),
           );
         }).toList() ??
         [];
-    items.add(ContainerTag(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
-      color: ColorsApp.titles2,
-      onPressed: () {
-        Get.toNamed(Routes.perosnalAttendace, arguments: {
-          "idclase": controller.subject.idClase,
-          "idparcial": controller.partialSelected.idParcial,
-          "idcursoparalelo": controller.cursoParalelo.idCursoParalelo
-        });
-      },
-      child: Text(
-        "Asistencia",
-        style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
-      ),
-    ));
+    // items.add(ContainerTag(
+    //   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
+    //   color: ColorsApp.titles2,
+    //   onPressed: () {
+    //     Get.toNamed(Routes.perosnalAttendace, arguments: {
+    //       "idclase": controller.subject.idClase,
+    //       "idparcial": controller.partialSelected.idParcial,
+    //       "idcursoparalelo": controller.cursoParalelo.idCursoParalelo
+    //     });
+    //   },
+    //   child: Text(
+    //     "Asistencia",
+    //     style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+    //   ),
+    // ));
     return items;
   }
 }
