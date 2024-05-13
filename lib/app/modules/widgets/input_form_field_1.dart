@@ -62,9 +62,7 @@ class InputWidget extends StatelessWidget {
           color: Get.theme.colorScheme.primary.withOpacity(0.07),
           borderRadius: BorderRadius.circular(5),
         ),
-        child: oscureText.value
-            ? Obx(() => inputText(height))
-            : inputText(height));
+        child: oscureText.value ? Obx(() => inputText(height)) : inputText(height));
   }
 
   Widget inputText(double height) => TextFormField(
@@ -73,8 +71,7 @@ class InputWidget extends StatelessWidget {
           if (onSubmitted != null) onSubmitted!();
         },
         onTap: () => selectAllOnTap
-            ? controller.selection = TextSelection(
-                baseOffset: 0, extentOffset: controller.value.text.length)
+            ? controller.selection = TextSelection(baseOffset: 0, extentOffset: controller.value.text.length)
             : onTap != null
                 ? onTap!()
                 : null,
@@ -95,7 +92,7 @@ class InputWidget extends StatelessWidget {
           hintStyle: TextStyle(
             color: Get.theme.colorScheme.onSurface,
             fontSize: height < 750
-                ? 10
+                ? 11
                 : height < 750
                     ? 11
                     : 12,

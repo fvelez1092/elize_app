@@ -6,11 +6,7 @@ import 'package:get/get.dart';
 
 // ignore: must_be_immutable
 class DropDownButtonWidget extends StatelessWidget {
-  DropDownButtonWidget(
-      {super.key,
-      required this.list,
-      required this.itemSelected,
-      this.onChanged});
+  DropDownButtonWidget({super.key, required this.list, required this.itemSelected, this.onChanged});
 
   final List<dynamic> list;
   String itemSelected;
@@ -91,7 +87,7 @@ class DropDownButtonWidget extends StatelessWidget {
                 // alignment: Alignment.center,
                 child: ContainerTag(
                   color: const Color(0xFFEBECF0),
-                  tag: itemSelected == e.id.toString(),
+                  tag: itemSelected == (e is Map ? e['id'] : e.id.toString()),
                   child: Text(
                     e is Map ? e['name'] : e.nombre,
                     overflow: TextOverflow.visible,

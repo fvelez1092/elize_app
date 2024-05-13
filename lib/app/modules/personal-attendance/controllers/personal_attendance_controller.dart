@@ -4,9 +4,11 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PersonalAttendanceController extends GetxController {
+  OverlayEntry? overlayEntry;
   final isLoading = false.obs;
   final dateSelected = DateTime.now().obs;
   // dia ya tomado la asistencia, un ejemplo para nombre de variable true o false
@@ -15,8 +17,14 @@ class PersonalAttendanceController extends GetxController {
   late int idparcial;
   late int idcursoparalelo;
   final estudiantes = <Estudiante>[].obs;
-  List<RxBool> estudiantesChecked = [];
+  List<RxInt> estudiantesChecked = [];
   QualificationProvider qp;
+  List<Map> attendance = [
+    {"id": "1", "name": "Asistió"},
+    {"id": "2", "name": "No asistió"},
+    {"id": "3", "name": "Tardanza"},
+  ];
+  final attendanceSelected = "1".obs;
 
   PersonalAttendanceController({required this.qp});
 
@@ -70,7 +78,7 @@ class PersonalAttendanceController extends GetxController {
         estudiantes.value = response.datos!.estudiantes!;
 
         // poner en la lista de estudiantesChecked a true directamente
-        estudiantesChecked = estudiantes.map((e) => true.obs).toList();
+        estudiantesChecked = estudiantes.map((e) => 1.obs).toList();
       } else {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
@@ -96,5 +104,11 @@ class PersonalAttendanceController extends GetxController {
         return;
       }
     } catch (e) {}
+  }
+
+  @override
+  void onClose() {
+    overlayEntry?.remove();
+    super.onClose();
   }
 }
