@@ -210,9 +210,9 @@ class Period {
   String inicio;
   String fin;
   Logo? logoPeriodo;
-  Logo logoMinisterio;
-  Logo logoPeriodoCorto;
-  Logo? logoReporte;
+  // Logo logoMinisterio;
+  // Logo logoPeriodoCorto;
+  // Logo? logoReporte;
   String slogan;
   int decimales;
   bool estado;
@@ -225,9 +225,9 @@ class Period {
     required this.inicio,
     required this.fin,
     required this.logoPeriodo,
-    required this.logoMinisterio,
-    required this.logoPeriodoCorto,
-    this.logoReporte,
+    // required this.logoMinisterio,
+    // required this.logoPeriodoCorto,
+    // this.logoReporte,
     required this.slogan,
     required this.decimales,
     required this.estado,
@@ -241,9 +241,9 @@ class Period {
         inicio: json["inicio"],
         fin: json["fin"],
         logoPeriodo: Logo.fromJson(json["logo_periodo"]),
-        logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
-        logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
-        logoReporte: json["logo_reporte"] != null ? Logo.fromJson(json["logo_reporte"]) : null,
+        // logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
+        // logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
+        // logoReporte: json["logo_reporte"] != null ? Logo.fromJson(json["logo_reporte"]) : null,
         slogan: json["slogan"],
         decimales: json["decimales"],
         estado: json["estado"],
@@ -257,9 +257,9 @@ class Period {
         "inicio": inicio,
         "fin": fin,
         "logo_periodo": logoPeriodo?.toJson(),
-        "logo_mineduc": logoMinisterio.toJson(),
-        "logo_periodo_corto": logoPeriodoCorto.toJson(),
-        "logo_reporte": logoReporte?.toJson(),
+        // "logo_mineduc": logoMinisterio.toJson(),
+        // "logo_periodo_corto": logoPeriodoCorto.toJson(),
+        // "logo_reporte": logoReporte?.toJson(),
         "slogan": slogan,
         "decimales": decimales,
         "estado": estado,
