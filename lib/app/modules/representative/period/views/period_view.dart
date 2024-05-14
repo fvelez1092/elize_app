@@ -31,8 +31,7 @@ class PeriodView extends GetView<PeriodController> {
               ),
               GestureDetector(
                 onTap: () async {
-                  if (GlobalMemory.to.accessType.datosPersonal!.length > 1 ||
-                      GlobalMemory.to.institutions!.length > 1) {
+                  if (GlobalMemory.to.institution.tiposAccesos.length > 1 || GlobalMemory.to.institutions!.length > 1) {
                     Get.back();
                   } else {
                     await GlobalMemory.to.logout();
