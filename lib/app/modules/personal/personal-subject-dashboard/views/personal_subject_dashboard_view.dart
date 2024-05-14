@@ -494,6 +494,13 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                 case 7:
                   Get.toNamed(Routes.personalResource, arguments: controller.subject.idClase);
                   break;
+                case 4:
+                  Get.toNamed(Routes.perosnalAttendace, arguments: {
+                    "idclase": controller.subject.idClase,
+                    "idparcial": controller.partialSelected.idParcial,
+                    "idcursoparalelo": controller.cursoParalelo.idCursoParalelo
+                  });
+                  break;
                 default:
                   break;
               }
@@ -507,21 +514,21 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           );
         }).toList() ??
         [];
-    items.add(ContainerTag(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
-      color: ColorsApp.titles2,
-      onPressed: () {
-        Get.toNamed(Routes.perosnalAttendace, arguments: {
-          "idclase": controller.subject.idClase,
-          "idparcial": controller.partialSelected.idParcial,
-          "idcursoparalelo": controller.cursoParalelo.idCursoParalelo
-        });
-      },
-      child: Text(
-        "Asistencia",
-        style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
-      ),
-    ));
+    // items.add(ContainerTag(
+    //   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
+    //   color: ColorsApp.titles2,
+    //   onPressed: () {
+    //     Get.toNamed(Routes.perosnalAttendace, arguments: {
+    //       "idclase": controller.subject.idClase,
+    //       "idparcial": controller.partialSelected.idParcial,
+    //       "idcursoparalelo": controller.cursoParalelo.idCursoParalelo
+    //     });
+    //   },
+    //   child: Text(
+    //     "Asistencia",
+    //     style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+    //   ),
+    // ));
     return items;
   }
 }

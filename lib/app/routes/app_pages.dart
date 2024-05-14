@@ -1,6 +1,6 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
-import 'package:elize/app/modules/personal-attendance/bindings/personal_attendance_binding.dart';
-import 'package:elize/app/modules/personal-attendance/views/personal_attendance_view.dart';
+import 'package:elize/app/modules/personal/personal-attendance/bindings/personal_attendance_binding.dart';
+import 'package:elize/app/modules/personal/personal-attendance/views/personal_attendance_view.dart';
 import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';

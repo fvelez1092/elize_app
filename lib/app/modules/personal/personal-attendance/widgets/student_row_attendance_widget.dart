@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/personal/qualification_response_model.dart';
+import 'package:elize/app/data/models/personal/attendance_initial_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
@@ -25,7 +25,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colors = [ColorsApp.green, ColorsApp.blue];
+    // var colors = [ColorsApp.green, ColorsApp.blue];
     final keyW = GlobalKey();
     return Container(
       // color: Colors.blue.shade100,
@@ -75,22 +75,6 @@ class StudentRowAttendanceWidget extends StatelessWidget {
                           value: student?.estudiante,
                         ))),
                 const SizedBox(height: 3),
-                Row(
-                  children: [
-                    if (student?.archivoIcono ?? false)
-                      Icon(
-                        Icons.attach_file,
-                        color: Get.theme.colorScheme.onPrimary,
-                        size: Get.height < 750 ? 10 : 12,
-                      ),
-                    if (student?.comentarioIcono ?? false)
-                      Icon(
-                        Icons.comment_outlined,
-                        color: Get.theme.colorScheme.onPrimary,
-                        size: Get.height < 750 ? 10 : 12,
-                      ),
-                  ],
-                )
               ],
             ),
           ),
@@ -127,7 +111,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
                 },
                 child: SizedBox(
                   width: Get.height < 700 ? 45 : 50,
-                  height: 25,
+                  height: 27,
                   // decoration: BoxDecoration(
                   //   borderRadius: BorderRadius.circular(10),
                   //   color: attendance?.value ?? false ? ColorsApp.green : ColorsApp.blue,

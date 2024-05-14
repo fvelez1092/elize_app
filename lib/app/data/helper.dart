@@ -14,10 +14,11 @@ import 'package:intl/intl.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.4:3100';
+// const String apiUrlTest = 'http://192.168.1.37:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.1.4:3100';
+// const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'http://192.168.1.37:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -49,6 +50,9 @@ const String studentPickPersonalUrl = '/personal/aula/actividades/estudiantes';
 const String qualificationsPersonalUrl = '/personal/aula/calificaciones';
 
 const String resourcePersonalUrl = '/personal/aula/recursos';
+
+const String attendanceInitialPersonalUrl = '/personal/aula/asistencias';
+const String attendanceDiariasPersonalUrl = '/personal/aula/asistencias/diarias';
 
 const int timeout = 60;
 
