@@ -1,6 +1,7 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +19,13 @@ class CardCurseWidget extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           splashColor: Colors.transparent,
-          onTap: () => modalBottomSubjects(context, subjects),
+          onTap: () {
+            if (subjects.length == 1) {
+              Get.toNamed(Routes.personalSubjectDashboard, arguments: subjects[0]);
+            } else {
+              modalBottomSubjects(context, subjects);
+            }
+          },
           child: CardGenericWidget(
             isExpanded: true,
             padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 15 : 18, vertical: Get.height < 750 ? 12 : 15),
@@ -48,7 +55,9 @@ class CardCurseWidget extends StatelessWidget {
                   height: 10,
                 ),
                 Text(
-                  '${subjects.length} ${subjects.length == 1 ? 'asignatura' : 'asignaturas'}',
+                  subjects.length == 1
+                      ? subjects[0].asignatura ?? "Sin Nombre"
+                      : '${subjects.length} ${subjects.length == 1 ? 'asignatura' : 'asignaturas'}',
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 12 : 14,
                       fontWeight: FontWeight.w500,
