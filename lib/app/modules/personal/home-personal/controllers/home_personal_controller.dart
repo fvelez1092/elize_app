@@ -42,12 +42,12 @@ class HomePersonalController extends GetxController {
 
   Future onRefreshData() async {
     // esperar todo degolpe
-    await Future.wait([
-      getPartialCurse(),
-      // await getActivePartial();
-      // if (partialSelected?.idParcial != null)
-      getDataResume()
-    ]);
+    await getPartialCurse();
+    await getDataResume();
+    // await Future.wait([
+    //   // await getActivePartial();
+    //   // if (partialSelected?.idParcial != null)
+    // ]);
   }
 
   // Future getActivePartial() async {
