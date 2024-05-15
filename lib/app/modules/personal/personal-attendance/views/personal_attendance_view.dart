@@ -11,7 +11,6 @@ import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
 
 import '../controllers/personal_attendance_controller.dart';
 
@@ -107,14 +106,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   SizedBox(
                     height: Get.height < 750 ? 10 : 14,
                   ),
-                  Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: controller.attendance
-                          .map((e) => ContainerTag(
-                                color: Colors.red.shade100,
-                                child: Text(e["name"]),
-                              ))
-                          .toList()),
+                  showTags(),
                   SizedBox(
                     height: Get.height < 750 ? 10 : 14,
                   ),
@@ -126,6 +118,37 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Padding showTags() {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: GlobalMemory.to.padding.left,
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Obx(
+          () => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: controller.attendance
+                  .map((e) => Container(
+                        margin: const EdgeInsets.only(right: 5),
+                        child: ContainerTag(
+                          borderRadius: BorderRadius.circular(5),
+                          color: Color(
+                            int.parse(
+                                  e["color"]?.replaceAll('#', '') ?? '696554',
+                                  radix: 16,
+                                ) +
+                                0xFF000000,
+                          ),
+                          child: Text(e["name"], style: const TextStyle(color: Colors.white)),
+                        ),
+                      ))
+                  .toList()),
         ),
       ),
     );
@@ -151,6 +174,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
             MyDropDownFilledWidget(
                 color: Get.theme.colorScheme.surface,
                 selected: controller.subjectSelected,
+                onChanged: controller.onchangeSubject,
                 list: controller.subjects,
                 haveMargin: false),
           if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
@@ -159,6 +183,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                 color: Get.theme.colorScheme.surface,
                 selected: controller.modalityPartialSelected,
                 list: controller.modalityPartial,
+                onChanged: controller.onchangeSubject,
                 haveMargin: false),
           if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
         ],
@@ -168,105 +193,93 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
 
   Widget pickDate(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: GlobalMemory.to.padding.left,
-      ),
-      width: double.infinity,
-      child: Flex(
-          direction: Axis.horizontal,
-          mainAxisAlignment: controller.dayTaken.value ? MainAxisAlignment.spaceAround : MainAxisAlignment.center,
-          children: [
-            Flexible(
-              flex: 6,
-              child: ItemSplashWidget(
-                onTap: () async {
-                  controller.removeOverlay();
-                  var response = await showPickDateTime(
-                      lastDate: DateTime.now(), firstDate: DateTime.now().subtract(const Duration(days: 366)));
-                  if (response != null) {
-                    controller.dateSelected.value = response;
-                    controller.getQualification();
-                  }
-                },
-                decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.surface,
-                  borderRadius: BorderRadius.circular(borderRadius),
-                ),
-                child: Container(
-                  // margin: EdgeInsets.only(
-                  //   right: GlobalMemory.to.padding.left,
-                  //   left: GlobalMemory.to.padding.left,
-                  // ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: GlobalMemory.to.padding.left,
-                    vertical: GlobalMemory.to.padding.left,
+        margin: EdgeInsets.symmetric(
+          horizontal: GlobalMemory.to.padding.left,
+        ),
+        width: double.infinity,
+        child: Flex(
+            direction: Axis.horizontal,
+            mainAxisAlignment: controller.dayTaken.value ? MainAxisAlignment.spaceAround : MainAxisAlignment.center,
+            children: [
+              Flexible(
+                flex: 6,
+                child: ItemSplashWidget(
+                  onTap: () async {
+                    controller.removeOverlay();
+                    var response = await showPickDateTime(
+                        lastDate: DateTime.now(), firstDate: DateTime.now().subtract(const Duration(days: 366)));
+                    if (response != null) {
+                      controller.dateSelected.value = response;
+                      controller.getQualification();
+                    }
+                  },
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.surface,
+                    borderRadius: BorderRadius.circular(borderRadius),
                   ),
-                  // decoration: BoxDecoration(
-                  //   color: Get.theme.colorScheme.surface,
-                  //   borderRadius: BorderRadius.circular(borderRadius),
-                  // ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.calendar_today_outlined,
-                        color: Get.theme.colorScheme.onSurface,
-                        size: Get.height < 750 ? 17 : 20,
-                      ),
-                      const SizedBox(width: 5),
-                      Expanded(
-                        child: Obx(
-                          () => Text(
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            formatDate(date: controller.dateSelected.value, showTime: false),
-                            style: TextStyle(
-                              color: Get.theme.colorScheme.onSurface,
-                              fontSize: Get.height < 750 ? 10 : 12,
-                              fontWeight: FontWeight.bold,
+                  child: Container(
+                    // margin: EdgeInsets.only(
+                    //   right: GlobalMemory.to.padding.left,
+                    //   left: GlobalMemory.to.padding.left,
+                    // ),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: GlobalMemory.to.padding.left,
+                      vertical: GlobalMemory.to.padding.left,
+                    ),
+                    // decoration: BoxDecoration(
+                    //   color: Get.theme.colorScheme.surface,
+                    //   borderRadius: BorderRadius.circular(borderRadius),
+                    // ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          color: Get.theme.colorScheme.onSurface,
+                          size: Get.height < 750 ? 17 : 20,
+                        ),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: Obx(
+                            () => Text(
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              formatDate(date: controller.dateSelected.value, showTime: false),
+                              style: TextStyle(
+                                color: Get.theme.colorScheme.onSurface,
+                                fontSize: Get.height < 750 ? 10 : 12,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      // const SizedBox(width: 5),
-                      Icon(
-                        Icons.arrow_drop_down,
-                        color: Get.theme.colorScheme.onSurface,
-                        size: Get.height < 750 ? 18 : 22,
-                      ),
-                    ],
+                        // const SizedBox(width: 5),
+                        Icon(
+                          Icons.arrow_drop_down,
+                          color: Get.theme.colorScheme.onSurface,
+                          size: Get.height < 750 ? 18 : 22,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            // Positioned(
-            //     right: 0,
-            //     top: 0,
-            //     bottom: 0,
-            //     child: Center(
-            //       child:
-            const SizedBox(width: 10),
-            Flexible(
-              // width: 200,
-              // height: 40,
-              flex: 3,
-              child: Obx(
-                () => controller.isLoading.value || controller.attendanceSelected.value != "0"
-                    ? const SkeletonLine()
-                    : MyDropDownFilledWidget(
-                        selected: controller.attendanceSelected,
-                        list: controller.attendance,
-                        color: Get.theme.colorScheme.surface,
-                        fontWeight: FontWeight.bold,
-                        onTap: controller.removeOverlay,
-                        // haveMargin: false,
-                        // height: 20,
-                      ),
-              ),
-            ),
-            // ))
-          ]),
-    );
+              const SizedBox(width: 10),
+              Flexible(
+                  flex: 3,
+                  child: MyDropDownFilledWidget(
+                    // height: double.infinity,
+                    selected: controller.attendanceSelected,
+                    list: controller.attendance,
+                    color: Get.theme.colorScheme.surface,
+                    fontWeight: FontWeight.bold,
+                    onTap: controller.removeOverlay,
+                    // haveMargin: false,
+                    // height: 20,
+                  )
+                  //   // ),
+                  ),
+            ]));
   }
 
   Container students() {
@@ -355,7 +368,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
     final position = renderBox?.localToGlobal(Offset.zero);
     final size = renderBox?.size;
     double overlayTop;
-    double overlayHeight = (4 * 50.0 + 10.0);
+    double overlayHeight = (controller.attendance.length * 50.0 + 10.0);
     final screenHeight = MediaQuery.of(context).size.height;
     if (position != null && size != null) {
       if (position.dy + size.height + overlayHeight > screenHeight) {
@@ -371,7 +384,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
     return OverlayEntry(
       builder: (context) => Positioned(
         top: overlayTop,
-        left: (position?.dx ?? 50) - 80,
+        left: (position?.dx ?? 50) - 120,
         child: Material(
           color: Colors.transparent,
           child: Card(
