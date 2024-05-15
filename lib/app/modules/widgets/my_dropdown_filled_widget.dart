@@ -21,7 +21,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
   final List list;
   final Type type;
   final bool haveMargin;
-  final double height;
+  final double? height;
   final Color? color;
   final FontWeight? fontWeight;
   final VoidCallback? onTap;
@@ -33,7 +33,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
       () => Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         margin: haveMargin ? const EdgeInsets.symmetric(vertical: 5) : const EdgeInsets.all(0),
-        // height: 95,
+        height: height,
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
