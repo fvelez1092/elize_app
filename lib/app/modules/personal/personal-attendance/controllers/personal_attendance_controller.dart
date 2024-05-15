@@ -22,7 +22,7 @@ class PersonalAttendanceController extends GetxController {
 
   List<RxInt> estudiantesChecked = [];
   AttendanceInitialProvider aip;
-  List<Map> attendance = [];
+  final attendance = <Map>[].obs;
   final attendanceSelected = "0".obs;
 
   bool inSubject = false;
@@ -56,6 +56,7 @@ class PersonalAttendanceController extends GetxController {
     // si tengo registrado
     if (Get.isRegistered<PersonalSubjectDashboardController>()) {
       inSubject = true;
+      await getQualification();
     }
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
@@ -69,7 +70,7 @@ class PersonalAttendanceController extends GetxController {
         modalityPartialSelected.value = count.toString();
       }
     }
-    await getQualification();
+
     super.onInit();
   }
 
@@ -84,6 +85,13 @@ class PersonalAttendanceController extends GetxController {
     //   }
     // }
     return students;
+  }
+
+  bool validate() {
+    if (inSubject == false) {
+      return curseParaleloSelected.value != "0" && subjectSelected.value != "0" && modalityPartialSelected.value != "0";
+    }
+    return true;
   }
 
   Future<void> getQualification() async {
@@ -102,22 +110,27 @@ class PersonalAttendanceController extends GetxController {
       return;
     }
     try {
-      if (idclase == null || idparcial == null || idcursoparalelo == null) {
-        showSnackBar('No se ha podido obtener la información necesaria', type: TypeSnackBar.error);
+      if (!validate()) {
+        showSnackBar('¡Seleccione un curso, paralelo, asignatura y modalidad!', type: TypeSnackBar.warning);
         return;
       }
+
       isLoading.value = true;
       estudiantes.value = [];
       estudiantesChecked.clear();
+
       var response = await aip.getData(
         token: dashboardController.modules.token,
-        idcursoparalelo: idcursoparalelo!,
-        idclase: idclase!,
-        idparcial: idparcial!,
+        idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
+        idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
+        idparcial: inSubject
+            ? idparcial!
+            : controller.dataPartial!.parciales![int.parse(modalityPartialSelected.value)].idParcial!,
       );
       if (response.ok == true) {
         estudiantes.value = response.datos!.estudiantes!;
-        attendance = response.datos!.tiposAsistencia!.map((e) => {"id": e.id, "name": e.tipo}).toList();
+        attendance.value =
+            response.datos!.tiposAsistencia!.map((e) => {"id": e.id, "name": e.tipo, "color": e.color}).toList();
         attendanceSelected.value = "1";
         print(attendanceSelected.value);
 
@@ -155,6 +168,7 @@ class PersonalAttendanceController extends GetxController {
     // studentsPick.clear();
     // find all subjects by idCursoParalelo
     var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
+    // idCursoParalelo = int.parse(idCursoParalelo);
     var listSubjects =
         controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();
     subjects.clear();
@@ -165,6 +179,14 @@ class PersonalAttendanceController extends GetxController {
     subjectSelected.value = "0";
     // refresh
     subjectSelected.refresh();
+  }
+
+  void onchangeSubject(String value) {
+    // llamar a la funcion de getQualification
+    if (value != "0") {
+      idclase = int.parse(value);
+      getQualification();
+    }
   }
 
   void removeOverlay() {
