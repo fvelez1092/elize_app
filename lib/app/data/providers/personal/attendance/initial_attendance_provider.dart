@@ -1,9 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/personal/attendance_initial_response_model.dart';
+import 'package:elize/app/data/models/personal/attendance/initial_attendance_response_model.dart';
 import 'package:get/get.dart';
 
-class AttendanceInitialProvider extends GetConnect {
+class InitialAttendanceProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
@@ -11,13 +11,13 @@ class AttendanceInitialProvider extends GetConnect {
       // return HomePersonalResponseModel.fromJson(map);
       // }
 
-      return AttendanceInitialResponseModel.fromJson(map);
+      return InitialAttendanceResponseModel.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + attendanceInitialPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + initialAttendancePersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<AttendanceInitialResponseModel> getData({
+  Future<InitialAttendanceResponseModel> getData({
     required String token,
     required int idclase,
     required int idparcial,

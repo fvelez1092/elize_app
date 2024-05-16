@@ -15,6 +15,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
     this.color,
     this.fontWeight,
     this.onTap,
+    this.textLoading,
   });
 
   final RxString selected;
@@ -25,6 +26,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
   final Color? color;
   final FontWeight? fontWeight;
   final VoidCallback? onTap;
+  final String? textLoading;
   // onChanged
   final Function(String)? onChanged;
   @override
@@ -76,14 +78,24 @@ class MyDropDownFilledWidget extends StatelessWidget {
                         fontSize: Get.height < 750 ? 11 : 12,
                       ),
                       maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   );
                 }).toList(),
               )
-            : const Center(
-                child: CircularProgressIndicator.adaptive(
-                strokeWidth: 2,
-              )),
+            : Center(
+                child: textLoading != null
+                    ? Text(
+                        textLoading!,
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.onSecondary,
+                          fontWeight: fontWeight ?? FontWeight.normal,
+                          fontSize: Get.height < 750 ? 10 : 12,
+                        ),
+                      )
+                    : const CircularProgressIndicator.adaptive(
+                        strokeWidth: 2,
+                      )),
       ),
     );
   }

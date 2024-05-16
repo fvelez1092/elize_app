@@ -51,8 +51,8 @@ const String qualificationsPersonalUrl = '/personal/aula/calificaciones';
 
 const String resourcePersonalUrl = '/personal/aula/recursos';
 
-const String attendanceInitialPersonalUrl = '/personal/aula/asistencias';
-const String attendanceDiariasPersonalUrl = '/personal/aula/asistencias/diarias';
+const String initialAttendancePersonalUrl = '/personal/aula/asistencias';
+const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
 
 const int timeout = 60;
 

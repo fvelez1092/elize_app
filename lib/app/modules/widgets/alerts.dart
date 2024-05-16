@@ -138,17 +138,19 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
   );
 }
 
-Future<DateTime?> showPickDateTime({DateTime? lastDate, DateTime? firstDate}) {
+Future<DateTime?> showPickDateTime({DateTime? lastDate, DateTime? firstDate, DateTime? initialDate, List<int>? days}) {
   // dias bloqueado
-  List<int> days = [2, 5, 7];
+  // List<int> days = [2, 5, 7];
   // pick date and time
   return showDatePicker(
     // bloquear dias del array
-    selectableDayPredicate: (DateTime day) {
-      return !days.contains(day.weekday);
-    },
+    selectableDayPredicate: days == null
+        ? null
+        : (DateTime day) {
+            return days.contains(day.weekday);
+          },
     context: Get.context!,
-    initialDate: DateTime.now(),
+    initialDate: initialDate ?? DateTime.now(),
     firstDate: firstDate ?? DateTime.now(),
     lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365)),
     // firstDate: DateTime(2000),

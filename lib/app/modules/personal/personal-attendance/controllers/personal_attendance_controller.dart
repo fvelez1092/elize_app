@@ -1,5 +1,9 @@
-import 'package:elize/app/data/models/personal/attendance_initial_response_model.dart';
-import 'package:elize/app/data/providers/personal/attendance_initial_provider.dart';
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/attendance/daily_attendance_response_model.dart';
+import 'package:elize/app/data/models/personal/attendance/initial_attendance_response_model.dart';
+import 'package:elize/app/data/providers/personal/attendance/daily_attendance_provider.dart';
+import 'package:elize/app/data/providers/personal/attendance/initial_attendance_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-subject-dashboard/controllers/personal_subject_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -11,44 +15,32 @@ import 'package:get/get.dart';
 
 class PersonalAttendanceController extends GetxController {
   OverlayEntry? overlayEntry;
-  final isLoading = true.obs;
+  final isLoading = false.obs;
   final dateSelected = DateTime.now().obs;
-  // dia ya tomado la asistencia, un ejemplo para nombre de variable true o false
-  final dayTaken = true.obs;
   int? idclase;
   int? idparcial;
   int? idcursoparalelo;
-  final estudiantes = <Estudiante>[].obs;
 
-  List<RxInt> estudiantesChecked = [];
-  AttendanceInitialProvider aip;
-  final attendance = <Map>[].obs;
+  var students = <InitialEstudiante>[];
+  final days = <int>[].obs;
+
+  final studentsAtendance = <StudentAttendance>[].obs;
+
   final attendanceSelected = "0".obs;
+  List<RxInt> estudiantesChecked = [];
 
-  bool inSubject = false;
-
-  final subjectSelected = "0".obs;
-
-  List subjects = [
-    {"id": "0", "name": "Seleccione una asignatura"},
-  ];
-
-  final curseParaleloSelected = "0".obs;
-  List curseParalelo = [
-    {"id": "0", "name": "Seleccione un curso y paralelo"},
-  ];
-
-  final modalityPartialSelected = "0".obs;
-  List modalityPartial = [
-    {"id": "0", "name": "Seleccione una modalidad - parcial"},
-  ];
+  final attendance = <Map>[].obs;
 
   late HomePersonalController controller;
+  InitialAttendanceProvider aip;
+  DailyAttendanceProvider dap;
 
-  PersonalAttendanceController({required this.aip});
+  PersonalAttendanceController({required this.aip, required this.dap});
 
   @override
   void onInit() async {
+    // restarle un dia a dateselected
+    // dateSelected.value = dateSelected.value.subtract(const Duration(days: 1));
     controller = Get.find<HomePersonalController>();
     idclase = Get.arguments?["idclase"];
     idparcial = Get.arguments?["idparcial"];
@@ -57,6 +49,7 @@ class PersonalAttendanceController extends GetxController {
     if (Get.isRegistered<PersonalSubjectDashboardController>()) {
       inSubject = true;
       await getQualification();
+      await getAttendanceDaily();
     }
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
@@ -72,26 +65,6 @@ class PersonalAttendanceController extends GetxController {
     }
 
     super.onInit();
-  }
-
-  List<Map<String, dynamic>> studentsChangedNote() {
-    List<Map<String, dynamic>> students = [];
-
-    // ahora guardar tambien todos los studiantes que tengan la propiedad de changeModal en true
-    // for (var element in estudiantes) {
-    //   if (element.changeModal) {
-    //     var studentNotas = element.toNotas();
-    //     students.add(studentNotas);
-    //   }
-    // }
-    return students;
-  }
-
-  bool validate() {
-    if (inSubject == false) {
-      return curseParaleloSelected.value != "0" && subjectSelected.value != "0" && modalityPartialSelected.value != "0";
-    }
-    return true;
   }
 
   Future<void> getQualification() async {
@@ -116,28 +89,116 @@ class PersonalAttendanceController extends GetxController {
       }
 
       isLoading.value = true;
-      estudiantes.value = [];
+      students = [];
       estudiantesChecked.clear();
 
       var response = await aip.getData(
         token: dashboardController.modules.token,
         idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
         idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
-        idparcial: inSubject
-            ? idparcial!
-            : controller.dataPartial!.parciales![int.parse(modalityPartialSelected.value)].idParcial!,
+        idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
       );
       if (response.ok == true) {
-        estudiantes.value = response.datos!.estudiantes!;
+        students = response.datos!.estudiantes!;
         attendance.value =
             response.datos!.tiposAsistencia!.map((e) => {"id": e.id, "name": e.tipo, "color": e.color}).toList();
         attendanceSelected.value = "1";
+        days.value = response.datos!.diasHabilitados!;
         print(attendanceSelected.value);
 
+        if (days.isNotEmpty) {
+          while (!days.contains(dateSelected.value.weekday)) {
+            // agregar un dia a la fecha
+            dateSelected.value = dateSelected.value.subtract(const Duration(days: 1));
+          }
+        } else {
+          showSnackBar("No hay días habilitados", type: TypeSnackBar.warning);
+        }
+
         // poner en la lista de estudiantesChecked a true directamente
-        estudiantesChecked = estudiantes.map((e) => 1.obs).toList();
+        estudiantesChecked = students.map((e) => 1.obs).toList();
       } else {
-        showSnackBar(response.observacion!, type: TypeSnackBar.error);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) print(e);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      // isLoading.value = false;
+    }
+  }
+
+  Future<void> getAttendanceDaily() async {
+    // en este punto ya deberia tener los days, initialStudents y attendance
+    // y tambien tengo que tener una fecha seleccionada
+    // por lo tanto puedo llamar a la funcion de getAttendanceDaily del provider
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        // refreshController.refreshCompleted();
+        return;
+      }
+      if (!validate()) {
+        return;
+      }
+      isLoading.value = true;
+      final response = await dap.getData(
+        token: dashboardController.modules.token,
+        idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
+        idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
+        idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
+        fecha: dateSelected.value.toIso8601String().split("T")[0],
+      );
+      if (response.ok == true) {
+        studentsAtendance.value = response.datos ?? [];
+        for (var element in studentsAtendance) {
+          element.nombre = students.firstWhere((e) => e.idmatricula == element.idmatricula).estudiante ?? "sin nombre";
+        }
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) print(e);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> createAttendance() async {
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        // refreshController.refreshCompleted();
+        return;
+      }
+      isLoading.value = true;
+      var response = await dap.createAttendance(
+        token: dashboardController.modules.token,
+        idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
+        idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
+        idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
+        fecha: dateSelected.value.toIso8601String().split("T")[0],
+      );
+      if (response.ok == true) {
+        showSnackBar("¡Asistencia creada correctamente!", type: TypeSnackBar.success);
+        studentsAtendance.value = response.datos ?? [];
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) print(e);
@@ -163,6 +224,26 @@ class PersonalAttendanceController extends GetxController {
     } catch (e) {}
   }
 
+  List<Map<String, dynamic>> studentsChangedNote() {
+    List<Map<String, dynamic>> students = [];
+
+    // ahora guardar tambien todos los studiantes que tengan la propiedad de changeModal en true
+    // for (var element in estudiantes) {
+    //   if (element.changeModal) {
+    //     var studentNotas = element.toNotas();
+    //     students.add(studentNotas);
+    //   }
+    // }
+    return students;
+  }
+
+  bool validate() {
+    if (inSubject == false) {
+      return curseParaleloSelected.value != "0" && subjectSelected.value != "0" && modalityPartialSelected.value != "0";
+    }
+    return true;
+  }
+
   void onChangeCurseParalelo(String value) {
     // clean studentPick
     // studentsPick.clear();
@@ -181,11 +262,12 @@ class PersonalAttendanceController extends GetxController {
     subjectSelected.refresh();
   }
 
-  void onchangeSubject(String value) {
+  void onchangeSubject(String value) async {
     // llamar a la funcion de getQualification
     if (value != "0") {
       idclase = int.parse(value);
-      getQualification();
+      await getQualification();
+      getAttendanceDaily();
     }
   }
 
@@ -195,6 +277,24 @@ class PersonalAttendanceController extends GetxController {
       overlayEntry = null;
     }
   }
+
+  bool inSubject = false;
+
+  final subjectSelected = "0".obs;
+
+  List subjects = [
+    {"id": "0", "name": "Seleccione una asignatura"},
+  ];
+
+  final curseParaleloSelected = "0".obs;
+  List curseParalelo = [
+    {"id": "0", "name": "Seleccione un curso y paralelo"},
+  ];
+
+  final modalityPartialSelected = "0".obs;
+  List modalityPartial = [
+    {"id": "0", "name": "Seleccione una modalidad - parcial"},
+  ];
 
   @override
   void onClose() {

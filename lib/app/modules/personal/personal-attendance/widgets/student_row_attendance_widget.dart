@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/personal/attendance_initial_response_model.dart';
+import 'package:elize/app/data/models/personal/attendance/daily_attendance_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
@@ -13,15 +13,17 @@ class StudentRowAttendanceWidget extends StatelessWidget {
     required this.isloading,
     this.attendance,
     required this.onTap,
+    this.color,
     // required this.onRemoveOverlay,
   });
   final void Function(RenderBox?) onTap;
   // final void Function() onRemoveOverlay;
 
   // final RxBool? value;
-  final Estudiante? student;
+  final StudentAttendance? student;
   final RxBool isloading;
   final RxInt? attendance;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +74,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     child: Obx(() => TextSkeletonAnimatedWidet(
                           isLoading: isloading.value,
-                          value: student?.estudiante,
+                          value: student?.nombre ?? "No existe",
                         ))),
                 const SizedBox(height: 3),
               ],
@@ -86,11 +88,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
               child: ItemSplashWidget(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: attendance?.value == 1
-                      ? ColorsApp.green
-                      : attendance?.value == 2
-                          ? ColorsApp.blue
-                          : ColorsApp.red,
+                  color: color ?? ColorsApp.cyan,
                 ),
                 onTap: () {
                   // attendance!.value = value!;

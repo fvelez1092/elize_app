@@ -4,6 +4,8 @@ import 'package:elize/app/modules/personal/personal-attendance/widgets/student_r
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
+import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -49,7 +51,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
             body: RefreshIndicator(
               onRefresh: () async {
                 if (controller.isLoading.value) return;
-                await controller.getQualification();
+                await controller.getAttendanceDaily();
               },
               child: Column(
                 children: [
@@ -197,20 +199,24 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
           horizontal: GlobalMemory.to.padding.left,
         ),
         width: double.infinity,
-        child: Flex(
-            direction: Axis.horizontal,
-            mainAxisAlignment: controller.dayTaken.value ? MainAxisAlignment.spaceAround : MainAxisAlignment.center,
-            children: [
-              Flexible(
-                flex: 6,
+        child: Flex(direction: Axis.horizontal, children: [
+          Flexible(
+            flex: 6,
+            child: Obx(
+              () => EnableWidget(
+                absorber: controller.isLoading.value || controller.days.isEmpty,
                 child: ItemSplashWidget(
                   onTap: () async {
                     controller.removeOverlay();
                     var response = await showPickDateTime(
-                        lastDate: DateTime.now(), firstDate: DateTime.now().subtract(const Duration(days: 366)));
+                      lastDate: DateTime.now(),
+                      firstDate: DateTime.now().subtract(const Duration(days: 366)),
+                      days: controller.days.isEmpty ? null : controller.days,
+                      initialDate: controller.dateSelected.value,
+                    );
                     if (response != null) {
                       controller.dateSelected.value = response;
-                      controller.getQualification();
+                      controller.getAttendanceDaily();
                     }
                   },
                   decoration: BoxDecoration(
@@ -264,22 +270,25 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
-              Flexible(
-                  flex: 3,
-                  child: MyDropDownFilledWidget(
-                    // height: double.infinity,
-                    selected: controller.attendanceSelected,
-                    list: controller.attendance,
-                    color: Get.theme.colorScheme.surface,
-                    fontWeight: FontWeight.bold,
-                    onTap: controller.removeOverlay,
-                    // haveMargin: false,
-                    // height: 20,
-                  )
-                  //   // ),
-                  ),
-            ]));
+            ),
+          ),
+          const SizedBox(width: 10),
+          Flexible(
+              flex: 3,
+              child: MyDropDownFilledWidget(
+                // height: double.infinity,
+                selected: controller.attendanceSelected,
+                list: controller.attendance,
+                color: Get.theme.colorScheme.surface,
+                fontWeight: FontWeight.bold,
+                onTap: controller.removeOverlay,
+                textLoading: "Filtros",
+                // haveMargin: false,
+                // height: 20,
+              )
+              //   // ),
+              ),
+        ]));
   }
 
   Container students() {
@@ -296,11 +305,11 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: Obx(
-        () => !controller.isLoading.value && (controller.estudiantes.isEmpty)
+        () => !controller.isLoading.value && (controller.studentsAtendance.isEmpty) && controller.days.isNotEmpty
             ?
-
             // boton para crear una dia de asisrtencia
             SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -308,7 +317,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       text: "Crear asistencia",
                       onPressed: () {
                         // newAttendanceModal(context);
-                        print("crear asistencia");
+                        controller.createAttendance();
                       },
                     ),
                     // ElevatedButton(onPressed: () {}, child: const Text("Crear asistencia")),
@@ -329,7 +338,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                 ),
               )
             : ListView.builder(
-                itemCount: controller.isLoading.value ? 10 : (controller.estudiantes.length)
+                itemCount: controller.isLoading.value ? 10 : (controller.days.isEmpty ? 1 : controller.students.length)
                 //  + 1
                 ,
                 itemBuilder: (context, index) {
@@ -337,20 +346,39 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       // index == 0
                       //     ? topAllStudents(context)
                       // :
-                      StudentRowAttendanceWidget(
-                    onTap: (RenderBox? renderBox) => _showOverlay(context, renderBox, indexStudent: index),
-                    isloading: controller.isLoading,
-                    student: controller.isLoading.value
-                        ? null
-                        : controller.estudiantes[index
-                            //  - 1
-                            ],
-                    attendance: controller.isLoading.value
-                        ? null
-                        : controller.estudiantesChecked[index
-                            // - 1
-                            ],
-                  );
+                      controller.days.isEmpty && !controller.isLoading.value
+                          ? const DontDataWidget(
+                              svgDir: "assets/svgs/ballot-paper 1.svg",
+                              textTitle: "No tienes horarios disponibles",
+                            )
+                          : StudentRowAttendanceWidget(
+                              onTap: (RenderBox? renderBox) => _showOverlay(context, renderBox, indexStudent: index),
+                              isloading: controller.isLoading,
+                              student: controller.isLoading.value
+                                  ? null
+                                  : controller.studentsAtendance[index
+                                      //  - 1
+                                      ],
+                              color: controller.isLoading.value
+                                  ? null
+                                  : Color(
+                                      int.parse(
+                                            controller.attendance
+                                                    .firstWhere((p0) =>
+                                                        controller.studentsAtendance[index].idtipoAsistenciaSelected ==
+                                                        p0["id"])["color"]
+                                                    ?.replaceAll('#', '') ??
+                                                '696554',
+                                            radix: 16,
+                                          ) +
+                                          0xFF000000,
+                                    ),
+                              attendance: controller.isLoading.value
+                                  ? null
+                                  : controller.estudiantesChecked[index
+                                      // - 1
+                                      ],
+                            );
                 },
               ),
       ),
@@ -401,15 +429,28 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   for (var i = 0; i < controller.attendance.length; i++)
                     ElevatedButton(
                       style: ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all(Get.theme.colorScheme.primary),
+                        backgroundColor: MaterialStateProperty.all(
+                          Color(
+                            int.parse(
+                                  controller.attendance[i]["color"]?.replaceAll('#', '') ?? '696554',
+                                  radix: 16,
+                                ) +
+                                0xFF000000,
+                          ),
+                        ),
                       ),
                       child: Text(controller.attendance[i]["name"], style: const TextStyle(color: Colors.white)),
                       onPressed: () {
-                        controller.estudiantesChecked[indexStudent].value =
-                            controller.estudiantesChecked[indexStudent].value + 1;
-                        if (controller.estudiantesChecked[indexStudent].value >= controller.attendance.length) {
-                          controller.estudiantesChecked[indexStudent].value = 0;
-                        }
+                        // controller.estudiantesChecked[indexStudent].value =
+                        //     controller.estudiantesChecked[indexStudent].value + 1;
+                        // if (controller.estudiantesChecked[indexStudent].value >= controller.attendance.length) {
+                        //   controller.estudiantesChecked[indexStudent].value = 0;
+                        // }
+
+                        controller.studentsAtendance[indexStudent].idtipoAsistenciaSelected =
+                            controller.attendance[i]["id"];
+
+                        controller.studentsAtendance.refresh();
                         controller.overlayEntry?.remove();
                         controller.overlayEntry = null;
                       },
