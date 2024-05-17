@@ -207,8 +207,8 @@ class Period {
   int idperiodo;
   String periodo;
   String anioEscolar;
-  String inicio;
-  String fin;
+  DateTime? inicio;
+  DateTime? fin;
   Logo? logoPeriodo;
   // Logo logoMinisterio;
   // Logo logoPeriodoCorto;
@@ -238,8 +238,10 @@ class Period {
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
         anioEscolar: json["anio_escolar"],
-        inicio: json["inicio"],
-        fin: json["fin"],
+
+        // json["inicio"] = 2022-05-23 tranformar a DateTime =
+        inicio: json["inicio"] != null ? DateTime.parse(json["inicio"]) : null,
+        fin: json["fin"] != null ? DateTime.parse(json["fin"]) : null,
         logoPeriodo: Logo.fromJson(json["logo_periodo"]),
         // logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
         // logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
@@ -254,8 +256,8 @@ class Period {
         "idperiodo": idperiodo,
         "periodo": periodo,
         "anio_escolar": anioEscolar,
-        "inicio": inicio,
-        "fin": fin,
+        "inicio": inicio?.toIso8601String(),
+        "fin": fin?.toIso8601String(),
         "logo_periodo": logoPeriodo?.toJson(),
         // "logo_mineduc": logoMinisterio.toJson(),
         // "logo_periodo_corto": logoPeriodoCorto.toJson(),

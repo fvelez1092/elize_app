@@ -40,6 +40,8 @@ class DailyAttendanceProvider extends GetConnect {
     required int idclase,
     required int idparcial,
     required int idcursoparalelo,
+    required int idmodalidaddetalle,
+    required String clase,
     required String fecha,
   }) async {
     ////print(body);
@@ -47,9 +49,43 @@ class DailyAttendanceProvider extends GetConnect {
       "idclase": idclase,
       "idparcial": idparcial,
       "idcursoparalelo": idcursoparalelo,
+      "idmodalidad_detalle": idmodalidaddetalle,
+      "clase": clase,
       "fecha": fecha,
     };
     final response = await post(
+      "",
+      // '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&fecha=$fecha',
+      body,
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+    return response.body;
+  }
+
+  // put
+  Future<DailyAttendanceResponseModel> updateAttendance({
+    required List<Map<String, dynamic>>? asistencias,
+    required int idclase,
+    required int idparcial,
+    required int idcursoparalelo,
+    required String clase,
+    required int idmodalidaddetalle,
+    required String token,
+  }) async {
+    ////print(body);
+    var body = {
+      "asistencias": asistencias,
+      "idclase": idclase,
+      "idparcial": idparcial,
+      "idcursoparalelo": idcursoparalelo,
+      "clase": clase,
+      "idmodalidad_detalle": idmodalidaddetalle,
+    };
+    final response = await put(
       "",
       // '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&fecha=$fecha',
       body,

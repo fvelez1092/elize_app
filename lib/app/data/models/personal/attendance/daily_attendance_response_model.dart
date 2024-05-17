@@ -27,7 +27,9 @@ class DailyAttendanceResponseModel {
   factory DailyAttendanceResponseModel.fromJson(Map<String, dynamic> json) => DailyAttendanceResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: json["datos"] == null ? [] : List<StudentAttendance>.from(json["datos"]!.map((x) => StudentAttendance.fromJson(x))),
+        datos: json["datos"] == null
+            ? []
+            : List<StudentAttendance>.from(json["datos"]!.map((x) => StudentAttendance.fromJson(x))),
         verNotas: json["ver_notas"],
         exit: json["exit"],
       );
@@ -45,6 +47,8 @@ class StudentAttendance {
   String? nombre;
   int? idtipoAsistencia;
   int? idtipoAsistenciaSelected;
+  int? idasistencia;
+  String? fecha;
   dynamic observacion;
   bool? estado;
 
@@ -53,6 +57,7 @@ class StudentAttendance {
     this.nombre,
     this.idtipoAsistencia,
     this.idtipoAsistenciaSelected,
+    this.idasistencia,
     this.observacion,
     this.estado,
   });
@@ -60,15 +65,20 @@ class StudentAttendance {
   factory StudentAttendance.fromJson(Map<String, dynamic> json) => StudentAttendance(
         idmatricula: json["idmatricula"],
         idtipoAsistencia: json["idtipo_asistencia"],
+        nombre: json["nombre"],
         idtipoAsistenciaSelected: json["idtipo_asistencia"],
+        idasistencia: json["idasistencia"],
         observacion: json["observacion"],
         estado: json["estado"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //       "idmatricula": idmatricula,
-  //       "idtipo_asistencia": idtipoAsistencia,
-  //       "observacion": observacion,
-  //       "estado": estado,
-  //     };
+  Map<String, dynamic> toJson({required DateTime fecha}) => {
+        "idmatricula": idmatricula,
+        "idtipo_asistencia": idtipoAsistenciaSelected,
+        "observacion": observacion,
+        "estado": estado,
+        "incidencias": [],
+        "fecha_asistencia": fecha.toIso8601String().split("T")[0],
+        "idasistencia": idasistencia,
+      };
 }

@@ -72,7 +72,8 @@ class PartialCurse {
         "clases": clases == null ? [] : List<dynamic>.from(clases!.map((x) => x.toJson())),
         "parametrosCalificacion":
             parametrosCalificacion == null ? [] : List<dynamic>.from(parametrosCalificacion!.map((x) => x.toJson())),
-        "modoCalificacion": modoCalificacion == null ? [] : List<dynamic>.from(modoCalificacion!.map((x) => x.toJson())),
+        "modoCalificacion":
+            modoCalificacion == null ? [] : List<dynamic>.from(modoCalificacion!.map((x) => x.toJson())),
       };
 }
 
@@ -289,6 +290,7 @@ class Parcial {
   int? idParcial;
   String? nombre;
   String? alias;
+  int? idModalidadDetalle;
   String? modalidadDetalle;
   String? aliasModalidad;
   int? idEstadoParcial;
@@ -307,6 +309,7 @@ class Parcial {
     this.idParcial,
     this.nombre,
     this.alias,
+    this.idModalidadDetalle,
     this.modalidadDetalle,
     this.aliasModalidad,
     this.idEstadoParcial,
@@ -326,6 +329,7 @@ class Parcial {
         idParcial: json["idParcial"],
         nombre: json["nombre"],
         alias: json["alias"],
+        idModalidadDetalle: json["idmodalidad_detalle"],
         modalidadDetalle: json["modalidadDetalle"],
         aliasModalidad: json["aliasModalidad"],
         idEstadoParcial: json["idEstadoParcial"],
@@ -345,6 +349,7 @@ class Parcial {
         "idParcial": idParcial,
         "nombre": nombre,
         "alias": alias,
+        "idmodalidad_detalle": idModalidadDetalle,
         "modalidadDetalle": modalidadDetalle,
         "aliasModalidad": aliasModalidad,
         "idEstadoParcial": idEstadoParcial,

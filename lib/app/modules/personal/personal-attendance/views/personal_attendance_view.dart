@@ -31,7 +31,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
           if (controller.isLoading.value) {
             canPop = false;
           } else {
-            var studentsChangedNote = controller.studentsChangedNote();
+            var studentsChangedNote = controller.studentsEditAttendance();
             if (!studentsChangedNote.isNotEmpty) {
               canPop = true;
             } else {
@@ -60,7 +60,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     onPressedBack: () async {
                       // if (controller.isLoading.value) return;
                       controller.removeOverlay();
-                      var studentsChangedNote = controller.studentsChangedNote();
+                      var studentsChangedNote = controller.studentsEditAttendance();
                       if (studentsChangedNote.isNotEmpty) {
                         var response = await confirmAlert(
                             text: "Tiene asistencias modificadas, ¿Desea salir sin guardar?",
@@ -77,6 +77,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                         onTap: () async {
                           if (controller.isLoading.value) return;
                           controller.removeOverlay();
+                          
                           var response = await confirmAlert(
                             text: "¿Estás seguro de guardar la asistencia?",
                             colorBtnConfirm: Get.theme.colorScheme.primary,
@@ -209,8 +210,8 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   onTap: () async {
                     controller.removeOverlay();
                     var response = await showPickDateTime(
-                      lastDate: DateTime.now(),
-                      firstDate: DateTime.now().subtract(const Duration(days: 366)),
+                      lastDate: GlobalMemory.to.periodSelected.fin,
+                      firstDate: GlobalMemory.to.periodSelected.inicio,
                       days: controller.days.isEmpty ? null : controller.days,
                       initialDate: controller.dateSelected.value,
                     );

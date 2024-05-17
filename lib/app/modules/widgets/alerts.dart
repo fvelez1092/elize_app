@@ -138,7 +138,12 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
   );
 }
 
-Future<DateTime?> showPickDateTime({DateTime? lastDate, DateTime? firstDate, DateTime? initialDate, List<int>? days}) {
+Future<DateTime?> showPickDateTime({
+  DateTime? lastDate,
+  DateTime? firstDate,
+  DateTime? initialDate,
+  List<int>? days,
+}) {
   // dias bloqueado
   // List<int> days = [2, 5, 7];
   // pick date and time
@@ -152,6 +157,7 @@ Future<DateTime?> showPickDateTime({DateTime? lastDate, DateTime? firstDate, Dat
     context: Get.context!,
     initialDate: initialDate ?? DateTime.now(),
     firstDate: firstDate ?? DateTime.now(),
+    // currentDate: initialDate ?? DateTime.now(),
     lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365)),
     // firstDate: DateTime(2000),
     // lastDate: DateTime(2050),

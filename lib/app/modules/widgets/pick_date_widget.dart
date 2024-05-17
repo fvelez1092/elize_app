@@ -18,11 +18,14 @@ class PickDateWidget extends StatelessWidget {
         Get.focusScope!.unfocus();
         showDatePicker(
           // ponerlo en español
-          locale: const Locale('es', 'ES'),
+          // locale: const Locale('es', 'ES'),
           context: context,
           initialDate: currentDate ?? DateTime.now(),
-          firstDate: minDate ?? DateTime(2022),
-          lastDate: maxDate ?? DateTime(2025),
+          firstDate: minDate ??
+              currentDate?.subtract(const Duration(days: 365)) ??
+              DateTime.now().subtract(const Duration(days: 365)),
+          lastDate:
+              maxDate ?? currentDate?.add(const Duration(days: 365)) ?? DateTime.now().add(const Duration(days: 365)),
         ).then((value) {
           dateText.value = value?.toString().split(" ")[0] ?? dateText.value;
           changeDate(value);

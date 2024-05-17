@@ -218,13 +218,19 @@ class CardPayWidget extends StatelessWidget {
                     () => TextField(
                       enabled: selected.value,
                       controller: controller,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         border: InputBorder.none,
                         // suffixIcon: IconButton(
                         //   onPressed: () => FocusScope.of(context).unfocus(),
                         //   icon: Icon(Icons.done),
                         // ),
-                        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                        contentPadding: EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: Get.height < 700
+                                ? 12
+                                : Get.height < 750
+                                    ? 14
+                                    : 16),
                       ),
                       // que permita ingresar una cantidad menor o igual a 100.54 centavos
                       inputFormatters: [

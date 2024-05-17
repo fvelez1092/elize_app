@@ -41,6 +41,15 @@ class PersonalAttendanceController extends GetxController {
   void onInit() async {
     // restarle un dia a dateselected
     // dateSelected.value = dateSelected.value.subtract(const Duration(days: 1));
+
+    // SI EL DAteSelected esta entre GlobalMemory.to.periodoSelected.inicio and GlobalMemory.to.periodoSelected.fin
+    // entonces no se puede modificar la fecha
+    if (dateSelected.value.isAfter(GlobalMemory.to.periodSelected.fin!)) {
+      dateSelected.value = GlobalMemory.to.periodSelected.fin!;
+    }
+    if (dateSelected.value.isBefore(GlobalMemory.to.periodSelected.inicio!)) {
+      dateSelected.value = GlobalMemory.to.periodSelected.inicio!;
+    }
     controller = Get.find<HomePersonalController>();
     idclase = Get.arguments?["idclase"];
     idparcial = Get.arguments?["idparcial"];
@@ -57,7 +66,11 @@ class PersonalAttendanceController extends GetxController {
 
     int count = 0;
     for (var element in controller.dataPartial!.parciales!) {
-      modalityPartial.add({"id": element.idParcial, "name": "${element.nombre!} ${element.modalidadDetalle!}"});
+      modalityPartial.add({
+        "id": element.idParcial,
+        "name": "${element.nombre!} ${element.modalidadDetalle!}",
+        "idmodalidad_detalle": element.idModalidadDetalle
+      });
       count++;
       if (element.enCurso == true) {
         modalityPartialSelected.value = count.toString();
@@ -68,7 +81,7 @@ class PersonalAttendanceController extends GetxController {
   }
 
   Future<void> getQualification() async {
-    var studentAlter = studentsChangedNote();
+    var studentAlter = studentsEditAttendance();
     if (studentAlter.isNotEmpty) {
       var response = await confirmAlert(text: "Tiene estudiantes con notas modificadas, ¿Desea refrescar igualmente?");
       if (!(response ?? false)) {
@@ -188,10 +201,16 @@ class PersonalAttendanceController extends GetxController {
         idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
         idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
         idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
+        idmodalidaddetalle: inSubject
+            ? Get.find<PersonalSubjectDashboardController>().partialSelected.idModalidadDetalle
+            : modalityPartial[int.parse(modalityPartialSelected.value)]["idmodalidad_detalle"],
+        clase: inSubject
+            ? Get.find<PersonalSubjectDashboardController>().subject.asignatura
+            : subjects[int.parse(subjectSelected.value)]["name"],
         fecha: dateSelected.value.toIso8601String().split("T")[0],
       );
       if (response.ok == true) {
-        showSnackBar("¡Asistencia creada correctamente!", type: TypeSnackBar.success);
+        showSnackBar(response.observacion ?? "¡Asistencia creada correctamente!", type: TypeSnackBar.success);
         studentsAtendance.value = response.datos ?? [];
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
@@ -216,24 +235,62 @@ class PersonalAttendanceController extends GetxController {
         // refreshController.refreshCompleted();
         return;
       }
-      var students = studentsChangedNote();
+      var students = studentsEditAttendance();
       if (students.isEmpty) {
         showSnackBar('No hay estudiantes con asistencia modificada', type: TypeSnackBar.warning);
         return;
       }
-    } catch (e) {}
+      isLoading.value = true;
+      final response = await dap.updateAttendance(
+        asistencias: students,
+        token: dashboardController.modules.token,
+        clase: inSubject
+            ? Get.find<PersonalSubjectDashboardController>().subject.asignatura
+            : subjects[int.parse(subjectSelected.value)]["name"],
+        idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
+        idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
+        idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
+        idmodalidaddetalle: inSubject
+            ? Get.find<PersonalSubjectDashboardController>().partialSelected.idModalidadDetalle
+            : modalityPartial[int.parse(modalityPartialSelected.value)]["idmodalidad_detalle"],
+      );
+      if (response.ok == true) {
+        showSnackBar(response.observacion ?? "¡Asistencia actualizada correctamente!", type: TypeSnackBar.success);
+        reseteoStudentAttendanceSelected();
+        // studentsAtendance.value = response.datos ?? [];
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) print(e);
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+    } finally {
+      isLoading.value = false;
+    }
   }
 
-  List<Map<String, dynamic>> studentsChangedNote() {
+  void reseteoStudentAttendanceSelected() {
+    for (var element in studentsAtendance) {
+      element.idtipoAsistencia = element.idtipoAsistenciaSelected;
+    }
+  }
+
+  List<Map<String, dynamic>> studentsEditAttendance() {
     List<Map<String, dynamic>> students = [];
 
     // ahora guardar tambien todos los studiantes que tengan la propiedad de changeModal en true
-    // for (var element in estudiantes) {
-    //   if (element.changeModal) {
-    //     var studentNotas = element.toNotas();
-    //     students.add(studentNotas);
-    //   }
-    // }
+    for (var element in studentsAtendance) {
+      if (element.idtipoAsistencia != element.idtipoAsistenciaSelected) {
+        var studentNotas = element.toJson(
+          fecha: dateSelected.value,
+        );
+        students.add(studentNotas);
+      }
+    }
     return students;
   }
 
