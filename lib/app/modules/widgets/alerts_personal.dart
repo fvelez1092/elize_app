@@ -606,3 +606,5 @@ void showModalRoles({required List<Rol> roles, required indexPeriod}) {
     ),
   );
 }
+
+// void editAttendance()

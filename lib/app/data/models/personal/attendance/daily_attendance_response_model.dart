@@ -12,7 +12,7 @@ DailyAttendanceResponseModel dailyAttendanceResponseModelFromJson(String str) =>
 class DailyAttendanceResponseModel {
   bool? ok;
   dynamic observacion;
-  List<StudentAttendance>? datos;
+  DailyAttendance? datos;
   bool? verNotas;
   bool? exit;
 
@@ -27,9 +27,7 @@ class DailyAttendanceResponseModel {
   factory DailyAttendanceResponseModel.fromJson(Map<String, dynamic> json) => DailyAttendanceResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: json["datos"] == null
-            ? []
-            : List<StudentAttendance>.from(json["datos"]!.map((x) => StudentAttendance.fromJson(x))),
+        datos: json["datos"] == null ? null : DailyAttendance.fromJson(json["datos"]),
         verNotas: json["ver_notas"],
         exit: json["exit"],
       );
@@ -40,6 +38,26 @@ class DailyAttendanceResponseModel {
   //       "datos": datos == null ? [] : List<dynamic>.from(datos!.map((x) => x.toJson())),
   //       "ver_notas": verNotas,
   //     };
+}
+
+class DailyAttendance {
+  String? observacion;
+  bool? estado;
+  List<StudentAttendance>? estudiantes;
+
+  DailyAttendance({
+    this.observacion,
+    this.estado,
+    this.estudiantes,
+  });
+
+  factory DailyAttendance.fromJson(Map<String, dynamic> json) => DailyAttendance(
+        observacion: json["observacion"],
+        estado: json["estado"],
+        estudiantes: json["estudiantes"] == null
+            ? []
+            : List<StudentAttendance>.from(json["estudiantes"]!.map((x) => StudentAttendance.fromJson(x))),
+      );
 }
 
 class StudentAttendance {

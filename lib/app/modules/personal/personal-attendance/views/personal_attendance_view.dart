@@ -73,30 +73,72 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       }
                     },
                     actions: [
-                      InkWell(
-                        onTap: () async {
-                          if (controller.isLoading.value) return;
-                          controller.removeOverlay();
-                          
-                          var response = await confirmAlert(
-                            text: "¿Estás seguro de guardar la asistencia?",
-                            colorBtnConfirm: Get.theme.colorScheme.primary,
-                            textBtnConfirm: "Guardar",
-                          );
-                          if (response == true) {
-                            // controller.createActivitie();
-                            controller.saveAttendance();
-                          }
-                        },
-                        child: Container(
-                            margin: const EdgeInsets.only(right: 5),
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: Get.theme.colorScheme.surface,
-                              borderRadius: BorderRadius.circular(100),
-                            ),
-                            child: const Icon(Icons.save_outlined)),
+                      Obx(
+                        () => controller.showSaveAttendance
+                            ? InkWell(
+                                onTap: () async {
+                                  if (controller.isLoading.value) return;
+                                  controller.removeOverlay();
+
+                                  var response = await confirmAlert(
+                                    text: "¿Estás seguro de guardar la asistencia?",
+                                    colorBtnConfirm: Get.theme.colorScheme.primary,
+                                    textBtnConfirm: "Guardar",
+                                  );
+                                  if (response == true) {
+                                    // controller.createActivitie();
+                                    controller.saveAttendance();
+                                  }
+                                },
+                                child: Container(
+                                    margin: const EdgeInsets.only(right: 5),
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                      color: Get.theme.colorScheme.surface,
+                                      borderRadius: BorderRadius.circular(100),
+                                    ),
+                                    child: const Icon(Icons.save_outlined)),
+                              )
+                            : const SizedBox.shrink(),
                       ),
+                      Obx(() => controller.showSaveAttendance
+                          ? PopupMenuButton(
+                              icon: const Icon(Icons.more_vert),
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                    value: 1,
+                                    child: const Text("Eliminar asistencia"),
+                                    onTap: () async => {
+                                          await 0.3.delay(),
+                                          // si tengo un foco de teclado cerrarlo
+                                          // si el widget esta montado
+                                          if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                                          // Get.back(),
+                                          // showModal("title", "message"),
+                                          confirmAlert(
+                                                  text: "¿Estás seguro de eliminar la asistencia?",
+                                                  colorBtnConfirm: Get.theme.colorScheme.primary,
+                                                  textBtnConfirm: "Eliminar")
+                                              .then((value) {
+                                            if (value == true) {
+                                              controller.saveAttendance(deleteA: true);
+                                            }
+                                          }),
+                                        }),
+                                PopupMenuItem(
+                                    value: 1,
+                                    child: const Text("Editar asistencia"),
+                                    onTap: () async => {
+                                          // await 3.delay(),
+                                          // si tengo un foco de teclado cerrarlo
+                                          // si el widget esta montado
+                                          if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                                          // Get.back(),
+                                          // showModal("title", "message"),
+                                        }),
+                              ],
+                            )
+                          : const SizedBox.shrink())
                     ],
                     showChangeRepresentative: false,
                   ),
@@ -141,14 +183,17 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                         margin: const EdgeInsets.only(right: 5),
                         child: ContainerTag(
                           borderRadius: BorderRadius.circular(5),
-                          color: Color(
-                            int.parse(
-                                  e["color"]?.replaceAll('#', '') ?? '696554',
-                                  radix: 16,
-                                ) +
-                                0xFF000000,
-                          ),
-                          child: Text(e["name"], style: const TextStyle(color: Colors.white)),
+                          color: Get.theme.colorScheme.surface,
+                          child: Text(e["name"],
+                              style: TextStyle(
+                                color: Color(
+                                  int.parse(
+                                        e["color"]?.replaceAll('#', '') ?? '696554',
+                                        radix: 16,
+                                      ) +
+                                      0xFF000000,
+                                ),
+                              )),
                         ),
                       ))
                   .toList()),
@@ -210,8 +255,8 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   onTap: () async {
                     controller.removeOverlay();
                     var response = await showPickDateTime(
-                      lastDate: GlobalMemory.to.periodSelected.fin,
-                      firstDate: GlobalMemory.to.periodSelected.inicio,
+                      lastDate: controller.dateFinal,
+                      firstDate: controller.dateInitial,
                       days: controller.days.isEmpty ? null : controller.days,
                       initialDate: controller.dateSelected.value,
                     );
@@ -273,28 +318,10 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
               ),
             ),
           ),
-          const SizedBox(width: 10),
-          Flexible(
-              flex: 3,
-              child: MyDropDownFilledWidget(
-                // height: double.infinity,
-                selected: controller.attendanceSelected,
-                list: controller.attendance,
-                color: Get.theme.colorScheme.surface,
-                fontWeight: FontWeight.bold,
-                onTap: controller.removeOverlay,
-                textLoading: "Filtros",
-                // haveMargin: false,
-                // height: 20,
-              )
-              //   // ),
-              ),
         ]));
   }
 
   Container students() {
-    var textEditingController = TextEditingController();
-    var state = true.obs;
     return Container(
       // width: double.infinity,
       margin: EdgeInsets.symmetric(
@@ -306,7 +333,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: Obx(
-        () => !controller.isLoading.value && (controller.studentsAtendance.isEmpty) && controller.days.isNotEmpty
+        () => controller.createAssistence
             ?
             // boton para crear una dia de asisrtencia
             SingleChildScrollView(
@@ -314,26 +341,55 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    MyButtonWidget(
-                      text: "Crear asistencia",
-                      onPressed: () {
-                        // newAttendanceModal(context);
-                        controller.createAttendance();
-                      },
+                    RichText(
+                      text: TextSpan(
+                        text:
+                            "No hay asistencias registradas en este día. Si desear registrar asistencias para el día seleccionado, por favor llena la información de abajo y dale clic al botón ",
+                        style: TextStyle(color: Get.theme.colorScheme.onSurface, fontSize: Get.height < 750 ? 12 : 14),
+                        children: [
+                          TextSpan(
+                            text: "Crear asistencia",
+                            style: TextStyle(
+                                color: Get.theme.colorScheme.onSurface,
+                                fontWeight: FontWeight.bold,
+                                fontSize: Get.height < 750 ? 12 : 14),
+                          ),
+                        ],
+                      ),
                     ),
-                    // ElevatedButton(onPressed: () {}, child: const Text("Crear asistencia")),
-                    const SizedBox(height: 15),
-                    InputWidget(hintText: "Observación", controller: textEditingController),
+                    const SizedBox(height: 10),
+                    MyDropDownFilledWidget(
+                      height: 50,
+                      selected: controller.attendanceSelected,
+                      list: controller.attendance,
+                      color: Get.theme.colorScheme.onBackground,
+                      fontWeight: FontWeight.bold,
+                      onTap: controller.removeOverlay,
+                      textLoading: "Filtros",
+                      // haveMargin: false,
+                      // height: 20,
+                    ),
+                    const SizedBox(height: 10),
+                    InputWidget(hintText: "Observación", controller: controller.textObservationController),
                     const SizedBox(height: 10),
                     Row(
                       children: [
                         Text("Estado:", style: TextStyle(color: Get.theme.colorScheme.onSurface)),
                         Obx(() => Switch(
-                            value: state.value,
+                            value: controller.state.value,
                             onChanged: (value) {
-                              state.value = value;
+                              controller.state.value = value;
                             })),
                       ],
+                    ),
+                    const SizedBox(height: 10),
+                    MyButtonWidget(
+                      text: "Crear asistencia",
+                      onPressed: () {
+                        // newAttendanceModal(context);
+                        controller.createAttendance(
+                            observation: controller.textObservationController.text, state: controller.state.value);
+                      },
                     ),
                   ],
                 ),
@@ -417,13 +473,18 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
         child: Material(
           color: Colors.transparent,
           child: Card(
-            elevation: 5,
-            // color: Colors.white,
+            elevation: 10,
+            shadowColor: Get.theme.colorScheme.onBackground,
+            color: Get.theme.colorScheme.onBackground,
             child: Container(
+              // alignment: Alignment.topCenter,
               // width: 100,
+              // color: Colors.red,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               child: Column(
                 // mainAxisSize: MainAxisSize.min,
+                // mainAxisAlignment: MainAxisAlignment.start,
+                // crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Aquí puedes poner las opciones que quieras
 
@@ -431,23 +492,20 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     ElevatedButton(
                       style: ButtonStyle(
                         backgroundColor: MaterialStateProperty.all(
-                          Color(
-                            int.parse(
-                                  controller.attendance[i]["color"]?.replaceAll('#', '') ?? '696554',
-                                  radix: 16,
-                                ) +
-                                0xFF000000,
-                          ),
+                          Get.theme.colorScheme.surface,
                         ),
                       ),
-                      child: Text(controller.attendance[i]["name"], style: const TextStyle(color: Colors.white)),
+                      child: Text(controller.attendance[i]["name"],
+                          style: TextStyle(
+                            color: Color(
+                              int.parse(
+                                    controller.attendance[i]["color"]?.replaceAll('#', '') ?? '696554',
+                                    radix: 16,
+                                  ) +
+                                  0xFF000000,
+                            ),
+                          )),
                       onPressed: () {
-                        // controller.estudiantesChecked[indexStudent].value =
-                        //     controller.estudiantesChecked[indexStudent].value + 1;
-                        // if (controller.estudiantesChecked[indexStudent].value >= controller.attendance.length) {
-                        //   controller.estudiantesChecked[indexStudent].value = 0;
-                        // }
-
                         controller.studentsAtendance[indexStudent].idtipoAsistenciaSelected =
                             controller.attendance[i]["id"];
 

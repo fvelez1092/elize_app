@@ -23,7 +23,8 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
       child: Column(
         children: [
           PeriodPartialWidget(
-              selectedPartial: controller.partialSelectedText, isLoading: Get.find<HomePersonalController>().isLoading),
+              selectedPartial: controller.partialSelectedText,
+              isLoading: Get.find<HomePersonalController>().isLoadingc),
           SizedBox(
             height: Get.height < 750 ? 10 : 15,
           ),
@@ -40,7 +41,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
               physics: const AlwaysScrollableScrollPhysics(),
               child: Obx(
                 () => Skeleton(
-                  isLoading: homeController.isLoading.value,
+                  isLoading: homeController.isLoadingc.value,
                   skeleton: const SkeletonWidget(),
                   child: Obx(
                     () => Column(

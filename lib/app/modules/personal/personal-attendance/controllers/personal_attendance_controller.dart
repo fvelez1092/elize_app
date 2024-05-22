@@ -31,11 +31,22 @@ class PersonalAttendanceController extends GetxController {
 
   final attendance = <Map>[].obs;
 
+  final state = true.obs;
+  final textObservationController = TextEditingController();
+
+  late DateTime dateInitial;
+  late DateTime dateFinal;
+
   late HomePersonalController controller;
   InitialAttendanceProvider aip;
   DailyAttendanceProvider dap;
 
   PersonalAttendanceController({required this.aip, required this.dap});
+
+  // get
+  bool get createAssistence => !isLoading.value && (studentsAtendance.isEmpty) && days.isNotEmpty;
+
+  bool get showSaveAttendance => !isLoading.value && studentsAtendance.isNotEmpty && days.isNotEmpty;
 
   @override
   void onInit() async {
@@ -44,12 +55,7 @@ class PersonalAttendanceController extends GetxController {
 
     // SI EL DAteSelected esta entre GlobalMemory.to.periodoSelected.inicio and GlobalMemory.to.periodoSelected.fin
     // entonces no se puede modificar la fecha
-    if (dateSelected.value.isAfter(GlobalMemory.to.periodSelected.fin!)) {
-      dateSelected.value = GlobalMemory.to.periodSelected.fin!;
-    }
-    if (dateSelected.value.isBefore(GlobalMemory.to.periodSelected.inicio!)) {
-      dateSelected.value = GlobalMemory.to.periodSelected.inicio!;
-    }
+
     controller = Get.find<HomePersonalController>();
     idclase = Get.arguments?["idclase"];
     idparcial = Get.arguments?["idparcial"];
@@ -57,7 +63,7 @@ class PersonalAttendanceController extends GetxController {
     // si tengo registrado
     if (Get.isRegistered<PersonalSubjectDashboardController>()) {
       inSubject = true;
-      await getQualification();
+      await getInitialData();
       await getAttendanceDaily();
     }
     for (var element in controller.dataPartial!.cursosParalelos!) {
@@ -80,7 +86,7 @@ class PersonalAttendanceController extends GetxController {
     super.onInit();
   }
 
-  Future<void> getQualification() async {
+  Future<void> getInitialData() async {
     var studentAlter = studentsEditAttendance();
     if (studentAlter.isNotEmpty) {
       var response = await confirmAlert(text: "Tiene estudiantes con notas modificadas, ¿Desea refrescar igualmente?");
@@ -113,11 +119,19 @@ class PersonalAttendanceController extends GetxController {
       );
       if (response.ok == true) {
         students = response.datos!.estudiantes!;
+
         attendance.value =
             response.datos!.tiposAsistencia!.map((e) => {"id": e.id, "name": e.tipo, "color": e.color}).toList();
-        attendanceSelected.value = "1";
+        attendanceSelected.value = "0";
         days.value = response.datos!.diasHabilitados!;
-        print(attendanceSelected.value);
+        dateInitial = response.datos!.fechasParcial!.fechaInicio!;
+        dateFinal = response.datos!.fechasParcial!.fechaFin!;
+        if (dateSelected.value.isAfter(dateFinal)) {
+          dateSelected.value = dateFinal;
+        }
+        if (dateSelected.value.isBefore(dateInitial)) {
+          dateSelected.value = dateFinal;
+        }
 
         if (days.isNotEmpty) {
           while (!days.contains(dateSelected.value.weekday)) {
@@ -168,7 +182,9 @@ class PersonalAttendanceController extends GetxController {
         fecha: dateSelected.value.toIso8601String().split("T")[0],
       );
       if (response.ok == true) {
-        studentsAtendance.value = response.datos ?? [];
+        studentsAtendance.value = response.datos?.estudiantes ?? [];
+        state.value = response.datos?.estado ?? false;
+        textObservationController.text = response.datos?.observacion ?? "";
         for (var element in studentsAtendance) {
           element.nombre = students.firstWhere((e) => e.idmatricula == element.idmatricula).estudiante ?? "sin nombre";
         }
@@ -187,7 +203,7 @@ class PersonalAttendanceController extends GetxController {
     }
   }
 
-  Future<void> createAttendance() async {
+  Future<void> createAttendance({required String observation, required bool state}) async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -208,10 +224,13 @@ class PersonalAttendanceController extends GetxController {
             ? Get.find<PersonalSubjectDashboardController>().subject.asignatura
             : subjects[int.parse(subjectSelected.value)]["name"],
         fecha: dateSelected.value.toIso8601String().split("T")[0],
+        idtypeattendance: attendance[int.parse(attendanceSelected.value)]["id"],
+        state: state,
+        observation: observation,
       );
       if (response.ok == true) {
         showSnackBar(response.observacion ?? "¡Asistencia creada correctamente!", type: TypeSnackBar.success);
-        studentsAtendance.value = response.datos ?? [];
+        studentsAtendance.value = response.datos?.estudiantes ?? [];
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -227,7 +246,7 @@ class PersonalAttendanceController extends GetxController {
     }
   }
 
-  Future<void> saveAttendance() async {
+  Future<void> saveAttendance({bool deleteA = false}) async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -235,13 +254,14 @@ class PersonalAttendanceController extends GetxController {
         // refreshController.refreshCompleted();
         return;
       }
-      var students = studentsEditAttendance();
+      var students = studentsEditAttendance(all: deleteA);
       if (students.isEmpty) {
-        showSnackBar('No hay estudiantes con asistencia modificada', type: TypeSnackBar.warning);
+        showSnackBar('No hay estudiantes con asistencia modificadas', type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;
       final response = await dap.updateAttendance(
+        deleteA: deleteA,
         asistencias: students,
         token: dashboardController.modules.token,
         clase: inSubject
@@ -253,9 +273,14 @@ class PersonalAttendanceController extends GetxController {
         idmodalidaddetalle: inSubject
             ? Get.find<PersonalSubjectDashboardController>().partialSelected.idModalidadDetalle
             : modalityPartial[int.parse(modalityPartialSelected.value)]["idmodalidad_detalle"],
+        estado: state.value,
+        observacion: textObservationController.text,
       );
       if (response.ok == true) {
         showSnackBar(response.observacion ?? "¡Asistencia actualizada correctamente!", type: TypeSnackBar.success);
+        if (deleteA) {
+          studentsAtendance.value = [];
+        }
         reseteoStudentAttendanceSelected();
         // studentsAtendance.value = response.datos ?? [];
       } else {
@@ -279,12 +304,12 @@ class PersonalAttendanceController extends GetxController {
     }
   }
 
-  List<Map<String, dynamic>> studentsEditAttendance() {
+  List<Map<String, dynamic>> studentsEditAttendance({bool all = false}) {
     List<Map<String, dynamic>> students = [];
 
     // ahora guardar tambien todos los studiantes que tengan la propiedad de changeModal en true
     for (var element in studentsAtendance) {
-      if (element.idtipoAsistencia != element.idtipoAsistenciaSelected) {
+      if (all || element.idtipoAsistencia != element.idtipoAsistenciaSelected) {
         var studentNotas = element.toJson(
           fecha: dateSelected.value,
         );
@@ -323,7 +348,7 @@ class PersonalAttendanceController extends GetxController {
     // llamar a la funcion de getQualification
     if (value != "0") {
       idclase = int.parse(value);
-      await getQualification();
+      await getInitialData();
       getAttendanceDaily();
     }
   }

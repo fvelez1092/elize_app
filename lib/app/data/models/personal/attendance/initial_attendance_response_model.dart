@@ -44,21 +44,24 @@ class AttencanceInitial {
   List<int>? diasHabilitados;
   List<TiposAsistencia>? tiposAsistencia;
   List<InitialEstudiante>? estudiantes;
+  FechasParcial? fechasParcial;
 
   AttencanceInitial({
     this.diasHabilitados,
     this.tiposAsistencia,
     this.estudiantes,
+    this.fechasParcial,
   });
 
   factory AttencanceInitial.fromJson(Map<String, dynamic> json) => AttencanceInitial(
         diasHabilitados: json["diasHabilitados"] == null ? [] : List<int>.from(json["diasHabilitados"]!.map((x) => x)),
-        tiposAsistencia: json["tiposAsistencia"] == null
+        tiposAsistencia: json["tiposAsistencias"] == null
             ? []
-            : List<TiposAsistencia>.from(json["tiposAsistencia"]!.map((x) => TiposAsistencia.fromJson(x))),
+            : List<TiposAsistencia>.from(json["tiposAsistencias"]!.map((x) => TiposAsistencia.fromJson(x))),
         estudiantes: json["estudiantes"] == null
             ? []
             : List<InitialEstudiante>.from(json["estudiantes"]!.map((x) => InitialEstudiante.fromJson(x))),
+        fechasParcial: json["fechasParcial"] == null ? null : FechasParcial.fromJson(json["fechasParcial"]),
       );
 
   // Map<String, dynamic> toJson() => {
@@ -66,6 +69,21 @@ class AttencanceInitial {
   //     "tiposAsistencia": tiposAsistencia == null ? [] : List<dynamic>.from(tiposAsistencia!.map((x) => x.toJson())),
   //     "estudiantes": estudiantes == null ? [] : List<dynamic>.from(estudiantes!.map((x) => x.toJson())),
   // };
+}
+
+class FechasParcial {
+  DateTime? fechaInicio;
+  DateTime? fechaFin;
+
+  FechasParcial({
+    this.fechaInicio,
+    this.fechaFin,
+  });
+
+  factory FechasParcial.fromJson(Map<String, dynamic> json) => FechasParcial(
+        fechaInicio: DateTime.parse(json["fechaInicio"]),
+        fechaFin: DateTime.parse(json["fechaFin"]),
+      );
 }
 
 class InitialEstudiante {
