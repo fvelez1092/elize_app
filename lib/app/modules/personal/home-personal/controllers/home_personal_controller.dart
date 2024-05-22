@@ -91,17 +91,10 @@ class HomePersonalController extends GetxController {
     }
     try {
       isLoading.value = true;
-      var response = await hpp.getData(
-        token: dashboardController.modules.token,
-      );
+      var response =
+          await hpp.getData(token: dashboardController.modules.token, idParcial: partialSelected!.idParcial!);
       if (response.ok) {
-        var personalClassRoomController = Get.find<PersonalClassRoomController>();
         data = response.datos;
-        partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.idParcial == data!.idParcial);
-        partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
-        partialSelectedOther = partialSelected;
-        personalClassRoomController.partialSelected = partialSelected;
-        personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
       } else {
         // showSnackBar(response.observacion, type: TypeSnackBar.warning);
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
@@ -131,7 +124,7 @@ class HomePersonalController extends GetxController {
 
   Future getPartialCurse() async {
     try {
-      var box = GlobalMemory.to.box;
+      // var box = GlobalMemory.to.box;
       // si tyene datos en la base de datos local
       isLoadingc.value = true;
       // box.remove('partialCurse');
@@ -146,10 +139,18 @@ class HomePersonalController extends GetxController {
       var response = await pcp.getData(token: dashboardController.modules.token);
       if (response.ok!) {
         dataPartial = response.datos!;
+
         personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
-        box.write('partialCurse', dataPartial!.toJson());
+        // box.write('partialCurse', dataPartial!.toJson());
 
         personalClassRoomController.dataPartial = dataPartial;
+
+        partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.enCurso == true) ??
+            dataPartial?.parciales?.first;
+        partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
+        partialSelectedOther = partialSelected;
+        personalClassRoomController.partialSelected = partialSelected;
+        personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
