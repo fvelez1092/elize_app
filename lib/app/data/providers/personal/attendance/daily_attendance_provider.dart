@@ -83,6 +83,7 @@ class DailyAttendanceProvider extends GetConnect {
     required String token,
     required bool estado,
     required String observacion,
+    int? idAttendance,
     bool deleteA = false,
   }) async {
     ////print(body);
@@ -96,6 +97,7 @@ class DailyAttendanceProvider extends GetConnect {
       "estado": estado,
       "observacion": observacion,
       "eliminar": deleteA,
+      "idasistencia": idAttendance,
     };
 
     final response = await put(

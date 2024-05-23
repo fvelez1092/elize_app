@@ -2,7 +2,6 @@ import 'package:elize/app/data/models/personal/attendance/daily_attendance_respo
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -88,7 +87,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
               child: ItemSplashWidget(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: color ?? ColorsApp.cyan,
+                  color: color ?? Get.theme.colorScheme.onSurface,
                 ),
                 onTap: () {
                   // attendance!.value = value!;

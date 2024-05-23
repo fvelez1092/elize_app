@@ -34,8 +34,8 @@ class PersonalAttendanceController extends GetxController {
   final state = true.obs;
   final textObservationController = TextEditingController();
 
-  late DateTime dateInitial;
-  late DateTime dateFinal;
+  late DateTime? dateInitial;
+  late DateTime? dateFinal;
 
   late HomePersonalController controller;
   InitialAttendanceProvider aip;
@@ -126,11 +126,11 @@ class PersonalAttendanceController extends GetxController {
         days.value = response.datos!.diasHabilitados!;
         dateInitial = response.datos!.fechasParcial!.fechaInicio!;
         dateFinal = response.datos!.fechasParcial!.fechaFin!;
-        if (dateSelected.value.isAfter(dateFinal)) {
-          dateSelected.value = dateFinal;
+        if (dateSelected.value.isAfter(dateFinal ?? DateTime.now())) {
+          dateSelected.value = dateFinal ?? DateTime.now();
         }
-        if (dateSelected.value.isBefore(dateInitial)) {
-          dateSelected.value = dateFinal;
+        if (dateSelected.value.isBefore(dateInitial ?? DateTime.now().subtract(const Duration(days: 1)))) {
+          dateSelected.value = dateFinal ?? DateTime.now().subtract(const Duration(days: 1));
         }
 
         if (days.isNotEmpty) {
@@ -246,18 +246,18 @@ class PersonalAttendanceController extends GetxController {
     }
   }
 
-  Future<void> saveAttendance({bool deleteA = false}) async {
+  Future<bool> saveAttendance({bool deleteA = false, bool edit = false, }) async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
-        return;
+        return false;
       }
       var students = studentsEditAttendance(all: deleteA);
-      if (students.isEmpty) {
+      if (students.isEmpty && !edit) {
         showSnackBar('No hay estudiantes con asistencia modificadas', type: TypeSnackBar.warning);
-        return;
+        return false;
       }
       isLoading.value = true;
       final response = await dap.updateAttendance(
@@ -275,13 +275,18 @@ class PersonalAttendanceController extends GetxController {
             : modalityPartial[int.parse(modalityPartialSelected.value)]["idmodalidad_detalle"],
         estado: state.value,
         observacion: textObservationController.text,
+        idAttendance: studentsAtendance.first.idasistencia,
       );
       if (response.ok == true) {
         showSnackBar(response.observacion ?? "¡Asistencia actualizada correctamente!", type: TypeSnackBar.success);
         if (deleteA) {
           studentsAtendance.value = [];
+          textObservationController.text = "";
+          state.value = true;
+          attendanceSelected.value = "0";
         }
         reseteoStudentAttendanceSelected();
+        return true;
         // studentsAtendance.value = response.datos ?? [];
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
@@ -289,10 +294,12 @@ class PersonalAttendanceController extends GetxController {
         } else {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
+        return false;
       }
     } catch (e) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      return false;
     } finally {
       isLoading.value = false;
     }

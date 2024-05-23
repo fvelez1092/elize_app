@@ -3,6 +3,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/personal/personal-attendance/widgets/student_row_attendance_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/modules/widgets/alerts_personal.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
@@ -129,12 +130,15 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                     value: 1,
                                     child: const Text("Editar asistencia"),
                                     onTap: () async => {
-                                          // await 3.delay(),
-                                          // si tengo un foco de teclado cerrarlo
-                                          // si el widget esta montado
                                           if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
-                                          // Get.back(),
-                                          // showModal("title", "message"),
+                                          editAttendance(
+                                            context,
+                                            observation: controller.textObservationController.text,
+                                            state: controller.state.value,
+                                            onTapSave: () => controller.saveAttendance(edit: true),
+                                            controllerToEdit: controller.textObservationController,
+                                            stateToEdit: controller.state,
+                                          )
                                         }),
                               ],
                             )
@@ -387,6 +391,13 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       text: "Crear asistencia",
                       onPressed: () {
                         // newAttendanceModal(context);
+                        // editAttendance(
+                        //   observation: controller.textObservationController.text,
+                        //   state: controller.state.value,
+                        //   onTapSave: () => controller.saveAttendance(edit: true),
+                        //   controllerToEdit: controller.textObservationController,
+                        //   stateToEdit: controller.state,
+                        // );
                         controller.createAttendance(
                             observation: controller.textObservationController.text, state: controller.state.value);
                       },

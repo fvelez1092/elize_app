@@ -24,30 +24,32 @@ class InputWidget extends StatelessWidget {
   final bool next;
   final double? sizeText;
   final TextAlign? textAlign;
+  final Color? color;
 
-  InputWidget(
-      {Key? key,
-      this.prefixicon,
-      this.oscure = false,
-      this.suffixicon,
-      this.suffixiconalter,
-      required this.hintText,
-      required this.controller,
-      this.isenable = true,
-      this.typeKeyboard = TextInputType.text,
-      this.onChangeF,
-      this.inputsFormaters,
-      this.validator,
-      this.onTapIcon,
-      this.onTap,
-      this.next = true,
-      this.border = false,
-      this.onSubmitted,
-      this.selectAllOnTap = false,
-      this.sizeText,
-      this.maxLines = 1,
-      this.textAlign})
-      : super(key: key) {
+  InputWidget({
+    Key? key,
+    this.prefixicon,
+    this.oscure = false,
+    this.suffixicon,
+    this.suffixiconalter,
+    required this.hintText,
+    required this.controller,
+    this.isenable = true,
+    this.typeKeyboard = TextInputType.text,
+    this.onChangeF,
+    this.inputsFormaters,
+    this.validator,
+    this.onTapIcon,
+    this.onTap,
+    this.next = true,
+    this.border = false,
+    this.onSubmitted,
+    this.selectAllOnTap = false,
+    this.sizeText,
+    this.maxLines = 1,
+    this.textAlign,
+    this.color,
+  }) : super(key: key) {
     oscureText.value = oscure;
   }
 
@@ -59,7 +61,7 @@ class InputWidget extends StatelessWidget {
         // padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
         // height: 45,
         decoration: BoxDecoration(
-          color: Get.theme.colorScheme.primary.withOpacity(0.07),
+          color: color ?? Get.theme.colorScheme.primary.withOpacity(0.07),
           borderRadius: BorderRadius.circular(5),
         ),
         child: oscureText.value ? Obx(() => inputText(height)) : inputText(height));

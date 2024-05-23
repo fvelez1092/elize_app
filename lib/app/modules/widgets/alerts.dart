@@ -306,7 +306,7 @@ Future<bool?> confirmAlert({required String text, String? subText, Color? colorB
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
       ),
-      elevation: 0,
+      // elevation: 0,
       // contentPadding: const EdgeInsets.all(30),
       // titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
       title: Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),

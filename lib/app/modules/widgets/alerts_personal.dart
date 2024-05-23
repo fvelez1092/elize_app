@@ -607,4 +607,72 @@ void showModalRoles({required List<Rol> roles, required indexPeriod}) {
   );
 }
 
-// void editAttendance()
+void editAttendance(
+  BuildContext context, {
+  required String observation,
+  required bool state,
+  // funcion que debuelve un bool
+  required Function onTapSave,
+  required TextEditingController controllerToEdit,
+  required RxBool stateToEdit,
+}) {
+  var textEditingController = TextEditingController(text: observation);
+  var stateValue = state.obs;
+  // alert que muestre un input y un switch de las asistencia
+  Get.dialog(
+    AlertDialog(
+      title: SizedBox(
+        // color: Colors.blue.shade100,
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: topModal(title: "Editar asistencia", divider: false, centerTitleHeight: true, paddingZero: true
+              // isModalBotton: false,
+              ),
+        ),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          InputWidget(
+            hintText: "Observación",
+            controller: textEditingController,
+            color: Get.theme.colorScheme.surface,
+            next: false,
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Text("Estado:", style: TextStyle(color: Get.theme.colorScheme.onSurface)),
+              Obx(() => Switch(
+                  value: stateValue.value,
+                  onChanged: (value) {
+                    stateValue.value = value;
+                  })),
+            ],
+          ),
+        ],
+      ),
+      actions: [
+        const ButtonAlertCancelWidget(),
+        ButtonAlertWidget(
+          onPressed: () async {
+            Get.back();
+            controllerToEdit.text = textEditingController.text;
+            stateToEdit.value = stateValue.value;
+            var response = await onTapSave();
+            if (!response) {
+              // rehacer el cambio
+              controllerToEdit.text = observation;
+              stateToEdit.value = state;
+            }
+          },
+          textBtnConfirm: "Editar",
+        ),
+      ],
+      titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 15, bottom: 0),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      actionsPadding: const EdgeInsets.only(right: 20, bottom: 15),
+    ),
+  );
+}
