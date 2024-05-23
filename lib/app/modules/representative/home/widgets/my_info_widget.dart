@@ -96,7 +96,8 @@ class MyInfoWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             dropDownPeriod(),
-            if (dashboardController.modules.modulos.contains((element) => element.id == 27)) ...[
+            // si en los modulos tengo el modulo con id 27
+            if (dashboardController.modules.modulos.any((element) => element.id == 27)) ...[
               SizedBox(
                 height: Get.height < 750 ? 10 : 15,
               ),
