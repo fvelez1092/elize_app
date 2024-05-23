@@ -173,7 +173,17 @@ class PayRegisterController extends GetxController {
       file = File(result.files.single.path!);
       nameFile.value = result.files.single.name;
     }
-    // print(file!.path);
+    if (imageCamera != null) {
+      file = File(imageCamera.path);
+      nameFile.value = imageCamera.name;
+      // totalWeight += File(imageCamera.path).lengthSync();
+      // if ((totalWeight + totalWeight) > maxWeight) {
+      //   showModal(
+      //       "Error",
+      //       "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+      //           "Elimina algunos archivos porfavor.");
+      // }
+    }
   }
 
   void deleteFile() {
