@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
@@ -97,12 +98,11 @@ class MyInfoWidget extends StatelessWidget {
           children: [
             dropDownPeriod(),
             // si en los modulos tengo el modulo con id 27
-            if (dashboardController.modules.modulos.any((element) => element.id == 27)) ...[
-              SizedBox(
-                height: Get.height < 750 ? 10 : 15,
-              ),
-              buttons(),
-            ],
+            SizedBox(
+              height: Get.height < 750 ? 10 : 15,
+            ),
+
+            buttons(),
           ],
         ),
       ),
@@ -158,16 +158,20 @@ class MyInfoWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        GestureDetector(
-          onTap: () => Get.toNamed(Routes.collecting),
-          child: Container(
-            color: Colors.transparent,
-            child: Obx(
-              () => subItem(
-                icon: Icons.account_balance_wallet_outlined,
-                text: controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
-                value:
-                    controller.totalDeuda.value == 0 ? "deuda" : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
+        EnableWidget(
+          absorber: !dashboardController.modules.modulos.any((element) => element.id == 27),
+          child: GestureDetector(
+            onTap: () => Get.toNamed(Routes.collecting),
+            child: Container(
+              color: Colors.transparent,
+              child: Obx(
+                () => subItem(
+                  icon: Icons.account_balance_wallet_outlined,
+                  text: controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
+                  value: controller.totalDeuda.value == 0
+                      ? "deuda"
+                      : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
+                ),
               ),
             ),
           ),
