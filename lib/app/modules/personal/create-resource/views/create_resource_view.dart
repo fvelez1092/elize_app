@@ -67,6 +67,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
                 key: controller.formKey,
                 child: ContainerSectionWidget(
                   margin: GlobalMemory.to.padding,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: myChildren1(),
                 ),
               ),
