@@ -49,7 +49,7 @@ final lightTheme = ThemeData(
     secondaryContainer: ColorsApp.backsnack,
     surface: Color(0XFFFFFFFF), //white
     background: ColorsApp.background,
-    error: ColorsApp.red,
+    error: ColorsApp.danger,
     onPrimary: ColorsApp.titles, //letters
     onSecondary: ColorsApp.titlesSecundary,
     onSurface: Color(0xff5F6368),

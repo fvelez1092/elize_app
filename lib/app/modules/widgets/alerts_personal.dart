@@ -621,12 +621,13 @@ void editAttendance(
   // alert que muestre un input y un switch de las asistencia
   Get.dialog(
     AlertDialog(
+      elevation: 0,
       title: SizedBox(
         // color: Colors.blue.shade100,
         width: double.infinity,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: topModal(title: "Editar asistencia", divider: false, centerTitleHeight: true, paddingZero: true
+          children: topModal(title: "Modificar asistencia", divider: false, centerTitleHeight: true, paddingZero: true
               // isModalBotton: false,
               ),
         ),
@@ -637,7 +638,7 @@ void editAttendance(
           InputWidget(
             hintText: "Observación",
             controller: textEditingController,
-            color: Get.theme.colorScheme.surface,
+            // color: Get.theme.colorScheme.onBackground,
             next: false,
           ),
           const SizedBox(height: 10),
@@ -667,7 +668,7 @@ void editAttendance(
               stateToEdit.value = state;
             }
           },
-          textBtnConfirm: "Editar",
+          textBtnConfirm: "Modificar",
         ),
       ],
       titlePadding: const EdgeInsets.only(left: 20, right: 20, top: 15, bottom: 0),

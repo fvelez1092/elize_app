@@ -7,7 +7,6 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -107,58 +106,15 @@ modalBottomPickFilesOptions(context,
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              ...topModal(
+                  title: "Opciones", subtitle: "Opciones para subir archivos", centerTitleHeight: true, divider: true),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text("Opciones",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            )),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Text("Opciones para subir archivos",
-                            style: TextStyle(
-                              fontSize: Get.height < 700 ? 11 : 13,
-                              fontWeight: FontWeight.w400,
-                              color: Get.theme.colorScheme.onPrimary,
-                            ))
-                      ],
-                    ),
-                    GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Container(
-                        height: 35,
-                        width: 35,
-                        decoration: BoxDecoration(
-                          color: ColorsApp.lineDrawer,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.black,
-                          // menos ancho
-                          size: 18,
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              const Divider(
-                color: ColorsApp.lineDrawer,
-                thickness: 2,
-                height: 2,
-              ),
-              Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
+                  padding: EdgeInsets.symmetric(
+                    vertical: Get.height < 700
+                        ? 10
+                        : Get.height < 750
+                            ? 12
+                            : 15,
                   ),
                   child: Column(
                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,

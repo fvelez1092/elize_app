@@ -57,7 +57,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
               child: Column(
                 children: [
                   MyAppBarWidget(
-                    text: "Toma de asistencia",
+                    text: "Gestionar asistencias",
                     onPressedBack: () async {
                       // if (controller.isLoading.value) return;
                       controller.removeOverlay();
@@ -82,7 +82,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                   controller.removeOverlay();
 
                                   var response = await confirmAlert(
-                                    text: "¿Estás seguro de guardar la asistencia?",
+                                    text: "¿Estás seguro de guardar las asistencias?",
                                     colorBtnConfirm: Get.theme.colorScheme.primary,
                                     textBtnConfirm: "Guardar",
                                   );
@@ -108,27 +108,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                               itemBuilder: (context) => [
                                 PopupMenuItem(
                                     value: 1,
-                                    child: const Text("Eliminar asistencia"),
-                                    onTap: () async => {
-                                          await 0.3.delay(),
-                                          // si tengo un foco de teclado cerrarlo
-                                          // si el widget esta montado
-                                          if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
-                                          // Get.back(),
-                                          // showModal("title", "message"),
-                                          confirmAlert(
-                                                  text: "¿Estás seguro de eliminar la asistencia?",
-                                                  colorBtnConfirm: Get.theme.colorScheme.primary,
-                                                  textBtnConfirm: "Eliminar")
-                                              .then((value) {
-                                            if (value == true) {
-                                              controller.saveAttendance(deleteA: true);
-                                            }
-                                          }),
-                                        }),
-                                PopupMenuItem(
-                                    value: 1,
-                                    child: const Text("Editar asistencia"),
+                                    child: const Text("Modificar asistencia"),
                                     onTap: () async => {
                                           if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
                                           editAttendance(
@@ -139,6 +119,26 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                             controllerToEdit: controller.textObservationController,
                                             stateToEdit: controller.state,
                                           )
+                                        }),
+                                PopupMenuItem(
+                                    value: 2,
+                                    child: const Text("Eliminar asistencia"),
+                                    onTap: () async => {
+                                          // await 0.3.delay(),
+                                          // si tengo un foco de teclado cerrarlo
+                                          // si el widget esta montado
+                                          if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                                          // Get.back(),
+                                          // showModal("title", "message"),
+                                          confirmAlert(
+                                                  text: "¿Estás seguro de eliminar las asistencias?",
+                                                  colorBtnConfirm: Get.theme.colorScheme.error,
+                                                  textBtnConfirm: "Eliminar")
+                                              .then((value) {
+                                            if (value == true) {
+                                              controller.saveAttendance(deleteA: true);
+                                            }
+                                          }),
                                         }),
                               ],
                             )

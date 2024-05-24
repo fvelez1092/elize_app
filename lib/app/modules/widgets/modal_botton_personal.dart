@@ -5,12 +5,11 @@ import 'package:elize/app/data/models/personal/personal_resource_response_model.
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
 import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
-import 'package:elize/app/modules/personal/personal-subject-dashboard/controllers/personal_subject_dashboard_controller.dart';
+import 'package:elize/app/modules/personal/widgets/container_detail_Resource_widget.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +40,7 @@ modalBottomPartials(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ...topModal(title: "Parciales", subtitle: "Selecciona un parcial"),
+              ...topModal(title: "Parciales", subtitle: "Selecciona un parcial", centerTitleHeight: true),
               const SizedBox(
                 height: 15,
               ),
@@ -174,65 +173,27 @@ modalBottomActions(
       context: context,
       // height 50% screen
 
-      isScrollControlled: false, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+
       builder: (builder) {
         return SingleChildScrollView(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            // mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text("Opciones",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            )),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Text("Modifica o califica la actividad seleccionada",
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w400,
-                              color: Get.theme.colorScheme.onPrimary,
-                            ))
-                      ],
-                    ),
-                    GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Container(
-                        height: 35,
-                        width: 35,
-                        decoration: BoxDecoration(
-                          color: ColorsApp.lineDrawer,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.black,
-                          // menos ancho
-                          size: 18,
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              const Divider(
-                color: ColorsApp.lineDrawer,
-                thickness: 2,
-                height: 2,
+              ...topModal(
+                title: "Opciones",
+                subtitle: "Modifica o elimina la actividad seleccionada",
+                divider: true,
+                centerTitleHeight: true,
               ),
               Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
+                  padding: EdgeInsets.symmetric(
+                    vertical: Get.height < 700
+                        ? 5
+                        : Get.height < 750
+                            ? 7
+                            : 10,
                   ),
                   child: Column(
                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -296,58 +257,18 @@ modalBottomActionsResource(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              ...topModal(
+                  title: "Opciones",
+                  subtitle: "Modifica o elimina el recurso seleccionado",
+                  divider: true,
+                  centerTitleHeight: true),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text("Opciones",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            )),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Text("Modifica o elimina el recurso seleccionado",
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w400,
-                              color: Get.theme.colorScheme.onPrimary,
-                            ))
-                      ],
-                    ),
-                    GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Container(
-                        height: 35,
-                        width: 35,
-                        decoration: BoxDecoration(
-                          color: ColorsApp.lineDrawer,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.black,
-                          // menos ancho
-                          size: 18,
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              const Divider(
-                color: ColorsApp.lineDrawer,
-                thickness: 2,
-                height: 2,
-              ),
-              Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
+                  padding: EdgeInsets.symmetric(
+                    vertical: Get.height < 700
+                        ? 5
+                        : Get.height < 750
+                            ? 7
+                            : 10,
                   ),
                   child: Column(
                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -391,11 +312,17 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
           borderRadius: BorderRadius.circular(20),
           color: Colors.transparent,
         ),
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: Get.height < 750 ? 7 : 10),
+        padding: EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: Get.height < 700
+                ? 5
+                : Get.height < 750
+                    ? 7
+                    : 10),
         // margin: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
           children: [
-            if (icon != null) Icon(icon, color: Get.theme.colorScheme.onPrimary),
+            if (icon != null) Icon(icon, color: Get.theme.colorScheme.onPrimary, size: Get.height < 750 ? 20 : 24),
             if (icon != null) const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -403,7 +330,11 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
                 style: TextStyle(
                     color: Get.theme.colorScheme.onPrimary,
                     fontWeight: FontWeight.normal,
-                    fontSize: Get.height < 750 ? 13 : 16),
+                    fontSize: Get.height < 700
+                        ? 12
+                        : Get.height < 750
+                            ? 14
+                            : 16),
               ),
             ),
           ],
@@ -486,12 +417,6 @@ modalShowActivity(context, Activity activity) {
 }
 
 modalShowResource(context, PersonalResource resource) {
-  late Parcial partialSelected;
-  if (Get.isRegistered<PersonalSubjectDashboardController>()) {
-    partialSelected = Get.find<PersonalSubjectDashboardController>().partialSelected;
-  } else {
-    partialSelected = Get.find<HomePersonalController>().partialSelected!;
-  }
   showModalBottomSheet(
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
@@ -502,79 +427,20 @@ modalShowResource(context, PersonalResource resource) {
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SizedBox(
-          height: Get.height * 0.70,
-          child: Column(children: [
-            ...topModal(
-              title: "Detalle del recurso",
-              centerTitleHeight: true,
+        return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          ...topModal(title: "Detalle del recurso", centerTitleHeight: true, divider: true),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 25,
+              vertical: Get.height < 700
+                  ? 10
+                  : Get.height < 750
+                      ? 12
+                      : 15,
             ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 25, left: 25, top: 15),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          resource.nombre ?? "sin nombre",
-                          style: TextStyle(
-                              fontSize: Get.height < 750 ? 12 : 14,
-                              fontWeight: FontWeight.w800,
-                              color: Get.theme.colorScheme.primary),
-                        ),
-                        SizedBox(height: Get.height < 750 ? 4 : 7),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          children: [
-                            ContainerTag(
-                              color: Get.theme.colorScheme.onSecondaryContainer,
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                              child: Text(
-                                //  concatenar nombre y modalidad detalle de partialSelected
-                                "${partialSelected.modalidadDetalle} - ${partialSelected.nombre}",
-                                style: const TextStyle(
-                                  // color: Get.theme.colorScheme.onPrimary,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                            // const SizedBox(
-                            //   width: 10,
-                            // ),
-                            if (partialSelected.enCurso ?? false)
-                              ContainerTag(
-                                color: Get.theme.colorScheme.onPrimaryContainer,
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                                child: Text(
-                                  "En curso",
-                                  style: TextStyle(
-                                    color: Get.theme.colorScheme.surface,
-                                    fontSize: 10,
-                                    // fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: Get.height < 750 ? 12 : 15),
-                  Divider(
-                    color: Get.theme.colorScheme.background,
-                    thickness: 3,
-                    height: 3,
-                  ),
-                  SizedBox(height: Get.height < 750 ? 12 : 15),
-                ]),
-              ),
-            ),
-          ]),
-        );
+            child: ContainerDetailResourceWidget(resource: resource),
+          ),
+        ]);
       });
 }
 
@@ -604,11 +470,16 @@ modalBottomSubjects(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ...topModal(title: "Asignaturas", subtitle: "Selecciona una asignatura para continuar"),
+              ...topModal(
+                  title: "Asignaturas", subtitle: "Selecciona una asignatura para continuar", centerTitleHeight: true),
               Expanded(
                 child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 10,
+                    padding: EdgeInsets.symmetric(
+                      vertical: Get.height < 700
+                          ? 5
+                          : Get.height < 750
+                              ? 7
+                              : 10,
                     ),
                     child: SingleChildScrollView(
                       child: Column(
@@ -652,7 +523,13 @@ List<Widget> topModal(
       // color: ColorsApp.green,
       padding: paddingZero
           ? const EdgeInsets.symmetric(vertical: 0, horizontal: 0)
-          : EdgeInsets.symmetric(vertical: Get.height < 750 ? 10 : 15, horizontal: paddinHorizontal),
+          : EdgeInsets.symmetric(
+              vertical: Get.height < 700
+                  ? 10
+                  : Get.height < 750
+                      ? 12
+                      : 15,
+              horizontal: paddinHorizontal),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,
