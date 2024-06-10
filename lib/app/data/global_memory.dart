@@ -27,7 +27,7 @@ class GlobalMemory {
 
   TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
 
-  late bool isRepresentative;
+  // late bool isRepresentative;
   List<Representative>? get representatives => accessType.representatives;
   // Representative get representative => representatives[representativeSelected];
   // late int representativeSelected;
@@ -44,6 +44,7 @@ class GlobalMemory {
   late int rolSelectedIndex;
 
   late bool isPersonal;
+  late bool isStudent;
 
   Future<void> logout() async {
     await box.erase();
@@ -52,7 +53,7 @@ class GlobalMemory {
     Get.offAllNamed(Routes.login);
   }
 
-  Future<void> saveInstitutions(List<Institution> instituciones) async {  
+  Future<void> saveInstitutions(List<Institution> instituciones) async {
     // institutions = loginResponse.instituciones;
     institutions = instituciones;
     await box.write("instituciones", institutionsToJson(instituciones));
@@ -83,6 +84,7 @@ class GlobalMemory {
   Future<void> saveAccessTypeSelected(int index) async {
     tipoAccesoSelected = index;
     isPersonal = accessType.datosPersonal != null;
+    isStudent = accessType.periodosEstudiante != null;
     await box.write("tipoAccesoSelected", index);
   }
 
@@ -91,6 +93,7 @@ class GlobalMemory {
     if (box.hasData("tipoAccesoSelected")) {
       tipoAccesoSelected = box.read("tipoAccesoSelected");
       isPersonal = accessType.datosPersonal != null;
+      isStudent = accessType.periodosEstudiante != null;
       return tipoAccesoSelected;
     }
     return null;

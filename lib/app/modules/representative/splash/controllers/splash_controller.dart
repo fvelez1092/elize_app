@@ -122,6 +122,37 @@ class SplashController extends GetxController {
                 await GlobalMemory.to.savePeriodSelected(0);
                 nextRoute = Routes.representatives;
               }
+            }
+            if (GlobalMemory.to.accessType.periodosEstudiante != null) {
+              try {
+                var response = await fetchInitialData(
+                    idinstitucion: GlobalMemory.to.institution.idinstitucion,
+                    idperiodo: GlobalMemory.to.accessType.periodosEstudiante![0].idperiodo,
+                    idpersona: GlobalMemory.to.institution.idpersona,
+                    idpersonaEstudiante: GlobalMemory.to.accessType.periodosEstudiante![0].idPersonaEstudiante,
+                    // indexRol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rolSelectedIndex : null,
+                    // indexPeriod: GlobalMemory.to.accessType.periodosEstudiante![0]
+                    idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+                    tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+                    // plataforma: "MÓVIL",
+                    serie: GlobalMemory.to.userIdDevice!,
+                    ifFirst: true);
+                if (response.ok) {
+                  // await GlobalMemory.to.saveModulesFromRepresentative(
+                  //     modules: response,
+                  //     id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
+                  if (response.recuperacion) {
+                    return Get.offAndToNamed(Routes.confirmPassword);
+                  }
+                  return Get.offAllNamed(Routes.dashboard, arguments: response);
+                } else {
+                  if (response.exit == true && GlobalMemory.to.isLogout == false) {
+                    logout(text: response.observacion);
+                  } else {
+                    showSnackBar(response.observacion, type: TypeSnackBar.warning);
+                  }
+                }
+              } catch (e) {}
             } else {
               nextRoute = Routes.representatives;
             }

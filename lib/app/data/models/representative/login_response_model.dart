@@ -117,6 +117,7 @@ class TiposAcceso {
     required this.tipoAcceso,
     this.representatives,
     this.datosPersonal,
+    this.periodosEstudiante,
   });
 
   // 1	EMPRESA
@@ -129,6 +130,7 @@ class TiposAcceso {
   String tipoAcceso;
   List<Representative>? representatives;
   List<Period>? datosPersonal;
+  List<Period>? periodosEstudiante;
 
   factory TiposAcceso.fromJson(Map<String, dynamic> json) => TiposAcceso(
         idtipoAcceso: json["idtipo_acceso"],
@@ -138,6 +140,8 @@ class TiposAcceso {
             : null,
         datosPersonal:
             json["idtipo_acceso"] == 2 ? List<Period>.from(json["datos"].map((x) => Period.fromJson(x))) : null,
+        periodosEstudiante:
+            json["idtipo_acceso"] == 4 ? List<Period>.from(json["datos"].map((x) => Period.fromJson(x))) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -147,7 +151,9 @@ class TiposAcceso {
             ? List<dynamic>.from(representatives!.map((x) => x.toJson()))
             : idtipoAcceso == 2
                 ? List<dynamic>.from(datosPersonal!.map((x) => x.toJson()))
-                : null,
+                : idtipoAcceso == 4
+                    ? List<dynamic>.from(periodosEstudiante!.map((x) => x.toJson()))
+                    : null,
       };
 }
 
@@ -206,38 +212,40 @@ class Representative {
 class Period {
   int idperiodo;
   String periodo;
-  String anioEscolar;
+  // String anioEscolar;
   DateTime? inicio;
   DateTime? fin;
   Logo? logoPeriodo;
   // Logo logoMinisterio;
   // Logo logoPeriodoCorto;
   // Logo? logoReporte;
-  String slogan;
-  int decimales;
-  bool estado;
+  // String slogan;
+  // int decimales;
+  // bool estado;
   List<Rol> roles;
+  int? idPersonaEstudiante;
 
   Period({
     required this.idperiodo,
     required this.periodo,
-    required this.anioEscolar,
+    // required this.anioEscolar,
     required this.inicio,
     required this.fin,
     required this.logoPeriodo,
     // required this.logoMinisterio,
     // required this.logoPeriodoCorto,
     // this.logoReporte,
-    required this.slogan,
-    required this.decimales,
-    required this.estado,
+    // required this.slogan,
+    // required this.decimales,
+    // required this.estado,
     required this.roles,
+    this.idPersonaEstudiante,
   });
 
   factory Period.fromJson(Map<String, dynamic> json) => Period(
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
-        anioEscolar: json["anio_escolar"],
+        // anioEscolar: json["anio_escolar"],
 
         // json["inicio"] = 2022-05-23 tranformar a DateTime =
         inicio: json["inicio"] != null ? DateTime.parse(json["inicio"]) : null,
@@ -246,26 +254,28 @@ class Period {
         // logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
         // logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
         // logoReporte: json["logo_reporte"] != null ? Logo.fromJson(json["logo_reporte"]) : null,
-        slogan: json["slogan"],
-        decimales: json["decimales"],
-        estado: json["estado"],
+        // slogan: json["slogan"],
+        // decimales: json["decimales"],
+        // estado: json["estado"],
         roles: List<Rol>.from(json["roles"].map((x) => Rol.fromJson(x))),
+        idPersonaEstudiante: json["idpersona_estudiante"],
       );
 
   Map<String, dynamic> toJson() => {
         "idperiodo": idperiodo,
         "periodo": periodo,
-        "anio_escolar": anioEscolar,
+        // "anio_escolar": anioEscolar,
         "inicio": inicio?.toIso8601String(),
         "fin": fin?.toIso8601String(),
         "logo_periodo": logoPeriodo?.toJson(),
         // "logo_mineduc": logoMinisterio.toJson(),
         // "logo_periodo_corto": logoPeriodoCorto.toJson(),
         // "logo_reporte": logoReporte?.toJson(),
-        "slogan": slogan,
-        "decimales": decimales,
-        "estado": estado,
+        // "slogan": slogan,
+        // "decimales": decimales,
+        // "estado": estado,
         "roles": List<dynamic>.from(roles.map((x) => x.toJson())),
+        "idpersona_estudiante": idPersonaEstudiante,
       };
 }
 
