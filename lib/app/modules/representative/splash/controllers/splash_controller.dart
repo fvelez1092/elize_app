@@ -126,6 +126,7 @@ class SplashController extends GetxController {
             if (GlobalMemory.to.accessType.periodosEstudiante != null) {
               try {
                 var response = await fetchInitialData(
+                    showLoading: false,
                     idinstitucion: GlobalMemory.to.institution.idinstitucion,
                     idperiodo: GlobalMemory.to.accessType.periodosEstudiante![0].idperiodo,
                     idpersona: GlobalMemory.to.institution.idpersona,
@@ -152,7 +153,12 @@ class SplashController extends GetxController {
                     showSnackBar(response.observacion, type: TypeSnackBar.warning);
                   }
                 }
-              } catch (e) {}
+              } catch (e) {
+                if (kDebugMode) {
+                  print(e);
+                }
+                return showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+              }
             } else {
               nextRoute = Routes.representatives;
             }

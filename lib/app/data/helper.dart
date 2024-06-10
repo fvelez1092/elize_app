@@ -127,12 +127,19 @@ Future<ModulesResponse> fetchInitialData({
     idpersona: idpersona,
     idperiodo: idperiodo,
     idpersonaEstudiante: idpersonaEstudiante,
-    idRol: idpersonaEstudiante != null ? null : GlobalMemory.to.rol.idrol,
+    idRol: idpersonaEstudiante != null
+        ? null
+        : GlobalMemory.to.isStudent
+            ? null
+            : GlobalMemory.to.rol.idrol,
     // plataforma: "MÓVIL",
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
   );
-  if (!GlobalMemory.to.isPersonal) {
+
+  if (GlobalMemory.to.isStudent) {
+    // GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
+  } else if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
     // vamos a actualizard los representatives del globalmemory y de local storage
     GlobalMemory.to.accessType.representatives =

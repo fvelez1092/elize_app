@@ -71,8 +71,8 @@ class MyInfoWidget extends StatelessWidget {
                   height: 5,
                 ),
                 Text(
-                  GlobalMemory.to.isPersonal
-                      ? "PROFE"
+                  GlobalMemory.to.isStudent
+                      ? GlobalMemory.to.institution.nombresUsuario
                       : "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 11 : 14,
