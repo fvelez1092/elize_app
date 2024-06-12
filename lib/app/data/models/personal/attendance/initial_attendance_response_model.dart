@@ -115,12 +115,14 @@ class TiposAsistencia {
   String? tipo;
   bool? estado;
   String? color;
+  bool visible;
 
   TiposAsistencia({
     this.id,
     this.tipo,
     this.estado,
     this.color,
+    this.visible = true,
   });
 
   factory TiposAsistencia.fromJson(Map<String, dynamic> json) => TiposAsistencia(
@@ -128,6 +130,7 @@ class TiposAsistencia {
         tipo: json["tipo"],
         estado: json["estado"],
         color: json["color"],
+        visible: json["visible"] ?? true,
       );
 
   Map<String, dynamic> toJson() => {

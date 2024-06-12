@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/personal/attendance/daily_attendance_response_model.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -9,6 +10,7 @@ import 'package:elize/app/modules/widgets/card_representate_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -615,9 +617,13 @@ void editAttendance(
   required Function onTapSave,
   required TextEditingController controllerToEdit,
   required RxBool stateToEdit,
+  required RxString attendanceSelected,
+  required List<dynamic> attendance,
+  required List<StudentAttendance> studentsAtendance,
 }) {
   var textEditingController = TextEditingController(text: observation);
   var stateValue = state.obs;
+  var allAttendance = false.obs;
   // alert que muestre un input y un switch de las asistencia
   Get.dialog(
     AlertDialog(
@@ -632,27 +638,67 @@ void editAttendance(
               ),
         ),
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          InputWidget(
-            hintText: "Observación",
-            controller: textEditingController,
-            // color: Get.theme.colorScheme.onBackground,
-            next: false,
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Text("Estado:", style: TextStyle(color: Get.theme.colorScheme.onSurface)),
-              Obx(() => Switch(
-                  value: stateValue.value,
-                  onChanged: (value) {
-                    stateValue.value = value;
-                  })),
-            ],
-          ),
-        ],
+      content: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            InputWidget(
+              hintText: "Observación",
+              controller: textEditingController,
+              // color: Get.theme.colorScheme.onBackground,
+              next: false,
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text("Todas las asistencias:", style: TextStyle(color: Get.theme.colorScheme.onSurface)),
+                Obx(() => Switch(
+                    value: allAttendance.value,
+                    onChanged: (value) {
+                      allAttendance.value = value;
+                    })),
+              ],
+            ),
+            Obx(
+              () => allAttendance.value
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text("Asistencias:", style: TextStyle(color: Get.theme.colorScheme.onSurface, fontSize: 14)),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: MyDropDownFilledWidget(
+                            height: 50,
+                            selected: attendanceSelected,
+                            list: attendance,
+                            color: Get.theme.colorScheme.surface,
+                            haveMargin: false,
+                            fontWeight: FontWeight.bold,
+                            // onTap: controller.removeOverlay,
+                            textLoading: "Filtros",
+                            // haveMargin: false,
+                            // height: 20,
+                          ),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Text("Estado:", style: TextStyle(color: Get.theme.colorScheme.onSurface)),
+                Obx(() => Switch(
+                    value: stateValue.value,
+                    onChanged: (value) {
+                      stateValue.value = value;
+                    })),
+              ],
+            ),
+          ],
+        ),
       ),
       actions: [
         const ButtonAlertCancelWidget(),
@@ -661,6 +707,13 @@ void editAttendance(
             Get.back();
             controllerToEdit.text = textEditingController.text;
             stateToEdit.value = stateValue.value;
+            // for (var i = 0; i < attendance.length; i++) {
+            if (allAttendance.value)
+              for (var indexStudent = 0; indexStudent < studentsAtendance.length; indexStudent++) {
+                studentsAtendance[indexStudent].idtipoAsistenciaSelected =
+                    attendance[int.parse(attendanceSelected.value)]["id"];
+              }
+            // }
             var response = await onTapSave();
             if (!response) {
               // rehacer el cambio

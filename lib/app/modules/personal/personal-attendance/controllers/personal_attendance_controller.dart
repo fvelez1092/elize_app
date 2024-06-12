@@ -30,6 +30,7 @@ class PersonalAttendanceController extends GetxController {
   List<RxInt> estudiantesChecked = [];
 
   final attendance = <Map>[].obs;
+  final attendanceVisible = <Map>[].obs;
 
   final state = true.obs;
   final textObservationController = TextEditingController();
@@ -120,8 +121,10 @@ class PersonalAttendanceController extends GetxController {
       if (response.ok == true) {
         students = response.datos!.estudiantes!;
 
-        attendance.value =
-            response.datos!.tiposAsistencia!.map((e) => {"id": e.id, "name": e.tipo, "color": e.color}).toList();
+        attendance.value = response.datos!.tiposAsistencia!
+            .map((e) => {"id": e.id, "name": e.tipo, "color": e.color, "visible": e.visible})
+            .toList();
+        attendanceVisible.value = attendance.where((element) => element["visible"] == true).toList();
         attendanceSelected.value = "0";
         days.value = response.datos!.diasHabilitados!;
         dateInitial = response.datos!.fechasParcial!.fechaInicio!;
@@ -224,7 +227,7 @@ class PersonalAttendanceController extends GetxController {
             ? Get.find<PersonalSubjectDashboardController>().subject.asignatura
             : subjects[int.parse(subjectSelected.value)]["name"],
         fecha: dateSelected.value.toIso8601String().split("T")[0],
-        idtypeattendance: attendance[int.parse(attendanceSelected.value)]["id"],
+        idtypeattendance: attendanceVisible[int.parse(attendanceSelected.value)]["id"],
         state: state,
         observation: observation,
       );
@@ -246,7 +249,10 @@ class PersonalAttendanceController extends GetxController {
     }
   }
 
-  Future<bool> saveAttendance({bool deleteA = false, bool edit = false, }) async {
+  Future<bool> saveAttendance({
+    bool deleteA = false,
+    bool edit = false,
+  }) async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -256,7 +262,7 @@ class PersonalAttendanceController extends GetxController {
       }
       var students = studentsEditAttendance(all: deleteA);
       if (students.isEmpty && !edit) {
-        showSnackBar('No hay estudiantes con asistencia modificadas', type: TypeSnackBar.warning);
+        showSnackBar('No hay estudiantes con asistencia modificada', type: TypeSnackBar.warning);
         return false;
       }
       isLoading.value = true;
@@ -283,8 +289,8 @@ class PersonalAttendanceController extends GetxController {
           studentsAtendance.value = [];
           textObservationController.text = "";
           state.value = true;
-          attendanceSelected.value = "0";
         }
+        attendanceSelected.value = "0";
         reseteoStudentAttendanceSelected();
         return true;
         // studentsAtendance.value = response.datos ?? [];

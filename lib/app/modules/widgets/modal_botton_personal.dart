@@ -62,6 +62,7 @@ modalBottomPartials(
                             isSelected: Get.find<HomePersonalController>().partialSelectedOther?.idParcial ==
                                 partials[index].idParcial,
                             isPartials: true,
+                            alias: partials[index].alias,
                           ),
                         );
                       }),

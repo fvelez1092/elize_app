@@ -14,6 +14,7 @@ class CardRepresentateWidget extends StatelessWidget {
     this.urlImage,
     this.isSelected,
     this.isPartials = false,
+    this.alias,
     // required this.onTap,
   });
   final String names;
@@ -23,6 +24,7 @@ class CardRepresentateWidget extends StatelessWidget {
   final String? urlImage;
   final bool? isSelected;
   final bool isPartials;
+  final String? alias;
   // final Function onTap ;
 
   @override
@@ -72,16 +74,7 @@ class CardRepresentateWidget extends StatelessWidget {
                         )
                       : isPartials
                           ? Text(
-                              names
-                                      .split("-")[0]
-                                      .trim()
-                                      .substring(0, 1)
-                                      .toUpperCase() +
-                                  names
-                                      .split("-")[1]
-                                      .trim()
-                                      .substring(0, 1)
-                                      .toUpperCase(),
+                             alias!,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   fontSize: 20,

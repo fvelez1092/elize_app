@@ -75,7 +75,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
                       style: TextStyle(
                         color: Get.theme.colorScheme.onSurface,
                         fontWeight: fontWeight ?? FontWeight.normal,
-                        fontSize: Get.height < 750 ? 11 : 12,
+                        fontSize:  12,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
