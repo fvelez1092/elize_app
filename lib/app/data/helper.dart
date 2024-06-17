@@ -57,7 +57,7 @@ const int timeout = 60;
 
 int maxWeight = 10 * 1024 * 1024;
 
-String valorParseado(double number) {
+String valorParseado(num number) {
   // split the number into two parts
   final intPart = number.toInt();
   final doublePart = number - intPart;

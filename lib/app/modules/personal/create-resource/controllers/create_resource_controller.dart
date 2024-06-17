@@ -73,7 +73,7 @@ class CreateResourceController extends GetxController {
     }
     if (edit != null) {
       nameResource.text = edit!.nombre!;
-      descripcionResource.text = edit!.detalles ?? "";
+      descripcionResource.value = edit!.detalles ?? "";
       filesOld = edit!.archivos ?? [];
       filesOldView.value = edit!.archivos ?? [];
       totalWeightOld = edit!.archivos?.fold(0, (previousValue, element) => previousValue! + element.size) ?? 0;
@@ -102,7 +102,7 @@ class CreateResourceController extends GetxController {
         idParcial: idParcial,
         idClase: idClase,
         nombre: nameResource.text.trim(),
-        detalles: descripcionResource.text.trim(),
+        detalles: descripcionResource.value.trim(),
         archivos: files,
         filesOld: filesOld,
         idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
@@ -206,7 +206,7 @@ class CreateResourceController extends GetxController {
   }
 
   TextEditingController nameResource = TextEditingController();
-  TextEditingController descripcionResource = TextEditingController();
+  final descripcionResource = "".obs;
 
   void onChangeCurseParalelo(String value) {
     // find all subjects by idCursoParalelo

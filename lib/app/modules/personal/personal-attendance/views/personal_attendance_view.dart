@@ -104,6 +104,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       ),
                       Obx(() => controller.showSaveAttendance
                           ? PopupMenuButton(
+                              onOpened: () => controller.removeOverlay(),
                               icon: const Icon(Icons.more_vert),
                               itemBuilder: (context) => [
                                 PopupMenuItem(
@@ -351,7 +352,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     RichText(
                       text: TextSpan(
                         text:
-                            "No hay asistencias registradas en este día. Si desea registrar asistencias para el día seleccionado, por favor llena la información de abajo y dale clic al botón ",
+                            "No hay asistencias registradas en este día. Si deseas registrar asistencias para el día seleccionado, por favor llena la información de abajo y dale clic al botón ",
                         style: TextStyle(color: Get.theme.colorScheme.onSurface, fontSize: Get.height < 750 ? 12 : 14),
                         children: [
                           TextSpan(

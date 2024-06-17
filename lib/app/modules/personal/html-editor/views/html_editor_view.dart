@@ -51,11 +51,11 @@ class HtmlEditorView extends GetView<HtmlEditorController> {
                       clearEditor();
                     }),
                 // habilitar/deshabilitar btn
-                textButton(
-                    text: 'Habilitar/Desabilitar',
-                    onPressed: () {
-                      enableEditor(!_hasFocus.value);
-                    }),
+                // textButton(
+                //     text: 'Habilitar/Desabilitar',
+                //     onPressed: () {
+                //       enableEditor(!_hasFocus.value);
+                //     }),
               ],
             ),
             ToolBar(
@@ -189,8 +189,8 @@ class HtmlEditorView extends GetView<HtmlEditorController> {
   /// to clear the editor
   void clearEditor() => controller.controllerEditor.clear();
 
-  /// to enable/disable the editor
-  void enableEditor(bool enable) => controller.controllerEditor.enableEditor(enable);
+  // /// to enable/disable the editor
+  // void enableEditor(bool enable) => controller.controllerEditor.enableEditor(enable);
 
   /// method to un focus editor
   void unFocusEditor() => controller.controllerEditor.unFocus();

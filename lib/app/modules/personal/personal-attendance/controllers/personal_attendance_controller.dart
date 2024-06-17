@@ -167,6 +167,7 @@ class PersonalAttendanceController extends GetxController {
     // y tambien tengo que tener una fecha seleccionada
     // por lo tanto puedo llamar a la funcion de getAttendanceDaily del provider
     try {
+      removeOverlay();
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);

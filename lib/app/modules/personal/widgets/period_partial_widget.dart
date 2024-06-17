@@ -11,6 +11,7 @@ class PeriodPartialWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CardGenericWidget(
         isExpanded: true,
+        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

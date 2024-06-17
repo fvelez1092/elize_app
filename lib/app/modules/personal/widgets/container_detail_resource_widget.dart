@@ -2,6 +2,7 @@ import 'package:elize/app/data/models/personal/personal_resource_response_model.
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 
 class ContainerDetailResourceWidget extends StatelessWidget {
@@ -41,7 +42,7 @@ class ContainerDetailResourceWidget extends StatelessWidget {
             if (resource.detalles != null) ...[
               Text("Detalles:", style: style2),
               SizedBox(height: Get.height < 750 ? 3 : 5),
-              Text(resource.detalles!, style: style),
+              HtmlWidget(resource.detalles ?? "sin instrucciones", textStyle: style),
             ],
 
             if (resource.archivos != null) ...[

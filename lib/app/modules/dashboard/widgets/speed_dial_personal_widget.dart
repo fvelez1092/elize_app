@@ -51,7 +51,11 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                     label: e.actividad,
                     child: Icon(
                       //iconDataSpeedPersonal(hexaintFromString("0xe038")),
-                      e.id == 90 || e.id == 109 ? Icons.note_alt_outlined : Icons.add,
+                      e.id == 90 || e.id == 109
+                          ? Icons.note_alt_outlined
+                          : e.id == 97
+                              ? Icons.fact_check_outlined
+                              : Icons.add,
                       size: 25,
                       color: ColorsApp.black,
                     ),

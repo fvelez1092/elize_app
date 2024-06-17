@@ -215,7 +215,7 @@ modalBottomActions(
                                 "activa": activity.isActive,
                                 "entrego": activity.entregado,
                               })),
-                      itemTap(context, text: "Editar actividad", icon: Icons.edit_outlined, onTap: () {
+                      itemTap(context, text: "Modificar actividad", icon: Icons.edit_outlined, onTap: () {
                         Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
                       }),
                       if (Get.isRegistered<PersonalActivityController>())
@@ -275,10 +275,10 @@ modalBottomActionsResource(
                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       itemTap(context,
-                          text: "Ver Recurso",
+                          text: "Ver recurso",
                           icon: Icons.remove_red_eye_outlined,
                           onTap: () => modalShowResource(context, resource)),
-                      itemTap(context, text: "Editar recurso", icon: Icons.edit_outlined, onTap: () {
+                      itemTap(context, text: "Modificar recurso", icon: Icons.edit_outlined, onTap: () {
                         Get.toNamed(Routes.personalCreateResource,
                             arguments: PersonalResource.fromJson(resource.toJson()));
                       }),
@@ -358,6 +358,7 @@ modalShowActivity(context, Activity activity) {
       )),
       context: context,
       useSafeArea: true,
+      elevation: 0,
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {

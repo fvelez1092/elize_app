@@ -71,6 +71,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
               children: [
                 SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
+                    
                     child: Obx(() => TextSkeletonAnimatedWidet(
                           isLoading: isloading.value,
                           value: student?.nombre ?? "No existe",
