@@ -29,6 +29,7 @@ class SuggestionsMailboxController extends GetxController {
           idUsuario: GlobalMemory.to.institution.idusuario,
           token: dashboardController.modules.token,
           isPersonal: GlobalMemory.to.isPersonal,
+          isStudent: GlobalMemory.to.isStudent,
           sugerencia: text);
       if (response.ok) {
         Get.back();

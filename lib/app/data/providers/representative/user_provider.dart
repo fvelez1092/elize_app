@@ -82,9 +82,10 @@ class UserProvider extends GetConnect {
       required int idPeriodo,
       required String sugerencia,
       required String token,
-      required bool isPersonal}) async {
+      required bool isPersonal,
+      required  bool isStudent}) async {
     var response = await post(
-      '${GlobalMemory.to.apiUrl + (isPersonal ? personalUserUrl : ("$userUrl/representante"))}/sugerencias',
+      '${GlobalMemory.to.apiUrl + (isPersonal ? personalUserUrl : isStudent? studentUserUrl: ("$userUrl/representante"))}/sugerencias',
       {
         'sugerencia': sugerencia,
         'idpersona': idpersona,

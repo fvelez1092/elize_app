@@ -17,7 +17,7 @@ class ActivitieProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + activitieUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentActivitieUrl: activitieUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

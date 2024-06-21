@@ -11,7 +11,7 @@ class ResourseProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + resourseUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentResourseUrl: resourseUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

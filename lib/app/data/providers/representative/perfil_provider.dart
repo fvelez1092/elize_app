@@ -13,7 +13,7 @@ class PerfilProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + userUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentActivitieUrl: userUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

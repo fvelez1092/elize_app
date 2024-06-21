@@ -11,7 +11,7 @@ class InstitutionalRepositoryProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + institutionalRepositoryUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentInstitutionalRepositoryUrl: institutionalRepositoryUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

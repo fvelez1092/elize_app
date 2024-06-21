@@ -13,7 +13,7 @@ class RoomClassResumeProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + classRoomResumeUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentClassRoomResumeUrl: classRoomResumeUrl);
     // timeout
     httpClient.timeout = const Duration(seconds: timeout);
   }

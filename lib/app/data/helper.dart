@@ -14,10 +14,10 @@ import 'package:intl/intl.dart';
 // import 'package:path_provider/path_provider.dart';
 
 // const String apiUrlTest = 'https://test.api.elize.com.ec';
-const String apiUrlTest = 'http://192.168.1.157:3100';
+const String apiUrlTest = 'http://192.168.1.17:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'http://192.168.1.157:3100';
+const String apiUrl = 'http://192.168.1.17:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -35,6 +35,23 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 const String institutionalRepositoryUrl = '/representante/repositorio';
+
+
+// estudiante
+const String studentUserUrl = 'estudiante/usuarios';
+const String studentComunicationUrl = '/estudiante/comunicaciones';
+const String studentClassRoomUrl = '/estudiante/aula';
+const String studentClassRoomResumeUrl = '/estudiante/aula/resumen-clase';
+const String studentTaskUrl = '/estudiante/aula/mostrar-tareas';
+const String studentActivitieUrl = '/estudiante/aula/mostrar-actividades';
+const String studentRefreshActivitieUrl = '/estudiante/aula/actualizar-actividad';
+const String studentActivitiePendingUrl = '/estudiante/aula/mostrar-actividades-pendientes';
+const String studentResourseUrl = '/estudiante/aula/mostrar-recursos';
+const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
+const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
+const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
+const String studentInstitutionalRepositoryUrl = '/estudiante/representante/repositorio';
+
 
 // personal
 const String personalUserUrl = '/usuarios/personal';

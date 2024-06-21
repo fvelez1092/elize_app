@@ -32,8 +32,9 @@ class DashboardController extends GetxController {
   @override
   void onInit() async {
     modules = Get.arguments;
-    if(GlobalMemory.to.isStudent){}
-    else if (!GlobalMemory.to.isPersonal) {
+    if (GlobalMemory.to.isStudent) {
+      representativeSelected = modules.representados!.first;
+    } else if (!GlobalMemory.to.isPersonal) {
       // collecting = modules.modulos.firstWhereOrNull((element) => element.id == 27);
       // if (collecting != null) {
       //   modules.modulos.removeWhere((element) => element.id == 27);

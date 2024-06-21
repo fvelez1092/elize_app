@@ -36,6 +36,7 @@ class ChangeRegistersController extends GetxController {
         idrol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rol.idrol : null,
         isPersonal: GlobalMemory.to.isPersonal,
         token: dashboardController.modules.token,
+        isStudent: GlobalMemory.to.isStudent,
       );
       if (response.ok) {
         versions.value = response.datos!;
