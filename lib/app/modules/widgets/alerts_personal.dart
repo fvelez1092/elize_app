@@ -185,8 +185,9 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                                 fechaDeberExtendido = date;
                                 timeDeberExtendido = time;
                                 if (date != null && time != null) {
+                                  // quiero usar el date y el time
                                   dateview.value =
-                                      "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat("HH:mm:ss").format(date)}";
+                                      "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${time.format(Get.context!)}";
                                 } else {
                                   dateview.value = "";
                                 }
