@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/providers/representative/justification_provider.dart';
+import 'package:elize/app/data/providers/representative/note_provider.dart';
+import 'package:elize/app/data/providers/representative/partial_provider.dart';
 import 'package:elize/app/modules/representative/justification/controllers/justification_controller.dart';
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/representative/room-class/controllers/room_class_controller.dart';
@@ -53,6 +55,9 @@ class JustificationRegisterController extends GetxController {
         .list
         .map((element) => {"asignatura": element.asignatura, "id": element.idClase.toString()})
         .toList();
+    if (!Get.isRegistered<QualificationController>()) {
+      Get.put(QualificationController(np: Get.put(NoteProvider()), pp: Get.put(PartialProvider())));
+    }
     super.onInit();
   }
 
@@ -134,7 +139,7 @@ class JustificationRegisterController extends GetxController {
         }
       }
     } catch (e) {
-      // print(e);
+      print(e);
       showSnackBar("Error al registrar la justificación", type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;
