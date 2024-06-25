@@ -143,9 +143,9 @@ class ComunicationsController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // if (!isFirst) {
+      if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      }
     }
     isLoading.value = false;
     page++;
@@ -215,9 +215,9 @@ class ComunicationsController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // if (!isFirst) {
+      if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      }
     }
     isLoading2.value = false;
     page2++;

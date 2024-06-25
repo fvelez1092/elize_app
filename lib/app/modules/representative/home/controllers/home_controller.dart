@@ -50,11 +50,11 @@ class HomeController extends GetxController {
       return;
     }
     // if (!GlobalMemory.to.isPersonal) {
-    await Future.wait([
-      fetchActivitiesPending(),
-      fetchDontReadComunications(),
-      fetchTotales(),
-    ]);
+    // await Future.wait([
+    fetchActivitiesPending();
+    fetchDontReadComunications();
+    fetchTotales();
+    // ]);
     // }
     // refreshController.refreshCompleted();
   }
@@ -85,6 +85,7 @@ class HomeController extends GetxController {
       }
       // showSnackBar("", type: TypeSnackBar.warning);
     }
+    loadingTotal.value = false;
   }
 
   Future<void> fetchDontReadComunications() async {
@@ -93,7 +94,7 @@ class HomeController extends GetxController {
         // esperar a que se monte
         while (!Get.isRegistered<ComunicationDetailController>()) {
           await Future.delayed(const Duration(milliseconds: 200));
-        // si estoy cargando aguantarme hasta que termine de cargar
+          // si estoy cargando aguantarme hasta que termine de cargar
           while (Get.find<ComunicationDetailController>().isLoading.value) {
             await Future.delayed(const Duration(milliseconds: 200));
           }

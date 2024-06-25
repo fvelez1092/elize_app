@@ -17,12 +17,16 @@ class ComunicationProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentComunicationUrl: comunicationUrl);
+    httpClient.baseUrl =
+        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<ComunicationResponse> getDontReadComunication(
-      {required int idPersonaEstudiante, required int idPersonaRepresentante, required String token}) async {
+  Future<ComunicationResponse> getDontReadComunication({
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+    required String token,
+  }) async {
     ////print(body);
     final response = await get(
       '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',

@@ -53,9 +53,9 @@ class RoomClassController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // if (!isFirst) {
+      if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      }
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();

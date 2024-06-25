@@ -13,7 +13,7 @@ class TotalHomeProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? "/estudiante" : "");
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

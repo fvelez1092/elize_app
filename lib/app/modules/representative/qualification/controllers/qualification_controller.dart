@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 
 class QualificationController extends GetxController {
   final isLoading = true.obs;
-  final isLoadingN = true.obs;
+  final isLoadingN = false.obs;
   final verNotas = true.obs;
   // final refreshController = RefreshController(initialRefresh: false);
 
@@ -96,18 +96,20 @@ class QualificationController extends GetxController {
           i--;
         });
 
-        if (partials.isNotEmpty && idPartialSelected.value == "-1") {
+        if (partials.isNotEmpty) {
           // var indexSelected = partials.lastIndexWhere((element) => element.enCurso);
           // if (indexSelected == -1) {
           //   partialSelected = partials.last;
           // } else {
-          partialSelected =
-              // last variable "estado parcial" == "ABIERTO"
-              partials.lastWhere((element) => element.enCurso);
-          // }
-          if (isFirst) {
-            idPartialSelected.value = partialSelected.id.toString();
+          if (idPartialSelected.value == "-1") {
+            partialSelected =
+                // last variable "estado parcial" == "ABIERTO"
+                partials.lastWhere((element) => element.enCurso);
+            if (isFirst) {
+              idPartialSelected.value = partialSelected.id.toString();
+            }
           }
+          // }
           await fetchNotes();
         }
       } else {
@@ -123,9 +125,9 @@ class QualificationController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // if (!isFirst) {
-      showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      if (!isFirst) {
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      }
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();

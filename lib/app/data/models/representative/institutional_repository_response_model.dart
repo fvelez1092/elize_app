@@ -13,14 +13,14 @@ InstitutionalRepositoryResponseModel institutionalRepositoryResponseModelFromJso
 //     json.encode(data.toJson());
 
 class InstitutionalRepositoryResponseModel {
-  bool? ok;
+  bool ok;
   dynamic observacion;
   List<ResourceInstitutional>? datos;
   bool? verNotas;
   bool? exit;
 
   InstitutionalRepositoryResponseModel({
-    this.ok,
+    required this.ok,
     this.observacion,
     this.datos,
     this.verNotas,

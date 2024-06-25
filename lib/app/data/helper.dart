@@ -13,11 +13,11 @@ import 'package:intl/intl.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-// const String apiUrlTest = 'https://test.api.elize.com.ec';
-const String apiUrlTest = 'http://192.168.1.17:3100';
+const String apiUrlTest = 'https://test.api.elize.com.ec';
+// const String apiUrlTest = 'http://192.168.1.17:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
-// const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'http://192.168.1.17:3100';
+const String apiUrl = 'https://api.elize.com.ec';
+// const String apiUrl = 'http://192.168.1.17:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -36,7 +36,6 @@ const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 const String institutionalRepositoryUrl = '/representante/repositorio';
 
-
 // estudiante
 const String studentUserUrl = 'estudiante/usuarios';
 const String studentComunicationUrl = '/estudiante/comunicaciones';
@@ -51,7 +50,6 @@ const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
 const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
 const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
 const String studentInstitutionalRepositoryUrl = '/estudiante/representante/repositorio';
-
 
 // personal
 const String personalUserUrl = '/usuarios/personal';

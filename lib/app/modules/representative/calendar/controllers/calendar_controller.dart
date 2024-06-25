@@ -54,9 +54,9 @@ class CalendarController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // if (!isFirst) {
-      showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      if (!isFirst) {
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      }
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();
