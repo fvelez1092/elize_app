@@ -245,7 +245,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.payDetail,
-      page: () => PayDetailView(),
+      page: () => const PayDetailView(),
       binding: PayDetailBinding(),
     ),
     GetPage(
@@ -374,7 +374,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.perosnalAttendace,
-      page: () => PersonalAttendanceView(),
+      page: () => const PersonalAttendanceView(),
       binding: PersonalAttendanceBinding(),
     ),
   ];

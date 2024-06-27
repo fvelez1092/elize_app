@@ -39,7 +39,7 @@ class InstitutionalRepositoryController extends GetxController {
       var response = await irp.getResourses(
         token: dashboardController.modules.token,
       );
-      if (response.ok??false) {
+      if (response.ok) {
         institutionalRepositories.value = response.datos!;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
