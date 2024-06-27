@@ -89,15 +89,21 @@ class HomeController extends GetxController {
 
   Future<void> fetchDontReadComunications() async {
     try {
-      if (GlobalMemory.to.dataNotification != null) {
-        // esperar a que se monte
-        while (!Get.isRegistered<ComunicationDetailController>()) {
-          await Future.delayed(const Duration(milliseconds: 200));
-        // si estoy cargando aguantarme hasta que termine de cargar
-          while (Get.find<ComunicationDetailController>().isLoading.value) {
+      try {
+        if (GlobalMemory.to.dataNotification != null) {
+          // esperar a que se monte
+          while (!Get.isRegistered<ComunicationDetailController>()) {
             await Future.delayed(const Duration(milliseconds: 200));
+            // si estoy cargando aguantarme hasta que termine de cargar
+            if (Get.isRegistered<ComunicationDetailController>()) {
+              while (Get.find<ComunicationDetailController>().isLoading.value) {
+                await Future.delayed(const Duration(milliseconds: 200));
+              }
+            }
           }
         }
+      } catch (e) {
+        showSnackBar("eror al esperar a que termine de cargar detalle de comunicacion", type: TypeSnackBar.warning);
       }
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
