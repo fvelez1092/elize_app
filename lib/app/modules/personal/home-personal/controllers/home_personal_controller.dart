@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 
 class HomePersonalController extends GetxController {
   final isLoading = false.obs;
-  final isLoadingc = false.obs;
+  final isLoadingDP = false.obs;
   // final isLoadingAP = false.obs;
   // final loadingTotal = false.obs;
 
@@ -126,7 +126,7 @@ class HomePersonalController extends GetxController {
     try {
       // var box = GlobalMemory.to.box;
       // si tyene datos en la base de datos local
-      isLoadingc.value = true;
+      isLoadingDP.value = true;
       // box.remove('partialCurse');
       var personalClassRoomController = Get.find<PersonalClassRoomController>();
       // if (box.hasData('partialCurse')) {
@@ -164,7 +164,7 @@ class HomePersonalController extends GetxController {
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
-      isLoadingc.value = false;
+      isLoadingDP.value = false;
     }
   }
 }

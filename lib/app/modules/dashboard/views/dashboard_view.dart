@@ -43,7 +43,7 @@ class DashboardView extends StatelessWidget {
                   showChangeRepresentative: true,
                   partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
                       ? null
-                      : Get.find<HomePersonalController>().isLoadingc.value
+                      : Get.find<HomePersonalController>().isLoadingDP.value
                           ? []
                           : Get.find<HomePersonalController>().dataPartial?.parciales,
                 ),
