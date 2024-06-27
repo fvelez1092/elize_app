@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ class SpeedDialPersonalWidget extends StatelessWidget {
   final List<ModulosDetalle> modulosDetalle;
   @override
   Widget build(BuildContext context) {
+    HomePersonalController hpc = Get.find<HomePersonalController>();
     return SpeedDial(
       // animatedIcon: AnimatedIcons.menu_close,
       // icon: Icons.edit_outlined, // cambiar el icono de hamburguesa
@@ -83,6 +85,7 @@ class SpeedDialPersonalWidget extends StatelessWidget {
                     visible: true,
                     onTap: e.privilegios.first.registrar
                         ? () {
+                            if (hpc.dataPartial == null) return;
                             if (e.id == 90) {
                               Get.toNamed(Routes.personalCreateActivitie);
                             } else if (e.id == 109) {
