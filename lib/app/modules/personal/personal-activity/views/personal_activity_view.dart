@@ -18,12 +18,11 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-  
-     canPop: false,
-        onPopInvoked: (value) {
-          if (value) return;
-          !controller.isLoading.value ? Get.back() : null;
-        },
+      canPop: false,
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,
           body: SafeArea(
