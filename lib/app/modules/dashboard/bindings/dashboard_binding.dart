@@ -54,8 +54,8 @@ class DashboardBinding extends Bindings {
         () => RoomClassController(cp: Get.put(ClassRoomProvider())),
       );
 
-      Get.lazyPut<QualificationController>(
-          () => QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
+      Get.put<QualificationController>(
+         QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
       Get.lazyPut<ComunicationsController>(
         () => ComunicationsController(cp: Get.find()),
