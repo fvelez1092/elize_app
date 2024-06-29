@@ -147,6 +147,8 @@ class QualificationController extends GetxController {
 
   Future<void> fetchNotes() async {
     try {
+      // forzar un error
+      // throw Exception('Error forzado');
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
@@ -182,7 +184,10 @@ class QualificationController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // si en los modulos tengo el modulo de qualificacion
+      if (dashboardController.modulesMain.any((element) => element.icono == 'emoji_events')) {
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      }
     } finally {
       isLoadingN.value = false;
     }
