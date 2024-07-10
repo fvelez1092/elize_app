@@ -22,7 +22,10 @@ class PersonalAttendanceController extends GetxController {
   int? idcursoparalelo;
 
   var students = <InitialEstudiante>[];
-  final days = <int>[].obs;
+  final days = <DiasHabilitados>[].obs;
+
+  final horas = <Map<String, dynamic>>[].obs;
+  final horasSelected = "0".obs;
 
   final studentsAtendance = <StudentAttendance>[].obs;
 
@@ -137,10 +140,14 @@ class PersonalAttendanceController extends GetxController {
         }
 
         if (days.isNotEmpty) {
-          while (!days.contains(dateSelected.value.weekday)) {
+          List<int> daysNumero = days.map((e) => e.idDia).toList();
+          while (!daysNumero.contains(dateSelected.value.weekday)) {
             // agregar un dia a la fecha
             dateSelected.value = dateSelected.value.subtract(const Duration(days: 1));
           }
+
+          horas.value = days.firstWhere((element) => element.dia == dateSelected.value.weekday).horasToJson();
+          horasSelected.value = horas.indexOf(horas.first).toString();
         } else {
           showSnackBar("No hay días habilitados", type: TypeSnackBar.warning);
         }
@@ -158,8 +165,17 @@ class PersonalAttendanceController extends GetxController {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
-      // isLoading.value = false;
+      isLoading.value = false;
     }
+  }
+
+  void changeDay(DateTime newDate) {
+    // tengo que ver el dia de la semana de esa fecha
+    print(newDate.weekday);
+
+    horas.value = days.firstWhere((element) => element.idDia == newDate.weekday).horasToJson();
+    horasSelected.value = "0";
+    print(horasSelected.value);
   }
 
   Future<void> getAttendanceDaily() async {
@@ -183,6 +199,7 @@ class PersonalAttendanceController extends GetxController {
         idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
         idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
         idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
+        idHora: horas[int.parse(horasSelected.value)]["id"],
         fecha: dateSelected.value.toIso8601String().split("T")[0],
       );
       if (response.ok == true) {
@@ -283,6 +300,8 @@ class PersonalAttendanceController extends GetxController {
         estado: state.value,
         observacion: textObservationController.text,
         idAttendance: studentsAtendance.first.idasistencia,
+        idHora: horas[int.parse(horasSelected.value)]["id"],
+        idDia: days.firstWhere((element) => element.dia == dateSelected.value.weekday).idDia,
       );
       if (response.ok == true) {
         showSnackBar(response.observacion ?? "¡Asistencia actualizada correctamente!", type: TypeSnackBar.success);
@@ -338,6 +357,12 @@ class PersonalAttendanceController extends GetxController {
       return curseParaleloSelected.value != "0" && subjectSelected.value != "0" && modalityPartialSelected.value != "0";
     }
     return true;
+  }
+
+  void onChangeHour(String value) {
+    // llamar a la funcion de getAttendanceDaily
+    horasSelected.value = value;
+    getAttendanceDaily();
   }
 
   void onChangeCurseParalelo(String value) {

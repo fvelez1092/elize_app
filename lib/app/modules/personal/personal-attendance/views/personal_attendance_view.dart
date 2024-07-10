@@ -154,8 +154,13 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   // SizedBox(
                   //   height: Get.height < 750 ? 7 : 10,
                   // ),
-                  pickCurse(),
+                  if (!controller.inSubject) pickCurse(),
                   pickDate(context),
+
+                  SizedBox(
+                    height: Get.height < 750 ? 10 : 14,
+                  ),
+                  pickHour(),
                   SizedBox(
                     height: Get.height < 750 ? 10 : 14,
                   ),
@@ -217,33 +222,46 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
       ),
       child: Column(
         children: [
-          if (!controller.inSubject)
-            MyDropDownFilledWidget(
+          MyDropDownFilledWidget(
+            color: Get.theme.colorScheme.surface,
+            selected: controller.curseParaleloSelected,
+            list: controller.curseParalelo,
+            haveMargin: false,
+            onChanged: controller.onChangeCurseParalelo,
+          ),
+          SizedBox(height: Get.height < 750 ? 6 : 8),
+          MyDropDownFilledWidget(
               color: Get.theme.colorScheme.surface,
-              selected: controller.curseParaleloSelected,
-              list: controller.curseParalelo,
-              haveMargin: false,
-              onChanged: controller.onChangeCurseParalelo,
-            ),
-          if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
-          if (!controller.inSubject)
-            MyDropDownFilledWidget(
-                color: Get.theme.colorScheme.surface,
-                selected: controller.subjectSelected,
-                onChanged: controller.onchangeSubject,
-                list: controller.subjects,
-                haveMargin: false),
-          if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
-          if (!controller.inSubject)
-            MyDropDownFilledWidget(
-                color: Get.theme.colorScheme.surface,
-                selected: controller.modalityPartialSelected,
-                list: controller.modalityPartial,
-                onChanged: controller.onchangeSubject,
-                haveMargin: false),
-          if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+              selected: controller.subjectSelected,
+              onChanged: controller.onchangeSubject,
+              list: controller.subjects,
+              haveMargin: false),
+          SizedBox(height: Get.height < 750 ? 6 : 8),
+          MyDropDownFilledWidget(
+              color: Get.theme.colorScheme.surface,
+              selected: controller.modalityPartialSelected,
+              list: controller.modalityPartial,
+              onChanged: controller.onchangeSubject,
+              haveMargin: false),
+          SizedBox(height: Get.height < 750 ? 6 : 8),
         ],
       ),
+    );
+  }
+
+  Widget pickHour() {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: GlobalMemory.to.padding.left,
+      ),
+      width: double.infinity,
+      child: MyDropDownFilledWidget(
+          color: Get.theme.colorScheme.surface,
+          selected: controller.horasSelected,
+          list: controller.horas,
+          haveMargin: false,
+          onChanged: controller.onChangeHour,
+          textLoading: "horarios"),
     );
   }
 
@@ -265,11 +283,12 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     var response = await showPickDateTime(
                       lastDate: controller.dateFinal,
                       firstDate: controller.dateInitial,
-                      days: controller.days.isEmpty ? null : controller.days,
+                      days: controller.days.isEmpty ? null : controller.days.map((e) => e.dia!).toList(),
                       initialDate: controller.dateSelected.value,
                     );
                     if (response != null) {
                       controller.dateSelected.value = response;
+                      controller.changeDay(response);
                       controller.getAttendanceDaily();
                     }
                   },
