@@ -101,6 +101,7 @@ class SplashController extends GetxController {
         }
         loading.value = false;
         showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+        logout();
       }
     } else {
       // si tengo instituciones
