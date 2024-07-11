@@ -283,7 +283,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     var response = await showPickDateTime(
                       lastDate: controller.dateFinal,
                       firstDate: controller.dateInitial,
-                      days: controller.days.isEmpty ? null : controller.days.map((e) => e.dia!).toList(),
+                      days: controller.days.isEmpty ? null : controller.days.map((e) => e.numeroDia!).toList(),
                       initialDate: controller.dateSelected.value,
                     );
                     if (response != null) {

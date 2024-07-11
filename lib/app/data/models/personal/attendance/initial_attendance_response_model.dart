@@ -75,18 +75,18 @@ class AttencanceInitial {
 
 class DiasHabilitados {
   int idDia;
-  int? dia;
+  int? numeroDia;
   List<Hora>? horas;
 
   DiasHabilitados({
     required this.idDia,
-    this.dia,
+    this.numeroDia,
     this.horas,
   });
 
   factory DiasHabilitados.fromJson(Map<String, dynamic> json) => DiasHabilitados(
         idDia: json["iddia"],
-        dia: json["numero_dia"],
+        numeroDia: json["numero_dia"],
         horas: json["horas"] == null ? [] : List<Hora>.from(json["horas"].map((x) => Hora.fromJson(x))),
       );
   // lista de horas to json

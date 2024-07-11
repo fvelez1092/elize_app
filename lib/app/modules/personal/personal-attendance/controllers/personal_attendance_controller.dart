@@ -142,13 +142,13 @@ class PersonalAttendanceController extends GetxController {
         }
 
         if (days.isNotEmpty) {
-          List<int> daysNumero = days.map((e) => e.idDia).toList();
+          List<int> daysNumero = days.map((e) => e.numeroDia!).toList();
           while (!daysNumero.contains(dateSelected.value.weekday)) {
             // agregar un dia a la fecha
             dateSelected.value = dateSelected.value.subtract(const Duration(days: 1));
           }
 
-          horas.value = days.firstWhere((element) => element.dia == dateSelected.value.weekday).horasToJson();
+          horas.value = days.firstWhere((element) => element.numeroDia == dateSelected.value.weekday).horasToJson();
           horasSelected.value = horas.indexOf(horas.first).toString();
         } else {
           showSnackBar("No hay días habilitados", type: TypeSnackBar.warning);
@@ -176,15 +176,6 @@ class PersonalAttendanceController extends GetxController {
     } finally {
       isLoading.value = false;
     }
-  }
-
-  void changeDay(DateTime newDate) {
-    // tengo que ver el dia de la semana de esa fecha
-    print(newDate.weekday);
-
-    horas.value = days.firstWhere((element) => element.idDia == newDate.weekday).horasToJson();
-    horasSelected.value = "0";
-    print(horasSelected.value);
   }
 
   Future<void> getAttendanceDaily() async {
@@ -322,7 +313,7 @@ class PersonalAttendanceController extends GetxController {
         observacion: textObservationController.text,
         idAttendance: studentsAtendance.first.idasistencia,
         idHora: horas[int.parse(horasSelected.value)]["id"],
-        idDia: days.firstWhere((element) => element.dia == dateSelected.value.weekday).idDia,
+        idDia: days.firstWhere((element) => element.numeroDia == dateSelected.value.weekday).idDia,
       );
       if (response.ok == true) {
         showSnackBar(response.observacion ?? "¡Asistencia actualizada correctamente!", type: TypeSnackBar.success);
@@ -356,6 +347,15 @@ class PersonalAttendanceController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void changeDay(DateTime newDate) {
+    // tengo que ver el dia de la semana de esa fecha
+    print(newDate.weekday);
+
+    horas.value = days.firstWhere((element) => element.numeroDia == newDate.weekday).horasToJson();
+    horasSelected.value = "0";
+    print(horasSelected.value);
   }
 
   void reseteoStudentAttendanceSelected() {
