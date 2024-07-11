@@ -106,6 +106,8 @@ class PersonalAttendanceController extends GetxController {
       return;
     }
     try {
+      // forzar error para que se vaya por el catch
+      // throw Exception("Forzar error");
       if (!validate()) {
         showSnackBar('¡Seleccione un curso, paralelo, asignatura y modalidad!', type: TypeSnackBar.warning);
         return;
@@ -161,9 +163,16 @@ class PersonalAttendanceController extends GetxController {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
+      // await 1.delay();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getInitialData asistencia",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -216,9 +225,15 @@ class PersonalAttendanceController extends GetxController {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getAttendanceDaily asistencia",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -259,9 +274,15 @@ class PersonalAttendanceController extends GetxController {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "createAttendance asistencia",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -322,9 +343,15 @@ class PersonalAttendanceController extends GetxController {
         }
         return false;
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: deleteA ? "delete" : "put",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "saveAttendance asistencia",
+          token: dashboardController.modules.token);
       return false;
     } finally {
       isLoading.value = false;

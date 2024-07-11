@@ -43,6 +43,21 @@ class UserProvider extends GetConnect {
     });
   }
 
+  Future<void> saveError({
+    required String proceso,
+    required String action,
+    required String messageError,
+    required String token,
+  }) async {
+    post('${GlobalMemory.to.apiUrl + userUrl}/errores', {
+      'proceso': proceso,
+      'action': action,
+      'message_error': messageError,
+    }, headers: {
+      "x-access-token": token,
+    });
+  }
+
   Future<LoginResponse> resetPassword({required email}) async {
     final body = {
       'cedula': email,
