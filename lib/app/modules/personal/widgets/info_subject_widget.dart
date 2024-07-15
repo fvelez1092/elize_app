@@ -28,14 +28,23 @@ class InfoSubjectWidget extends StatelessWidget {
                   color: Get.theme.colorScheme.primary,
                   fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: Get.height < 750 ? 5 : 7),
+            SizedBox(
+                height: Get.height < 700
+                    ? 3.5
+                    : Get.height < 750
+                        ? 5
+                        : 7),
           ],
           if (subject != null) ...[
             Text(
               subject!.toUpperCase(),
               style: TextStyle(
                   color: Get.theme.colorScheme.onPrimary,
-                  fontSize: Get.height < 750 ? 15 : 18,
+                  fontSize: Get.height < 700
+                      ? 14
+                      : Get.height < 750
+                          ? 16
+                          : 18,
                   fontWeight: FontWeight.bold),
             ),
             SizedBox(height: Get.height < 750 ? 5 : 7)
@@ -45,20 +54,38 @@ class InfoSubjectWidget extends StatelessWidget {
               teacher!,
               style: TextStyle(
                   color: Get.theme.colorScheme.onSecondary,
-                  fontSize: Get.height < 750 ? 12 : 14,
+                  fontSize: Get.height < 700
+                      ? 11
+                      : Get.height < 750
+                          ? 12
+                          : 14,
                   fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: Get.height < 750 ? 5 : 7)
+            SizedBox(
+                height: Get.height < 700
+                    ? 3.5
+                    : Get.height < 750
+                        ? 5
+                        : 7)
           ],
           if (cursoParalelo != null) ...[
             Text(
               cursoParalelo!,
               style: TextStyle(
                   color: Get.theme.colorScheme.onPrimary,
-                  fontSize: Get.height < 750 ? 12 : 14,
+                  fontSize: Get.height < 700
+                      ? 11
+                      : Get.height < 750
+                          ? 12
+                          : 14,
                   fontWeight: FontWeight.w300),
             ),
-            SizedBox(height: Get.height < 750 ? 8 : 10)
+            SizedBox(
+                height: Get.height < 700
+                    ? 6
+                    : Get.height < 750
+                        ? 8
+                        : 10)
           ],
           if (partial != null)
             Wrap(
@@ -72,7 +99,11 @@ class InfoSubjectWidget extends StatelessWidget {
                     "${partial!.modalidadDetalle!} - ${partial!.nombre!}",
                     style: TextStyle(
                       // color: Get.theme.colorScheme.onPrimary,
-                      fontSize: Get.height < 750 ? 11 : 12,
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -88,7 +119,11 @@ class InfoSubjectWidget extends StatelessWidget {
                       "En curso",
                       style: TextStyle(
                         color: Get.theme.colorScheme.surface,
-                        fontSize: Get.height < 750 ? 11 : 12,
+                        fontSize: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 11
+                                : 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

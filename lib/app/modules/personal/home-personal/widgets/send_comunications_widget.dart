@@ -1,97 +1,77 @@
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletons/skeletons.dart';
 
 class SendComunicationWidget extends StatelessWidget {
   const SendComunicationWidget(
-      {super.key, required this.percent, required this.totalRead, required this.totalSend, required this.loading});
+      {super.key,
+      required this.percent,
+      required this.totalRead,
+      required this.totalSend,
+      required this.loading,
+      required this.text});
 
-  final double percent;
+  final num percent;
   final int totalRead;
   final int totalSend;
   final bool loading;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          height: Get.height < 750 ? 21 : 25,
-          alignment: Alignment.centerLeft,
-          child: loading
-              ? SkeletonLine(
-                  style: SkeletonLineStyle(
-                    width: 60,
-                    height: Get.height < 750 ? 20 : 23,
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                )
-              : Text("$totalSend",
-                  style: TextStyle(height: 1, fontSize: Get.height < 750 ? 22 : 25, fontWeight: FontWeight.bold)),
+        TextSkeletonAnimatedWidet(
+            height: Get.height < 750 ? 25 : 28,
+            width: 40,
+            isLoading: loading,
+            value: "$totalSend",
+            style: TextStyle(height: 1, fontSize: Get.height < 750 ? 22 : 25, fontWeight: FontWeight.bold)),
+        SizedBox(
+          height: Get.height < 750 ? 2 : 3,
         ),
-        Container(
-          height: Get.height < 750 ? 10 : 12,
-          alignment: Alignment.centerLeft,
-          child:
-              // loading
-              //     ? SkeletonLine(
-              //         style: SkeletonLineStyle(
-              //           width: 120,
-              //           height: Get.height < 750 ? 8 : 10,
-              //           borderRadius: BorderRadius.circular(5),
-              //         ),
-              //       )
-              //     :
-              Text("Comunicaciones enviadas",
-                  style: TextStyle(
-                    height: 1,
-                    fontSize: Get.height < 750 ? 10 : 12,
-                    color: Get.theme.colorScheme.primaryContainer,
-                  )),
+        Text(text,
+            style: TextStyle(
+              height: 1,
+              fontSize: Get.height < 750 ? 12 : 14,
+              color: Get.theme.colorScheme.onPrimary,
+            )),
+        SizedBox(
+          height: Get.height < 750 ? 20 : 24,
         ),
-        const Spacer(),
-        Row(
-          children: [
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 100,
-                      height: Get.height < 750 ? 10 : 12,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  )
-                : Text("$totalRead leidas",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.bold,
-                    )),
-            const Spacer(),
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 35,
-                      height: Get.height < 750 ? 10 : 12,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  )
-                : Text("${valorParseado(percent)}%",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 10 : 12,
-                      fontWeight: FontWeight.bold,
-                      color: Get.theme.colorScheme.primaryContainer,
-                    )),
-          ],
-        ),
+        Row(children: [
+          TextSkeletonAnimatedWidet(
+              isLoading: loading,
+              value: totalRead == 1 ? "$totalRead leída" : "$totalRead leídas",
+              height: Get.height < 750 ? 15 : 17,
+              width: 40,
+              style: TextStyle(
+                fontSize: Get.height < 750 ? 12 : 14,
+                color: Get.theme.colorScheme.primaryContainer,
+                fontWeight: FontWeight.bold,
+              )),
+          const Spacer(),
+          TextSkeletonAnimatedWidet(
+              isLoading: loading,
+              value: "${valorParseado(percent)}%",
+              height: Get.height < 750 ? 15 : 17,
+              width: 40,
+              style: TextStyle(
+                fontSize: Get.height < 750 ? 12 : 14,
+                color: Get.theme.colorScheme.primaryContainer,
+                fontWeight: FontWeight.bold,
+              )),
+        ]),
         SizedBox(
           height: Get.height < 750 ? 6 : 8,
         ),
         // linea de progresso
         Container(
           width: double.infinity,
-          height: Get.height < 750 ? 5 : 6,
+          height: Get.height < 750 ? 7 : 8,
           decoration: BoxDecoration(
             color: Colors.blue[100],
             borderRadius: BorderRadius.circular(10),
@@ -103,7 +83,7 @@ class SendComunicationWidget extends StatelessWidget {
                   ? SkeletonLine(
                       style: SkeletonLineStyle(
                         width: double.infinity,
-                        // height: Get.height < 750 ? 50 : 20,
+                        height: Get.height < 750 ? 7 : 8,
                         borderRadius: BorderRadius.circular(10),
                       ),
                     )

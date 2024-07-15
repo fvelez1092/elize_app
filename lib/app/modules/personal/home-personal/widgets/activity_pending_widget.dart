@@ -26,13 +26,20 @@ class ActivityPendingWidget extends StatelessWidget {
               children: [
                 titleactivity(),
                 SizedBox(
-                  height: Get.height < 750 ? 4 : 6,
+                  height: Get.height < 750 ? 3 : 5,
                 ),
                 Text(
                   activity!.clase ?? '',
+                  overflow: TextOverflow.fade,
+                  softWrap: false,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
+                  maxLines: 1,
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 12 : 14,
+                      fontSize: Get.height < 700
+                          ? 11
+                          : Get.height < 750
+                              ? 12
+                              : 14,
                       fontWeight: FontWeight.w700,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
@@ -42,19 +49,27 @@ class ActivityPendingWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
-                      fontSize: Get.height < 750 ? 12 : 14,
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
                       fontWeight: FontWeight.w400,
                       color: Get.theme.colorScheme.onPrimary),
                 ),
                 SizedBox(
-                  height: Get.height < 750 ? 4 : 6,
+                  height: Get.height < 750 ? 2 : 4,
                 ),
                 Text(
                   activity!.nombre ?? '',
                   // "esta es una catividad grande y larga para ver como se comporta el texto en el widget",
                   style: TextStyle(
                       overflow: TextOverflow.ellipsis,
-                      fontSize: Get.height < 750 ? 12 : 14,
+                      fontSize: Get.height < 700
+                          ? 11
+                          : Get.height < 750
+                              ? 12
+                              : 14,
                       fontWeight: FontWeight.normal,
                       color: Get.theme.colorScheme.onSecondary),
                 ),
@@ -187,14 +202,18 @@ class ActivityPendingWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(500),
           ),
         ),
-        const SizedBox(
-          width: 10,
+        SizedBox(
+          width: Get.height < 750 ? 7 : 9,
         ),
         Expanded(
           child: Text(
             activity!.parametroCalificacion ?? '',
             style: TextStyle(
-              fontSize: Get.height < 750 ? 12 : 14,
+              fontSize: Get.height < 700
+                  ? 11
+                  : Get.height < 750
+                      ? 12
+                      : 14,
               fontWeight: FontWeight.w700,
               color: Get.theme.colorScheme.onPrimary,
             ),

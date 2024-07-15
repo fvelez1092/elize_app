@@ -39,18 +39,18 @@ class HomePersonalResponseModel {
 }
 
 class HomePersonalData {
-  // Comunicaciones comunicaciones;
+  Comunicaciones comunicaciones;
   Aula aula;
   // int idParcial;
 
   HomePersonalData({
-    // required this.comunicaciones,
+    required this.comunicaciones,
     required this.aula,
     // required this.idParcial,
   });
 
   factory HomePersonalData.fromJson(Map<String, dynamic> json) => HomePersonalData(
-        // comunicaciones: Comunicaciones.fromJson(json["comunicaciones"]),
+        comunicaciones: Comunicaciones.fromJson(json["comunicaciones"]),
         aula: Aula.fromJson(json["aula"]),
         // idParcial: json["parcialActivo"]["id"],
       );
@@ -63,24 +63,37 @@ class HomePersonalData {
 
 class Aula {
   int actividadesActivas;
-  int estudiantesSinCalificar;
-  int estudiantesSinEntregar;
-  int estudiantesConCorreccion;
+  // int estudiantesSinCalificar;
+  // int estudiantesSinEntregar;
+  // int estudiantesConCorreccion;
+  int tareas;
+  int recursos;
+  int incidencias;
+  int justificaciones;
+
   List<Activity> actividades;
 
   Aula({
     required this.actividadesActivas,
-    required this.estudiantesSinCalificar,
-    required this.estudiantesSinEntregar,
-    required this.estudiantesConCorreccion,
+    // required this.estudiantesSinCalificar,
+    // required this.estudiantesSinEntregar,
+    // required this.estudiantesConCorreccion,
+    required this.tareas,
+    required this.recursos,
+    required this.incidencias,
+    required this.justificaciones,
     required this.actividades,
   });
 
   factory Aula.fromJson(Map<String, dynamic> json) => Aula(
         actividadesActivas: json["actividadesActivas"],
-        estudiantesSinCalificar: json["estudiantesSinCalificar"],
-        estudiantesSinEntregar: json["estudiantesSinEntregar"],
-        estudiantesConCorreccion: json["estudiantesConCorreccion"],
+        // estudiantesSinCalificar: json["estudiantesSinCalificar"],
+        // estudiantesSinEntregar: json["estudiantesSinEntregar"],
+        // estudiantesConCorreccion: json["estudiantesConCorreccion"],
+        tareas: json["tareas"],
+        recursos: json["recursos"],
+        incidencias: json["incidencias"],
+        justificaciones: json["justificaciones"],
         // actividades: []
 
         actividades: List<Activity>.from(json["actividades"].map((x) => Activity.fromJson(x))),
@@ -95,31 +108,50 @@ class Aula {
   //     };
 }
 
-// class Comunicaciones {
-//   int enviadas;
-//   int leidas;
-//   double porcentaje;
+class Comunicaciones {
+  InfoComunicaciones? personal;
+  InfoComunicaciones? representanttes;
 
-//   Comunicaciones({
-//     required this.enviadas,
-//     required this.leidas,
-//     required this.porcentaje,
-//   });
+  Comunicaciones({
+    this.personal,
+    this.representanttes,
+  });
 
-//   factory Comunicaciones.fromJson(Map<String, dynamic> json) => Comunicaciones(
-//         enviadas: json["enviadas"],
-//         leidas: json["leidas"],
-//         porcentaje:
-//             // si es un int lo convierte a double
-//             json["porcentaje"] is int ? json["porcentaje"].toDouble() : json["porcentaje"],
-//       );
+  factory Comunicaciones.fromJson(Map<String, dynamic> json) => Comunicaciones(
+        personal: json["personal"] == null ? null : InfoComunicaciones.fromJson(json["personal"]),
+        representanttes: json["representantes"] == null ? null : InfoComunicaciones.fromJson(json["representantes"]),
+      );
 
-//   // Map<String, dynamic> toJson() => {
-//   //       "enviadas": enviadas,
-//   //       "leidas": leidas,
-//   //       "porcentaje": porcentaje,
-//   //     };
-// }
+  // Map<String, dynamic> toJson() => {
+  //       "enviadas": enviadas,
+  //       "leidas": leidas,
+  //       "porcentaje": porcentaje,
+  //     };
+}
+
+class InfoComunicaciones {
+  int? enviadas;
+  int? leidas;
+  num? porcentaje;
+
+  InfoComunicaciones({
+    this.enviadas,
+    this.leidas,
+    this.porcentaje,
+  });
+
+  factory InfoComunicaciones.fromJson(Map<String, dynamic> json) => InfoComunicaciones(
+        enviadas: json["enviadas"],
+        leidas: json["leidas"],
+        porcentaje: json["porcentaje"] ?? 0,
+      );
+
+  // Map<String, dynamic> toJson() => {
+  //       "enviadas": enviadas,
+  //       "leidas": leidas,
+  //       "porcentaje": porcentaje,
+  //     };
+}
 
 class Parciale {
   int id;

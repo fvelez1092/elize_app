@@ -41,7 +41,7 @@ class ActivityProvider extends GetConnect {
     return response.body;
   }
 
-  // crear o editar
+  // crear o Modificar
   Future<ActivityResponseModel> createActivitie(
       {int? id,
       required bool estado,

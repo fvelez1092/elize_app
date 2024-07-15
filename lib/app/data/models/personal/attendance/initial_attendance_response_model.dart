@@ -41,7 +41,7 @@ class InitialAttendanceResponseModel {
 }
 
 class AttencanceInitial {
-  List<int>? diasHabilitados;
+  List<DiasHabilitados>? diasHabilitados;
   List<TiposAsistencia>? tiposAsistencia;
   List<InitialEstudiante>? estudiantes;
   FechasParcial? fechasParcial;
@@ -54,7 +54,9 @@ class AttencanceInitial {
   });
 
   factory AttencanceInitial.fromJson(Map<String, dynamic> json) => AttencanceInitial(
-        diasHabilitados: json["diasHabilitados"] == null ? [] : List<int>.from(json["diasHabilitados"]!.map((x) => x)),
+        diasHabilitados: json["diasHabilitados"] == null
+            ? []
+            : List<DiasHabilitados>.from(json["diasHabilitados"].map((x) => DiasHabilitados.fromJson(x))),
         tiposAsistencia: json["tiposAsistencias"] == null
             ? []
             : List<TiposAsistencia>.from(json["tiposAsistencias"]!.map((x) => TiposAsistencia.fromJson(x))),
@@ -69,6 +71,52 @@ class AttencanceInitial {
   //     "tiposAsistencia": tiposAsistencia == null ? [] : List<dynamic>.from(tiposAsistencia!.map((x) => x.toJson())),
   //     "estudiantes": estudiantes == null ? [] : List<dynamic>.from(estudiantes!.map((x) => x.toJson())),
   // };
+}
+
+class DiasHabilitados {
+  int idDia;
+  int? numeroDia;
+  List<Hora>? horas;
+
+  DiasHabilitados({
+    required this.idDia,
+    this.numeroDia,
+    this.horas,
+  });
+
+  factory DiasHabilitados.fromJson(Map<String, dynamic> json) => DiasHabilitados(
+        idDia: json["iddia"],
+        numeroDia: json["numero_dia"],
+        horas: json["horas"] == null ? [] : List<Hora>.from(json["horas"].map((x) => Hora.fromJson(x))),
+      );
+  // lista de horas to json
+  List<Map<String, dynamic>> horasToJson() {
+    List<Map<String, dynamic>> horasList = [];
+    for (Hora hora in horas!) {
+      horasList.add(hora.toJson());
+    }
+    return horasList;
+  }
+}
+
+class Hora {
+  int id;
+  String hora;
+
+  Hora({
+    required this.id,
+    required this.hora,
+  });
+
+  factory Hora.fromJson(Map<String, dynamic> json) => Hora(
+        id: json["idhora"],
+        hora: json["hora"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": hora,
+      };
 }
 
 class FechasParcial {
@@ -115,12 +163,14 @@ class TiposAsistencia {
   String? tipo;
   bool? estado;
   String? color;
+  bool visible;
 
   TiposAsistencia({
     this.id,
     this.tipo,
     this.estado,
     this.color,
+    this.visible = true,
   });
 
   factory TiposAsistencia.fromJson(Map<String, dynamic> json) => TiposAsistencia(
@@ -128,6 +178,7 @@ class TiposAsistencia {
         tipo: json["tipo"],
         estado: json["estado"],
         color: json["color"],
+        visible: json["visible"] ?? true,
       );
 
   Map<String, dynamic> toJson() => {

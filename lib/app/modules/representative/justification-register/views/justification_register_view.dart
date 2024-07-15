@@ -19,7 +19,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
     // final FocusNode focusNode = FocusNode();
     return SafeArea(
       child: PopScope(
-       canPop: false,
+        canPop: false,
         onPopInvoked: (value) {
           if (value) return;
           !controller.isLoading.value ? Get.back() : null;
@@ -30,7 +30,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyAppBarWidget(
-                text: "Registro pago",
+                text: "Registro de justificación",
                 onPressedBack: () {
                   if (controller.isLoading.value) return;
                   Get.back();
@@ -169,7 +169,11 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                         style: stileTextBasic,
                       ),
 
-                      BoxSelectFileWidget(onTap: controller.pickFilesAction, title: "Añadir respaldo", multiple: true,),
+                      BoxSelectFileWidget(
+                        onTap: controller.pickFilesAction,
+                        title: "Añadir respaldo",
+                        multiple: true,
+                      ),
                       // boxFile(),
                       Obx(
                         () => printFiles(),

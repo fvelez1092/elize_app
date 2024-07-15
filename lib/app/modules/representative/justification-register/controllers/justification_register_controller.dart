@@ -134,7 +134,7 @@ class JustificationRegisterController extends GetxController {
         }
       }
     } catch (e) {
-      // print(e);
+      print(e);
       showSnackBar("Error al registrar la justificación", type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;

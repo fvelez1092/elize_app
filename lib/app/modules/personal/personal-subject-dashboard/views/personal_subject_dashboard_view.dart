@@ -35,7 +35,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
           ),
           Container(
             padding: GlobalMemory.to.padding,
-            height: Get.height < 750 ? 30 : 34,
+            height: Get.height < 700
+                ? 27
+                : Get.height < 750
+                    ? 30
+                    : 34,
             // color: Colors.red,
             child: Obx(
               () => AnimatedSwitcher(
@@ -66,11 +70,11 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                   partial: controller.partialSelected,
                 ),
                 SizedBox(
-                  height: Get.height < 750 ? 17 : 15,
+                  height: GlobalMemory.to.padding.left,
                 ),
                 cardGeneral(),
                 SizedBox(
-                  height: Get.height < 750 ? 17 : 15,
+                  height: GlobalMemory.to.padding.left,
                 ),
                 cardActivities()
               ],
@@ -484,7 +488,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
   List<Widget> itemsFilter() {
     List<Widget> items = controller.resume?.menu?.map((e) {
           return ContainerTag(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: Get.height < 700 ? 5 : 7),
             color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
             onPressed: () {
               switch (e.id) {

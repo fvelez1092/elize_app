@@ -22,7 +22,10 @@ class PersonalAttendanceController extends GetxController {
   int? idcursoparalelo;
 
   var students = <InitialEstudiante>[];
-  final days = <int>[].obs;
+  final days = <DiasHabilitados>[].obs;
+
+  final horas = <Map<String, dynamic>>[].obs;
+  final horasSelected = "0".obs;
 
   final studentsAtendance = <StudentAttendance>[].obs;
 
@@ -30,6 +33,7 @@ class PersonalAttendanceController extends GetxController {
   List<RxInt> estudiantesChecked = [];
 
   final attendance = <Map>[].obs;
+  final attendanceVisible = <Map>[].obs;
 
   final state = true.obs;
   final textObservationController = TextEditingController();
@@ -102,6 +106,8 @@ class PersonalAttendanceController extends GetxController {
       return;
     }
     try {
+      // forzar error para que se vaya por el catch
+      // throw Exception("Forzar error");
       if (!validate()) {
         showSnackBar('¡Seleccione un curso, paralelo, asignatura y modalidad!', type: TypeSnackBar.warning);
         return;
@@ -120,8 +126,10 @@ class PersonalAttendanceController extends GetxController {
       if (response.ok == true) {
         students = response.datos!.estudiantes!;
 
-        attendance.value =
-            response.datos!.tiposAsistencia!.map((e) => {"id": e.id, "name": e.tipo, "color": e.color}).toList();
+        attendance.value = response.datos!.tiposAsistencia!
+            .map((e) => {"id": e.id, "name": e.tipo, "color": e.color, "visible": e.visible})
+            .toList();
+        attendanceVisible.value = attendance.where((element) => element["visible"] == true).toList();
         attendanceSelected.value = "0";
         days.value = response.datos!.diasHabilitados!;
         dateInitial = response.datos!.fechasParcial!.fechaInicio!;
@@ -134,10 +142,14 @@ class PersonalAttendanceController extends GetxController {
         }
 
         if (days.isNotEmpty) {
-          while (!days.contains(dateSelected.value.weekday)) {
+          List<int> daysNumero = days.map((e) => e.numeroDia!).toList();
+          while (!daysNumero.contains(dateSelected.value.weekday)) {
             // agregar un dia a la fecha
             dateSelected.value = dateSelected.value.subtract(const Duration(days: 1));
           }
+
+          horas.value = days.firstWhere((element) => element.numeroDia == dateSelected.value.weekday).horasToJson();
+          horasSelected.value = horas.indexOf(horas.first).toString();
         } else {
           showSnackBar("No hay días habilitados", type: TypeSnackBar.warning);
         }
@@ -151,11 +163,18 @@ class PersonalAttendanceController extends GetxController {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
+      // await 1.delay();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getInitialData asistencia",
+          token: dashboardController.modules.token);
     } finally {
-      // isLoading.value = false;
+      isLoading.value = false;
     }
   }
 
@@ -164,6 +183,7 @@ class PersonalAttendanceController extends GetxController {
     // y tambien tengo que tener una fecha seleccionada
     // por lo tanto puedo llamar a la funcion de getAttendanceDaily del provider
     try {
+      removeOverlay();
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
@@ -179,6 +199,7 @@ class PersonalAttendanceController extends GetxController {
         idcursoparalelo: inSubject ? idcursoparalelo! : curseParalelo[int.parse(curseParaleloSelected.value)]["id"],
         idclase: inSubject ? idclase! : subjects[int.parse(subjectSelected.value)]["id"],
         idparcial: inSubject ? idparcial! : modalityPartial[int.parse(modalityPartialSelected.value)]["id"],
+        idHora: horas[int.parse(horasSelected.value)]["id"],
         fecha: dateSelected.value.toIso8601String().split("T")[0],
       );
       if (response.ok == true) {
@@ -195,9 +216,15 @@ class PersonalAttendanceController extends GetxController {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getAttendanceDaily asistencia",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -224,7 +251,7 @@ class PersonalAttendanceController extends GetxController {
             ? Get.find<PersonalSubjectDashboardController>().subject.asignatura
             : subjects[int.parse(subjectSelected.value)]["name"],
         fecha: dateSelected.value.toIso8601String().split("T")[0],
-        idtypeattendance: attendance[int.parse(attendanceSelected.value)]["id"],
+        idtypeattendance: attendanceVisible[int.parse(attendanceSelected.value)]["id"],
         state: state,
         observation: observation,
       );
@@ -238,15 +265,24 @@ class PersonalAttendanceController extends GetxController {
           showSnackBar(response.observacion ?? "Sin observacion", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "createAttendance asistencia",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<bool> saveAttendance({bool deleteA = false, bool edit = false, }) async {
+  Future<bool> saveAttendance({
+    bool deleteA = false,
+    bool edit = false,
+  }) async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -256,7 +292,7 @@ class PersonalAttendanceController extends GetxController {
       }
       var students = studentsEditAttendance(all: deleteA);
       if (students.isEmpty && !edit) {
-        showSnackBar('No hay estudiantes con asistencia modificadas', type: TypeSnackBar.warning);
+        showSnackBar('No hay estudiantes con asistencia modificada', type: TypeSnackBar.warning);
         return false;
       }
       isLoading.value = true;
@@ -276,6 +312,8 @@ class PersonalAttendanceController extends GetxController {
         estado: state.value,
         observacion: textObservationController.text,
         idAttendance: studentsAtendance.first.idasistencia,
+        idHora: horas[int.parse(horasSelected.value)]["id"],
+        idDia: days.firstWhere((element) => element.numeroDia == dateSelected.value.weekday).idDia,
       );
       if (response.ok == true) {
         showSnackBar(response.observacion ?? "¡Asistencia actualizada correctamente!", type: TypeSnackBar.success);
@@ -283,8 +321,8 @@ class PersonalAttendanceController extends GetxController {
           studentsAtendance.value = [];
           textObservationController.text = "";
           state.value = true;
-          attendanceSelected.value = "0";
         }
+        attendanceSelected.value = "0";
         reseteoStudentAttendanceSelected();
         return true;
         // studentsAtendance.value = response.datos ?? [];
@@ -296,13 +334,28 @@ class PersonalAttendanceController extends GetxController {
         }
         return false;
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: deleteA ? "delete" : "put",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "saveAttendance asistencia",
+          token: dashboardController.modules.token);
       return false;
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void changeDay(DateTime newDate) {
+    // tengo que ver el dia de la semana de esa fecha
+    print(newDate.weekday);
+
+    horas.value = days.firstWhere((element) => element.numeroDia == newDate.weekday).horasToJson();
+    horasSelected.value = "0";
+    print(horasSelected.value);
   }
 
   void reseteoStudentAttendanceSelected() {
@@ -331,6 +384,12 @@ class PersonalAttendanceController extends GetxController {
       return curseParaleloSelected.value != "0" && subjectSelected.value != "0" && modalityPartialSelected.value != "0";
     }
     return true;
+  }
+
+  void onChangeHour(String value) {
+    // llamar a la funcion de getAttendanceDaily
+    horasSelected.value = value;
+    getAttendanceDaily();
   }
 
   void onChangeCurseParalelo(String value) {

@@ -167,7 +167,7 @@ class Representative {
     required this.idperiodo,
     required this.periodo,
     // required this.foto,
-    required this.sexo,
+    // required this.sexo,
     required this.rutaFoto,
   });
 
@@ -179,7 +179,7 @@ class Representative {
   int idperiodo;
   String periodo;
   // String foto;
-  String sexo;
+  // String sexo;
   String? rutaFoto;
 
   factory Representative.fromJson(Map<String, dynamic> json) => Representative(
@@ -191,7 +191,7 @@ class Representative {
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
         // foto: json["foto"],
-        sexo: json["sexo"],
+        // sexo: json["sexo"],
         rutaFoto: json["ruta_foto"],
       );
 
@@ -204,7 +204,7 @@ class Representative {
         "idperiodo": idperiodo,
         "periodo": periodo,
         // "foto": foto,
-        "sexo": sexo,
+        // "sexo": sexo,
         "ruta_foto": rutaFoto,
       };
 }

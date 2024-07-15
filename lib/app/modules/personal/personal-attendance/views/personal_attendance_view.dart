@@ -104,6 +104,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       ),
                       Obx(() => controller.showSaveAttendance
                           ? PopupMenuButton(
+                              onOpened: () => controller.removeOverlay(),
                               icon: const Icon(Icons.more_vert),
                               itemBuilder: (context) => [
                                 PopupMenuItem(
@@ -118,6 +119,9 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                             onTapSave: () => controller.saveAttendance(edit: true),
                                             controllerToEdit: controller.textObservationController,
                                             stateToEdit: controller.state,
+                                            attendanceSelected: controller.attendanceSelected,
+                                            attendance: controller.attendanceVisible,
+                                            studentsAtendance: controller.studentsAtendance,
                                           )
                                         }),
                                 PopupMenuItem(
@@ -150,8 +154,13 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   // SizedBox(
                   //   height: Get.height < 750 ? 7 : 10,
                   // ),
-                  pickCurse(),
+                  if (!controller.inSubject) pickCurse(),
                   pickDate(context),
+
+                  SizedBox(
+                    height: Get.height < 750 ? 10 : 14,
+                  ),
+                  pickHour(),
                   SizedBox(
                     height: Get.height < 750 ? 10 : 14,
                   ),
@@ -213,33 +222,46 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
       ),
       child: Column(
         children: [
-          if (!controller.inSubject)
-            MyDropDownFilledWidget(
+          MyDropDownFilledWidget(
+            color: Get.theme.colorScheme.surface,
+            selected: controller.curseParaleloSelected,
+            list: controller.curseParalelo,
+            haveMargin: false,
+            onChanged: controller.onChangeCurseParalelo,
+          ),
+          SizedBox(height: Get.height < 750 ? 6 : 8),
+          MyDropDownFilledWidget(
               color: Get.theme.colorScheme.surface,
-              selected: controller.curseParaleloSelected,
-              list: controller.curseParalelo,
-              haveMargin: false,
-              onChanged: controller.onChangeCurseParalelo,
-            ),
-          if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
-          if (!controller.inSubject)
-            MyDropDownFilledWidget(
-                color: Get.theme.colorScheme.surface,
-                selected: controller.subjectSelected,
-                onChanged: controller.onchangeSubject,
-                list: controller.subjects,
-                haveMargin: false),
-          if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
-          if (!controller.inSubject)
-            MyDropDownFilledWidget(
-                color: Get.theme.colorScheme.surface,
-                selected: controller.modalityPartialSelected,
-                list: controller.modalityPartial,
-                onChanged: controller.onchangeSubject,
-                haveMargin: false),
-          if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
+              selected: controller.subjectSelected,
+              onChanged: controller.onchangeSubject,
+              list: controller.subjects,
+              haveMargin: false),
+          SizedBox(height: Get.height < 750 ? 6 : 8),
+          MyDropDownFilledWidget(
+              color: Get.theme.colorScheme.surface,
+              selected: controller.modalityPartialSelected,
+              list: controller.modalityPartial,
+              onChanged: controller.onchangeSubject,
+              haveMargin: false),
+          SizedBox(height: Get.height < 750 ? 6 : 8),
         ],
       ),
+    );
+  }
+
+  Widget pickHour() {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: GlobalMemory.to.padding.left,
+      ),
+      width: double.infinity,
+      child: MyDropDownFilledWidget(
+          color: Get.theme.colorScheme.surface,
+          selected: controller.horasSelected,
+          list: controller.horas,
+          haveMargin: false,
+          onChanged: controller.onChangeHour,
+          textLoading: "horarios"),
     );
   }
 
@@ -261,11 +283,12 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     var response = await showPickDateTime(
                       lastDate: controller.dateFinal,
                       firstDate: controller.dateInitial,
-                      days: controller.days.isEmpty ? null : controller.days,
+                      days: controller.days.isEmpty ? null : controller.days.map((e) => e.numeroDia!).toList(),
                       initialDate: controller.dateSelected.value,
                     );
                     if (response != null) {
                       controller.dateSelected.value = response;
+                      controller.changeDay(response);
                       controller.getAttendanceDaily();
                     }
                   },
@@ -348,7 +371,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     RichText(
                       text: TextSpan(
                         text:
-                            "No hay asistencias registradas en este día. Si desear registrar asistencias para el día seleccionado, por favor llena la información de abajo y dale clic al botón ",
+                            "No hay asistencias registradas en este día. Si deseas registrar asistencias para el día seleccionado, por favor llena la información de abajo y dale clic al botón ",
                         style: TextStyle(color: Get.theme.colorScheme.onSurface, fontSize: Get.height < 750 ? 12 : 14),
                         children: [
                           TextSpan(
@@ -365,7 +388,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     MyDropDownFilledWidget(
                       height: 50,
                       selected: controller.attendanceSelected,
-                      list: controller.attendance,
+                      list: controller.attendanceVisible,
                       color: Get.theme.colorScheme.onBackground,
                       fontWeight: FontWeight.bold,
                       onTap: controller.removeOverlay,
@@ -464,7 +487,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
     final position = renderBox?.localToGlobal(Offset.zero);
     final size = renderBox?.size;
     double overlayTop;
-    double overlayHeight = (controller.attendance.length * 50.0 + 10.0);
+    double overlayHeight = (controller.attendanceVisible.length * 50.0 + 10.0);
     final screenHeight = MediaQuery.of(context).size.height;
     if (position != null && size != null) {
       if (position.dy + size.height + overlayHeight > screenHeight) {
@@ -499,18 +522,18 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                 children: [
                   // Aquí puedes poner las opciones que quieras
 
-                  for (var i = 0; i < controller.attendance.length; i++)
+                  for (var i = 0; i < controller.attendanceVisible.length; i++)
                     ElevatedButton(
                       style: ButtonStyle(
                         backgroundColor: MaterialStateProperty.all(
                           Get.theme.colorScheme.surface,
                         ),
                       ),
-                      child: Text(controller.attendance[i]["name"],
+                      child: Text(controller.attendanceVisible[i]["name"],
                           style: TextStyle(
                             color: Color(
                               int.parse(
-                                    controller.attendance[i]["color"]?.replaceAll('#', '') ?? '696554',
+                                    controller.attendanceVisible[i]["color"]?.replaceAll('#', '') ?? '696554',
                                     radix: 16,
                                   ) +
                                   0xFF000000,
@@ -518,7 +541,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                           )),
                       onPressed: () {
                         controller.studentsAtendance[indexStudent].idtipoAsistenciaSelected =
-                            controller.attendance[i]["id"];
+                            controller.attendanceVisible[i]["id"];
 
                         controller.studentsAtendance.refresh();
                         controller.overlayEntry?.remove();

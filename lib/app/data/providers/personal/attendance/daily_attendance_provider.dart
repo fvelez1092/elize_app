@@ -22,10 +22,11 @@ class DailyAttendanceProvider extends GetConnect {
       required int idclase,
       required int idparcial,
       required int idcursoparalelo,
+      required int idHora,
       required String fecha}) async {
     ////print(body);
     final response = await get(
-      '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&fecha=$fecha',
+      '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&fecha=$fecha&idHora=$idHora',
       headers: {
         "x-access-token": token,
       },
@@ -82,6 +83,8 @@ class DailyAttendanceProvider extends GetConnect {
     required int idmodalidaddetalle,
     required String token,
     required bool estado,
+    required int idHora,
+    required int idDia,
     required String observacion,
     int? idAttendance,
     bool deleteA = false,
@@ -98,6 +101,8 @@ class DailyAttendanceProvider extends GetConnect {
       "observacion": observacion,
       "eliminar": deleteA,
       "idasistencia": idAttendance,
+      "idHora": idHora,
+      "idDia": idDia,
     };
 
     final response = await put(

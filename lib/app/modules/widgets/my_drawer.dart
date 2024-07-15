@@ -69,7 +69,13 @@ class MyDrawer extends StatelessWidget {
               thickness: 1,
             ),
 
-            if (!GlobalMemory.to.isPersonal) SizedBox(height: Get.height < 750 ? 5 : 8),
+            if (!GlobalMemory.to.isPersonal)
+              SizedBox(
+                  height: Get.height < 700
+                      ? 3.5
+                      : Get.height < 750
+                          ? 5
+                          : 8),
             // const SizedBox(height: 8),
 
             // const SizedBox(height: 8),
@@ -83,7 +89,13 @@ class MyDrawer extends StatelessWidget {
                   child: reprentante(dashboardController.modules.nombresUsuario),
                 ),
               ),
-            if (!GlobalMemory.to.isPersonal) SizedBox(height: Get.height < 750 ? 5 : 8),
+            if (!GlobalMemory.to.isPersonal)
+              SizedBox(
+                  height: Get.height < 700
+                      ? 3.5
+                      : Get.height < 750
+                          ? 5
+                          : 8),
             if (!GlobalMemory.to.isPersonal)
               const Divider(
                 height: 1,
@@ -93,7 +105,12 @@ class MyDrawer extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: <Widget>[
-                  SizedBox(height: Get.height < 750 ? 5 : 8),
+                  SizedBox(
+                      height: Get.height < 700
+                          ? 3.5
+                          : Get.height < 750
+                              ? 5
+                              : 8),
                   // MyTitleBarWidget(
                   //   title: 'Opciones',
                   //   textColor: Get.theme.colorScheme.primary,
@@ -121,11 +138,21 @@ class MyDrawer extends StatelessWidget {
                   //           text: dc.collecting!.modulo,
                   //         )),
                   //   ),
-                  SizedBox(height: Get.height < 750 ? 5 : 8),
+                  // SizedBox(
+                  //     height: Get.height < 700
+                  //         ? 3.5
+                  //         : Get.height < 750
+                  //             ? 5
+                  //             : 8),
                   const Divider(),
-                  SizedBox(height: Get.height < 750 ? 5 : 8),
+                  // SizedBox(height: Get.height < 750 ? 5 : 8),
                   ..._rowOptionMore(),
-                  SizedBox(height: Get.height < 750 ? 5 : 8),
+                  SizedBox(
+                      height: Get.height < 700
+                          ? 3.5
+                          : Get.height < 750
+                              ? 5
+                              : 8),
                 ],
               ),
             ),
@@ -205,7 +232,8 @@ class MyDrawer extends StatelessWidget {
               ? Colors.transparent
               : null,
           child: Container(
-              margin: const EdgeInsets.only(top: 5, bottom: 5, right: 15, left: 15),
+              margin: EdgeInsets.only(
+                  top: Get.height < 700 ? 3.5 : 5, bottom: Get.height < 700 ? 3.5 : 5, right: 15, left: 15),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
                 color: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
@@ -265,7 +293,7 @@ class MyDrawer extends StatelessWidget {
             },
             child: Container(
               // color: Colors.blue,
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
+              padding: EdgeInsets.symmetric(horizontal: 28, vertical: Get.height < 700 ? 9 : 10),
               child: Row(
                 children: [
                   Icon(
@@ -352,7 +380,7 @@ class MyDrawer extends StatelessWidget {
 
   Container _containerItem(Widget child) => Container(
         // color: Colors.red,
-        margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+        margin: EdgeInsets.symmetric(horizontal: 15, vertical: Get.height < 700 ? 3.5 : 5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
         ),

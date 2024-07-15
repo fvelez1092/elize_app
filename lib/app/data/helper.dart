@@ -14,10 +14,10 @@ import 'package:intl/intl.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.17:3100';
+// const String apiUrlTest = 'http://192.168.1.22:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.1.17:3100';
+// const String apiUrl = 'http://192.168.1.22:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -72,7 +72,7 @@ const int timeout = 60;
 
 int maxWeight = 10 * 1024 * 1024;
 
-String valorParseado(double number) {
+String valorParseado(num number) {
   // split the number into two parts
   final intPart = number.toInt();
   final doublePart = number - intPart;
@@ -109,6 +109,22 @@ Future<void> logout({String? text}) async {
     showSnackBar(text, type: TypeSnackBar.warning);
   }
   // await Get.offAllNamed(Routes.login);
+}
+
+// mandar error a un endpoind para que se guarde
+Future<void> saveError(
+    {required String error,
+    required String stackTrace,
+    required String action,
+    required String proceso,
+    required String token}) async {
+  var messageErrorAll = "$error\n$stackTrace";
+  await Get.find<UserProvider>().saveError(
+    messageError: messageErrorAll,
+    action: action,
+    proceso: proceso,
+    token: token,
+  );
 }
 
 Future<ModulesResponse> fetchInitialData({

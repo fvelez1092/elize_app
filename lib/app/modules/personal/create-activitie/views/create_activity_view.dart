@@ -34,7 +34,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
           body: Column(
             children: [
               MyAppBarWidget(
-                text: "${controller.edit != null ? "Editar" : "Crear"} actividad",
+                text: "${controller.edit != null ? "Modificar" : "Crear"} actividad",
                 onPressedBack: () {
                   // if (controller.isLoading.value) return;
                   Get.back();
@@ -191,7 +191,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
   }
 
   // wrap with absorber pointer
- 
+
   List<Widget> myChildren3() {
     return [
       EnableWidget(
@@ -491,11 +491,11 @@ class CreateActivityView extends GetView<CreateActivityController> {
       //       var resp = await Get.toNamed(Routes.HTML_EDITOR);
       //       controller.instructions.value = resp;
       //     },
-      //     text: "editar"),
+      //     text: "Modificar"),
       SizedBox(height: Get.height < 750 ? 8 : 10),
       // if (controller.edit == null)
       AddFilesWidget(
-        pickFilesAction:controller.pickFilesAction,
+        pickFilesAction: controller.pickFilesAction,
         files: controller.files,
         filesOld: controller.filesOldView,
         removeFile: controller.removeFile,

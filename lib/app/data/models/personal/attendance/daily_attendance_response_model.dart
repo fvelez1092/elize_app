@@ -69,6 +69,7 @@ class StudentAttendance {
   String? fecha;
   dynamic observacion;
   bool? estado;
+  bool estudianteNuevo;
 
   StudentAttendance({
     this.idmatricula,
@@ -78,6 +79,7 @@ class StudentAttendance {
     this.idasistencia,
     this.observacion,
     this.estado,
+    this.estudianteNuevo = false,
   });
 
   factory StudentAttendance.fromJson(Map<String, dynamic> json) => StudentAttendance(
@@ -88,6 +90,7 @@ class StudentAttendance {
         idasistencia: json["idasistencia"],
         observacion: json["observacion"],
         estado: json["estado"],
+        estudianteNuevo: json["estudianteNuevo"] ?? false,
       );
 
   Map<String, dynamic> toJson({required DateTime fecha}) => {
@@ -98,5 +101,6 @@ class StudentAttendance {
         "incidencias": [],
         "fecha_asistencia": fecha.toIso8601String().split("T")[0],
         "idasistencia": idasistencia,
+        "estudianteNuevo": estudianteNuevo,
       };
 }

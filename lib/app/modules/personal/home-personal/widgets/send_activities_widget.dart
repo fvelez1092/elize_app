@@ -7,15 +7,26 @@ class SendActivitiesWidget extends StatelessWidget {
   const SendActivitiesWidget(
       {super.key,
       required this.activeActivities,
-      required this.withoutQualification,
-      required this.correctedActivities,
-      required this.dontSendActivities,
+      // required this.withoutQualification,
+      // required this.correctedActivities,
+      // required this.dontSendActivities,
+      required this.allActivities,
+      required this.resources,
+      required this.incidents,
+      required this.justifications,
       required this.loading});
 
   final int activeActivities;
-  final int withoutQualification;
-  final int correctedActivities;
-  final int dontSendActivities;
+  // final int withoutQualification;
+  // final int correctedActivities;
+  // final int dontSendActivities;
+
+  final int allActivities;
+  final int resources;
+  // indicencias
+  final int incidents;
+  final int justifications;
+
   final bool loading;
 
   @override
@@ -72,7 +83,8 @@ class SendActivitiesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text("Actividades y estudiantes sin calificar", style: textoStyle),
+            // Text("Actividades y estudiantes sin calificar", style: textoStyle),
+            Text("Tareas", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -82,7 +94,8 @@ class SendActivitiesWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   )
-                : Text("$withoutQualification", style: styleNumber),
+                // : Text("$withoutQualification", style: styleNumber),
+                : Text("$allActivities", style: styleNumber),
           ],
         ),
         SizedBox(
@@ -90,7 +103,8 @@ class SendActivitiesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text("Estudiantes con correcciones pendientes", style: textoStyle),
+            // Text("Estudiantes con correcciones pendientes", style: textoStyle),
+            Text("Recursos", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -100,7 +114,8 @@ class SendActivitiesWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   )
-                : Text("$correctedActivities", style: styleNumber),
+                // : Text("$correctedActivities", style: styleNumber),
+                : Text("$resources", style: styleNumber),
           ],
         ),
         SizedBox(
@@ -108,7 +123,8 @@ class SendActivitiesWidget extends StatelessWidget {
         ),
         Row(
           children: [
-            Text("Estuduantes que no han entregado", style: textoStyle),
+            // Text("Estuduantes que no han entregado", style: textoStyle),
+            Text("Incidencias", style: textoStyle),
             const Spacer(),
             loading
                 ? SkeletonLine(
@@ -118,7 +134,28 @@ class SendActivitiesWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   )
-                : Text("$dontSendActivities", style: styleNumber),
+                // : Text("$dontSendActivities", style: styleNumber),
+                : Text("$incidents", style: styleNumber),
+          ],
+        ),
+        SizedBox(
+          height: Get.height < 750 ? 6 : 8,
+        ),
+        Row(
+          children: [
+            // Text("Estuduantes que no han entregado", style: textoStyle),
+            Text("Justificaciones", style: textoStyle),
+            const Spacer(),
+            loading
+                ? SkeletonLine(
+                    style: SkeletonLineStyle(
+                      width: 30,
+                      height: Get.height < 750 ? 14 : 16,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  )
+                // : Text("$dontSendActivities", style: styleNumber),
+                : Text("$justifications", style: styleNumber),
           ],
         ),
       ],
