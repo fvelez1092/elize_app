@@ -12,12 +12,14 @@ class ExpiredWalletResponseModel {
     dynamic observacion;
     List<DataExpiredWallet>? datos;
     bool? verNotas;
+    bool? exit;
 
     ExpiredWalletResponseModel({
         required this.ok,
         this.observacion,
         required this.datos,
         required this.verNotas,
+        this.exit,
     });
 
     factory ExpiredWalletResponseModel.fromJson(Map<String, dynamic> json) => ExpiredWalletResponseModel(
@@ -25,6 +27,7 @@ class ExpiredWalletResponseModel {
         observacion: json["observacion"],
         datos:json["datos"]!=null? List<DataExpiredWallet>.from(json["datos"].map((x) => DataExpiredWallet.fromJson(x))):null,
         verNotas: json["ver_notas"]??false,
+        exit: json["exit"],
     );
 
 }

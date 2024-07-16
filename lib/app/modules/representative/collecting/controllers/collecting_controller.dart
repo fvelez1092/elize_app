@@ -1,3 +1,5 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/collecting_response_model.dart';
 import 'package:elize/app/data/models/representative/made_payments_response_model.dart';
 import 'package:elize/app/data/providers/representative/collecting_provider.dart';
@@ -60,7 +62,11 @@ class CollectingController extends GetxController {
       if (response.ok) {
         madePayment = response.datos!;
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -80,7 +86,11 @@ class CollectingController extends GetxController {
       if (response.ok) {
         totalPayMade.value = response.datos![0].total;
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -99,7 +109,11 @@ class CollectingController extends GetxController {
       if (response.ok) {
         totalExpiredWallet.value = response.datos![0].total;
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {
@@ -124,7 +138,11 @@ class CollectingController extends GetxController {
       if (response.ok) {
         data = response.datos!.isEmpty ? null : response.datos![0];
       } else {
-        showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
       }
     } catch (e) {
       if (kDebugMode) {

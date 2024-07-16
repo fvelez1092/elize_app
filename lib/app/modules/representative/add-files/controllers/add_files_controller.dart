@@ -166,8 +166,8 @@ class AddFilesController extends GetxController {
     } catch (e) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
+    } finally {
+      isLoading.value = false;
     }
-
-    isLoading.value = false;
   }
 }

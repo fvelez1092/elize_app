@@ -12,12 +12,14 @@ class MadePaymentsResponseModel {
   dynamic observacion;
   List<MadePayment>? datos;
   bool verNotas;
+  bool? exit;
 
   MadePaymentsResponseModel({
     required this.ok,
     this.observacion,
     required this.datos,
     required this.verNotas,
+    this.exit,
   });
 
   factory MadePaymentsResponseModel.fromJson(Map<String, dynamic> json) => MadePaymentsResponseModel(
@@ -25,6 +27,7 @@ class MadePaymentsResponseModel {
         observacion: json["observacion"],
         datos: json["datos"] != null ? List<MadePayment>.from(json["datos"].map((x) => MadePayment.fromJson(x))) : null,
         verNotas: json["ver_notas"] ?? false,
+        exit: json["exit"],
       );
 }
 

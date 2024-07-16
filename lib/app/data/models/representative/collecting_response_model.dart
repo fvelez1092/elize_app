@@ -12,12 +12,14 @@ class CollectingResponseModel {
   dynamic observacion;
   List<DataCollecting>? datos;
   bool? verNotas;
+  bool? exit;
 
   CollectingResponseModel({
     required this.ok,
     this.observacion,
     required this.datos,
     required this.verNotas,
+    this.exit,
   });
 
   factory CollectingResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -29,6 +31,7 @@ class CollectingResponseModel {
                 json["datos"].map((x) => DataCollecting.fromJson(x)))
             : null,
         verNotas: json["ver_notas"],
+        exit: json["exit"],
       );
 }
 
