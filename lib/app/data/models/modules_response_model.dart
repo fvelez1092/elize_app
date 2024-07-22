@@ -245,10 +245,11 @@ class Representado {
     required this.codigo,
     // required this.foto,
     required this.idcursoparalelo,
-    required this.curso,
-    required this.paralelo,
-    required this.seccion,
-    required this.subNivelEstudio,
+    required this.cursoParalelo,
+    // required this.curso,
+    // required this.paralelo,
+    // required this.seccion,
+    // required this.subNivelEstudio,
     required this.idperiodo,
     required this.periodo,
     required this.logoPeriodo,
@@ -266,10 +267,11 @@ class Representado {
   String codigo;
   // String foto;
   int idcursoparalelo;
-  String curso;
-  String paralelo;
-  String seccion;
-  String subNivelEstudio;
+  String? cursoParalelo;
+  // String curso;
+  // String paralelo;
+  // String seccion;
+  // String subNivelEstudio;
   int idperiodo;
   String periodo;
   Logo? logoPeriodo;
@@ -287,10 +289,11 @@ class Representado {
         codigo: json["codigo"],
         // foto: json["foto"],
         idcursoparalelo: json["idcursoparalelo"],
-        curso: json["curso"],
-        paralelo: json["paralelo"],
-        seccion: json["seccion"],
-        subNivelEstudio: json["sub_nivel_estudio"],
+        cursoParalelo: json["cursoparalelo"],
+        // curso: json["curso"],
+        // paralelo: json["paralelo"],
+        // seccion: json["seccion"],
+        // subNivelEstudio: json["sub_nivel_estudio"],
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
         logoPeriodo: json["logo_periodo"] == null ? null : Logo.fromJson(json["logo_periodo"]),
@@ -309,10 +312,10 @@ class Representado {
         "codigo": codigo,
         // "foto": foto,
         "idcursoparalelo": idcursoparalelo,
-        "curso": curso,
-        "paralelo": paralelo,
-        "seccion": seccion,
-        "sub_nivel_estudio": subNivelEstudio,
+        // "curso": curso,
+        // "paralelo": paralelo,
+        // "seccion": seccion,
+        // "sub_nivel_estudio": subNivelEstudio,
         "idperiodo": idperiodo,
         "periodo": periodo,
         "logo_periodo": logoPeriodo?.toJson(),

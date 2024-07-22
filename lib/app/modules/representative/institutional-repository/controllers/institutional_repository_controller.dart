@@ -38,6 +38,7 @@ class InstitutionalRepositoryController extends GetxController {
       isLoading.value = true;
       var response = await irp.getResourses(
         token: dashboardController.modules.token,
+        idPersonaEstudiante: dashboardController.representativeSelected?.idpersonaEstudiante,
       );
       if (response.ok) {
         institutionalRepositories.value = response.datos!;

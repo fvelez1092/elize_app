@@ -13,11 +13,12 @@ import 'package:intl/intl.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-// const String apiUrlTest = 'https://test.api.elize.com.ec';
-const String apiUrlTest = 'http://192.168.1.49:3100';
+const String apiUrlTest = 'https://test.api.elize.com.ec';
+// const String apiUrlTest = 'http://192.168.1.49:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'http://192.168.1.49:3100';
+const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'http://192.168.1.49:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -37,7 +38,7 @@ const String justification = '/justificaciones';
 const String institutionalRepositoryUrl = '/representante/repositorio';
 
 // estudiante
-const String studentUserUrl = 'estudiante/usuarios';
+const String studentUserUrl = '/usuarios/estudiante';
 const String studentComunicationUrl = '/estudiante/comunicaciones';
 const String studentClassRoomUrl = '/estudiante/aula';
 const String studentClassRoomResumeUrl = '/estudiante/aula/resumen-clase';
@@ -49,7 +50,7 @@ const String studentResourseUrl = '/estudiante/aula/mostrar-recursos';
 const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
 const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
 const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
-const String studentInstitutionalRepositoryUrl = '/estudiante/representante/repositorio';
+const String studentInstitutionalRepositoryUrl = '/estudiante/repositorio';
 
 // personal
 const String personalUserUrl = '/usuarios/personal';
@@ -91,19 +92,26 @@ int hexaintFromString(String strCode) {
   return int.parse(strCode, radix: 16);
 }
 
-Future<void> logout({String? text}) async {
+Future<void> logout({String? text, bool showLoading = true}) async {
   GlobalMemory.to.isLogout = true;
-  await EasyLoading.show(
-    dismissOnTap: false,
-    status: 'Cargando...',
-    maskType: EasyLoadingMaskType.black,
-  );
-  await Get.find<UserProvider>().logout(
-      idpersona: GlobalMemory.to.institution.idpersona,
-      token: dashboardController.modules.token,
-      idinstitucion: GlobalMemory.to.institution.idinstitucion,
-      serie: GlobalMemory.to.userIdDevice!);
-  await EasyLoading.dismiss();
+  if (showLoading) {
+    await EasyLoading.show(
+      dismissOnTap: false,
+      status: 'Cargando...',
+      maskType: EasyLoadingMaskType.black,
+    );
+  }
+  var token = GlobalMemory.to.box.read("token");
+  if (token != null) {
+    await Get.find<UserProvider>().logout(
+        idpersona: GlobalMemory.to.institution.idpersona,
+        token: token,
+        idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        serie: GlobalMemory.to.userIdDevice!);
+  }
+  if (showLoading) {
+    await EasyLoading.dismiss();
+  }
   await GlobalMemory.to.logout();
   if (text != null) {
     showSnackBar(text, type: TypeSnackBar.warning);
@@ -167,9 +175,10 @@ Future<ModulesResponse> fetchInitialData({
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
   );
+  GlobalMemory.to.box.write("token", respuesta.token);
 
   if (GlobalMemory.to.isStudent) {
-    // GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
+    // GlobalMemory.to.saveIdRepresentative(idRepresentante: respuesta.representados![0].idpersonaEstudiante);
   } else if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
     // vamos a actualizard los representatives del globalmemory y de local storage

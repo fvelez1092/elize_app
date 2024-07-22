@@ -71,9 +71,8 @@ class MyInfoWidget extends StatelessWidget {
                   height: 5,
                 ),
                 Text(
-                  GlobalMemory.to.isStudent
-                      ? GlobalMemory.to.institution.nombresUsuario
-                      : "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
+                  // "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
+                  dashboardController.representativeSelected?.cursoParalelo ?? "Curso",
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 11 : 14,
                       color: Get.theme.colorScheme.onSurface,
@@ -158,24 +157,47 @@ class MyInfoWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        EnableWidget(
-          absorber: !dashboardController.modules.modulos.any((element) => element.id == 27),
-          child: GestureDetector(
-            onTap: () => Get.toNamed(Routes.collecting),
-            child: Container(
-              color: Colors.transparent,
-              child: Obx(
-                () => subItem(
-                  icon: Icons.account_balance_wallet_outlined,
-                  text: controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
-                  value: controller.totalDeuda.value == 0
-                      ? "deuda"
-                      : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
+        !GlobalMemory.to.isStudent
+            ? Flexible(
+                flex: 2,
+                child: EnableWidget(
+                  absorber: !dashboardController.modules.modulos.any((element) => element.id == 27),
+                  child: GestureDetector(
+                    onTap: () => Get.toNamed(Routes.collecting),
+                    child: Container(
+                      color: Colors.transparent,
+                      child: Obx(
+                        () => subItem(
+                          icon: Icons.account_balance_wallet_outlined,
+                          text: controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
+                          value: controller.totalDeuda.value == 0
+                              ? "deuda"
+                              : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : Flexible(
+                flex: 2,
+                child: GestureDetector(
+                  onTap: () =>
+                      dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+                          // url de tareas
+                          element.url == "mis_comunicaciones")),
+                  child: Container(
+                    color: Colors.transparent,
+                    child: Obx(
+                      () => subItem(
+                        icon: Icons.local_post_office_outlined,
+                        text: "Comunicaciones jeje para test",
+                        value: controller.dontReadComunications.length.toString(),
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-        ),
         SizedBox(
           // width: 10,
           height: Get.height < 750 ? 30 : 35,
@@ -185,20 +207,24 @@ class MyInfoWidget extends StatelessWidget {
             thickness: 1,
           ),
         ),
-        GestureDetector(
-          onTap: () {
-            // ir a tareas
-            dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-                // url de tareas
-                element.url == "mis_tareas"));
-          },
-          child: Container(
-            color: Colors.transparent,
-            child: Obx(
-              () => subItem(
-                icon: Icons.school_outlined,
-                text: controller.totalTareas.value == 0 ? "Sin" : "Tareas",
-                value: controller.totalTareas.value == 0 ? "tareas" : controller.totalTareas.value.toString(),
+        Flexible(
+          flex: 2,
+          child: GestureDetector(
+            onTap: () {
+              // ir a tareas
+              dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
+                  // url de tareas
+                  element.url == "mis_tareas"));
+            },
+            child: Container(
+              margin: const EdgeInsets.only(left: 10),
+              color: Colors.transparent,
+              child: Obx(
+                () => subItem(
+                  icon: Icons.school_outlined,
+                  text: controller.totalTareas.value == 0 ? "Sin" : "Tareas",
+                  value: controller.totalTareas.value == 0 ? "tareas" : controller.totalTareas.value.toString(),
+                ),
               ),
             ),
           ),
@@ -209,12 +235,14 @@ class MyInfoWidget extends StatelessWidget {
 
   Widget subItem({required String text, required IconData icon, required String value}) {
     return Row(
+      mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         // SizedBox(
         //   width: 10,
         // ),
         Container(
+          // width: double.infinity,
           padding: EdgeInsets.all(Get.height < 750 ? 7 : 12),
           // color: Get.theme.colorScheme.surface.withOpacity(0.5),
           decoration: BoxDecoration(
@@ -231,45 +259,52 @@ class MyInfoWidget extends StatelessWidget {
         const SizedBox(
           width: 10,
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            loadingTotal.value
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 40,
-                      height: Get.height < 750 ? 12 : 15,
-                      borderRadius: BorderRadius.circular(5),
+        Expanded(
+          // color: Colors.red,
+          // width: 100,
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              loadingTotal.value
+                  ? SkeletonLine(
+                      style: SkeletonLineStyle(
+                        width: 40,
+                        height: Get.height < 750 ? 12 : 15,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                    )
+                  : Text(
+                      text,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: Get.theme.colorScheme.surface,
+                        fontWeight: FontWeight.w500,
+                        fontSize: Get.height < 750 ? 12 : 15,
+                      ),
                     ),
-                  )
-                : Text(
-                    text,
-                    style: TextStyle(
-                      color: Get.theme.colorScheme.surface,
-                      fontWeight: FontWeight.w500,
-                      fontSize: Get.height < 750 ? 12 : 15,
+              const SizedBox(
+                height: 3,
+              ),
+              loadingTotal.value
+                  ? SkeletonLine(
+                      style: SkeletonLineStyle(
+                        width: 30,
+                        height: Get.height < 750 ? 12 : 15,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                    )
+                  : Text(
+                      value,
+                      style: TextStyle(
+                        color: Get.theme.colorScheme.surface,
+                        fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
+                        fontSize: Get.height < 750 ? 12 : 14,
+                      ),
                     ),
-                  ),
-            const SizedBox(
-              height: 3,
-            ),
-            loadingTotal.value
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 30,
-                      height: Get.height < 750 ? 12 : 15,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  )
-                : Text(
-                    value,
-                    style: TextStyle(
-                      color: Get.theme.colorScheme.surface,
-                      fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
-                      fontSize: Get.height < 750 ? 12 : 14,
-                    ),
-                  ),
-          ],
+            ],
+          ),
         ),
       ],
     );

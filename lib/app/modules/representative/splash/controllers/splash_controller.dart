@@ -100,8 +100,8 @@ class SplashController extends GetxController {
           print(e);
         }
         loading.value = false;
+        logout(showLoading: false);
         showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
-        logout();
       }
     } else {
       // si tengo instituciones
@@ -126,6 +126,8 @@ class SplashController extends GetxController {
             }
             if (GlobalMemory.to.accessType.periodosEstudiante != null) {
               try {
+                // forzar un error
+                // throw Exception("Error forzado");
                 var response = await fetchInitialData(
                     showLoading: false,
                     idinstitucion: GlobalMemory.to.institution.idinstitucion,
@@ -158,6 +160,7 @@ class SplashController extends GetxController {
                 if (kDebugMode) {
                   print(e);
                 }
+                logout(showLoading: false);
                 return showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
               }
             } else {

@@ -4,8 +4,8 @@ import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
-
 import 'package:get/get.dart';
+
 // import 'package:permission_handler/permission_handler.dart';
 
 import '../controllers/class_activity_detail_controller.dart';
@@ -42,8 +42,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         ]),
         floatingActionButton: Obx(() => indexTab.value == 1 &&
                 controller.activitie.finalizado == false &&
-                (controller.activitie.detalleActividad.archivos ||
-                    controller.activitie.detalleActividad.comentarios)
+                (controller.activitie.detalleActividad.archivos || controller.activitie.detalleActividad.comentarios)
             ? myFloatingActionButton(
                 files: controller.activitie.detalleActividad.archivos,
                 coment: controller.activitie.detalleActividad.comentarios,
@@ -90,10 +89,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 style: TextStyle(fontSize: 15.0),
               ),
             ),
-            onTap: () => Get.toNamed(Routes.addFiles, arguments: {
-              "isFile": false,
-              "activitie": controller.activitie
-            }),
+            onTap: () => Get.toNamed(Routes.addFiles, arguments: {"isFile": false, "activitie": controller.activitie}),
           ),
         if (files)
           SpeedDialChild(
@@ -110,7 +106,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 color: Get.theme.colorScheme.background,
               ),
               child: const Text(
-                'Agregar archivos',
+                'Actualizar archivos',
                 style: TextStyle(fontSize: 15.0),
               ),
             ),

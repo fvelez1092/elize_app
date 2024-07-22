@@ -37,21 +37,20 @@ class DashboardView extends StatelessWidget {
               height: MediaQuery.of(context).padding.top,
               // color: Get.theme.colorScheme.surface,
             ),
-            if (GlobalMemory.to.isPersonal)
-              Obx(
-                () => MyAppBarWidget(
-                  showChangeRepresentative: true,
-                  partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
-                      ? null
-                      : Get.find<HomePersonalController>().isLoadingDP.value
-                          ? []
-                          : Get.find<HomePersonalController>().dataPartial?.parciales,
-                ),
-              ),
-            if (!GlobalMemory.to.isPersonal)
-              const MyAppBarWidget(
-                showChangeRepresentative: true,
-              ),
+            GlobalMemory.to.isPersonal
+                ? Obx(
+                    () => MyAppBarWidget(
+                      showChangeRepresentative: true,
+                      partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
+                          ? null
+                          : Get.find<HomePersonalController>().isLoadingDP.value
+                              ? []
+                              : Get.find<HomePersonalController>().dataPartial?.parciales,
+                    ),
+                  )
+                : MyAppBarWidget(
+                    showChangeRepresentative: !GlobalMemory.to.isStudent,
+                  ),
             //  SizedBox(height: Get.height < 750 ? 7 : 10),
             Expanded(
               child: Obx(

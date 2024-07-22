@@ -142,38 +142,38 @@ class CardRepresentateWidget extends StatelessWidget {
                                   ? FontWeight.w400
                                   : FontWeight.normal),
                         ),
-                        if (paralelo != null)
-                          Text(
-                            " - ",
-                            style: TextStyle(
-                                fontSize: Get.height < 700
-                                    ? 10
-                                    : Get.height < 750
-                                        ? 12
-                                        : 14,
-                                color: isSelected != null && isSelected!
-                                    ? Get.theme.colorScheme.surface
-                                    : ColorsApp.titleDrawer,
-                                fontWeight: isSelected != null && isSelected!
-                                    ? FontWeight.w400
-                                    : FontWeight.normal),
-                          ),
-                        if (paralelo != null || modality != null)
-                          Text(
-                            "${paralelo ?? ""} ${modality ?? ""}",
-                            style: TextStyle(
-                                fontSize: Get.height < 700
-                                    ? 10
-                                    : Get.height < 750
-                                        ? 12
-                                        : 14,
-                                color: isSelected != null && isSelected!
-                                    ? Get.theme.colorScheme.surface
-                                    : ColorsApp.titleDrawer,
-                                fontWeight: isSelected != null && isSelected!
-                                    ? FontWeight.w400
-                                    : FontWeight.normal),
-                          ),
+                        // if (paralelo != null)
+                        //   Text(
+                        //     " - ",
+                        //     style: TextStyle(
+                        //         fontSize: Get.height < 700
+                        //             ? 10
+                        //             : Get.height < 750
+                        //                 ? 12
+                        //                 : 14,
+                        //         color: isSelected != null && isSelected!
+                        //             ? Get.theme.colorScheme.surface
+                        //             : ColorsApp.titleDrawer,
+                        //         fontWeight: isSelected != null && isSelected!
+                        //             ? FontWeight.w400
+                        //             : FontWeight.normal),
+                        //   ),
+                        // if (paralelo != null || modality != null)
+                        //   Text(
+                        //     "${paralelo ?? ""} ${modality ?? ""}",
+                        //     style: TextStyle(
+                        //         fontSize: Get.height < 700
+                        //             ? 10
+                        //             : Get.height < 750
+                        //                 ? 12
+                        //                 : 14,
+                        //         color: isSelected != null && isSelected!
+                        //             ? Get.theme.colorScheme.surface
+                        //             : ColorsApp.titleDrawer,
+                        //         fontWeight: isSelected != null && isSelected!
+                        //             ? FontWeight.w400
+                        //             : FontWeight.normal),
+                        //   ),
                       ],
                     ),
                 ],

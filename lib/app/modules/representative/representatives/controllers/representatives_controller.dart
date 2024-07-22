@@ -60,6 +60,7 @@ class RepresentativesController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
+      logout();
       showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
     }
   }

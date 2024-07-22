@@ -46,11 +46,13 @@ class AddFilesView extends GetView<AddFilesController> {
                     const SizedBox(height: 15),
                     SizedBox(
                       width: 150,
-                      child: MyButtonWidget(
-                        onPressed: !controller.isLoading.value ? controller.sendFiles : null,
-                        text: "Guardar",
-                        height: 50,
-                        isLoading: controller.isLoading,
+                      child: Obx(
+                        () => MyButtonWidget(
+                          onPressed: !controller.isLoading.value ? controller.sendFiles : null,
+                          text: "Guardar",
+                          height: 50,
+                          isLoading: controller.isLoading,
+                        ),
                       ),
                     )
                   ],

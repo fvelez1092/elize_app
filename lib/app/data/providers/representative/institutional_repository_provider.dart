@@ -11,14 +11,15 @@ class InstitutionalRepositoryProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentInstitutionalRepositoryUrl: institutionalRepositoryUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentInstitutionalRepositoryUrl : institutionalRepositoryUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<InstitutionalRepositoryResponseModel> getResourses({required String token}) async {
+  Future<InstitutionalRepositoryResponseModel> getResourses({required String token, int? idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
-      '',
+      '?idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

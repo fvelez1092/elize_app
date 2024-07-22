@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/modules_response_model.dart' show Logo;
 
 LoginResponse loginResponseFromJson(String str) => LoginResponse.fromJson(json.decode(str));
 
@@ -175,7 +175,7 @@ class Representative {
   int idestudiante;
   String estudiante;
   int idmatricula;
-  String curso;
+  String? curso;
   int idperiodo;
   String periodo;
   // String foto;
@@ -187,7 +187,7 @@ class Representative {
         idestudiante: json["idestudiante"],
         estudiante: json["estudiante"],
         idmatricula: json["idmatricula"],
-        curso: json["curso"],
+        curso: json["curso"] ?? json["cursoparalelo"],
         idperiodo: json["idperiodo"],
         periodo: json["periodo"],
         // foto: json["foto"],
@@ -201,6 +201,8 @@ class Representative {
         "estudiante": estudiante,
         "idmatricula": idmatricula,
         "curso": curso,
+
+        "cursoparalelo": curso,
         "idperiodo": idperiodo,
         "periodo": periodo,
         // "foto": foto,

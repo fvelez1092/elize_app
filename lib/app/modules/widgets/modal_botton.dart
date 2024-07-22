@@ -67,9 +67,9 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
                           },
                           child: CardRepresentateWidget(
                             names: representatives?[index].estudiante ?? periodos![index].periodo,
-                            course: representatives?[index].curso,
-                            paralelo: representatives?[index].paralelo,
-                            modality: "[${representatives?[index].seccion}]",
+                            course: representatives?[index].cursoParalelo,
+                            // paralelo: representatives?[index].paralelo,
+                            // modality: "[${representatives?[index].seccion}]",
                             urlImage: representatives?[index].rutaFoto ?? periodos![index].logoPeriodo!.thumbnail,
                             isSelected: (!GlobalMemory.to.isPersonal &&
                                     representatives?[index].idpersonaEstudiante ==
