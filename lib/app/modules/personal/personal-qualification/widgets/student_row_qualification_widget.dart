@@ -153,6 +153,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                               // ignore: prefer_interpolation_to_compose_strings
 
                               FilteringTextInputFormatter.allow(
+                                // ignore: prefer_interpolation_to_compose_strings
                                 RegExp(r'^(\d+)?[.,]?\d{0,' + decimals.toString() + '}'),
                               ),
                             ],

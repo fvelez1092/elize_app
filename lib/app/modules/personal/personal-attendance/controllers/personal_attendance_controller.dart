@@ -351,11 +351,15 @@ class PersonalAttendanceController extends GetxController {
 
   void changeDay(DateTime newDate) {
     // tengo que ver el dia de la semana de esa fecha
-    print(newDate.weekday);
+    if (kDebugMode) {
+      print(newDate.weekday);
+    }
 
     horas.value = days.firstWhere((element) => element.numeroDia == newDate.weekday).horasToJson();
     horasSelected.value = "0";
-    print(horasSelected.value);
+    if (kDebugMode) {
+      print(horasSelected.value);
+    }
   }
 
   void reseteoStudentAttendanceSelected() {

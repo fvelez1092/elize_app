@@ -68,6 +68,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                 await 0.3.delay(),
                                 // si tengo un foco de teclado cerrarlo
                                 // si el widget esta montado
+                                // ignore: use_build_context_synchronously
                                 if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
                                 // Get.back(),
                                 // showModal("title", "message"),

@@ -710,6 +710,7 @@ void editAttendance(
             stateToEdit.value = stateValue.value;
             // for (var i = 0; i < attendance.length; i++) {
             if (allAttendance.value)
+              // ignore: curly_braces_in_flow_control_structures
               for (var indexStudent = 0; indexStudent < studentsAtendance.length; indexStudent++) {
                 studentsAtendance[indexStudent].idtipoAsistenciaSelected =
                     attendance[int.parse(attendanceSelected.value)]["id"];

@@ -14,8 +14,6 @@ class PersonalComunicationController extends GetxController {
   bool noMoreData = false;
   final isLoading = false.obs;
 
-  
-
   Future<void> fetchActiveTask({
     bool isFirst = false,
     bool search = false,
