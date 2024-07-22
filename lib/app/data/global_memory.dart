@@ -60,7 +60,7 @@ class GlobalMemory {
   }
 
   void updateRestablecer() async {
-    institution.recuperacion = false;
+    // institution.recuperacion = false;
     await box.write("instituciones", institutionsToJson(institutions!));
   }
 

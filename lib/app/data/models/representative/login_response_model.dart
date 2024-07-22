@@ -51,7 +51,7 @@ class Institution {
     required this.ultimoLogoCorto,
     required this.slogan,
     required this.puedemodificar,
-    required this.recuperacion,
+    // required this.recuperacion,
     required this.terminos,
     required this.terminosCondiciones,
     required this.tiposAccesos,
@@ -68,7 +68,7 @@ class Institution {
   Logo? ultimoLogoCorto;
   String? slogan;
   bool puedemodificar;
-  bool recuperacion;
+  // bool recuperacion;
   bool terminos;
   String terminosCondiciones;
   List<TiposAcceso> tiposAccesos;
@@ -85,7 +85,7 @@ class Institution {
         ultimoLogoCorto: json["ultimo_logo_corto"] == null ? null : Logo.fromJson(json["ultimo_logo_corto"]),
         slogan: json["slogan"],
         puedemodificar: json["puedemodificar"],
-        recuperacion: json["recuperacion"],
+        // recuperacion: json["recuperacion"],
         terminos: json["terminos"],
         terminosCondiciones: json["terminos_condiciones"],
         tiposAccesos: List<TiposAcceso>.from(json["tipos_accesos"].map((x) => TiposAcceso.fromJson(x))),
@@ -103,7 +103,7 @@ class Institution {
         "ultimo_logo_corto": ultimoLogoCorto?.toJson(),
         "slogan": slogan,
         "puedemodificar": puedemodificar,
-        "recuperacion": recuperacion,
+        // "recuperacion": recuperacion,
         "terminos": terminos,
         "terminos_condiciones": terminosCondiciones,
         "tipos_accesos": List<dynamic>.from(tiposAccesos.map((x) => x.toJson())),
