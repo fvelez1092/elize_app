@@ -8,16 +8,14 @@ class ActivitieProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
-      try {
-        return ActivitieResponse.fromJson(map);
-      } catch (e) {
-        // print(e);
-      }
+
+      return ActivitieResponse.fromJson(map);
+
       // }
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentActivitieUrl: activitieUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentActivitieUrl : activitieUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
