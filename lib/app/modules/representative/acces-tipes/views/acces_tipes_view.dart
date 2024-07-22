@@ -28,7 +28,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                     Get.offAllNamed(Routes.institutions);
                   } else {
                     await GlobalMemory.to.logout();
-                    Get.offAllNamed(Routes.login);
+                    // Get.offAllNamed(Routes.login);
                   }
                 },
                 child: Container(
