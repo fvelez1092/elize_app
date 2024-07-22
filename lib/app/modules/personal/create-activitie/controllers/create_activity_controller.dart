@@ -197,11 +197,17 @@ class CreateActivityController extends GetxController {
           showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "pickStudents, traer los estudiantes al momento de seleccionar estudiantes",
+          token: dashboardController.modules.token);
     } finally {
       studenPickLoading.value = false;
     }
@@ -327,11 +333,17 @@ class CreateActivityController extends GetxController {
         }
       }
       // }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: edit?.id != null ? "put" : "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "createActivitie activity personal ",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     await EasyLoading.dismiss();

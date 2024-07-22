@@ -147,6 +147,11 @@ class AddFilesController extends GetxController {
           await Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
           await Get.find<RoomClassTaskController>().fetchActiveTask(isFirst: true);
           await Get.find<RoomClassTaskController>().fetchFinishTask(isFirst: true);
+
+          Get.find<TaskController>().fetchFinishTask(isFirst: true);
+          Get.find<TaskController>().fetchActiveTask(isFirst: true);
+          // Get.find<HomeController>().fetchTotales();
+          Get.find<HomeController>().fetchActivitiesPending();
         } else {
           // i here from home
 
@@ -163,9 +168,15 @@ class AddFilesController extends GetxController {
         // GlobalMemory.to.logout();
         showSnackBar(response.observacion, type: TypeSnackBar.error);
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "sendFiles addfiles representative | student",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }

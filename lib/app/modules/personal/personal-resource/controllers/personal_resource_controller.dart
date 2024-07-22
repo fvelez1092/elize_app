@@ -86,10 +86,15 @@ class PersonalResourceController extends GetxController {
           showSnackBar(response.observacion ?? "Error al obtener los recursos", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getData resource personal",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -121,10 +126,15 @@ class PersonalResourceController extends GetxController {
           showSnackBar(response.observacion ?? "Error al eliminar el recurso", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "delete",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "deleteData resource personal",
+          token: dashboardController.modules.token);
     } finally {
       await EasyLoading.dismiss();
       // isLoading.value = false;

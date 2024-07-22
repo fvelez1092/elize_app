@@ -95,10 +95,15 @@ class PersonalActivityController extends GetxController {
           showSnackBar(response.observacion ?? "Error al obtener las actividades", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getData activity personal",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -125,16 +130,22 @@ class PersonalActivityController extends GetxController {
         listActivities.removeWhere((element) => element.id == idActivity);
         activitySelected.value = 0;
       } else {
-         if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
           showSnackBar(response.observacion ?? "Error al eliminar la actividad", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: "delete",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "deleteActivity activity personal",
+          token: dashboardController.modules.token);
     } finally {
       await EasyLoading.dismiss();
       isLoading2.value = false;

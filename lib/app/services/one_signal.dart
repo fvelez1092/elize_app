@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
@@ -18,35 +19,42 @@ Future<void> inicializeOneSignal(String apiKey) async {
     OneSignal.shared.setLogLevel(OSLogLevel.verbose, OSLogLevel.none);
   }
 
-  OneSignal.shared
-      .setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
-    GlobalMemory.to.haveInstitutions();
-    int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
-    if (intitutionSelected == null) {
-      Get.offAllNamed(Routes.splash);
-      return;
-    }
-    var map = decript(
-        result.notification.additionalData!["abc"],
-        result.notification.additionalData!["iv"],
-        GlobalMemory.to.institution.idinstitucion);
-    var notification =
-        NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
-    GlobalMemory.to.dataNotification = notification;
-    if (Get.isRegistered<DashboardController>()) {
-      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
-        Get.find<DashboardController>().goToComunicationFromNotification(
-          c: notification.datos,
-          tab: notification.tab,
-          idAccessType: notification.idAccessType,
-          idRepresentative: notification.idpersonaEstudiante,
-        );
+  OneSignal.shared.setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
+    try {
+      GlobalMemory.to.haveInstitutions();
+      int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
+      if (intitutionSelected == null) {
+        Get.offAllNamed(Routes.splash);
+        return;
       }
+      var map = decript(result.notification.additionalData!["abc"], result.notification.additionalData!["iv"],
+          GlobalMemory.to.institution.idinstitucion);
+      var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+      GlobalMemory.to.dataNotification = notification;
+      if (Get.isRegistered<DashboardController>()) {
+        if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+          Get.find<DashboardController>().goToComunicationFromNotification(
+            c: notification.datos,
+            tab: notification.tab,
+            idAccessType: notification.idAccessType,
+            idRepresentative: notification.idpersonaEstudiante,
+          );
+        }
+      }
+    } catch (e,s) {
+      if (kDebugMode) {
+        print(e);
+      }
+      saveError(
+          action: "notifiction",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "setNotificationOpenedHandler one_signal_service",
+          token: dashboardController.modules.token);
     }
   });
 
-  OneSignal.shared.setNotificationWillShowInForegroundHandler(
-      (OSNotificationReceivedEvent event) {
+  OneSignal.shared.setNotificationWillShowInForegroundHandler((OSNotificationReceivedEvent event) {
     // print('FOREGROUND HANDLER CALLED WITH: ${event}');
 
     /// Display Notification, send null to not display
@@ -54,14 +62,10 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
     try {
       if (Get.isRegistered<HomeController>()) {
-        var map = decript(
-            event.notification.additionalData!["abc"],
-            event.notification.additionalData!["iv"],
+        var map = decript(event.notification.additionalData!["abc"], event.notification.additionalData!["iv"],
             GlobalMemory.to.institution.idinstitucion);
-        var notification =
-            NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
-        if (notification.idpersonaEstudiante ==
-            dashboardController.representativeSelected?.idpersonaEstudiante) {
+        var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        if (notification.idpersonaEstudiante == dashboardController.representativeSelected?.idpersonaEstudiante) {
           var hc = Get.find<HomeController>();
           var cc = Get.find<ComunicationsController>();
           if (notification.tab == Tab.comunicacion) {
@@ -72,10 +76,16 @@ Future<void> inicializeOneSignal(String apiKey) async {
           }
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
+      saveError(
+          action: "notifiction",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "setNotificationWillShowInForegroundHandler one_signal_service",
+          token: dashboardController.modules.token);
     }
   });
 
@@ -110,8 +120,7 @@ decript(String encripted, String ivApi, int idInstitution) {
   final key = aes.Key.fromUtf8(mykey);
   final iv = aes.IV.fromUtf8(ivApi);
 
-  final encrypter =
-      aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
+  final encrypter = aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
 
   final decrypted = encrypter.decrypt64(encripted, iv: iv);
 
@@ -125,6 +134,5 @@ decript(String encripted, String ivApi, int idInstitution) {
 }
 
 Future<void> setDeviceId() async {
-  GlobalMemory.to.userIdDevice =
-      await OneSignal.shared.getDeviceState().then((value) => value?.userId);
+  GlobalMemory.to.userIdDevice = await OneSignal.shared.getDeviceState().then((value) => value?.userId);
 }

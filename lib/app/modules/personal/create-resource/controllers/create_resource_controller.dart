@@ -124,11 +124,17 @@ class CreateResourceController extends GetxController {
         }
       }
       // }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: edit?.id != null ? "put" : "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "createResource resource personal ",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     await EasyLoading.dismiss();

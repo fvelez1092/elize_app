@@ -47,9 +47,15 @@ class PersonalSubjectDashboardController extends GetxController {
           showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       // //print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getData home-subject-dashboard personal",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }

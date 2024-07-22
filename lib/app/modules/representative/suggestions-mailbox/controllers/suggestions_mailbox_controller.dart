@@ -42,11 +42,17 @@ class SuggestionsMailboxController extends GetxController {
           showSnackBar(response.observacion ?? "Error al enviar sugerencia", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "sendSuggestions suggetions",
+          token: dashboardController.modules.token);
     } finally {
       await EasyLoading.dismiss();
     }

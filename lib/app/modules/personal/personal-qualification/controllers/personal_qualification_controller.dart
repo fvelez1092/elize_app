@@ -1,3 +1,4 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/data/providers/personal/qualification_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -135,9 +136,15 @@ class PersonalQualificationController extends GetxController {
       } else {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getQualification qualification personal",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -188,8 +195,14 @@ class PersonalQualificationController extends GetxController {
       } else {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
-    } catch (e) {
+    } catch (e, s) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "saveQualifications qualification personal",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }

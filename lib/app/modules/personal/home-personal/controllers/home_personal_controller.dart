@@ -71,7 +71,7 @@ class HomePersonalController extends GetxController {
   //       //   showSnackBar(response.observacion, type: TypeSnackBar.warning);
   //       // }
   //     }
-  //   } catch (e) {
+  //   } catch (e, s) {
   //     if (kDebugMode) {
   //       print(e);
   //     }
@@ -103,11 +103,17 @@ class HomePersonalController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getDataResume home personal ",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }
@@ -158,11 +164,17 @@ class HomePersonalController extends GetxController {
           showSnackBar(response.observacion!, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+       saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getPartialCurse home personal ",
+          token: dashboardController.modules.token);
     } finally {
       isLoadingDP.value = false;
     }

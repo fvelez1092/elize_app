@@ -47,11 +47,17 @@ class ChangeRegistersController extends GetxController {
           showSnackBar(response.observacion ?? "Error al obtener el registro de cambios", type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getVersions change_registers",
+          token: dashboardController.modules.token);
     } finally {
       await EasyLoading.dismiss();
     }

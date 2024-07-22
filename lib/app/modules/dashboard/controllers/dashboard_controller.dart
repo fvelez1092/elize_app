@@ -122,11 +122,17 @@ class DashboardController extends GetxController {
               showSnackBar(response.observacion, type: TypeSnackBar.warning);
             }
           }
-        } catch (e) {
+        } catch (e, s) {
           if (kDebugMode) {
             print(e);
           }
           showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+          saveError(
+              action: "get",
+              error: e.toString(),
+              stackTrace: s.toString(),
+              proceso: "goToComunicationFromNotification getModules change representante dashboard",
+              token: modules.token);
         }
 
         // return Get.offAllNamed(Routes.dashboard, arguments: response);
@@ -187,11 +193,17 @@ class DashboardController extends GetxController {
 
           // remove notification
           GlobalMemory.to.dataNotification = null;
-        } catch (e) {
+        } catch (e, s) {
           if (kDebugMode) {
             print(e);
           }
           showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+          saveError(
+              action: "get",
+              error: e.toString(),
+              stackTrace: s.toString(),
+              proceso: "goToComunicationFromNotification for tipo acceso personal ¿¿getModules?? dashboard",
+              token: modules.token);
         }
       }
     }
@@ -274,10 +286,16 @@ class DashboardController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "onTapCardChangeRepresentativeRole ¿¿getModules?? dashboard",
+          token: modules.token);
     }
   }
 
