@@ -312,6 +312,7 @@ class Representado {
         "codigo": codigo,
         // "foto": foto,
         "idcursoparalelo": idcursoparalelo,
+        "cursoparalelo": cursoParalelo,
         // "curso": curso,
         // "paralelo": paralelo,
         // "seccion": seccion,

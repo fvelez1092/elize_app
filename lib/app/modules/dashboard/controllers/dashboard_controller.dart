@@ -83,8 +83,9 @@ class DashboardController extends GetxController {
   goToComunicationFromNotification(
       {required Comunication c, required Tab tab, required int idRepresentative, required int idAccessType}) async {
     //  showModal("title", "message");
-
-    if (!GlobalMemory.to.isPersonal) {
+    
+    if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
+      
       int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
       if (idRepresentative != idRepresentativeActual) {
         var representative =
@@ -141,8 +142,8 @@ class DashboardController extends GetxController {
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
-    } else {
-      // primero tengo que validar si estoy en este mismo tipo de acceso
+    } else if (GlobalMemory.to.isPersonal) {
+      // primero tengo que validar si estoy en este mismo tipo de acceso, ya que actulmente solo me llegan notificacion para el repre o el student
       if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
         try {
           // no tengo que setearlo solo obtenerlo y hacer la peticion, el tipo de acceso
@@ -206,6 +207,11 @@ class DashboardController extends GetxController {
               token: modules.token);
         }
       }
+      // aqui deberia hacer para el caso de personal y en personal mismo
+    }else{
+      // si soy estudiante 
+      Get.find<ComunicationsController>().onTapComunication(c);
+      GlobalMemory.to.dataNotification = null;
     }
   }
 

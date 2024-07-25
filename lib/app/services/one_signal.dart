@@ -41,7 +41,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
           );
         }
       }
-    } catch (e,s) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }

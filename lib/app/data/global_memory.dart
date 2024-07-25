@@ -35,6 +35,11 @@ class GlobalMemory {
 
   String apiUrl = "";
 
+  // estudiante 
+  List<Period>? get periodsStudent => accessType.periodosEstudiante;
+  Period get periodStudentSelected => periodsStudent![periodSelectedIndex];
+  late int periodStudentSelectedIndex;
+
   // estos solo se van a poder acceder si es personal
   List<Period> get periods => accessType.datosPersonal!;
   Period get periodSelected => periods[periodSelectedIndex];
@@ -46,10 +51,20 @@ class GlobalMemory {
   late bool isPersonal;
   late bool isStudent;
 
+  void cleanMemory() {
+    isPersonal = false;
+    isStudent = false;
+    institutions = null;
+    institutionSelected = 0;
+    tipoAccesoSelected = 0;
+    periodSelectedIndex = 0;
+    rolSelectedIndex = 0;
+  }
+
   Future<void> logout() async {
     await box.erase();
     GlobalMemory.to.isLogout = false;
-    institutions = null;
+    cleanMemory();
     Get.offAllNamed(Routes.login);
   }
 
@@ -109,6 +124,21 @@ class GlobalMemory {
     if (box.hasData("periodSelected")) {
       periodSelectedIndex = box.read("periodSelected");
       return periodSelectedIndex;
+    }
+    return null;
+  }
+
+  // save periodStudentSelected
+  Future<void> savePeriodStudentSelected(int index) async {
+    periodStudentSelectedIndex = index;
+    await box.write("periodStudentSelected", index);
+  }
+
+  // get periodStudentSelected
+  int? havePeriodStudentSelected() {
+    if (box.hasData("periodStudentSelected")) {
+      periodStudentSelectedIndex = box.read("periodStudentSelected");
+      return periodStudentSelectedIndex;
     }
     return null;
   }

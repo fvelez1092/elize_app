@@ -34,13 +34,16 @@ class UserProvider extends GetConnect {
     required String serie,
     required String token,
   }) async {
-    await post('${GlobalMemory.to.apiUrl + userUrl}/salir', {
+    var response =
+        await post('${GlobalMemory.to.apiUrl + userUrl + (GlobalMemory.to.isPersonal ? "/personal" :GlobalMemory.to.isStudent ? "/estudiante" : "")}/salir', {
       'idinstitucion': idinstitucion,
       'idpersona': idpersona,
+      'idpersona_estudiante': GlobalMemory.to.isStudent ? idpersona : null,
       'serie': serie,
     }, headers: {
       "x-access-token": token,
     });
+    print(response);
   }
 
   Future<void> saveError({
@@ -98,9 +101,9 @@ class UserProvider extends GetConnect {
       required String sugerencia,
       required String token,
       required bool isPersonal,
-      required  bool isStudent}) async {
+      required bool isStudent}) async {
     var response = await post(
-      '${GlobalMemory.to.apiUrl + (isPersonal ? personalUserUrl : isStudent? studentUserUrl: ("$userUrl/representante"))}/sugerencias',
+      '${GlobalMemory.to.apiUrl + (isPersonal ? personalUserUrl : isStudent ? studentUserUrl : ("$userUrl/representante"))}/sugerencias',
       {
         'sugerencia': sugerencia,
         'idpersona': idpersona,

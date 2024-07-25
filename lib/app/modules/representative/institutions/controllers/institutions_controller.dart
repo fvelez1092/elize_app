@@ -1,5 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/representative/splash/controllers/splash_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class InstitutionsController extends GetxController {
@@ -28,13 +30,23 @@ class InstitutionsController extends GetxController {
     // }
     // else {
     // GlobalMemory.to.institutionSelected = index; porque ya lo hace el metodo de saveInstitutionSelected
-    GlobalMemory.to.saveInstitutionSelected(index);
+    await GlobalMemory.to.saveInstitutionSelected(index);
     var nextRoute = Routes.accessTypes;
     if (GlobalMemory.to.institution.tiposAccesos.length == 1) {
-      GlobalMemory.to.saveAccessTypeSelected(0);
+      await GlobalMemory.to.saveAccessTypeSelected(0);
       if (GlobalMemory.to.institution.tiposAccesos[0].datosPersonal != null) {
         //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
         nextRoute = Routes.period;
+      } else if (GlobalMemory.to.institution.tiposAccesos[0].periodosEstudiante != null) {
+        if (GlobalMemory.to.institution.tiposAccesos[0].periodosEstudiante!.length == 1) {
+          await GlobalMemory.to.savePeriodStudentSelected(0);
+         
+          await getModulesStudent(showLoading: true);
+          await EasyLoading.dismiss();
+          return;
+        } else {
+          nextRoute = Routes.period;
+        }
       } else {
         // si solo tengo un representante lo mando directo a splash
         // if(GlobalMemory.to.institution.tiposAccesos[0].representatives!.length == 1){

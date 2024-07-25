@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
-import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -84,23 +83,23 @@ class LoginController extends GetxController {
         // if (GlobalMemory.to.userIdDevice== null){
         //   await setDeviceId();
         // }
-        var resetresponse = await Get.find<ModulesProvider>().getModules(
-          idinstitucion: loginresponse.instituciones![0].idinstitucion,
-          idtipoAcceso: loginresponse.instituciones![0].tiposAccesos[0].idtipoAcceso,
-          tipoAcceso: loginresponse.instituciones![0].tiposAccesos[0].tipoAcceso,
-          idpersona: loginresponse.instituciones![0].idpersona,
-          idperiodo: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idperiodo ??
-              loginresponse.instituciones![0].tiposAccesos[0].datosPersonal?[0].idperiodo ??
-              loginresponse.instituciones![0].tiposAccesos[0].periodosEstudiante![0].idperiodo,
-          idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idpersonaEstudiante,
-          idRol: loginresponse.instituciones![0].tiposAccesos[0].datosPersonal?[0].roles[0].idrol,
-          // plataforma: "MOVIL",
-          // serie: GlobalMemory.to.userIdDevice!,
-        );
-        isLoading.value = false;
-        if (resetresponse.recuperacion) {
-          return Get.toNamed(Routes.confirmPassword);
-        }
+        // var resetresponse = await Get.find<ModulesProvider>().getModules(
+        //   idinstitucion: loginresponse.instituciones![0].idinstitucion,
+        //   idtipoAcceso: loginresponse.instituciones![0].tiposAccesos[0].idtipoAcceso,
+        //   tipoAcceso: loginresponse.instituciones![0].tiposAccesos[0].tipoAcceso,
+        //   idpersona: loginresponse.instituciones![0].idpersona,
+        //   idperiodo: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idperiodo ??
+        //       loginresponse.instituciones![0].tiposAccesos[0].datosPersonal?[0].idperiodo ??
+        //       loginresponse.instituciones![0].tiposAccesos[0].periodosEstudiante![0].idperiodo,
+        //   idpersonaEstudiante: loginresponse.instituciones![0].tiposAccesos[0].representatives?[0].idpersonaEstudiante,
+        //   idRol: loginresponse.instituciones![0].tiposAccesos[0].datosPersonal?[0].roles[0].idrol,
+        //   // plataforma: "MOVIL",
+        //   // serie: GlobalMemory.to.userIdDevice!,
+        // );
+        // isLoading.value = false;
+        // if (resetresponse.recuperacion) {
+        //   return Get.toNamed(Routes.confirmPassword);
+        // }
         // if (GlobalMemory.to.institutions!.length == 1 &&
         //     GlobalMemory.to.institutions![0].tiposAccesos.length == 1 &&
         //     GlobalMemory.to.institutions![0].tiposAccesos[0].idtipoAcceso != 3) {

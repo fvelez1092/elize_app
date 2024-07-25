@@ -97,7 +97,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 )
               else
                 const Center(
-                  child: Text('No hay tipos de acceso disponibles'),
+                  child: Text('No tiene permisos para acceder. Por favor comunícate con soporte técnico de la empresa.'),
                 ),
             ],
           ),

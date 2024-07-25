@@ -5,6 +5,7 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/representative/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 // import 'package:permission_handler/permission_handler.dart';
@@ -14,11 +15,11 @@ import 'package:intl/intl.dart';
 // import 'package:path_provider/path_provider.dart';
 
 const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.49:3100';
+// const String apiUrlTest = 'http://192.168.1.90:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
-// const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'https://test.api.elize.com.ec';
-// const String apiUrl = 'http://192.168.1.49:3100';
+const String apiUrl = 'https://api.elize.com.ec';
+// const String apiUrl = 'https://test.api.elize.com.ec';
+// const String apiUrl = 'http://192.168.1.90:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -126,13 +127,19 @@ Future<void> saveError(
     required String action,
     required String proceso,
     required String token}) async {
-  var messageErrorAll = "$error\n$stackTrace";
-  await Get.find<UserProvider>().saveError(
-    messageError: messageErrorAll,
-    action: action,
-    proceso: proceso,
-    token: token,
-  );
+  try {
+    var messageErrorAll = "$error\n$stackTrace";
+    await Get.find<UserProvider>().saveError(
+      messageError: messageErrorAll,
+      action: action,
+      proceso: proceso,
+      token: token,
+    );
+  } catch (e) {
+    if (kDebugMode) {
+      print(e);
+    }
+  }
 }
 
 Future<ModulesResponse> fetchInitialData({
