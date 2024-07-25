@@ -50,12 +50,12 @@ class ProfileController extends GetxController {
       );
       int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
 
-      var representative = GlobalMemory.to.representatives!
-          .firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
+      // var representative = GlobalMemory.to.representatives!
+      //     .firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
 
       var response = await provider.getPerfil(
           idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante: representative.idpersonaEstudiante,
+          idpersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           token: dashboardController.modules.token);
       await EasyLoading.dismiss();
       if (response.ok) {
@@ -69,7 +69,7 @@ class ProfileController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
