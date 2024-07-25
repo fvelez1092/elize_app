@@ -50,13 +50,19 @@ class CalendarController extends GetxController {
         }
       }
       // events = [];
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchEvents calendar representative",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();
