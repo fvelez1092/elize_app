@@ -144,12 +144,35 @@ class CreateActivityView extends GetView<CreateActivityController> {
                         thickness: 3,
                         height: 3,
                       ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
-                        child: Column(
-                          children: myChildren2(),
+                      Obx(
+                        () => Padding(
+                          padding: EdgeInsets.only(
+                            left: GlobalMemory.to.padding.left,
+                            top: GlobalMemory.to.padding.left,
+                            right: GlobalMemory.to.padding.left,
+                            bottom: !controller.showVirtualCalendar.value ? GlobalMemory.to.padding.left : 0,
+                          ),
+                          child: RowCheckWidget(
+                            value: controller.showVirtualCalendar,
+                            tooltipText: "Si activas esta casilla, la actividad se mostrará en la agenda virtual",
+                            // child: textRowCheck("Esta actividad se mostrará en la agenda virtual"),
+                            child:
+                                textRowCheck("Mostrar actividad en la agenda virtual del representante y estudiante"),
+                          ),
                         ),
+                      ),
+                      Obx(
+                        () => controller.showVirtualCalendar.value
+                            ? Padding(
+                                padding: EdgeInsets.only(
+                                    left: GlobalMemory.to.padding.left,
+                                    bottom: GlobalMemory.to.padding.left,
+                                    right: GlobalMemory.to.padding.left),
+                                child: Column(
+                                  children: myChildren2(),
+                                ),
+                              )
+                            : const SizedBox.shrink(),
                       ),
                       Divider(
                         color: Get.theme.colorScheme.background,
@@ -178,8 +201,10 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
-                        child: Column(
-                          children: myChildren4(),
+                        child: Obx(
+                          () => Column(
+                            children: myChildren4(showActivity: controller.showVirtualCalendar.value),
+                          ),
                         ),
                       ),
                     ]),
@@ -238,7 +263,25 @@ class CreateActivityView extends GetView<CreateActivityController> {
     ];
   }
 
-  List<Widget> myChildren4() {
+  List<Widget> myChildren4({required bool showActivity}) {
+    if (!showActivity) {
+      return [
+        RowCheckWidget(
+            withoutHeight: true,
+            value: controller.isCalificable,
+            tooltipText:
+                "Si activas esta casilla, la actividad será parte de la lista de actividades a calificar, de lo contrario no la podrás calificar",
+            child: Obx(() => controller.isCalificable.value
+                ? MyDropDownFilledWidget(
+                    selected: controller.modeCalificationSelected,
+                    list: controller.modeCalification,
+                    type: Map,
+                    haveMargin: false)
+                : textRowCheck(
+                    "Calificable",
+                  )))
+      ];
+    }
     return [
       RowCheckWidget(
           withoutHeight: true,
@@ -299,11 +342,6 @@ class CreateActivityView extends GetView<CreateActivityController> {
 
   List<Widget> myChildren2() {
     return [
-      RowCheckWidget(
-        value: controller.showVirtualCalendar,
-        tooltipText: "Si activas esta casilla, la actividad se mostrará en la agenda virtual",
-        child: textRowCheck("Esta actividad se mostrará en la agenda virtual"),
-      ),
       // SizedBox(height: Get.height < 750 ? 6 : 8),
       EnableWidget(
         absorber: controller.edit != null && controller.edit?.comunicado != null
@@ -323,6 +361,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
           child: textRowCheck("Enviar comunicación"),
         ),
       ),
+
       // SizedBox(height: Get.height < 750 ? 6 : 8),
       RowCheckWidget(
         value: controller.setDeadline,
@@ -330,7 +369,12 @@ class CreateActivityView extends GetView<CreateActivityController> {
             "Si activas esta casilla, la actividad se habilitará para que los estudiantes puedan subir sus trabajos realizados hasta la fecha establecida, de lo contrario la actividad se mostrará como finalizada",
         child: textRowCheck("Establecer fecha de entrega"),
       ),
-      SizedBox(height: Get.height < 750 ? 2 : 4),
+      Obx(() => SizedBox(
+          height: !controller.setDeadline.value
+              ? 0
+              : Get.height < 750
+                  ? 2
+                  : 4)),
       Obx(() => controller.setDeadline.value
           ? ClipRRect(
               borderRadius: BorderRadius.circular(5),

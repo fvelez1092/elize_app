@@ -271,9 +271,11 @@ class CreateActivityController extends GetxController {
         parametro: parameterCalification[int.parse(parameterCalificationSelected.value)]["name"],
         idModoCalificacion: isCalificable ? idModo : null,
         mostrarAgenda: showCalendar,
-        enviarComunicacion: sendComunication,
-        establecerFechaEntrega: setDeadline,
-        fechaEntrega:
+        enviarComunicacion: !showCalendar ? false : sendComunication,
+        establecerFechaEntrega: !showCalendar ? false : setDeadline,
+        fechaEntrega: !showCalendar
+            ? null
+            :
             // dateActivitieSelected?.toIso8601String(),
             // unir fecha y hora
             dateActivitieSelected == null || timeActivitieSelected == null
@@ -289,9 +291,9 @@ class CreateActivityController extends GetxController {
         archivoInstruccion: file,
         instruccionesActividad: instructions,
         calificar: isCalificable,
-        mostrarCalificacion: showCalicationCalendar,
-        archivos: canUploadFiles,
-        comentarios: canUploadComment,
+        mostrarCalificacion: !showCalendar ? false : showCalicationCalendar,
+        archivos: !showCalendar ? false : canUploadFiles,
+        comentarios: !showCalendar ? false : canUploadComment,
         programar: programatedDate == null ? false : true,
         fechaProgramacion:
             // programatedDate?.toIso8601String(),
