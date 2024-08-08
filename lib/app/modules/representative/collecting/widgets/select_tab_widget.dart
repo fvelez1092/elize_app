@@ -1,3 +1,4 @@
+import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -25,6 +26,13 @@ class SelectTabWidget extends StatelessWidget {
         // color: Colors.red,
         borderRadius: BorderRadius.circular(10),
       ),
+      padding: EdgeInsets.all(
+        Get.height < 700
+            ? 6
+            : Get.height < 750
+                ? 7
+                : 8,
+      ),
       child: Row(
           // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -32,7 +40,11 @@ class SelectTabWidget extends StatelessWidget {
               final index = items.indexOf(e);
               return wrapExpanded(
                 child: Obx(
-                  () => GestureDetector(
+                  () => ItemSplashWidget(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: isFirstActivate.value == index ? Get.theme.colorScheme.surface : Colors.transparent,
+                    ),
                     onTap: () {
                       // if (isLoading2 != null && isLoading2!.value) return;
                       // if (onTap != null) onTap!();
@@ -40,14 +52,13 @@ class SelectTabWidget extends StatelessWidget {
                       // clear focus and close keyboard
                       Get.focusScope!.unfocus();
                     },
-                    child: Container(
-                      margin: const EdgeInsets.all(8.0),
-                      padding: const EdgeInsets.all(8.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: isFirstActivate.value == index
-                            ? Get.theme.colorScheme.surface
-                            : Colors.transparent,
+                    child: Padding(
+                      padding: EdgeInsets.all(
+                        Get.height < 700
+                            ? 6
+                            : Get.height < 750
+                                ? 7
+                                : 8,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -67,10 +78,10 @@ class SelectTabWidget extends StatelessWidget {
                             style: TextStyle(
                               color: Get.theme.colorScheme.primaryContainer,
                               fontSize: Get.height < 700
-                                  ? 9
+                                  ? 11
                                   : Get.height < 750
-                                      ? 13
-                                      : 15,
+                                      ? 12
+                                      : 14,
                               fontWeight: FontWeight.w700,
                             ),
                             textAlign: TextAlign.center,

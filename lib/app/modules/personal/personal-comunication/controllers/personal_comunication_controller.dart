@@ -9,10 +9,15 @@ import 'package:get/get.dart';
 
 class PersonalComunicationController extends GetxController {
   final searchController = TextEditingController();
+  PageController pageController = PageController();
   Timer? _debounce;
   int page = 1;
   bool noMoreData = false;
   final isLoading = false.obs;
+
+  final isActive = 0.obs;
+  ScrollController scrollController1 = ScrollController();
+  ScrollController scrollController2 = ScrollController();
 
   Future<void> fetchActiveTask({
     bool isFirst = false,
@@ -75,6 +80,10 @@ class PersonalComunicationController extends GetxController {
     page++;
   }
 
+  void onPageChanged(int index) {
+    // page = index + 1;
+    // fetchActiveTask(isFirst: true);
+  }
   void onSearchChanged() {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1000), () {
@@ -93,4 +102,32 @@ class PersonalComunicationController extends GetxController {
 
   @override
   void onClose() {}
+
+  final List<Map> fcategories = [
+    {"id": "0", "name": "Categoría", "selected": true.obs},
+    {"id": "1", "name": "Notificaciones", "selected": false.obs},
+    {"id": "2", "name": "Comunicados", "selected": true.obs},
+    {"id": "3", "name": "Tareas", "selected": false.obs},
+    {"id": "4", "name": "Evaluaciones", "selected": false.obs},
+    {"id": "5", "name": "Recursos", "selected": false.obs},
+  ];
+
+  final List<Map> ftypes = [
+    {"id": "0", "name": "Tipos", "selected": true.obs},
+    {"id": "1", "name": "Todos", "selected": false.obs},
+  ];
+
+  final List<Map> fpriorities = [
+    {"id": "0", "name": "Prioridad", "selected": true.obs},
+    {"id": "1", "name": "Todal", "selected": false.obs},
+    {"id": "2", "name": "Normal", "selected": false.obs},
+    {"id": "3", "name": "Preocupante", "selected": false.obs},
+    {"id": "4", "name": "Urgente", "selected": false.obs},
+  ];
+
+  final List<Map> ffiles = [
+    {"id": "0", "name": "Todos", "selected": true.obs},
+    {"id": "1", "name": "Comunicaciones con archivos", "selected": false.obs},
+    {"id": "2", "name": "Comunicaciones sin archivos", "selected": false.obs},
+  ];
 }

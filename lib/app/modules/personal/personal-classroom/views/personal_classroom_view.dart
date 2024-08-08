@@ -25,9 +25,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
           PeriodPartialWidget(
               selectedPartial: controller.partialSelectedText,
               isLoading: Get.find<HomePersonalController>().isLoadingDP),
-          SizedBox(
-            height: Get.height < 750 ? 10 : 15,
-          ),
+          SizedBox(height: GlobalMemory.to.padding.right),
           SearchWidget(
             controller: searchController,
             onSearchChanged: onSearchChanged,
@@ -70,9 +68,10 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
         cursos.where((element) => cursosParalelos.any((element2) => element2.idCurso == element.idCurso)).toList();
     // onSearchChanged();
 
-    list.add(const SizedBox(
-      height: 15,
-    ));
+    list.add(
+      SizedBox(height: GlobalMemory.to.padding.right),
+    );
+
     for (var item in cursosView) {
       var cursesParaleloFilteredByCurse = cursosParalelos.where((element) => element.idCurso == item.idCurso).toList();
       var text = Text(item.nombre ?? "sin nombre",
@@ -106,9 +105,9 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
         //   height: GlobalMemory.to.padding.right,
         // ));
       }
-      list.add(const SizedBox(
-        height: 20,
-      ));
+      list.add(
+        SizedBox(height: GlobalMemory.to.padding.right),
+      );
     }
     return list;
   }
