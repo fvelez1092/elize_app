@@ -80,7 +80,11 @@ class DashboardView extends StatelessWidget {
                         GlobalMemory.to.isPersonal
                             ? myIconsModulesPersonal[e.icono] ?? Icons.error
                             : myIconsModules[e.icono] ?? Icons.error,
-                        size: 30,
+                        size: Get.height < 700
+                            ? 22
+                            : Get.height < 750
+                                ? 26
+                                : 30,
                         color: Get.theme.colorScheme.onPrimary,
                       ),
                       label: e.modulo,
@@ -89,7 +93,11 @@ class DashboardView extends StatelessWidget {
                           GlobalMemory.to.isPersonal
                               ? myIconsModulesPersonal[e.icono] ?? Icons.error
                               : myIconsModules[e.icono] ?? Icons.error,
-                          size: 30,
+                          size: Get.height < 700
+                              ? 22
+                              : Get.height < 750
+                                  ? 26
+                                  : 30,
                           color: Get.theme.colorScheme.primary),
                     ),
                   )
