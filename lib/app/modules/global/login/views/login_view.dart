@@ -1,5 +1,5 @@
-import 'package:elize/app/modules/representative/login/controllers/login_controller.dart';
-import 'package:elize/app/modules/representative/login/widgets/card_form.dart';
+import 'package:elize/app/modules/global/login/controllers/login_controller.dart';
+import 'package:elize/app/modules/global/login/widgets/card_form.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

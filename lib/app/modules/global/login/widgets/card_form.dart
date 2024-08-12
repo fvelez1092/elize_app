@@ -1,4 +1,4 @@
-import 'package:elize/app/modules/representative/login/controllers/login_controller.dart';
+import 'package:elize/app/modules/global/login/controllers/login_controller.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/label_form_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';

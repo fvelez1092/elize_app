@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/representative/splash/controllers/splash_controller.dart';
+import 'package:elize/app/modules/global/splash/controllers/splash_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 

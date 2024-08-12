@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
-import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/representative/home/widgets/comunication_widget.dart';

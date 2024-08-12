@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize/app/modules/dashboard/widgets/speed_dial_personal_widget.dart';
+import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/global/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modules_personal.dart';
