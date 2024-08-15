@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
+import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -246,7 +247,8 @@ class MyDrawer extends StatelessWidget {
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
                 isSelected: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value,
-                icondata: myIconsModules[e.icono] ?? Icons.help_outline,
+                icondata: (GlobalMemory.to.isPersonal ? myIconsModulesPersonal[e.icono] : myIconsModules[e.icono]) ??
+                    Icons.help_outline,
                 text: e.modulo,
               )),
         ),
