@@ -19,61 +19,104 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
   Widget build(BuildContext context) {
     return Padding(
       padding: GlobalMemory.to.padding,
-      child: Column(
-        children: [
-          SelectTabWidget(
-            isFirstActivate: controller.isActive,
-            items: const [
-              "Representante",
-              "Personal",
-            ],
-          ),
-          SizedBox(height: GlobalMemory.to.padding.left),
-          FilterWidget(items: itemsFilter()),
-          SizedBox(height: GlobalMemory.to.padding.left),
-          SearchWidget(
-            controller: controller.searchController,
-            onSearchChanged: controller.onSearchChanged,
-            clearSearch: controller.clearSearch,
-            isSearching: controller.isLoading,
-          ),
-          SizedBox(height: GlobalMemory.to.padding.left),
-          Expanded(
-            child: Obx(
-              () => ListComunicationPersonal(
-                sc: controller.isActive.value == 0 ? controller.scrollController1 : controller.scrollController2,
-                isRepre: controller.isActive.value == 0,
+      child: RefreshIndicator(
+        onRefresh: () async {
+          controller.page = 1;
+          controller.noMoreData = false;
+          // controller.fetchActiveTask(isFirst: true);
+          if (controller.isPerso.value == 0) {
+            controller.fetchComunicationsRepre(
+              isFirst: true,
+            );
+          } else {
+            controller.fetchComunicationsPerso(
+              isFirst: true,
+            );
+          }
+        },
+        child: Column(
+          children: [
+            SelectTabWidget(
+              isFirstActivate: controller.isPerso,
+              items: const [
+                "Representante",
+                "Personal",
+              ],
+            ),
+            SizedBox(height: GlobalMemory.to.padding.left),
+            FilterWidget(items: itemsFilter(), isReactive: true),
+            SizedBox(height: GlobalMemory.to.padding.left),
+            SearchWidget(
+              controller: controller.searchController,
+              onSearchChanged: controller.onSearchChanged,
+              clearSearch: controller.clearSearch,
+              isSearching: controller.isLoading,
+            ),
+            SizedBox(height: GlobalMemory.to.padding.left),
+            Expanded(
+              child: Obx(
+                () => ListComunicationPersonal(
+                  sc: controller.isPerso.value == 0 ? controller.scrollController1 : controller.scrollController2,
+                  isRepre: controller.isPerso.value == 0,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   List<Widget> itemsFilter() {
     return [
-      BoxFilterWidget(
-        text: "Categoría",
-        onTap: () => modalBottomSelectItems(
-          Get.context,
-          list: controller.fcategories,
-          title: "categorías",
-        ),
+      Obx(
+        () => controller.isPerso.value == 0
+            ? BoxFilterWidget(
+                text: "Categoría",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.categoriasRepresentante ?? [],
+                  itemSelected: controller.categorySelectedRepre,
+                  title: "categorías",
+                ),
+              )
+            : BoxFilterWidget(
+                text: "categoria",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.categoriasPersonal ?? [],
+                  itemSelected: controller.categorySelectedPerso,
+                  title: "categorías",
+                ),
+              ),
       ),
-      BoxFilterWidget(
-        text: "Tipos",
-        onTap: () => modalBottomSelectItems(
-          Get.context,
-          list: controller.ftypes,
-          title: "Tipos",
-        ),
+      Obx(
+        () => controller.isPerso.value == 0
+            ? BoxFilterWidget(
+                text: "Tipos",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.tiposRepresentante ?? [],
+                  itemSelected: controller.typeSelectedRepre,
+                  title: "Tipos",
+                ),
+              )
+            : BoxFilterWidget(
+                text: "Tipos",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.tiposPersonal ?? [],
+                  itemSelected: controller.typeSelectedPerso,
+                  title: "Tipos",
+                ),
+              ),
       ),
       BoxFilterWidget(
         text: "Prioridad",
         onTap: () => modalBottomSelectItems(
           Get.context,
-          list: controller.fpriorities,
+          list: controller.filterComunication?.prioridad ?? [],
+          itemSelected: controller.prioritySelected,
           title: "Prioridad",
         ),
       ),
@@ -81,7 +124,8 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
         text: "Archivos",
         onTap: () => modalBottomSelectItems(
           Get.context,
-          list: controller.ffiles,
+          list: controller.filterComunication?.archivos ?? [],
+          itemSelected: controller.fileSelected,
           title: "Archivos",
         ),
       ),

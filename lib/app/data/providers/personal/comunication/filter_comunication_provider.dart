@@ -3,7 +3,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/filter_comunication_response_model.dart';
 import 'package:get/get.dart';
 
-class PersonalComunicationProvider extends GetConnect {
+class FilterComunicationProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
@@ -17,12 +17,10 @@ class PersonalComunicationProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<FilterComunicationResponseModel> getFiltros({
-    required String token,
-  }) async {
+  Future<FilterComunicationResponseModel> getFiltros({required String token, required int idinstitucion}) async {
     ////print(body);
     final response = await get(
-      '/filtros',
+      '/filtros?idinstitucion=$idinstitucion',
       headers: {
         "x-access-token": token,
       },
@@ -31,6 +29,4 @@ class PersonalComunicationProvider extends GetConnect {
     // //print(response.body);
     return response.body;
   }
-
-  
 }

@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/filter_comunication_response_model.dart';
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/filter_comunication_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -13,32 +15,62 @@ import 'package:get/get.dart';
 
 class PersonalComunicationController extends GetxController {
   final searchController = TextEditingController();
+  final searchControllerPerso = TextEditingController();
   Timer? _debounce;
   int page = 1;
   bool noMoreData = false;
   final isLoading = false.obs;
+  
+  Timer? _debouncePerso;
+  int pagePerso = 1;
+  bool noMoreDataPerso = false;
+  final isLoadingPerso = false.obs;
 
-  final isActive = 0.obs;
+  final isPerso = 0.obs;
   ScrollController scrollController1 = ScrollController();
   ScrollController scrollController2 = ScrollController();
 
-  PersonalComunicationProvider cp;
-
+  FilterComunicationProvider fp;
+  PersonalComunicationProvider pc;
   FilterComunication? filterComunication;
+  List<PersonalComunication> comunicationsRepre = [];
+  List<PersonalComunication> comunicationsPerso = [];
+  final categorySelectedRepre = 0.obs;
+  final categorySelectedPerso = 0.obs;
+  final typeSelectedRepre = 0.obs;
+  final typeSelectedPerso = 0.obs;
+  final prioritySelected = 0.obs;
+  final fileSelected = 0.obs;
+  final dateSelected = "".obs;
 
-  PersonalComunicationController({required this.cp});
+  PersonalComunicationController({required this.fp, required this.pc});
 
   @override
-  void onInit() {
-    fetchFilters();
-    // fetchActiveTask(isFirst: true);
-    // scrollController1.addListener(() {
-    //   if (scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
-    //     fetchActiveTask();
-    //   }
-    // });
+  void onInit() async{
+    await fetchFilters();
+    fetchComunicationsRepre(isFirst: true);
+    scrollController1.addListener(() async{
+      if (scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
+        // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
+        if (isLoading.value || noMoreData) {
+          return;
+        }
+        await fetchComunicationsRepre();
+      }
+    });
+    fetchComunicationsPerso(isFirst: true);
+    scrollController2.addListener(() async{
+      if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+        if (isLoadingPerso.value || noMoreDataPerso) {
+          return;
+        }
+        await fetchComunicationsPerso();
+      }
+    });
     super.onInit();
   }
+
+  
 
   Future<void> fetchFilters() async {
     try {
@@ -48,11 +80,16 @@ class PersonalComunicationController extends GetxController {
         showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
-      var response = await cp.getFiltros(
-        token: dashboardController.modules.token,
-      );
+      var response = await fp.getFiltros(
+          token: dashboardController.modules.token, idinstitucion: GlobalMemory.to.institution.idinstitucion);
       if (response.ok ?? false) {
         filterComunication = response.datos;
+        categorySelectedRepre.value = filterComunication!.categoriasRepresentante![0].id!;
+        categorySelectedPerso.value = filterComunication!.categoriasPersonal![0].id!;
+        typeSelectedRepre.value = filterComunication!.tiposRepresentante![0].id!;
+        typeSelectedPerso.value = filterComunication!.tiposPersonal![0].id!;
+        prioritySelected.value = filterComunication!.prioridad![0].id!;
+        fileSelected.value = filterComunication!.archivos![0].id!;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -70,7 +107,7 @@ class PersonalComunicationController extends GetxController {
     }
   }
 
-  Future<void> fetchActiveTask({
+  Future<void> fetchComunicationsRepre({
     bool isFirst = false,
     bool search = false,
   }) async {
@@ -88,37 +125,38 @@ class PersonalComunicationController extends GetxController {
         noMoreData = false;
       }
       isLoading.value = true;
-      // var response = await cp.getComunications(
-      //   idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-      //   idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-      //   tipo: 1,
-      //   page: page,
-      //   search: searchController.text,
-      //   token: dashboardController.modules.token,
-      // );
-      // if (response.ok) {
-      // if (response.datos!.isNotEmpty) {
-      //   if (page == 1) {
-      //     coonicationsDontRead.clear();
-      //   }
-      //   if (response.datos!.length < 10) {
-      //     noMoreData = true;
-      //   }
-      //   coonicationsDontRead.addAll(response.datos!);
-      // } else {
-      //   if (isFirst) {
-      //     coonicationsDontRead.clear();
-      //   }
+      var response = await pc.getComunications(
+        idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        idperiodo: GlobalMemory.to.periodSelected.idperiodo,
+        idpersona: GlobalMemory.to.institution.idpersona,
+        tipo: "representante",
+        // page: page,
+        // search: searchController.text,
+        token: dashboardController.modules.token,
+      );
+      if (response.ok ?? false) {
+        if (response.datos!.isNotEmpty) {
+          if (page == 1) {
+            comunicationsRepre.clear();
+          }
+          if (response.datos!.length < 10) {
+            noMoreData = true;
+          }
+          comunicationsRepre.addAll(response.datos!);
+        } else {
+          if (isFirst) {
+            comunicationsRepre.clear();
+          }
 
-      //   noMoreData = true;
-      // }
-      // } else {
-      //   if (response.exit == true && GlobalMemory.to.isLogout == false) {
-      //     logout(text: response.observacion);
-      //   } else {
-      //     showSnackBar(response.observacion, type: TypeSnackBar.warning);
-      //   }
-      // }
+          noMoreData = true;
+        }
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
     } catch (e) {
       if (kDebugMode) {
         print(e);
@@ -128,18 +166,79 @@ class PersonalComunicationController extends GetxController {
       // }
     }
     isLoading.value = false;
-    page++;
+    // page++;
+  }
+  Future<void> fetchComunicationsPerso({
+    bool isFirst = false,
+    bool search = false,
+  }) async {
+    try {
+      // if (isFirst) {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return;
+      }
+      // }
+
+      if (isFirst) {
+        pagePerso = 1;
+        noMoreDataPerso = false;
+      }
+      isLoadingPerso.value = true;
+      var response = await pc.getComunications(
+        idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        idperiodo: GlobalMemory.to.periodSelected.idperiodo,
+        idpersona: GlobalMemory.to.institution.idpersona,
+        tipo: "personal",
+        // page: page,
+        // search: searchController.text,
+        token: dashboardController.modules.token,
+      );
+      if (response.ok ?? false) {
+        if (response.datos!.isNotEmpty) {
+          if (pagePerso == 1) {
+            comunicationsPerso.clear();
+          }
+          if (response.datos!.length < 10) {
+            noMoreDataPerso = true;
+          }
+          comunicationsPerso.addAll(response.datos!);
+        } else {
+          if (isFirst) {
+            comunicationsPerso.clear();
+          }
+
+          noMoreDataPerso = true;
+        }
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      // if (!isFirst) {
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // }
+    }
+    isLoadingPerso.value = false;
+    // pagePerso++;
   }
 
-  void onPageChanged(int index) {
-    // page = index + 1;
-    // fetchActiveTask(isFirst: true);
-  }
+  // void onPageChanged(int index) {
+  //   page = index + 1;
+  //   fetchComunicationsRepre(isFirst: true);
+  // }
   void onSearchChanged() {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      fetchActiveTask(isFirst: true, search: true);
+      fetchComunicationsRepre(isFirst: true, search: true);
     });
   }
 
@@ -148,7 +247,28 @@ class PersonalComunicationController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-    fetchActiveTask(isFirst: true);
+    fetchComunicationsRepre(isFirst: true);
+  }
+
+  
+  // void onPageChangedPerso(int index) {
+  //   pagePerso = index + 1;
+  //   fetchComunicationsPerso(isFirst: true);
+  // }
+  void onSearchChangedPerso() {
+    if (_debouncePerso?.isActive ?? false) _debouncePerso!.cancel();
+    _debouncePerso = Timer(const Duration(milliseconds: 1000), () {
+      // Hacer la petición de búsqueda aquí
+      fetchComunicationsPerso(isFirst: true, search: true);
+    });
+  }
+
+  void clearSearchPerso() {
+    searchControllerPerso.clear();
+
+    // clear focus and close keyboard
+    Get.focusScope!.unfocus();
+    fetchComunicationsPerso(isFirst: true);
   }
 
   @override

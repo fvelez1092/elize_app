@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class FilterWidget extends StatelessWidget {
-  const FilterWidget({super.key, required this.items});
-
+  const FilterWidget({super.key, required this.items, this.isReactive = false});
+  final bool isReactive;
   final List<Widget> items;
 
   @override
@@ -12,16 +12,30 @@ class FilterWidget extends StatelessWidget {
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         scrollDirection: Axis.horizontal,
+        // child: wrapObx(),
         child: Row(
-            children:
-                // put space between items
-                items.map((e) {
-          final index = items.indexOf(e);
-          return index == items.length - 1 ? e : wrapContainerWithMarginRigth(e);
-        }).toList()),
+          children:
+              // put space between items
+              items.map((e) {
+            final index = items.indexOf(e);
+            return index == items.length - 1 ? e : wrapContainerWithMarginRigth(e);
+          }).toList(),
+        ),
       ),
     );
   }
+
+  // Widget wrapObx() {
+  //   var child = Row(
+  //     children:
+  //         // put space between items
+  //         items.map((e) {
+  //       final index = items.indexOf(e);
+  //       return index == items.length - 1 ? e : wrapContainerWithMarginRigth(e);
+  //     }).toList(),
+  //   );
+  //   return isReactive ? Obx(() => child) : child;
+  // }
 }
 
 Container wrapContainerWithMarginRigth(Widget child) {
