@@ -1,3 +1,4 @@
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -5,10 +6,9 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class ComunicationCardWidget extends StatelessWidget {
-  const ComunicationCardWidget({super.key
-      // , required this.comunication,
-      });
+  const ComunicationCardWidget({super.key, required this.com});
   // final Comunication comunication;
+  final PersonalComunication? com;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class ComunicationCardWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '[titulo] de la comunicacion, leccion sorpresa'.capitalizeFirst!,
+          datoTipoComunicacionValues.reverse[com?.tipoComunicacion ?? ''] ?? 'Tipo de comunicacion',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -34,7 +34,10 @@ class ComunicationCardWidget extends StatelessWidget {
                 : Get.height < 750
                     ? 5
                     : 7),
-        Text('nombre de la comunicacion texto largo para ver como se comporta el texto en la pantalla'.capitalizeFirst!,
+        Text(
+            com?.asunto ??
+                'nombre de la comunicacion texto largo para ver como se comporta el texto en la pantalla'
+                    .capitalizeFirst!,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             // softWrap: true,
@@ -54,7 +57,12 @@ class ComunicationCardWidget extends StatelessWidget {
                     : 7),
         Row(
           children: [
-            Text("Grupal (15)",
+            Text(
+                com == null
+                    ? "Grupal (15)"
+                    : com?.idforma == 2
+                        ? 'Individual (1)'
+                        : 'Grupal (15)',
                 style: TextStyle(
                     fontSize: Get.height < 700
                         ? 10
@@ -107,6 +115,7 @@ class ComunicationCardWidget extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Text(
+                com?.categoria?.name??
                 "Enviada",
                 style: TextStyle(
                     fontSize: Get.height < 700
@@ -118,6 +127,7 @@ class ComunicationCardWidget extends StatelessWidget {
                     color: Get.theme.colorScheme.onPrimaryContainer),
               ),
             ),
+            if(com?.favoritoEncabezado??false)
             Container(
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
@@ -195,7 +205,7 @@ class ComunicationCardWidget extends StatelessWidget {
 
   Widget _buildDate() {
     // DateTime date = comunication.fechaComunicacion ?? DateTime.now();
-    DateTime date = DateTime.now();
+    DateTime date = com?.fechaComunicacion?? DateTime.now();
     return Text(
       // comunication.fechaComunicacion == null
       //     ? "Sin fecha"

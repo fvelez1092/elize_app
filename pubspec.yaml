@@ -54,6 +54,7 @@ dependencies:
   password_hash_plus: ^4.0.0
   # permission_handler: ^10.2.0
   quill_html_editor: ^2.2.8
+  skeletonizer: ^1.4.2
   skeletons: 0.0.3
   table_calendar: ^3.0.9
   table_sticky_headers: ^2.0.5

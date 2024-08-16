@@ -120,7 +120,7 @@ class Item {
 
   factory Item.fromJson(Map<String, dynamic> json) => Item(
         id: json["id"],
-        nombre: json["nombre"],
+        nombre: json["nombre"] ?? json["tipo"],
         // destino: destinoValues.map[json["destino"]]!,
       );
 

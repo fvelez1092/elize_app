@@ -58,6 +58,8 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 () => ListComunicationPersonal(
                   sc: controller.isPerso.value == 0 ? controller.scrollController1 : controller.scrollController2,
                   isRepre: controller.isPerso.value == 0,
+                  loading: controller.isPerso.value == 0 ? controller.isLoading.value : controller.isLoadingPerso.value,
+                  comunications: controller.isPerso.value == 0 ? controller.comunicationsRepre : controller.comunicationsPerso,
                 ),
               ),
             ),

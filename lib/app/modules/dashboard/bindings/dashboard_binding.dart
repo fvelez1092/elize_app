@@ -38,7 +38,7 @@ class DashboardBinding extends Bindings {
           pcp: Get.put(PartialCurseProvider()),
         ),
       );
-      Get.put<PersonalComunicationController>(
+      Get.lazyPut<PersonalComunicationController>(()=>
         PersonalComunicationController(
           fp: Get.put(FilterComunicationProvider()),
           pc: Get.put(PersonalComunicationProvider()),

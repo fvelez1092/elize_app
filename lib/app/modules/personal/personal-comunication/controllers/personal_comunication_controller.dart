@@ -19,12 +19,12 @@ class PersonalComunicationController extends GetxController {
   Timer? _debounce;
   int page = 1;
   bool noMoreData = false;
-  final isLoading = false.obs;
+  final isLoading = true.obs;
   
   Timer? _debouncePerso;
   int pagePerso = 1;
   bool noMoreDataPerso = false;
-  final isLoadingPerso = false.obs;
+  final isLoadingPerso = true.obs;
 
   final isPerso = 0.obs;
   ScrollController scrollController1 = ScrollController();
