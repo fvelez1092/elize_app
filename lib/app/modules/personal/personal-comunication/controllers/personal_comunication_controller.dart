@@ -20,7 +20,7 @@ class PersonalComunicationController extends GetxController {
   int page = 1;
   bool noMoreData = false;
   final isLoading = true.obs;
-  
+
   Timer? _debouncePerso;
   int pagePerso = 1;
   bool noMoreDataPerso = false;
@@ -45,11 +45,13 @@ class PersonalComunicationController extends GetxController {
 
   PersonalComunicationController({required this.fp, required this.pc});
 
+  bool get isPersonal => isPerso.value == 0;
+
   @override
-  void onInit() async{
+  void onInit() async {
     await fetchFilters();
     fetchComunicationsRepre(isFirst: true);
-    scrollController1.addListener(() async{
+    scrollController1.addListener(() async {
       if (scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
         // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
         if (isLoading.value || noMoreData) {
@@ -59,7 +61,7 @@ class PersonalComunicationController extends GetxController {
       }
     });
     fetchComunicationsPerso(isFirst: true);
-    scrollController2.addListener(() async{
+    scrollController2.addListener(() async {
       if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
         if (isLoadingPerso.value || noMoreDataPerso) {
           return;
@@ -70,7 +72,13 @@ class PersonalComunicationController extends GetxController {
     super.onInit();
   }
 
-  
+  Future<void> fetchOnchangeFilters() async {
+    if (isPersonal) {
+      fetchComunicationsPerso();
+    } else {
+      fetchComunicationsRepre();
+    }
+  }
 
   Future<void> fetchFilters() async {
     try {
@@ -129,7 +137,12 @@ class PersonalComunicationController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        tipo: "representante",
+        isPersonal: isPersonal,
+        categoria: categorySelectedRepre.value,
+        tipo: typeSelectedRepre.value,
+        prioridad: prioritySelected.value,
+        archivos: fileSelected.value,
+        // fecha: dateSelected.value,
         // page: page,
         // search: searchController.text,
         token: dashboardController.modules.token,
@@ -168,6 +181,7 @@ class PersonalComunicationController extends GetxController {
     isLoading.value = false;
     // page++;
   }
+
   Future<void> fetchComunicationsPerso({
     bool isFirst = false,
     bool search = false,
@@ -190,7 +204,12 @@ class PersonalComunicationController extends GetxController {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        tipo: "personal",
+        isPersonal: isPersonal,
+        categoria: categorySelectedPerso.value,
+        tipo: typeSelectedPerso.value,
+        prioridad: prioritySelected.value,
+        archivos: fileSelected.value,
+        // fecha: dateSelected.value,
         // page: page,
         // search: searchController.text,
         token: dashboardController.modules.token,
@@ -250,7 +269,6 @@ class PersonalComunicationController extends GetxController {
     fetchComunicationsRepre(isFirst: true);
   }
 
-  
   // void onPageChangedPerso(int index) {
   //   pagePerso = index + 1;
   //   fetchComunicationsPerso(isFirst: true);

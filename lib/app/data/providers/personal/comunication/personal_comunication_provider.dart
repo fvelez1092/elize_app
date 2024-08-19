@@ -22,11 +22,16 @@ class PersonalComunicationProvider extends GetConnect {
     required int idperiodo,
     required int idpersona,
     required int idinstitucion,
-    required String tipo
+    required bool isPersonal,
+    required int categoria,
+    required int tipo,
+    required int prioridad,
+    required int archivos,
+    int? fecha,
   }) async {
     ////print(body);
     final response = await get(
-      '?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&tipo=$tipo',
+      '?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$tipo&categoria=$categoria&tipo=$tipo&prioridad=$prioridad&archivos=$archivos&fecha=$fecha',
       headers: {
         "x-access-token": token,
       },

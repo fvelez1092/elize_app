@@ -18,7 +18,7 @@ class ListComunicationPersonal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Skeletonizer(
-      enabled: loading,
+      enabled: loading && comunications.isEmpty,
       child: ListView.builder(
         controller: sc,
         key: PageStorageKey<String>(isRepre ? 'key1' : 'key2'),

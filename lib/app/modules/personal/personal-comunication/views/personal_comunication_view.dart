@@ -24,7 +24,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
           controller.page = 1;
           controller.noMoreData = false;
           // controller.fetchActiveTask(isFirst: true);
-          if (controller.isPerso.value == 0) {
+          if (controller.isPersonal) {
             controller.fetchComunicationsRepre(
               isFirst: true,
             );
@@ -56,10 +56,10 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
             Expanded(
               child: Obx(
                 () => ListComunicationPersonal(
-                  sc: controller.isPerso.value == 0 ? controller.scrollController1 : controller.scrollController2,
-                  isRepre: controller.isPerso.value == 0,
-                  loading: controller.isPerso.value == 0 ? controller.isLoading.value : controller.isLoadingPerso.value,
-                  comunications: controller.isPerso.value == 0 ? controller.comunicationsRepre : controller.comunicationsPerso,
+                  sc: controller.isPersonal ? controller.scrollController1 : controller.scrollController2,
+                  isRepre: controller.isPersonal,
+                  loading: controller.isPersonal ? controller.isLoading.value : controller.isLoadingPerso.value,
+                  comunications: controller.isPersonal ? controller.comunicationsRepre : controller.comunicationsPerso,
                 ),
               ),
             ),
@@ -72,7 +72,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
   List<Widget> itemsFilter() {
     return [
       Obx(
-        () => controller.isPerso.value == 0
+        () => controller.isPersonal
             ? BoxFilterWidget(
                 text: "Categoría",
                 onTap: () => modalBottomSelectItems(
@@ -93,7 +93,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
               ),
       ),
       Obx(
-        () => controller.isPerso.value == 0
+        () => controller.isPersonal
             ? BoxFilterWidget(
                 text: "Tipos",
                 onTap: () => modalBottomSelectItems(
