@@ -13,7 +13,7 @@ class FilterComunicationProvider extends GetConnect {
 
       return FilterComunicationResponseModel.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + filterComunicationPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

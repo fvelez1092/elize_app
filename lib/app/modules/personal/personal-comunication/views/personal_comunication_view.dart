@@ -25,11 +25,11 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
           controller.noMoreData = false;
           // controller.fetchActiveTask(isFirst: true);
           if (controller.isPersonal) {
-            controller.fetchComunicationsRepre(
+            controller.fetchComunicationsPerso(
               isFirst: true,
             );
           } else {
-            controller.fetchComunicationsPerso(
+            controller.fetchComunicationsRepre(
               isFirst: true,
             );
           }
@@ -56,10 +56,10 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
             Expanded(
               child: Obx(
                 () => ListComunicationPersonal(
-                  sc: controller.isPersonal ? controller.scrollController1 : controller.scrollController2,
-                  isRepre: controller.isPersonal,
-                  loading: controller.isPersonal ? controller.isLoading.value : controller.isLoadingPerso.value,
-                  comunications: controller.isPersonal ? controller.comunicationsRepre : controller.comunicationsPerso,
+                  sc: !controller.isPersonal ? controller.scrollController1 : controller.scrollController2,
+                  isPerso: !controller.isPersonal,
+                  loading: !controller.isPersonal ? controller.isLoading.value : controller.isLoadingPerso.value,
+                  comunications: !controller.isPersonal ? controller.comunicationsRepre : controller.comunicationsPerso,
                 ),
               ),
             ),
@@ -77,18 +77,18 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 text: "Categoría",
                 onTap: () => modalBottomSelectItems(
                   Get.context,
-                  list: controller.filterComunication?.categoriasRepresentante ?? [],
-                  itemSelected: controller.categorySelectedRepre,
-                  title: "categorías",
+                  list: controller.filterComunication?.categoriasPersonal ?? [],
+                  itemSelected: controller.categorySelectedPerso,
+                  title: "Categorías",
                 ),
               )
             : BoxFilterWidget(
-                text: "categoria",
+                text: "Categoría",
                 onTap: () => modalBottomSelectItems(
                   Get.context,
-                  list: controller.filterComunication?.categoriasPersonal ?? [],
-                  itemSelected: controller.categorySelectedPerso,
-                  title: "categorías",
+                  list: controller.filterComunication?.categoriasRepresentante ?? [],
+                  itemSelected: controller.categorySelectedRepre,
+                  title: "Categorías",
                 ),
               ),
       ),
@@ -98,8 +98,8 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 text: "Tipos",
                 onTap: () => modalBottomSelectItems(
                   Get.context,
-                  list: controller.filterComunication?.tiposRepresentante ?? [],
-                  itemSelected: controller.typeSelectedRepre,
+                  list: controller.filterComunication?.tiposPersonal ?? [],
+                  itemSelected: controller.typeSelectedPerso,
                   title: "Tipos",
                 ),
               )
@@ -107,29 +107,52 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 text: "Tipos",
                 onTap: () => modalBottomSelectItems(
                   Get.context,
-                  list: controller.filterComunication?.tiposPersonal ?? [],
-                  itemSelected: controller.typeSelectedPerso,
+                  list: controller.filterComunication?.tiposRepresentante ?? [],
+                  itemSelected: controller.typeSelectedRepre,
                   title: "Tipos",
                 ),
               ),
       ),
-      BoxFilterWidget(
-        text: "Prioridad",
-        onTap: () => modalBottomSelectItems(
-          Get.context,
-          list: controller.filterComunication?.prioridad ?? [],
-          itemSelected: controller.prioritySelected,
-          title: "Prioridad",
-        ),
+      Obx(
+        () => controller.isPersonal
+            ? BoxFilterWidget(
+                text: "Prioridad",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.prioridad ?? [],
+                  itemSelected: controller.prioritySelectedPerso,
+                  title: "Prioridad",
+                ),
+              )
+            : BoxFilterWidget(
+                text: "Prioridad",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.prioridad ?? [],
+                  itemSelected: controller.prioritySelectedRepre,
+                  title: "Prioridad",
+                ),
+              ),
       ),
-      BoxFilterWidget(
-        text: "Archivos",
-        onTap: () => modalBottomSelectItems(
-          Get.context,
-          list: controller.filterComunication?.archivos ?? [],
-          itemSelected: controller.fileSelected,
-          title: "Archivos",
-        ),
+      Obx(
+        () => controller.isPersonal
+            ? BoxFilterWidget(
+                text: "Archivos",
+                onTap: () => modalBottomSelectItems(
+                      Get.context,
+                      list: controller.filterComunication?.archivos ?? [],
+                      itemSelected: controller.fileSelectedPerso,
+                      title: "Archivos",
+                    ))
+            : BoxFilterWidget(
+                text: "Archivos",
+                onTap: () => modalBottomSelectItems(
+                  Get.context,
+                  list: controller.filterComunication?.archivos ?? [],
+                  itemSelected: controller.fileSelectedRepre,
+                  title: "Archivos",
+                ),
+              ),
       ),
       const BoxFilterWidget(
         text: "Fechas",

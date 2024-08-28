@@ -16,7 +16,7 @@ class ComunicationCardWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          datoTipoComunicacionValues.reverse[com?.tipoComunicacion ?? ''] ?? 'Tipo de comunicacion',
+          com?.tipoComunicacion ?? 'Tipo de comunicacion',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -61,8 +61,8 @@ class ComunicationCardWidget extends StatelessWidget {
                 com == null
                     ? "Grupal (15)"
                     : com?.idforma == 2
-                        ? 'Individual (1)'
-                        : 'Grupal (15)',
+                        ? com!.nombreReceptor ?? "Receptor desconocido"
+                        : 'Grupal (${com!.totalReceptores ?? 0})',
                 style: TextStyle(
                     fontSize: Get.height < 700
                         ? 10
@@ -74,27 +74,29 @@ class ComunicationCardWidget extends StatelessWidget {
             const SizedBox(width: 5),
             Row(
               children: [
-                Text(
-                  "5",
-                  style: TextStyle(
-                    fontSize: Get.height < 700
-                        ? 10
-                        : Get.height < 750
-                            ? 11
-                            : 12,
-                    fontWeight: FontWeight.w600,
-                    color: Get.theme.colorScheme.onPrimaryContainer,
+                if (com?.idforma != 2) ...[
+                  Text(
+                    com?.totalReceptores?.toString() ?? "5",
+                    style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onPrimaryContainer,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 2),
+                  const SizedBox(width: 2),
+                ],
                 Icon(
                   Icons.checklist_rtl_outlined,
                   color: Get.theme.colorScheme.onPrimaryContainer,
                   size: Get.height < 700
-                      ? 13
+                      ? 10
                       : Get.height < 750
-                          ? 15
-                          : 17,
+                          ? 13
+                          : 15,
                 ),
               ],
             ),
@@ -115,8 +117,7 @@ class ComunicationCardWidget extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Text(
-                com?.categoria?.name??
-                "Enviada",
+                com?.categoria ?? "Enviada",
                 style: TextStyle(
                     fontSize: Get.height < 700
                         ? 10
@@ -127,25 +128,25 @@ class ComunicationCardWidget extends StatelessWidget {
                     color: Get.theme.colorScheme.onPrimaryContainer),
               ),
             ),
-            if(com?.favoritoEncabezado??false)
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-                color: Get.theme.colorScheme.background,
+            if (com?.favorito ?? false)
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Text(
+                  "Enviada",
+                  style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.primary),
+                ),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              child: Text(
-                "Enviada",
-                style: TextStyle(
-                    fontSize: Get.height < 700
-                        ? 10
-                        : Get.height < 750
-                            ? 11
-                            : 12,
-                    fontWeight: FontWeight.w600,
-                    color: Get.theme.colorScheme.primary),
-              ),
-            ),
           ],
         ),
         SizedBox(
@@ -165,36 +166,38 @@ class ComunicationCardWidget extends StatelessWidget {
                 //     (comunication.archivos is List && comunication.archivos.isNotEmpty))
 
                 // rotate 90 degree
-                Transform.rotate(
-                  angle: 215 * 3.14 / 180,
-                  child: Icon(
-                    Icons.attach_file,
-                    color: ColorsApp.black,
+                if (com?.archivos ?? false)
+                  Transform.rotate(
+                    angle: 215 * 3.14 / 180,
+                    child: Icon(
+                      Icons.attach_file,
+                      color: ColorsApp.black,
+                      size: Get.height < 700
+                          ? 14
+                          : Get.height < 750
+                              ? 15
+                              : 18,
+                      // bold
+                      // fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                // if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
+                // const SizedBox(width: 5),
+                if (com?.idprioridad != 1)
+                  Icon(
+                    // comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error :
+                    com?.idprioridad == 2 ? Icons.warning : Icons.error,
+                    color:
+                        //  comunication.prioridadComunicacion == PrioridadComunicacion.urgente
+                        //     ? Get.theme.colorScheme.onError
+                        //     :
+                        com?.idprioridad == 2 ? ColorsApp.warning : ColorsApp.danger,
                     size: Get.height < 700
                         ? 14
                         : Get.height < 750
                             ? 15
-                            : 18,
-                    // bold
-                    // fontWeight: FontWeight.bold,
-                  ),
-                ),
-                // if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
-                // const SizedBox(width: 5),
-                Icon(
-                  // comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error :
-                  Icons.warning,
-                  color:
-                      //  comunication.prioridadComunicacion == PrioridadComunicacion.urgente
-                      //     ? Get.theme.colorScheme.onError
-                      //     :
-                      ColorsApp.warning,
-                  size: Get.height < 700
-                      ? 14
-                      : Get.height < 750
-                          ? 15
-                          : 17,
-                )
+                            : 17,
+                  )
               ],
             )
           ],
@@ -205,7 +208,7 @@ class ComunicationCardWidget extends StatelessWidget {
 
   Widget _buildDate() {
     // DateTime date = comunication.fechaComunicacion ?? DateTime.now();
-    DateTime date = com?.fechaComunicacion?? DateTime.now();
+    DateTime date = com?.fechaComunicacion ?? DateTime.now();
     return Text(
       // comunication.fechaComunicacion == null
       //     ? "Sin fecha"

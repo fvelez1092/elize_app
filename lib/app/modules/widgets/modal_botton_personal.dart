@@ -160,7 +160,7 @@ modalBottomPartials(
 //       });
 // }
 modalBottomSelectItems(context, {required List<Item> list, required String title, required RxInt itemSelected}) {
-  final onTapItem = Get.find<PersonalComunicationController>().fetchFilters;
+  final onTapItem = Get.find<PersonalComunicationController>().fetchOnchangeFilters;
   // var length = 10;
   showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -186,9 +186,9 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
                     context,
                     text: e.nombre ?? "",
                     onTap: () {
-                      onTapItem();
                       itemSelected.value = e.id!;
                       Get.back();
+                      onTapItem();
                     },
                     right: Obx(
                       () => Container(
