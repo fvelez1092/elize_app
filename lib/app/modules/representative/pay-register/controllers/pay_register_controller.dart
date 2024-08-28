@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/bank_response_model.dart';
 import 'package:elize/app/data/models/representative/payment_type_response_model.dart';
 import 'package:elize/app/data/providers/representative/bank_provider.dart';
@@ -113,8 +114,14 @@ class PayRegisterController extends GetxController {
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.error);
       }
-    } catch (e) {
+    } catch (e, s) {
       showSnackBar("Error al registrar el pago", type: TypeSnackBar.error);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "registerPay collecting repre",
+          token: dashboardController.modules.token);
     } finally {
       EasyLoading.dismiss();
       isLoading.value = false;
@@ -142,8 +149,14 @@ class PayRegisterController extends GetxController {
         }
       }
       // ignore: empty_catches
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchBanks pay_register_controller repre",
+          token: dashboardController.modules.token);
     }
   }
 
@@ -163,8 +176,14 @@ class PayRegisterController extends GetxController {
         }
       }
       // ignore: empty_catches
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchPaymentsType pay_register_controller repre",
+          token: dashboardController.modules.token);
     }
   }
 

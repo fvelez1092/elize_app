@@ -102,13 +102,19 @@ class RoomClassResourceController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchFinishTask romm_class_resource repre",
+          token: dashboardController.modules.token);
     }
     isLoading2.value = false;
     page2++;

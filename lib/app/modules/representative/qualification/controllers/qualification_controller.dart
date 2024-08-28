@@ -121,13 +121,19 @@ class QualificationController extends GetxController {
         }
       }
       isLoading.value = false;
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchPartials qualification repre",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();
@@ -182,7 +188,7 @@ class QualificationController extends GetxController {
       } else {
         showSnackBar(response.observacion, type: TypeSnackBar.warning);
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
@@ -190,6 +196,12 @@ class QualificationController extends GetxController {
       if (dashboardController.modulesMain.any((element) => element.icono == 'emoji_events')) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchNotes qualification repre",
+          token: dashboardController.modules.token);
     } finally {
       isLoadingN.value = false;
     }

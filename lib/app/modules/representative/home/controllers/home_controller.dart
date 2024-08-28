@@ -79,10 +79,16 @@ class HomeController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchTotales home repre",
+          token: dashboardController.modules.token);
       // showSnackBar("", type: TypeSnackBar.warning);
     }
     loadingTotal.value = false;
@@ -103,8 +109,14 @@ class HomeController extends GetxController {
             }
           }
         }
-      } catch (e) {
+      } catch (e, s) {
         showSnackBar("eror al esperar a que termine de cargar detalle de comunicacion", type: TypeSnackBar.warning);
+        saveError(
+          action: "app logic noti",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "wait 200 miliseconds to mounted comunication detail when from notification",
+          token: dashboardController.modules.token);
       }
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
@@ -123,11 +135,17 @@ class HomeController extends GetxController {
         }
       }
       // limit 5
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchDontReadComunications home repre",
+          token: dashboardController.modules.token);
     }
     loadingADrComunications.value = false;
   }
@@ -150,11 +168,17 @@ class HomeController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchActivitiPending home repre",
+          token: dashboardController.modules.token);
     }
 
     loadingActivities.value = false;
