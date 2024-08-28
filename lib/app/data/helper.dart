@@ -70,7 +70,7 @@ const String resourcePersonalUrl = '/personal/aula/recursos';
 const String initialAttendancePersonalUrl = '/personal/aula/asistencias';
 const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
 
-const String filterComunicationPersonalUrl = '/personal/comunicacion';
+const String comunicationPersonalUrl = '/personal/comunicacion';
 
 const int timeout = 60;
 
@@ -355,7 +355,7 @@ Map<String, dynamic> getTiempo(DateTime fechaEntrega, DateTime fechaActual) {
 }
 
 bool isSameDay(DateTime? date1, DateTime date2) {
-  if (date1 == null) {
+  if (date1 == null ) {
     return false;
   }
   return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;

@@ -4,12 +4,12 @@ import 'package:elize/app/data/models/personal/partial_curse_response_model.dart
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_Resource_widget.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +160,7 @@ modalBottomPartials(
 //       });
 // }
 modalBottomSelectItems(context, {required List<Item> list, required String title, required RxInt itemSelected}) {
+  final onTapItem = Get.find<PersonalComunicationController>().fetchOnchangeFilters;
   // var length = 10;
   showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -181,45 +182,28 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
               Column(
                 // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: list.map((e) {
-                  return Obx(
-                    () => ItemSplashWidget(
-                      onTap: () {
-                        itemSelected.value = e.id!;
-                        Get.back();
-                      },
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        color: Colors.transparent,
-                      ),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 25,
-                            vertical: Get.height < 700
-                                ? 5
-                                : Get.height < 750
-                                    ? 7
-                                    : 10),
-                        child: Row(
-                          children: [
-                            Container(
-                              height: 20,
-                              width: 20,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4),
-                                border: Border.all(
-                                  color: itemSelected.value == e.id
-                                      ? Get.theme.colorScheme.onPrimaryContainer
-                                      : ColorsApp.black,
-                                  width: 1,
-                                ),
-                                color: itemSelected.value == e.id
-                                    ? Get.theme.colorScheme.onPrimaryContainer
-                                    : Colors.transparent,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(child: Text(e.nombre ?? "")),
-                          ],
+                  return itemTap(
+                    context,
+                    text: e.nombre ?? "",
+                    onTap: () {
+                      itemSelected.value = e.id!;
+                      Get.back();
+                      onTapItem();
+                    },
+                    right: Obx(
+                      () => Container(
+                        height: 20,
+                        width: 20,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(
+                            color:
+                                itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
+                            width: 1,
+                          ),
+                          color: itemSelected.value == e.id
+                              ? Get.theme.colorScheme.onPrimaryContainer
+                              : Colors.transparent,
                         ),
                       ),
                     ),
@@ -371,7 +355,7 @@ modalBottomActionsResource(
       });
 }
 
-InkWell itemTap(context, {required text, IconData? icon, required Function onTap}) {
+InkWell itemTap(context, {required text, IconData? icon, required Function onTap, Widget? left, Widget? right}) {
   return InkWell(
     onTap: () {
       Get.back();
@@ -395,6 +379,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
         // margin: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
           children: [
+            if (left != null) ...[left, const SizedBox(width: 10)],
             if (icon != null) Icon(icon, color: Get.theme.colorScheme.onPrimary, size: Get.height < 750 ? 20 : 24),
             if (icon != null) const SizedBox(width: 10),
             Expanded(
@@ -410,6 +395,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
                             : 16),
               ),
             ),
+            if (right != null) ...[const SizedBox(width: 10), right]
           ],
         )),
   );

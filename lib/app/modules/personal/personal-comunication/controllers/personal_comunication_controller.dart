@@ -19,12 +19,12 @@ class PersonalComunicationController extends GetxController {
   Timer? _debounce;
   int page = 1;
   bool noMoreData = false;
-  final isLoading = false.obs;
-  
+  final isLoading = true.obs;
+
   Timer? _debouncePerso;
   int pagePerso = 1;
   bool noMoreDataPerso = false;
-  final isLoadingPerso = false.obs;
+  final isLoadingPerso = true.obs;
 
   final isPerso = 0.obs;
   ScrollController scrollController1 = ScrollController();
@@ -39,38 +39,58 @@ class PersonalComunicationController extends GetxController {
   final categorySelectedPerso = 0.obs;
   final typeSelectedRepre = 0.obs;
   final typeSelectedPerso = 0.obs;
-  final prioritySelected = 0.obs;
-  final fileSelected = 0.obs;
+  final prioritySelectedRepre = 0.obs;
+  final prioritySelectedPerso = 0.obs;
+  final fileSelectedRepre = 0.obs;
+  final fileSelectedPerso = 0.obs;
   final dateSelected = "".obs;
 
   PersonalComunicationController({required this.fp, required this.pc});
 
+  bool get isPersonal => isPerso.value == 1;
+
   @override
-  void onInit() async{
+  void onInit() async {
     await fetchFilters();
-    fetchComunicationsRepre(isFirst: true);
-    scrollController1.addListener(() async{
+    await fetchComunicationsRepre(isFirst: true);
+    scrollController1.addListener(() {
       if (scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
         // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
         if (isLoading.value || noMoreData) {
           return;
         }
-        await fetchComunicationsRepre();
+        fetchComunicationsRepre();
       }
     });
-    fetchComunicationsPerso(isFirst: true);
-    scrollController2.addListener(() async{
+    await fetchComunicationsPerso(isFirst: true);
+    scrollController2.addListener(() {
       if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
         if (isLoadingPerso.value || noMoreDataPerso) {
           return;
         }
-        await fetchComunicationsPerso();
+        fetchComunicationsPerso();
       }
     });
     super.onInit();
   }
 
-  
+  Future<void> fetchOnchangeFilters() async {
+    try {
+      if (isPersonal) {
+        if (scrollController2.hasClients) {
+          scrollController2.jumpTo(0);
+        }
+        fetchComunicationsPerso(isFirst: true);
+      } else {
+        if (scrollController1.hasClients) {
+          scrollController1.jumpTo(0);
+        }
+        fetchComunicationsRepre(isFirst: true);
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
 
   Future<void> fetchFilters() async {
     try {
@@ -88,8 +108,8 @@ class PersonalComunicationController extends GetxController {
         categorySelectedPerso.value = filterComunication!.categoriasPersonal![0].id!;
         typeSelectedRepre.value = filterComunication!.tiposRepresentante![0].id!;
         typeSelectedPerso.value = filterComunication!.tiposPersonal![0].id!;
-        prioritySelected.value = filterComunication!.prioridad![0].id!;
-        fileSelected.value = filterComunication!.archivos![0].id!;
+        prioritySelectedRepre.value = filterComunication!.prioridad![0].id!;
+        fileSelectedRepre.value = filterComunication!.archivos![0].id!;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -120,18 +140,32 @@ class PersonalComunicationController extends GetxController {
       }
       // }
 
+      isLoading.value = true;
       if (isFirst) {
         page = 1;
         noMoreData = false;
+        comunicationsRepre.clear();
+      } else {
+        page++;
+        // poner el scroll un poquito mas abajo
+        // esperar 0.5 segundos
+        // await 0.1.delay();
+        scrollController1.animateTo(scrollController1.position.pixels + 200,
+            duration: const Duration(milliseconds: 500), curve: Curves.ease);
       }
-      isLoading.value = true;
+      // await 1.delay();
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        tipo: "representante",
-        // page: page,
-        // search: searchController.text,
+        isPersonal: 0,
+        categoria: categorySelectedRepre.value,
+        tipo: typeSelectedRepre.value,
+        prioridad: prioritySelectedRepre.value,
+        archivo: fileSelectedRepre.value,
+        // fecha: dateSelected.value,
+        page: page,
+        search: searchController.text,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
@@ -168,6 +202,7 @@ class PersonalComunicationController extends GetxController {
     isLoading.value = false;
     // page++;
   }
+
   Future<void> fetchComunicationsPerso({
     bool isFirst = false,
     bool search = false,
@@ -184,15 +219,23 @@ class PersonalComunicationController extends GetxController {
       if (isFirst) {
         pagePerso = 1;
         noMoreDataPerso = false;
+        comunicationsPerso.clear();
+      } else {
+        pagePerso++;
       }
       isLoadingPerso.value = true;
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        tipo: "personal",
-        // page: page,
-        // search: searchController.text,
+        isPersonal: 1,
+        categoria: categorySelectedPerso.value,
+        tipo: typeSelectedPerso.value,
+        prioridad: prioritySelectedPerso.value,
+        archivo: fileSelectedPerso.value,
+        // fecha: dateSelected.value,
+        page: page,
+        search: searchController.text,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
@@ -250,7 +293,6 @@ class PersonalComunicationController extends GetxController {
     fetchComunicationsRepre(isFirst: true);
   }
 
-  
   // void onPageChangedPerso(int index) {
   //   pagePerso = index + 1;
   //   fetchComunicationsPerso(isFirst: true);
