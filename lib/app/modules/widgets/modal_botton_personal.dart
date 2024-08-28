@@ -191,19 +191,30 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
                       onTapItem();
                     },
                     right: Obx(
-                      () => Container(
-                        height: 20,
+                      () =>
+                          // Container(
+                          //   height: 20,
+                          //   width: 20,
+                          //   decoration: BoxDecoration(
+                          //     borderRadius: BorderRadius.circular(4),
+                          //     border: Border.all(
+                          //       color:
+                          //           itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
+                          //       width: 1,
+                          //     ),
+                          //     color: itemSelected.value == e.id
+                          //         ? Get.theme.colorScheme.onPrimaryContainer
+                          //         : Colors.transparent,
+                          //   ),
+                          // ),
+                          SizedBox(
                         width: 20,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(
-                            color:
-                                itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                            width: 1,
-                          ),
-                          color: itemSelected.value == e.id
-                              ? Get.theme.colorScheme.onPrimaryContainer
-                              : Colors.transparent,
+                        height: 20,
+                        child: Checkbox(
+                          value: itemSelected.value == e.id,
+                          onChanged: (value) {
+                            itemSelected.value = value == true ? e.id! : 0;
+                          },
                         ),
                       ),
                     ),

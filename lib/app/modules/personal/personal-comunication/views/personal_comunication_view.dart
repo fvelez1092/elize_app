@@ -46,11 +46,13 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
             SizedBox(height: GlobalMemory.to.padding.left),
             FilterWidget(items: itemsFilter(), isReactive: true),
             SizedBox(height: GlobalMemory.to.padding.left),
-            SearchWidget(
-              controller: controller.searchController,
-              onSearchChanged: controller.onSearchChanged,
-              clearSearch: controller.clearSearch,
-              isSearching: controller.isLoading,
+            Obx(
+              () => SearchWidget(
+                controller: controller.isPersonal ? controller.searchControllerPerso : controller.searchController,
+                onSearchChanged: controller.isPersonal ? controller.onSearchChangedPerso : controller.onSearchChanged,
+                clearSearch: controller.isPersonal ? controller.clearSearchPerso : controller.clearSearch,
+                isSearching: controller.isPersonal ? controller.isLoadingPerso : controller.isLoading,
+              ),
             ),
             SizedBox(height: GlobalMemory.to.padding.left),
             Expanded(

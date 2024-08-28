@@ -72,34 +72,35 @@ class ComunicationCardWidget extends StatelessWidget {
                     fontWeight: FontWeight.w400,
                     color: Get.theme.colorScheme.onSecondary)),
             const SizedBox(width: 5),
-            Row(
-              children: [
-                if (com?.idforma != 2) ...[
-                  Text(
-                    com?.totalReceptores?.toString() ?? "5",
-                    style: TextStyle(
-                      fontSize: Get.height < 700
-                          ? 10
-                          : Get.height < 750
-                              ? 11
-                              : 12,
-                      fontWeight: FontWeight.w600,
-                      color: Get.theme.colorScheme.onPrimaryContainer,
+            if (com?.totalVistos != null && com?.totalVistos != 0)
+              Row(
+                children: [
+                  if (com?.idforma != 2) ...[
+                    Text(
+                      com?.totalVistos?.toString() ?? "5",
+                      style: TextStyle(
+                        fontSize: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 11
+                                : 12,
+                        fontWeight: FontWeight.w600,
+                        color: Get.theme.colorScheme.onPrimaryContainer,
+                      ),
                     ),
+                    const SizedBox(width: 2),
+                  ],
+                  Icon(
+                    Icons.checklist_rtl_outlined,
+                    color: Get.theme.colorScheme.onPrimaryContainer,
+                    size: Get.height < 700
+                        ? 10
+                        : Get.height < 750
+                            ? 13
+                            : 15,
                   ),
-                  const SizedBox(width: 2),
                 ],
-                Icon(
-                  Icons.checklist_rtl_outlined,
-                  color: Get.theme.colorScheme.onPrimaryContainer,
-                  size: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 13
-                          : 15,
-                ),
-              ],
-            ),
+              ),
           ],
         ),
         SizedBox(
@@ -108,26 +109,67 @@ class ComunicationCardWidget extends StatelessWidget {
                 : Get.height < 750
                     ? 5
                     : 7),
-        Row(
+        Wrap(
+          spacing: 5,
+          runSpacing: 5,
           children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-                color: Get.theme.colorScheme.background,
+            if (!(com?.programado == true || com?.borrador == true))
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Text(
+                  com?.categoria ?? "Enviada",
+                  style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onPrimaryContainer),
+                ),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              child: Text(
-                com?.categoria ?? "Enviada",
-                style: TextStyle(
-                    fontSize: Get.height < 700
-                        ? 10
-                        : Get.height < 750
-                            ? 11
-                            : 12,
-                    fontWeight: FontWeight.w600,
-                    color: Get.theme.colorScheme.onPrimaryContainer),
+            if (com?.programado ?? false)
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Text(
+                  "Programado",
+                  style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onPrimaryContainer),
+                ),
               ),
-            ),
+            if (com?.borrador ?? false)
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Text(
+                  "Borrador",
+                  style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onSurface),
+                ),
+              ),
             if (com?.favorito ?? false)
               Container(
                 decoration: BoxDecoration(
@@ -136,7 +178,7 @@ class ComunicationCardWidget extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 child: Text(
-                  "Enviada",
+                  "Favorito",
                   style: TextStyle(
                       fontSize: Get.height < 700
                           ? 10
@@ -145,6 +187,44 @@ class ComunicationCardWidget extends StatelessWidget {
                               : 12,
                       fontWeight: FontWeight.w600,
                       color: Get.theme.colorScheme.primary),
+                ),
+              ),
+            if (com?.importante ?? false)
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Text(
+                  "Importante",
+                  style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.primary),
+                ),
+              ),
+            if (com?.papelera ?? false)
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+                  color: Get.theme.colorScheme.background,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Text(
+                  "Papelera",
+                  style: TextStyle(
+                      fontSize: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 11
+                              : 12,
+                      fontWeight: FontWeight.w600,
+                      color: Get.theme.colorScheme.onSurface),
                 ),
               ),
           ],
@@ -208,7 +288,7 @@ class ComunicationCardWidget extends StatelessWidget {
 
   Widget _buildDate() {
     // DateTime date = comunication.fechaComunicacion ?? DateTime.now();
-    DateTime date = com?.fechaComunicacion ?? DateTime.now();
+    DateTime date = com?.fechaCreacion ?? DateTime.now();
     return Text(
       // comunication.fechaComunicacion == null
       //     ? "Sin fecha"

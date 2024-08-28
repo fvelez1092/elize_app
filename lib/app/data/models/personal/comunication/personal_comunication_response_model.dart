@@ -57,7 +57,7 @@ class PersonalComunication {
   // String? detalle;
   // bool? favoritoEncabezado;
   // bool? importanteEncabezado;
-  DateTime? fechaComunicacion;
+  // DateTime? fechaComunicacion;
   // String? fechaComunicado;
   // List<MyFiles>? archivos;
   bool? archivos;
@@ -67,7 +67,8 @@ class PersonalComunication {
   bool? programado;
   bool? papelera;
   bool? favorito;
-  // DateTime? fechaCreacionEncabezado;
+  bool? importante;
+  DateTime? fechaCreacion;
   // DateTime? fechaActualizacionEncabezado;
   // String? creadoEncabezado;
   // String? modificadoEncabezado;
@@ -100,7 +101,7 @@ class PersonalComunication {
     // this.detalle,
     // this.favoritoEncabezado,
     // this.importanteEncabezado,
-    this.fechaComunicacion,
+    // this.fechaComunicacion,
     // this.fechaComunicado,
     this.archivos,
     // this.filtros,
@@ -109,7 +110,8 @@ class PersonalComunication {
     this.programado,
     this.papelera,
     this.favorito,
-    // this.fechaCreacionEncabezado,
+    this.importante,
+    this.fechaCreacion,
     // this.fechaActualizacionEncabezado,
     // this.creadoEncabezado,
     // this.modificadoEncabezado,
@@ -143,7 +145,7 @@ class PersonalComunication {
         // detalle: json["detalle"],
         // favoritoEncabezado: json["favorito_encabezado"],
         // importanteEncabezado: json["importante_encabezado"],
-        fechaComunicacion: json["fechaComunicacion"] == null ? null : DateTime.parse(json["fechaComunicacion"]),
+        // fechaComunicacion: json["fechaComunicacion"] == null ? null : DateTime.parse(json["fechaComunicacion"]),
         // fechaComunicado: json["fecha_comunicado"],
         // archivos:
         //     json["archivos"] == null ? null : List<MyFiles>.from(json["archivos"]!.map((x) => MyFiles.fromJson(x))),
@@ -154,8 +156,9 @@ class PersonalComunication {
         programado: json["programado"],
         papelera: json["papelera"],
         favorito: json["favorito"],
-        // fechaCreacionEncabezado:
-        //     json["fecha_creacion_encabezado"] == null ? null : DateTime.parse(json["fecha_creacion_encabezado"]),
+        importante: json["importante"],
+        fechaCreacion:
+            json["fechaCreacionEncabezado"] == null ? null : DateTime.tryParse(json["fechaCreacionEncabezado"]),
         // fechaActualizacionEncabezado: json["fecha_actualizacion_encabezado"] == null
         //     ? null
         //     : DateTime.parse(json["fecha_actualizacion_encabezado"]),

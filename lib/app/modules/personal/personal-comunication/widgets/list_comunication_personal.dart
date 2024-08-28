@@ -50,18 +50,25 @@ class ListComunicationPersonal extends StatelessWidget {
                     borderRadius: BorderRadius.circular(borderRadius),
                   ),
                   child: wratWithDate(
-                    date: haveCom?.fechaComunicacion!,
+                    date: haveCom?.fechaCreacion,
                     child: Skeletonizer(
                       enabled:
                           // if existe el indice en el array
                           imLoading,
-                      child: CardGenericWidget(
-                        isExpanded: true,
-                        child: ComunicationCardWidget(com: haveCom),
-                      ),
+                      child: haveCom != null && haveCom.idEncabezado == null
+                          ? Text("No hay más comunicaciones",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  color: Get.theme.colorScheme.onPrimary,
+                                  fontSize: Get.height < 750 ? 13 : 15,
+                                  fontWeight: FontWeight.w700))
+                          : CardGenericWidget(
+                              isExpanded: true,
+                              child: ComunicationCardWidget(com: haveCom),
+                            ),
                     ),
                     previewDate:
-                        index == 0 || index >= comunications.length ? null : comunications[index - 1].fechaComunicacion,
+                        index == 0 || index >= comunications.length ? null : comunications[index - 1].fechaCreacion,
                   ),
                 ),
               );

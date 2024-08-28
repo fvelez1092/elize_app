@@ -149,7 +149,7 @@ class PersonalComunicationController extends GetxController {
         page++;
         // poner el scroll un poquito mas abajo
         // esperar 0.5 segundos
-        // await 0.1.delay();
+        await 0.1.delay();
         scrollController1.animateTo(scrollController1.position.pixels + 200,
             duration: const Duration(milliseconds: 500), curve: Curves.ease);
       }
@@ -173,10 +173,13 @@ class PersonalComunicationController extends GetxController {
           if (page == 1) {
             comunicationsRepre.clear();
           }
+          comunicationsRepre.addAll(response.datos!);
           if (response.datos!.length < 10) {
             noMoreData = true;
+            // showSnackBar('No hay más datos', type: TypeSnackBar.info);
+            // add comunication vacia
+            comunicationsRepre.add(PersonalComunication());
           }
-          comunicationsRepre.addAll(response.datos!);
         } else {
           if (isFirst) {
             comunicationsRepre.clear();
@@ -222,6 +225,9 @@ class PersonalComunicationController extends GetxController {
         comunicationsPerso.clear();
       } else {
         pagePerso++;
+        await 0.1.delay();
+        scrollController2.animateTo(scrollController2.position.pixels + 200,
+            duration: const Duration(milliseconds: 500), curve: Curves.ease);
       }
       isLoadingPerso.value = true;
       var response = await pc.getComunications(
@@ -235,7 +241,7 @@ class PersonalComunicationController extends GetxController {
         archivo: fileSelectedPerso.value,
         // fecha: dateSelected.value,
         page: page,
-        search: searchController.text,
+        search: searchControllerPerso.text,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
@@ -243,10 +249,13 @@ class PersonalComunicationController extends GetxController {
           if (pagePerso == 1) {
             comunicationsPerso.clear();
           }
+          comunicationsPerso.addAll(response.datos!);
           if (response.datos!.length < 10) {
             noMoreDataPerso = true;
+            // showSnackBar('No hay más datos', type: TypeSnackBar.info);
+            // add comunication vacia
+            comunicationsPerso.add(PersonalComunication());
           }
-          comunicationsPerso.addAll(response.datos!);
         } else {
           if (isFirst) {
             comunicationsPerso.clear();
@@ -279,7 +288,7 @@ class PersonalComunicationController extends GetxController {
   // }
   void onSearchChanged() {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1000), () {
+    _debounce = Timer(const Duration(milliseconds: 800), () {
       // Hacer la petición de búsqueda aquí
       fetchComunicationsRepre(isFirst: true, search: true);
     });
@@ -299,7 +308,7 @@ class PersonalComunicationController extends GetxController {
   // }
   void onSearchChangedPerso() {
     if (_debouncePerso?.isActive ?? false) _debouncePerso!.cancel();
-    _debouncePerso = Timer(const Duration(milliseconds: 1000), () {
+    _debouncePerso = Timer(const Duration(milliseconds: 800), () {
       // Hacer la petición de búsqueda aquí
       fetchComunicationsPerso(isFirst: true, search: true);
     });
