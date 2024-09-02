@@ -88,7 +88,9 @@ class PersonalComunicationController extends GetxController {
         fetchComunicationsRepre(isFirst: true);
       }
     } catch (e) {
+      if (kDebugMode) {
       print(e);
+    }
     }
   }
 

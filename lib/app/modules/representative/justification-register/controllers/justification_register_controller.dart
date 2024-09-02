@@ -9,6 +9,7 @@ import 'package:elize/app/modules/representative/room-class/controllers/room_cla
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -134,7 +135,9 @@ class JustificationRegisterController extends GetxController {
         }
       }
     } catch (e, s) {
+      if (kDebugMode) {
       print(e);
+    }
       showSnackBar("Error al registrar la justificación", type: TypeSnackBar.error);
       saveError(
           action: "post",

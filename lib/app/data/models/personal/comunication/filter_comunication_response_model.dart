@@ -131,9 +131,9 @@ class Item {
       };
 }
 
-enum Destino { PERSONAL, REPRESENTANTE }
+enum Destino { personal, representante }
 
-final destinoValues = EnumValues({"PERSONAL": Destino.PERSONAL, "REPRESENTANTE": Destino.REPRESENTANTE});
+final destinoValues = EnumValues({"PERSONAL": Destino.personal, "REPRESENTANTE": Destino.representante});
 
 class Prioridad {
   int? id;

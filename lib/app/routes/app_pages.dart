@@ -324,7 +324,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.personalComunication,
-      page: () => PersonalComunicationView(),
+      page: () => const PersonalComunicationView(),
       binding: PersonalComunicationBinding(),
     ),
     GetPage(

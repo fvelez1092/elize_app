@@ -327,9 +327,9 @@ class PersonalComunication {
 //       };
 // }
 
-enum Forma { GRUPAL, INDIVIDUAL }
+enum Forma { grupal, individual }
 
-final formaValues = EnumValues({"GRUPAL": Forma.GRUPAL, "INDIVIDUAL": Forma.INDIVIDUAL});
+final formaValues = EnumValues({"GRUPAL": Forma.grupal, "INDIVIDUAL": Forma.individual});
 
 class EnumValues<T> {
   Map<String, T> map;
