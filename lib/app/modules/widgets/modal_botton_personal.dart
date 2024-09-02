@@ -185,10 +185,10 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
                   return itemTap(
                     context,
                     text: e.nombre ?? "",
-                    onTap: () {
+                    onTap: () async {
                       itemSelected.value = e.id!;
-                      Get.back();
-                      onTapItem();
+                      await onTapItem();
+                      // Get.back();
                     },
                     right: Obx(
                       () =>
@@ -210,11 +210,15 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
                           SizedBox(
                         width: 20,
                         height: 20,
-                        child: Checkbox(
-                          value: itemSelected.value == e.id,
-                          onChanged: (value) {
-                            itemSelected.value = value == true ? e.id! : 0;
-                          },
+                        child: AbsorbPointer(
+                          absorbing: true,
+                          child: Checkbox(
+                            value: itemSelected.value == e.id,
+                            onChanged: (value) {
+                              // esto no toma importancia porque se esta tomando el ontal del itemTap
+                              itemSelected.value = value == true ? e.id! : 0;
+                            },
+                          ),
                         ),
                       ),
                     ),

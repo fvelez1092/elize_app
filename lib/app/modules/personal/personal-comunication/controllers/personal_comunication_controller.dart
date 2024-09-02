@@ -89,8 +89,8 @@ class PersonalComunicationController extends GetxController {
       }
     } catch (e) {
       if (kDebugMode) {
-      print(e);
-    }
+        print(e);
+      }
     }
   }
 

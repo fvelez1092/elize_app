@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BoxFilterWidget extends StatelessWidget {
-  const BoxFilterWidget({super.key, required this.text, this.onTap});
+  const BoxFilterWidget({super.key, required this.text, this.onTap, required this.isSelect});
   final String text;
   final VoidCallback? onTap;
+  final bool isSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +14,7 @@ class BoxFilterWidget extends StatelessWidget {
       onTap: () => onTap?.call(),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: Get.theme.colorScheme.surface,
+        color: !isSelect ? Get.theme.colorScheme.surface : Get.theme.colorScheme.primary.withOpacity(0.4),
       ),
       child: Container(
         // width: double.infinity,
@@ -31,7 +32,7 @@ class BoxFilterWidget extends StatelessWidget {
                     : Get.height < 750
                         ? 12
                         : 14,
-                fontWeight: FontWeight.w500,
+                fontWeight: isSelect ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
             // const Spacer(),

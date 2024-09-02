@@ -83,6 +83,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.categorySelectedPerso,
                   title: "Categorías",
                 ),
+                isSelect: controller.categorySelectedPerso.value != 0,
               )
             : BoxFilterWidget(
                 text: "Categoría",
@@ -92,6 +93,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.categorySelectedRepre,
                   title: "Categorías",
                 ),
+                isSelect: controller.categorySelectedRepre.value != 0,
               ),
       ),
       Obx(
@@ -104,6 +106,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.typeSelectedPerso,
                   title: "Tipos",
                 ),
+                isSelect: controller.typeSelectedPerso.value != 0,
               )
             : BoxFilterWidget(
                 text: "Tipos",
@@ -113,6 +116,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.typeSelectedRepre,
                   title: "Tipos",
                 ),
+                isSelect: controller.typeSelectedRepre.value != 0,
               ),
       ),
       Obx(
@@ -125,6 +129,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.prioritySelectedPerso,
                   title: "Prioridad",
                 ),
+                isSelect: controller.prioritySelectedPerso.value != 0,
               )
             : BoxFilterWidget(
                 text: "Prioridad",
@@ -134,6 +139,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.prioritySelectedRepre,
                   title: "Prioridad",
                 ),
+                isSelect: controller.prioritySelectedRepre.value != 0,
               ),
       ),
       Obx(
@@ -141,11 +147,13 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
             ? BoxFilterWidget(
                 text: "Archivos",
                 onTap: () => modalBottomSelectItems(
-                      Get.context,
-                      list: controller.filterComunication?.archivos ?? [],
-                      itemSelected: controller.fileSelectedPerso,
-                      title: "Archivos",
-                    ))
+                  Get.context,
+                  list: controller.filterComunication?.archivos ?? [],
+                  itemSelected: controller.fileSelectedPerso,
+                  title: "Archivos",
+                ),
+                isSelect: controller.fileSelectedPerso.value != 0,
+              )
             : BoxFilterWidget(
                 text: "Archivos",
                 onTap: () => modalBottomSelectItems(
@@ -154,10 +162,12 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   itemSelected: controller.fileSelectedRepre,
                   title: "Archivos",
                 ),
+                isSelect: controller.fileSelectedRepre.value != 0,
               ),
       ),
       const BoxFilterWidget(
         text: "Fechas",
+        isSelect: false,
       ),
     ];
   }
