@@ -1,5 +1,6 @@
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/filter_comunication_response_model.dart';
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
@@ -10,6 +11,7 @@ import 'package:elize/app/modules/personal/widgets/container_detail_Resource_wid
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
@@ -225,6 +227,81 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
                   );
                 }).toList(),
               )
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomActionsComunication(
+  context, {
+  required PersonalComunication comunication,
+  required bool isPersonal,
+}) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+
+      builder: (builder) {
+        return SingleChildScrollView(
+          child: Column(
+            // mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...topModal(
+                title: "Opciones",
+                subtitle: "Modifica la comunicación seleccionada",
+                divider: true,
+                centerTitleHeight: true,
+              ),
+              Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: Get.height < 700
+                        ? 5
+                        : Get.height < 750
+                            ? 7
+                            : 10,
+                  ),
+                  child: Column(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemTap(context,
+                          text: "Ver comunicación",
+                          icon: Icons.remove_red_eye_outlined,
+                          onTap: () => {Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: comunication)}),
+                      EnableWidget(
+                        absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
+                        child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
+                          Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: comunication);
+                        }),
+                      ),
+                      if (Get.isRegistered<PersonalComunicationController>())
+                        EnableWidget(
+                          absorber:
+                              !isPersonal && !((comunication.programado ?? false) || (comunication.borrador ?? false)),
+                          child: itemTap(context, text: "Eliminar comunicación", icon: Icons.delete_outline,
+                              onTap: () async {
+                            var confirm = await confirmAlert(
+                                colorBtnConfirm: ColorsApp.danger,
+                                textBtnConfirm: "Eliminar",
+                                text: "Confirmar eliminar comunicación",
+                                subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
+                            if (confirm ?? false) {
+                              Get.find<PersonalComunicationController>()
+                                  .deleteComunication(id: comunication.idEncabezado!);
+                            }
+                          }),
+                        ),
+                    ],
+                  ))
             ],
           ),
         );

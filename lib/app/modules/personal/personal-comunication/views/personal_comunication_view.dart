@@ -59,7 +59,7 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
               child: Obx(
                 () => ListComunicationPersonal(
                   sc: !controller.isPersonal ? controller.scrollController1 : controller.scrollController2,
-                  isPerso: !controller.isPersonal,
+                  isPerso: controller.isPersonal,
                   loading: !controller.isPersonal ? controller.isLoading.value : controller.isLoadingPerso.value,
                   comunications: !controller.isPersonal ? controller.comunicationsRepre : controller.comunicationsPerso,
                 ),

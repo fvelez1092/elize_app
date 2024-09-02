@@ -6,6 +6,7 @@ import 'package:elize/app/modules/representative/home/widgets/card_generic_widge
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -43,33 +44,39 @@ class ListComunicationPersonal extends StatelessWidget {
               )
             : Container(
                 margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.left),
-                child: ItemSplashWidget(
-                  onTap: () {},
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(borderRadius),
-                  ),
-                  child: wratWithDate(
-                    date: haveCom?.fechaCreacion,
-                    child: Skeletonizer(
-                      enabled:
-                          // if existe el indice en el array
-                          imLoading,
-                      child: haveCom != null && haveCom.idEncabezado == null
-                          ? Text("No hay más comunicaciones",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  color: Get.theme.colorScheme.onPrimary,
-                                  fontSize: Get.height < 750 ? 13 : 15,
-                                  fontWeight: FontWeight.w700))
-                          : CardGenericWidget(
+                child: wratWithDate(
+                  date: haveCom?.fechaCreacion,
+                  child: Skeletonizer(
+                    enabled:
+                        // if existe el indice en el array
+                        imLoading,
+                    child: haveCom != null && haveCom.idEncabezado == null
+                        ? Text("No hay más comunicaciones",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: Get.theme.colorScheme.onPrimary,
+                                fontSize: Get.height < 750 ? 13 : 15,
+                                fontWeight: FontWeight.w700))
+                        : ItemSplashWidget(
+                            onTap: () {
+                              // if (!isPerso && !((haveCom!.programado ?? false) || (haveCom.borrador ?? false))) {
+                              //   Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: haveCom);
+                              //   return;
+                              // }
+                              modalBottomActionsComunication(context, comunication: haveCom!, isPersonal: isPerso);
+                            },
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              borderRadius: BorderRadius.circular(borderRadius),
+                            ),
+                            child: CardGenericWidget(
                               isExpanded: true,
                               child: ComunicationCardWidget(com: haveCom),
                             ),
-                    ),
-                    previewDate:
-                        index == 0 || index >= comunications.length ? null : comunications[index - 1].fechaCreacion,
+                          ),
                   ),
+                  previewDate:
+                      index == 0 || index >= comunications.length ? null : comunications[index - 1].fechaCreacion,
                 ),
               );
       },

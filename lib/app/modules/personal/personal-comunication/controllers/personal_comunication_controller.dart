@@ -327,6 +327,8 @@ class PersonalComunicationController extends GetxController {
   @override
   void onClose() {}
 
+  void deleteComunication({required int id}){}
+
   final List<Map> fcategories = [
     {"id": "1", "name": "Notificaciones", "selected": false.obs},
     {"id": "2", "name": "Comunicados", "selected": true.obs},
