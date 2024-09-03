@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class PersonalCreateComunicationController extends GetxController {
+  final isLoading = false.obs;
+  final isProgramated = false.obs;
+  final isDraft = false.obs;
+  
+
+  DateTime? dateProgramatedSelected;
+  TimeOfDay? timeProgramatedSelected;
+
+  Future<void> createComunication() async {
+    isLoading.value = true;
+    await 1.5.delay();
+    isLoading.value = false;
+  }
+}

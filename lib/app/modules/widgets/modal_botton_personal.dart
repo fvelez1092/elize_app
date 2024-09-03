@@ -276,11 +276,11 @@ modalBottomActionsComunication(
                       itemTap(context,
                           text: "Ver comunicación",
                           icon: Icons.remove_red_eye_outlined,
-                          onTap: () => {Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: comunication)}),
+                          onTap: () => {Get.toNamed(Routes.personalComunicationDetail, arguments: comunication)}),
                       EnableWidget(
                         absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
                         child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
-                          Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: comunication);
+                          Get.toNamed(Routes.personalComunicationDetail, arguments: comunication);
                         }),
                       ),
                       if (Get.isRegistered<PersonalComunicationController>())

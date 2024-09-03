@@ -1,9 +1,11 @@
-import 'package:get/get.dart';
-
-import 'package:elize/app/modules/personal/personal-comunication-detail/bindings/personal_comunication_detail_binding.dart';
-import 'package:elize/app/modules/personal/personal-comunication-detail/views/personal_comunication_detail_view.dart';
+import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
 import 'package:elize/app/modules/personal/personal-attendance/bindings/personal_attendance_binding.dart';
 import 'package:elize/app/modules/personal/personal-attendance/views/personal_attendance_view.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/bindings/personal_comunication_detail_binding.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/views/personal_comunication_detail_view.dart';
+import 'package:elize/app/modules/personal/personal-create-comunication/bindings/personal_create_comunication_binding.dart';
+import 'package:elize/app/modules/personal/personal-create-comunication/views/personal_create_comunication_view.dart';
+import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
 import '../data/models/personal/activity_response_model.dart';
@@ -109,9 +111,6 @@ import '../modules/representative/task/bindings/task_binding.dart';
 import '../modules/representative/task/views/task_view.dart';
 import '../modules/representative/terms-conditions/bindings/terms_conditions_binding.dart';
 import '../modules/representative/terms-conditions/views/terms_conditions_view.dart';
-
-import 'package:elize/app/data/models/personal/partial_curse_response_model.dart'
-    as personal_partial_curse;
 
 part 'app_routes.dart';
 
@@ -383,9 +382,14 @@ class AppPages {
       binding: PersonalAttendanceBinding(),
     ),
     GetPage(
-      name: _Paths.PERSONAL_COMUNICATION_DETAIL,
-      page: () => PersonalComunicationDetailView(),
+      name: _Paths.personalComunicationDetail,
+      page: () => const PersonalComunicationDetailView(),
       binding: PersonalComunicationDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.personalCreateComunication,
+      page: () => const PersonalCreateComunicationView(),
+      binding: PersonalCreateComunicationBinding(),
     ),
   ];
 }

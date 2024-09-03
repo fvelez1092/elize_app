@@ -1,5 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_comunications_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -24,10 +23,10 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
     //         ? activity.detalleEntrega.fechaDeberExtendido!
     //         : activity.detalleEntrega.fechaEntrega,
     //     activity.detalleEntrega.fechaActual);
-    var now = DateTime.now();
-    var tiempo = comunication.fechaCreacion != null
-        ? getTiempo(comunication.fechaCreacion!, now)
-        : {"time": 0, "strTime": "", "type": MyTime.days};
+    // var now = DateTime.now();
+    // var tiempo = comunication.fechaCreacion != null
+    //     ? getTiempo(comunication.fechaCreacion!, now)
+    //     : {"time": 0, "strTime": "", "type": MyTime.days};
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
