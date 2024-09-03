@@ -8,6 +8,7 @@ import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:upgrader/upgrader.dart';
@@ -17,6 +18,7 @@ class DashboardView extends StatelessWidget {
 
   DashboardView({super.key});
 
+  bool get isComunicationPersonal => controller.idModuleSelected.value == 7;
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
@@ -116,9 +118,24 @@ class DashboardView extends StatelessWidget {
           ),
           drawer: MyDrawer(),
           floatingActionButton: GlobalMemory.to.isPersonal
-              ? SpeedDialPersonalWidget(
-                  modulosDetalle:
-                      controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ?? [],
+              ? Obx(
+                  () => isComunicationPersonal
+                      ? SizedBox(
+                          width: 51,
+                          height: 51,
+                          child: FloatingActionButton(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            backgroundColor: Get.theme.colorScheme.primary,
+                            foregroundColor: Get.theme.colorScheme.surface,
+                            onPressed: () => Get.toNamed(Routes.personalCreateComunication),
+                            child: const Icon(Icons.edit_outlined),
+                          ),
+                        )
+                      : SpeedDialPersonalWidget(
+                          modulosDetalle:
+                              controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ??
+                                  [],
+                        ),
                 )
               : null,
         ),
