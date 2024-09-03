@@ -83,9 +83,8 @@ class DashboardController extends GetxController {
   goToComunicationFromNotification(
       {required Comunication c, required Tab tab, required int idRepresentative, required int idAccessType}) async {
     //  showModal("title", "message");
-    
+
     if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
-      
       int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
       if (idRepresentative != idRepresentativeActual) {
         var representative =
@@ -208,8 +207,8 @@ class DashboardController extends GetxController {
         }
       }
       // aqui deberia hacer para el caso de personal y en personal mismo
-    }else{
-      // si soy estudiante 
+    } else {
+      // si soy estudiante
       Get.find<ComunicationsController>().onTapComunication(c);
       GlobalMemory.to.dataNotification = null;
     }
