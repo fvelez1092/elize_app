@@ -167,9 +167,8 @@ class PersonalComunication {
       totalReceptores: communication?.totalReceptores ?? totalReceptores,
       totalVistos: communication?.totalVistos ?? totalVistos,
       totalNoVistos: communication?.totalNoVistos ?? totalNoVistos,
-      totalMovil: communication?.totalMovil ??totalMovil,
-      totalWeb: communication?.totalWeb ??totalWeb,
-
+      totalMovil: communication?.totalMovil ?? totalMovil,
+      totalWeb: communication?.totalWeb ?? totalWeb,
       categoria: communication?.categoria ?? categoria,
       prioridad: communication?.prioridad ?? prioridad,
       fechaProgramacion: communication?.fechaProgramacion ?? fechaProgramacion,
@@ -245,6 +244,7 @@ class ComunicacionesDetalle {
   int? idcurso;
   int? idcursoparalelo;
   String? curso;
+  String? cursoParalelo;
   String? paralelo;
   String? seccion;
   String? especialidad;
@@ -253,6 +253,7 @@ class ComunicacionesDetalle {
   bool? agendaVirtual;
   bool? visto;
   DateTime? fechaVisto;
+  String? vistoPlataforma;
   bool? favoritoDetalle;
   bool? importanteDetalle;
   bool? papeleraDetalle;
@@ -272,6 +273,7 @@ class ComunicacionesDetalle {
     this.idcurso,
     this.idcursoparalelo,
     this.curso,
+    this.cursoParalelo,
     this.paralelo,
     this.seccion,
     this.especialidad,
@@ -280,6 +282,7 @@ class ComunicacionesDetalle {
     this.agendaVirtual,
     this.visto,
     this.fechaVisto,
+    this.vistoPlataforma,
     this.favoritoDetalle,
     this.importanteDetalle,
     this.papeleraDetalle,
@@ -300,6 +303,7 @@ class ComunicacionesDetalle {
         idcurso: json["idcurso"],
         idcursoparalelo: json["idcursoparalelo"],
         curso: json["curso"],
+        cursoParalelo: json["cursoParalelo"],
         paralelo: json["paralelo"],
         seccion: json["seccion"],
         especialidad: json["especialidad"],
@@ -308,6 +312,7 @@ class ComunicacionesDetalle {
         agendaVirtual: json["agenda_virtual"],
         visto: json["visto"],
         fechaVisto: json["fecha_visto"] == null ? null : DateTime.parse(json["fecha_visto"]),
+        vistoPlataforma: json["visto_plataforma"],
         favoritoDetalle: json["favorito_detalle"],
         importanteDetalle: json["importante_detalle"],
         papeleraDetalle: json["papelera_detalle"],
@@ -320,33 +325,33 @@ class ComunicacionesDetalle {
         estadoDetalle: json["estado_detalle"],
       );
 
-  Map<String, dynamic> toJson() => {
-        "tipo_comunicacion": tipoComunicacion,
-        "idreceptor": idreceptor,
-        "receptor": receptor,
-        "foto_matricula": fotoMatricula?.toJson(),
-        "idreceptor2": idreceptor2,
-        "receptor2": receptor2,
-        "idcurso": idcurso,
-        "idcursoparalelo": idcursoparalelo,
-        "curso": curso,
-        "paralelo": paralelo,
-        "seccion": seccion,
-        "especialidad": especialidad,
-        "estado_matricula": estadoMatricula,
-        "estado_estudiante": estadoEstudiante,
-        "agenda_virtual": agendaVirtual,
-        "visto": visto,
-        "fecha_visto": fechaVisto?.toIso8601String(),
-        "favorito_detalle": favoritoDetalle,
-        "importante_detalle": importanteDetalle,
-        "papelera_detalle": papeleraDetalle,
-        "fecha_creacion_detalle": fechaCreacionDetalle?.toIso8601String(),
-        "fecha_actualizacion_detalle": fechaActualizacionDetalle?.toIso8601String(),
-        "creado_detalle": creadoDetalle,
-        "modificado_detalle": modificadoDetalle,
-        "estado_detalle": estadoDetalle,
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "tipo_comunicacion": tipoComunicacion,
+  //       "idreceptor": idreceptor,
+  //       "receptor": receptor,
+  //       "foto_matricula": fotoMatricula?.toJson(),
+  //       "idreceptor2": idreceptor2,
+  //       "receptor2": receptor2,
+  //       "idcurso": idcurso,
+  //       "idcursoparalelo": idcursoparalelo,
+  //       "curso": curso,
+  //       "paralelo": paralelo,
+  //       "seccion": seccion,
+  //       "especialidad": especialidad,
+  //       "estado_matricula": estadoMatricula,
+  //       "estado_estudiante": estadoEstudiante,
+  //       "agenda_virtual": agendaVirtual,
+  //       "visto": visto,
+  //       "fecha_visto": fechaVisto?.toIso8601String(),
+  //       "favorito_detalle": favoritoDetalle,
+  //       "importante_detalle": importanteDetalle,
+  //       "papelera_detalle": papeleraDetalle,
+  //       "fecha_creacion_detalle": fechaCreacionDetalle?.toIso8601String(),
+  //       "fecha_actualizacion_detalle": fechaActualizacionDetalle?.toIso8601String(),
+  //       "creado_detalle": creadoDetalle,
+  //       "modificado_detalle": modificadoDetalle,
+  //       "estado_detalle": estadoDetalle,
+  //     };
 }
 
 class FotoMatricula {

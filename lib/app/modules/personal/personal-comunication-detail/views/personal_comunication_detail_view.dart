@@ -33,7 +33,7 @@ class PersonalComunicationDetailView extends GetView<PersonalComunicationDetailC
 
   BodyWidget containerMain() {
     return BodyWidget(children: [
-      ContainerDetailComunicationWidget(comunication: controller.comunication, loading: controller.isLoading),
+      ContainerDetailComunicationWidget(loading: controller.isLoading),
     ]);
   }
 }

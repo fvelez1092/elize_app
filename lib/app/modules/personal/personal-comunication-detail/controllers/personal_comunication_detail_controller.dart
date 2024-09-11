@@ -12,6 +12,8 @@ class PersonalComunicationDetailController extends GetxController {
   late bool isPersonal;
   PersonalComunicationProvider pp;
 
+  PersonalComunication get getComunication => comunication;
+
   PersonalComunicationDetailController({required this.pp});
 
   @override

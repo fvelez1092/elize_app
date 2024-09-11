@@ -15,16 +15,46 @@ class InfoPeopleComunicationWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         item(title: "Leídos", value: read),
-        const Icon(Icons.keyboard_double_arrow_right_sharp),
+        Column(
+          children: [
+            Text(
+              "",
+              style: TextStyle(
+                  color: Get.theme.colorScheme.primaryContainer,
+                  fontSize: Get.height < 700
+                      ? 12
+                      : Get.height < 750
+                          ? 13
+                          : 14),
+            ),
+            const SizedBox(height: 5),
+            const Icon(Icons.keyboard_double_arrow_right_sharp),
+          ],
+        ),
         item(title: "Móvil", value: movil),
         item(title: "Web", value: web),
         // divider
-        const SizedBox(
-          height: 25,
-          child: VerticalDivider(
-            color: Colors.black,
-            thickness: 1,
-          ),
+        Column(
+          children: [
+            Text(
+              "",
+              style: TextStyle(
+                  color: Get.theme.colorScheme.primaryContainer,
+                  fontSize: Get.height < 700
+                      ? 12
+                      : Get.height < 750
+                          ? 13
+                          : 14),
+            ),
+            const SizedBox(height: 5),
+            const SizedBox(
+              height: 25,
+              child: VerticalDivider(
+                color: Colors.black,
+                thickness: 1,
+              ),
+            ),
+          ],
         ),
         item(title: "no leídos", value: dontRead, colorValue: Get.theme.colorScheme.primaryContainer),
       ],

@@ -259,7 +259,7 @@ modalBottomActionsComunication(
             children: [
               ...topModal(
                 title: "Opciones",
-                subtitle: "Modifica la comunicación seleccionada",
+                subtitle: "Opciones de la comunicación selecionada",
                 divider: true,
                 centerTitleHeight: true,
               ),
@@ -314,7 +314,7 @@ modalBottomActionsComunication(
 
 modalBottomViewStudents(
   context, {
-  required List<Map> students,
+  required List<ComunicacionesDetalle> students,
   required Widget info,
 }) {
   // var length = 10;
@@ -342,26 +342,45 @@ modalBottomViewStudents(
                 divider: true,
                 centerTitleHeight: true,
               ),
+              SizedBox(
+                height: Get.height < 700
+                    ? 5
+                    : Get.height < 750
+                        ? 7
+                        : 10,
+              ),
               Padding(
-                  padding: EdgeInsets.symmetric(
-                      vertical: Get.height < 700
-                          ? 5
-                          : Get.height < 750
-                              ? 7
-                              : 10,
-                      horizontal: 20),
-                  child: Column(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      info,
-                      const SizedBox(
-                        height: 10,
+                padding: const EdgeInsets.symmetric(
+                    // vertical: Get.height < 700
+                    //     ? 5
+                    //     : Get.height < 750
+                    //         ? 7
+                    //         : 10,
+                    horizontal: 20),
+                child: info,
+              ),
+              Expanded(
+                child: Padding(
+                    // color: Colors.red.shade100,
+                    padding: const EdgeInsets.symmetric(
+                        // vertical: Get.height < 700
+                        //     ? 5
+                        //     : Get.height < 750
+                        //         ? 7
+                        //         : 10,
+                        horizontal: 20),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          ...students.map((e) => ItemStudentComunicationWidget(student: e)).toList()
+                        ],
                       ),
-                      const ItemStudentComunicationWidget(),
-                      const ItemStudentComunicationWidget(),
-                      const ItemStudentComunicationWidget(),
-                    ],
-                  ))
+                    )),
+              )
             ],
           ),
         );
@@ -766,7 +785,7 @@ List<Widget> topModal(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   // mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text(title.capitalize!,
+                    Text(title.capitalizeFirst!,
                         style: TextStyle(
                           fontSize: Get.height < 750 ? 14 : 16,
                           fontWeight: FontWeight.w600,

@@ -23,13 +23,9 @@ class FileHtmlWidget extends StatelessWidget {
       // width: double.infinity,
       // height: 400,
       margin: margin,
-      padding: EdgeInsets.symmetric(
-          horizontal: Get.height < 750 ? 12 : 15,
-          vertical: Get.height < 750 ? 5 : 7),
+      padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 4 : 5),
       decoration: BoxDecoration(
-          color: isDark
-              ? Get.theme.colorScheme.onBackground
-              : Get.theme.colorScheme.surface,
+          color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(100)),
 
       child: HtmlWidget(
@@ -47,7 +43,7 @@ class FileHtmlWidget extends StatelessWidget {
         }">$name</a>
       ''',
         textStyle: TextStyle(
-          fontSize: Get.height < 750 ? 10 : 12,
+          fontSize: Get.height < 750 ? 12 : 14,
           // fontWeight: FontWeight.w600,
         ),
       ),
