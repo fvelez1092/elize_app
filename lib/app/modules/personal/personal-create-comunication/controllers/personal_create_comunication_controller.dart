@@ -5,7 +5,6 @@ class PersonalCreateComunicationController extends GetxController {
   final isLoading = false.obs;
   final isProgramated = false.obs;
   final isDraft = false.obs;
-  
 
   DateTime? dateProgramatedSelected;
   TimeOfDay? timeProgramatedSelected;
@@ -16,8 +15,15 @@ class PersonalCreateComunicationController extends GetxController {
     isLoading.value = false;
   }
 
-   final typeComSelected = "0".obs;
+  final typeComSelected = "0".obs;
   List curseParalelo = [
     {"id": "0", "name": "Tipo de comunicación *"},
   ];
+
+  @override
+  void onInit() {
+    // PersonalComunicationController pcc = Get.find();
+
+    super.onInit();
+  }
 }
