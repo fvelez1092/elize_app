@@ -4,6 +4,7 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -237,7 +238,14 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                   margin: GlobalMemory.to.padding,
                   isContainer: true,
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  children: const []))
+                  children: [
+                MyDropDownFilledWidget(
+                  selected: controller.typeComSelected,
+                  list: controller.curseParalelo,
+                  haveMargin: true,
+                  // color: Get.theme.colorScheme.surface,
+                ),
+              ]))
         ],
       ),
     );

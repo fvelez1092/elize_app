@@ -1,20 +1,43 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:get/get.dart';
 
 class PersonalComunicationDetailController extends GetxController {
   final isLoading = true.obs;
   late PersonalComunication comunication;
+  late bool isPersonal;
+  PersonalComunicationProvider pp;
+
+  PersonalComunicationDetailController({required this.pp});
 
   @override
   void onInit() {
-    comunication = Get.arguments as PersonalComunication;
+    comunication = Get.arguments["comunication"];
+    isPersonal = Get.arguments["isPersonal"];
     fetchDetail();
     super.onInit();
   }
 
   Future<void> fetchDetail() async {
-    isLoading(true);
-    await Future.delayed(const Duration(seconds: 2));
-    isLoading(false);
+    try {
+      isLoading.value = true;
+      var response = await pp.getDetailComunication(
+          idEncabezado: comunication.idEncabezado!, isPersonal: isPersonal, token: dashboardController.modules.token);
+      if (response.ok ?? false) {
+        comunication = comunication.copyWith(communication: response.datos![0]);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

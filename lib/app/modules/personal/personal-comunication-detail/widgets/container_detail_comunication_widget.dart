@@ -1,16 +1,24 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/widgets/info_people_comunication_widget.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_comunications_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/file_html_widget.dart';
+import 'package:elize/app/modules/widgets/item_splash_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ContainerDetailComunicationWidget extends StatelessWidget {
-  ContainerDetailComunicationWidget({super.key, required this.comunication, required this.loading});
-  final PersonalComunication comunication;
-  final RxBool loading;
+  ContainerDetailComunicationWidget({
+    super.key,
+    // super.key, required this.comunication, required this.loading
+  });
+
+  final PersonalComunicationDetailController pc = Get.find();
 
   final TextStyle style = TextStyle(
       fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
@@ -18,6 +26,8 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
       fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w700, color: Get.theme.colorScheme.primaryContainer);
   @override
   Widget build(BuildContext context) {
+    final PersonalComunication comunication = pc.comunication;
+    final RxBool loading = pc.isLoading;
     // var tiempo = getTiempo(
     //     activity.detalleEntrega.habilitarPlazoExtendido
     //         ? activity.detalleEntrega.fechaDeberExtendido!
@@ -48,24 +58,34 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
           //       style: style),
           //   SizedBox(height: Get.height < 750 ? 7 : 10)
           // ],
-          ...itemValue(
-            title: "Fecha de creación:",
-            value:
-                "${mapDays[comunication.fechaCreacion!.weekday]!} ${comunication.fechaCreacion!.day} de ${mapMonths[comunication.fechaCreacion!.month]} del ${comunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(comunication.fechaCreacion!)}",
-          ),
-          ...itemValue(
-              title: "Fecha de programación:",
-              value:
-                  "${mapDays[comunication.fechaCreacion!.weekday]!} ${comunication.fechaCreacion!.day} de ${mapMonths[comunication.fechaCreacion!.month]} del ${comunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(comunication.fechaCreacion!)}"),
-
-          ...itemValue(title: "Forma de envío:", value: comunication.forma?.name ?? "sin forma"),
+          if ((comunication.programado ?? false)) ...[
+            SizedBox(height: Get.height < 750 ? 7 : 10),
+            Text("Fecha de programación:", style: style2),
+            SizedBox(height: Get.height < 750 ? 3 : 5),
+            Obx(
+              () => Skeletonizer(
+                enabled: loading.value,
+                child: Text(
+                    comunication.fechaProgramacion == null
+                        ? "Sin fecha de programación"
+                        : "${mapDays[comunication.fechaProgramacion!.weekday]!} ${comunication.fechaProgramacion!.day} de ${mapMonths[comunication.fechaProgramacion!.month]} del ${comunication.fechaProgramacion!.year}, ${DateFormat("HH:mm:ss ").format(comunication.fechaProgramacion!)}",
+                    style: style),
+              ),
+            ),
+          ],
+          // ...itemValue(
+          //     title: "Fecha de programación:",
+          //     value: loading.value
+          //         ? ""
+          //         : "${mapDays[comunication.fechaActualizacionEncabezado!.weekday]!} ${comunication.fechaActualizacionEncabezado!.day} de ${mapMonths[comunication.fechaActualizacionEncabezado!.month]} del ${comunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(comunication.fechaActualizacionEncabezado!)}"),
+          // ...itemValue(title: "Forma de envío:", value: comunication.forma?.name ?? "sin forma"),
           // cursos
-          SizedBox(height: Get.height < 750 ? 7 : 10),
-          Text("Cursos", style: style2),
-          SizedBox(height: Get.height < 750 ? 3 : 5),
-          Text("Octavo - A [Matutino]", style: style),
-          SizedBox(height: Get.height < 750 ? 3 : 5),
-          Text("Noveno - B [Matutino]", style: style),
+          // SizedBox(height: Get.height < 750 ? 7 : 10),
+          // Text("Cursos", style: style2),
+          // SizedBox(height: Get.height < 750 ? 3 : 5),
+          // Text("Octavo - A [Matutino]", style: style),
+          // SizedBox(height: Get.height < 750 ? 3 : 5),
+          // Text("Noveno - B [Matutino]", style: style),
 
           SizedBox(height: Get.height < 750 ? 7 : 10),
 
@@ -99,14 +119,79 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                               : 16,
                     ),
                   ],
-                )
+                ),
+              if (comunication.idforma != 2) ...[
+                const SizedBox(width: 5),
+                // icon button por view students
+                ItemSplashWidget(
+                  onTap: () => modalBottomViewStudents(context,
+                      students: [], info: const InfoPeopleComunicationWidget(read: 12, movil: 1, web: 1, dontRead: 10)),
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.surface,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: Icon(
+                      Icons.remove_red_eye_outlined,
+                      color: Get.theme.colorScheme.onPrimaryContainer,
+                      size: Get.height < 700
+                          ? 14
+                          : Get.height < 750
+                              ? 15
+                              : 16,
+                    ),
+                  ),
+                ),
+              ]
             ],
           ),
           ...itemValue(title: "Asunto:", value: comunication.asunto ?? "sin asunto"),
           // detalle
-          ...itemValue(title: "Detalle:", value: "Detalle de la comunicación"),
+          // ...itemValue(title: "Detalle:", value: "Detalle de la comunicación"),
+
+          SizedBox(height: Get.height < 750 ? 7 : 10),
+          Text("Detalle:", style: style2),
+          SizedBox(height: Get.height < 750 ? 3 : 5),
+          Obx(
+            () => Skeletonizer(
+              enabled: loading.value,
+              child: Text(comunication.detalle ?? "Sin detalle", style: style),
+            ),
+          ),
           // archjivos
-          ...itemValue(title: "Archivos:", value: "Archivo de la comunicación"),
+          // ...itemValue(title: "Archivos:", value: "Archivo de la comunicación"),
+          if ((comunication.archivos ?? false)) ...[
+            SizedBox(height: Get.height < 750 ? 7 : 10),
+            Text("Fecha de programación:", style: style2),
+            SizedBox(height: Get.height < 750 ? 3 : 5),
+            Obx(
+              () => Skeletonizer(
+                enabled: loading.value,
+                child: comunication.archivosDetalle != null
+                    ? Text("sin archivos", style: style)
+                    : Wrap(
+                        children: comunication.archivosDetalle!
+                            .map(
+                              (element) => FileHtmlWidget(
+                                name: element.nombre,
+                                urlFile: element.path,
+                                margin: const EdgeInsets.only(bottom: 10),
+                                isDark: false,
+                              ),
+                            )
+                            .toList(),
+                      ),
+              ),
+            ),
+          ],
+
+          // ccreado
+
+          ...itemValue(
+              title: "Creado:",
+              value:
+                  "${mapDays[comunication.fechaCreacion!.weekday]!} ${comunication.fechaCreacion!.day} de ${mapMonths[comunication.fechaCreacion!.month]} del ${comunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(comunication.fechaCreacion!)}"),
           // modificacion
           ...itemValue(title: "Modificado:", value: "Modificación de la comunicación"),
           // estado
@@ -226,7 +311,12 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
       SizedBox(height: Get.height < 750 ? 7 : 10),
       Text(title, style: style2),
       SizedBox(height: Get.height < 750 ? 3 : 5),
-      Obx(() => Skeletonizer(enabled: loading.value, child: Text(value, style: style))),
+      Obx(
+        () => Skeletonizer(
+          enabled: loading.value,
+          child: Text(value, style: style),
+        ),
+      ),
     ];
   }
 }

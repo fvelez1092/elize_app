@@ -42,4 +42,22 @@ class PersonalComunicationProvider extends GetConnect {
     // //print(response.body);
     return response.body;
   }
+
+  Future <PersonalComunicationResponseModel> getDetailComunication({
+    required int idEncabezado,
+    required bool isPersonal,
+    required String token
+  })async{
+
+    final response = await get(
+    '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal',
+     headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+    return response.body;
+
+  }
 }

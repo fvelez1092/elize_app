@@ -6,7 +6,7 @@ class PersonalComunicationDetailBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<PersonalComunicationDetailController>(
-      () => PersonalComunicationDetailController(),
+      () => PersonalComunicationDetailController(pp: Get.find()),
     );
   }
 }

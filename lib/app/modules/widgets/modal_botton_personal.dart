@@ -5,6 +5,7 @@ import 'package:elize/app/data/models/personal/partial_curse_response_model.dart
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/widgets/item_student_comunication_widget.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_Resource_widget.dart';
@@ -276,7 +277,10 @@ modalBottomActionsComunication(
                       itemTap(context,
                           text: "Ver comunicación",
                           icon: Icons.remove_red_eye_outlined,
-                          onTap: () => {Get.toNamed(Routes.personalComunicationDetail, arguments: comunication)}),
+                          onTap: () => {
+                                Get.toNamed(Routes.personalComunicationDetail,
+                                    arguments: {"comunication": comunication, "isPersonal": isPersonal})
+                              }),
                       EnableWidget(
                         absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
                         child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
@@ -300,6 +304,62 @@ modalBottomActionsComunication(
                             }
                           }),
                         ),
+                    ],
+                  ))
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomViewStudents(
+  context, {
+  required List<Map> students,
+  required Widget info,
+}) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+
+      builder: (builder) {
+        return SizedBox(
+          height: Get.height * 0.75,
+          child: Column(
+            // mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...topModal(
+                title: "Personas de la comunicación",
+                // subtitle: "Modifica o elimina la actividad seleccionada",
+                divider: true,
+                centerTitleHeight: true,
+              ),
+              Padding(
+                  padding: EdgeInsets.symmetric(
+                      vertical: Get.height < 700
+                          ? 5
+                          : Get.height < 750
+                              ? 7
+                              : 10,
+                      horizontal: 20),
+                  child: Column(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      info,
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      const ItemStudentComunicationWidget(),
+                      const ItemStudentComunicationWidget(),
+                      const ItemStudentComunicationWidget(),
                     ],
                   ))
             ],

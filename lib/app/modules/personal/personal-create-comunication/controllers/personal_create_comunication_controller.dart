@@ -15,4 +15,9 @@ class PersonalCreateComunicationController extends GetxController {
     await 1.5.delay();
     isLoading.value = false;
   }
+
+   final typeComSelected = "0".obs;
+  List curseParalelo = [
+    {"id": "0", "name": "Tipo de comunicación *"},
+  ];
 }
