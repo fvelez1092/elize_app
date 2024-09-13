@@ -4,6 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -127,7 +128,8 @@ class DashboardView extends StatelessWidget {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             backgroundColor: Get.theme.colorScheme.primary,
                             foregroundColor: Get.theme.colorScheme.surface,
-                            onPressed: () => Get.toNamed(Routes.personalCreateComunication),
+                            onPressed: () => Get.toNamed(Routes.personalCreateComunication,
+                                arguments: Get.find<PersonalComunicationController>().isPersonal),
                             child: const Icon(Icons.edit_outlined),
                           ),
                         )

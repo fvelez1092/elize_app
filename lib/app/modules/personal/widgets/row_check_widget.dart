@@ -1,3 +1,5 @@
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,6 +12,7 @@ class RowCheckWidget extends StatelessWidget {
     this.height = 40,
     this.withoutHeight = false,
     this.onTap,
+    this.urlImage,
     // this.enabled = true,
   });
 
@@ -20,6 +23,7 @@ class RowCheckWidget extends StatelessWidget {
   final bool withoutHeight;
   final VoidCallback? onTap;
   // final bool enabled;
+  final String? urlImage;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +76,53 @@ class RowCheckWidget extends StatelessWidget {
                 // ),
               ),
               // const SizedBox(width: 10),
+              if (urlImage != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(100),
+                  child: CircleAvatar(
+                      radius: Get.height < 700
+                          ? 20
+                          : Get.height < 750
+                              ? 22
+                              : 24,
+                      backgroundColor: Colors.transparent,
+                      child: Obx(
+                        () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                            ? FadeInImage.assetNetwork(
+                                fadeInCurve: Curves.easeIn,
+                                placeholder: "assets/images/app_logo2.png",
+                                fit: BoxFit.cover,
+                                image:
+                                    // Image.network(
+                                    "$filesUrl/${urlImage!}",
+                                // height: Get.height < 750 ? 50 : 54,
+                                // width: Get.height < 750 ? 50 : 54,
+                                imageErrorBuilder: (_, e, a) => Image.asset(
+                                  "assets/images/app_logo2.png",
+                                  // width: 80,
+                                  // height: 80,
+                                  fit: BoxFit.contain,
+                                  // color: Get.theme.colorScheme.onSurface,
+                                ),
+                                // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),
+                                // width: 40,
+                                // height: 40,
+                                //   fit: BoxFit.contain,
+                                // ),
+                              )
+                            : Image.asset(
+                                "assets/images/app_logo2.png",
+                                // width: 80,
+                                // height: 80,
+                                fit: BoxFit.contain,
+                                // color: Get.theme.colorScheme.onSurface,
+                              ),
+                      )),
+                ),
+                const SizedBox(
+                  width: 7,
+                )
+              ],
               Expanded(child: child),
               if (tooltipText != null)
                 SizedBox(

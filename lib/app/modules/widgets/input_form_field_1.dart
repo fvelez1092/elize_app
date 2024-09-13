@@ -93,11 +93,11 @@ class InputWidget extends StatelessWidget {
           hintText: hintText,
           hintStyle: TextStyle(
             color: Get.theme.colorScheme.onSurface,
-            fontSize: height < 750
-                ? 11
-                : height < 750
-                    ? 11
-                    : 12,
+            fontSize: Get.height < 700
+                ? 12
+                : Get.height < 750
+                    ? 13
+                    : 14,
             height: 1.5,
           ),
           prefixIcon: prefixicon,

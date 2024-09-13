@@ -143,9 +143,7 @@ class CreateActivityController extends GetxController {
               : "1";
       studentsPick.value = edit!.estudiantes == null && edit!.estudiantes!.isEmpty
           ? []
-          : edit!.estudiantes!
-              .map((e) => StudentPick(id: e.id!, estudiante: e.estudiante!, selected: true.obs))
-              .toList();
+          : edit!.estudiantes!.map((e) => StudentPick(id: e.id!, nombre: e.estudiante!, selected: true.obs)).toList();
       isCalificable.value = edit!.calificable;
       showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
       canUploadFiles.value = edit!.archivos;

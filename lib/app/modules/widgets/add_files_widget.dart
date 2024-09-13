@@ -55,11 +55,12 @@ class AddFilesWidget extends StatelessWidget {
                 children: files.map((file) => itemFileNew(file, files.indexOf(file))).toList(),
               )
             : const SizedBox.shrink()),
-        Obx(() => filesOld != null && filesOld!.isNotEmpty
-            ? Column(
-                children: filesOld!.map((file) => itemFileOld(file, filesOld!.indexOf(file))).toList(),
-              )
-            : const SizedBox.shrink()),
+        if (filesOld != null)
+          Obx(() => filesOld != null && filesOld!.isNotEmpty
+              ? Column(
+                  children: filesOld!.map((file) => itemFileOld(file, filesOld!.indexOf(file))).toList(),
+                )
+              : const SizedBox.shrink()),
       ],
     );
   }

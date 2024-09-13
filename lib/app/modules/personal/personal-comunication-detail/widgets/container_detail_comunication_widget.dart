@@ -4,7 +4,6 @@ import 'package:elize/app/modules/personal/personal-comunication-detail/widgets/
 import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_comunications_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
-import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
@@ -92,7 +91,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
           SizedBox(height: Get.height < 750 ? 7 : 10),
 
           Text("Personas:", style: style2),
-          SizedBox(height: Get.height < 750 ? 3 : 5),
+          if (pc.getComunication.idforma == 2) SizedBox(height: Get.height < 750 ? 3 : 5),
           Obx(
             () => Skeletonizer(
               enabled: loading.value,
@@ -128,31 +127,28 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                   if (pc.getComunication.idforma != 2) ...[
                     const SizedBox(width: 5),
                     // icon button por view students
-                    ItemSplashWidget(
-                      onTap: () => modalBottomViewStudents(context,
-                          students: pc.getComunication.comunicacionesDetalle!,
-                          info: InfoPeopleComunicationWidget(
-                              read: pc.getComunication.totalVistos ?? 0,
-                              movil: pc.getComunication.totalMovil ?? 0,
-                              web: pc.getComunication.totalWeb ?? 0,
-                              dontRead: pc.getComunication.totalNoVistos ?? 0)),
-                      decoration: BoxDecoration(
-                        color: Get.theme.colorScheme.surface,
-                        borderRadius: BorderRadius.circular(5),
+                    SizedBox(
+                      width: 150,
+                      height: 35,
+                      child: TextButton(
+                        style: ButtonStyle(
+                          
+                            // padding: MaterialStateProperty.all(const EdgeInsets.all(20)),
+                            backgroundColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
+                            foregroundColor: MaterialStateProperty.all(Get.theme.colorScheme.surface)),
+                        // backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
+                        onPressed: () => modalBottomViewStudents(context,
+                            students: pc.getComunication.comunicacionesDetalle!,
+                            info: InfoPeopleComunicationWidget(
+                                read: pc.getComunication.totalVistos ?? 0,
+                                movil: pc.getComunication.totalMovil ?? 0,
+                                web: pc.getComunication.totalWeb ?? 0,
+                                dontRead: pc.getComunication.totalNoVistos ?? 0)),
+                        child: const Text("ver estudiantes"),
+                        // text: "ver personas",
+                        // fontSize: 12,
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(5.0),
-                        child: Icon(
-                          Icons.remove_red_eye_outlined,
-                          color: Get.theme.colorScheme.onPrimaryContainer,
-                          size: Get.height < 700
-                              ? 14
-                              : Get.height < 750
-                                  ? 15
-                                  : 16,
-                        ),
-                      ),
-                    ),
+                    )
                   ]
                 ],
               ),

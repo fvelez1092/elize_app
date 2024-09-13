@@ -11,7 +11,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
     this.type = Map,
     this.haveMargin = true,
     this.onChanged,
-    this.height = 45,
+    this.height = 50,
     this.color,
     this.fontWeight,
     this.onTap,
@@ -41,6 +41,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(5),
           color: color ?? Get.theme.colorScheme.onBackground,
         ),
+        alignment: Alignment.center,
         child: list.isNotEmpty
             ? DropdownButtonFormField(
                 decoration: const InputDecoration(
@@ -75,7 +76,11 @@ class MyDropDownFilledWidget extends StatelessWidget {
                       style: TextStyle(
                         color: Get.theme.colorScheme.onSurface,
                         fontWeight: fontWeight ?? FontWeight.normal,
-                        fontSize:  12,
+                        fontSize: Get.height < 700
+                            ? 12
+                            : Get.height < 750
+                                ? 13
+                                : 14,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/personal/student_pick_response_model.dart';
+import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
@@ -8,24 +8,29 @@ import 'package:get/get.dart';
 import '../controllers/student_pick_controller.dart';
 
 class StudentPickView extends GetView<StudentPickController> {
-  const StudentPickView({super.key});
+  const StudentPickView({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    var students = Get.arguments as List<StudentPick>;
+    var students = Get.arguments;
+    final String? title = Get.parameters["title"];
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.background,
       body: SafeArea(
         child: Column(
           children: [
-            MyAppBarWidget(
-              text: "Seleccionar estudiantes",
-              onPressedBack: () {
-                // if (controller.isLoading.value) return;
-                Get.back();
-              },
-              showChangeRepresentative: false,
-            ),
+            Obx(() => MyAppBarWidget(
+                  text: title != null
+                      ? "$title (${students.where((element) => element.selected.value == true).length})"
+                      : "Seleccionar estudiantes (${students.where((element) => element.selected.value == true).length})",
+                  onPressedBack: () {
+                    // if (controller.isLoading.value) return;
+                    Get.back();
+                  },
+                  showChangeRepresentative: false,
+                )),
             Expanded(
                 child: Container(
               // height: 500,
@@ -48,9 +53,31 @@ class StudentPickView extends GetView<StudentPickController> {
                     ),
                 itemCount: students.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return RowCheckWidget(
-                    value: students[index].selected,
-                    child: Text(students[index].estudiante),
+                  return Container(
+                    margin: const EdgeInsets.symmetric(vertical: 3.0),
+                    child: RowCheckWidget(
+                      value: students[index].selected,
+                      urlImage: students[index].runtimeType == Repector ? students[index].foto?.path : null,
+                      // height: 100,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            students[index].nombre,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (students[index].runtimeType == Repector && students[index].foto?.path != null)
+                            Text(
+                              students[index].cursoParalelo,
+                              style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontSize: 11),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                        ],
+                      ),
+                    ),
                   );
                 },
               ),

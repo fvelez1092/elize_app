@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BodyWidget extends StatelessWidget {
-  const BodyWidget({super.key, required this.children, this.crossAxisAlignment, this.isContainer = false, this.margin});
+  const BodyWidget({super.key, required this.children, this.crossAxisAlignment, this.isContainer = false, this.margin, this.padding});
   final List<Widget> children;
   final CrossAxisAlignment? crossAxisAlignment;
   final bool isContainer;
   final EdgeInsetsGeometry? margin;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +24,7 @@ class BodyWidget extends StatelessWidget {
       // padding: isContainer
       //     ? EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left)
       //     : null,
+      padding: padding,
       height: double.infinity,
       width: double.infinity,
       child: Container(
