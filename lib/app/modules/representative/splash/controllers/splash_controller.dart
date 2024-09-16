@@ -136,7 +136,8 @@ class SplashController extends GetxController {
                 await GlobalMemory.to.savePeriodSelected(0);
                 nextRoute = Routes.representatives;
               }
-            }
+            }else{
+
             if (GlobalMemory.to.accessType.periodosEstudiante != null) {
               if (GlobalMemory.to.accessType.periodosEstudiante!.length == 1) {
                 await GlobalMemory.to.savePeriodStudentSelected(0);
@@ -147,6 +148,7 @@ class SplashController extends GetxController {
               }
             } else {
               nextRoute = Routes.representatives;
+            }
             }
           }
 

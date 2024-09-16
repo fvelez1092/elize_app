@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/add_files_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
@@ -15,341 +14,340 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: Column(
-          children: [
-            // simulate safeArea
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            children: [
+              // simulate safeArea
 
-            MyAppBarWidget(
-              text: 'Registrar comunicación',
-              onPressedBack: Get.back,
-              actions: [
-                InkWell(
-                  onTap: () async {
-                    if (controller.isLoading.value) return;
-                    var response = await confirmAlert(text: "¿Está seguro de registrar la comunicación?");
-                    if (response == true) {
-                      controller.createComunication();
-                    }
-                  },
-                  child: Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Get.theme.colorScheme.surface,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: const Icon(Icons.save_outlined)),
-                ),
-                // ),
-                // menu de opciones
-                // PopupMenuButton(
-                //   icon: const Icon(Icons.more_vert),
-                //   itemBuilder: (context) => [
-                //     PopupMenuItem(
-                //         value: 1,
-                //         child: const Row(
-                //           children: [
-                //             Icon(Icons.timer_outlined),
-                //             SizedBox(width: 10),
-                //             Text("Programar comunicación"),
-                //           ],
-                //         ),
-                //         onTap: () async => {
-                //               await 0.3.delay(),
-                //               // si tengo un foco de teclado cerrarlo
-                //               // si el widget esta montado
-                //               // ignore: use_build_context_synchronously
-                //               if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
-                //               // Get.back(),
-                //               // showModal("title", "message"),
-                //               showSelectDateTime(
-                //                   text: "Programar comunicación",
-                //                   fecha: controller.dateProgramatedSelected,
-                //                   callback: (DateTime? date, TimeOfDay? time) => {
-                //                         controller.isProgramated.value = false,
-                //                         controller.isProgramated.value = true,
-
-                //                         controller.dateProgramatedSelected = date,
-                //                         controller.timeProgramatedSelected = time,
-                //                         controller.isProgramated.value = date != null && time != null,
-                //                         controller.isDraft.value =
-                //                             controller.isProgramated.value ? false : controller.isDraft.value,
-                //                         // controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
-                //                       },
-                //                   time: controller.timeProgramatedSelected),
-                //             }),
-                //     PopupMenuItem(
-                //         value: 1,
-                //         child: const Row(
-                //           children: [
-                //             Icon(Icons.folder_outlined),
-                //             SizedBox(width: 10),
-                //             Text("Guardar en borrador"),
-                //           ],
-                //         ),
-                //         onTap: () async {
-                //           // si esta programada mostrar alerta de que no se programara y solo se pondra en borrador
-                //           if (controller.isProgramated.value) {
-                //             var response = await confirmAlert(
-                //                 text:
-                //                     "No se puede programar una comunicación y guardarla en borrador, ¿Desea continuar?");
-                //             if (response ?? false) {
-                //               controller.isDraft.value = true;
-                //               controller.isProgramated.value = false;
-                //               controller.dateProgramatedSelected = null;
-                //               controller.timeProgramatedSelected = null;
-                //             }
-                //           } else {
-                //             controller.isDraft.value = true;
-                //           }
-                //         })
-                //   ],
-                // ),
-              ],
-            ),
-            // Obx(
-            //   () => controller.isProgramated.value
-            //       ? Container(
-            //           width: Get.width,
-            //           padding: const EdgeInsets.symmetric(
-            //             horizontal: 15,
-            //           ),
-            //           margin: EdgeInsets.only(
-            //             left: GlobalMemory.to.padding.left,
-            //             right: GlobalMemory.to.padding.left,
-            //             // top: GlobalMemory.to.padding.left,
-            //           ),
-            //           decoration: BoxDecoration(
-            //             // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
-            //             borderRadius: BorderRadius.circular(5),
-
-            //             // elevacion
-            //           ),
-            //           child: Row(
-            //             crossAxisAlignment: CrossAxisAlignment.center,
-            //             children: [
-            //               Expanded(
-            //                 child: Text(
-            //                   "La comunicación será programada para el ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat("HH:mm").format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
-            //                   style: TextStyle(
-            //                     color: ColorsApp.black,
-            //                     fontWeight: FontWeight.normal,
-            //                     fontSize: Get.height < 750 ? 11 : 12,
-            //                   ),
-            //                   textAlign: TextAlign.justify,
-            //                 ),
-            //               ),
-            //               const SizedBox(width: 10),
-            //               // icon to delete
-            //               ItemSplashWidget(
-            //                 decoration: BoxDecoration(
-            //                   color: ColorsApp.white,
-            //                   borderRadius: BorderRadius.circular(100),
-            //                 ),
-            //                 onTap: () {
-            //                   controller.isProgramated.value = false;
-            //                   controller.dateProgramatedSelected = null;
-            //                   controller.timeProgramatedSelected = null;
-            //                 },
-            //                 child: const Padding(
-            //                   padding: EdgeInsets.all(4.0),
-            //                   child: Icon(
-            //                     Icons.close,
-            //                     color: ColorsApp.black,
-            //                   ),
-            //                 ),
-            //               )
-            //             ],
-            //           ),
-            //         )
-            //       : const SizedBox.shrink(),
-            // ),
-            // // lo mismo que el anterior pero con el borrador solo que diga esta comunicacion se guardara en borrador
-            // Obx(
-            //   () => controller.isDraft.value
-            //       ? Container(
-            //           width: Get.width,
-            //           padding: const EdgeInsets.symmetric(
-            //             horizontal: 15,
-            //           ),
-            //           margin: EdgeInsets.only(
-            //             left: GlobalMemory.to.padding.left,
-            //             right: GlobalMemory.to.padding.left,
-            //             // top: GlobalMemory.to.padding.left,
-            //           ),
-            //           decoration: BoxDecoration(
-            //             // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
-            //             borderRadius: BorderRadius.circular(5),
-
-            //             // elevacion
-            //           ),
-            //           child: Row(
-            //             crossAxisAlignment: CrossAxisAlignment.center,
-            //             children: [
-            //               Expanded(
-            //                 child: Text(
-            //                   "Esta comunicación se guardará en borrador",
-            //                   style: TextStyle(
-            //                     color: ColorsApp.black,
-            //                     fontWeight: FontWeight.normal,
-            //                     fontSize: Get.height < 750 ? 11 : 12,
-            //                   ),
-            //                   textAlign: TextAlign.justify,
-            //                 ),
-            //               ),
-            //               const SizedBox(width: 10),
-            //               // icon to delete
-            //               ItemSplashWidget(
-            //                 decoration: BoxDecoration(
-            //                   color: ColorsApp.white,
-            //                   borderRadius: BorderRadius.circular(100),
-            //                 ),
-            //                 onTap: () {
-            //                   controller.isDraft.value = false;
-            //                 },
-            //                 child: const Padding(
-            //                   padding: EdgeInsets.all(4.0),
-            //                   child: Icon(
-            //                     Icons.close,
-            //                     color: ColorsApp.black,
-            //                   ),
-            //                 ),
-            //               )
-            //             ],
-            //           ),
-            //         )
-            //       : const SizedBox.shrink(),
-            // ),
-            // // si tengo algunas de las dos poner un sizedbox
-            // Obx(() => SizedBox(height: controller.isProgramated.value || controller.isDraft.value ? 10 : 0)),
-
-            Expanded(
-                child: BodyWidget(
-                    margin: GlobalMemory.to.padding,
-                    isContainer: true,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
-                    children: [
-                  MyDropDownFilledWidget(
-                    selected: controller.typeComSelected,
-                    list: controller.typeComs,
-                    haveMargin: false,
-                    // color: Get.theme.colorScheme.surface,
-                  ),
-                  SizedBox(
-                    height: GlobalMemory.to.padding.left / 2,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Obx(() => Text(
-                            "${controller.recepts.where((element) => element.selected.value == true).length} ${controller.isPersonal ? "personal" : "estudiantes"}",
-                            style: TextStyle(
-                                color: Get.theme.colorScheme.onPrimary,
-                                fontSize: Get.height < 700
-                                    ? 12
-                                    : Get.height < 750
-                                        ? 13
-                                        : 14),
-                          )),
-                      TextButton(
-                        style: ButtonStyle(
-                            foregroundColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer)),
-                        child: Obx(() => controller.isLoadingReceptors.value
-                            ? const CircularProgressIndicator()
-                            : Row(
-                                children: [
-                                  Text(
-                                    "Agregar",
-                                    style: TextStyle(
-                                        fontSize: Get.height < 700
-                                            ? 12
-                                            : Get.height < 750
-                                                ? 13
-                                                : 14),
-                                  ),
-                                  const Icon(
-                                    Icons.add_outlined,
-                                    // size: 20,
-                                  )
-                                ],
-                              )),
-                        onPressed: () => controller.getReceptors(),
-                      )
-                    ],
-                  ),
-                  SizedBox(
-                    height: GlobalMemory.to.padding.left / 2,
-                  ),
-                  MyDropDownFilledWidget(
-                    selected: controller.priorityComSelected,
-                    list: controller.priorities,
-                    haveMargin: false,
-                    // color: Get.theme.colorScheme.surface,
-                  ),
-                  SizedBox(
-                    height: GlobalMemory.to.padding.left,
-                  ),
-                  InputWidget(
-                    hintText: "Escribe el asunto de la comunicación",
-                    controller: controller.asuntoController,
-                    next: false,
-                    validator: (value) {
-                      if (value!.isEmpty) return "Este campo es obligatorio";
-                      return null;
+              MyAppBarWidget(
+                text: 'Registrar comunicación',
+                onPressedBack: Get.back,
+                actions: [
+                  InkWell(
+                    onTap: () async {
+                      if (controller.isLoading.value) return;
+                      var response = await confirmAlert(text: "¿Está seguro de registrar la comunicación?");
+                      if (response == true) {
+                        controller.createComunication();
+                      }
                     },
-                  ),
-                  SizedBox(
-                    height: GlobalMemory.to.padding.left,
-                  ),
-                  InputWidget(
-                    hintText: "Agrega el detalle de la comuniocación",
-                    controller: controller.detalleController,
-                    next: false,
-                    validator: (value) {
-                      if (value!.isEmpty) return "Este campo es obligatorio";
-                      return null;
-                    },
-                  ),
-                  SizedBox(
-                    height: GlobalMemory.to.padding.left,
-                  ),
-                  AddFilesWidget(
-                    pickFilesAction: controller.pickFilesAction,
-                    files: controller.files,
-                    // filesOld: controller.filesOldView,
-                    removeFile: controller.removeFile,
-                    // removeFilesOld: controller.remofeFileOld,
-                    showTotalWeight: true,
-                    text: "Agregar archivos (opcional)",
-                    onlyOne: false,
-                  ),
-                  Row(
-                    children: [
-                      Obx(
-                        () => Switch(
-                            value: controller.stateCom.value, onChanged: (value) => controller.stateCom.value = value),
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        "Estado de la comunicación",
-                        style: TextStyle(
-                          color: Get.theme.colorScheme.onPrimary,
-                          fontWeight: FontWeight.normal,
-                          fontSize: Get.height < 700
-                              ? 12
-                              : Get.height < 750
-                                  ? 13
-                                  : 14,
+                    child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: Get.theme.colorScheme.surface,
+                          borderRadius: BorderRadius.circular(100),
                         ),
-                      )
-                    ],
-                  )
-                ]))
-          ],
+                        child: const Icon(Icons.save_outlined)),
+                  ),
+                  // ),
+                  // menu de opciones
+                  // PopupMenuButton(
+                  //   icon: const Icon(Icons.more_vert),
+                  //   itemBuilder: (context) => [
+                  //     PopupMenuItem(
+                  //         value: 1,
+                  //         child: const Row(
+                  //           children: [
+                  //             Icon(Icons.timer_outlined),
+                  //             SizedBox(width: 10),
+                  //             Text("Programar comunicación"),
+                  //           ],
+                  //         ),
+                  //         onTap: () async => {
+                  //               await 0.3.delay(),
+                  //               // si tengo un foco de teclado cerrarlo
+                  //               // si el widget esta montado
+                  //               // ignore: use_build_context_synchronously
+                  //               if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                  //               // Get.back(),
+                  //               // showModal("title", "message"),
+                  //               showSelectDateTime(
+                  //                   text: "Programar comunicación",
+                  //                   fecha: controller.dateProgramatedSelected,
+                  //                   callback: (DateTime? date, TimeOfDay? time) => {
+                  //                         controller.isProgramated.value = false,
+                  //                         controller.isProgramated.value = true,
+
+                  //                         controller.dateProgramatedSelected = date,
+                  //                         controller.timeProgramatedSelected = time,
+                  //                         controller.isProgramated.value = date != null && time != null,
+                  //                         controller.isDraft.value =
+                  //                             controller.isProgramated.value ? false : controller.isDraft.value,
+                  //                         // controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
+                  //                       },
+                  //                   time: controller.timeProgramatedSelected),
+                  //             }),
+                  //     PopupMenuItem(
+                  //         value: 1,
+                  //         child: const Row(
+                  //           children: [
+                  //             Icon(Icons.folder_outlined),
+                  //             SizedBox(width: 10),
+                  //             Text("Guardar en borrador"),
+                  //           ],
+                  //         ),
+                  //         onTap: () async {
+                  //           // si esta programada mostrar alerta de que no se programara y solo se pondra en borrador
+                  //           if (controller.isProgramated.value) {
+                  //             var response = await confirmAlert(
+                  //                 text:
+                  //                     "No se puede programar una comunicación y guardarla en borrador, ¿Desea continuar?");
+                  //             if (response ?? false) {
+                  //               controller.isDraft.value = true;
+                  //               controller.isProgramated.value = false;
+                  //               controller.dateProgramatedSelected = null;
+                  //               controller.timeProgramatedSelected = null;
+                  //             }
+                  //           } else {
+                  //             controller.isDraft.value = true;
+                  //           }
+                  //         })
+                  //   ],
+                  // ),
+                ],
+              ),
+              // Obx(
+              //   () => controller.isProgramated.value
+              //       ? Container(
+              //           width: Get.width,
+              //           padding: const EdgeInsets.symmetric(
+              //             horizontal: 15,
+              //           ),
+              //           margin: EdgeInsets.only(
+              //             left: GlobalMemory.to.padding.left,
+              //             right: GlobalMemory.to.padding.left,
+              //             // top: GlobalMemory.to.padding.left,
+              //           ),
+              //           decoration: BoxDecoration(
+              //             // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+              //             borderRadius: BorderRadius.circular(5),
+
+              //             // elevacion
+              //           ),
+              //           child: Row(
+              //             crossAxisAlignment: CrossAxisAlignment.center,
+              //             children: [
+              //               Expanded(
+              //                 child: Text(
+              //                   "La comunicación será programada para el ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat("HH:mm").format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
+              //                   style: TextStyle(
+              //                     color: ColorsApp.black,
+              //                     fontWeight: FontWeight.normal,
+              //                     fontSize: Get.height < 750 ? 11 : 12,
+              //                   ),
+              //                   textAlign: TextAlign.justify,
+              //                 ),
+              //               ),
+              //               const SizedBox(width: 10),
+              //               // icon to delete
+              //               ItemSplashWidget(
+              //                 decoration: BoxDecoration(
+              //                   color: ColorsApp.white,
+              //                   borderRadius: BorderRadius.circular(100),
+              //                 ),
+              //                 onTap: () {
+              //                   controller.isProgramated.value = false;
+              //                   controller.dateProgramatedSelected = null;
+              //                   controller.timeProgramatedSelected = null;
+              //                 },
+              //                 child: const Padding(
+              //                   padding: EdgeInsets.all(4.0),
+              //                   child: Icon(
+              //                     Icons.close,
+              //                     color: ColorsApp.black,
+              //                   ),
+              //                 ),
+              //               )
+              //             ],
+              //           ),
+              //         )
+              //       : const SizedBox.shrink(),
+              // ),
+              // // lo mismo que el anterior pero con el borrador solo que diga esta comunicacion se guardara en borrador
+              // Obx(
+              //   () => controller.isDraft.value
+              //       ? Container(
+              //           width: Get.width,
+              //           padding: const EdgeInsets.symmetric(
+              //             horizontal: 15,
+              //           ),
+              //           margin: EdgeInsets.only(
+              //             left: GlobalMemory.to.padding.left,
+              //             right: GlobalMemory.to.padding.left,
+              //             // top: GlobalMemory.to.padding.left,
+              //           ),
+              //           decoration: BoxDecoration(
+              //             // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+              //             borderRadius: BorderRadius.circular(5),
+
+              //             // elevacion
+              //           ),
+              //           child: Row(
+              //             crossAxisAlignment: CrossAxisAlignment.center,
+              //             children: [
+              //               Expanded(
+              //                 child: Text(
+              //                   "Esta comunicación se guardará en borrador",
+              //                   style: TextStyle(
+              //                     color: ColorsApp.black,
+              //                     fontWeight: FontWeight.normal,
+              //                     fontSize: Get.height < 750 ? 11 : 12,
+              //                   ),
+              //                   textAlign: TextAlign.justify,
+              //                 ),
+              //               ),
+              //               const SizedBox(width: 10),
+              //               // icon to delete
+              //               ItemSplashWidget(
+              //                 decoration: BoxDecoration(
+              //                   color: ColorsApp.white,
+              //                   borderRadius: BorderRadius.circular(100),
+              //                 ),
+              //                 onTap: () {
+              //                   controller.isDraft.value = false;
+              //                 },
+              //                 child: const Padding(
+              //                   padding: EdgeInsets.all(4.0),
+              //                   child: Icon(
+              //                     Icons.close,
+              //                     color: ColorsApp.black,
+              //                   ),
+              //                 ),
+              //               )
+              //             ],
+              //           ),
+              //         )
+              //       : const SizedBox.shrink(),
+              // ),
+              // // si tengo algunas de las dos poner un sizedbox
+              // Obx(() => SizedBox(height: controller.isProgramated.value || controller.isDraft.value ? 10 : 0)),
+
+              Expanded(
+                child: Container(
+                  decoration:
+                      BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(15)),
+                  margin: GlobalMemory.to.padding,
+                  padding: EdgeInsets.symmetric(
+                      horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                  child: SingleChildScrollView(
+                    child: Form(
+                      key: controller.formKey,
+                      child: Column(
+                          // isContainer: true,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            MyDropDownFilledWidget(
+                              selected: controller.typeComSelected,
+                              list: controller.typeComs,
+                              haveMargin: false,
+                              // color: Get.theme.colorScheme.surface,
+                            ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left / 2,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Obx(() => Text(
+                                      "${controller.recepts.where((element) => element.selected.value == true).length} ${controller.isPersonal ? "personal" : "estudiantes"}",
+                                      style: TextStyle(
+                                          color: Get.theme.colorScheme.onPrimary,
+                                          fontSize: Get.height < 700
+                                              ? 12
+                                              : Get.height < 750
+                                                  ? 13
+                                                  : 14),
+                                    )),
+                                TextButton(
+                                  style: ButtonStyle(
+                                      foregroundColor:
+                                          MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer)),
+                                  child: Obx(() => controller.isLoadingReceptors.value
+                                      ? const CircularProgressIndicator()
+                                      : Row(
+                                          children: [
+                                            Text(
+                                              "Agregar",
+                                              style: TextStyle(
+                                                  fontSize: Get.height < 700
+                                                      ? 12
+                                                      : Get.height < 750
+                                                          ? 13
+                                                          : 14),
+                                            ),
+                                            const Icon(
+                                              Icons.add_outlined,
+                                              // size: 20,
+                                            )
+                                          ],
+                                        )),
+                                  onPressed: () => controller.getReceptors(),
+                                )
+                              ],
+                            ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left / 2,
+                            ),
+                            MyDropDownFilledWidget(
+                              selected: controller.priorityComSelected,
+                              list: controller.priorities,
+                              haveMargin: false,
+                              firstValidator: false,
+
+                              // color: Get.theme.colorScheme.surface,
+                            ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left,
+                            ),
+                            InputWidget(
+                              hintText: "Escribe el asunto de la comunicación",
+                              controller: controller.asuntoController,
+                              next: false,
+                              validator: (value) {
+                                if (value!.isEmpty) return "Este campo es obligatorio";
+                                return null;
+                              },
+                            ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left,
+                            ),
+                            InputWidget(
+                              hintText: "Agrega el detalle de la comuniocación",
+                              controller: controller.detalleController,
+                              next: false,
+                              // validator: (value) {
+                              //   if (value!.isEmpty) return "Este campo es obligatorio";
+                              //   return null;
+                              // },
+                            ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left,
+                            ),
+                            AddFilesWidget(
+                              pickFilesAction: controller.pickFilesAction,
+                              files: controller.files,
+                              // filesOld: controller.filesOldView,
+                              removeFile: controller.removeFile,
+                              // removeFilesOld: controller.remofeFileOld,
+                              showTotalWeight: true,
+                              text: "Agregar archivos (opcional)",
+                              onlyOne: false,
+                            ),
+                          ]),
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_receptors.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -11,6 +12,7 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -20,6 +22,8 @@ class PersonalCreateComunicationController extends GetxController {
   final isLoadingReceptors = false.obs;
   final isProgramated = false.obs;
   final isDraft = false.obs;
+
+  final formKey = GlobalKey<FormState>();
 
   DateTime? dateProgramatedSelected;
   TimeOfDay? timeProgramatedSelected;
@@ -41,13 +45,84 @@ class PersonalCreateComunicationController extends GetxController {
   RxList<Repector> recepts = <Repector>[].obs;
 
   PersonalComunicationReceptorsProvider rp;
+  PersonalComunicationProvider pcp;
 
-  PersonalCreateComunicationController({required this.rp});
+  PersonalCreateComunicationController({required this.rp, required this.pcp});
 
   Future<void> createComunication() async {
-    isLoading.value = true;
-    await 1.5.delay();
-    isLoading.value = false;
+    try {
+      if (!formKey.currentState!.validate()) {
+        // poner el focus en el primer campo con error
+        // obtener los controladores del formulario
+
+        return;
+      }
+      Get.focusScope!.unfocus();
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      isLoading.value = true;
+      var typeComId = typeComs[int.parse(typeComSelected.value)]["id"];
+      var prioId = priorities[int.parse(priorityComSelected.value)]["id"];
+      var asunto = asuntoController.text;
+      var detalle = detalleController.text;
+      var personas = recepts.where((p0) => p0.selected.value);
+      var personasReady = personas.map((e) => e.toJson()).toList();
+      var response = await pcp.postComunication(
+          idTipo: typeComId,
+          personas: personasReady,
+          idPrioridad: prioId,
+          asunto: asunto,
+          detalle: detalle,
+          files: files,
+          token: dashboardController.modules.token,
+          isPersonal: isPersonal ? 1 : 0);
+
+      if (response.ok ?? false) {
+        //  ToDo
+        print(response);
+
+        Get.back();
+        if (Get.isRegistered<PersonalComunicationController>()) {
+          var cController = Get.find<PersonalComunicationController>();
+          if (cController.isPersonal) {
+            cController.fetchComunicationsPerso(isFirst: true);
+          } else {
+            cController.fetchComunicationsRepre(isFirst: true);
+          }
+        }
+        showSnackBar(response.observacion ?? "Comunicació creada correctamente", type: TypeSnackBar.success);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e, s) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "createComunication create_comunication personal",
+          token: dashboardController.modules.token);
+    } finally {
+      isLoading.value = false;
+      await EasyLoading.dismiss();
+    }
+    // await 1.5.delay();
+    // if (!formKey.currentState!.validate()) {
+    //   // poner el focus en el primer campo con error
+    //   // obtener los controladores del formulario
+
+    //   return;
+    // }
   }
 
   @override

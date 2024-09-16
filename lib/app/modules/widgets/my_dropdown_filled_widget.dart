@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyDropDownFilledWidget extends StatelessWidget {
-  const MyDropDownFilledWidget({
-    super.key,
-    required this.selected,
-    required this.list,
-    this.type = Map,
-    this.haveMargin = true,
-    this.onChanged,
-    this.height = 50,
-    this.color,
-    this.fontWeight,
-    this.onTap,
-    this.textLoading,
-  });
+  const MyDropDownFilledWidget(
+      {super.key,
+      required this.selected,
+      required this.list,
+      this.type = Map,
+      this.haveMargin = true,
+      this.onChanged,
+      this.height = 50,
+      this.color,
+      this.fontWeight,
+      this.onTap,
+      this.textLoading,
+      this.firstValidator = true});
 
   final RxString selected;
   final List list;
@@ -27,6 +27,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
   final FontWeight? fontWeight;
   final VoidCallback? onTap;
   final String? textLoading;
+  final bool firstValidator;
   // onChanged
   final Function(String)? onChanged;
   @override
@@ -50,12 +51,14 @@ class MyDropDownFilledWidget extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                 ),
                 onTap: onTap,
-                validator: (value) {
-                  if (value == null || value == "0") {
-                    return "Campo requerido";
-                  }
-                  return null;
-                },
+                validator: (firstValidator )
+                    ? (value) {
+                        if (value == null || value == "0") {
+                          return "Campo requerido";
+                        }
+                        return null;
+                      }
+                    : null,
                 isExpanded: true,
                 value: selected.value,
                 onChanged: (value) {

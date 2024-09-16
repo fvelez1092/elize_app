@@ -38,42 +38,37 @@ class ReceptorsStudentResponseModel {
 class Repector {
   Foto? foto;
   String? cursoParalelo;
+  int? idCursoParalelo;
   String? representante;
   String? nombre;
-  int? idPersonaEstudiante;
-  int? idPersonaRepresentante;
+  // int? idPersonaEstudiante;
+  // int? idPersonaRepresentante;
   int? idPersona;
   RxBool selected;
 
   Repector(
       {this.foto,
       this.cursoParalelo,
+      this.idCursoParalelo,
       this.representante,
       this.nombre,
-      this.idPersonaEstudiante,
-      this.idPersonaRepresentante,
+      // this.idPersonaEstudiante,
+      // this.idPersonaRepresentante,
       this.idPersona,
       required this.selected});
 
   factory Repector.fromJson(Map<String, dynamic> json) => Repector(
       foto: json["foto"] == null ? null : Foto.fromJson(json["foto"]),
       cursoParalelo: json["cursoParalelo"],
+      idCursoParalelo: json["idCursoParalelo"],
       representante: json["representante"],
       nombre: json["nombre"],
-      idPersonaEstudiante: json["idPersonaEstudiante"],
-      idPersonaRepresentante: json["idPersonaRepresentante"],
+      // idPersonaEstudiante: json["idPersonaEstudiante"],
+      // idPersonaRepresentante: json["idPersonaRepresentante"],
       idPersona: json["idPersona"],
       selected: false.obs);
 
-  // Map<String, dynamic> toJson() => {
-  //     "foto": foto?.toJson(),
-  //     "cursoParalelo": cursoParalelo,
-  //     "representante": representante,
-  //     "nombre": nombre,
-  //     "idPersonaEstudiante": idPersonaEstudiante,
-  //     "idPersonaRepresentante": idPersonaRepresentante,
-  //     "idPersona": idPersona
-  // };
+  Map<String, int> toJson() => {"id": idPersona ?? -1, "idCursoParalelo": idCursoParalelo ?? -1};
 }
 
 class Foto {

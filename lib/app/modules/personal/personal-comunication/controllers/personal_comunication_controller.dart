@@ -119,13 +119,17 @@ class PersonalComunicationController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
-      if (kDebugMode) {
+    } catch (e,s) {
+     if (kDebugMode) {
         print(e);
       }
-      // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getFilters comunication personal",
+          token: dashboardController.modules.token);
     }
   }
 

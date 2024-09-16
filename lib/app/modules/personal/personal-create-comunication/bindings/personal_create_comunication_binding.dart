@@ -7,7 +7,7 @@ class PersonalCreateComunicationBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<PersonalCreateComunicationController>(
-      () => PersonalCreateComunicationController(rp: Get.put(PersonalComunicationReceptorsProvider())),
+      () => PersonalCreateComunicationController(rp: Get.put(PersonalComunicationReceptorsProvider()), pcp: Get.find()),
     );
   }
 }
