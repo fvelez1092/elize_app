@@ -37,7 +37,7 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                 backgroundColor: Colors.transparent,
                 child: Obx(
                   () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                          dashboardController.modules.fotoPerfil != null
+                          student.fotoMatricula?.path != null
                       ? FadeInImage.assetNetwork(
                           fadeInCurve: Curves.easeIn,
                           placeholder: "assets/images/app_logo2.png",

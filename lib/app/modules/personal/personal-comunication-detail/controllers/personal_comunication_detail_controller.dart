@@ -4,6 +4,7 @@ import 'package:elize/app/data/models/personal/comunication/personal_comunicatio
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 
 class PersonalComunicationDetailController extends GetxController {
@@ -28,7 +29,9 @@ class PersonalComunicationDetailController extends GetxController {
     try {
       isLoading.value = true;
       var response = await pp.getDetailComunication(
-          idEncabezado: comunication.idEncabezado!, isPersonal: isPersonal, token: dashboardController.modules.token);
+          idEncabezado: comunication.idEncabezado!,
+          isPersonal: isPersonal ? 1 : 0,
+          token: dashboardController.modules.token);
       if (response.ok ?? false) {
         comunication = comunication.copyWith(communication: response.datos![0]);
       } else {
@@ -38,6 +41,17 @@ class PersonalComunicationDetailController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
+    } catch (e, s) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchDetail comunication_detail personal",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
     }

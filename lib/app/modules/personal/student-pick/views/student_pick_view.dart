@@ -56,6 +56,7 @@ class StudentPickView extends GetView<StudentPickController> {
                   return Container(
                     margin: const EdgeInsets.symmetric(vertical: 3.0),
                     child: RowCheckWidget(
+                      withoutHeight: true,
                       value: students[index].selected,
                       urlImage: students[index].runtimeType == Repector ? students[index].foto?.path : null,
                       // height: 100,

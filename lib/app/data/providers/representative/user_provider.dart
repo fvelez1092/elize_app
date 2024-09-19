@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:password_hash_plus/password_hash_plus.dart';
 
@@ -9,6 +8,7 @@ class UserProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
+      print(map);
       return LoginResponse.fromJson(map);
 
       // return User.fromJson(map);
@@ -45,9 +45,6 @@ class UserProvider extends GetConnect {
     }, headers: {
       "x-access-token": token,
     });
-    if (kDebugMode) {
-      print(response);
-    }
   }
 
   Future<void> saveError({

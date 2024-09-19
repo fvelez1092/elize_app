@@ -323,6 +323,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                               hintText: "Agrega el detalle de la comuniocación",
                               controller: controller.detalleController,
                               next: false,
+                              maxLines: 5,
+                              // newLine: true,
                               // validator: (value) {
                               //   if (value!.isEmpty) return "Este campo es obligatorio";
                               //   return null;

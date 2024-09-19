@@ -18,7 +18,7 @@ class PersonalComunicationDetailView extends GetView<PersonalComunicationDetailC
         body: Column(children: [
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
-            text: "Comunicación",
+            text: "Comunicación detalle",
             showChangeRepresentative: false,
           ),
           // const SizedBox(height: 10),

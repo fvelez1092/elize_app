@@ -6,6 +6,8 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
+// ignore: depend_on_referenced_packages
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -50,7 +52,10 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
         children: [
           Text(pc.getComunication.tipoComunicacion ?? "Tipo de comunicación", style: style2),
           SizedBox(height: Get.height < 750 ? 7 : 10),
-          TagComunicationWidget(com: pc.getComunication),
+          TagComunicationWidget(
+            com: pc.getComunication,
+            showPrioComplete: true,
+          ),
           // if (pc.getComunication.fechaCreacion != null) ...[
           //   Text("Fecha de creación:", style: style2),
           //   SizedBox(height: Get.height < 750 ? 3 : 5),
@@ -91,40 +96,49 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
           SizedBox(height: Get.height < 750 ? 7 : 10),
 
           Text("Personas:", style: style2),
-          if (pc.getComunication.idforma == 2) SizedBox(height: Get.height < 750 ? 3 : 5),
+          if (pc.getComunication.totalReceptores == 1) SizedBox(height: Get.height < 750 ? 3 : 5),
           Obx(
             () => Skeletonizer(
               enabled: loading.value,
               child: Row(
                 children: [
                   Text(
-                      pc.getComunication.idforma == 2
-                          ? pc.getComunication.nombreReceptor ?? "Receptor desconocido"
-                          : 'Grupal (${pc.getComunication.totalReceptores ?? 0})',
+                      // pc.getComunication.totalReceptores == 1
+                      //     ?
+                      pc.getComunication.nombreReceptor ?? "Receptor desconocido",
+                      // : 'Grupal (${pc.getComunication.totalReceptores ?? 0})',
                       style: style),
                   const SizedBox(width: 5),
                   if (pc.getComunication.totalVistos != null && pc.getComunication.totalVistos != 0)
                     Row(
                       children: [
-                        if (pc.getComunication.idforma != 2) ...[
+                        if (pc.getComunication.totalReceptores != 1) ...[
                           Text(
                             pc.getComunication.totalVistos?.toString() ?? "5",
                             style: style2.copyWith(color: Get.theme.colorScheme.onPrimaryContainer),
                           ),
                           const SizedBox(width: 2),
                         ],
-                        Icon(
-                          Icons.checklist_rtl_outlined,
-                          color: Get.theme.colorScheme.onPrimaryContainer,
-                          size: Get.height < 700
-                              ? 12
-                              : Get.height < 750
-                                  ? 14
-                                  : 16,
+                        // Icon(
+                        //   Icons.checklist_rtl_outlined,
+                        //   color: Get.theme.colorScheme.onPrimaryContainer,
+                        //   size: Get.height < 700
+                        //       ? 12
+                        //       : Get.height < 750
+                        //           ? 14
+                        //           : 16,
+                        // ),
+                        SvgPicture.asset(
+                          "assets/svgs/icons/check.svg",
+                          fit: BoxFit.contain,
+                          height: 10,
+                          width: 10,
+                          // color: Get.theme.colorScheme.primary,
+                          // color: ColorsApp.red,
                         ),
                       ],
                     ),
-                  if (pc.getComunication.idforma != 2) ...[
+                  if (pc.getComunication.totalReceptores != 1) ...[
                     const SizedBox(width: 5),
                     // icon button por view students
                     SizedBox(
@@ -132,7 +146,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                       height: 35,
                       child: TextButton(
                         style: ButtonStyle(
-                          
+
                             // padding: MaterialStateProperty.all(const EdgeInsets.all(20)),
                             backgroundColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
                             foregroundColor: MaterialStateProperty.all(Get.theme.colorScheme.surface)),
@@ -218,7 +232,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
               : const SizedBox.shrink()),
 
           // estado
-          ...itemValue(title: "Estado:", value: "Estado de la comunicación"),
+          // ...itemValue(title: "Estado:", value: "Estado de la comunicación"),
         ],
       ),
     );

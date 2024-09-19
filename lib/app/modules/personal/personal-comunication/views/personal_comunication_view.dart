@@ -165,10 +165,10 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 isSelect: controller.fileSelectedRepre.value != 0,
               ),
       ),
-      const BoxFilterWidget(
-        text: "Fechas",
-        isSelect: false,
-      ),
+      // const BoxFilterWidget(
+      //   text: "Fechas",
+      //   isSelect: false,
+      // ),
     ];
   }
 }

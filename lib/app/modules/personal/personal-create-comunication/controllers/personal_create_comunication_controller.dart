@@ -10,7 +10,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -30,7 +30,7 @@ class PersonalCreateComunicationController extends GetxController {
 
   final typeComSelected = "0".obs;
   List<Map<String, dynamic>> typeComs = [
-    {"id": "0", "name": "Tipo de comunicación *"},
+    {"id": "0", "name": "Tipo de comunicación *", "enabled": false},
   ];
 
   final priorityComSelected = "0".obs;
@@ -51,12 +51,15 @@ class PersonalCreateComunicationController extends GetxController {
 
   Future<void> createComunication() async {
     try {
-      if (!formKey.currentState!.validate()) {
+      if (!formKey.currentState!.validate() || recepts.isEmpty) {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
-
+        if (recepts.isEmpty) {
+          showSnackBar("selecciona personas", type: TypeSnackBar.warning);
+        }
         return;
       }
+
       Get.focusScope!.unfocus();
       await EasyLoading.show(
         dismissOnTap: false,

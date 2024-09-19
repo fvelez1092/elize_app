@@ -6,7 +6,7 @@ import 'package:elize/app/modules/representative/home/widgets/card_generic_widge
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
-import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -63,7 +63,9 @@ class ListComunicationPersonal extends StatelessWidget {
                               //   Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: haveCom);
                               //   return;
                               // }
-                              modalBottomActionsComunication(context, comunication: haveCom!, isPersonal: isPerso);
+                              // modalBottomActionsComunication(context, comunication: haveCom!, isPersonal: isPerso);
+                              Get.toNamed(Routes.personalComunicationDetail,
+                                  arguments: {"comunication": haveCom!, "isPersonal": isPerso});
                             },
                             decoration: BoxDecoration(
                               color: Colors.transparent,

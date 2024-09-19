@@ -51,7 +51,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                 ),
                 onTap: onTap,
-                validator: (firstValidator )
+                validator: (firstValidator)
                     ? (value) {
                         if (value == null || value == "0") {
                           return "Campo requerido";
@@ -69,6 +69,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
                 },
                 items: list.map((e) {
                   return DropdownMenuItem(
+                    enabled: type == Map ? (e["enabled"] ?? true) : true,
                     value: list.indexOf(e).toString(),
                     child: Text(
                       type == Bank

@@ -79,13 +79,18 @@ class RowCheckWidget extends StatelessWidget {
               if (urlImage != null) ...[
                 ClipRRect(
                   borderRadius: BorderRadius.circular(100),
-                  child: CircleAvatar(
-                      radius: Get.height < 700
-                          ? 20
+                  child: SizedBox(
+                      width: Get.height < 700
+                          ? 40
                           : Get.height < 750
-                              ? 22
-                              : 24,
-                      backgroundColor: Colors.transparent,
+                              ? 44
+                              : 48,
+                      height: Get.height < 700
+                          ? 40
+                          : Get.height < 750
+                              ? 44
+                              : 48,
+                      // backgroundColor: Colors.red,
                       child: Obx(
                         () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
                             ? FadeInImage.assetNetwork(
@@ -101,7 +106,7 @@ class RowCheckWidget extends StatelessWidget {
                                   "assets/images/app_logo2.png",
                                   // width: 80,
                                   // height: 80,
-                                  fit: BoxFit.contain,
+                                  fit: BoxFit.cover,
                                   // color: Get.theme.colorScheme.onSurface,
                                 ),
                                 // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),

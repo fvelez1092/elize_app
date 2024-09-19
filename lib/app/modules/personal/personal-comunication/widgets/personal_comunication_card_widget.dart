@@ -3,6 +3,8 @@ import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_co
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
+// ignore: depend_on_referenced_packages
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -17,7 +19,7 @@ class ComunicationCardWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          com?.tipoComunicacion ?? 'Tipo de comunicacion',
+          com?.tipoComunicacion ?? 'Tipo de comunicación',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -61,9 +63,12 @@ class ComunicationCardWidget extends StatelessWidget {
             Text(
                 com == null
                     ? "Grupal (15)"
-                    : com?.idforma == 2
-                        ? com!.nombreReceptor ?? "Receptor desconocido"
-                        : 'Grupal (${com!.totalReceptores ?? 0})',
+                    // : com?.idforma == 2
+                    //     ? com!.nombreReceptor ?? "Receptor desconocido"
+                    // : com!.totalReceptores == 1
+                    // ?
+                    : com!.nombreReceptor ?? "Receptor desconocido",
+                // : 'Grupal (${com!.totalReceptores ?? 0})',
                 style: TextStyle(
                     fontSize: Get.height < 700
                         ? 10
@@ -76,7 +81,7 @@ class ComunicationCardWidget extends StatelessWidget {
             if (com?.totalVistos != null && com?.totalVistos != 0)
               Row(
                 children: [
-                  if (com?.idforma != 2) ...[
+                  if (com!.totalReceptores != 1) ...[
                     Text(
                       com?.totalVistos?.toString() ?? "5",
                       style: TextStyle(
@@ -91,14 +96,22 @@ class ComunicationCardWidget extends StatelessWidget {
                     ),
                     const SizedBox(width: 2),
                   ],
-                  Icon(
-                    Icons.checklist_rtl_outlined,
-                    color: Get.theme.colorScheme.onPrimaryContainer,
-                    size: Get.height < 700
-                        ? 10
-                        : Get.height < 750
-                            ? 13
-                            : 15,
+                  // Icon(
+                  //   Icons.checklist_rtl_outlined,
+                  //   color: Get.theme.colorScheme.onPrimaryContainer,
+                  //   size: Get.height < 700
+                  //       ? 10
+                  //       : Get.height < 750
+                  //           ? 13
+                  //           : 15,
+                  // ),
+                  SvgPicture.asset(
+                    "assets/svgs/icons/check.svg",
+                    fit: BoxFit.contain,
+                    height: 10,
+                    width: 10,
+                    // color: Get.theme.colorScheme.primary,
+                    // color: ColorsApp.red,
                   ),
                 ],
               ),

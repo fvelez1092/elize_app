@@ -1,15 +1,14 @@
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TagComunicationWidget extends StatelessWidget {
-  const TagComunicationWidget({
-    super.key,
-    required this.com,
-  });
+  const TagComunicationWidget({super.key, required this.com, this.showPrioComplete = false});
 
   final PersonalComunication? com;
+  final bool showPrioComplete;
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +128,40 @@ class TagComunicationWidget extends StatelessWidget {
                           : 12,
                   fontWeight: FontWeight.w600,
                   color: Get.theme.colorScheme.onSurface),
+            ),
+          ),
+        if (com?.idprioridad != 1 && showPrioComplete)
+          // Icon(
+          //   // comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error :
+          //   com?.idprioridad == 2 ? Icons.warning : Icons.error,
+          //   color:
+          //       //  comunication.prioridadComunicacion == PrioridadComunicacion.urgente
+          //       //     ? Get.theme.colorScheme.onError
+          //       //     :
+          //       com?.idprioridad == 2 ? ColorsApp.warning : ColorsApp.danger,
+          //   size: Get.height < 700
+          //       ? 14
+          //       : Get.height < 750
+          //           ? 15
+          //           : 17,
+          // )
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              color: Get.theme.colorScheme.background,
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Text(
+              com?.idprioridad == 2 ? "Preocupante" : "Urgente",
+              style: TextStyle(
+                fontSize: Get.height < 700
+                    ? 10
+                    : Get.height < 750
+                        ? 11
+                        : 12,
+                fontWeight: FontWeight.w600,
+                color: com?.idprioridad == 2 ? ColorsApp.warning : ColorsApp.danger,
+              ),
             ),
           ),
       ],

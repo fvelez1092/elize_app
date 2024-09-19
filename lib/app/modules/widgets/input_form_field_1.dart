@@ -22,6 +22,7 @@ class InputWidget extends StatelessWidget {
   final Function? onSubmitted;
   final int maxLines;
   final bool next;
+  final bool newLine;
   final double? sizeText;
   final TextAlign? textAlign;
   final Color? color;
@@ -36,6 +37,7 @@ class InputWidget extends StatelessWidget {
     required this.controller,
     this.isenable = true,
     this.typeKeyboard = TextInputType.text,
+    this.newLine = false,
     this.onChangeF,
     this.inputsFormaters,
     this.validator,
@@ -77,7 +79,8 @@ class InputWidget extends StatelessWidget {
             : onTap != null
                 ? onTap!()
                 : null,
-        textInputAction: next ? TextInputAction.next : null,
+        textInputAction: next ? TextInputAction.next : newLine? TextInputAction.none:null,
+        // textInputAction: TextInputAction.none,
         inputFormatters: inputsFormaters,
         onChanged: onChangeF,
         maxLines: maxLines,
