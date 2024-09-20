@@ -89,33 +89,35 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 // SizedBox(height: 5),
-                Text(
-                  student.cursoParalelo ?? "sin curso",
-                  style: TextStyle(
-                      color: Get.theme.colorScheme.onSecondary,
-                      fontSize: Get.height < 700
-                          ? 10
-                          : Get.height < 750
-                              ? 11
-                              : 12,
-                      height: 1.3),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                if (student.cursoParalelo != null)
+                  Text(
+                    student.cursoParalelo ?? "sin curso",
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.onSecondary,
+                        fontSize: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 11
+                                : 12,
+                        height: 1.3),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 // represnetante
-                Text(
-                  student.receptor2 ?? "Representante desconocido",
-                  style: TextStyle(
-                      color: Get.theme.colorScheme.onPrimary,
-                      fontSize: Get.height < 700
-                          ? 10
-                          : Get.height < 750
-                              ? 11
-                              : 12,
-                      height: 1.3),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                if (student.receptor2 != null)
+                  Text(
+                    student.receptor2 ?? "Representante desconocido",
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.onPrimary,
+                        fontSize: Get.height < 700
+                            ? 10
+                            : Get.height < 750
+                                ? 11
+                                : 12,
+                        height: 1.3),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 // fecha enq ue vio la com
                 if (student.visto ?? false)
                   Text(

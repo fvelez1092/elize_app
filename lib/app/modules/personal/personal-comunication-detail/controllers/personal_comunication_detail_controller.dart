@@ -31,6 +31,7 @@ class PersonalComunicationDetailController extends GetxController {
       var response = await pp.getDetailComunication(
           idEncabezado: comunication.idEncabezado!,
           isPersonal: isPersonal ? 1 : 0,
+          idCategoria: comunication.idcategoria??0,
           token: dashboardController.modules.token);
       if (response.ok ?? false) {
         comunication = comunication.copyWith(communication: response.datos![0]);

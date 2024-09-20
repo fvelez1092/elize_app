@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
@@ -60,13 +59,14 @@ class DashboardController extends GetxController {
     // 2.5.delay(() => checkNotification());
     if (GlobalMemory.to.dataNotification != null) {
       // showModal("title", "message");
-      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion &&
+          GlobalMemory.to.dataNotification!.idpersonaEstudiante != null) {
         goToComunicationFromNotification(
-          c: GlobalMemory.to.dataNotification!.datos,
-          tab: GlobalMemory.to.dataNotification!.tab,
-          idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
-          idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
-        );
+            c: GlobalMemory.to.dataNotification!.datos,
+            tab: GlobalMemory.to.dataNotification!.tab,
+            idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
+            idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
+            idpersona: GlobalMemory.to.dataNotification!.idpersona);
       }
     }
     super.onReady();
@@ -80,8 +80,13 @@ class DashboardController extends GetxController {
   //   }
   // }
 
-  goToComunicationFromNotification(
-      {required Comunication c, required Tab tab, required int idRepresentative, required int idAccessType}) async {
+  goToComunicationFromNotification({
+    required dynamic c,
+    required Tab tab,
+    required int? idRepresentative,
+    required int? idpersona,
+    required int idAccessType,
+  }) async {
     //  showModal("title", "message");
 
     if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
@@ -159,7 +164,7 @@ class DashboardController extends GetxController {
 
           // setear el representante
 
-          GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative);
+          GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative!);
 
           var representative =
               GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
@@ -207,6 +212,11 @@ class DashboardController extends GetxController {
         }
       }
       // aqui deberia hacer para el caso de personal y en personal mismo
+      else {
+        // Get.find<PersonalComunicationController>().;
+        Get.toNamed(Routes.personalComunicationDetail, arguments: {"comunication": c, "isPersonal": true});
+        GlobalMemory.to.dataNotification = null;
+      }
     } else {
       // si soy estudiante
       Get.find<ComunicationsController>().onTapComunication(c);
@@ -241,9 +251,9 @@ class DashboardController extends GetxController {
         return;
       }
       if (GlobalMemory.to.isPersonal) {
-        if (GlobalMemory.to.periodSelected.roles[index].rol != "DOCENTE") {
-          return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
-        }
+        // if (GlobalMemory.to.periodSelected.roles[index].rol != "DOCENTE") {
+        //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
+        // }
         GlobalMemory.to.rolSelectedIndex = index;
       }
 

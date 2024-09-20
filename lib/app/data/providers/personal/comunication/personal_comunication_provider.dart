@@ -48,9 +48,11 @@ class PersonalComunicationProvider extends GetConnect {
   }
 
   Future<PersonalComunicationResponseModel> getDetailComunication(
-      {required int idEncabezado, required int isPersonal, required String token}) async {
+      {required int idEncabezado, required int isPersonal,
+      required int idCategoria,
+       required String token}) async {
     final response = await get(
-      '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal',
+      '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria',
       headers: {
         "x-access-token": token,
       },

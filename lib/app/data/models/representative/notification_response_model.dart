@@ -4,8 +4,10 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/modules/utils/utils.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
     NotificationResponseModel.fromJson(json.decode(str));
@@ -16,14 +18,16 @@ class NotificationResponseModel {
   NotificationResponseModel({
     required this.ok,
     required this.tab,
-    required this.idpersonaEstudiante,
+    this.idpersonaEstudiante,
+    this.idpersona,
     required this.idAccessType,
     required this.datos,
   });
 
   bool ok;
   Tab tab;
-  int idpersonaEstudiante;
+  int? idpersonaEstudiante;
+  int? idpersona;
   int idAccessType;
   dynamic datos;
 
@@ -31,9 +35,12 @@ class NotificationResponseModel {
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
         idpersonaEstudiante: json["idpersona_estudiante"],
+        idpersona: json["idpersona"],
         idAccessType: json["idTipoAcceso"],
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
-            ? Comunication.fromJson(json["datos"])
+            ? json["idpersona_estudiante"] != null
+                ? Comunication.fromJson(json["datos"])
+                : PersonalComunication.fromJson(json["datos"])
             : Datos.fromJson(json["datos"]),
       );
 

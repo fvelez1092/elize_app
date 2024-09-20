@@ -320,7 +320,7 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                               height: GlobalMemory.to.padding.left,
                             ),
                             InputWidget(
-                              hintText: "Agrega el detalle de la comuniocación",
+                              hintText: "Escribe el contenido de la comunicación",
                               controller: controller.detalleController,
                               next: false,
                               maxLines: 5,

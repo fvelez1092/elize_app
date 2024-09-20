@@ -55,7 +55,7 @@ class PersonalCreateComunicationController extends GetxController {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
         if (recepts.isEmpty) {
-          showSnackBar("selecciona personas", type: TypeSnackBar.warning);
+          showSnackBar("Agrega al menos a una persona", type: TypeSnackBar.warning);
         }
         return;
       }

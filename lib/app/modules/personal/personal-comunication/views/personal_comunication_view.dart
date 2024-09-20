@@ -37,23 +37,32 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
         child: Column(
           children: [
             SelectTabWidget(
-              isFirstActivate: controller.isPerso,
-              items: const [
-                "Representante",
-                "Personal",
-              ],
-            ),
+                isFirstActivate: controller.isPerso,
+                // items: const [
+                //   "Representante",
+                //   "Personal",
+                // ],
+                items: controller.aux),
             SizedBox(height: GlobalMemory.to.padding.left),
             FilterWidget(items: itemsFilter(), isReactive: true),
             SizedBox(height: GlobalMemory.to.padding.left),
-            Obx(
-              () => SearchWidget(
-                controller: controller.isPersonal ? controller.searchControllerPerso : controller.searchController,
-                onSearchChanged: controller.isPersonal ? controller.onSearchChangedPerso : controller.onSearchChanged,
-                clearSearch: controller.isPersonal ? controller.clearSearchPerso : controller.clearSearch,
-                isSearching: controller.isPersonal ? controller.isLoadingPerso : controller.isLoading,
-              ),
-            ),
+            controller.aux.length == 1
+                ? SearchWidget(
+                    controller: controller.searchController,
+                    onSearchChanged: controller.onSearchChanged,
+                    clearSearch: controller.clearSearch,
+                    isSearching: controller.isLoading,
+                  )
+                : Obx(
+                    () => SearchWidget(
+                      controller:
+                          controller.isPersonal ? controller.searchControllerPerso : controller.searchController,
+                      onSearchChanged:
+                          controller.isPersonal ? controller.onSearchChangedPerso : controller.onSearchChanged,
+                      clearSearch: controller.isPersonal ? controller.clearSearchPerso : controller.clearSearch,
+                      isSearching: controller.isPersonal ? controller.isLoadingPerso : controller.isLoading,
+                    ),
+                  ),
             SizedBox(height: GlobalMemory.to.padding.left),
             Expanded(
               child: Obx(

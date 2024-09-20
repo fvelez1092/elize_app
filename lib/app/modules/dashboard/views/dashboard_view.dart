@@ -133,11 +133,18 @@ class DashboardView extends StatelessWidget {
                             child: const Icon(Icons.edit_outlined),
                           ),
                         )
-                      : SpeedDialPersonalWidget(
-                          modulosDetalle:
-                              controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ??
+                      : controller.modulesMain
+                                  .firstWhereOrNull((element) => element.id == 13)
+                                  ?.modulosDetalle!
+                                  .isNotEmpty ??
+                              false
+                          ? SpeedDialPersonalWidget(
+                              modulosDetalle: controller.modulesMain
+                                      .firstWhereOrNull((element) => element.id == 13)
+                                      ?.modulosDetalle! ??
                                   [],
-                        ),
+                            )
+                          : const SizedBox.shrink(),
                 )
               : null,
         ),

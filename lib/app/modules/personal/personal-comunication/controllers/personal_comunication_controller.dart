@@ -47,12 +47,25 @@ class PersonalComunicationController extends GetxController {
 
   PersonalComunicationController({required this.fp, required this.pc});
 
-  bool get isPersonal => isPerso.value == 1;
+  // List<ModulosDetalle> get subModules =>
+  //     dashboardController.modulesMain.firstWhere((element) => element.id == 7).modulosDetalle!;
+  List<String> aux = dashboardController.modulesMain
+      .firstWhere((element) => element.id == 7)
+      .modulosDetalle!
+      .map((e) => e.tipo?.capitalizeFirst! ?? "desconocido")
+      .toList();
+  bool get isPersonal => aux.length == 1
+      ? aux[0].toLowerCase() == "personal"
+          ? true
+          : false
+      : isPerso.value == 1;
 
   @override
   void onInit() async {
     await fetchFilters();
+
     await fetchComunicationsRepre(isFirst: true);
+
     scrollController1.addListener(() {
       if (scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
         // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
@@ -119,8 +132,8 @@ class PersonalComunicationController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e,s) {
-     if (kDebugMode) {
+    } catch (e, s) {
+      if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
@@ -131,6 +144,13 @@ class PersonalComunicationController extends GetxController {
           proceso: "getFilters comunication personal",
           token: dashboardController.modules.token);
     }
+  }
+
+  void addComunication(PersonalComunication com) {
+    // isLoading.value = true;
+    // com.tipoComunicacion = com.tipoComunicacion!.toLowerCase();
+    // comunicationsPerso.insert(0, com);
+    // isLoading.value = false;
   }
 
   Future<void> fetchComunicationsRepre({
@@ -331,7 +351,7 @@ class PersonalComunicationController extends GetxController {
   @override
   void onClose() {}
 
-  void deleteComunication({required int id}){}
+  void deleteComunication({required int id}) {}
 
   final List<Map> fcategories = [
     {"id": "1", "name": "Notificaciones", "selected": false.obs},
