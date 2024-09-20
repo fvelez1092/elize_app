@@ -47,7 +47,7 @@ class PersonalComunicationResponseModel {
 class PersonalComunication {
   int? idEncabezado;
   // int? idperiodo;
-  // int? idcategoria;
+  int? idcategoria;
   // int? idtipoComunicacion;
   String? tipoComunicacion;
   int? idforma;
@@ -97,7 +97,7 @@ class PersonalComunication {
   PersonalComunication(
       {this.idEncabezado,
       // this.idperiodo,
-      // this.idcategoria,
+      this.idcategoria,
       // this.idtipoComunicacion,
       this.tipoComunicacion,
       this.idforma,
@@ -178,7 +178,7 @@ class PersonalComunication {
   factory PersonalComunication.fromJson(Map<String, dynamic> json) => PersonalComunication(
       idEncabezado: json["idEncabezado"],
       // idperiodo: json["idperiodo"],
-      // idcategoria: json["idcategoria"],
+      idcategoria: json["idCategoria"],
       // idtipoComunicacion: json["idtipo_comunicacion"],
       tipoComunicacion: json["tipoComunicacion"],
       idforma: json["idForma"],
