@@ -53,6 +53,8 @@ abstract class Routes {
   static const personalResource = _Paths.personalResource;
   static const institutionalRepository = _Paths.institutionalRepository;
   static const perosnalAttendace = _Paths.perosnalAttendace;
+  static const personalComunicationDetail = _Paths.personalComunicationDetail;
+  static const personalCreateComunication = _Paths.personalCreateComunication;
 }
 
 abstract class _Paths {
@@ -105,4 +107,6 @@ abstract class _Paths {
   static const personalResource = '/personal-resource';
   static const institutionalRepository = '/institutional-repository';
   static const perosnalAttendace = '/personal-attendance';
+  static const personalComunicationDetail = '/personal-comunication-detail';
+  static const personalCreateComunication = '/personal-create-comunication';
 }

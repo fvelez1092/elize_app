@@ -5,6 +5,7 @@
 import 'dart:convert';
 
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/modules/utils/utils.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
@@ -165,14 +166,3 @@ final prioridadComunicacionValues = EnumValues({
 //   "Calendario de actividades": TipoComunicacion.calendarioDeActividades
 // });
 
-class EnumValues<T> {
-  Map<String, T> map;
-  late Map<T, String> reverseMap;
-
-  EnumValues(this.map);
-
-  Map<T, String> get reverse {
-    reverseMap = map.map((k, v) => MapEntry(v, k));
-    return reverseMap;
-  }
-}

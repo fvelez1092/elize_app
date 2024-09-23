@@ -1,0 +1,223 @@
+import 'dart:io';
+
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_receptors.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+class PersonalCreateComunicationController extends GetxController {
+  late bool isPersonal;
+  final isLoading = false.obs;
+  final isLoadingReceptors = false.obs;
+  final isProgramated = false.obs;
+  final isDraft = false.obs;
+
+  final formKey = GlobalKey<FormState>();
+
+  DateTime? dateProgramatedSelected;
+  TimeOfDay? timeProgramatedSelected;
+
+  final typeComSelected = "0".obs;
+  List<Map<String, dynamic>> typeComs = [
+    {"id": "0", "name": "Tipo de comunicación *", "enabled": false},
+  ];
+
+  final priorityComSelected = "0".obs;
+  List<Map<String, dynamic>> priorities = [];
+
+  TextEditingController asuntoController = TextEditingController();
+  TextEditingController detalleController = TextEditingController();
+
+  RxList<File> files = <File>[].obs;
+
+  var stateCom = true.obs;
+  RxList<Repector> recepts = <Repector>[].obs;
+
+  PersonalComunicationReceptorsProvider rp;
+  PersonalComunicationProvider pcp;
+
+  PersonalCreateComunicationController({required this.rp, required this.pcp});
+
+  Future<void> createComunication() async {
+    try {
+      if (!formKey.currentState!.validate() || recepts.isEmpty) {
+        // poner el focus en el primer campo con error
+        // obtener los controladores del formulario
+        if (recepts.isEmpty) {
+          showSnackBar("Agrega al menos a una persona", type: TypeSnackBar.warning);
+        }
+        return;
+      }
+
+      Get.focusScope!.unfocus();
+      await EasyLoading.show(
+        dismissOnTap: false,
+        status: 'Cargando...',
+        maskType: EasyLoadingMaskType.black,
+      );
+      isLoading.value = true;
+      var typeComId = typeComs[int.parse(typeComSelected.value)]["id"];
+      var prioId = priorities[int.parse(priorityComSelected.value)]["id"];
+      var asunto = asuntoController.text;
+      var detalle = detalleController.text;
+      var personas = recepts.where((p0) => p0.selected.value);
+      var personasReady = personas.map((e) => e.toJson()).toList();
+      var response = await pcp.postComunication(
+          idTipo: typeComId,
+          personas: personasReady,
+          idPrioridad: prioId,
+          asunto: asunto,
+          detalle: detalle,
+          files: files,
+          token: dashboardController.modules.token,
+          isPersonal: isPersonal ? 1 : 0);
+
+      if (response.ok ?? false) {
+        //  ToDo
+        print(response);
+
+        Get.back();
+        if (Get.isRegistered<PersonalComunicationController>()) {
+          var cController = Get.find<PersonalComunicationController>();
+          if (cController.isPersonal) {
+            cController.fetchComunicationsPerso(isFirst: true);
+          } else {
+            cController.fetchComunicationsRepre(isFirst: true);
+          }
+        }
+        showSnackBar(response.observacion ?? "Comunicació creada correctamente", type: TypeSnackBar.success);
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e, s) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "post",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "createComunication create_comunication personal",
+          token: dashboardController.modules.token);
+    } finally {
+      isLoading.value = false;
+      await EasyLoading.dismiss();
+    }
+    // await 1.5.delay();
+    // if (!formKey.currentState!.validate()) {
+    //   // poner el focus en el primer campo con error
+    //   // obtener los controladores del formulario
+
+    //   return;
+    // }
+  }
+
+  @override
+  void onInit() {
+    isPersonal = Get.arguments;
+    PersonalComunicationController pcc = Get.find();
+    var filters = pcc.filterComunication!;
+    priorities.addAll(filters.prioridad!.map((e) => {"id": e.id, "name": e.nombre}));
+    priorities.removeWhere((e) => e["id"] == 0);
+    if (isPersonal) {
+      typeComs.addAll(filters.tiposPersonal!.map((e) => {"id": e.id, "name": e.nombre}));
+    } else {
+      typeComs.addAll(filters.tiposRepresentante!.map((e) => {"id": e.id, "name": e.nombre}));
+    }
+    typeComs.removeWhere((e) => e["id"] == 0);
+
+    super.onInit();
+  }
+
+  Future<void> getReceptors() async {
+    if (recepts.isNotEmpty) {
+      return Get.toNamed(Routes.personalStudentPick,
+          arguments: recepts, parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}"});
+    }
+    try {
+      isLoadingReceptors.value = true;
+      var response = await rp.getReceptorsApi(
+          idperiodo: GlobalMemory.to.periodSelected.idperiodo,
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          token: dashboardController.modules.token,
+          idpersona: GlobalMemory.to.institution.idpersona,
+          isPersonal: isPersonal ? 1 : 0);
+      if (response.ok ?? false) {
+        recepts.value = response.datos!;
+        Get.toNamed(Routes.personalStudentPick,
+            arguments: recepts, parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}"});
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e, s) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getReceptors create comunication personal",
+          token: dashboardController.modules.token);
+    } finally {
+      isLoadingReceptors.value = false;
+    }
+  }
+
+  int totalWeight = 0;
+
+  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
+    if (result != null) {
+      var listFiles = result.paths.map((path) => File(path!)).toList();
+      for (final file in listFiles) {
+        files.add(file);
+        totalWeight += file.lengthSync();
+      }
+
+      // if ((totalWeight + totalWeightOld) > maxWeight) {
+      if ((totalWeight) > maxWeight) {
+        showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                "Elimina algunos archivos porfavor.");
+      }
+    }
+    if (imageCamera != null) {
+      files.add(File(imageCamera.path));
+      totalWeight += File(imageCamera.path).lengthSync();
+      // if ((totalWeight + totalWeightOld) > maxWeight) {
+      if ((totalWeight) > maxWeight) {
+        showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                "Elimina algunos archivos porfavor.");
+      }
+    }
+  }
+
+  void removeFile(int index) {
+    totalWeight -= files[index].lengthSync();
+    files.removeAt(index);
+  }
+}

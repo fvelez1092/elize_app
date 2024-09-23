@@ -4,10 +4,12 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/global/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:upgrader/upgrader.dart';
@@ -17,6 +19,7 @@ class DashboardView extends StatelessWidget {
 
   DashboardView({super.key});
 
+  bool get isComunicationPersonal => controller.idModuleSelected.value == 7;
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
@@ -28,90 +31,123 @@ class DashboardView extends StatelessWidget {
       ),
       navigatorKey: Get.key,
       key: const Key('upgrade_alert'),
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
-        body: Column(
-          children: [
-            // simulate safeArea
-            SizedBox(
-              height: MediaQuery.of(context).padding.top,
-              // color: Get.theme.colorScheme.surface,
-            ),
-            GlobalMemory.to.isPersonal
-                ? Obx(
-                    () => MyAppBarWidget(
-                      showChangeRepresentative: true,
-                      partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
-                          ? null
-                          : Get.find<HomePersonalController>().isLoadingDP.value
-                              ? []
-                              : Get.find<HomePersonalController>().dataPartial?.parciales,
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(
+            children: [
+              // simulate safeArea
+              // SizedBox(
+              //   height: MediaQuery.of(context).padding.top,
+              //   // color: Get.theme.colorScheme.surface,
+              // ),
+              GlobalMemory.to.isPersonal
+                  ? Obx(
+                      () => MyAppBarWidget(
+                        showChangeRepresentative: true,
+                        partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
+                            ? null
+                            : Get.find<HomePersonalController>().isLoadingDP.value
+                                ? []
+                                : Get.find<HomePersonalController>().dataPartial?.parciales,
+                      ),
+                    )
+                  : MyAppBarWidget(
+                      showChangeRepresentative: !GlobalMemory.to.isStudent,
                     ),
-                  )
-                : MyAppBarWidget(
-                    showChangeRepresentative: !GlobalMemory.to.isStudent,
+              //  SizedBox(height: Get.height < 750 ? 7 : 10),
+              Expanded(
+                child: Obx(
+                  //for repaint page of item bottom navigation bar selected
+                  () => IndexedStack(
+                    index: controller.selectedIndex.value,
+                    children: [
+                      ...controller.modulesMain // call all my modules
+                          .map((e) => GlobalMemory.to.isPersonal
+                              ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
+                              : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
+                          .toList()
+                          .cast<Widget>(),
+                    ],
                   ),
-            //  SizedBox(height: Get.height < 750 ? 7 : 10),
-            Expanded(
-              child: Obx(
-                //for repaint page of item bottom navigation bar selected
-                () => IndexedStack(
-                  index: controller.selectedIndex.value,
-                  children: [
-                    ...controller.modulesMain // call all my modules
-                        .map((e) => GlobalMemory.to.isPersonal
-                            ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
-                            : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
-                        .toList()
-                        .cast<Widget>(),
-                  ],
                 ),
               ),
-            ),
-          ],
-        ),
-        bottomNavigationBar: Obx(
-          () => BottomNavigationBar(
-            items: controller.modulesMain
-                .map(
-                  (e) => BottomNavigationBarItem(
-                    icon: Icon(
-                      GlobalMemory.to.isPersonal
-                          ? myIconsModulesPersonal[e.icono] ?? Icons.error
-                          : myIconsModules[e.icono] ?? Icons.error,
-                      size: 30,
-                      color: Get.theme.colorScheme.onPrimary,
-                    ),
-                    label: e.modulo,
-                    backgroundColor: Get.theme.colorScheme.surface,
-                    activeIcon: Icon(
+            ],
+          ),
+          bottomNavigationBar: Obx(
+            () => BottomNavigationBar(
+              items: controller.modulesMain
+                  .map(
+                    (e) => BottomNavigationBarItem(
+                      icon: Icon(
                         GlobalMemory.to.isPersonal
                             ? myIconsModulesPersonal[e.icono] ?? Icons.error
                             : myIconsModules[e.icono] ?? Icons.error,
-                        size: 30,
-                        color: Get.theme.colorScheme.primary),
-                  ),
-                )
-                .toList()
-                .cast<BottomNavigationBarItem>(),
-            backgroundColor: Get.theme.colorScheme.surface,
-            currentIndex: controller.selectedIndex.value,
-            onTap: (index) => controller.onItemTappedDrawer(
-              controller.modulesMain[index],
+                        size: Get.height < 700
+                            ? 22
+                            : Get.height < 750
+                                ? 26
+                                : 30,
+                        color: Get.theme.colorScheme.onPrimary,
+                      ),
+                      label: e.modulo,
+                      backgroundColor: Get.theme.colorScheme.surface,
+                      activeIcon: Icon(
+                          GlobalMemory.to.isPersonal
+                              ? myIconsModulesPersonal[e.icono] ?? Icons.error
+                              : myIconsModules[e.icono] ?? Icons.error,
+                          size: Get.height < 700
+                              ? 22
+                              : Get.height < 750
+                                  ? 26
+                                  : 30,
+                          color: Get.theme.colorScheme.primary),
+                    ),
+                  )
+                  .toList()
+                  .cast<BottomNavigationBarItem>(),
+              backgroundColor: Get.theme.colorScheme.surface,
+              currentIndex: controller.selectedIndex.value,
+              onTap: (index) => controller.onItemTappedDrawer(
+                controller.modulesMain[index],
+              ),
+              elevation: 0,
+              showSelectedLabels: false,
+              showUnselectedLabels: false,
+              type: BottomNavigationBarType.fixed,
             ),
-            elevation: 0,
-            showSelectedLabels: false,
-            showUnselectedLabels: false,
-            type: BottomNavigationBarType.fixed,
           ),
+          drawer: MyDrawer(),
+          floatingActionButton: GlobalMemory.to.isPersonal
+              ? Obx(
+                  () => isComunicationPersonal
+                      ? SizedBox(
+                          width: 51,
+                          height: 51,
+                          child: FloatingActionButton(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            backgroundColor: Get.theme.colorScheme.primary,
+                            foregroundColor: Get.theme.colorScheme.surface,
+                            onPressed: () => Get.toNamed(Routes.personalCreateComunication,
+                                arguments: Get.find<PersonalComunicationController>().isPersonal),
+                            child: const Icon(Icons.edit_outlined),
+                          ),
+                        )
+                      : controller.modulesMain
+                                  .firstWhereOrNull((element) => element.id == 13)
+                                  ?.modulosDetalle!
+                                  .isNotEmpty ??
+                              false
+                          ? SpeedDialPersonalWidget(
+                              modulosDetalle: controller.modulesMain
+                                      .firstWhereOrNull((element) => element.id == 13)
+                                      ?.modulosDetalle! ??
+                                  [],
+                            )
+                          : const SizedBox.shrink(),
+                )
+              : null,
         ),
-        drawer: MyDrawer(),
-        floatingActionButton: GlobalMemory.to.isPersonal
-            ? SpeedDialPersonalWidget(
-                modulosDetalle:
-                    controller.modulesMain.firstWhereOrNull((element) => element.id == 13)?.modulosDetalle! ?? [],
-              )
-            : null,
       ),
     );
   }

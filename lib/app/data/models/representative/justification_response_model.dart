@@ -144,7 +144,7 @@ class Justification {
         archivo: json["archivo"] != null && json["archivo"].isNotEmpty
             ? List<MyFiles>.from(json["archivo"].map((x) => MyFiles.fromJson(x)))
             : [],
-        descripcion: json["descripcion"],
+        descripcion: json["descripcion"] ?? "Sin descripción",
         creado: json["creado"],
         // modificado: json["modificado"],
         // estado: json["estado"],

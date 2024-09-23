@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyDropDownFilledWidget extends StatelessWidget {
-  const MyDropDownFilledWidget({
-    super.key,
-    required this.selected,
-    required this.list,
-    this.type = Map,
-    this.haveMargin = true,
-    this.onChanged,
-    this.height = 45,
-    this.color,
-    this.fontWeight,
-    this.onTap,
-    this.textLoading,
-  });
+  const MyDropDownFilledWidget(
+      {super.key,
+      required this.selected,
+      required this.list,
+      this.type = Map,
+      this.haveMargin = true,
+      this.onChanged,
+      this.height = 50,
+      this.color,
+      this.fontWeight,
+      this.onTap,
+      this.textLoading,
+      this.firstValidator = true});
 
   final RxString selected;
   final List list;
@@ -27,6 +27,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
   final FontWeight? fontWeight;
   final VoidCallback? onTap;
   final String? textLoading;
+  final bool firstValidator;
   // onChanged
   final Function(String)? onChanged;
   @override
@@ -41,6 +42,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(5),
           color: color ?? Get.theme.colorScheme.onBackground,
         ),
+        alignment: Alignment.center,
         child: list.isNotEmpty
             ? DropdownButtonFormField(
                 decoration: const InputDecoration(
@@ -49,12 +51,14 @@ class MyDropDownFilledWidget extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                 ),
                 onTap: onTap,
-                validator: (value) {
-                  if (value == null || value == "0") {
-                    return "Campo requerido";
-                  }
-                  return null;
-                },
+                validator: (firstValidator)
+                    ? (value) {
+                        if (value == null || value == "0") {
+                          return "Campo requerido";
+                        }
+                        return null;
+                      }
+                    : null,
                 isExpanded: true,
                 value: selected.value,
                 onChanged: (value) {
@@ -65,6 +69,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
                 },
                 items: list.map((e) {
                   return DropdownMenuItem(
+                    enabled: type == Map ? (e["enabled"] ?? true) : true,
                     value: list.indexOf(e).toString(),
                     child: Text(
                       type == Bank
@@ -75,7 +80,11 @@ class MyDropDownFilledWidget extends StatelessWidget {
                       style: TextStyle(
                         color: Get.theme.colorScheme.onSurface,
                         fontWeight: fontWeight ?? FontWeight.normal,
-                        fontSize:  12,
+                        fontSize: Get.height < 700
+                            ? 12
+                            : Get.height < 750
+                                ? 13
+                                : 14,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

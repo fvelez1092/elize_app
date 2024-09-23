@@ -103,13 +103,19 @@ class SplashController extends GetxController {
         }
 
         // Get.offAllNamed(Routes.dashboard, arguments: response);
-      } catch (e, s) {
+      } catch (e) {
         if (kDebugMode) {
           print(e);
         }
         loading.value = false;
         logout(showLoading: false);
         showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+        //  saveError(
+        //   action: "post",
+        //   error: e.toString(),
+        //   stackTrace: s.toString(),
+        //   proceso: "registerJustification justificationRegister repre",
+        //   token: dashboardController.modules.token);
       }
     } else {
       if (GlobalMemory.to.haveInstitutions()) {
@@ -130,22 +136,21 @@ class SplashController extends GetxController {
                 await GlobalMemory.to.savePeriodSelected(0);
                 nextRoute = Routes.representatives;
               }
-            }
-            if (GlobalMemory.to.accessType.periodosEstudiante != null) {
-              if (GlobalMemory.to.accessType.periodosEstudiante!.length == 1) {
-                await GlobalMemory.to.savePeriodStudentSelected(0);
-                // nextRoute = Routes.splash;
-                getModulesStudent();
-              } else {
-                nextRoute = Routes.period;
-              }
             } else {
-              nextRoute = Routes.representatives;
+              if (GlobalMemory.to.accessType.periodosEstudiante != null) {
+                if (GlobalMemory.to.accessType.periodosEstudiante!.length == 1) {
+                  await GlobalMemory.to.savePeriodStudentSelected(0);
+                  // nextRoute = Routes.splash;
+                  getModulesStudent();
+                } else {
+                  nextRoute = Routes.period;
+                }
+              } else {
+                nextRoute = Routes.representatives;
+              }
             }
           }
-          
-          
-          
+
           if (GlobalMemory.to.institution.tiposAccesos.length > 1) {
             Get.toNamed(nextRoute);
           } else {

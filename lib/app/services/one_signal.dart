@@ -34,11 +34,11 @@ Future<void> inicializeOneSignal(String apiKey) async {
       if (Get.isRegistered<DashboardController>()) {
         if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
           Get.find<DashboardController>().goToComunicationFromNotification(
-            c: notification.datos,
-            tab: notification.tab,
-            idAccessType: notification.idAccessType,
-            idRepresentative: notification.idpersonaEstudiante,
-          );
+              c: notification.datos,
+              tab: notification.tab,
+              idAccessType: notification.idAccessType,
+              idRepresentative: notification.idpersonaEstudiante,
+              idpersona: notification.idpersona);
         }
       }
     } catch (e, s) {
@@ -76,6 +76,16 @@ Future<void> inicializeOneSignal(String apiKey) async {
           }
         }
       }
+      // else if (Get.isRegistered<PersonalComunicationController>()) {
+      //   var map = decript(event.notification.additionalData!["abc"], event.notification.additionalData!["iv"],
+      //       GlobalMemory.to.institution.idinstitucion);
+      //   var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+      //   if (notification.idpersona != null) {
+      //     // quiere decir que es una not para el personal osea yo
+      //     var cc = Get.find<PersonalComunicationController>();
+      //     cc.addComunication(notification.datos);
+      //   }
+      // }
     } catch (e, s) {
       if (kDebugMode) {
         print(e);

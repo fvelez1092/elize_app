@@ -124,13 +124,19 @@ class RoomClassTaskController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchActiveTask room_class_task repre",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     page++;
@@ -189,13 +195,19 @@ class RoomClassTaskController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchFinishTAsk room_class_task repre",
+          token: dashboardController.modules.token);
     }
     isLoading2.value = false;
     page2++;

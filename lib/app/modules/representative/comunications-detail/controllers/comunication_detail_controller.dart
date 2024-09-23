@@ -76,11 +76,17 @@ class ComunicationDetailController extends GetxController {
           showSnackBar(detail.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getDetail comunication detail repre",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
       await EasyLoading.dismiss();

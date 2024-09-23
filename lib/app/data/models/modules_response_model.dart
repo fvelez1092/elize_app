@@ -153,6 +153,7 @@ class ModulosDetalle {
     required this.moduloDetalle,
     required this.url,
     required this.agregado,
+    this.tipo,
     required this.actividades,
   });
 
@@ -160,6 +161,7 @@ class ModulosDetalle {
   String moduloDetalle;
   String url;
   bool? agregado;
+  String? tipo;
   List<Actividade> actividades;
 
   factory ModulosDetalle.fromJson(Map<String, dynamic> json) => ModulosDetalle(
@@ -167,6 +169,7 @@ class ModulosDetalle {
         moduloDetalle: json["modulo_detalle"],
         url: json["url"],
         agregado: json["agregado"],
+        tipo: json["tipo"],
         actividades: List<Actividade>.from(json["actividades"].map((x) => Actividade.fromJson(x))),
       );
 
@@ -174,6 +177,7 @@ class ModulosDetalle {
         "id": id,
         "modulo_detalle": moduloDetalle,
         "url": url,
+        "tipo":tipo,
         "agregado": agregado,
         "actividades": List<dynamic>.from(actividades.map((x) => x.toJson())),
       };

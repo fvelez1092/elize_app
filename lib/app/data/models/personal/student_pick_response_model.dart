@@ -43,13 +43,13 @@ class StudentPickResponseModel {
 
 class StudentPick {
   int id;
-  String estudiante;
+  String nombre;
   RxBool selected;
 
-  StudentPick({required this.id, required this.estudiante, required this.selected});
+  StudentPick({required this.id, required this.nombre, required this.selected});
 
   factory StudentPick.fromJson(Map<String, dynamic> json) =>
-      StudentPick(id: json["id"], estudiante: json["estudiante"], selected: false.obs);
+      StudentPick(id: json["id"], nombre: json["estudiante"], selected: false.obs);
 
   // Map<String, dynamic> toJson() => {
   //     "id": id,

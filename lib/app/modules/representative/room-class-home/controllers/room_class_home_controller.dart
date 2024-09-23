@@ -43,8 +43,14 @@ class RoomClassHomeController extends GetxController {
         }
       }
       isLoading.value = false;
-    } catch (e) {
+    } catch (e, s) {
       // print(e);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchResume room_class_home repre",
+          token: dashboardController.modules.token);
     }
   }
 }

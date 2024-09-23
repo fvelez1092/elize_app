@@ -68,11 +68,17 @@ class CollectingController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchMoviments collecting",
+          token: dashboardController.modules.token);
     }
     isLoading2.value = false;
   }
@@ -92,11 +98,17 @@ class CollectingController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchTotalPay collecting",
+          token: dashboardController.modules.token);
     }
   }
 
@@ -115,11 +127,17 @@ class CollectingController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
-      // showSnackBar("", type: TypeSnackBar.warning);
+      showSnackBar("Error al recuperar cartera vencida", type: TypeSnackBar.warning);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchExpiredWallet collecting",
+          token: dashboardController.modules.token);
     }
   }
 
@@ -144,13 +162,19 @@ class CollectingController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchProducts collecting",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     // refreshController.refreshCompleted();

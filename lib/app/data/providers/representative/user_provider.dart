@@ -8,6 +8,7 @@ class UserProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
+      print(map);
       return LoginResponse.fromJson(map);
 
       // return User.fromJson(map);
@@ -35,7 +36,8 @@ class UserProvider extends GetConnect {
     required String token,
   }) async {
     var response =
-        await post('${GlobalMemory.to.apiUrl + userUrl + (GlobalMemory.to.isPersonal ? "/personal" :GlobalMemory.to.isStudent ? "/estudiante" : "")}/salir', {
+        // await post('${GlobalMemory.to.apiUrl + userUrl + (GlobalMemory.to.isPersonal ? "/personal" :GlobalMemory.to.isStudent ? "/estudiante" : "")}/salir', {
+        await post('${GlobalMemory.to.apiUrl + userUrl}/salir', {
       'idinstitucion': idinstitucion,
       'idpersona': idpersona,
       'idpersona_estudiante': GlobalMemory.to.isStudent ? idpersona : null,
@@ -43,7 +45,6 @@ class UserProvider extends GetConnect {
     }, headers: {
       "x-access-token": token,
     });
-    print(response);
   }
 
   Future<void> saveError({

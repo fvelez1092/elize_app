@@ -1,4 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/providers/personal/comunication/filter_comunication_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/data/providers/personal/home_personal_provider.dart';
 import 'package:elize/app/data/providers/personal/partiales_curse_provider.dart';
 import 'package:elize/app/data/providers/representative/activitie_pending_provider.dart';
@@ -36,10 +38,11 @@ class DashboardBinding extends Bindings {
           pcp: Get.put(PartialCurseProvider()),
         ),
       );
-      Get.put<PersonalComunicationController>(
+      Get.lazyPut<PersonalComunicationController>(()=>
         PersonalComunicationController(
-            // cp: Get.put(ComunicationProvider()),
-            ),
+          fp: Get.put(FilterComunicationProvider()),
+          pc: Get.put(PersonalComunicationProvider()),
+        ),
       );
       Get.put<PersonalClassRoomController>(
         PersonalClassRoomController(),
@@ -55,7 +58,7 @@ class DashboardBinding extends Bindings {
       );
 
       Get.put<QualificationController>(
-         QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
+          QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
       Get.lazyPut<ComunicationsController>(
         () => ComunicationsController(cp: Get.find()),

@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModulesPersonal = {
   "home": const HomePersonalView(),
-  '<span class="material-icons-outlined"> email </span>': PersonalComunicationView(),
+  'email': const PersonalComunicationView(),
   'school': PersonalClassRoomView(),
-  
+  // 'school': PersonalComunicationView(),
 };
 
 // final Map<String, String> modulesString = {
@@ -23,7 +23,7 @@ final Map<String, Widget> myModulesPersonal = {
 final Map<String, IconData> myIconsModulesPersonal = {
   "home": Icons.home_outlined,
   "school": Icons.school_outlined,
-  '<span class="material-icons-outlined"> email </span>': Icons.email_outlined,
+  'email': Icons.email_outlined,
 };
 
 // objeto con propiedad numerico o algo parecido que acepte numerico como clave

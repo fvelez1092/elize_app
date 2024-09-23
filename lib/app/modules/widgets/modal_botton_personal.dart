@@ -1,15 +1,18 @@
-import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
+import 'package:elize/app/data/models/personal/comunication/filter_comunication_response_model.dart';
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/widgets/item_student_comunication_widget.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_Resource_widget.dart';
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
-import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
@@ -74,8 +77,93 @@ modalBottomPartials(
       });
 }
 
-modalBottomSelectItems(context, {required List<Map> list, required String title}) {
-  var length = list.length;
+// modalBottomSelectItems(context, {required List<Map> list, required String title}) {
+//   var length = list.length;
+//   // var length = 10;
+//   showModalBottomSheet(
+//       shape: const RoundedRectangleBorder(
+//           borderRadius: BorderRadius.only(
+//         topLeft: Radius.circular(20),
+//         topRight: Radius.circular(20),
+//       )),
+//       context: context,
+//       // height 50% screen
+//       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+//       builder: (builder) {
+//         return Container(
+//           // height: Get.size.height * 0.75,
+//           height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+//               ? MediaQuery.of(context).size.height * 0.65
+//               : (length * 75) + 150,
+//           padding: const EdgeInsets.only(
+//             top: 20,
+//           ),
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               Padding(
+//                 padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
+//                 child: Row(
+//                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                   children: [
+//                     Text(
+//                       title,
+//                       style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xff494949)),
+//                     ),
+//                     IconButton(
+//                       onPressed: () {
+//                         Navigator.pop(context);
+//                       },
+//                       icon: const Icon(
+//                         Icons.close,
+//                         size: 20,
+//                       ),
+//                       color: Get.theme.colorScheme.onPrimary,
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//               Divider(
+//                 color: Get.theme.colorScheme.onPrimary,
+//                 thickness: 1,
+//                 height: 1,
+//               ),
+//               const SizedBox(
+//                 height: 10,
+//               ),
+//               Padding(
+//                 padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+//                 child: Text(
+//                   "Seleccione un ${GlobalMemory.to.isPersonal ? "periodo" : "estudiante"}",
+//                   style: TextStyle(
+//                     fontSize: 14,
+//                     fontWeight: FontWeight.w700,
+//                     color: Theme.of(context).colorScheme.primary,
+//                   ),
+//                   textAlign: TextAlign.start,
+//                 ),
+//               ),
+//               const SizedBox(
+//                 height: 15,
+//               ),
+//               Expanded(
+//                 child: Padding(
+//                   padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+//                   child: ListView.builder(
+//                       itemCount: length,
+//                       itemBuilder: (context, index) {
+//                         return RowCheckWidget(
+//                             value: list[index]["selected"], child: Text(list[index]["name"] as String));
+//                       }),
+//                 ),
+//               )
+//             ],
+//           ),
+//         );
+//       });
+// }
+modalBottomSelectItems(context, {required List<Item> list, required String title, required RxInt itemSelected}) {
+  final onTapItem = Get.find<PersonalComunicationController>().fetchOnchangeFilters;
   // var length = 10;
   showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -85,74 +173,213 @@ modalBottomSelectItems(context, {required List<Map> list, required String title}
       )),
       context: context,
       // height 50% screen
+
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return Container(
-          // height: Get.size.height * 0.75,
-          height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
-              ? MediaQuery.of(context).size.height * 0.65
-              : (length * 75) + 150,
-          padding: const EdgeInsets.only(
-            top: 20,
-          ),
+        return SingleChildScrollView(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xff494949)),
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      icon: const Icon(
-                        Icons.close,
-                        size: 20,
+              ...topModal(title: title, divider: true, centerTitleHeight: true),
+              Column(
+                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: list.map((e) {
+                  return itemTap(
+                    context,
+                    text: e.nombre ?? "",
+                    onTap: () async {
+                      itemSelected.value = e.id!;
+                      await onTapItem();
+                      // Get.back();
+                    },
+                    right: Obx(
+                      () =>
+                          // Container(
+                          //   height: 20,
+                          //   width: 20,
+                          //   decoration: BoxDecoration(
+                          //     borderRadius: BorderRadius.circular(4),
+                          //     border: Border.all(
+                          //       color:
+                          //           itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
+                          //       width: 1,
+                          //     ),
+                          //     color: itemSelected.value == e.id
+                          //         ? Get.theme.colorScheme.onPrimaryContainer
+                          //         : Colors.transparent,
+                          //   ),
+                          // ),
+                          SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: AbsorbPointer(
+                          absorbing: true,
+                          child: Checkbox(
+                            value: itemSelected.value == e.id,
+                            onChanged: (value) {
+                              // esto no toma importancia porque se esta tomando el ontal del itemTap
+                              itemSelected.value = value == true ? e.id! : 0;
+                            },
+                          ),
+                        ),
                       ),
-                      color: Get.theme.colorScheme.onPrimary,
                     ),
-                  ],
-                ),
-              ),
-              Divider(
-                color: Get.theme.colorScheme.onPrimary,
-                thickness: 1,
-                height: 1,
-              ),
-              const SizedBox(
-                height: 10,
+                  );
+                }).toList(),
+              )
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomActionsComunication(
+  context, {
+  required PersonalComunication comunication,
+  required bool isPersonal,
+}) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+
+      builder: (builder) {
+        return SingleChildScrollView(
+          child: Column(
+            // mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...topModal(
+                title: "Opciones",
+                subtitle: "Opciones de la comunicación selecionada",
+                divider: true,
+                centerTitleHeight: true,
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
-                child: Text(
-                  "Seleccione un ${GlobalMemory.to.isPersonal ? "periodo" : "estudiante"}",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.primary,
+                  padding: EdgeInsets.symmetric(
+                    vertical: Get.height < 700
+                        ? 5
+                        : Get.height < 750
+                            ? 7
+                            : 10,
                   ),
-                  textAlign: TextAlign.start,
-                ),
+                  child: Column(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemTap(context,
+                          text: "Ver comunicación",
+                          icon: Icons.remove_red_eye_outlined,
+                          onTap: () => {
+                                Get.toNamed(Routes.personalComunicationDetail,
+                                    arguments: {"comunication": comunication, "isPersonal": isPersonal})
+                              }),
+                      EnableWidget(
+                        absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
+                        child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
+                          Get.toNamed(Routes.personalComunicationDetail, arguments: comunication);
+                        }),
+                      ),
+                      if (Get.isRegistered<PersonalComunicationController>())
+                        EnableWidget(
+                          absorber:
+                              !isPersonal && !((comunication.programado ?? false) || (comunication.borrador ?? false)),
+                          child: itemTap(context, text: "Eliminar comunicación", icon: Icons.delete_outline,
+                              onTap: () async {
+                            var confirm = await confirmAlert(
+                                colorBtnConfirm: ColorsApp.danger,
+                                textBtnConfirm: "Eliminar",
+                                text: "Confirmar eliminar comunicación",
+                                subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
+                            if (confirm ?? false) {
+                              Get.find<PersonalComunicationController>()
+                                  .deleteComunication(id: comunication.idEncabezado!);
+                            }
+                          }),
+                        ),
+                    ],
+                  ))
+            ],
+          ),
+        );
+      });
+}
+
+modalBottomViewStudents(
+  context, {
+  required List<ComunicacionesDetalle> students,
+  required Widget info,
+}) {
+  // var length = 10;
+  showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      )),
+      context: context,
+      // height 50% screen
+
+      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+
+      builder: (builder) {
+        return SizedBox(
+          height: Get.height * 0.75,
+          child: Column(
+            // mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...topModal(
+                title: "Personas de la comunicación",
+                // subtitle: "Modifica o elimina la actividad seleccionada",
+                divider: true,
+                centerTitleHeight: true,
               ),
-              const SizedBox(
-                height: 15,
+              SizedBox(
+                height: Get.height < 700
+                    ? 5
+                    : Get.height < 750
+                        ? 7
+                        : 10,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    // vertical: Get.height < 700
+                    //     ? 5
+                    //     : Get.height < 750
+                    //         ? 7
+                    //         : 10,
+                    horizontal: 20),
+                child: info,
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
-                  child: ListView.builder(
-                      itemCount: length,
-                      itemBuilder: (context, index) {
-                        return RowCheckWidget(
-                            value: list[index]["selected"], child: Text(list[index]["name"] as String));
-                      }),
-                ),
+                    // color: Colors.red.shade100,
+                    padding: const EdgeInsets.symmetric(
+                        // vertical: Get.height < 700
+                        //     ? 5
+                        //     : Get.height < 750
+                        //         ? 7
+                        //         : 10,
+                        horizontal: 20),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          ...students.map((e) => ItemStudentComunicationWidget(student: e)).toList()
+                        ],
+                      ),
+                    )),
               )
             ],
           ),
@@ -299,7 +526,7 @@ modalBottomActionsResource(
       });
 }
 
-InkWell itemTap(context, {required text, IconData? icon, required Function onTap}) {
+InkWell itemTap(context, {required text, IconData? icon, required Function onTap, Widget? left, Widget? right}) {
   return InkWell(
     onTap: () {
       Get.back();
@@ -323,6 +550,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
         // margin: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
           children: [
+            if (left != null) ...[left, const SizedBox(width: 10)],
             if (icon != null) Icon(icon, color: Get.theme.colorScheme.onPrimary, size: Get.height < 750 ? 20 : 24),
             if (icon != null) const SizedBox(width: 10),
             Expanded(
@@ -338,6 +566,7 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
                             : 16),
               ),
             ),
+            if (right != null) ...[const SizedBox(width: 10), right]
           ],
         )),
   );
@@ -522,7 +751,7 @@ List<Widget> topModal(
     bool centerTitleHeight = false}) {
   return [
     Container(
-      // color: ColorsApp.green,
+      // color: ColorsApp.red,
       padding: paddingZero
           ? const EdgeInsets.symmetric(vertical: 0, horizontal: 0)
           : EdgeInsets.symmetric(
@@ -530,61 +759,86 @@ List<Widget> topModal(
                   ? 10
                   : Get.height < 750
                       ? 12
-                      : 15,
+                      : 14,
               horizontal: paddinHorizontal),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      child: Column(
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              // mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(title,
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 13 : 15,
-                      fontWeight: FontWeight.w600,
-                    )),
-                if (subtitle != null) ...[
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(subtitle,
-                      style: TextStyle(
-                        fontSize: Get.height < 750 ? 11 : 13,
-                        fontWeight: FontWeight.w400,
-                        color: Get.theme.colorScheme.onPrimary,
-                      ))
-                ]
-              ],
+          Container(
+            // color: ColorsApp.green,
+            margin: const EdgeInsets.only(top: 5),
+            height: 4,
+            width: 50,
+            decoration: BoxDecoration(
+              color: Get.theme.colorScheme.onPrimary,
+              borderRadius: BorderRadius.circular(100),
             ),
           ),
-          GestureDetector(
-            onTap: () => Get.back(),
-            child: Container(
-              height: Get.height < 750 ? 30 : 35,
-              width: Get.height < 750 ? 30 : 35,
-              decoration: BoxDecoration(
-                color: ColorsApp.lineDrawer,
-                borderRadius: BorderRadius.circular(100),
+          const SizedBox(
+            height: 3,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  // mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(title.capitalizeFirst!,
+                        style: TextStyle(
+                          fontSize: Get.height < 750 ? 14 : 16,
+                          fontWeight: FontWeight.w600,
+                        )),
+                    if (subtitle != null) ...[
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(subtitle,
+                          style: TextStyle(
+                            fontSize: Get.height < 750 ? 12 : 14,
+                            fontWeight: FontWeight.w400,
+                            color: Get.theme.colorScheme.onPrimary,
+                          ))
+                    ]
+                  ],
+                ),
               ),
-              child: Icon(
-                Icons.close,
-                color: Colors.black,
-                // menos ancho
-                size: Get.height < 750 ? 15 : 18,
-              ),
-            ),
-          )
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Container(
+                  height: Get.height < 750 ? 30 : 35,
+                  width: Get.height < 750 ? 30 : 35,
+                  decoration: BoxDecoration(
+                    color: ColorsApp.lineDrawer,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Icon(
+                    Icons.close,
+                    color: Colors.black,
+                    // menos ancho
+                    size: Get.height < 750 ? 15 : 18,
+                  ),
+                ),
+              )
+            ],
+          ),
         ],
       ),
     ),
-    if (divider)
+    if (divider) ...[
       const Divider(
         color: ColorsApp.lineDrawer,
         thickness: 2,
         height: 2,
       ),
+      // SizedBox(
+      //   height: Get.height < 700
+      //       ? 10
+      //       : Get.height < 750
+      //           ? 12
+      //           : 14,
+      // )
+    ]
   ];
 }

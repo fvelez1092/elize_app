@@ -48,7 +48,7 @@ class ProfileController extends GetxController {
         status: 'Cargando...',
         maskType: EasyLoadingMaskType.black,
       );
-      int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
+      // int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
 
       // var representative = GlobalMemory.to.representatives!
       //     .firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
@@ -77,6 +77,12 @@ class ProfileController extends GetxController {
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getProfile profile repre",
+          token: dashboardController.modules.token);
     }
 
     isloading.value = false;

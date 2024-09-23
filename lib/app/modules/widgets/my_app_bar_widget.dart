@@ -29,7 +29,7 @@ class MyAppBarWidget extends StatelessWidget {
     var height = MediaQuery.of(context).size.height;
     return Container(
       padding: withPadding ? GlobalMemory.to.padding : null,
-      height: height * 0.08,
+      height: height * 0.077,
       alignment: Alignment.center,
       color: Get.theme.colorScheme.background,
       child: Row(
@@ -78,10 +78,7 @@ class MyAppBarWidget extends StatelessWidget {
                 : Get.isRegistered<DashboardController>()
                     ? Obx(
                         () => Text(
-                          dashboardController
-                              .modulesMain[
-                                  dashboardController.selectedIndex.value]
-                              .modulo,
+                          dashboardController.modulesMain[dashboardController.selectedIndex.value].modulo,
                           style: TextStyle(
                             color: Get.theme.colorScheme.onPrimary,
                             fontSize: height < 750
@@ -139,9 +136,7 @@ class MyAppBarWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(50),
                 ),
                 child: Icon(
-                  GlobalMemory.to.isPersonal
-                      ? Icons.dashboard_outlined
-                      : Icons.people,
+                  GlobalMemory.to.isPersonal ? Icons.dashboard_outlined : Icons.people,
                   size: Get.height < 750 ? 18 : 22,
                 ),
               ),
