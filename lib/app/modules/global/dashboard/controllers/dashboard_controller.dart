@@ -59,8 +59,7 @@ class DashboardController extends GetxController {
     // 2.5.delay(() => checkNotification());
     if (GlobalMemory.to.dataNotification != null) {
       // showModal("title", "message");
-      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion &&
-          GlobalMemory.to.dataNotification!.idpersonaEstudiante != null) {
+      if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
         goToComunicationFromNotification(
             c: GlobalMemory.to.dataNotification!.datos,
             tab: GlobalMemory.to.dataNotification!.tab,
