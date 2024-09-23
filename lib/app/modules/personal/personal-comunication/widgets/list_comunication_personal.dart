@@ -41,6 +41,8 @@ class ListComunicationPersonal extends StatelessWidget {
         return notDatta
             ? const DontDataWidget(
                 svgDir: "assets/svgs/si-comunication.svg",
+                textTitle: "Sin comunicaciones",
+                textSubtitle: "Aún no tienes comunicaciones por leer",
               )
             : Container(
                 margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.left),
