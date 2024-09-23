@@ -56,7 +56,7 @@ class InfoPeopleComunicationWidget extends StatelessWidget {
             ),
           ],
         ),
-        item(title: "no leídos", value: dontRead, colorValue: Get.theme.colorScheme.primaryContainer),
+        item(title: "No leídos", value: dontRead, colorValue: Get.theme.colorScheme.primaryContainer),
       ],
     );
   }
