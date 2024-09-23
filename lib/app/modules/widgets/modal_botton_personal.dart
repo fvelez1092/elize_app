@@ -326,15 +326,15 @@ modalBottomViewStudents(
       )),
       context: context,
       // height 50% screen
-
+      useSafeArea: true,
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
-        return SizedBox(
-          height: Get.height * 0.75,
+        return SingleChildScrollView(
           child: Column(
             // mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               ...topModal(
                 title: "Personas de la comunicación",
@@ -359,28 +359,24 @@ modalBottomViewStudents(
                     horizontal: 20),
                 child: info,
               ),
-              Expanded(
-                child: Padding(
-                    // color: Colors.red.shade100,
-                    padding: const EdgeInsets.symmetric(
-                        // vertical: Get.height < 700
-                        //     ? 5
-                        //     : Get.height < 750
-                        //         ? 7
-                        //         : 10,
-                        horizontal: 20),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          ...students.map((e) => ItemStudentComunicationWidget(student: e)).toList()
-                        ],
+              Padding(
+                  // color: Colors.red.shade100,
+                  padding: const EdgeInsets.symmetric(
+                      // vertical: Get.height < 700
+                      //     ? 5
+                      //     : Get.height < 750
+                      //         ? 7
+                      //         : 10,
+                      horizontal: 20),
+                  child: Column(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const SizedBox(
+                        height: 10,
                       ),
-                    )),
-              )
+                      ...students.map((e) => ItemStudentComunicationWidget(student: e)).toList()
+                    ],
+                  )),
             ],
           ),
         );
@@ -658,20 +654,22 @@ modalShowResource(context, PersonalResource resource) {
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          ...topModal(title: "Detalle del recurso", centerTitleHeight: true, divider: true),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 25,
-              vertical: Get.height < 700
-                  ? 10
-                  : Get.height < 750
-                      ? 12
-                      : 15,
+        return SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            ...topModal(title: "Detalle del recurso", centerTitleHeight: true, divider: true),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 25,
+                vertical: Get.height < 700
+                    ? 10
+                    : Get.height < 750
+                        ? 12
+                        : 15,
+              ),
+              child: ContainerDetailResourceWidget(resource: resource),
             ),
-            child: ContainerDetailResourceWidget(resource: resource),
-          ),
-        ]);
+          ]),
+        );
       });
 }
 
