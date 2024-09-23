@@ -38,11 +38,11 @@ class ListComunicationPersonal extends StatelessWidget {
         var imLoading = index < comunications.length ? false : true;
         var haveCom = comunications.isEmpty || index >= comunications.length ? null : comunications[index];
 
-        return notDatta
+        return !notDatta
             ? const DontDataWidget(
                 svgDir: "assets/svgs/si-comunication.svg",
                 textTitle: "Sin comunicaciones",
-                textSubtitle: "Aún no tienes comunicaciones por leer",
+                textSubtitle: "Aún no tienes comunicaciones enviadas o por leer.",
               )
             : Container(
                 margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.left),
