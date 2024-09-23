@@ -89,7 +89,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                         child: CardRepresentateWidget(
                           names: GlobalMemory.to.institution.tiposAccesos[index].tipoAcceso,
                           course: GlobalMemory.to.institution.nombresUsuario,
-                          urlImage: GlobalMemory.to.institution.ultimoLogo?.path,
+                          urlImage: GlobalMemory.to.institution.ultimoLogoCorto?.path,
                         ),
                       );
                     },
@@ -97,7 +97,8 @@ class AccesTipesView extends GetView<AccesTipesController> {
                 )
               else
                 const Center(
-                  child: Text('No tiene permisos para acceder. Por favor comunícate con soporte técnico de la empresa.'),
+                  child:
+                      Text('No tiene permisos para acceder. Por favor comunícate con soporte técnico de la empresa.'),
                 ),
             ],
           ),

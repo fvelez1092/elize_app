@@ -87,7 +87,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
                         child: CardRepresentateWidget(
                           names: GlobalMemory.to.institutions![index].institucion,
                           course: GlobalMemory.to.institutions![index].slogan,
-                          urlImage: GlobalMemory.to.institutions![index].ultimoLogo?.path,
+                          urlImage: GlobalMemory.to.institutions![index].ultimoLogoCorto?.path,
                         ),
                       );
                     },

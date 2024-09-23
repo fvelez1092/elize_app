@@ -219,7 +219,7 @@ class Period {
   DateTime? fin;
   Logo? logoPeriodo;
   // Logo logoMinisterio;
-  // Logo logoPeriodoCorto;
+  Logo? logoPeriodoCorto;
   // Logo? logoReporte;
   // String slogan;
   // int decimales;
@@ -235,7 +235,7 @@ class Period {
     required this.fin,
     required this.logoPeriodo,
     // required this.logoMinisterio,
-    // required this.logoPeriodoCorto,
+    required this.logoPeriodoCorto,
     // this.logoReporte,
     // required this.slogan,
     // required this.decimales,
@@ -254,7 +254,7 @@ class Period {
         fin: json["fin"] != null ? DateTime.parse(json["fin"]) : null,
         logoPeriodo: Logo.fromJson(json["logo_periodo"]),
         // logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
-        // logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
+        logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
         // logoReporte: json["logo_reporte"] != null ? Logo.fromJson(json["logo_reporte"]) : null,
         // slogan: json["slogan"],
         // decimales: json["decimales"],
@@ -271,7 +271,7 @@ class Period {
         "fin": fin?.toIso8601String(),
         "logo_periodo": logoPeriodo?.toJson(),
         // "logo_mineduc": logoMinisterio.toJson(),
-        // "logo_periodo_corto": logoPeriodoCorto.toJson(),
+        "logo_periodo_corto": logoPeriodoCorto?.toJson(),
         // "logo_reporte": logoReporte?.toJson(),
         // "slogan": slogan,
         // "decimales": decimales,

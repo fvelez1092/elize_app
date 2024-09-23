@@ -36,57 +36,49 @@ class CardRepresentateWidget extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: isSelected != null && isSelected!
-              ? Get.theme.colorScheme.primary
-              : Get.theme.colorScheme.onBackground,
+          color: isSelected != null && isSelected! ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
           // color: Colors.red,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(50),
-              child: CircleAvatar(
-                  backgroundColor: isPartials
-                      ? isSelected != null && !isSelected!
-                          ? Get.theme.colorScheme.surface
-                          : Get.theme.colorScheme.secondary
-                      : Colors.transparent,
-                  radius: 22,
-                  child: urlImage != null
-                      ? Obx(
-                          () => ConnectionSubscriptionController
-                                      .to.status.value ==
-                                  ConnecctionStatus.online
-                              ? Image.network(
-                                  "$filesUrl/$urlImage",
-                                  fit: BoxFit.cover,
-                                  height: 44,
-                                  width: 44,
-                                )
-                              : Image.asset(
-                                  "assets/images/app_logo2.png",
-                                  width: 44,
-                                  height: 44,
-                                  fit: BoxFit.cover,
-                                  // color: Get.theme.colorScheme.onSurface,
-                                ),
-                        )
-                      : isPartials
-                          ? Text(
-                             alias!,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  fontSize: 20,
-                                  color: isSelected != null && isSelected!
-                                      ? Get.theme.colorScheme.surface
-                                      : Get
-                                          .theme.colorScheme.secondaryContainer,
-                                  fontWeight: FontWeight.w900))
-                          : Image.asset(
-                              'assets/images/icon-elize-sinfondo.png',
-                            )),
-            ),
+            urlImage != null || isPartials
+                ? ClipRRect(
+                    borderRadius: BorderRadius.circular(50),
+                    child: CircleAvatar(
+                        backgroundColor: isPartials
+                            ? isSelected != null && !isSelected!
+                                ? Get.theme.colorScheme.surface
+                                : Get.theme.colorScheme.secondary
+                            : Colors.transparent,
+                        radius: 22,
+                        child: urlImage != null
+                            ? Obx(
+                                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                                    ? Image.network(
+                                        "$filesUrl/$urlImage",
+                                        fit: BoxFit.cover,
+                                        height: 44,
+                                        width: 44,
+                                      )
+                                    : Image.asset(
+                                        "assets/images/app_logo2.png",
+                                        width: 44,
+                                        height: 44,
+                                        fit: BoxFit.cover,
+                                        // color: Get.theme.colorScheme.onSurface,
+                                      ),
+                              )
+                            : Text(alias!,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 20,
+                                    color: isSelected != null && isSelected!
+                                        ? Get.theme.colorScheme.surface
+                                        : Get.theme.colorScheme.secondaryContainer,
+                                    fontWeight: FontWeight.w900))),
+                  )
+                : const SizedBox.shrink(),
             const SizedBox(
               width: 10,
             ),
@@ -138,9 +130,7 @@ class CardRepresentateWidget extends StatelessWidget {
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
-                              fontWeight: isSelected != null && isSelected!
-                                  ? FontWeight.w400
-                                  : FontWeight.normal),
+                              fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
                         ),
                         // if (paralelo != null)
                         //   Text(
