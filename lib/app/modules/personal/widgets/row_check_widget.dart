@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 class RowCheckWidget extends StatelessWidget {
   const RowCheckWidget({
     super.key,
+    this.initialName,
     required this.child,
     required this.value,
     this.tooltipText,
@@ -15,7 +16,7 @@ class RowCheckWidget extends StatelessWidget {
     this.urlImage,
     // this.enabled = true,
   });
-
+  final String? initialName;
   final Widget child;
   final RxBool value;
   final String? tooltipText;
@@ -76,10 +77,10 @@ class RowCheckWidget extends StatelessWidget {
                 // ),
               ),
               // const SizedBox(width: 10),
-              if (urlImage != null) ...[
-                ClipRRect(
+
+              ClipRRect(
                   borderRadius: BorderRadius.circular(100),
-                  child: SizedBox(
+                  child: Container(
                       width: Get.height < 700
                           ? 40
                           : Get.height < 750
@@ -90,44 +91,50 @@ class RowCheckWidget extends StatelessWidget {
                           : Get.height < 750
                               ? 44
                               : 48,
-                      // backgroundColor: Colors.red,
-                      child: Obx(
-                        () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
-                            ? FadeInImage.assetNetwork(
-                                fadeInCurve: Curves.easeIn,
-                                placeholder: "assets/images/app_logo2.png",
-                                fit: BoxFit.cover,
-                                image:
-                                    // Image.network(
-                                    "$filesUrl/${urlImage!}",
-                                // height: Get.height < 750 ? 50 : 54,
-                                // width: Get.height < 750 ? 50 : 54,
-                                imageErrorBuilder: (_, e, a) => Image.asset(
-                                  "assets/images/app_logo2.png",
-                                  // width: 80,
-                                  // height: 80,
-                                  fit: BoxFit.cover,
-                                  // color: Get.theme.colorScheme.onSurface,
-                                ),
-                                // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),
-                                // width: 40,
-                                // height: 40,
-                                //   fit: BoxFit.contain,
-                                // ),
-                              )
-                            : Image.asset(
-                                "assets/images/app_logo2.png",
-                                // width: 80,
-                                // height: 80,
-                                fit: BoxFit.contain,
-                                // color: Get.theme.colorScheme.onSurface,
+                      color: Get.theme.colorScheme.background,
+                      child: urlImage != null
+                          ? Obx(
+                              () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                                  ? FadeInImage.assetNetwork(
+                                      fadeInCurve: Curves.easeIn,
+                                      placeholder: "assets/images/app_logo2.png",
+                                      fit: BoxFit.cover,
+                                      image:
+                                          // Image.network(
+                                          "$filesUrl/${urlImage!}",
+                                      // height: Get.height < 750 ? 50 : 54,
+                                      // width: Get.height < 750 ? 50 : 54,
+                                      imageErrorBuilder: (_, e, a) => Image.asset(
+                                        "assets/images/app_logo2.png",
+                                        // width: 80,
+                                        // height: 80,
+                                        fit: BoxFit.cover,
+                                        // color: Get.theme.colorScheme.onSurface,
+                                      ),
+                                      // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),
+                                      // width: 40,
+                                      // height: 40,
+                                      //   fit: BoxFit.contain,
+                                      // ),
+                                    )
+                                  : Image.asset(
+                                      "assets/images/app_logo2.png",
+                                      // width: 80,
+                                      // height: 80,
+                                      fit: BoxFit.contain,
+                                      // color: Get.theme.colorScheme.onSurface,
+                                    ),
+                            )
+                          : Center(
+                              child: Text(
+                                initialName?.capitalizeFirst ?? "",
+                                style: const TextStyle(fontSize: 22),
                               ),
-                      )),
-                ),
-                const SizedBox(
-                  width: 7,
-                )
-              ],
+                            ))),
+              const SizedBox(
+                width: 7,
+              ),
+
               Expanded(child: child),
               if (tooltipText != null)
                 SizedBox(
