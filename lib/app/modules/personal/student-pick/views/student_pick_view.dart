@@ -59,6 +59,7 @@ class StudentPickView extends GetView<StudentPickController> {
                       withoutHeight: true,
                       value: students[index].selected,
                       urlImage: students[index].runtimeType == Repector ? students[index].foto?.path : null,
+                      initialName: students[index].nombre[0],
                       // height: 100,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,8 +69,9 @@ class StudentPickView extends GetView<StudentPickController> {
                             students[index].nombre,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          if (students[index].runtimeType == Repector && students[index].foto?.path != null)
+                          if (students[index].runtimeType == Repector && students[index].cursoParalelo != null)
                             Text(
                               students[index].cursoParalelo,
                               style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontSize: 11),
