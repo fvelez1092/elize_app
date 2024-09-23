@@ -224,6 +224,9 @@ class PersonalComunicationController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
+      if (!isFirst) {
+        page--;
+      }
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
@@ -266,7 +269,7 @@ class PersonalComunicationController extends GetxController {
         prioridad: prioritySelectedPerso.value,
         archivo: fileSelectedPerso.value,
         // fecha: dateSelected.value,
-        page: page,
+        page: pagePerso,
         search: searchControllerPerso.text,
         token: dashboardController.modules.token,
       );
@@ -299,6 +302,9 @@ class PersonalComunicationController extends GetxController {
     } catch (e) {
       if (kDebugMode) {
         print(e);
+      }
+      if (!isFirst) {
+        pagePerso--;
       }
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
