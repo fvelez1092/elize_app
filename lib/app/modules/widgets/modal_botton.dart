@@ -70,7 +70,7 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
                             course: representatives?[index].cursoParalelo,
                             // paralelo: representatives?[index].paralelo,
                             // modality: "[${representatives?[index].seccion}]",
-                            urlImage: representatives?[index].rutaFoto ?? periodos![index].logoPeriodo!.thumbnail,
+                            urlImage: representatives?[index].rutaFoto ?? periodos![index].logoPeriodoCorto!.thumbnail,
                             isSelected: (!GlobalMemory.to.isPersonal &&
                                     representatives?[index].idpersonaEstudiante ==
                                         dashboardController.representativeSelected!.idpersonaEstudiante) ||
