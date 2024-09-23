@@ -6,7 +6,6 @@ import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 
 import '../controllers/room_class_task_controller.dart';
@@ -23,7 +22,7 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
           SelectTabWidget(
             isFirstActivate: controller.isActive,
             items: const [
-              "Pendientes",
+              "Por hacer",
               "Finalizadas",
             ],
           ),

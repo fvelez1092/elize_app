@@ -21,7 +21,7 @@ class TaskView extends GetView<TaskController> {
           SelectTabWidget(
             isFirstActivate: controller.isActive,
             items: const [
-              "Pendientes",
+              "Por hacer",
               "Finalizadas",
             ],
           ),

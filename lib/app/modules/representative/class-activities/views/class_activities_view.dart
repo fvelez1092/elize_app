@@ -27,7 +27,7 @@ class ClassActivitiesView extends GetView<ClassActivitiesController> {
           SelectTabWidget(
             isFirstActivate: controller.isActive,
             items: const [
-              "Pendientes",
+              "Por hace",
               "Finalizadas",
             ],
           ),
