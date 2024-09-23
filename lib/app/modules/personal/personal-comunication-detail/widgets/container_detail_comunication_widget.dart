@@ -230,19 +230,19 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                 value:
                     "${mapDays[pc.getComunication.fechaCreacion!.weekday]!} ${pc.getComunication.fechaCreacion!.day} de ${mapMonths[pc.getComunication.fechaCreacion!.month]} del ${pc.getComunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaCreacion!)}"),
             // modificacion
-            Obx(() => !loading.value && pc.getComunication.fechaActualizacionEncabezado != null
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Text("Modificado:", style: style2),
-                      SizedBox(height: Get.height < 750 ? 3 : 5),
-                      SelectableText(
-                          "${mapDays[pc.getComunication.fechaActualizacionEncabezado!.weekday]!} ${pc.getComunication.fechaActualizacionEncabezado!.day} de ${mapMonths[pc.getComunication.fechaActualizacionEncabezado!.month]} del ${pc.getComunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaActualizacionEncabezado!)}",
-                          style: style),
-                    ],
-                  )
-                : const SizedBox.shrink()),
+            // Obx(() => !loading.value && pc.getComunication.fechaActualizacionEncabezado != null
+            //     ? Column(
+            //         crossAxisAlignment: CrossAxisAlignment.start,
+            //         children: [
+            //           SizedBox(height: Get.height < 750 ? 7 : 10),
+            //           Text("Modificado:", style: style2),
+            //           SizedBox(height: Get.height < 750 ? 3 : 5),
+            //           SelectableText(
+            //               "${mapDays[pc.getComunication.fechaActualizacionEncabezado!.weekday]!} ${pc.getComunication.fechaActualizacionEncabezado!.day} de ${mapMonths[pc.getComunication.fechaActualizacionEncabezado!.month]} del ${pc.getComunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaActualizacionEncabezado!)}",
+            //               style: style),
+            //         ],
+            //       )
+            //     : const SizedBox.shrink()),
 
             // estado
             // ...itemValue(title: "Estado:", value: "Estado de la comunicación"),
