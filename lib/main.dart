@@ -74,7 +74,8 @@ void main() async {
 
           getPages: AppPages.routes,
           defaultTransition: Transition.rightToLeft,
-          transitionDuration: const Duration(milliseconds: 300),
+          transitionDuration: const Duration(milliseconds: 225),
+          
           builder: EasyLoading.init(
               // builder: DevicePreview.appBuilder,
               ),
