@@ -107,6 +107,7 @@ class Module {
     required this.menu,
     required this.descripcion,
     required this.modulosDetalle,
+    this.nombreModulo,
     this.menuMovil = true,
   });
 
@@ -118,6 +119,7 @@ class Module {
   bool menu;
   String descripcion;
   List<ModulosDetalle>? modulosDetalle;
+  String? nombreModulo;
   bool menuMovil;
 
   factory Module.fromJson(Map<String, dynamic> json) => Module(
@@ -131,6 +133,7 @@ class Module {
         modulosDetalle: json["modulos_detalle"] != null
             ? List<ModulosDetalle>.from(json["modulos_detalle"].map((x) => ModulosDetalle.fromJson(x)))
             : null,
+        nombreModulo: json["nombreModulo"],
         menuMovil: json["menu_movil"] ?? true,
       );
 
@@ -143,6 +146,7 @@ class Module {
         "menu": menu,
         "descripcion": descripcion,
         "modulos_detalle": modulosDetalle != null ? List<dynamic>.from(modulosDetalle!.map((x) => x.toJson())) : null,
+        "nombreModulo": nombreModulo,
         "menu_movil": menuMovil,
       };
 }
@@ -177,7 +181,7 @@ class ModulosDetalle {
         "id": id,
         "modulo_detalle": moduloDetalle,
         "url": url,
-        "tipo":tipo,
+        "tipo": tipo,
         "agregado": agregado,
         "actividades": List<dynamic>.from(actividades.map((x) => x.toJson())),
       };

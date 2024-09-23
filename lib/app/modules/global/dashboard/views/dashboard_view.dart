@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/global/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
@@ -19,7 +20,10 @@ class DashboardView extends StatelessWidget {
 
   DashboardView({super.key});
 
-  bool get isComunicationPersonal => controller.idModuleSelected.value == 7;
+  Module get moduleSelected =>
+      controller.modulesMain.firstWhere((element) => controller.idModuleSelected.value == element.id);
+  bool get isComunicationPersonal => moduleSelected.nombreModulo == "comunicacion_personal";
+  bool get isPrincipal => moduleSelected.modulo.toLowerCase() == "principal";
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
@@ -120,7 +124,8 @@ class DashboardView extends StatelessWidget {
           drawer: MyDrawer(),
           floatingActionButton: GlobalMemory.to.isPersonal
               ? Obx(
-                  () => isComunicationPersonal
+                  () => isComunicationPersonal &&
+                          moduleSelected.modulosDetalle!.first.actividades.first.privilegios.first.registrar
                       ? SizedBox(
                           width: 51,
                           height: 51,
@@ -133,11 +138,13 @@ class DashboardView extends StatelessWidget {
                             child: const Icon(Icons.edit_outlined),
                           ),
                         )
-                      : controller.modulesMain
-                                  .firstWhereOrNull((element) => element.id == 13)
-                                  ?.modulosDetalle!
-                                  .isNotEmpty ??
-                              false
+                      : GlobalMemory.to.isPersonal &&
+                              isPrincipal &&
+                              (controller.modulesMain
+                                      .firstWhereOrNull((element) => element.id == 13)
+                                      ?.modulosDetalle!
+                                      .isNotEmpty ??
+                                  false)
                           ? SpeedDialPersonalWidget(
                               modulosDetalle: controller.modulesMain
                                       .firstWhereOrNull((element) => element.id == 13)
