@@ -51,9 +51,9 @@ class HomeController extends GetxController {
     }
     // if (!GlobalMemory.to.isPersonal) {
     // await Future.wait([
-    fetchActivitiesPending();
-    fetchDontReadComunications();
-    fetchTotales();
+    await fetchTotales();
+    await fetchActivitiesPending();
+    await fetchDontReadComunications();
     // ]);
     // }
     // refreshController.refreshCompleted();
