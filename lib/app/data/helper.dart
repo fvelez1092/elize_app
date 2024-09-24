@@ -179,7 +179,7 @@ Future<ModulesResponse> fetchInitialData({
         ? null
         : GlobalMemory.to.isStudent
             ? null
-            : GlobalMemory.to.rol.idrol,
+            : GlobalMemory.to.periods[indexPeriod!].roles[indexRol!].idrol,
     // plataforma: "MÓVIL",
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
