@@ -148,7 +148,8 @@ class PersonalCreateComunicationController extends GetxController {
   Future<void> getReceptors() async {
     if (recepts.isNotEmpty) {
       return Get.toNamed(Routes.personalStudentPick,
-          arguments: recepts, parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}"});
+          arguments: recepts,
+          parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}", "searchMultiple": "1"});
     }
     try {
       isLoadingReceptors.value = true;
@@ -161,7 +162,8 @@ class PersonalCreateComunicationController extends GetxController {
       if (response.ok ?? false) {
         recepts.value = response.datos!;
         Get.toNamed(Routes.personalStudentPick,
-            arguments: recepts, parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}"});
+            arguments: recepts,
+            parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}", "searchMultiple": "1"});
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
