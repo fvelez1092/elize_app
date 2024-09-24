@@ -37,14 +37,14 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                 backgroundColor: Colors.transparent,
                 child: Obx(
                   () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                          student.fotoMatricula?.path != null
+                          student.fotoMatricula?.thumbnail != null
                       ? FadeInImage.assetNetwork(
                           fadeInCurve: Curves.easeIn,
                           placeholder: "assets/images/app_logo2.png",
                           fit: BoxFit.cover,
                           image:
                               // Image.network(
-                              "$filesUrl/${student.fotoMatricula!.path}",
+                              "$filesUrl/${student.fotoMatricula!.thumbnail}",
                           // height: Get.height < 750 ? 50 : 54,
                           // width: Get.height < 750 ? 50 : 54,
                           imageErrorBuilder: (_, e, a) => Image.asset(
