@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +35,7 @@ class GlobalMemory {
 
   String apiUrl = "";
 
-  // estudiante 
+  // estudiante
   List<Period>? get periodsStudent => accessType.periodosEstudiante;
   Period get periodStudentSelected => periodsStudent![periodSelectedIndex];
   late int periodStudentSelectedIndex;
