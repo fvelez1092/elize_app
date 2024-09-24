@@ -68,7 +68,9 @@ class PersonalAttendanceController extends GetxController {
     if (Get.isRegistered<PersonalSubjectDashboardController>()) {
       inSubject = true;
       await getInitialData();
-      await getAttendanceDaily();
+      if (days.isNotEmpty) {
+        await getAttendanceDaily();
+      }
     }
     for (var element in controller.dataPartial!.cursosParalelos!) {
       curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
