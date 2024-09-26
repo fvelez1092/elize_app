@@ -29,7 +29,6 @@ class FileHtmlWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(100)),
 
       child: HtmlWidget(
-        baseUrl: Uri.parse("$filesUrl/"),
         // desgargar un archivo
 
         '''
@@ -38,8 +37,10 @@ class FileHtmlWidget extends StatelessWidget {
         text-decoration: none; color: #009EF7;  ;
          
        font-weight: 600; 
+       height: 100%;
          " 
-        href="$urlFile">$name</a>
+        href="${Uri.encodeFull("$filesUrl/$urlFile")}" target="_blank
+        }">$name</a>
       ''',
         textStyle: TextStyle(
           fontSize: Get.height < 750 ? 12 : 14,
