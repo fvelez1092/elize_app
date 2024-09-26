@@ -8,6 +8,7 @@ class PartialCurseProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
+      print(map);
       return PartialCurseResponseModel.fromJson(map);
       // }
 
@@ -17,10 +18,10 @@ class PartialCurseProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<PartialCurseResponseModel> getData({required String token}) async {
+  Future<PartialCurseResponseModel> getData({required String token, int? idParcial}) async {
     ////print(body);
     final response = await get(
-      '',
+      '?idParcial=${idParcial ?? ""}',
       headers: {
         "x-access-token": token,
       },

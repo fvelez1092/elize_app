@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/representative/profile/controllers/profile_controller.dart';
 import 'package:elize/app/modules/representative/profile/widgets/text_field_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
@@ -38,19 +39,28 @@ class FormProfileWidget extends StatelessWidget {
           const SizedBox(height: 10),
           InputFormWidget(controller: controller.emailController, label: "Correo Electrónico:"),
           const SizedBox(height: 10),
-          InputFormWidget(controller: controller.phoneController, label: "Teléfono:"),
+          InputFormWidget(
+            controller: controller.phoneController,
+            label: "Teléfono:",
+            isrequired: false,
+          ),
           const SizedBox(height: 10),
-          InputFormWidget(controller: controller.addressController, label: "Dirección:"),
+          InputFormWidget(
+            controller: controller.addressController,
+            label: "Dirección:",
+            isrequired: false,
+          ),
           const SizedBox(height: 10),
-          MyButtonWidget(
-              onPressed: () async {
-                if (_formKey.currentState!.validate()) {
-                  _formKey.currentState!.save();
-                  await controller.setProfile();
-                  // aquí puedes enviar los datos del formulario a tu API o hacer lo que necesites con ellos
-                }
-              },
-              text: "Actualizar")
+          if (!GlobalMemory.to.isStudent)
+            MyButtonWidget(
+                onPressed: () async {
+                  if (_formKey.currentState!.validate()) {
+                    _formKey.currentState!.save();
+                    await controller.setProfile();
+                    // aquí puedes enviar los datos del formulario a tu API o hacer lo que necesites con ellos
+                  }
+                },
+                text: "Actualizar")
         ],
       ),
     );

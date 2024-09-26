@@ -14,6 +14,7 @@ class CardRepresentateWidget extends StatelessWidget {
     this.urlImage,
     this.isSelected,
     this.isPartials = false,
+    this.isInitial = false,
     this.alias,
     // required this.onTap,
   });
@@ -25,6 +26,7 @@ class CardRepresentateWidget extends StatelessWidget {
   final bool? isSelected;
   final bool isPartials;
   final String? alias;
+  final bool isInitial;
   // final Function onTap ;
 
   @override
@@ -42,7 +44,7 @@ class CardRepresentateWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            urlImage != null || isPartials
+            urlImage != null || isPartials || isInitial
                 ? ClipRRect(
                     borderRadius: BorderRadius.circular(50),
                     child: CircleAvatar(
@@ -50,7 +52,9 @@ class CardRepresentateWidget extends StatelessWidget {
                             ? isSelected != null && !isSelected!
                                 ? Get.theme.colorScheme.surface
                                 : Get.theme.colorScheme.secondary
-                            : Colors.transparent,
+                            : isInitial
+                                ? Get.theme.colorScheme.surface
+                                : Colors.transparent,
                         radius: 22,
                         child: urlImage != null
                             ? Obx(

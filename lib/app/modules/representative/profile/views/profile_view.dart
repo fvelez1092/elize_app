@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/representative/profile/widgets/form_profile_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -21,7 +22,8 @@ class ProfileView extends GetView<ProfileController> {
           body: Column(
             children: [
               MyAppBarWidget(
-                text: "Perfil del representante",
+                text:
+                    "Perfil del ${GlobalMemory.to.isStudent ? "estudiante" : GlobalMemory.to.isPersonal ? "personal" : "representante"}",
                 onPressedBack: () => Get.back(),
                 showChangeRepresentative: false,
               ),

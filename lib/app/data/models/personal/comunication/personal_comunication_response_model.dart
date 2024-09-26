@@ -179,155 +179,154 @@ class PersonalComunication {
   }
 
   factory PersonalComunication.fromJson(Map<String, dynamic> json) => PersonalComunication(
-        idEncabezado: json["idEncabezado"],
-        // idperiodo: json["idperiodo"],
-        idcategoria: json["idCategoria"],
-        // idtipoComunicacion: json["idtipo_comunicacion"],
-        tipoComunicacion: json["tipoComunicacion"],
-        idforma: json["idForma"],
-        idprioridad: json["idPrioridad"],
-        // idcuandoComunicar: json["idcuando_comunicar"],
-        // idemisor: json["idemisor"],
-        // idrol: json["idrol"],
-        asunto: json["asunto"],
-        archivosDetalle: json["archivosDetalle"] == null
-            ? null
-            : List<MyFiles>.from(json["archivosDetalle"].map((x) => MyFiles.fromJson(x))),
-        detalle: json["detalle"],
-        // favoritoEncabezado: json["favorito_encabezado"],
-        // importanteEncabezado: json["importante_encabezado"],
-        // fechaComunicacion: json["fechaComunicacion"] == null ? null : DateTime.parse(json["fechaComunicacion"]),
-        // fechaComunicado: json["fecha_comunicado"],
-        // archivos:
-        //     json["archivos"] == null ? null : List<MyFiles>.from(json["archivos"]!.map((x) => MyFiles.fromJson(x))),
-        archivos: json["archivos"],
-        // filtros: json["filtros"],
-        // filtrosEmail: json["filtros_email"],
-        borrador: json["borrador"],
-        programado: json["programado"],
-        papelera: json["papelera"],
-        favorito: json["favorito"],
-        importante: json["importante"],
-        fechaCreacion:
-            json["fechaCreacionEncabezado"] == null ? null : DateTime.tryParse(json["fechaCreacionEncabezado"]),
-        fechaActualizacionEncabezado: json["fecha_actualizacion_encabezado"] == null
-            ? null
-            : DateTime.tryParse(json["fecha_actualizacion_encabezado"]),
-        // creadoEncabezado: json["creado_encabezado"],
-        // modificadoEncabezado: json["modificado_encabezado"],
-        estadoEncabezado: json["estado_encabezado"],
-        comunicacionesDetalle: json["comunicaciones_detalle"] == null
-            ? []
-            : List<ComunicacionesDetalle>.from(
-                json["comunicaciones_detalle"]!.map((x) => ComunicacionesDetalle.fromJson(x))),
-        nombreReceptor: json["nombreReceptor"],
-        totalReceptores: json["totalReceptores"],
-        totalVistos: json["totalVistos"],
-        totalNoVistos: json["totalNoVistos"],
-        totalMovil: json["totalMovil"],
-        totalWeb: json["totalWeb"],
-        categoria: json["categoria"],
-        // idclasificacion: json["idclasificacion"],
-        // clasificacion: json["clasificacion"],
-        // forma: formaValues.map[json["forma"]]!,
-        prioridad: json["prioridad"],
-        // emisor: json["emisor"]!,
-        // rol: json["rol"],
-        // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,
-        fechaProgramacion: json["fechaProgramacion"] != null ? DateTime.tryParse(json["fechaProgramacion"]) : null,
-        isPersonal: json["isPersonal"]
-      );
+      idEncabezado: json["idEncabezado"],
+      // idperiodo: json["idperiodo"],
+      idcategoria: json["idCategoria"],
+      // idtipoComunicacion: json["idtipo_comunicacion"],
+      tipoComunicacion: json["tipoComunicacion"],
+      idforma: json["idForma"],
+      idprioridad: json["idPrioridad"],
+      // idcuandoComunicar: json["idcuando_comunicar"],
+      // idemisor: json["idemisor"],
+      // idrol: json["idrol"],
+      asunto: json["asunto"],
+      archivosDetalle: json["archivosDetalle"] == null
+          ? null
+          : List<MyFiles>.from(json["archivosDetalle"].map((x) => MyFiles.fromJson(x))),
+      detalle: json["detalle"],
+      // favoritoEncabezado: json["favorito_encabezado"],
+      // importanteEncabezado: json["importante_encabezado"],
+      // fechaComunicacion: json["fechaComunicacion"] == null ? null : DateTime.parse(json["fechaComunicacion"]),
+      // fechaComunicado: json["fecha_comunicado"],
+      // archivos:
+      //     json["archivos"] == null ? null : List<MyFiles>.from(json["archivos"]!.map((x) => MyFiles.fromJson(x))),
+      archivos: json["archivos"],
+      // filtros: json["filtros"],
+      // filtrosEmail: json["filtros_email"],
+      borrador: json["borrador"],
+      programado: json["programado"],
+      papelera: json["papelera"],
+      favorito: json["favorito"],
+      importante: json["importante"],
+      fechaCreacion:
+          json["fechaCreacionEncabezado"] == null ? null : DateTime.tryParse(json["fechaCreacionEncabezado"]),
+      fechaActualizacionEncabezado: json["fecha_actualizacion_encabezado"] == null
+          ? null
+          : DateTime.tryParse(json["fecha_actualizacion_encabezado"]),
+      // creadoEncabezado: json["creado_encabezado"],
+      // modificadoEncabezado: json["modificado_encabezado"],
+      estadoEncabezado: json["estado_encabezado"],
+      comunicacionesDetalle: json["comunicaciones_detalle"] == null
+          ? []
+          : List<ComunicacionesDetalle>.from(
+              json["comunicaciones_detalle"]!.map((x) => ComunicacionesDetalle.fromJson(x))),
+      nombreReceptor: json["nombreReceptor"],
+      totalReceptores: json["totalReceptores"],
+      totalVistos: json["totalVistos"],
+      totalNoVistos: json["totalNoVistos"],
+      totalMovil: json["totalMovil"],
+      totalWeb: json["totalWeb"],
+      categoria: json["categoria"],
+      // idclasificacion: json["idclasificacion"],
+      // clasificacion: json["clasificacion"],
+      // forma: formaValues.map[json["forma"]]!,
+      prioridad: json["prioridad"],
+      // emisor: json["emisor"]!,
+      // rol: json["rol"],
+      // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,
+      fechaProgramacion: json["fechaProgramacion"] != null ? DateTime.tryParse(json["fechaProgramacion"]) : null,
+      isPersonal: json["isPersonal"]);
 }
 
 class ComunicacionesDetalle {
-  String? tipoComunicacion;
-  int? idreceptor;
+  // String? tipoComunicacion;
+  // int? idreceptor;
   String? receptor;
   FotoMatricula? fotoMatricula;
-  int? idreceptor2;
+  // int? idreceptor2;
   String? receptor2;
-  int? idcurso;
-  int? idcursoparalelo;
-  String? curso;
+  // int? idcurso;
+  // int? idcursoparalelo;
+  // String? curso;
   String? cursoParalelo;
-  String? paralelo;
-  String? seccion;
-  String? especialidad;
-  bool? estadoMatricula;
-  bool? estadoEstudiante;
-  bool? agendaVirtual;
+  // String? paralelo;
+  // String? seccion;
+  // String? especialidad;
+  // bool? estadoMatricula;
+  // bool? estadoEstudiante;
+  // bool? agendaVirtual;
   bool? visto;
   DateTime? fechaVisto;
   String? vistoPlataforma;
-  bool? favoritoDetalle;
-  bool? importanteDetalle;
-  bool? papeleraDetalle;
-  DateTime? fechaCreacionDetalle;
-  DateTime? fechaActualizacionDetalle;
-  String? creadoDetalle;
-  String? modificadoDetalle;
-  bool? estadoDetalle;
+  // bool? favoritoDetalle;
+  // bool? importanteDetalle;
+  // bool? papeleraDetalle;
+  // DateTime? fechaCreacionDetalle;
+  // DateTime? fechaActualizacionDetalle;
+  // String? creadoDetalle;
+  // String? modificadoDetalle;
+  // bool? estadoDetalle;
 
   ComunicacionesDetalle({
-    this.tipoComunicacion,
-    this.idreceptor,
+    // this.tipoComunicacion,
+    // this.idreceptor,
     this.receptor,
     this.fotoMatricula,
-    this.idreceptor2,
+    // this.idreceptor2,
     this.receptor2,
-    this.idcurso,
-    this.idcursoparalelo,
-    this.curso,
+    // this.idcurso,
+    // this.idcursoparalelo,
+    // this.curso,
     this.cursoParalelo,
-    this.paralelo,
-    this.seccion,
-    this.especialidad,
-    this.estadoMatricula,
-    this.estadoEstudiante,
-    this.agendaVirtual,
+    // this.paralelo,
+    // this.seccion,
+    // this.especialidad,
+    // this.estadoMatricula,
+    // this.estadoEstudiante,
+    // this.agendaVirtual,
     this.visto,
     this.fechaVisto,
     this.vistoPlataforma,
-    this.favoritoDetalle,
-    this.importanteDetalle,
-    this.papeleraDetalle,
-    this.fechaCreacionDetalle,
-    this.fechaActualizacionDetalle,
-    this.creadoDetalle,
-    this.modificadoDetalle,
-    this.estadoDetalle,
+    // this.favoritoDetalle,
+    // this.importanteDetalle,
+    // this.papeleraDetalle,
+    // this.fechaCreacionDetalle,
+    // this.fechaActualizacionDetalle,
+    // this.creadoDetalle,
+    // this.modificadoDetalle,
+    // this.estadoDetalle,
   });
 
   factory ComunicacionesDetalle.fromJson(Map<String, dynamic> json) => ComunicacionesDetalle(
-        tipoComunicacion: json["tipo_comunicacion"],
-        idreceptor: json["idreceptor"],
+        // tipoComunicacion: json["tipo_comunicacion"],
+        // idreceptor: json["idreceptor"],
         receptor: json["receptor"],
-        fotoMatricula: json["foto_matricula"] == null ? null : FotoMatricula.fromJson(json["foto_matricula"]),
-        idreceptor2: json["idreceptor2"],
+        fotoMatricula: json["fotoMatricula"] == null ? null : FotoMatricula.fromJson(json["fotoMatricula"]),
+        // idreceptor2: json["idreceptor2"],
         receptor2: json["receptor2"],
-        idcurso: json["idcurso"],
-        idcursoparalelo: json["idcursoparalelo"],
-        curso: json["curso"],
+        // idcurso: json["idcurso"],
+        // idcursoparalelo: json["idcursoparalelo"],
+        // curso: json["curso"],
         cursoParalelo: json["cursoParalelo"],
-        paralelo: json["paralelo"],
-        seccion: json["seccion"],
-        especialidad: json["especialidad"],
-        estadoMatricula: json["estado_matricula"],
-        estadoEstudiante: json["estado_estudiante"],
-        agendaVirtual: json["agenda_virtual"],
+        // paralelo: json["paralelo"],
+        // seccion: json["seccion"],
+        // especialidad: json["especialidad"],
+        // estadoMatricula: json["estado_matricula"],
+        // estadoEstudiante: json["estado_estudiante"],
+        // agendaVirtual: json["agenda_virtual"],
         visto: json["visto"],
-        fechaVisto: json["fecha_visto"] == null ? null : DateTime.parse(json["fecha_visto"]),
-        vistoPlataforma: json["visto_plataforma"],
-        favoritoDetalle: json["favorito_detalle"],
-        importanteDetalle: json["importante_detalle"],
-        papeleraDetalle: json["papelera_detalle"],
-        fechaCreacionDetalle:
-            json["fecha_creacion_detalle"] == null ? null : DateTime.parse(json["fecha_creacion_detalle"]),
-        fechaActualizacionDetalle:
-            json["fecha_actualizacion_detalle"] == null ? null : DateTime.parse(json["fecha_actualizacion_detalle"]),
-        creadoDetalle: json["creado_detalle"],
-        modificadoDetalle: json["modificado_detalle"],
-        estadoDetalle: json["estado_detalle"],
+        fechaVisto: json["fechaVisto"] == null ? null : DateTime.tryParse(json["fechaVisto"]),
+        vistoPlataforma: json["vistoPlataforma"],
+        // favoritoDetalle: json["favorito_detalle"],
+        // importanteDetalle: json["importante_detalle"],
+        // papeleraDetalle: json["papelera_detalle"],
+        // fechaCreacionDetalle:
+        //     json["fecha_creacion_detalle"] == null ? null : DateTime.parse(json["fecha_creacion_detalle"]),
+        // fechaActualizacionDetalle:
+        //     json["fecha_actualizacion_detalle"] == null ? null : DateTime.parse(json["fecha_actualizacion_detalle"]),
+        // creadoDetalle: json["creado_detalle"],
+        // modificadoDetalle: json["modificado_detalle"],
+        // estadoDetalle: json["estado_detalle"],
       );
 
   // Map<String, dynamic> toJson() => {

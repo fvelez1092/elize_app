@@ -108,7 +108,7 @@ class HomePersonalController extends GetxController {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-       saveError(
+      saveError(
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),
@@ -128,7 +128,7 @@ class HomePersonalController extends GetxController {
     // getDataResume();
   }
 
-  Future getPartialCurse() async {
+  Future getPartialCurse({int? idParcial}) async {
     try {
       // var box = GlobalMemory.to.box;
       // si tyene datos en la base de datos local
@@ -142,7 +142,7 @@ class HomePersonalController extends GetxController {
       //   personalClassRoomController.dataPartial = dataPartial;
       //   return;
       // }
-      var response = await pcp.getData(token: dashboardController.modules.token);
+      var response = await pcp.getData(token: dashboardController.modules.token, idParcial: idParcial);
       if (response.ok!) {
         dataPartial = response.datos!;
 
@@ -154,9 +154,11 @@ class HomePersonalController extends GetxController {
         partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.enCurso == true) ??
             dataPartial?.parciales?.first;
         partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
-        partialSelectedOther = partialSelected;
-        personalClassRoomController.partialSelected = partialSelected;
-        personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
+        if (idParcial == null) {
+          partialSelectedOther = partialSelected;
+          personalClassRoomController.partialSelected = partialSelected;
+          personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
+        }
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -169,7 +171,7 @@ class HomePersonalController extends GetxController {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-       saveError(
+      saveError(
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),

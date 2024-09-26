@@ -20,7 +20,7 @@ class HomePersonalProvider extends GetConnect {
   Future<HomePersonalResponseModel> getData({required String token, required int idParcial}) async {
     ////print(body);
     final response = await get(
-      '?idparcial=$idParcial',
+      '?idParcial=$idParcial',
       headers: {
         "x-access-token": token,
       },

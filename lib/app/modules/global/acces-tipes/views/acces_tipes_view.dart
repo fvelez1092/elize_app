@@ -89,7 +89,7 @@ class AccesTipesView extends GetView<AccesTipesController> {
                         child: CardRepresentateWidget(
                           names: GlobalMemory.to.institution.tiposAccesos[index].tipoAcceso,
                           course: GlobalMemory.to.institution.nombresUsuario,
-                          urlImage: GlobalMemory.to.institution.ultimoLogoCorto?.path,
+                          urlImage: GlobalMemory.to.institution.ultimoLogoCorto?.thumbnail,
                         ),
                       );
                     },

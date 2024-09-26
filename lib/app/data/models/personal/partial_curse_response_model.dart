@@ -65,16 +65,16 @@ class PartialCurse {
             : List<ModoCalificacion>.from(json["modoCalificacion"]!.map((x) => ModoCalificacion.fromJson(x))),
       );
 
-  Map<String, dynamic> toJson() => {
-        "parciales": parciales == null ? [] : List<dynamic>.from(parciales!.map((x) => x.toJson())),
-        "arrCursos": cursos == null ? [] : List<dynamic>.from(cursos!.map((x) => x.toJson())),
-        "cursosParalelos": cursosParalelos == null ? [] : List<dynamic>.from(cursosParalelos!.map((x) => x.toJson())),
-        "clases": clases == null ? [] : List<dynamic>.from(clases!.map((x) => x.toJson())),
-        "parametrosCalificacion":
-            parametrosCalificacion == null ? [] : List<dynamic>.from(parametrosCalificacion!.map((x) => x.toJson())),
-        "modoCalificacion":
-            modoCalificacion == null ? [] : List<dynamic>.from(modoCalificacion!.map((x) => x.toJson())),
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "parciales": parciales == null ? [] : List<dynamic>.from(parciales!.map((x) => x.toJson())),
+  //       "arrCursos": cursos == null ? [] : List<dynamic>.from(cursos!.map((x) => x.toJson())),
+  //       "cursosParalelos": cursosParalelos == null ? [] : List<dynamic>.from(cursosParalelos!.map((x) => x.toJson())),
+  //       "clases": clases == null ? [] : List<dynamic>.from(clases!.map((x) => x.toJson())),
+  //       "parametrosCalificacion":
+  //           parametrosCalificacion == null ? [] : List<dynamic>.from(parametrosCalificacion!.map((x) => x.toJson())),
+  //       "modoCalificacion":
+  //           modoCalificacion == null ? [] : List<dynamic>.from(modoCalificacion!.map((x) => x.toJson())),
+  //     };
 }
 
 class Curso {
@@ -112,6 +112,7 @@ class Clase {
   dynamic fotoClase;
   int? idModo;
   int? orden;
+  bool? notasAsentadas;
 
   Clase({
     this.idCursoParalelo,
@@ -124,6 +125,7 @@ class Clase {
     this.fotoClase,
     this.idModo,
     this.orden,
+    this.notasAsentadas
   });
 
   factory Clase.fromJson(Map<String, dynamic> json) => Clase(
@@ -137,20 +139,21 @@ class Clase {
         fotoClase: json["fotoClase"],
         idModo: json["idModo"],
         orden: json["orden"],
+        notasAsentadas: json["notasAsentadas"]
       );
 
-  Map<String, dynamic> toJson() => {
-        "idCursoParalelo": idCursoParalelo,
-        "idClase": idClase,
-        "asignatura": asignatura,
-        "aliasAsignatura": aliasAsignatura,
-        "areaAsignatura": areaAsignatura,
-        "docente": docente,
-        "descripcionClase": descripcionClase,
-        "fotoClase": fotoClase,
-        "idModo": idModo,
-        "orden": orden,
-      };
+  // Map<String, dynamic> toJson() => {
+  //       "idCursoParalelo": idCursoParalelo,
+  //       "idClase": idClase,
+  //       "asignatura": asignatura,
+  //       "aliasAsignatura": aliasAsignatura,
+  //       "areaAsignatura": areaAsignatura,
+  //       "docente": docente,
+  //       "descripcionClase": descripcionClase,
+  //       "fotoClase": fotoClase,
+  //       "idModo": idModo,
+  //       "orden": orden,
+  //     };
 }
 
 class CursoParalelo {

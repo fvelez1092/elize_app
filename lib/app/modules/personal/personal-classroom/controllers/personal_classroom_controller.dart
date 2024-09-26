@@ -24,6 +24,7 @@ class PersonalClassRoomController extends GetxController {
       partialSelected = homecontroller.partialSelectedOther;
       partialSelectedText.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
       // await getDataResume();
+      homecontroller.getPartialCurse(idParcial: partialSelected?.idParcial);
     }
     // await 2.delay();
     // print("getData");

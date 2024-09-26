@@ -70,39 +70,39 @@ class MyDrawer extends StatelessWidget {
               thickness: 1,
             ),
 
-            if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) ...[
-              SizedBox(
-                  height: Get.height < 700
-                      ? 3.5
-                      : Get.height < 750
-                          ? 5
-                          : 8),
-              // const SizedBox(height: 8),
+            // if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) ...[
+            SizedBox(
+                height: Get.height < 700
+                    ? 3.5
+                    : Get.height < 750
+                        ? 5
+                        : 8),
+            // const SizedBox(height: 8),
 
-              // const SizedBox(height: 8),
-              // if (!GlobalMemory.to.isPersonal)
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Get.height < 750 ? 12 : 15,
-                ),
-                child: GestureDetector(
-                  onTap: () => Get.toNamed(Routes.profile),
-                  child: reprentante(dashboardController.modules.nombresUsuario),
-                ),
+            // const SizedBox(height: 8),
+            // if (!GlobalMemory.to.isPersonal)
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Get.height < 750 ? 12 : 15,
               ),
-              // if (!GlobalMemory.to.isPersonal)
-              SizedBox(
-                  height: Get.height < 700
-                      ? 3.5
-                      : Get.height < 750
-                          ? 5
-                          : 8),
-              // if (!GlobalMemory.to.isPersonal)
-              const Divider(
-                height: 1,
-                thickness: 1,
+              child: GestureDetector(
+                onTap: () => Get.toNamed(Routes.profile),
+                child: reprentante(dashboardController.modules.nombresUsuario),
               ),
-            ],
+            ),
+            // if (!GlobalMemory.to.isPersonal)
+            SizedBox(
+                height: Get.height < 700
+                    ? 3.5
+                    : Get.height < 750
+                        ? 5
+                        : 8),
+            // if (!GlobalMemory.to.isPersonal)
+            const Divider(
+              height: 1,
+              thickness: 1,
+            ),
+            // ],
 
             Expanded(
               child: ListView(

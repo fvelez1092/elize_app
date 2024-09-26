@@ -12,6 +12,7 @@ import 'package:elize/app/modules/personal/widgets/container_detail_Resource_wid
 import 'package:elize/app/modules/personal/widgets/container_detail_activity_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
+import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/dark_theme.dart';
@@ -725,10 +726,29 @@ modalBottomSubjects(
                               //     child: Text(e.asignatura ?? ""),
                               //   ),
                               // );
-                              itemTap(context,
-                                  text: e.asignatura,
-                                  onTap: () =>
-                                      {Get.back(), Get.toNamed(Routes.personalSubjectDashboard, arguments: e)});
+                              itemTap(
+                            context,
+                            text: e.asignatura,
+                            right: (e.notasAsentadas ?? false)
+                                ? ContainerTag(
+                                    // color: Colors.amber,
+                                    borderRadius: BorderRadius.circular(10),
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                    child: Text(
+                                      "Finalizado",
+                                      style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer),
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
+                            onTap: () {
+                              if (e.notasAsentadas ?? false) {
+                                return;
+                              } else {
+                                Get.back();
+                                Get.toNamed(Routes.personalSubjectDashboard, arguments: e);
+                              }
+                            },
+                          );
                         }).toList(),
                       ),
                     )),

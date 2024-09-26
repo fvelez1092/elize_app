@@ -77,63 +77,64 @@ class RowCheckWidget extends StatelessWidget {
                 // ),
               ),
               // const SizedBox(width: 10),
-
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(100),
-                  child: Container(
-                      width: Get.height < 700
-                          ? 40
-                          : Get.height < 750
-                              ? 44
-                              : 48,
-                      height: Get.height < 700
-                          ? 40
-                          : Get.height < 750
-                              ? 44
-                              : 48,
-                      color: Get.theme.colorScheme.background,
-                      child: urlImage != null
-                          ? Obx(
-                              () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
-                                  ? FadeInImage.assetNetwork(
-                                      fadeInCurve: Curves.easeIn,
-                                      placeholder: "assets/images/app_logo2.png",
-                                      fit: BoxFit.cover,
-                                      image:
-                                          // Image.network(
-                                          "$filesUrl/${urlImage!}",
-                                      // height: Get.height < 750 ? 50 : 54,
-                                      // width: Get.height < 750 ? 50 : 54,
-                                      imageErrorBuilder: (_, e, a) => Image.asset(
+              if (urlImage != null || initialName != null)
+                ClipRRect(
+                    borderRadius: BorderRadius.circular(100),
+                    child: Container(
+                        width: Get.height < 700
+                            ? 40
+                            : Get.height < 750
+                                ? 44
+                                : 48,
+                        height: Get.height < 700
+                            ? 40
+                            : Get.height < 750
+                                ? 44
+                                : 48,
+                        color: Get.theme.colorScheme.background,
+                        child: urlImage != null
+                            ? Obx(
+                                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                                    ? FadeInImage.assetNetwork(
+                                        fadeInCurve: Curves.easeIn,
+                                        placeholder: "assets/images/app_logo2.png",
+                                        fit: BoxFit.cover,
+                                        image:
+                                            // Image.network(
+                                            "$filesUrl/${urlImage!}",
+                                        // height: Get.height < 750 ? 50 : 54,
+                                        // width: Get.height < 750 ? 50 : 54,
+                                        imageErrorBuilder: (_, e, a) => Image.asset(
+                                          "assets/images/app_logo2.png",
+                                          // width: 80,
+                                          // height: 80,
+                                          fit: BoxFit.cover,
+                                          // color: Get.theme.colorScheme.onSurface,
+                                        ),
+                                        // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),
+                                        // width: 40,
+                                        // height: 40,
+                                        //   fit: BoxFit.contain,
+                                        // ),
+                                      )
+                                    : Image.asset(
                                         "assets/images/app_logo2.png",
                                         // width: 80,
                                         // height: 80,
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.contain,
                                         // color: Get.theme.colorScheme.onSurface,
                                       ),
-                                      // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),
-                                      // width: 40,
-                                      // height: 40,
-                                      //   fit: BoxFit.contain,
-                                      // ),
-                                    )
-                                  : Image.asset(
-                                      "assets/images/app_logo2.png",
-                                      // width: 80,
-                                      // height: 80,
-                                      fit: BoxFit.contain,
-                                      // color: Get.theme.colorScheme.onSurface,
-                                    ),
-                            )
-                          : Center(
-                              child: Text(
-                                initialName?.capitalizeFirst ?? "",
-                                style: const TextStyle(fontSize: 22),
-                              ),
-                            ))),
-              const SizedBox(
-                width: 7,
-              ),
+                              )
+                            : Center(
+                                child: Text(
+                                  initialName?.capitalizeFirst ?? "",
+                                  style: const TextStyle(fontSize: 22),
+                                ),
+                              ))),
+              if (urlImage != null || initialName != null)
+                const SizedBox(
+                  width: 7,
+                ),
 
               Expanded(child: child),
               if (tooltipText != null)

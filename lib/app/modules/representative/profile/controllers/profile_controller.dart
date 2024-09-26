@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/perfil_response_model.dart';
 import 'package:elize/app/data/providers/representative/perfil_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -55,7 +56,8 @@ class ProfileController extends GetxController {
 
       var response = await provider.getPerfil(
           idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idpersonaEstudiante:
+              dashboardController.representativeSelected?.idpersonaEstudiante ?? GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       await EasyLoading.dismiss();
       if (response.ok) {
@@ -103,9 +105,11 @@ class ProfileController extends GetxController {
       maskType: EasyLoadingMaskType.black,
     );
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
-
-    var representative =
-        GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
+    Representative? representative;
+    if (idRepresentativeActual != null) {
+      representative = GlobalMemory.to.representatives!
+          .firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
+    }
     var profileToSend = Perfil.fromJson(profile!.toJson());
     profileToSend.nombres = namesController.text;
     profileToSend.apellidoMaterno = lastNameMotherController.text;
@@ -117,7 +121,7 @@ class ProfileController extends GetxController {
     var response = await provider.setPerfil(
         perfil: profileToSend,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: representative.idpersonaEstudiante,
+        idpersonaEstudiante: representative?.idpersonaEstudiante??GlobalMemory.to.institution.idpersona,
         token: dashboardController.modules.token);
     await EasyLoading.dismiss();
     if (response.ok) {

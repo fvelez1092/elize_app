@@ -102,7 +102,9 @@ class RepresentativesView extends GetView<RepresentativesController> {
                           child: CardRepresentateWidget(
                             names: GlobalMemory.to.accessType.representatives![index].estudiante,
                             course: GlobalMemory.to.accessType.representatives![index].curso,
-                            urlImage: GlobalMemory.to.accessType.representatives![index].rutaFoto,
+                            urlImage: GlobalMemory.to.accessType.representatives![index].foto?.thumbnail,
+                            alias: GlobalMemory.to.accessType.representatives![index].estudiante[0],
+                            isInitial: true,
                           ),
                         );
                       },

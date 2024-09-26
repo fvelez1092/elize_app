@@ -13,7 +13,7 @@ class PerfilProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + userUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -23,7 +23,7 @@ class PerfilProvider extends GetConnect {
     required String token,
   }) async {
     var response = await get(
-      '/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
+      '${GlobalMemory.to.isStudent ? studentUserUrl : GlobalMemory.to.isPersonal ? personalUserUrl : userUrl}/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
       headers: {
         "x-access-token": token,
       },
@@ -38,7 +38,7 @@ class PerfilProvider extends GetConnect {
     required int idpersonaEstudiante,
   }) async {
     var response = await post(
-      '/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
+      '${GlobalMemory.to.isPersonal ? personalUserUrl : userUrl}/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
       perfil.toJson(),
       headers: {
         "x-access-token": token,

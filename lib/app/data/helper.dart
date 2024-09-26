@@ -74,7 +74,7 @@ const String comunicationPersonalUrl = '/personal/comunicacion';
 
 const int timeout = 60;
 
-int maxWeight = 10 * 1024 * 1024;
+int maxWeight = 30 * 1024 * 1024;
 
 String valorParseado(num number) {
   // split the number into two parts

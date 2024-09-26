@@ -2,6 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:flutter/material.dart';
@@ -34,21 +35,22 @@ class MyAppBarWidget extends StatelessWidget {
       color: Get.theme.colorScheme.background,
       child: Row(
         children: <Widget>[
-          InkWell(
+          ItemSplashWidget(
+            decoration: BoxDecoration(
+              color: Get.theme.colorScheme.surface,
+              borderRadius: BorderRadius.circular(50),
+            ),
             onTap: onPressedBack ??
                 () {
                   // open the drawer
                   Get.focusScope?.unfocus();
                   Scaffold.of(context).openDrawer();
                 },
-            child: Container(
+            child: SizedBox(
               // padding: const EdgeInsets.all(7),
               width: Get.height < 750 ? 35 : 42,
               height: Get.height < 750 ? 35 : 42,
-              decoration: BoxDecoration(
-                color: Get.theme.colorScheme.surface,
-                borderRadius: BorderRadius.circular(50),
-              ),
+
               child: Icon(
                 onPressedBack != null ? Icons.arrow_back : Icons.menu,
                 size: Get.height < 750 ? 18 : 22,
@@ -95,21 +97,22 @@ class MyAppBarWidget extends StatelessWidget {
           ),
 
           if (partials != null)
-            InkWell(
+            ItemSplashWidget(
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(50),
+              ),
               onTap: () {
                 modalBottomPartials(
                   context,
                   partials: partials!,
                 );
               },
-              child: Container(
+              child: SizedBox(
                 // padding: const EdgeInsets.all(7),
                 width: Get.height < 750 ? 35 : 42,
                 height: Get.height < 750 ? 35 : 42,
-                decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.surface,
-                  borderRadius: BorderRadius.circular(50),
-                ),
+
                 child: Icon(
                   Icons.view_kanban_outlined,
                   size: Get.height < 750 ? 18 : 22,
@@ -121,20 +124,21 @@ class MyAppBarWidget extends StatelessWidget {
               width: 10,
             ),
           if (showChangeRepresentative)
-            InkWell(
+            ItemSplashWidget(
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(50),
+              ),
               onTap: () {
                 modalBottomRepresentatives(context,
                     representatives: dashboardController.modules.representados,
                     periodos: GlobalMemory.to.accessType.datosPersonal);
               },
-              child: Container(
+              child: SizedBox(
                 // padding: const EdgeInsets.all(7),
                 width: Get.height < 750 ? 35 : 42,
                 height: Get.height < 750 ? 35 : 42,
-                decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.surface,
-                  borderRadius: BorderRadius.circular(50),
-                ),
+
                 child: Icon(
                   GlobalMemory.to.isPersonal ? Icons.dashboard_outlined : Icons.people,
                   size: Get.height < 750 ? 18 : 22,

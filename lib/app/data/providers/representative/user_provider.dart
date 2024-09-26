@@ -37,7 +37,7 @@ class UserProvider extends GetConnect {
   }) async {
     var response =
         // await post('${GlobalMemory.to.apiUrl + userUrl + (GlobalMemory.to.isPersonal ? "/personal" :GlobalMemory.to.isStudent ? "/estudiante" : "")}/salir', {
-        await post('${GlobalMemory.to.apiUrl + userUrl}/salir', {
+        await post('${GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentUserUrl : userUrl)}/salir', {
       'idinstitucion': idinstitucion,
       'idpersona': idpersona,
       'idpersona_estudiante': GlobalMemory.to.isStudent ? idpersona : null,
