@@ -49,26 +49,25 @@ class SplashController extends GetxController {
       while (GlobalMemory.to.userIdDevice == null) {
         await setDeviceId();
       }
-
-      // si estoy aqui quiere decir que ya tengo en memoria la institucion y el tipo de acceso
-      GlobalMemory.to.haveInstitutions();
-      GlobalMemory.to.haveInstitutionSelected();
-
-      GlobalMemory.to.haveAccessTypeSelected();
-      var representative = GlobalMemory.to.representatives
-          ?.firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative);
-
-      if (idRepresentative == null) {
-        GlobalMemory.to.havePeriodSelected();
-      }
-
-      if (periodStudentSelected != null) {
-        return getModulesStudent();
-      }
-
-      // por lo tanto ya tengo en memoria la institucion y el tipo de acceso
-
       try {
+        // si estoy aqui quiere decir que ya tengo en memoria la institucion y el tipo de acceso
+        GlobalMemory.to.haveInstitutions();
+        GlobalMemory.to.haveInstitutionSelected();
+
+        GlobalMemory.to.haveAccessTypeSelected();
+        var representative = GlobalMemory.to.representatives
+            ?.firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative);
+
+        if (idRepresentative == null) {
+          GlobalMemory.to.havePeriodSelected();
+        }
+
+        if (periodStudentSelected != null) {
+          return getModulesStudent();
+        }
+
+        // por lo tanto ya tengo en memoria la institucion y el tipo de acceso
+
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
           return showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
@@ -108,7 +107,9 @@ class SplashController extends GetxController {
           print(e);
         }
         loading.value = false;
-        logout(showLoading: false);
+        logout(
+          showLoading: false,
+        );
         showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
         //  saveError(
         //   action: "post",

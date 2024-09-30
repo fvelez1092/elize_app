@@ -106,11 +106,13 @@ Future<void> logout({String? text, bool showLoading = true}) async {
   }
   var token = GlobalMemory.to.box.read("token");
   if (token != null) {
-    await Get.find<UserProvider>().logout(
-        idpersona: GlobalMemory.to.institution.idpersona,
-        token: token,
-        idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        serie: GlobalMemory.to.userIdDevice!);
+    try {
+      await Get.find<UserProvider>().logout(
+          idpersona: GlobalMemory.to.institution.idpersona,
+          token: token,
+          idinstitucion: GlobalMemory.to.institution.idinstitucion,
+          serie: GlobalMemory.to.userIdDevice!);
+    } catch (e) {}
   }
   if (showLoading) {
     await EasyLoading.dismiss();
