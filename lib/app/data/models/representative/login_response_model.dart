@@ -252,9 +252,9 @@ class Period {
         // json["inicio"] = 2022-05-23 tranformar a DateTime =
         inicio: json["inicio"] != null ? DateTime.parse(json["inicio"]) : null,
         fin: json["fin"] != null ? DateTime.parse(json["fin"]) : null,
-        logoPeriodo: Logo.fromJson(json["logo_periodo"]),
+        logoPeriodo: json["logo_periodo"] != null ? Logo.fromJson(json["logo_periodo"]) : null,
         // logoMinisterio: Logo.fromJson(json["logo_mineduc"]),
-        logoPeriodoCorto: Logo.fromJson(json["logo_periodo_corto"]),
+        logoPeriodoCorto: json["logo_periodo_corto"] != null ? Logo.fromJson(json["logo_periodo_corto"]) : null,
         // logoReporte: json["logo_reporte"] != null ? Logo.fromJson(json["logo_reporte"]) : null,
         // slogan: json["slogan"],
         // decimales: json["decimales"],
