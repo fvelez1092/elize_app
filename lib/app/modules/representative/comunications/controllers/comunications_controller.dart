@@ -170,12 +170,22 @@ class ComunicationsController extends GetxController {
       }
       if (GlobalMemory.to.dataNotification != null) {
         // esperar a que se monte
+        // while (!Get.isRegistered<ComunicationDetailController>()) {
+        //   // si estoy cargando aguantarme hasta que termine de cargar
+        //   await Future.delayed(const Duration(milliseconds: 200));
+        //   while (Get.find<ComunicationDetailController>().isLoading.value) {
+        //     await Future.delayed(const Duration(milliseconds: 200));
+        //   }
+        // }
+
         while (!Get.isRegistered<ComunicationDetailController>()) {
-          // si estoy cargando aguantarme hasta que termine de cargar
+          // Si estoy cargando, aguantarme hasta que termine de cargar
           await Future.delayed(const Duration(milliseconds: 200));
-          while (Get.find<ComunicationDetailController>().isLoading.value) {
-            await Future.delayed(const Duration(milliseconds: 200));
-          }
+        }
+
+        // Verificar si el controlador está cargando
+        while (Get.find<ComunicationDetailController>().isLoading.value) {
+          await Future.delayed(const Duration(milliseconds: 200));
         }
       }
       // }
@@ -292,5 +302,6 @@ class ComunicationsController extends GetxController {
       await 1.delay();
     }
     Get.toNamed(Routes.comunicationDetail, arguments: comunication);
+    GlobalMemory.to.dataNotification = null;
   }
 }
