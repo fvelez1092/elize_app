@@ -42,7 +42,7 @@ dependencies:
   flutter_localization: ^0.2.0
   # flutter_quill: ^8.1.1
   flutter_speed_dial: ^7.0.0
-  flutter_widget_from_html: ^0.14.11
+  flutter_widget_from_html: ^0.15.2
   get: ^4.6.5
   get_storage: ^2.1.1
   google_fonts: ^6.2.1
@@ -59,6 +59,7 @@ dependencies:
   table_calendar: ^3.0.9
   table_sticky_headers: ^2.0.5
   upgrader: ^10.2.0
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_launcher_icons: "^0.13.1"
@@ -71,10 +72,11 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/images/app_logo3.png"
   min_sdk_android: 21 # android min sdk min:16, default 21
-# rojo: 0xffd32f2f
-  adaptive_icon_background: "#ffffff"
-  
-   # adaptive icon background color. Must be a six-digit hex value, #rrggbb
+  # rojo: 0xffd32f2f
+  adaptive_icon_background:
+    "#ffffff"
+
+    # adaptive icon background color. Must be a six-digit hex value, #rrggbb
   adaptive_icon_foreground: "assets/images/app_logo4.png" # path to your foreground image file
   remove_alpha_ios: true
 # For information on the generic Dart part of this file, see the

@@ -1,16 +1,16 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void pickFilesManager(
     {bool multiple = false,
     bool allDocuments = false,
-    required void Function({FilePickerResult? result, XFile? imageCamera})
-        action,
+    required void Function({FilePickerResult? result, XFile? imageCamera}) action,
     required bool galery}) async {
   if (galery) {
-    pickFilesGalery(
-        multiple: multiple, action: action, allDocuments: allDocuments);
+    pickFilesGalery(multiple: multiple, action: action, allDocuments: allDocuments);
   } else {
     pickCameraImage(action: action);
   }
@@ -19,8 +19,7 @@ void pickFilesManager(
 void pickFilesGalery(
     {bool multiple = false,
     bool allDocuments = false,
-    required void Function({FilePickerResult? result, XFile? imageCamera})
-        action}) async {
+    required void Function({FilePickerResult? result, XFile? imageCamera}) action}) async {
   FilePickerResult? result;
   try {
     result = await FilePicker.platform.pickFiles(
@@ -51,9 +50,7 @@ void pickFilesGalery(
   }
 }
 
-void pickCameraImage(
-    {required void Function({FilePickerResult? result, XFile? imageCamera})
-        action}) async {
+void pickCameraImage({required void Function({FilePickerResult? result, XFile? imageCamera}) action}) async {
   XFile? photo;
   try {
     final ImagePicker picker = ImagePicker();
@@ -68,6 +65,16 @@ void pickCameraImage(
   }
 }
 
+Future<void> launchUrlU(String url) async {
+  var uri = Uri.parse('$filesUrl/$url');
+  if (!await launchUrl(
+    uri,
+    browserConfiguration: const BrowserConfiguration(showTitle: true),
+    mode: LaunchMode.externalApplication,
+  )) {
+    throw Exception('Could not launch $uri');
+  }
+}
 
 class EnumValues<T> {
   Map<String, T> map;

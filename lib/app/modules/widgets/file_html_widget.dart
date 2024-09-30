@@ -1,7 +1,7 @@
-import 'package:elize/app/data/helper.dart';
 // import 'package:elize/app/themes/light_theme.dart';
+import 'package:elize/app/modules/utils/utils.dart';
+import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 
 class FileHtmlWidget extends StatelessWidget {
@@ -18,35 +18,24 @@ class FileHtmlWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // alignment: Alignment.center,
-      // width: double.infinity,
-      // height: 400,
-      margin: margin,
-      padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 4 : 5),
+    return ItemSplashWidget(
+      onTap: () => launchUrlU(urlFile),
       decoration: BoxDecoration(
           color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(100)),
-
-      child: HtmlWidget(
-        // desgargar un archivo
-
-        '''
-      
-      <a style="color: #009EF7;  
-        text-decoration: none; color: #009EF7;  ;
-         
-       font-weight: 600; 
-       height: 100%;
-         " 
-        href="${Uri.encodeFull("$filesUrl/$urlFile")}" target="_blank
-        }">$name</a>
-      ''',
-        textStyle: TextStyle(
-          fontSize: Get.height < 750 ? 12 : 14,
-          // fontWeight: FontWeight.w600,
-        ),
-      ),
+      child: Container(
+          // alignment: Alignment.center,
+          // width: double.infinity,
+          // height: 400,
+          margin: margin,
+          padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: Get.height < 750 ? 4 : 5),
+          child: Text(
+            name,
+            style: TextStyle(
+                fontSize: Get.height < 750 ? 12 : 14,
+                color: Get.theme.colorScheme.onPrimaryContainer,
+                fontWeight: FontWeight.w600),
+          )),
     );
   }
 }

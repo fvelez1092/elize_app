@@ -136,6 +136,8 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                   SizedBox(height: Get.height < 750 ? 3 : 5),
                   if (controller.resourse.archivos != null)
                     Wrap(
+                      spacing: 5,
+                      runSpacing: 5,
                       children: controller.resourse.archivos!
                           .map(
                             (element) => FileHtmlWidget(
