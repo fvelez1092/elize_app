@@ -93,12 +93,21 @@ class ComunicationsController extends GetxController {
       }
       if (GlobalMemory.to.dataNotification != null) {
         // esperar a que se monte
+        // while (!Get.isRegistered<ComunicationDetailController>()) {
+        //   await Future.delayed(const Duration(milliseconds: 200));
+        //   // si estoy cargando aguantarme hasta que termine de cargar
+        //   while (Get.find<ComunicationDetailController>().isLoading.value) {
+        //     await Future.delayed(const Duration(milliseconds: 200));
+        //   }
+        // }
         while (!Get.isRegistered<ComunicationDetailController>()) {
+          // Si estoy cargando, aguantarme hasta que termine de cargar
           await Future.delayed(const Duration(milliseconds: 200));
-          // si estoy cargando aguantarme hasta que termine de cargar
-          while (Get.find<ComunicationDetailController>().isLoading.value) {
-            await Future.delayed(const Duration(milliseconds: 200));
-          }
+        }
+
+        // Verificar si el controlador está cargando
+        while (Get.find<ComunicationDetailController>().isLoading.value) {
+          await Future.delayed(const Duration(milliseconds: 200));
         }
       }
       // }
