@@ -8,7 +8,7 @@ class PartialCurseProvider extends GetConnect {
   void onInit() {
     httpClient.defaultDecoder = (map) {
       // if (map['ok'] == true) {
-      print(map);
+      // print(map);
       return PartialCurseResponseModel.fromJson(map);
       // }
 

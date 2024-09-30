@@ -14,7 +14,7 @@ class StudentPickController extends GetxController {
 
   @override
   void onInit() {
-    print("on init");
+    // print("on init");
 
     students = Get.arguments;
     // ignore: invalid_use_of_protected_member

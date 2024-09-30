@@ -92,7 +92,7 @@ class PersonalCreateComunicationController extends GetxController {
 
       if (response.ok ?? false) {
         //  ToDo
-        print(response);
+        // print(response);
 
         Get.back();
         if (Get.isRegistered<PersonalComunicationController>()) {

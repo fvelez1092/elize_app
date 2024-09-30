@@ -8,7 +8,7 @@ class UserProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-      print(map);
+      // print(map);
       return LoginResponse.fromJson(map);
 
       // return User.fromJson(map);
