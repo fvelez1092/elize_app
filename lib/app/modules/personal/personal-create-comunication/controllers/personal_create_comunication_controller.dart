@@ -60,12 +60,12 @@ class PersonalCreateComunicationController extends GetxController {
         return;
       }
       if (maxWeight < totalWeight) {
-          showModal(
-              "Error",
-              "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                  "Elimina algunos archivos porfavor.");
-          return;
-        }
+        showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                "Elimina algunos archivos por favor.");
+        return;
+      }
 
       Get.focusScope!.unfocus();
       await EasyLoading.show(
@@ -209,7 +209,7 @@ class PersonalCreateComunicationController extends GetxController {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                "Elimina algunos archivos porfavor.");
+                "Elimina algunos archivos por favor.");
       }
     }
     if (imageCamera != null) {
@@ -220,7 +220,7 @@ class PersonalCreateComunicationController extends GetxController {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                "Elimina algunos archivos porfavor.");
+                "Elimina algunos archivos por favor.");
       }
     }
   }

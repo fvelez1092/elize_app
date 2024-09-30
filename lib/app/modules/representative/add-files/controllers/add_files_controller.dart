@@ -89,7 +89,7 @@ class AddFilesController extends GetxController {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                "Elimina algunos archivos porfavor.");
+                "Elimina algunos archivos por favor.");
       }
     }
     if (imageCamera != null) {
@@ -99,7 +99,7 @@ class AddFilesController extends GetxController {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                "Elimina algunos archivos porfavor.");
+                "Elimina algunos archivos por favor.");
       }
     }
   }
@@ -115,7 +115,7 @@ class AddFilesController extends GetxController {
           showModal(
               "Error",
               "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                  "Elimina algunos archivos porfavor.");
+                  "Elimina algunos archivos por favor.");
           return;
         }
       } else {

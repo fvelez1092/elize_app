@@ -83,6 +83,12 @@ class CreateResourceController extends GetxController {
 
   Future<void> createResource() async {
     try {
+      if ((totalWeight + totalWeightOld) > maxWeight) {
+        return showModal(
+            "Error",
+            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+                "Elimina algunos archivos por favor.");
+      }
       Get.focusScope!.unfocus();
       await EasyLoading.show(
         dismissOnTap: false,
@@ -129,7 +135,7 @@ class CreateResourceController extends GetxController {
         print(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-       saveError(
+      saveError(
           action: edit?.id != null ? "put" : "post",
           error: e.toString(),
           stackTrace: s.toString(),
@@ -184,7 +190,7 @@ class CreateResourceController extends GetxController {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                "Elimina algunos archivos porfavor.");
+                "Elimina algunos archivos por favor.");
       }
     }
     if (imageCamera != null) {
@@ -194,7 +200,7 @@ class CreateResourceController extends GetxController {
         showModal(
             "Error",
             "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
-                "Elimina algunos archivos porfavor.");
+                "Elimina algunos archivos por favor.");
       }
     }
   }
