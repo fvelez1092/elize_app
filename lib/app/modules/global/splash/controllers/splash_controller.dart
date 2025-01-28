@@ -93,6 +93,7 @@ class SplashController extends GetxController {
             return Get.offAndToNamed(Routes.confirmPassword);
           }
           return Get.offAllNamed(Routes.dashboard, arguments: response);
+          // return Get.offAllNamed(Routes.classSchedule);
         } else {
           if (response.exit == true && GlobalMemory.to.isLogout == false) {
             logout(text: response.observacion);

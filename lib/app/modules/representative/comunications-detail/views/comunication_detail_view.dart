@@ -21,10 +21,10 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-        onPopInvoked: (value) {
-          if (value) return;
-          !controller.isLoading.value ? Get.back() : null;
-        },
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Get.theme.colorScheme.background,

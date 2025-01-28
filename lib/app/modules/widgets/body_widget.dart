@@ -3,7 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BodyWidget extends StatelessWidget {
-  const BodyWidget({super.key, required this.children, this.crossAxisAlignment, this.isContainer = false, this.margin, this.padding});
+  const BodyWidget(
+      {super.key,
+      required this.children,
+      this.crossAxisAlignment,
+      this.isContainer = false,
+      this.margin,
+      this.padding});
   final List<Widget> children;
   final CrossAxisAlignment? crossAxisAlignment;
   final bool isContainer;

@@ -9,7 +9,8 @@ class MyButtonWidget extends StatelessWidget {
       this.isLoading,
       this.icon,
       this.height,
-      this.fontSize = 16, this.backgroundColor});
+      this.fontSize = 16,
+      this.backgroundColor});
 
   final Function? onPressed;
   final String text;
@@ -37,7 +38,7 @@ class MyButtonWidget extends StatelessWidget {
 
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all(
-            backgroundColor?? Get.theme.colorScheme.primary,
+            backgroundColor ?? Get.theme.colorScheme.primary,
           ),
           shape: MaterialStateProperty.all(
             RoundedRectangleBorder(

@@ -5,6 +5,10 @@ import 'package:elize/app/modules/personal/personal-comunication-detail/bindings
 import 'package:elize/app/modules/personal/personal-comunication-detail/views/personal_comunication_detail_view.dart';
 import 'package:elize/app/modules/personal/personal-create-comunication/bindings/personal_create_comunication_binding.dart';
 import 'package:elize/app/modules/personal/personal-create-comunication/views/personal_create_comunication_view.dart';
+import 'package:elize/app/modules/representative/class-schedule/bindings/class_schedule_binding.dart';
+import 'package:elize/app/modules/representative/class-schedule/views/class_schedule_view.dart';
+import 'package:elize/app/modules/representative/school-supplies/bindings/school_supplies_binding.dart';
+import 'package:elize/app/modules/representative/school-supplies/views/school_supplies_view.dart';
 import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
@@ -15,8 +19,28 @@ import '../data/models/representative/comunication_response_model.dart';
 import '../data/models/representative/justification_response_model.dart';
 import '../data/models/representative/made_payments_response_model.dart';
 import '../data/models/representative/resource_response_model.dart';
+import '../modules/global/acces-tipes/bindings/acces_tipes_binding.dart';
+import '../modules/global/acces-tipes/views/acces_tipes_view.dart';
+import '../modules/global/change-registers/bindings/change_registers_binding.dart';
+import '../modules/global/change-registers/views/change_registers_view.dart';
 import '../modules/global/dashboard/bindings/dashboard_binding.dart';
 import '../modules/global/dashboard/views/dashboard_view.dart';
+import '../modules/global/institutions/bindings/institutions_binding.dart';
+import '../modules/global/institutions/views/institutions_view.dart';
+import '../modules/global/login/bindings/login_binding.dart';
+import '../modules/global/login/views/login_view.dart';
+import '../modules/global/period/bindings/period_binding.dart';
+import '../modules/global/period/views/period_view.dart';
+import '../modules/global/representatives/bindings/representatives_binding.dart';
+import '../modules/global/representatives/views/representatives_view.dart';
+import '../modules/global/reset_password/bindings/reset_password_binding.dart';
+import '../modules/global/reset_password/views/reset_password_view.dart';
+import '../modules/global/splash/bindings/splash_binding.dart';
+import '../modules/global/splash/views/splash_view.dart';
+import '../modules/global/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
+import '../modules/global/suggestions-mailbox/views/suggestions_mailbox_view.dart';
+import '../modules/global/terms-conditions/bindings/terms_conditions_binding.dart';
+import '../modules/global/terms-conditions/views/terms_conditions_view.dart';
 import '../modules/personal/create-activitie/bindings/create_activity_binding.dart';
 import '../modules/personal/create-activitie/views/create_activity_view.dart';
 import '../modules/personal/create-resource/bindings/create_resorce_binding.dart';
@@ -39,16 +63,12 @@ import '../modules/personal/personal-subject-dashboard/bindings/personal_subject
 import '../modules/personal/personal-subject-dashboard/views/personal_subject_dashboard_view.dart';
 import '../modules/personal/student-pick/bindings/student_pick_binding.dart';
 import '../modules/personal/student-pick/views/student_pick_view.dart';
-import '../modules/global/acces-tipes/bindings/acces_tipes_binding.dart';
-import '../modules/global/acces-tipes/views/acces_tipes_view.dart';
 import '../modules/representative/activity-history/bindings/activity_history_binding.dart';
 import '../modules/representative/activity-history/views/activity_history_view.dart';
 import '../modules/representative/add-files/bindings/add_files_binding.dart';
 import '../modules/representative/add-files/views/add_files_view.dart';
 import '../modules/representative/calendar/bindings/calendar_binding.dart';
 import '../modules/representative/calendar/views/calendar_view.dart';
-import '../modules/global/change-registers/bindings/change_registers_binding.dart';
-import '../modules/global/change-registers/views/change_registers_view.dart';
 import '../modules/representative/class-activities/bindings/class_activities_binding.dart';
 import '../modules/representative/class-activities/views/class_activities_view.dart';
 import '../modules/representative/class-activity-detail/bindings/class_activity_detail_binding.dart';
@@ -67,32 +87,22 @@ import '../modules/representative/home/bindings/home_binding.dart';
 import '../modules/representative/home/views/home_view.dart';
 import '../modules/representative/institutional-repository/bindings/institutional_repository_binding.dart';
 import '../modules/representative/institutional-repository/views/institutional_repository_view.dart';
-import '../modules/global/institutions/bindings/institutions_binding.dart';
-import '../modules/global/institutions/views/institutions_view.dart';
 import '../modules/representative/justification-detail/bindings/justification_detail_binding.dart';
 import '../modules/representative/justification-detail/views/justification_detail_view.dart';
 import '../modules/representative/justification-register/bindings/justification_register_binding.dart';
 import '../modules/representative/justification-register/views/justification_register_view.dart';
 import '../modules/representative/justification/bindings/justification_binding.dart';
 import '../modules/representative/justification/views/justification_view.dart';
-import '../modules/global/login/bindings/login_binding.dart';
-import '../modules/global/login/views/login_view.dart';
 import '../modules/representative/pay-detail/bindings/pay_detail_binding.dart';
 import '../modules/representative/pay-detail/views/pay_detail_view.dart';
 import '../modules/representative/pay-made-register/bindings/pay_made_register_binding.dart';
 import '../modules/representative/pay-made-register/views/pay_made_register_view.dart';
 import '../modules/representative/pay-register/bindings/pay_register_binding.dart';
 import '../modules/representative/pay-register/views/pay_register_view.dart';
-import '../modules/global/period/bindings/period_binding.dart';
-import '../modules/global/period/views/period_view.dart';
 import '../modules/representative/profile/bindings/profile_binding.dart';
 import '../modules/representative/profile/views/profile_view.dart';
 import '../modules/representative/qualification/bindings/qualification_binding.dart';
 import '../modules/representative/qualification/views/qualification_view.dart';
-import '../modules/global/representatives/bindings/representatives_binding.dart';
-import '../modules/global/representatives/views/representatives_view.dart';
-import '../modules/global/reset_password/bindings/reset_password_binding.dart';
-import '../modules/global/reset_password/views/reset_password_view.dart';
 import '../modules/representative/room-class-home/bindings/room_class_home_binding.dart';
 import '../modules/representative/room-class-home/views/room_class_home_view.dart';
 import '../modules/representative/room-class-resource/bindings/room_class_resource_binding.dart';
@@ -103,14 +113,8 @@ import '../modules/representative/room-class/bindings/room_class_binding.dart';
 import '../modules/representative/room-class/views/room_class_view.dart';
 import '../modules/representative/room_class_dashboard/bindings/room_class_dashboard_binding.dart';
 import '../modules/representative/room_class_dashboard/views/room_class_dashboard_view.dart';
-import '../modules/global/splash/bindings/splash_binding.dart';
-import '../modules/global/splash/views/splash_view.dart';
-import '../modules/global/suggestions-mailbox/bindings/suggestions_mailbox_binding.dart';
-import '../modules/global/suggestions-mailbox/views/suggestions_mailbox_view.dart';
 import '../modules/representative/task/bindings/task_binding.dart';
 import '../modules/representative/task/views/task_view.dart';
-import '../modules/global/terms-conditions/bindings/terms_conditions_binding.dart';
-import '../modules/global/terms-conditions/views/terms_conditions_view.dart';
 
 part 'app_routes.dart';
 
@@ -118,6 +122,7 @@ class AppPages {
   AppPages._();
 
   static const initial = Routes.splash;
+  // static const initial = Routes.classSchedule;
 
   static final routes = [
     GetPage(
@@ -390,6 +395,16 @@ class AppPages {
       name: _Paths.personalCreateComunication,
       page: () => const PersonalCreateComunicationView(),
       binding: PersonalCreateComunicationBinding(),
+    ),
+    GetPage(
+      name: _Paths.schoolSupplies,
+      page: () => const SchoolSuppliesView(),
+      binding: SchoolSuppliesBinding(),
+    ),
+    GetPage(
+      name: _Paths.classSchedule,
+      page: () => ClassScheduleView(),
+      binding: ClassScheduleBinding(),
     ),
   ];
 }

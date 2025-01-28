@@ -6,6 +6,7 @@ import 'package:elize/app/modules/representative/institutional-repository/views/
 import 'package:elize/app/modules/representative/justification/views/justification_view.dart';
 import 'package:elize/app/modules/representative/qualification/views/qualification_view.dart';
 import 'package:elize/app/modules/representative/room-class/views/room_class_view.dart';
+import 'package:elize/app/modules/representative/school-supplies/views/school_supplies_view.dart';
 import 'package:elize/app/modules/representative/task/views/task_view.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +19,9 @@ final Map<String, Widget> myModules = {
   "calendar_today": CalendarView(),
   "note_alt": const TaskView(),
   "cloud_queue": const InstitutionalRepositoryView(),
-  "sticky_note_2": const JustificationView()
+  "sticky_note_2": const JustificationView(),
+  // "": const SchoolSuppliesView(),
+  "date_range": const SchoolSuppliesView(),
 };
 
 // final Map<String, String> modulesString = {
@@ -40,7 +43,9 @@ final Map<String, IconData> myIconsModules = {
   "calendar_today": Icons.calendar_today_outlined,
   "note_alt": Icons.note_alt_outlined,
   "cloud_queue": Icons.cloud_queue_outlined,
-  "sticky_note_2": Icons.sticky_note_2_outlined
+  "sticky_note_2": Icons.sticky_note_2_outlined,
+  // "": Icons.help_center_outlined,
+  "date_range": Icons.date_range_outlined,
 };
 
 // objeto con propiedad numerico o algo parecido que acepte numerico como clave

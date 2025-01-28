@@ -113,39 +113,9 @@ class MyDrawer extends StatelessWidget {
                           : Get.height < 750
                               ? 5
                               : 8),
-                  // MyTitleBarWidget(
-                  //   title: 'Opciones',
-                  //   textColor: Get.theme.colorScheme.primary,
-                  //   lineColor: ColorsApp.lineDrawer,
-                  //   paddingbottom: 8,
-                  // ),
+
                   ..._rowOptionModules(),
-                  // if (dc.collecting != null)
-                  //   GestureDetector(
-                  //     onTap: () {
-                  //       Get.back();
-                  //       Get.toNamed(Routes.collecting);
-                  //     },
-                  //     child: Container(
-                  //         margin: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15, vertical: 5),
-                  //         decoration: BoxDecoration(
-                  //           borderRadius: BorderRadius.circular(20),
-                  //           color: Colors.transparent,
-                  //         ),
-                  //         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                  //         // margin: const EdgeInsets.symmetric(vertical: 3),
-                  //         child: _itemRow(
-                  //           isSelected: false,
-                  //           icondata: myIconsModules[dc.collecting!.icono] ?? Icons.help_outline,
-                  //           text: dc.collecting!.modulo,
-                  //         )),
-                  //   ),
-                  // SizedBox(
-                  //     height: Get.height < 700
-                  //         ? 3.5
-                  //         : Get.height < 750
-                  //             ? 5
-                  //             : 8),
+
                   const Divider(),
                   // SizedBox(height: Get.height < 750 ? 5 : 8),
                   ..._rowOptionMore(),
@@ -220,6 +190,12 @@ class MyDrawer extends StatelessWidget {
               // repositorio institucional
               if (e.id == 19) {
                 Get.toNamed(Routes.institutionalRepository);
+              }
+              if (e.id == 47) {
+                Get.toNamed(Routes.schoolSupplies);
+              }
+              if (e.id == 26) {
+                Get.toNamed(Routes.classSchedule);
               }
 
               // personal

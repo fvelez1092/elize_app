@@ -37,6 +37,8 @@ const String calendarUrl = '/calendario/ver-eventos';
 const String collectingUrl = '/billetera';
 const String justification = '/justificaciones';
 const String institutionalRepositoryUrl = '/representante/repositorio';
+const String schoolSuppliesUrl = '/comunicaciones/mis-utiles-escolares';
+const String classSheduleUrl = '/horarios/resumen';
 
 // estudiante
 const String studentUserUrl = '/usuarios/estudiante';
@@ -52,6 +54,8 @@ const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
 const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
 const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
 const String studentInstitutionalRepositoryUrl = '/estudiante/repositorio';
+const String studentSchoolSuppliesUrl = '/estudiante/comunicaciones/mis-utiles-escolares';
+const String studentClassSheduleUrl = '/estudiante/horarios/resumen';
 
 // personal
 const String personalUserUrl = '/usuarios/personal';
