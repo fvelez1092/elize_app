@@ -51,8 +51,11 @@ dependencies:
   intl: ^0.18.0
   mime: ^1.0.4
   onesignal_flutter: ^3.5.0
+  open_filex: ^4.6.0
   password_hash_plus: ^4.0.0
   # permission_handler: ^10.2.0
+  path_provider: ^2.1.4
+  pdf: ^3.11.2
   quill_html_editor: ^2.2.8
   skeletonizer: ^1.4.2
   skeletons: 0.0.3
