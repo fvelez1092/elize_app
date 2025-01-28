@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/representative/calendar_model_response.dart';
+import 'package:elize/app/data/models/representative/class_schedule_response_model.dart';
 import 'package:elize/app/modules/widgets/button_alert_cancel_widget.dart';
 import 'package:elize/app/modules/widgets/button_alert_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
@@ -322,6 +323,65 @@ Future<bool?> confirmAlert({required String text, String? subText, Color? colorB
             textBtnConfirm: textBtnConfirm),
       ],
       actionsPadding: const EdgeInsets.only(bottom: 10, right: 20),
+    ),
+  );
+}
+
+void showModalHorario({required Horario h, required Hora hora}) {
+  Get.dialog(
+    AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      elevation: 0,
+      contentPadding: const EdgeInsets.all(30),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text("Clase:", style: TextStyle(fontWeight: FontWeight.bold)),
+          Text(h.nombre?.capitalize ?? "sin nombre", style: const TextStyle(fontWeight: FontWeight.normal)),
+          const SizedBox(height: 10),
+          const Text("Docentes:", style: TextStyle(fontWeight: FontWeight.bold)),
+          Column(
+            children: h.docentes!.isEmpty
+                ? [const Text("No tiene docentes asignados")]
+                : h.docentes!.map((e) => Text(e.docente ?? "Desconocido")).toList(),
+            // children: [
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            //   Text("sin nombre"),
+            // ],
+          ),
+          const SizedBox(height: 10),
+          const Text("Tipo:", style: TextStyle(fontWeight: FontWeight.bold)),
+          Text(h.tipo ?? "sin nombre", style: const TextStyle(fontWeight: FontWeight.normal)),
+          const SizedBox(height: 10),
+          const Text("Hora inicio:", style: TextStyle(fontWeight: FontWeight.bold)),
+          Text(hora.horaInicio ?? "sin nombre", style: const TextStyle(fontWeight: FontWeight.normal)),
+          const SizedBox(height: 10),
+          const Text("Hora fin:", style: TextStyle(fontWeight: FontWeight.bold)),
+          Text(hora.horaFin ?? "sin nombre", style: const TextStyle(fontWeight: FontWeight.normal)),
+          const SizedBox(height: 10),
+          MyButtonWidget(
+            onPressed: () {
+              Get.back();
+            },
+            fontSize: 14,
+            text: "Entendido",
+          )
+        ],
+      ),
     ),
   );
 }
