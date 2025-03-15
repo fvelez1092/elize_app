@@ -344,6 +344,7 @@ void showModalHorario({required Horario h, required Hora hora}) {
           const SizedBox(height: 10),
           const Text("Docentes:", style: TextStyle(fontWeight: FontWeight.bold)),
           Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: h.docentes!.isEmpty
                 ? [const Text("No tiene docentes asignados")]
                 : h.docentes!.map((e) => Text(e.docente ?? "Desconocido")).toList(),

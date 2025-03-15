@@ -1,4 +1,6 @@
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/representative/calendar/views/calendar_view.dart';
+import 'package:elize/app/modules/representative/class-schedule/views/class_schedule_view.dart';
 import 'package:elize/app/modules/representative/collecting/views/collecting_view.dart';
 import 'package:elize/app/modules/representative/comunications/views/comunications_view.dart';
 import 'package:elize/app/modules/representative/home/views/home_view.dart';
@@ -20,8 +22,8 @@ final Map<String, Widget> myModules = {
   "note_alt": const TaskView(),
   "cloud_queue": const InstitutionalRepositoryView(),
   "sticky_note_2": const JustificationView(),
-  // "": const SchoolSuppliesView(),
-  "date_range": const SchoolSuppliesView(),
+  // "local_library": ClassScheduleView(),
+  "date_range": const ClassScheduleView(),
 };
 
 // final Map<String, String> modulesString = {
@@ -44,7 +46,7 @@ final Map<String, IconData> myIconsModules = {
   "note_alt": Icons.note_alt_outlined,
   "cloud_queue": Icons.cloud_queue_outlined,
   "sticky_note_2": Icons.sticky_note_2_outlined,
-  // "": Icons.help_center_outlined,
+  "local_library": Icons.local_library_outlined,
   "date_range": Icons.date_range_outlined,
 };
 

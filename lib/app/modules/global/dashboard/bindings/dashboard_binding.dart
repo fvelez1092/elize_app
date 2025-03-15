@@ -7,6 +7,7 @@ import 'package:elize/app/data/providers/representative/activitie_pending_provid
 import 'package:elize/app/data/providers/representative/activitie_provider.dart';
 import 'package:elize/app/data/providers/representative/calendar_provider.dart';
 import 'package:elize/app/data/providers/representative/class_room_provider.dart';
+import 'package:elize/app/data/providers/representative/class_schedule_provider.dart';
 import 'package:elize/app/data/providers/representative/comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/note_provider.dart';
 import 'package:elize/app/data/providers/representative/partial_provider.dart';
@@ -16,6 +17,7 @@ import 'package:elize/app/modules/personal/home-personal/controllers/home_person
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/representative/calendar/controllers/calendar_controller.dart';
+import 'package:elize/app/modules/representative/class-schedule/controllers/class_schedule_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
@@ -77,6 +79,11 @@ class DashboardBinding extends Bindings {
           ap: Get.put(TaskProvider()),
         ),
       );
+
+       Get.put<ClassScheduleController>(
+       ClassScheduleController(csp: Get.put( ClassScheduleProvider())),
+    );
+
       Get.lazyPut<ActivitieProvider>(
         () => ActivitieProvider(),
         fenix: true,

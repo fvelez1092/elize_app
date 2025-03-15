@@ -28,7 +28,7 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
           body: Column(children: [
             MyAppBarWidget(
               onPressedBack: () => Get.back(),
-              text: "Utiles escolares",
+              text: "Útiles escolares",
               showChangeRepresentative: false,
             ),
             // const SizedBox(height: 10),

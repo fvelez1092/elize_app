@@ -119,7 +119,7 @@ class JustificationRegisterController extends GetxController {
           idpersona: GlobalMemory.to.institution.idpersona,
           idusuario: GlobalMemory.to.institution.idusuario,
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          idPersonaEstudiante: dashboardController.modules.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           token: dashboardController.modules.token);
 
       if (response.ok) {

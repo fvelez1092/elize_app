@@ -40,13 +40,13 @@ class SchoolSuppliesController extends GetxController {
       var response = await ssp.getData(
         idPediodo: dashboardController.representativeSelected!.idperiodo,
         idcursoParalelo: dashboardController.representativeSelected!.idcursoparalelo,
+        idpersonEstudiante:  dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
         utiles.value = response.datos ?? [];
-
       } else {
-        if (response.exit == false && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion ?? "error al obtener información", type: TypeSnackBar.warning);

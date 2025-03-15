@@ -38,6 +38,7 @@ class ClassScheduleController extends GetxController {
         // idPediodo: 101,
         idcursoParalelo: dashboardController.representativeSelected!.idcursoparalelo,
         // idcursoParalelo: 1441,
+        idpersonEstudiante:  dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
         // token:
         //     "eyJhbGciOiJIUzI1NiJ9.eyJpZGluc3RpdHVjaW9uIjozMywiaWRwZXJzb25hIjoyNDM4NSwiaWR1c3VhcmlvIjo5MzQwLCJpZHBlcmlvZG8iOjgwLCJpZHJvbCI6bnVsbCwiaWR0aXBvX2FjY2VzbyI6MywidGlwb19hY2Nlc28iOiJSRVBSRVNFTlRBTlRFIiwiY2VkdWxhIjoiMTU5OTk4ODg3NTU1Iiwibm9tYnJlc191c3VhcmlvIjoiQ0FTVFJPIE1VRU5URVMgTEFEWSJ9.7YAtiZsGeS835aJG-N8QEwdCvi1QYyLFUWo8YHAU6kg",
@@ -48,7 +49,7 @@ class ClassScheduleController extends GetxController {
         dias.value = response.datos?.dias ?? [];
         horas.value = response.datos?.horas ?? [];
       } else {
-        if (response.exit == false && GlobalMemory.to.isLogout == false) {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion ?? "error al obtener información", type: TypeSnackBar.warning);

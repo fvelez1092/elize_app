@@ -191,9 +191,13 @@ class MyDrawer extends StatelessWidget {
               if (e.id == 19) {
                 Get.toNamed(Routes.institutionalRepository);
               }
-              if (e.id == 47) {
+
+              // utiles escolares
+              if (e.id == 47 || e.id == 49) {
                 Get.toNamed(Routes.schoolSupplies);
               }
+
+              // horario de clases
               if (e.id == 26) {
                 Get.toNamed(Routes.classSchedule);
               }
@@ -385,7 +389,7 @@ class MyDrawer extends StatelessWidget {
               text,
               style: TextStyle(
                   fontSize: Get.height < 700
-                      ? 10
+                      ? 11
                       : Get.height < 750
                           ? 12
                           : 14,

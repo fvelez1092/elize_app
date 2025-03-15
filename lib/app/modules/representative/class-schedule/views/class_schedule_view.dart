@@ -64,14 +64,15 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
         child: Scaffold(
       body: Column(
         children: [
-          MyAppBarWidget(
-            text: 'Horario de clases',
-            onPressedBack: () {
-              if (controller.isLoading.value) return;
-              Get.back();
-            },
-            showChangeRepresentative: false,
-          ),
+          if (!GlobalMemory.to.isStudent)
+            MyAppBarWidget(
+              text: 'Horario de clases',
+              onPressedBack: () {
+                if (controller.isLoading.value) return;
+                Get.back();
+              },
+              showChangeRepresentative: false,
+            ),
           Expanded(
             child: Padding(
               padding: EdgeInsets.symmetric(
@@ -185,12 +186,19 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          if (controller.horarios.isEmpty) return;
-          controller.makePdf();
-        },
-        child: const Icon(Icons.picture_as_pdf),
+      floatingActionButton: SizedBox(
+        width: 51,
+        height: 51,
+        child: FloatingActionButton(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          backgroundColor: Get.theme.colorScheme.primary,
+          foregroundColor: Get.theme.colorScheme.surface,
+          onPressed: () {
+            if (controller.horarios.isEmpty) return;
+            controller.makePdf();
+          },
+          child: const Icon(Icons.picture_as_pdf_rounded),
+        ),
       ),
     ));
   }

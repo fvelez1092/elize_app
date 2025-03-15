@@ -109,6 +109,7 @@ Future<void> logout({String? text, bool showLoading = true}) async {
     );
   }
   var token = GlobalMemory.to.box.read("token");
+  await 1.delay();
   if (token != null) {
     try {
       await Get.find<UserProvider>().logout(

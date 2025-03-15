@@ -70,7 +70,7 @@ class ComunicationDetailController extends GetxController {
 
         // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
       } else {
-        if (detail.exit == false && GlobalMemory.to.isLogout == false) {
+        if (detail.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: detail.observacion);
         } else {
           showSnackBar(detail.observacion, type: TypeSnackBar.warning);
