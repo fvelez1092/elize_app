@@ -9,12 +9,13 @@ class BodyWidget extends StatelessWidget {
       this.crossAxisAlignment,
       this.isContainer = false,
       this.margin,
-      this.padding});
+      this.padding, this.sc});
   final List<Widget> children;
   final CrossAxisAlignment? crossAxisAlignment;
   final bool isContainer;
   final EdgeInsetsGeometry? margin;
   final EdgeInsetsGeometry? padding;
+  final ScrollController? sc;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +43,7 @@ class BodyWidget extends StatelessWidget {
             // :
             isContainer ? null : GlobalMemory.to.padding,
         child: SingleChildScrollView(
+          controller: sc,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,

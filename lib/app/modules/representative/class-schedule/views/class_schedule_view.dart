@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 
 import '../controllers/class_schedule_controller.dart';
 
-DateTime get _now => DateTime.now();
 
 class ClassScheduleView extends GetView<ClassScheduleController> {
   const ClassScheduleView({super.key});
@@ -209,7 +208,7 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
     int daysToSubtract;
     if (dayOfWeek != day) {
       daysToSubtract = dayOfWeek - day;
-      print("dia de la semana: $day");
+      // print("dia de la semana: $day");
     } else {
       return now;
     }

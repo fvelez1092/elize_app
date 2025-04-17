@@ -14,12 +14,12 @@ import 'package:intl/intl.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.1.14:3100';
+// const String apiUrlTest = 'https://test.api.elize.com.ec';
+const String apiUrlTest = 'http://192.168.100.129:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.1.14:3100';
+// const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'http://192.168.100.129:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';

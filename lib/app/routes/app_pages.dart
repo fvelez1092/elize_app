@@ -190,7 +190,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.comunicationDetail,
-      page: () => const ComunicationDetailView(),
+      page: () => ComunicationDetailView(),
       arguments: Comunication,
       binding: ComunicationDetailBinding(),
     ),
@@ -403,7 +403,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.classSchedule,
-      page: () => ClassScheduleView(),
+      page: () => const ClassScheduleView(),
       binding: ClassScheduleBinding(),
     ),
   ];

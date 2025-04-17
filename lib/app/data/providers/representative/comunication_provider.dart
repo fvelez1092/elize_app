@@ -17,8 +17,8 @@ class ComunicationProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl =
-        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -71,6 +71,34 @@ class ComunicationProvider extends GetConnect {
     final response = await get(
       '/ver-detalle-comunicacion?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion',
 
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
+  Future<ComunicationResponse> sendResponseComunication(
+      {required int idPediodo,
+      required int idPersonaEstudiante,
+      required int idPersonaRepresentante,
+      required int idcomunicacion,
+      required int idEmisor,
+      required String comentario,
+      required String token}) async {
+    var body = {
+      "idpersona_estudiante": idPersonaEstudiante,
+      "idpersona_representante": idPersonaRepresentante,
+      "idcomunicacion": idcomunicacion,
+      "idemisor": idEmisor,
+      "idperiodo": idPediodo,
+      "comentario": comentario
+    };
+    final response = await post(
+      '/respuesta', body,
       headers: {
         "x-access-token": token,
       },

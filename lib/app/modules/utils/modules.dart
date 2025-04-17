@@ -1,4 +1,3 @@
-import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/representative/calendar/views/calendar_view.dart';
 import 'package:elize/app/modules/representative/class-schedule/views/class_schedule_view.dart';
 import 'package:elize/app/modules/representative/collecting/views/collecting_view.dart';
@@ -8,7 +7,6 @@ import 'package:elize/app/modules/representative/institutional-repository/views/
 import 'package:elize/app/modules/representative/justification/views/justification_view.dart';
 import 'package:elize/app/modules/representative/qualification/views/qualification_view.dart';
 import 'package:elize/app/modules/representative/room-class/views/room_class_view.dart';
-import 'package:elize/app/modules/representative/school-supplies/views/school_supplies_view.dart';
 import 'package:elize/app/modules/representative/task/views/task_view.dart';
 import 'package:flutter/material.dart';
 
