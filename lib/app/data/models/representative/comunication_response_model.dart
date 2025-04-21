@@ -68,7 +68,7 @@ class Comunication {
   bool visto;
   dynamic archivos;
   bool respuesta;
-  List<Respuestas> respuestas;
+  List<Respuesta> respuestas;
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(
       id: json["id"] is int ? json["id"] : int.parse(json["id"]),
@@ -93,8 +93,8 @@ class Comunication {
               json["archivos"].map((x) => MyFiles.fromJson(x))),
       respuesta: json["respuesta"] ?? false,
       respuestas: json["respuestas"] != null
-          ? List<Respuestas>.from(
-              json["respuestas"].map((x) => Respuestas.fromJson(x)))
+          ? List<Respuesta>.from(
+              json["respuestas"].map((x) => Respuesta.fromJson(x)))
           : []);
 
   // Map<String, dynamic> toJson() => {
@@ -113,22 +113,27 @@ class Comunication {
   //     };
 }
 
-class Respuestas {
-  int id;
-  String comentario;
+class Respuesta {
+  int? id;
+  String? comentario;
   DateTime? fechaCreacion;
+  bool? respuestaDocente;
 
-  Respuestas(
-      {required this.id,
-      required this.comentario,
-      required this.fechaCreacion});
+  Respuesta({
+    this.id,
+    this.comentario,
+    this.fechaCreacion,
+    this.respuestaDocente,
+  });
 
-  factory Respuestas.fromJson(Map<String, dynamic> json) => Respuestas(
-      fechaCreacion: json["fechaCreacion"] == null
-          ? null
-          : DateTime.parse(json["fechaCreacion"]),
-      id: json["id"],
-      comentario: json["comentario"]);
+  factory Respuesta.fromJson(Map<String, dynamic> json) => Respuesta(
+        fechaCreacion: json["fechaCreacion"] == null
+            ? null
+            : DateTime.parse(json["fechaCreacion"]),
+        id: json["id"],
+        comentario: json["comentario"],
+        respuestaDocente: json["respuestaDocente"],
+        );
 }
 
 class DetalleComunicacion {

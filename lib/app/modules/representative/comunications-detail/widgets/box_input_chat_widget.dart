@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class InputBoxChatWidget extends StatelessWidget {
+  InputBoxChatWidget({super.key, required this.handleSubmitted});
+  final TextEditingController textController = TextEditingController();
+  final _focusNode = FocusNode();
+  final Function(String) handleSubmitted;
+  final _isWriting = false.obs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Get.theme.colorScheme.primaryContainer.withOpacity(0.2),
+        // border: Border(
+        // top: BorderSide(color: Colors.black, width: 1),
+        // ),
+        borderRadius: BorderRadius.all(Radius.circular(20)),
+      ),
+      height: 55,
+      padding: const EdgeInsets.only(left: 8),
+      child: Row(
+        children: [
+          Flexible(
+            child: TextField(
+              cursorHeight: 22,
+              style: const TextStyle(color: Colors.black87, fontSize: 22),
+              controller: textController,
+              onSubmitted: (_) => _handleSubmitted(textController.text),
+              onChanged: (value) {
+                // if (value.trim().isNotEmpty && !_isWriting) {
+
+                // } else if (value.trim().isEmpty && _isWriting) {
+                //   _handleWritting();
+                // }
+                // setState(() {
+                //   var writtingOld = _isWriting;
+                //   _isWriting = value.trim().isNotEmpty;
+                //   _handleWritting(writtingOld);
+                // });
+                if (value.trim().isNotEmpty && !_isWriting.value) {
+                  _isWriting.value = true;
+                } else if (value.trim().isEmpty && _isWriting.value) {
+                  _isWriting.value = false;
+                }
+              },
+              focusNode: _focusNode,
+              decoration: const InputDecoration.collapsed(
+                hintText: 'Escribe un mensaje',
+              ),
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            child: IconTheme(
+              data: const IconThemeData(color: Colors.blue),
+              child: Obx(
+                ()=> IconButton(
+                    highlightColor: Colors.transparent,
+                    splashColor: Colors.transparent,
+                    icon: const Icon(
+                      Icons.send,
+                    ),
+                    onPressed:
+                
+                        //  _isWriting
+                        //     ? () => _handleSubmitted(_textController.text.trim())
+                        //     : null,
+                
+                        _isWriting.value
+                            ? () => _handleSubmitted(textController.text)
+                            : null),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  _handleSubmitted(String text) {
+    if (text.isEmpty) return;
+    _isWriting.value = false;
+    // print(text);
+    textController.clear();
+    _focusNode.requestFocus();
+    handleSubmitted(text);
+  }
+}

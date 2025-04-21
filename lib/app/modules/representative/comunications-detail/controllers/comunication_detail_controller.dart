@@ -8,7 +8,6 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +17,7 @@ class ComunicationDetailController extends GetxController {
   late ComunicationProvider cp;
   final isLoading = true.obs;
 
-  final textResponseController = TextEditingController();
+  final responses = <Respuesta>[].obs;
 
   @override
   void onInit() async {
@@ -26,11 +25,16 @@ class ComunicationDetailController extends GetxController {
 
     comunication = Get.arguments;
 
-    await getDetail();
+    // await getDetail();
     super.onInit();
   }
 
-  Future<void> getDetail() async {
+  @override
+  void onClose() {
+    super.onClose();
+  }
+
+  Future<void> getDetail(Function callback) async {
     // await GlobalMemory.to.removeNotification();
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -39,12 +43,13 @@ class ComunicationDetailController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
-      // isloading.value = true;
+      isLoading.value = true;
       await EasyLoading.show(
         dismissOnTap: false,
         status: 'Cargando...',
         maskType: EasyLoadingMaskType.black,
       );
+
       var detail = await cp.getDetalle(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante:
@@ -58,6 +63,15 @@ class ComunicationDetailController extends GetxController {
         files = detail.datos![0].archivos;
         comunication.idEmisor = detail.datos![0].idEmisor;
         comunication.respuestas = detail.datos![0].respuestas;
+        comunication.respuesta = detail.datos![0].respuesta;
+
+        for (var r in comunication.respuestas) {
+          responses.insert(0, r);
+        }
+        responses.refresh();
+        // llamar al callback
+        callback();
+
         //  hacer esto luego de 5 seg
 
         // Future.delayed(const Duration(seconds: 3), () {
@@ -91,24 +105,24 @@ class ComunicationDetailController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        print(s);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      saveError(
-          action: "get",
-          error: e.toString(),
-          stackTrace: s.toString(),
-          proceso: "getDetail comunication detail repre",
-          token: dashboardController.modules.token);
+      // saveError(
+      //     action: "get",
+      //     error: e.toString(),
+      //     stackTrace: s.toString(),
+      //     proceso: "getDetail comunication detail repre",
+      //     token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
       await EasyLoading.dismiss();
     }
   }
 
-  Future<void> sentComunication() async {
+  Future<void> sendComunication(String text) async {
     try {
-      if(textResponseController.text.isEmpty){
+      if (text.isEmpty) {
         return showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -117,27 +131,39 @@ class ComunicationDetailController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
-      // isloading.value = true;
-      await EasyLoading.show(
-        dismissOnTap: false,
-        status: 'Cargando...',
-        maskType: EasyLoadingMaskType.black,
-      );
+      // isLoading.value = true;
+      // await EasyLoading.show(
+      //   dismissOnTap: false,
+      //   status: 'Cargando...',
+      //   maskType: EasyLoadingMaskType.black,
+      // );
+
+      var myResponse = Respuesta(comentario: text);
+      responses.insert(0, myResponse);
+      // textResponseController.clear();
+      // showTextArea.value = false;
+
       var response = await cp.sendResponseComunication(
-        idEmisor: comunication.idEmisor!,
-        idPediodo: dashboardController.representativeSelected!.idperiodo,
-        idPersonaEstudiante:
-            dashboardController.representativeSelected!.idpersonaEstudiante,
-        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        token: dashboardController.modules.token,
-        idcomunicacion: comunication.id,
-        comentario: textResponseController.text
-      );
+          idEmisor: comunication.idEmisor!,
+          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.id,
+          comentario: text);
       if (response.ok) {
-        showSnackBar(
-            response.observacion ?? "Respuesta registrada correctamente",
-            type: TypeSnackBar.success);
+        // myResponse = Respuesta(
+        //   id: response.datos!.id,
+        //   comentario: textResponseController.text,
+        // );
+
+        // showSnackBar(
+        //     response.observacion ?? "Respuesta registrada correctamente",
+        //     type: TypeSnackBar.success);
       } else {
+        responses.removeLast();
+
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -157,7 +183,7 @@ class ComunicationDetailController extends GetxController {
           token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
-      await EasyLoading.dismiss();
+      // await EasyLoading.dismiss();
     }
   }
 }

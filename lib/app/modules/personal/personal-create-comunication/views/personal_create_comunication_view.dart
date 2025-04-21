@@ -9,7 +9,8 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_create_comunication_controller.dart';
 
-class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationController> {
+class PersonalCreateComunicationView
+    extends GetView<PersonalCreateComunicationController> {
   const PersonalCreateComunicationView({super.key});
 
   @override
@@ -34,7 +35,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                   InkWell(
                     onTap: () async {
                       if (controller.isLoading.value) return;
-                      var response = await confirmAlert(text: "¿Está seguro de registrar la comunicación?");
+                      var response = await confirmAlert(
+                          text: "¿Está seguro de registrar la comunicación?");
                       if (response == true) {
                         controller.createComunication();
                       }
@@ -232,11 +234,13 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
 
               Expanded(
                 child: Container(
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(15)),
                   margin: GlobalMemory.to.padding,
                   padding: EdgeInsets.symmetric(
-                      horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                      horizontal: GlobalMemory.to.padding.left,
+                      vertical: GlobalMemory.to.padding.left),
                   child: SingleChildScrollView(
                     child: Form(
                       key: controller.formKey,
@@ -259,7 +263,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                                 Obx(() => Text(
                                       "${controller.recepts.where((element) => element.selected.value == true).length} ${controller.isPersonal ? "personal" : "estudiantes"}",
                                       style: TextStyle(
-                                          color: Get.theme.colorScheme.onPrimary,
+                                          color:
+                                              Get.theme.colorScheme.onPrimary,
                                           fontSize: Get.height < 700
                                               ? 12
                                               : Get.height < 750
@@ -269,26 +274,28 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                                 TextButton(
                                   style: ButtonStyle(
                                       foregroundColor:
-                                          MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer)),
-                                  child: Obx(() => controller.isLoadingReceptors.value
-                                      ? const CircularProgressIndicator()
-                                      : Row(
-                                          children: [
-                                            Text(
-                                              "Agregar",
-                                              style: TextStyle(
-                                                  fontSize: Get.height < 700
-                                                      ? 12
-                                                      : Get.height < 750
-                                                          ? 13
-                                                          : 14),
-                                            ),
-                                            const Icon(
-                                              Icons.add_outlined,
-                                              // size: 20,
-                                            )
-                                          ],
-                                        )),
+                                          MaterialStateProperty.all(Get.theme
+                                              .colorScheme.onPrimaryContainer)),
+                                  child: Obx(
+                                      () => controller.isLoadingReceptors.value
+                                          ? const CircularProgressIndicator()
+                                          : Row(
+                                              children: [
+                                                Text(
+                                                  "Agregar",
+                                                  style: TextStyle(
+                                                      fontSize: Get.height < 700
+                                                          ? 12
+                                                          : Get.height < 750
+                                                              ? 13
+                                                              : 14),
+                                                ),
+                                                const Icon(
+                                                  Icons.add_outlined,
+                                                  // size: 20,
+                                                )
+                                              ],
+                                            )),
                                   onPressed: () => controller.getReceptors(),
                                 )
                               ],
@@ -307,12 +314,37 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                             SizedBox(
                               height: GlobalMemory.to.padding.left,
                             ),
+                            Row(
+                              children: [
+                                Obx(
+                                  () => Checkbox(
+                                    value: controller.isResponse.value,
+                                    onChanged: (value) {
+                                      controller.isResponse.value = value!;
+                                    },
+                                    
+                                  ),
+                                ),
+                                Text("Permitir respuestas", style: TextStyle(
+                                    color: Get.theme.colorScheme.onPrimary,
+                                    fontSize: Get.height < 700
+                                        ? 12
+                                        : Get.height < 750
+                                            ? 13
+                                            : 14),
+                                  )
+                              ],
+                            ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left,
+                            ),
                             InputWidget(
                               hintText: "Escribe el asunto de la comunicación",
                               controller: controller.asuntoController,
                               next: false,
                               validator: (value) {
-                                if (value!.isEmpty) return "Este campo es obligatorio";
+                                if (value!.isEmpty)
+                                  return "Este campo es obligatorio";
                                 return null;
                               },
                             ),
@@ -320,7 +352,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                               height: GlobalMemory.to.padding.left,
                             ),
                             InputWidget(
-                              hintText: "Escribe el contenido de la comunicación",
+                              hintText:
+                                  "Escribe el contenido de la comunicación",
                               controller: controller.detalleController,
                               next: false,
                               maxLines: 5,

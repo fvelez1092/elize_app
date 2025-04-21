@@ -70,6 +70,7 @@ class PersonalComunicationProvider extends GetConnect {
       required String detalle,
       required List<File> files,
       required int isPersonal,
+      required bool respuesta,
       required String token}) async {
     final data = jsonEncode({
       "idTipo": idTipo,
@@ -77,6 +78,7 @@ class PersonalComunicationProvider extends GetConnect {
       "idPrioridad": idPrioridad,
       "asunto": asunto,
       "detalle": detalle,
+      "respuesta": respuesta,
       "isPersonal": isPersonal
     });
 

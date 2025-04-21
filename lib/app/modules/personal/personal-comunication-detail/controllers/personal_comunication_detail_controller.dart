@@ -35,6 +35,12 @@ class PersonalComunicationDetailController extends GetxController {
           token: dashboardController.modules.token);
       if (response.ok ?? false) {
         comunication = comunication.copyWith(communication: response.datos![0]);
+        // for (var r in comunication.respuestas) {
+        //   responses.insert(0, r);
+        // }
+        // responses.refresh();
+        // llamar al callback
+        // callback();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

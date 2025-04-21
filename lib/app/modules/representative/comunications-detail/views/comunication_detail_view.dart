@@ -1,9 +1,10 @@
+import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
+import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/modules/widgets/my_button_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
@@ -15,13 +16,42 @@ import 'package:intl/intl.dart';
 
 import '../controllers/comunication_detail_controller.dart';
 
-class ComunicationDetailView extends GetView<ComunicationDetailController> {
-  ComunicationDetailView({super.key});
+class ComunicationDetailView extends StatefulWidget {
+  const ComunicationDetailView({super.key});
 
-  final showTextArea = false.obs;
-  final scrollcontroller = ScrollController();
+  @override
+  State<ComunicationDetailView> createState() => _ComunicationDetailViewState();
+}
+
+class _ComunicationDetailViewState extends State<ComunicationDetailView>
+    with TickerProviderStateMixin {
+  final messagesWidget = <ChatMessage>[].obs;
+
+  @override
+  void initState() {
+    controller = Get.put(ComunicationDetailController());
+    controller.getDetail(_loadHistory);
+    super.initState();
+  }
+
+  void _loadHistory() async {
+    final history = controller.responses.map((m) => ChatMessage(
+        isMyMessage: m.respuestaDocente == true ? false : true,
+        text: m.comentario ?? "no se encontro el mensaje",
+        animationController: AnimationController(
+            vsync: this, duration: const Duration(milliseconds: 300))
+          ..forward()));
+    // setState(() {
+    messagesWidget.insertAll(0, history);
+    // });
+  }
+
+  late ComunicationDetailController controller;
+
   @override
   Widget build(BuildContext context) {
+    // final controller =
+    //     Get.put<ComunicationDetailController>(ComunicationDetailController());
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -30,44 +60,79 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       },
       child: SafeArea(
         child: Scaffold(
-            // resizeToAvoidBottomInset: true,
-            backgroundColor: Get.theme.colorScheme.background,
-            body: Column(children: [
-              MyAppBarWidget(
-                onPressedBack: () => Get.back(),
-                text: "Comunicación",
-                showChangeRepresentative: false,
-              ),
-              // const SizedBox(height: 10),
-              Expanded(
-                child: containerMain(),
-              ),
-            ]),
-            floatingActionButton: Obx(
-              () => !showTextArea.value && controller.comunication.respuesta
-                  ? FloatingActionButton(
-                      onPressed: () async {
-                        showTextArea.value = true;
-                        await 0.1.delay();
-                        scrollcontroller.animateTo(
-                            scrollcontroller.position.maxScrollExtent,
-                            duration: const Duration(milliseconds: 200),
-                            curve: Curves.ease);
-                      },
-                      child: Icon(
-                        Icons.edit_outlined,
-                        color: Get.theme.primaryColor,
+          resizeToAvoidBottomInset: true,
+          backgroundColor: Get.theme.colorScheme.background,
+          body: Column(children: [
+            MyAppBarWidget(
+              onPressedBack: () => Get.back(),
+              text: "Comunicación",
+              showChangeRepresentative: false,
+            ),
+            // const SizedBox(height: 10),
+            Flexible(
+              child: containerMain(),
+            ),
+            Obx(
+              () => !controller.isLoading.value && messagesWidget.isNotEmpty
+                  ? Flexible(
+                      flex: controller.responses.isNotEmpty ? 1 : 0,
+                      child: ListView.builder(
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: messagesWidget.length,
+                        reverse: true,
+                        itemBuilder: (_, i) => messagesWidget[i],
                       ),
                     )
                   : const SizedBox.shrink(),
-            )),
+            ),
+            // Obx(() =>
+            //     !controller.isLoading.value && controller.comunication.respuesta
+            //         ? const Divider(height: 1, color: Colors.black)
+            //         : const SizedBox.shrink()),
+            Obx(() =>
+                !controller.isLoading.value && controller.comunication.respuesta
+                    ? InputBoxChatWidget(handleSubmitted: (value) {
+                        messagesWidget.insert(
+                            0,
+                            ChatMessage(
+                                isMyMessage: true,
+                                text: value,
+                                animationController: AnimationController(
+                                    vsync: this,
+                                    duration: const Duration(milliseconds: 300))
+                                  ..forward()));
+                        controller.sendComunication(value);
+                      })
+                    : const SizedBox.shrink())
+          ]),
+          // floatingActionButton: Obx(
+          //   () => !controller.showTextArea.value &&
+          //           controller.comunication.respuesta
+          //       ? FloatingActionButton(
+          //           onPressed: () async {
+          //             controller.showTextArea.value = true;
+          //             await 0.1.delay();
+          //             scrollcontroller.animateTo(
+          //                 scrollcontroller.position.maxScrollExtent,
+          //                 duration: const Duration(milliseconds: 200),
+          //                 curve: Curves.ease);
+          //           },
+          //           child: Icon(
+          //             Icons.edit_outlined,
+          //             color: Get.theme.primaryColor,
+          //           ),
+          //         )
+          //       : const SizedBox.shrink(),
+          // ),
+        ),
       ),
     );
   }
 
   BodyWidget containerMain() {
     return BodyWidget(
-      sc: scrollcontroller,
+      // sc: scrollcontroller,
+      // reverse: true,
       children: [
         ContainerSectionWidget(
           children: [
@@ -144,98 +209,57 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             subContainer(),
           ],
         ),
-        Obx(() => controller.isLoading.value &&
-                controller.comunication.respuestas.isEmpty
-            ? const SizedBox.shrink()
-            : Column(
-                children: controller.comunication.respuestas
-                    .map(
-                      (e) => ContainerSectionWidget(
-                        margin: const EdgeInsets.only(top: 10),
-                        children: [Text(e.comentario)],
-                      ),
-                    )
-                    .toList())),
-        Obx(() => showTextArea.value
-            ? Column(
-                // mainAxisSize: MainAxisSize.max,
-                // mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Text(
-                    "Escribe tu respuesta:",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 12 : 14,
-                      // letterSpacing: 1,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    width: double.infinity,
-                    height: 150,
-                    decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.surface,
-                      borderRadius: BorderRadius.circular(10),
-                      // boxShadow: [
-                      //   BoxShadow(
-                      //     color: Colors.black.withOpacity(0.1),
-                      //     spreadRadius: 5,
-                      //     blurRadius: 7,
-                      //     offset:
-                      //         const Offset(0, 3), // changes position of shadow
-                      //   ),
-                      // ],
-                    ),
-                    child: TextFormField(
-                      onTap: () async {
-                        0.5.delay(() => scrollcontroller.animateTo(
-                            scrollcontroller.position.maxScrollExtent,
-                            duration: const Duration(milliseconds: 200),
-                            curve: Curves.ease));
-                      },
-                      controller: controller.textResponseController,
-                      // focusNode: focusNode,
-                      maxLines: 5,
-                      decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.all(10)),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    // mainAxisSize: MainAxisSize.max,
-                    children: [
-                      MyButtonWidget(
-                        onPressed: () {
-                          controller.textResponseController.clear();
-                          showTextArea.value = false;
-                        },
-                        text: "cancelar",
-                        width: Get.width / 3,
-                      ),
-                      MyButtonWidget(
-                        onPressed: controller.sentComunication,
-                        text: "enviar",
-                        width: Get.width / 3,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 80,
-                  ),
-                ],
-              )
-            : const SizedBox.shrink())
+
+        // Obx(() => controller.showTextArea.value
+        //     ? Column(
+        //         // mainAxisSize: MainAxisSize.max,
+        //         // mainAxisAlignment: MainAxisAlignment.start,
+        //         crossAxisAlignment: CrossAxisAlignment.start,
+        //         children: [
+        //           const SizedBox(
+        //             height: 10,
+        //           ),
+        //           Text(
+        //             "Escribe tu respuesta:",
+        //             style: TextStyle(
+        //               fontSize: Get.height < 750 ? 12 : 14,
+        //               // letterSpacing: 1,
+        //               color: Get.theme.colorScheme.primaryContainer,
+        //               fontWeight: FontWeight.w700,
+        //             ),
+        //           ),
+        //           const SizedBox(
+        //             height: 10,
+        //           ),
+
+        //           const SizedBox(
+        //             height: 10,
+        //           ),
+        //           Row(
+        //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //             // mainAxisSize: MainAxisSize.max,
+        //             children: [
+        //               MyButtonWidget(
+        //                 onPressed: () {
+        //                   controller.textResponseController.clear();
+        //                   controller.showTextArea.value = false;
+        //                 },
+        //                 text: "cancelar",
+        //                 width: Get.width / 3,
+        //               ),
+        //               MyButtonWidget(
+        //                 onPressed: controller.sentComunication,
+        //                 text: "enviar",
+        //                 width: Get.width / 3,
+        //               ),
+        //             ],
+        //           ),
+        //           const SizedBox(
+        //             height: 20,
+        //           ),
+        //         ],
+        //       )
+        //     : const SizedBox.shrink())
       ],
     );
   }
@@ -274,21 +298,6 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
               color: ColorsApp.titleDrawer,
               // fontWeight: FontWeight.w600,
             ),
-          ),
-          Obx(
-            () => controller.isLoading.value
-                ? const SizedBox.shrink()
-                : detallesText(),
-          ),
-          Obx(
-            () => controller.isLoading.value
-                ? const SizedBox.shrink()
-                : detallesText(),
-          ),
-          Obx(
-            () => controller.isLoading.value
-                ? const SizedBox.shrink()
-                : detallesText(),
           ),
           Obx(
             () => controller.isLoading.value
@@ -394,27 +403,4 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   color: ColorsApp.titleDrawer),
         ));
   }
-
-  // Future<void> _downloadFile(String urlDown, String name) async {
-  //   final status = await Permission.storage.request();
-  //   // loading
-  //   showSnackBar("Descargando archivo", type: TypeSnackBar.info);
-
-  //   if (status.isGranted) {
-  //     final externalDir = await getExternalStorageDirectory();
-  //     await FlutterDownloader.enqueue(
-  //       url: '$filesUrl/$urlDown',
-  //       savedDir: externalDir!.path,
-  //       fileName: name,
-  //       showNotification: true,
-  //       openFileFromNotification: true,
-  //       timeout: 4000,
-  //       allowCellular: true,
-  //     );
-  //   } else {
-  //     if (kDebugMode) {
-  //       print("Permission deined");
-  //     }
-  //   }
-  // }
 }

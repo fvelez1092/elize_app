@@ -4,7 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
-import 'package:elize/app/data/providers/personal/comunication/personal_comunication_receptors.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_receptors_provider.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -22,7 +22,8 @@ class PersonalCreateComunicationController extends GetxController {
   final isLoadingReceptors = false.obs;
   final isProgramated = false.obs;
   final isDraft = false.obs;
-
+  // permitir respuesta
+  final isResponse = false.obs;
   final formKey = GlobalKey<FormState>();
 
   DateTime? dateProgramatedSelected;
@@ -86,6 +87,7 @@ class PersonalCreateComunicationController extends GetxController {
           idPrioridad: prioId,
           asunto: asunto,
           detalle: detalle,
+          respuesta:isResponse.value,
           files: files,
           token: dashboardController.modules.token,
           isPersonal: isPersonal ? 1 : 0);

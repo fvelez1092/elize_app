@@ -42,7 +42,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
     //     ? getTiempo(pc.getComunication.fechaCreacion!, now)
     //     : {"time": 0, "strTime": "", "type": MyTime.days};
     return InteractiveViewer(
-      boundaryMargin: const EdgeInsets.all(20.0),
+      boundaryMargin: const EdgeInsets.all(5.0),
       minScale: 0.5,
       maxScale: 4.0,
       child: Container(
