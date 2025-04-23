@@ -36,6 +36,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
 
   void _loadHistory() async {
     final history = controller.responses.map((m) => ChatMessage(
+      nombre: m.nombres??"desconocido",
         isMyMessage: m.respuestaDocente == true ? false : true,
         text: m.comentario ?? "no se encontro el mensaje",
         animationController: AnimationController(
@@ -95,6 +96,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
                         messagesWidget.insert(
                             0,
                             ChatMessage(
+                              nombre: dashboardController.modules.nombresUsuario,
                                 isMyMessage: true,
                                 text: value,
                                 animationController: AnimationController(

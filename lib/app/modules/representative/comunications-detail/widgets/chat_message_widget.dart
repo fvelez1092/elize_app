@@ -5,10 +5,11 @@ class ChatMessage extends StatelessWidget {
 
   // final String uid;
   final String text;
+  final String nombre;
   final bool isMyMessage;
   final AnimationController animationController;
 
-  const ChatMessage({Key? key, required this.text, required this.animationController, required this.isMyMessage}) : super(key: key);
+  const ChatMessage({Key? key, required this.text, required this.animationController, required this.isMyMessage, required this.nombre}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +45,14 @@ class ChatMessage extends StatelessWidget {
             bottomRight: Radius.circular(20),
           ),
         ),
-        child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 20), textAlign: TextAlign.start,),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+
+            Text(nombre, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold), textAlign: TextAlign.start,),
+            Text(text, style: const TextStyle(color: Colors.white, fontSize: 18), textAlign: TextAlign.start,),
+          ],
+        ),
       ),
     );
   }
@@ -67,7 +75,14 @@ class ChatMessage extends StatelessWidget {
             bottomRight: Radius.circular(20),
           ),
         ),
-        child: Text(text, style: const TextStyle(color: Colors.black, fontSize: 20), textAlign: TextAlign.start, ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(nombre, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold), textAlign: TextAlign.start,),
+            
+            Text(text, style: const TextStyle(color: Colors.black, fontSize: 18), textAlign: TextAlign.start, ),
+          ],
+        ),
       ),
     );
   }

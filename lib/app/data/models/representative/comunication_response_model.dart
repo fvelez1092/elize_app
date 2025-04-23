@@ -118,12 +118,18 @@ class Respuesta {
   String? comentario;
   DateTime? fechaCreacion;
   bool? respuestaDocente;
+  String? nombres;
+  MyFiles? foto;
+  String? curso;
 
   Respuesta({
     this.id,
     this.comentario,
     this.fechaCreacion,
     this.respuestaDocente,
+    this.nombres,
+    this.foto,
+    this.curso,
   });
 
   factory Respuesta.fromJson(Map<String, dynamic> json) => Respuesta(
@@ -133,7 +139,10 @@ class Respuesta {
         id: json["id"],
         comentario: json["comentario"],
         respuestaDocente: json["respuestaDocente"],
-        );
+        curso: json["curso"],
+        nombres: json["nombres"],
+        foto: json["foto"] != null ? MyFiles.fromJson(json["foto"]) : null,
+      );
 }
 
 class DetalleComunicacion {

@@ -171,6 +171,7 @@ class ComunicationDetailController extends GetxController {
         }
       }
     } catch (e, s) {
+      responses.removeLast();
       if (kDebugMode) {
         print(e);
       }
