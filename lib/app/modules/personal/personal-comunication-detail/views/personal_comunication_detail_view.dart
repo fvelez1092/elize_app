@@ -32,15 +32,21 @@ class _PersonalComunicationDetailViewState
   }
 
   void _loadHistory() async {
-    final history = controller.responses.map((m) => ChatMessage(
-       nombre: m.nombres??"desconocido",
+    final history = controller.comunication.respuestas!.map((m) => ChatMessage(
+        subrespuestas: m.subRespuestas,
+        idMessage: m.id!,
+        idSelected: controller.idResponseSelected,
+        nombre: m.nombres ?? "desconocido",
         isMyMessage: m.respuestaDocente == true ? true : false,
         text: m.comentario ?? "no se encontro el mensaje",
         animationController: AnimationController(
             vsync: this, duration: const Duration(milliseconds: 300))
           ..forward()));
     // setState(() {
-    messagesWidget.insertAll(0, history);
+    // messagesWidget.insertAll(0, history);
+    history.forEach((element) {
+      messagesWidget.insert(0, element);
+    });
     // });
   }
 
@@ -55,15 +61,23 @@ class _PersonalComunicationDetailViewState
             text: "Comunicación detalle",
             showChangeRepresentative: false,
           ),
+
           // const SizedBox(height: 10),
-          Flexible(
-            child: containerMain(),
-            // child: ContainerDetailComunicationWidget(comunication: controller.comunication),
-          ),
+          !(controller.comunication.respuesta ?? false)
+              ? Flexible(child: containerMain())
+              : Container(
+                  margin: EdgeInsets.all(10),
+                  child: ExpansionTile(
+                      title: Text('tipo: ${controller.comunication.tipoComunicacion} asunto : ${controller.comunication.asunto!}'),
+                      children: [
+                        ContainerDetailComunicationWidget(
+                            loading: controller.isLoading)
+                      ]),
+                ),
           Obx(
             () => !controller.isLoading.value && messagesWidget.isNotEmpty
                 ? Flexible(
-                    flex: controller.responses.isNotEmpty ? 1 : 0,
+                    // flex: controller.responses.isNotEmpty ? 1 : 0,
                     child: ListView.builder(
                       physics: const BouncingScrollPhysics(),
                       itemCount: messagesWidget.length,
@@ -77,20 +91,70 @@ class _PersonalComunicationDetailViewState
           //   //     !controller.isLoading.value && controller.comunication.respuesta
           //   //         ? const Divider(height: 1, color: Colors.black)
           //   //         : const SizedBox.shrink()),
+          Obx(() => controller.idResponseSelected.value != -1
+              ? Container(
+                  margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Respondiendo a:',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black54,
+                              ),
+                            ),
+                            Text(
+                              controller.comunication.respuestas!
+                                      .firstWhere((element) =>
+                                          element.id ==
+                                          controller.idResponseSelected.value)
+                                      .nombres ??
+                                  "desconocido",
+                              style: TextStyle(color: Colors.black87),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: Icon(Icons.close, color: Colors.red),
+                        onPressed: () {
+                          controller.idResponseSelected.value = -1;
+                        },
+                      ),
+                    ],
+                  ),
+                )
+              : const SizedBox.shrink()),
           Obx(() => !controller.isLoading.value &&
                   (controller.comunication.respuesta ?? false)
-              ? InputBoxChatWidget(handleSubmitted: (value) {
+              ? InputBoxChatWidget(handleSubmitted: (value) async {
                   messagesWidget.insert(
                       0,
                       ChatMessage(
-                        nombre: dashboardController.modules.nombresUsuario,
+                          idSelected: controller.idResponseSelected,
+                          idMessage: 0,
+                          nombre: dashboardController.modules.nombresUsuario,
                           isMyMessage: true,
                           text: value,
                           animationController: AnimationController(
                               vsync: this,
                               duration: const Duration(milliseconds: 300))
                             ..forward()));
-                  controller.sendComunication(value);
+                  var valid = await controller.sendComunication(value);
+                  if (!valid) {
+                    messagesWidget.removeAt(0);
+                  }
                 })
               : const SizedBox.shrink())
         ]),

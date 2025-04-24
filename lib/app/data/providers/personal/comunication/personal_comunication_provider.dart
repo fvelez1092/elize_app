@@ -49,10 +49,11 @@ class PersonalComunicationProvider extends GetConnect {
 
   Future<PersonalComunicationResponseModel> getDetailComunication(
       {required int idEncabezado, required int isPersonal,
+      required int idemisor,
       required int idCategoria,
        required String token}) async {
     final response = await get(
-      '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria',
+      '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor',
       headers: {
         "x-access-token": token,
       },
@@ -108,6 +109,36 @@ class PersonalComunicationProvider extends GetConnect {
         "x-access-token": token,
       },
     );
+    return response.body;
+  }
+
+  Future<PersonalComunicationResponseModel> sendResponseComunication(
+      {required int idPediodo,
+      // required int idPersonaEstudiante,
+      // required int idPersonaRepresentante,
+      required int idcomunicacion,
+      required int idEmisor,
+      required String comentario,
+      required int idRespuesta,
+      required String token}) async {
+    var body = {
+      // "idpersona_estudiante": idPersonaEstudiante,
+      // "idpersona_representante": idPersonaRepresentante,
+      "idcomunicacion": idcomunicacion,
+      "idemisor": idEmisor,
+      "idperiodo": idPediodo,
+      "comentario": comentario,
+      "idrespuesta":idRespuesta
+    };
+    final response = await post(
+      '/respuesta', body,
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+
     return response.body;
   }
 }

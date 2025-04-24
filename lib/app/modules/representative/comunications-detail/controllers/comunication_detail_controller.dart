@@ -17,7 +17,7 @@ class ComunicationDetailController extends GetxController {
   late ComunicationProvider cp;
   final isLoading = true.obs;
 
-  final responses = <Respuesta>[].obs;
+  // final responses = <Respuesta>[].obs;
 
   @override
   void onInit() async {
@@ -55,6 +55,7 @@ class ComunicationDetailController extends GetxController {
           idPersonaEstudiante:
               dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          // idemisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id);
       if (detail.ok) {
@@ -65,10 +66,10 @@ class ComunicationDetailController extends GetxController {
         comunication.respuestas = detail.datos![0].respuestas;
         comunication.respuesta = detail.datos![0].respuesta;
 
-        for (var r in comunication.respuestas) {
-          responses.insert(0, r);
-        }
-        responses.refresh();
+        // for (var r in comunication.respuestas) {
+        //   responses.insert(0, r);
+        // }
+        // responses.refresh();
         // llamar al callback
         callback();
 
@@ -120,16 +121,17 @@ class ComunicationDetailController extends GetxController {
     }
   }
 
-  Future<void> sendComunication(String text) async {
+  Future<bool> sendComunication(String text) async {
     try {
       if (text.isEmpty) {
-        return showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+         showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+         return false;
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
-        return;
+        return false;
       }
       // isLoading.value = true;
       // await EasyLoading.show(
@@ -139,7 +141,7 @@ class ComunicationDetailController extends GetxController {
       // );
 
       var myResponse = Respuesta(comentario: text);
-      responses.insert(0, myResponse);
+      // responses.insert(0, myResponse);
       // textResponseController.clear();
       // showTextArea.value = false;
 
@@ -161,17 +163,19 @@ class ComunicationDetailController extends GetxController {
         // showSnackBar(
         //     response.observacion ?? "Respuesta registrada correctamente",
         //     type: TypeSnackBar.success);
+        return true;
       } else {
-        responses.removeLast();
+        // responses.removeLast();
 
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
+        return false;
       }
     } catch (e, s) {
-      responses.removeLast();
+      // responses.removeLast();
       if (kDebugMode) {
         print(e);
       }
@@ -182,6 +186,7 @@ class ComunicationDetailController extends GetxController {
           stackTrace: s.toString(),
           proceso: "getDetail comunication detail repre",
           token: dashboardController.modules.token);
+      return false;
     } finally {
       isLoading.value = false;
       // await EasyLoading.dismiss();

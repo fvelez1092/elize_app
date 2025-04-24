@@ -63,6 +63,7 @@ class ComunicationProvider extends GetConnect {
 
   Future<ComunicationResponse> getDetalle(
       {required int idPediodo,
+      // required int idemisor,
       required int idPersonaEstudiante,
       required int idPersonaRepresentante,
       required int idcomunicacion,

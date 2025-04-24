@@ -35,7 +35,8 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
   }
 
   void _loadHistory() async {
-    final history = controller.responses.map((m) => ChatMessage(
+    final history = controller.comunication.respuestas.map((m) => ChatMessage(
+      idMessage: m.id!,
       nombre: m.nombres??"desconocido",
         isMyMessage: m.respuestaDocente == true ? false : true,
         text: m.comentario ?? "no se encontro el mensaje",
@@ -43,7 +44,10 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
             vsync: this, duration: const Duration(milliseconds: 300))
           ..forward()));
     // setState(() {
-    messagesWidget.insertAll(0, history);
+    // messagesWidget.insertAll(0, history);
+    history.forEach((element) {
+      messagesWidget.insert(0, element);
+    });
     // });
   }
 
@@ -76,7 +80,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
             Obx(
               () => !controller.isLoading.value && messagesWidget.isNotEmpty
                   ? Flexible(
-                      flex: controller.responses.isNotEmpty ? 1 : 0,
+                      // flex: controller.responses.isNotEmpty ? 1 : 0,
                       child: ListView.builder(
                         physics: const BouncingScrollPhysics(),
                         itemCount: messagesWidget.length,
@@ -92,10 +96,11 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
             //         : const SizedBox.shrink()),
             Obx(() =>
                 !controller.isLoading.value && controller.comunication.respuesta
-                    ? InputBoxChatWidget(handleSubmitted: (value) {
+                    ? InputBoxChatWidget(handleSubmitted: (value)async {
                         messagesWidget.insert(
                             0,
                             ChatMessage(
+                              idMessage: 0,
                               nombre: dashboardController.modules.nombresUsuario,
                                 isMyMessage: true,
                                 text: value,
@@ -103,7 +108,11 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
                                     vsync: this,
                                     duration: const Duration(milliseconds: 300))
                                   ..forward()));
-                        controller.sendComunication(value);
+                        var valid = await controller.sendComunication(value);
+                        if(!valid){
+                          messagesWidget.removeAt(0);
+                          // messagesWidget.refresh();
+                        }
                       })
                     : const SizedBox.shrink())
           ]),

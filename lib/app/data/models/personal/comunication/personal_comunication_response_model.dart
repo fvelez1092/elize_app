@@ -59,7 +59,7 @@ class PersonalComunication {
   int? idforma;
   int? idprioridad;
   // int? idcuandoComunicar;
-  // int? idemisor;
+  int? idemisor;
   // int? idrol;
   String? asunto;
   String? detalle;
@@ -114,7 +114,7 @@ class PersonalComunication {
       this.idforma,
       this.idprioridad,
       // this.idcuandoComunicar,
-      // this.idemisor,
+      this.idemisor,
       // this.idrol,
       this.asunto,
       this.detalle,
@@ -164,6 +164,7 @@ class PersonalComunication {
       tipoComunicacion: communication?.tipoComunicacion ?? tipoComunicacion,
       idforma: communication?.idforma ?? idforma,
       idprioridad: communication?.idprioridad ?? idprioridad,
+      idemisor: communication?.idemisor??idemisor,
       asunto: communication?.asunto ?? asunto,
       detalle: communication?.detalle ?? detalle,
       archivos: communication?.archivos ?? archivos,
@@ -204,7 +205,7 @@ class PersonalComunication {
         idforma: json["idForma"],
         idprioridad: json["idPrioridad"],
         // idcuandoComunicar: json["idcuando_comunicar"],
-        // idemisor: json["idemisor"],
+        idemisor: json["idemisor"],
         // idrol: json["idrol"],
         asunto: json["asunto"],
         archivosDetalle: json["archivosDetalle"] == null

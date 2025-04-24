@@ -17,7 +17,9 @@ class PersonalComunicationDetailController extends GetxController {
 
   PersonalComunication get getComunication => comunication;
 
-  final responses = <Respuesta>[].obs;
+  // final responses = <Respuesta>[].obs;
+
+  final idResponseSelected = (-1).obs;
 
   PersonalComunicationDetailController({required this.pp});
 
@@ -26,24 +28,26 @@ class PersonalComunicationDetailController extends GetxController {
     comunication = Get.arguments["comunication"];
     isPersonal = Get.arguments["isPersonal"];
     // getDetail();
-    super.onInit(); 
+    super.onInit();
   }
 
   Future<void> getDetail(Function callback) async {
     try {
       isLoading.value = true;
       var response = await pp.getDetailComunication(
-          idEncabezado: comunication.idEncabezado!,
-          isPersonal: isPersonal ? 1 : 0,
-          idCategoria: comunication.idcategoria ?? 0,
-          token: dashboardController.modules.token);
+        idEncabezado: comunication.idEncabezado!,
+        isPersonal: isPersonal ? 1 : 0,
+        idCategoria: comunication.idcategoria ?? 0,
+        idemisor: comunication.idemisor ?? 0,
+        token: dashboardController.modules.token,
+      );
       if (response.ok ?? false) {
         comunication = comunication.copyWith(communication: response.datos![0]);
         if (comunication.respuesta ?? false) {
-          for (var r in comunication.respuestas!) {
-            responses.insert(0, r);
-          }
-          responses.refresh();
+          // for (var r in comunication.respuestas!) {
+          //   responses.insert(0, r);
+          // }
+          // responses.refresh();
           // llamar al callback
           callback();
         }
@@ -76,60 +80,72 @@ class PersonalComunicationDetailController extends GetxController {
     }
   }
 
-  Future<void> sendComunication(String text) async {
+  Future<bool> sendComunication(String text) async {
     try {
+      if (idResponseSelected.value == -1) {
+        showSnackBar("debes seleccionar un mensaje para poder responder",
+            type: TypeSnackBar.warning);
+        return false;
+      }
       if (text.isEmpty) {
-        return showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+        showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+        return false;
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
-        return;
+        return false;
       }
       // isLoading.value = true;
       // await EasyLoading.show(
       //   dismissOnTap: false,
-      //   status: 'Cargando...',
+      //   statusS: 'Cargando...',
       //   maskType: EasyLoadingMaskType.black,
       // );
 
-      var myResponse = Respuesta(comentario: text);
-      responses.insert(0, myResponse);
+      // var myResponse = Respuesta(comentario: text);
+      // responses.insert(0, myResponse);
+
       // textResponseController.clear();
       // showTextArea.value = false;
 
-      // var response = await cp.sendResponseComunication(
-      //     idEmisor: comunication.idEmisor!,
-      //     idPediodo: dashboardController.representativeSelected!.idperiodo,
-      //     idPersonaEstudiante:
-      //         dashboardController.representativeSelected!.idpersonaEstudiante,
-      //     idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-      //     token: dashboardController.modules.token,
-      //     idcomunicacion: comunication.id,
-      //     comentario: text);
-      // if (response.ok) {
-      //   // myResponse = Respuesta(
-      //   //   id: response.datos!.id,
-      //   //   comentario: textResponseController.text,
-      //   // );
+      var response = await pp.sendResponseComunication(
+          idEmisor: comunication.idemisor!,
+          idPediodo: GlobalMemory.to.periodSelected.idperiodo,
+          // idPersonaEstudiante:
+          //     dashboardController.representativeSelected!.idpersonaEstudiante,
+          // idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.idEncabezado!,
+          comentario: text,
+          idRespuesta: idResponseSelected.value);
+      if (response.ok ?? false) {
+        //   // myResponse = Respuesta(
+        //   //   id: response.datos!.id,
+        //   //   comentario: textResponseController.text,
+        //   // );
 
-      //   // showSnackBar(
-      //   //     response.observacion ?? "Respuesta registrada correctamente",
-      //   //     type: TypeSnackBar.success);
-      // } else {
-      //   responses.removeLast();
+        //   // showSnackBar(
+        //   //     response.observacion ?? "Respuesta registrada correctamente",
+        //   //     type: TypeSnackBar.success);
+        idResponseSelected.value = -1;
+        return true;
+      } else {
+        // responses.removeLast();
 
-      //   if (response.exit == true && GlobalMemory.to.isLogout == false) {
-      //     logout(text: response.observacion);
-      //   } else {
-      //     showSnackBar(response.observacion, type: TypeSnackBar.warning);
-      //   }
-      // }
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+        return false;
+      }
     } catch (e, s) {
       if (kDebugMode) {
         print(e);
       }
+      // responses.removeLast();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -137,6 +153,7 @@ class PersonalComunicationDetailController extends GetxController {
           stackTrace: s.toString(),
           proceso: "getDetail comunication detail repre",
           token: dashboardController.modules.token);
+      return false;
     } finally {
       isLoading.value = false;
       // await EasyLoading.dismiss();
