@@ -26,7 +26,7 @@ class _PersonalComunicationDetailViewState
 
   @override
   void initState() {
-    controller = Get.find();
+    controller = Get.put<PersonalComunicationDetailController>(PersonalComunicationDetailController(pp: Get.find(), tp: this));
     controller.getDetail(_loadHistory);
     super.initState();
   }
@@ -44,9 +44,9 @@ class _PersonalComunicationDetailViewState
           ..forward()));
     // setState(() {
     // messagesWidget.insertAll(0, history);
-    history.forEach((element) {
+    for (var element in history) {
       messagesWidget.insert(0, element);
-    });
+    }
     // });
   }
 

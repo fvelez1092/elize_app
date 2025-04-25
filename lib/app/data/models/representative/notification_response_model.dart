@@ -99,6 +99,7 @@ enum Tab { colecturia, comunicacion, actividad, calendario }
 
 final tapValues = EnumValues({
   "ver_comunicacion": Tab.comunicacion,
+  "ver_comunicacion_bidireccional": Tab.comunicacion,
   "ver_colecturia": Tab.colecturia,
   "ver_actividad": Tab.actividad,
   "ver_calendario": Tab.calendario

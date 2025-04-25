@@ -148,72 +148,72 @@ class DashboardController extends GetxController {
     } else if (GlobalMemory.to.isPersonal) {
       // primero tengo que validar si estoy en este mismo tipo de acceso, ya que actulmente solo me llegan notificacion para el repre o el student
       if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
-        try {
-          // no tengo que setearlo solo obtenerlo y hacer la peticion, el tipo de acceso
-          // var indexTipoAcceso =
-          //     GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
-          // // GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives ;
+        // try {
+        //   // no tengo que setearlo solo obtenerlo y hacer la peticion, el tipo de acceso
+        //   // var indexTipoAcceso =
+        //   //     GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+        //   // // GlobalMemory.to.institution.tiposAccesos[indexTipoAcceso].representatives ;
 
-          // tengo que setear el tipo de acceso seleccionado
-          var index =
-              GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
-          GlobalMemory.to.saveAccessTypeSelected(index);
+        //   // tengo que setear el tipo de acceso seleccionado
+        //   var index =
+        //       GlobalMemory.to.institution.tiposAccesos.indexWhere((element) => element.idtipoAcceso == idAccessType);
+        //   GlobalMemory.to.saveAccessTypeSelected(index);
 
-          GlobalMemory.to.removeRolSelected();
+        //   GlobalMemory.to.removeRolSelected();
 
-          // setear el representante
+        //   // setear el representante
+        //   // ToDo aqui estoy trabajando ccon personal no tiene nada que ver el representante
+        //   GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative!);
 
-          GlobalMemory.to.saveIdRepresentative(idRepresentante: idRepresentative!);
+        //   var representative =
+        //       GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        //   var response = await fetchInitialData(
+        //     idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        //     idperiodo: representative.idperiodo,
+        //     idpersona: GlobalMemory.to.institution.idpersona,
+        //     idpersonaEstudiante: representative.idpersonaEstudiante,
+        //     indexRol: null,
+        //     idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+        //     tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+        //     // plataforma: "MÓVIL",
+        //     serie: GlobalMemory.to.userIdDevice!,
+        //   );
 
-          var representative =
-              GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
-          var response = await fetchInitialData(
-            idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: representative.idperiodo,
-            idpersona: GlobalMemory.to.institution.idpersona,
-            idpersonaEstudiante: representative.idpersonaEstudiante,
-            indexRol: null,
-            idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-            tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-            // plataforma: "MÓVIL",
-            serie: GlobalMemory.to.userIdDevice!,
-          );
+        //   if (response.ok) {
+        //     // await GlobalMemory.to.saveModulesFromRepresentative(
+        //     //     modules: response, id: representative.idpersonaEstudiante);
+        //     if (response.recuperacion) {
+        //       return Get.offAndToNamed(Routes.confirmPassword);
+        //     }
+        //     return Get.offAllNamed(Routes.dashboard, arguments: response);
+        //   } else {
+        //     if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        //       logout(text: response.observacion);
+        //     } else {
+        //       showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        //     }
+        //   }
+        //   Get.find<ComunicationsController>().onTapComunication(c);
 
-          if (response.ok) {
-            // await GlobalMemory.to.saveModulesFromRepresentative(
-            //     modules: response, id: representative.idpersonaEstudiante);
-            if (response.recuperacion) {
-              return Get.offAndToNamed(Routes.confirmPassword);
-            }
-            return Get.offAllNamed(Routes.dashboard, arguments: response);
-          } else {
-            if (response.exit == true && GlobalMemory.to.isLogout == false) {
-              logout(text: response.observacion);
-            } else {
-              showSnackBar(response.observacion, type: TypeSnackBar.warning);
-            }
-          }
-          Get.find<ComunicationsController>().onTapComunication(c);
-
-          // remove notification
-          GlobalMemory.to.dataNotification = null;
-        } catch (e, s) {
-          if (kDebugMode) {
-            print(e);
-          }
-          showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
-          saveError(
-              action: "get",
-              error: e.toString(),
-              stackTrace: s.toString(),
-              proceso: "goToComunicationFromNotification for tipo acceso personal ¿¿getModules?? dashboard",
-              token: modules.token);
-        }
+        //   // remove notification
+        //   GlobalMemory.to.dataNotification = null;
+        // } catch (e, s) {
+        //   if (kDebugMode) {
+        //     print(e);
+        //   }
+        //   showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+        //   saveError(
+        //       action: "get",
+        //       error: e.toString(),
+        //       stackTrace: s.toString(),
+        //       proceso: "goToComunicationFromNotification for tipo acceso personal ¿¿getModules?? dashboard",
+        //       token: modules.token);
+        // }
       }
       // aqui deberia hacer para el caso de personal y en personal mismo
       else {
         // Get.find<PersonalComunicationController>().;
-        Get.toNamed(Routes.personalComunicationDetail, arguments: {"comunication": c, "isPersonal": true});
+        Get.toNamed(Routes.personalComunicationDetail, arguments: {"comunication": c, "isPersonal": c.isPersonal});
         GlobalMemory.to.dataNotification = null;
       }
     } else {

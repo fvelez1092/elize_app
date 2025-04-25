@@ -34,7 +34,11 @@ class ChatMessage extends StatelessWidget {
       child: SizeTransition(
         sizeFactor:
             CurvedAnimation(parent: animationController, curve: Curves.easeOut),
-        child: isMyMessage ? _myMessage() : _notMyMessage(),
+        child: isMyMessage ? _myMessage() :
+        
+        GlobalMemory.to.isPersonal?
+        _notMyMessagePersonal():
+         _notMyMessage(),
       ),
     );
   }
@@ -80,9 +84,7 @@ class ChatMessage extends StatelessWidget {
   }
 
   Widget respondable(Widget child) {
-    return 
-    
-    GestureDetector(
+    return GestureDetector(
       onHorizontalDragUpdate: (details) {
         offset.value += details.primaryDelta!;
         if (offset.value > MediaQuery.of(Get.context!).size.width / 5) {
@@ -110,83 +112,92 @@ class ChatMessage extends StatelessWidget {
     );
   }
 
+  Widget wrapObx({required Widget child}) {
+    if (GlobalMemory.to.isPersonal) {
+      return Obx(() => child);
+    } else {
+      return child;
+    }
+  }
+
   Widget _notMyMessage() {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      margin: const EdgeInsets.only(
+        right: 50,
+        bottom: 5,
+        left: 5,
+      ),
+      decoration: BoxDecoration(
+          color: Colors.green.shade100,
+          borderRadius: const BorderRadius.only(
+            topRight: Radius.circular(20),
+            bottomLeft: Radius.circular(20),
+            bottomRight: Radius.circular(20),
+          ),
+          border: idSelected?.value == idMessage
+              ? Border.all(width: 4, color: Colors.black)
+              : null),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            nombre,
+            style: const TextStyle(
+                color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            textAlign: TextAlign.start,
+          ),
+          Text(
+            text,
+            style: const TextStyle(color: Colors.black, fontSize: 18),
+            textAlign: TextAlign.start,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _notMyMessagePersonal() {
     var child = Align(
       alignment: Alignment.centerLeft,
-      child: 
-      // Obx(
-        // () =>
-         Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              margin: const EdgeInsets.only(
-                right: 50,
-                bottom: 5,
-                left: 5,
-              ),
-              decoration: BoxDecoration(
-                  color: Colors.green.shade100,
-                  borderRadius: const BorderRadius.only(
-                    topRight: Radius.circular(20),
-                    bottomLeft: Radius.circular(20),
-                    bottomRight: Radius.circular(20),
-                  ),
-                  border: idMessage == (idSelected?.value)
-                      ? Border.all(width: 4, color: Colors.black)
-                      : null),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    nombre,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold),
-                    textAlign: TextAlign.start,
-                  ),
-                  Text(
-                    text,
-                    style: const TextStyle(color: Colors.black, fontSize: 18),
-                    textAlign: TextAlign.start,
-                  ),
-                ],
-              ),
-            ),
-            if(subrespuestas != null && subrespuestas!.isNotEmpty)
-              
-              ...subrespuestas!.map((e) {
-                return Container(
-                  // alignment: Alignment.centerLeft,
-                  // width: double.minPositive,
-                  padding: const EdgeInsets.all(8),
-                  margin: const EdgeInsets.only(
-                    right: 50,
-                    bottom: 5,
-                    left: 50,
-                  ),
-                  decoration:const BoxDecoration(
-                      color: Colors.blue,
-                      borderRadius:  BorderRadius.only(
-                        topRight: Radius.circular(20),
-                        bottomLeft: Radius.circular(20),
-                        bottomRight: Radius.circular(20),
-                      )),
-                  child: Text(
-                    e.comentario ?? "",
-                    style:
-                        const TextStyle(color: Colors.white, fontSize: 18),
-                    textAlign: TextAlign.start,
-                  ),
-                );
-              }).toList(),
-          ],
-        ),
+      child:
+          // Obx(
+          // () =>
+          Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Obx(() => _notMyMessage()),
+          if (subrespuestas != null && subrespuestas!.isNotEmpty)
+            ...subrespuestas!.map((e) {
+              return Container(
+                // alignment: Alignment.centerLeft,
+                // width: double.minPositive,
+                padding: const EdgeInsets.all(8),
+                margin: const EdgeInsets.only(
+                  right: 50,
+                  bottom: 5,
+                  left: 50,
+                ),
+                decoration: const BoxDecoration(
+                    color: Colors.blue,
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(20),
+                      bottomLeft: Radius.circular(20),
+                      bottomRight: Radius.circular(20),
+                    )),
+                child: Text(
+                  e.comentario ?? "",
+                  style: const TextStyle(color: Colors.white, fontSize: 18),
+                  textAlign: TextAlign.start,
+                ),
+              );
+            }).toList(),
+        ],
+      ),
+
       // ),
     );
 
-    return GlobalMemory.to.isPersonal ? respondable(child) : child;
+    return respondable(child) ;
   }
 }

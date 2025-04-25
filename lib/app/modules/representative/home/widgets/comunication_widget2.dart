@@ -32,7 +32,7 @@ class NewComunicationWidget extends StatelessWidget {
                             ? 7
                             : 10),
                 Text(
-                  comunication!.asunto,
+                  comunication!.asunto!,
                   maxLines: 2,
                   style: TextStyle(
                       fontSize: Get.height < 700
@@ -181,7 +181,7 @@ class NewComunicationWidget extends StatelessWidget {
 
   Widget titleActivitie() {
     return Text(
-      comunication!.tipoComunicacion,
+      comunication!.tipoComunicacion!,
       style: TextStyle(
         fontSize: Get.height < 700
             ? 11

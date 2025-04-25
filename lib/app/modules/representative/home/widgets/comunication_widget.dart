@@ -29,7 +29,7 @@ class ComunicationWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            comunication.tipoComunicacion,
+            comunication.tipoComunicacion!,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -50,7 +50,7 @@ class ComunicationWidget extends StatelessWidget {
                       ? 5
                       : 7),
           Text(
-            comunication.asunto,
+            comunication.asunto!,
             style: TextStyle(
                 color: Get.theme.colorScheme.onPrimary,
                 fontSize: Get.height < 700

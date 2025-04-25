@@ -40,38 +40,38 @@ class ComunicationResponse {
 
 class Comunication {
   Comunication(
-      {required this.id,
-      required this.asunto,
+      { this.id,
+       this.asunto,
       this.emisor,
-      required this.tipoComunicacion,
+       this.tipoComunicacion,
       this.detalle,
-      // required this.comunicado,
-      required this.fechaComunicacion,
-      // required this.comunicado2,
-      required this.prioridadComunicacion,
-      required this.visto,
-      required this.archivos,
-      required this.respuesta,
+      //  this.comunicado,
+       this.fechaComunicacion,
+      //  this.comunicado2,
+       this.prioridadComunicacion,
+       this.visto,
+       this.archivos,
+       this.respuesta,
       this.idEmisor,
-      required this.respuestas});
+       this.respuestas});
 
-  int id;
+  int? id;
   int? idEmisor;
-  String asunto;
+  String? asunto;
   String? emisor;
-  String tipoComunicacion;
+  String? tipoComunicacion;
   String? detalle;
   // String comunicado;
   DateTime? fechaComunicacion;
   // DateTime? comunicado2;
-  PrioridadComunicacion prioridadComunicacion;
-  bool visto;
+  PrioridadComunicacion? prioridadComunicacion;
+  bool? visto;
   dynamic archivos;
-  bool respuesta;
-  List<Respuesta> respuestas;
+  bool? respuesta;
+  List<Respuesta>? respuestas;
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(
-      id: json["id"] is int ? json["id"] : int.parse(json["id"]),
+      id:json["id"]==null?null: json["id"] is int ? json["id"] : int.parse(json["id"]),
       idEmisor: json["idemisor"],
       asunto: json["asunto"],
       emisor: json["emisor"],
@@ -84,10 +84,13 @@ class Comunication {
       // comunicado2: json["comunicado2"] == null
       //     ? null
       //     : DateTime.parse(json["comunicado2"]),
-      prioridadComunicacion:
-          prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
+      prioridadComunicacion:json["prioridad_comunicacion"]!=null?
+          prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!:null,
       visto: json["visto"] ?? false,
-      archivos: json["archivos"] is bool
+      archivos:
+      
+      json["archivos"]==null?null:
+       json["archivos"] is bool
           ? json["archivos"]
           : List<MyFiles>.from(
               json["archivos"].map((x) => MyFiles.fromJson(x))),

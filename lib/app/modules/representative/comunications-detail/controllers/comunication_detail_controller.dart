@@ -57,7 +57,7 @@ class ComunicationDetailController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           // idemisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
-          idcomunicacion: comunication.id);
+          idcomunicacion: comunication.id!);
       if (detail.ok) {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
@@ -152,7 +152,7 @@ class ComunicationDetailController extends GetxController {
               dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
-          idcomunicacion: comunication.id,
+          idcomunicacion: comunication.id!,
           comentario: text);
       if (response.ok) {
         // myResponse = Respuesta(

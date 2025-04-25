@@ -7,6 +7,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PersonalComunicationDetailController extends GetxController {
@@ -17,11 +18,13 @@ class PersonalComunicationDetailController extends GetxController {
 
   PersonalComunication get getComunication => comunication;
 
+  TickerProvider tp;
+
   // final responses = <Respuesta>[].obs;
 
   final idResponseSelected = (-1).obs;
 
-  PersonalComunicationDetailController({required this.pp});
+  PersonalComunicationDetailController({required this.pp, required this.tp});
 
   @override
   void onInit() {

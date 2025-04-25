@@ -35,7 +35,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
   }
 
   void _loadHistory() async {
-    final history = controller.comunication.respuestas.map((m) => ChatMessage(
+    final history = controller.comunication.respuestas!.map((m) => ChatMessage(
       idMessage: m.id!,
       nombre: m.nombres??"desconocido",
         isMyMessage: m.respuestaDocente == true ? false : true,
@@ -95,7 +95,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
             //         ? const Divider(height: 1, color: Colors.black)
             //         : const SizedBox.shrink()),
             Obx(() =>
-                !controller.isLoading.value && controller.comunication.respuesta
+                !controller.isLoading.value && controller.comunication.respuesta!
                     ? InputBoxChatWidget(handleSubmitted: (value)async {
                         messagesWidget.insert(
                             0,
@@ -148,7 +148,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
         ContainerSectionWidget(
           children: [
             Text(
-              controller.comunication.tipoComunicacion,
+              controller.comunication.tipoComunicacion!,
               style: TextStyle(
                 fontSize: Get.height < 750 ? 14 : 16,
                 color: Get.theme.colorScheme.primaryContainer,
@@ -302,7 +302,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
             height: Get.height < 750 ? 3 : 5,
           ),
           Text(
-            controller.comunication.asunto,
+            controller.comunication.asunto!,
             style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
