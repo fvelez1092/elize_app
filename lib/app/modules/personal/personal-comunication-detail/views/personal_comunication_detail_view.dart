@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/widgets/container_detail_comunication_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
@@ -6,6 +7,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../controllers/personal_comunication_detail_controller.dart';
@@ -21,19 +23,22 @@ class PersonalComunicationDetailView extends StatefulWidget {
 class _PersonalComunicationDetailViewState
     extends State<PersonalComunicationDetailView>
     with TickerProviderStateMixin {
-  final messagesWidget = <ChatMessage>[].obs;
+  
+  
   late PersonalComunicationDetailController controller;
 
   @override
   void initState() {
-    controller = Get.put<PersonalComunicationDetailController>(PersonalComunicationDetailController(pp: Get.find(), tp: this));
+    controller = Get.put<PersonalComunicationDetailController>(
+        PersonalComunicationDetailController(pp: Get.find(), tp: this));
     controller.getDetail(_loadHistory);
     super.initState();
   }
 
   void _loadHistory() async {
     final history = controller.comunication.respuestas!.map((m) => ChatMessage(
-        subrespuestas: m.subRespuestas,
+        fn: controller.fc,
+        subrespuestas: m.subRespuestas!.obs,
         idMessage: m.id!,
         idSelected: controller.idResponseSelected,
         nombre: m.nombres ?? "desconocido",
@@ -45,7 +50,7 @@ class _PersonalComunicationDetailViewState
     // setState(() {
     // messagesWidget.insertAll(0, history);
     for (var element in history) {
-      messagesWidget.insert(0, element);
+      controller.messagesWidget.insert(0, element);
     }
     // });
   }
@@ -68,24 +73,25 @@ class _PersonalComunicationDetailViewState
               : Container(
                   margin: EdgeInsets.all(10),
                   child: ExpansionTile(
-                      title: Text('tipo: ${controller.comunication.tipoComunicacion} asunto : ${controller.comunication.asunto!}'),
+                    initiallyExpanded: true,
+                      title: Text(
+                          'tipo: ${controller.comunication.tipoComunicacion} asunto : ${controller.comunication.asunto!}'),
                       children: [
                         ContainerDetailComunicationWidget(
                             loading: controller.isLoading)
                       ]),
                 ),
-          Obx(
-            () => !controller.isLoading.value && messagesWidget.isNotEmpty
-                ? Flexible(
-                    // flex: controller.responses.isNotEmpty ? 1 : 0,
-                    child: ListView.builder(
+          Expanded(
+            child: Obx(
+              () => !controller.isLoading.value && controller.messagesWidget.isNotEmpty
+                  ? ListView.builder(
                       physics: const BouncingScrollPhysics(),
-                      itemCount: messagesWidget.length,
+                      itemCount: controller.messagesWidget.length,
                       reverse: true,
-                      itemBuilder: (_, i) => messagesWidget[i],
-                    ),
-                  )
-                : const SizedBox.shrink(),
+                      itemBuilder: (_, i) => controller.messagesWidget[i],
+                    )
+                  : const SizedBox.shrink(),
+            ),
           ),
           //   // Obx(() =>
           //   //     !controller.isLoading.value && controller.comunication.respuesta
@@ -136,27 +142,44 @@ class _PersonalComunicationDetailViewState
                   ),
                 )
               : const SizedBox.shrink()),
-          Obx(() => !controller.isLoading.value &&
-                  (controller.comunication.respuesta ?? false)
-              ? InputBoxChatWidget(handleSubmitted: (value) async {
-                  messagesWidget.insert(
-                      0,
-                      ChatMessage(
-                          idSelected: controller.idResponseSelected,
-                          idMessage: 0,
-                          nombre: dashboardController.modules.nombresUsuario,
-                          isMyMessage: true,
-                          text: value,
-                          animationController: AnimationController(
-                              vsync: this,
-                              duration: const Duration(milliseconds: 300))
-                            ..forward()));
-                  var valid = await controller.sendComunication(value);
-                  if (!valid) {
-                    messagesWidget.removeAt(0);
-                  }
-                })
-              : const SizedBox.shrink())
+
+          (controller.comunication.respuesta ?? false)
+              ? InputBoxChatWidget(
+                  focusNode: controller.fc,
+                  handleSubmitted: (value) async {
+                    // messagesWidget.insert(
+                    //     0,
+                    //     ChatMessage(
+                    //         idSelected: controller.idResponseSelected,
+                    //         idMessage: 0,
+                    //         nombre: dashboardController.modules.nombresUsuario,
+                    //         isMyMessage: true,
+                    //         text: value,
+                    //         animationController: AnimationController(
+                    //             vsync: this,
+                    //             duration: const Duration(milliseconds: 300))
+                    //           ..forward()));
+                    var respuesta = controller.messagesWidget.firstWhereOrNull((element) =>
+                        element.idMessage ==
+                        controller.idResponseSelected.value);
+                        
+                    respuesta?.subrespuestas!.add(
+                      Respuesta(
+                        comentario: value,
+                      ),
+                    );
+
+                    var valid = await controller.sendComunication(value);
+
+                    if (!valid[0]) {
+                      // remover el mensaje de la subrespuesta
+                      var respuesta = controller.messagesWidget.firstWhereOrNull(
+                          (element) => element.idMessage == valid[1]);
+                      // remover la ultima subrespuesta
+                      respuesta?.subrespuestas!.removeLast();
+                    }
+                  })
+              : const SizedBox.shrink()
         ]),
       ),
     );

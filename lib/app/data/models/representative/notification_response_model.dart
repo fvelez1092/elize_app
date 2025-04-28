@@ -20,7 +20,9 @@ class NotificationResponseModel {
     required this.tab,
     this.idpersonaEstudiante,
     this.idpersona,
+    this.idRol,
     required this.idAccessType,
+    required this.comunicacionBidireccional,
     required this.datos,
   });
 
@@ -28,7 +30,9 @@ class NotificationResponseModel {
   Tab tab;
   int? idpersonaEstudiante;
   int? idpersona;
+  int? idRol;
   int idAccessType;
+  bool comunicacionBidireccional;
   dynamic datos;
 
   factory NotificationResponseModel.fromJson(Map<String, dynamic> json) => NotificationResponseModel(
@@ -36,7 +40,9 @@ class NotificationResponseModel {
         tab: tapValues.map[json["tab"]]!,
         idpersonaEstudiante: json["idpersona_estudiante"],
         idpersona: json["idpersona"],
+        idRol: json["idrol"],
         idAccessType: json["idTipoAcceso"],
+        comunicacionBidireccional: json["comunicacionBidireccional"] ?? false,
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
             ? json["idpersona_estudiante"] != null
                 ? Comunication.fromJson(json["datos"])

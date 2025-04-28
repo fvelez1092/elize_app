@@ -25,17 +25,18 @@ class ComunicationDetailView extends StatefulWidget {
 
 class _ComunicationDetailViewState extends State<ComunicationDetailView>
     with TickerProviderStateMixin {
-  final messagesWidget = <ChatMessage>[].obs;
+  
 
   @override
   void initState() {
-    controller = Get.put(ComunicationDetailController());
+    controller = Get.put(ComunicationDetailController( tp: this));
     controller.getDetail(_loadHistory);
     super.initState();
   }
 
   void _loadHistory() async {
     final history = controller.comunication.respuestas!.map((m) => ChatMessage(
+      fn:controller.fn,
       idMessage: m.id!,
       nombre: m.nombres??"desconocido",
         isMyMessage: m.respuestaDocente == true ? false : true,
@@ -46,7 +47,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
     // setState(() {
     // messagesWidget.insertAll(0, history);
     history.forEach((element) {
-      messagesWidget.insert(0, element);
+      controller.messagesWidget.insert(0, element);
     });
     // });
   }
@@ -78,14 +79,14 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
               child: containerMain(),
             ),
             Obx(
-              () => !controller.isLoading.value && messagesWidget.isNotEmpty
+              () => !controller.isLoading.value && controller.messagesWidget.isNotEmpty
                   ? Flexible(
                       // flex: controller.responses.isNotEmpty ? 1 : 0,
                       child: ListView.builder(
                         physics: const BouncingScrollPhysics(),
-                        itemCount: messagesWidget.length,
+                        itemCount: controller.messagesWidget.length,
                         reverse: true,
-                        itemBuilder: (_, i) => messagesWidget[i],
+                        itemBuilder: (_, i) => controller.messagesWidget[i],
                       ),
                     )
                   : const SizedBox.shrink(),
@@ -96,10 +97,13 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
             //         : const SizedBox.shrink()),
             Obx(() =>
                 !controller.isLoading.value && controller.comunication.respuesta!
-                    ? InputBoxChatWidget(handleSubmitted: (value)async {
-                        messagesWidget.insert(
+                    ? InputBoxChatWidget(
+                      focusNode: controller.fn,
+                      handleSubmitted: (value)async {
+                        controller.messagesWidget.insert(
                             0,
                             ChatMessage(
+                              fn: controller.fn,
                               idMessage: 0,
                               nombre: dashboardController.modules.nombresUsuario,
                                 isMyMessage: true,
@@ -110,7 +114,7 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView>
                                   ..forward()));
                         var valid = await controller.sendComunication(value);
                         if(!valid){
-                          messagesWidget.removeAt(0);
+                          controller.messagesWidget.removeAt(0);
                           // messagesWidget.refresh();
                         }
                       })

@@ -2,12 +2,14 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
@@ -18,6 +20,12 @@ class ComunicationDetailController extends GetxController {
   final isLoading = true.obs;
 
   // final responses = <Respuesta>[].obs;
+
+  FocusNode fn = FocusNode();
+  final messagesWidget = <ChatMessage>[].obs;
+  TickerProvider tp;
+
+  ComunicationDetailController({required this.tp});
 
   @override
   void onInit() async {
@@ -124,8 +132,8 @@ class ComunicationDetailController extends GetxController {
   Future<bool> sendComunication(String text) async {
     try {
       if (text.isEmpty) {
-         showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
-         return false;
+        showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+        return false;
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -140,7 +148,7 @@ class ComunicationDetailController extends GetxController {
       //   maskType: EasyLoadingMaskType.black,
       // );
 
-      var myResponse = Respuesta(comentario: text);
+      var myResponse = Respuesta(comentario: text, subRespuestas: []);
       // responses.insert(0, myResponse);
       // textResponseController.clear();
       // showTextArea.value = false;
@@ -191,5 +199,22 @@ class ComunicationDetailController extends GetxController {
       isLoading.value = false;
       // await EasyLoading.dismiss();
     }
+  }
+
+  void encolarResponse(Respuesta respuesta) {
+    comunication.respuestas!.add(respuesta);
+    messagesWidget.insert(
+      0,
+      ChatMessage(
+        fn: fn,
+        idMessage: respuesta.id!,
+        nombre: respuesta.nombres ?? "desconocido",
+        isMyMessage: respuesta.respuestaDocente! ? false : true,
+        text: respuesta.comentario ?? "no texto",
+        animationController: AnimationController(
+            vsync: tp, duration: const Duration(milliseconds: 300))
+          ..forward(),
+      ),
+    );
   }
 }

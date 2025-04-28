@@ -48,7 +48,8 @@ class DashboardController extends GetxController {
     } else {
       // personal = GlobalMemory.to.periodSelected;
     }
-    modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
+    modulesMain =
+        modules.modulos.where((element) => element.menuMovil).toList();
     idModuleSelected.value = modulesMain.first.id;
     super.onInit();
   }
@@ -64,8 +65,10 @@ class DashboardController extends GetxController {
             c: GlobalMemory.to.dataNotification!.datos,
             tab: GlobalMemory.to.dataNotification!.tab,
             idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
-            idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
-            idpersona: GlobalMemory.to.dataNotification!.idpersona);
+            idRepresentative:
+                GlobalMemory.to.dataNotification!.idpersonaEstudiante,
+            idpersona: GlobalMemory.to.dataNotification!.idpersona,
+            idRol: GlobalMemory.to.dataNotification!.idRol);
       }
     }
     super.onReady();
@@ -84,6 +87,7 @@ class DashboardController extends GetxController {
     required Tab tab,
     required int? idRepresentative,
     required int? idpersona,
+    required int? idRol,
     required int idAccessType,
   }) async {
     //  showModal("title", "message");
@@ -91,8 +95,8 @@ class DashboardController extends GetxController {
     if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
       int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
       if (idRepresentative != idRepresentativeActual) {
-        var representative =
-            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        var representative = GlobalMemory.to.representatives!.firstWhere(
+            (element) => element.idpersonaEstudiante == idRepresentative);
 
         // var modules = GlobalMemory.to.haveModulesFromRepresentative(
         //     idPerosnaEstudiante: idRepresentative);
@@ -135,7 +139,8 @@ class DashboardController extends GetxController {
               action: "get",
               error: e.toString(),
               stackTrace: s.toString(),
-              proceso: "goToComunicationFromNotification getModules change representante dashboard",
+              proceso:
+                  "goToComunicationFromNotification getModules change representante dashboard",
               token: modules.token);
         }
 
@@ -213,7 +218,52 @@ class DashboardController extends GetxController {
       // aqui deberia hacer para el caso de personal y en personal mismo
       else {
         // Get.find<PersonalComunicationController>().;
-        Get.toNamed(Routes.personalComunicationDetail, arguments: {"comunication": c, "isPersonal": c.isPersonal});
+        if (GlobalMemory.to.rol.idrol != idRol) {
+          try {
+            var response = await fetchInitialData(
+              idinstitucion: GlobalMemory.to.institution.idinstitucion,
+              idperiodo: GlobalMemory.to.periodSelected.idperiodo,
+              idpersona: GlobalMemory.to.institution.idpersona,
+              idpersonaEstudiante: null,
+              indexRol: GlobalMemory.to.rolSelectedIndex,
+              indexPeriod: GlobalMemory.to.periodSelectedIndex,
+              idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+              tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+              // plataforma: "MÓVIL",
+              serie: GlobalMemory.to.userIdDevice!,
+            );
+            if (response.ok) {
+              // await GlobalMemory.to.saveModulesFromRepresentative(
+              //     modules: response, id: representative.idpersonaEstudiante);
+              if (response.recuperacion) {
+                return Get.offAndToNamed(Routes.confirmPassword);
+              }
+              return Get.offAllNamed(Routes.dashboard, arguments: response);
+            } else {
+              if (response.exit == true && GlobalMemory.to.isLogout == false) {
+                logout(text: response.observacion);
+              } else {
+                showSnackBar(response.observacion, type: TypeSnackBar.warning);
+              }
+            }
+          } catch (e, s) {
+            if (kDebugMode) {
+              print(e);
+            }
+            showSnackBar("Error al cargar los módulos",
+                type: TypeSnackBar.error);
+            saveError(
+              action: "get",
+              error: e.toString(),
+              stackTrace: s.toString(),
+              proceso:
+                  "goToComunicationFromNotification getModules change rol dashboard",
+              token: modules.token,
+            );
+          }
+        }
+        Get.toNamed(Routes.personalComunicationDetail,
+            arguments: {"comunication": c, "isPersonal": c.isPersonal});
         GlobalMemory.to.dataNotification = null;
       }
     } else {
@@ -237,16 +287,19 @@ class DashboardController extends GetxController {
     }
     // aqui hacer peticiones si el el periodo selected
     idModuleSelected.value = m.id;
-    selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
+    selectedIndex.value =
+        modulesMain.indexWhere((element) => element.id == m.id);
   }
 
-  void onTapCardChangeRepresentativeRole({required int index, int? indexPeriod}) async {
+  void onTapCardChangeRepresentativeRole(
+      {required int index, int? indexPeriod}) async {
     // si me enviand el index del periodo quiere decir que estoy mostrando los roles osea estoy en personal
     // GlobalMemory.to.representativeSelected = index;
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       if (GlobalMemory.to.isPersonal) {
@@ -262,8 +315,9 @@ class DashboardController extends GetxController {
             ? GlobalMemory.to.periods[indexPeriod!].idperiodo
             : GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:
-            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
+        idpersonaEstudiante: GlobalMemory.to.isPersonal
+            ? null
+            : GlobalMemory.to.representatives![index].idpersonaEstudiante,
         indexRol: index,
         indexPeriod: indexPeriod,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,

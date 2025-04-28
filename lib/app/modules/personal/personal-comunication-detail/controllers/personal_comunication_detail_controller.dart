@@ -3,6 +3,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
+import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -23,6 +24,8 @@ class PersonalComunicationDetailController extends GetxController {
   // final responses = <Respuesta>[].obs;
 
   final idResponseSelected = (-1).obs;
+  final messagesWidget = <ChatMessage>[].obs;
+  FocusNode fc = FocusNode();
 
   PersonalComunicationDetailController({required this.pp, required this.tp});
 
@@ -83,22 +86,24 @@ class PersonalComunicationDetailController extends GetxController {
     }
   }
 
-  Future<bool> sendComunication(String text) async {
+  Future<List> sendComunication(String text) async {
+    var idRespuestaAux = idResponseSelected.value;
     try {
       if (idResponseSelected.value == -1) {
         showSnackBar("debes seleccionar un mensaje para poder responder",
             type: TypeSnackBar.warning);
-        return false;
+        return [false, -1];
       }
+      idResponseSelected.value = -1;
       if (text.isEmpty) {
         showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
-        return false;
+        return [false];
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
-        return false;
+        return [false];
       }
       // isLoading.value = true;
       // await EasyLoading.show(
@@ -113,16 +118,21 @@ class PersonalComunicationDetailController extends GetxController {
       // textResponseController.clear();
       // showTextArea.value = false;
 
+      var resStudenOrRepre = comunication.respuestas!
+          .firstWhereOrNull((element) => element.id == idRespuestaAux);
+
       var response = await pp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
           idPediodo: GlobalMemory.to.periodSelected.idperiodo,
           // idPersonaEstudiante:
           //     dashboardController.representativeSelected!.idpersonaEstudiante,
           // idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          idPersonaEstudiante: resStudenOrRepre?.idPersonaEstudiante ?? 0,
+          idPersonaRepresentante: resStudenOrRepre?.idPersonaRepresentante ?? 0,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.idEncabezado!,
           comentario: text,
-          idRespuesta: idResponseSelected.value);
+          idRespuesta: idRespuestaAux);
       if (response.ok ?? false) {
         //   // myResponse = Respuesta(
         //   //   id: response.datos!.id,
@@ -132,8 +142,8 @@ class PersonalComunicationDetailController extends GetxController {
         //   // showSnackBar(
         //   //     response.observacion ?? "Respuesta registrada correctamente",
         //   //     type: TypeSnackBar.success);
-        idResponseSelected.value = -1;
-        return true;
+        // idResponseSelected.value = -1;
+        return [true];
       } else {
         // responses.removeLast();
 
@@ -142,7 +152,7 @@ class PersonalComunicationDetailController extends GetxController {
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
-        return false;
+        return [false, idRespuestaAux];
       }
     } catch (e, s) {
       if (kDebugMode) {
@@ -156,10 +166,28 @@ class PersonalComunicationDetailController extends GetxController {
           stackTrace: s.toString(),
           proceso: "getDetail comunication detail repre",
           token: dashboardController.modules.token);
-      return false;
+      return [false, idRespuestaAux];
     } finally {
       isLoading.value = false;
       // await EasyLoading.dismiss();
     }
+  }
+
+  void encolarResponse(Respuesta respuesta) {
+    comunication.respuestas!.add(respuesta);
+    messagesWidget.insert(
+      0,
+      ChatMessage(
+        fn: fc,
+        idSelected: idResponseSelected,
+        idMessage: respuesta.id!,
+        nombre: respuesta.nombres ?? "desconocido",
+        isMyMessage: false,
+        text: respuesta.comentario ?? "no texto",
+        animationController: AnimationController(
+            vsync: tp, duration: const Duration(milliseconds: 300))
+          ..forward(),
+      ),
+    );
   }
 }

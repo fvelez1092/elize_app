@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class InputBoxChatWidget extends StatelessWidget {
-  InputBoxChatWidget({super.key, required this.handleSubmitted});
+  InputBoxChatWidget({super.key, required this.handleSubmitted, required this.focusNode});
   final TextEditingController textController = TextEditingController();
-  final _focusNode = FocusNode();
+  final FocusNode focusNode;
   final Function(String) handleSubmitted;
   final _isWriting = false.obs;
 
@@ -27,7 +27,14 @@ class InputBoxChatWidget extends StatelessWidget {
               cursorHeight: 22,
               style: const TextStyle(color: Colors.black87, fontSize: 22),
               controller: textController,
-              onSubmitted: (_) => _handleSubmitted(textController.text),
+              onSubmitted: (_) {
+
+              _handleSubmitted(textController.text);
+              // sacar el foco del teclado
+              focusNode.unfocus();
+              } 
+              
+              ,
               onChanged: (value) {
                 // if (value.trim().isNotEmpty && !_isWriting) {
 
@@ -45,7 +52,7 @@ class InputBoxChatWidget extends StatelessWidget {
                   _isWriting.value = false;
                 }
               },
-              focusNode: _focusNode,
+              focusNode: focusNode,
               decoration: const InputDecoration.collapsed(
                 hintText: 'Escribe un mensaje',
               ),
@@ -84,7 +91,7 @@ class InputBoxChatWidget extends StatelessWidget {
     _isWriting.value = false;
     // print(text);
     textController.clear();
-    _focusNode.requestFocus();
+    focusNode.requestFocus();
     handleSubmitted(text);
   }
 }
