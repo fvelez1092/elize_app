@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class InputBoxChatWidget extends StatelessWidget {
-  InputBoxChatWidget({super.key, required this.handleSubmitted, required this.focusNode});
+  InputBoxChatWidget({super.key, required this.handleSubmitted, required this.focusNode, this.onTap});
   final TextEditingController textController = TextEditingController();
   final FocusNode focusNode;
   final Function(String) handleSubmitted;
+  final Function? onTap;
   final _isWriting = false.obs;
 
   @override
@@ -16,7 +17,7 @@ class InputBoxChatWidget extends StatelessWidget {
         // border: Border(
         // top: BorderSide(color: Colors.black, width: 1),
         // ),
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
       ),
       height: 55,
       padding: const EdgeInsets.only(left: 8),
@@ -24,17 +25,18 @@ class InputBoxChatWidget extends StatelessWidget {
         children: [
           Flexible(
             child: TextField(
+              onTap: onTap as void Function()?,
               cursorHeight: 22,
               style: const TextStyle(color: Colors.black87, fontSize: 22),
               controller: textController,
               onSubmitted: (_) {
+                _handleSubmitted(textController.text);
 
-              _handleSubmitted(textController.text);
-              // sacar el foco del teclado
-              focusNode.unfocus();
-              } 
-              
-              ,
+                // sacar el foco del teclado y el cursor
+
+                // focusNode.unfocus();
+                // focusNode.requestFocus();
+              },
               onChanged: (value) {
                 // if (value.trim().isNotEmpty && !_isWriting) {
 
@@ -63,21 +65,19 @@ class InputBoxChatWidget extends StatelessWidget {
             child: IconTheme(
               data: const IconThemeData(color: Colors.blue),
               child: Obx(
-                ()=> IconButton(
+                () => IconButton(
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,
                     icon: const Icon(
                       Icons.send,
                     ),
                     onPressed:
-                
+
                         //  _isWriting
                         //     ? () => _handleSubmitted(_textController.text.trim())
                         //     : null,
-                
-                        _isWriting.value
-                            ? () => _handleSubmitted(textController.text)
-                            : null),
+
+                        _isWriting.value ? () => _handleSubmitted(textController.text) : null),
               ),
             ),
           ),
@@ -91,7 +91,7 @@ class InputBoxChatWidget extends StatelessWidget {
     _isWriting.value = false;
     // print(text);
     textController.clear();
-    focusNode.requestFocus();
+    // focusNode.requestFocus();
     handleSubmitted(text);
   }
 }

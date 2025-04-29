@@ -27,6 +27,8 @@ class ComunicationDetailController extends GetxController {
 
   ComunicationDetailController({required this.tp});
 
+  ExpansionTileController controllerExpantioTile = ExpansionTileController();
+
   @override
   void onInit() async {
     cp = Get.find();
@@ -37,18 +39,12 @@ class ComunicationDetailController extends GetxController {
     super.onInit();
   }
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
   Future<void> getDetail(Function callback) async {
     // await GlobalMemory.to.removeNotification();
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;
@@ -60,8 +56,7 @@ class ComunicationDetailController extends GetxController {
 
       var detail = await cp.getDetalle(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           // idemisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
@@ -73,6 +68,10 @@ class ComunicationDetailController extends GetxController {
         comunication.idEmisor = detail.datos![0].idEmisor;
         comunication.respuestas = detail.datos![0].respuestas;
         comunication.respuesta = detail.datos![0].respuesta;
+
+        if (comunication.respuestas?.isNotEmpty ?? false) {
+          controllerExpantioTile.collapse();
+        }
 
         // for (var r in comunication.respuestas) {
         //   responses.insert(0, r);
@@ -88,19 +87,14 @@ class ComunicationDetailController extends GetxController {
             .dontReadComunications
             .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationToRemove != null) {
-          Get.find<HomeController>()
-              .dontReadComunications
-              .remove(comunicationToRemove);
+          Get.find<HomeController>().dontReadComunications.remove(comunicationToRemove);
         }
 
-        var comunicationComunicationToRemove =
-            Get.find<ComunicationsController>()
-                .coonicationsDontRead
-                .firstWhereOrNull((element) => element.id == comunication.id);
+        var comunicationComunicationToRemove = Get.find<ComunicationsController>()
+            .coonicationsDontRead
+            .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationComunicationToRemove != null) {
-          Get.find<ComunicationsController>()
-              .coonicationsDontRead
-              .remove(comunicationComunicationToRemove);
+          Get.find<ComunicationsController>().coonicationsDontRead.remove(comunicationComunicationToRemove);
         }
         // });
 
@@ -137,8 +131,7 @@ class ComunicationDetailController extends GetxController {
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return false;
       }
       // isLoading.value = true;
@@ -156,8 +149,7 @@ class ComunicationDetailController extends GetxController {
       var response = await cp.sendResponseComunication(
           idEmisor: comunication.idEmisor!,
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!,
@@ -211,9 +203,7 @@ class ComunicationDetailController extends GetxController {
         nombre: respuesta.nombres ?? "desconocido",
         isMyMessage: respuesta.respuestaDocente! ? false : true,
         text: respuesta.comentario ?? "no texto",
-        animationController: AnimationController(
-            vsync: tp, duration: const Duration(milliseconds: 300))
-          ..forward(),
+        animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
       ),
     );
   }

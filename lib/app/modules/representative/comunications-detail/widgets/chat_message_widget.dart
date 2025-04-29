@@ -13,6 +13,7 @@ class ChatMessage extends StatelessWidget {
   final AnimationController animationController;
   final RxInt? idSelected;
   final FocusNode? fn;
+  final ExpansionTileController? etc;
 
   ChatMessage({
     Key? key,
@@ -24,6 +25,7 @@ class ChatMessage extends StatelessWidget {
     this.idSelected,
     this.subrespuestas,
     required this.fn,
+    this.etc,
   }) : super(key: key);
 
   final offset = 0.0.obs;
@@ -34,8 +36,7 @@ class ChatMessage extends StatelessWidget {
     return FadeTransition(
       opacity: animationController,
       child: SizeTransition(
-        sizeFactor:
-            CurvedAnimation(parent: animationController, curve: Curves.easeOut),
+        sizeFactor: CurvedAnimation(parent: animationController, curve: Curves.easeOut),
         child: isMyMessage
             ? _myMessage()
             : GlobalMemory.to.isPersonal
@@ -68,10 +69,7 @@ class ChatMessage extends StatelessWidget {
           children: [
             Text(
               nombre,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold),
+              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
               textAlign: TextAlign.start,
             ),
             Text(
@@ -103,6 +101,7 @@ class ChatMessage extends StatelessWidget {
           // );
           idSelected!.value = idMessage;
           fn?.requestFocus();
+          etc?.collapse();
         }
         offset.value = 0.0; // Reinicia el desplazamiento
       },
@@ -138,16 +137,13 @@ class ChatMessage extends StatelessWidget {
             bottomLeft: Radius.circular(20),
             bottomRight: Radius.circular(20),
           ),
-          border: idSelected?.value == idMessage
-              ? Border.all(width: 4, color: Colors.black)
-              : null),
+          border: idSelected?.value == idMessage ? Border.all(width: 4, color: Colors.black) : null),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             nombre,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
             textAlign: TextAlign.start,
           ),
           Text(
@@ -192,8 +188,7 @@ class ChatMessage extends StatelessWidget {
                           )),
                       child: Text(
                         e.comentario ?? "",
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 18),
+                        style: const TextStyle(color: Colors.white, fontSize: 18),
                         textAlign: TextAlign.start,
                       ),
                     );

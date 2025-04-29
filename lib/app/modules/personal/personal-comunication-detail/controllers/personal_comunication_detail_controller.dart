@@ -26,6 +26,7 @@ class PersonalComunicationDetailController extends GetxController {
   final idResponseSelected = (-1).obs;
   final messagesWidget = <ChatMessage>[].obs;
   FocusNode fc = FocusNode();
+  ExpansionTileController controllerExpantioTile = ExpansionTileController();
 
   PersonalComunicationDetailController({required this.pp, required this.tp});
 
@@ -35,6 +36,11 @@ class PersonalComunicationDetailController extends GetxController {
     isPersonal = Get.arguments["isPersonal"];
     // getDetail();
     super.onInit();
+  }
+  @override
+  void onClose() {
+    fc.dispose();
+    super.onClose();
   }
 
   Future<void> getDetail(Function callback) async {
@@ -55,6 +61,9 @@ class PersonalComunicationDetailController extends GetxController {
           // }
           // responses.refresh();
           // llamar al callback
+          if (comunication.respuestas?.isNotEmpty ?? false) {
+            controllerExpantioTile.collapse();
+          }
           callback();
         }
         // for (var r in comunication.respuestas) {
@@ -90,8 +99,7 @@ class PersonalComunicationDetailController extends GetxController {
     var idRespuestaAux = idResponseSelected.value;
     try {
       if (idResponseSelected.value == -1) {
-        showSnackBar("debes seleccionar un mensaje para poder responder",
-            type: TypeSnackBar.warning);
+        showSnackBar("debes seleccionar un mensaje para poder responder", type: TypeSnackBar.warning);
         return [false, -1];
       }
       idResponseSelected.value = -1;
@@ -101,8 +109,7 @@ class PersonalComunicationDetailController extends GetxController {
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return [false];
       }
       // isLoading.value = true;
@@ -118,8 +125,7 @@ class PersonalComunicationDetailController extends GetxController {
       // textResponseController.clear();
       // showTextArea.value = false;
 
-      var resStudenOrRepre = comunication.respuestas!
-          .firstWhereOrNull((element) => element.id == idRespuestaAux);
+      var resStudenOrRepre = comunication.respuestas!.firstWhereOrNull((element) => element.id == idRespuestaAux);
 
       var response = await pp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
@@ -178,15 +184,15 @@ class PersonalComunicationDetailController extends GetxController {
     messagesWidget.insert(
       0,
       ChatMessage(
+        etc: controllerExpantioTile,
+        subrespuestas: respuesta.subRespuestas!.obs,
         fn: fc,
         idSelected: idResponseSelected,
         idMessage: respuesta.id!,
         nombre: respuesta.nombres ?? "desconocido",
         isMyMessage: false,
         text: respuesta.comentario ?? "no texto",
-        animationController: AnimationController(
-            vsync: tp, duration: const Duration(milliseconds: 300))
-          ..forward(),
+        animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
       ),
     );
   }
