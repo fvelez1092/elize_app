@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
 
-import '../controllers/comunication_detail_controller.dart';
+// import '../controllers/comunication_detail_controller.dart';
 
 class ComunicationDetailBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<ComunicationDetailController>(
-      () => ComunicationDetailController(),
-    );
+    // Get.lazyPut<ComunicationDetailController>(
+    //   () => ComunicationDetailController(),
+    // );
   }
 }

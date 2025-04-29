@@ -125,6 +125,8 @@ class Respuesta {
   MyFiles? foto;
   String? curso;
   List<Respuesta>? subRespuestas;
+  int? idPersonaEstudiante;
+  int? idPersonaRepresentante;
 
   Respuesta({
     this.id,
@@ -135,12 +137,15 @@ class Respuesta {
     this.foto,
     this.curso,
     this.subRespuestas,
+    this.idPersonaEstudiante,
+    this.idPersonaRepresentante,
   });
 
   factory Respuesta.fromJson(Map<String, dynamic> json) => Respuesta(
         fechaCreacion: json["fechaCreacion"] == null
             ? null
             : DateTime.parse(json["fechaCreacion"]),
+        
         id: json["id"],
         comentario: json["comentario"],
         respuestaDocente: json["respuestaDocente"],
@@ -151,6 +156,8 @@ class Respuesta {
             ? List<Respuesta>.from(
                 json["subRespuestas"].map((x) => Respuesta.fromJson(x)))
             : [],
+        idPersonaEstudiante: json["idPersonaEstudiante"],
+        idPersonaRepresentante: json["idPersonaRepresentante"],
       );
 }
 

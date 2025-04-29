@@ -120,12 +120,16 @@ class PersonalComunicationProvider extends GetConnect {
       required int idEmisor,
       required String comentario,
       required int idRespuesta,
+      required int idPersonaEstudiante,
+      required int idPersonaRepresentante,
       required String token}) async {
     var body = {
       // "idpersona_estudiante": idPersonaEstudiante,
       // "idpersona_representante": idPersonaRepresentante,
       "idcomunicacion": idcomunicacion,
       "idemisor": idEmisor,
+      "idPersonaEstudiante": idPersonaEstudiante,
+      "idPersonaRepresentante": idPersonaRepresentante,
       "idperiodo": idPediodo,
       "comentario": comentario,
       "idrespuesta":idRespuesta
