@@ -2,14 +2,13 @@ import 'dart:convert';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 // import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/modules/comunication-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
+import 'package:elize/app/modules/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
-import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
-import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -41,13 +40,13 @@ Future<void> inicializeOneSignal(String apiKey) async {
       if (Get.isRegistered<DashboardController>()) {
         if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
           Get.find<DashboardController>().goToComunicationFromNotification(
-            c: notification.datos,
-            tab: notification.tab,
-            idAccessType: notification.idAccessType,
-            idRepresentative: notification.idpersonaEstudiante,
-            idpersona: notification.idpersona,
-            idRol: notification.idRol,
-          );
+              c: notification.datos,
+              tab: notification.tab,
+              idAccessType: notification.idAccessType,
+              idRepresentative: notification.idpersonaEstudiante,
+              idpersona: notification.idpersona,
+              idRol: notification.idRol,
+              gotoChat: notification.comunicacionBidireccional);
         }
       }
     } catch (e, s) {
@@ -81,8 +80,8 @@ Future<void> inicializeOneSignal(String apiKey) async {
         }
         if (notification.comunicacionBidireccional) {
           // si tengo registrada pa page del detail de la comunicacion
-          if (Get.isRegistered<ComunicationDetailController>()) {
-            var cc = Get.find<ComunicationDetailController>();
+          if (Get.isRegistered<ComunicationChatController>()) {
+            var cc = Get.find<ComunicationChatController>();
             Comunication comunication = notification.datos as Comunication;
             if (cc.comunication.id == notification.datos.id) {
               // esto no hay que hacer porque es una respuesta del repre no es la mia misma jeje
@@ -117,9 +116,9 @@ Future<void> inicializeOneSignal(String apiKey) async {
         var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
         // si tengo registrado la page personal detail comunication controller
-        if (Get.isRegistered<PersonalComunicationDetailController>()) {
-          var pcdc = Get.find<PersonalComunicationDetailController>();
-          if (pcdc.comunication.idEncabezado == notification.datos.idEncabezado) {
+        if (Get.isRegistered<PersonalComunicationChatController>()) {
+          var pccc = Get.find<PersonalComunicationChatController>();
+          if (pccc.comunication.idEncabezado == notification.datos.idEncabezado) {
             // esto no hay que hacer porque es una respuesta del repre no es la mia misma jeje
             // var respuesta = pcdc.messagesWidget.firstWhereOrNull((element) =>
             //     element.idMessage == pcdc.idResponseSelected.value);
@@ -130,7 +129,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
             //   ),
             // );
             var respuesta = notification.datos.respuestas[0] as Respuesta;
-            pcdc.encolarResponse(respuesta);
+            pccc.encolarResponse(respuesta);
           }
         }
       }

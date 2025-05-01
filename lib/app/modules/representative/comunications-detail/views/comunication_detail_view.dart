@@ -1,11 +1,9 @@
-import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
-import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
@@ -17,38 +15,24 @@ import 'package:intl/intl.dart';
 
 import '../controllers/comunication_detail_controller.dart';
 
-class ComunicationDetailView extends StatefulWidget {
+class ComunicationDetailView extends GetView<ComunicationDetailController> {
   const ComunicationDetailView({super.key});
 
-  @override
-  State<ComunicationDetailView> createState() => _ComunicationDetailViewState();
-}
-
-class _ComunicationDetailViewState extends State<ComunicationDetailView> with TickerProviderStateMixin {
-  @override
-  void initState() {
-    controller = Get.put(ComunicationDetailController(tp: this));
-    controller.getDetail(_loadHistory);
-    super.initState();
-  }
-
-  void _loadHistory() async {
-    final history = controller.comunication.respuestas!.map((m) => ChatMessage(
-        fn: controller.fn,
-        idMessage: m.id!,
-        nombre: m.nombres ?? "desconocido",
-        isMyMessage: m.respuestaDocente == true ? false : true,
-        text: m.comentario ?? "no se encontro el mensaje",
-        animationController: AnimationController(vsync: this, duration: const Duration(milliseconds: 300))..forward()));
-    // setState(() {
-    // messagesWidget.insertAll(0, history);
-    for (var element in history) {
-      controller.messagesWidget.insert(0, element);
-    }
-    // });
-  }
-
-  late ComunicationDetailController controller;
+  // void _loadHistory() async {
+  //   final history = controller.comunication.respuestas!.map((m) => ChatMessage(
+  //       fn: controller.fn,
+  //       idMessage: m.id!,
+  //       nombre: m.nombres ?? "desconocido",
+  //       isMyMessage: m.respuestaDocente == true ? false : true,
+  //       text: m.comentario ?? "no se encontro el mensaje",
+  //       animationController: AnimationController(vsync: this, duration: const Duration(milliseconds: 300))..forward()));
+  //   // setState(() {
+  //   // messagesWidget.insertAll(0, history);
+  //   for (var element in history) {
+  //     controller.messagesWidget.insert(0, element);
+  //   }
+  //   // });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +48,16 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView> with Ti
         child: Scaffold(
           resizeToAvoidBottomInset: true,
           backgroundColor: Get.theme.colorScheme.background,
+          floatingActionButton: (controller.comunication.respuesta ?? false)
+              ? FloatingActionButton(
+                  onPressed: () => Get.toNamed(Routes.COMUNICATION_CHAT),
+                  backgroundColor: Get.theme.colorScheme.primary,
+                  child: Icon(
+                    Icons.chat_outlined,
+                    color: Get.theme.colorScheme.surface,
+                  ),
+                )
+              : null,
           body: Column(children: [
             MyAppBarWidget(
               onPressedBack: () => Get.back(),
@@ -71,67 +65,64 @@ class _ComunicationDetailViewState extends State<ComunicationDetailView> with Ti
               showChangeRepresentative: false,
             ),
             // const SizedBox(height: 10),
-            !(controller.comunication.respuesta ?? false)
-                ? Flexible(child: containerMain())
-                : Container(
-                    margin: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
-                    // color: Colors.red.withOpacity(0.11),
-                    // height: Get.height - 180,
-                    child: ExpansionTile(
-                        // maintainState: false,
-                        initiallyExpanded: true,
-                        controller: controller.controllerExpantioTile,
-                        title: Text(
-                            'tipo: ${controller.comunication.tipoComunicacion} asunto : ${controller.comunication.asunto!}'),
-                        children: [
-                          Container(
-                              constraints:
-                                  BoxConstraints(maxHeight: Get.height < 730 ? Get.height / 4 : Get.height / 3),
-                              child: SingleChildScrollView(child: widgetDetail()))
-                        ]),
-                  ),
-            Expanded(
-              child: Obx(
-                () => !controller.isLoading.value && controller.messagesWidget.isNotEmpty
-                    ? ListView.builder(
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: controller.messagesWidget.length,
-                        reverse: true,
-                        itemBuilder: (_, i) => controller.messagesWidget[i],
-                      )
-                    : const SizedBox.shrink(),
-              ),
-            ),
-            // Obx(() =>
-            //     !controller.isLoading.value && controller.comunication.respuesta
-            //         ? const Divider(height: 1, color: Colors.black)
-            //         : const SizedBox.shrink()),
-            controller.comunication.respuesta!
-                ? InputBoxChatWidget(
-                    onTap: () {
-                      controller.controllerExpantioTile.collapse();
-                    },
-                    focusNode: controller.fn,
-                    handleSubmitted: (value) async {
-                      controller.fn.unfocus();
-                      controller.messagesWidget.insert(
-                          0,
-                          ChatMessage(
-                              fn: controller.fn,
-                              idMessage: 0,
-                              nombre: dashboardController.modules.nombresUsuario,
-                              isMyMessage: true,
-                              text: value,
-                              animationController:
-                                  AnimationController(vsync: this, duration: const Duration(milliseconds: 300))
-                                    ..forward()));
-                      var valid = await controller.sendComunication(value);
-                      if (!valid) {
-                        controller.messagesWidget.removeAt(0);
-                        // messagesWidget.refresh();
-                      }
-                    })
-                : const SizedBox.shrink()
+            // !(controller.comunication.respuesta ?? false)
+            // ?
+            Expanded(child: containerMain())
+            // : Container(
+            //     margin: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
+            //     // height: Get.height - 180,
+            //     child: ExpansionTile(
+            //         // maintainState: false,
+            //         initiallyExpanded: true,
+            //         // controller: controller.controllerExpantioTile,
+            //         title: Text(
+            //             'tipo: ${controller.comunication.tipoComunicacion} asunto : ${controller.comunication.asunto!}'),
+            //         children: [
+            //           Container(
+            //               constraints:
+            //                   BoxConstraints(maxHeight: Get.height < 730 ? Get.height / 4 : Get.height / 3),
+            //               child: SingleChildScrollView(child: widgetDetail()))
+            //         ]),
+            //   ),
+            // Expanded(
+            //   child: Obx(
+            //     () => !controller.isLoading.value && controller.messagesWidget.isNotEmpty
+            //         ? ListView.builder(
+            //             physics: const BouncingScrollPhysics(),
+            //             itemCount: controller.messagesWidget.length,
+            //             reverse: true,
+            //             itemBuilder: (_, i) => controller.messagesWidget[i],
+            //           )
+            //         : const SizedBox.shrink(),
+            //   ),
+            // ),
+
+            // controller.comunication.respuesta!
+            //     ? InputBoxChatWidget(
+            //         onTap: () {
+            //           controller.controllerExpantioTile.collapse();
+            //         },
+            //         focusNode: controller.fn,
+            //         handleSubmitted: (value) async {
+            //           controller.fn.unfocus();
+            //           controller.messagesWidget.insert(
+            //               0,
+            //               ChatMessage(
+            //                   fn: controller.fn,
+            //                   idMessage: 0,
+            //                   nombre: dashboardController.modules.nombresUsuario,
+            //                   isMyMessage: true,
+            //                   text: value,
+            //                   animationController:
+            //                       AnimationController(vsync: this, duration: const Duration(milliseconds: 300))
+            //                         ..forward()));
+            //           var valid = await controller.sendComunication(value);
+            //           if (!valid) {
+            //             controller.messagesWidget.removeAt(0);
+            //             // messagesWidget.refresh();
+            //           }
+            //         })
+            //     : const SizedBox.shrink()
           ]),
           // floatingActionButton: Obx(
           //   () => !controller.showTextArea.value &&

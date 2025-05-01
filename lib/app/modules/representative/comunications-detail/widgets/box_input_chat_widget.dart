@@ -17,17 +17,17 @@ class InputBoxChatWidget extends StatelessWidget {
         // border: Border(
         // top: BorderSide(color: Colors.black, width: 1),
         // ),
-        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        borderRadius: const BorderRadius.all(Radius.circular(100)),
       ),
       height: 55,
-      padding: const EdgeInsets.only(left: 8),
+      padding: const EdgeInsets.only(left: 18),
       child: Row(
         children: [
           Flexible(
             child: TextField(
               onTap: onTap as void Function()?,
               cursorHeight: 22,
-              style: const TextStyle(color: Colors.black87, fontSize: 22),
+              style: const TextStyle(color: Colors.black87, fontSize: 14),
               controller: textController,
               onSubmitted: (_) {
                 _handleSubmitted(textController.text);
@@ -57,6 +57,7 @@ class InputBoxChatWidget extends StatelessWidget {
               focusNode: focusNode,
               decoration: const InputDecoration.collapsed(
                 hintText: 'Escribe un mensaje',
+                hintStyle: TextStyle(fontSize: 16),
               ),
             ),
           ),
@@ -67,9 +68,15 @@ class InputBoxChatWidget extends StatelessWidget {
               child: Obx(
                 () => IconButton(
                     highlightColor: Colors.transparent,
-                    splashColor: Colors.transparent,
-                    icon: const Icon(
-                      Icons.send,
+                    splashColor: Get.theme.colorScheme.primary,
+                    icon: Transform.translate(
+                      offset: const Offset(0, -2),
+                      child: Transform.rotate(
+                        angle: -3.1415 / 4.0,
+                        child: const Icon(
+                          Icons.send,
+                        ),
+                      ),
                     ),
                     onPressed:
 

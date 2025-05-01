@@ -2,15 +2,13 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/providers/representative/comunication_provider.dart';
-import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class ComunicationDetailController extends GetxController {
@@ -21,25 +19,36 @@ class ComunicationDetailController extends GetxController {
 
   // final responses = <Respuesta>[].obs;
 
-  FocusNode fn = FocusNode();
-  final messagesWidget = <ChatMessage>[].obs;
-  TickerProvider tp;
+  // FocusNode fn = FocusNode();
+  // final messagesWidget = <ChatMessage>[].obs;
+  // TickerProvider tp;
 
-  ComunicationDetailController({required this.tp});
+  // ComunicationDetailController({required this.tp});
 
-  ExpansionTileController controllerExpantioTile = ExpansionTileController();
+  // ExpansionTileController controllerExpantioTile = ExpansionTileController();
 
   @override
   void onInit() async {
     cp = Get.find();
 
-    comunication = Get.arguments;
+    comunication = Get.arguments["comunication"];
 
-    // await getDetail();
+    await getDetail();
     super.onInit();
   }
 
-  Future<void> getDetail(Function callback) async {
+  @override
+  void onReady() {
+    var gotoChat = Get.arguments["goToChat"];
+    if (gotoChat ?? false) {
+      Get.toNamed(
+        Routes.COMUNICATION_CHAT,
+      );
+    }
+    super.onReady();
+  }
+
+  Future<void> getDetail() async {
     // await GlobalMemory.to.removeNotification();
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -48,11 +57,12 @@ class ComunicationDetailController extends GetxController {
         return;
       }
       isLoading.value = true;
-      await EasyLoading.show(
-        dismissOnTap: false,
-        status: 'Cargando...',
-        maskType: EasyLoadingMaskType.black,
-      );
+
+      // await EasyLoading.show(
+      //   dismissOnTap: false,
+      //   status: 'Cargando...',
+      //   maskType: EasyLoadingMaskType.black,
+      // );
 
       var detail = await cp.getDetalle(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
@@ -69,16 +79,17 @@ class ComunicationDetailController extends GetxController {
         comunication.respuestas = detail.datos![0].respuestas;
         comunication.respuesta = detail.datos![0].respuesta;
 
-        if (comunication.respuestas?.isNotEmpty ?? false) {
-          controllerExpantioTile.collapse();
-        }
+        // if (comunication.respuestas?.isNotEmpty ?? false) {
+        //   controllerExpantioTile.collapse();
+        // }
 
         // for (var r in comunication.respuestas) {
         //   responses.insert(0, r);
         // }
         // responses.refresh();
         // llamar al callback
-        callback();
+        // callback();
+        // callback();
 
         //  hacer esto luego de 5 seg
 
@@ -119,92 +130,7 @@ class ComunicationDetailController extends GetxController {
       //     token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
-      await EasyLoading.dismiss();
-    }
-  }
-
-  Future<bool> sendComunication(String text) async {
-    try {
-      if (text.isEmpty) {
-        showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
-        return false;
-      }
-      final conecction = ConnectionSubscriptionController.to.status.value;
-      if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
-        return false;
-      }
-      // isLoading.value = true;
-      // await EasyLoading.show(
-      //   dismissOnTap: false,
-      //   status: 'Cargando...',
-      //   maskType: EasyLoadingMaskType.black,
-      // );
-
-      var myResponse = Respuesta(comentario: text, subRespuestas: []);
-      // responses.insert(0, myResponse);
-      // textResponseController.clear();
-      // showTextArea.value = false;
-
-      var response = await cp.sendResponseComunication(
-          idEmisor: comunication.idEmisor!,
-          idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-          token: dashboardController.modules.token,
-          idcomunicacion: comunication.id!,
-          comentario: text);
-      if (response.ok) {
-        // myResponse = Respuesta(
-        //   id: response.datos!.id,
-        //   comentario: textResponseController.text,
-        // );
-
-        // showSnackBar(
-        //     response.observacion ?? "Respuesta registrada correctamente",
-        //     type: TypeSnackBar.success);
-        return true;
-      } else {
-        // responses.removeLast();
-
-        if (response.exit == true && GlobalMemory.to.isLogout == false) {
-          logout(text: response.observacion);
-        } else {
-          showSnackBar(response.observacion, type: TypeSnackBar.warning);
-        }
-        return false;
-      }
-    } catch (e, s) {
-      // responses.removeLast();
-      if (kDebugMode) {
-        print(e);
-      }
-      showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      saveError(
-          action: "get",
-          error: e.toString(),
-          stackTrace: s.toString(),
-          proceso: "getDetail comunication detail repre",
-          token: dashboardController.modules.token);
-      return false;
-    } finally {
-      isLoading.value = false;
       // await EasyLoading.dismiss();
     }
-  }
-
-  void encolarResponse(Respuesta respuesta) {
-    comunication.respuestas!.add(respuesta);
-    messagesWidget.insert(
-      0,
-      ChatMessage(
-        fn: fn,
-        idMessage: respuesta.id!,
-        nombre: respuesta.nombres ?? "desconocido",
-        isMyMessage: respuesta.respuestaDocente! ? false : true,
-        text: respuesta.comentario ?? "no texto",
-        animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
-      ),
-    );
   }
 }

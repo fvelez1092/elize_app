@@ -152,7 +152,7 @@ class ListComunicationsWidget extends StatelessWidget {
                                   GestureDetector(
                                     onTap: () {
                                       controller.onTapComunication(
-                                        list[index],
+                                        comunication:list[index],
                                       );
                                     },
                                     child: ComunicationWidget(
@@ -164,7 +164,7 @@ class ListComunicationsWidget extends StatelessWidget {
                             : GestureDetector(
                                 onTap: () {
                                   controller.onTapComunication(
-                                    list[index],
+                                   comunication: list[index],
                                   );
                                 },
                                 child: ComunicationWidget(

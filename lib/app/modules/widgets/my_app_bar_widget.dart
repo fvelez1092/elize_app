@@ -17,6 +17,7 @@ class MyAppBarWidget extends StatelessWidget {
     this.actions,
     this.partials,
     this.withPadding = true,
+    this.color,
   });
   final String? text;
   final VoidCallback? onPressedBack;
@@ -24,6 +25,7 @@ class MyAppBarWidget extends StatelessWidget {
   final List<Widget>? actions;
   final List<Parcial>? partials;
   final bool withPadding;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +34,12 @@ class MyAppBarWidget extends StatelessWidget {
       padding: withPadding ? GlobalMemory.to.padding : null,
       height: height * 0.077,
       alignment: Alignment.center,
-      color: Get.theme.colorScheme.background,
+      color: color ?? Get.theme.colorScheme.background,
       child: Row(
         children: <Widget>[
           ItemSplashWidget(
             decoration: BoxDecoration(
-              color: Get.theme.colorScheme.surface,
+              color: color == null ? Get.theme.colorScheme.surface : Get.theme.colorScheme.onBackground,
               borderRadius: BorderRadius.circular(50),
             ),
             onTap: onPressedBack ??

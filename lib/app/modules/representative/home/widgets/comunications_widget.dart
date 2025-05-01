@@ -169,7 +169,7 @@ class ComunicationsWidget extends StatelessWidget {
       items.add(GestureDetector(
         onTap: () {
           cc.onTapComunication(
-            item,
+            comunication:item,
           );
         },
         child: ComunicationWidget(

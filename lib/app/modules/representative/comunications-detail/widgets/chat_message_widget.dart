@@ -1,31 +1,35 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ChatMessage extends StatelessWidget {
   // final String uid;
-  final String text;
-  final String nombre;
-  final int idMessage;
+  final Respuesta r;
+  // final String text;
+  // final String nombre;
+  // final int idMessage;
   final bool isMyMessage;
   final RxList<Respuesta>? subrespuestas;
   final AnimationController animationController;
   final RxInt? idSelected;
   final FocusNode? fn;
-  final ExpansionTileController? etc;
+  final String? namePrev;
 
   ChatMessage({
     Key? key,
-    required this.text,
+    // required this.text,
+    required this.r,
     required this.animationController,
     required this.isMyMessage,
-    required this.nombre,
-    required this.idMessage,
+    // required this.nombre,
+    // required this.idMessage,
     this.idSelected,
     this.subrespuestas,
     required this.fn,
-    this.etc,
+    this.namePrev,
   }) : super(key: key);
 
   final offset = 0.0.obs;
@@ -46,43 +50,6 @@ class ChatMessage extends StatelessWidget {
     );
   }
 
-  Widget _myMessage() {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        margin: const EdgeInsets.only(
-          right: 5,
-          bottom: 5,
-          left: 50,
-        ),
-        decoration: const BoxDecoration(
-          color: Colors.blue,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(20),
-            bottomLeft: Radius.circular(20),
-            bottomRight: Radius.circular(20),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              nombre,
-              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.start,
-            ),
-            Text(
-              text,
-              style: const TextStyle(color: Colors.white, fontSize: 18),
-              textAlign: TextAlign.start,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget respondable(Widget child) {
     return GestureDetector(
       onHorizontalDragUpdate: (details) {
@@ -99,9 +66,8 @@ class ChatMessage extends StatelessWidget {
           // ScaffoldMessenger.of(Get.context!).showSnackBar(
           //   SnackBar(content: Text('Respondido: ${text}')),
           // );
-          idSelected!.value = idMessage;
+          idSelected!.value = r.id!;
           fn?.requestFocus();
-          etc?.collapse();
         }
         offset.value = 0.0; // Reinicia el desplazamiento
       },
@@ -122,34 +88,122 @@ class ChatMessage extends StatelessWidget {
     }
   }
 
+  Widget _myMessage() {
+    return Container(
+      // width: 200,
+      margin: const EdgeInsets.only(
+        // right: 5,
+        bottom: 5,
+        left: 50,
+      ),
+      child: Row(
+        // mainAxisSize: MainAxisSize.min,
+        // crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (namePrev != r.nombres)
+                  Text(
+                    r.nombres ?? "desconocido",
+                    style:
+                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                  ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.onPrimaryContainer,
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      bottomLeft: Radius.circular(10),
+                      bottomRight: Radius.circular(10),
+                    ),
+                  ),
+                  child: Text(
+                    r.comentario ?? "no hay texto",
+                    style: TextStyle(color: Get.theme.colorScheme.surface, fontSize: 14),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                if (r.fechaCreacion != null)
+                  Text(
+                    formatDateShort(date: r.fechaCreacion!),
+                    style:
+                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(
+            width: 5,
+          ),
+          PhotoWidget(
+            urlPhoto1: r.foto?.path,
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _notMyMessage() {
     return Container(
-      padding: const EdgeInsets.all(8),
       margin: const EdgeInsets.only(
         right: 50,
         bottom: 5,
-        left: 5,
+        // left: 5,
       ),
-      decoration: BoxDecoration(
-          color: Colors.green.shade100,
-          borderRadius: const BorderRadius.only(
-            topRight: Radius.circular(20),
-            bottomLeft: Radius.circular(20),
-            bottomRight: Radius.circular(20),
-          ),
-          border: idSelected?.value == idMessage ? Border.all(width: 4, color: Colors.black) : null),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            nombre,
-            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.start,
+          PhotoWidget(
+            urlPhoto1: r.foto?.path,
           ),
-          Text(
-            text,
-            style: const TextStyle(color: Colors.black, fontSize: 18),
-            textAlign: TextAlign.start,
+          const SizedBox(
+            width: 5,
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  r.nombres ?? "desconocido",
+                  style: TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.onBackground,
+                      borderRadius: const BorderRadius.only(
+                        topRight: Radius.circular(10),
+                        bottomLeft: Radius.circular(10),
+                        bottomRight: Radius.circular(10),
+                      ),
+                      border: idSelected?.value == r.id! ? Border.all(width: 4, color: Colors.black) : null),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Text(
+                      //   r.nombres ?? "desconocido",
+                      //   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                      //   textAlign: TextAlign.start,
+                      // ),
+                      Text(
+                        r.comentario ?? "no hay texto",
+                        style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontSize: 14),
+                        textAlign: TextAlign.start,
+                      ),
+                    ],
+                  ),
+                ),
+                if (r.fechaCreacion != null)
+                  Text(
+                    formatDateShort(date: r.fechaCreacion!),
+                    style:
+                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                  ),
+              ],
+            ),
           ),
         ],
       ),
@@ -173,7 +227,7 @@ class ChatMessage extends StatelessWidget {
                     return Container(
                       // alignment: Alignment.centerLeft,
                       // width: double.minPositive,
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                       margin: const EdgeInsets.only(
                         right: 50,
                         bottom: 5,
@@ -182,18 +236,18 @@ class ChatMessage extends StatelessWidget {
                       decoration: const BoxDecoration(
                           color: Colors.blue,
                           borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(20),
-                            bottomLeft: Radius.circular(20),
-                            bottomRight: Radius.circular(20),
+                            topRight: Radius.circular(10),
+                            bottomLeft: Radius.circular(10),
+                            bottomRight: Radius.circular(10),
                           )),
                       child: Text(
                         e.comentario ?? "",
-                        style: const TextStyle(color: Colors.white, fontSize: 18),
+                        style: TextStyle(color: Get.theme.colorScheme.surface, fontSize: 14),
                         textAlign: TextAlign.start,
                       ),
                     );
                   }).toList())
-              : SizedBox.shrink())
+              : const SizedBox.shrink())
         ],
       ),
 

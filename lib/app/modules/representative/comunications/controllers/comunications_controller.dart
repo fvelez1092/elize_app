@@ -4,6 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/modules/comunication-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -294,9 +295,7 @@ class ComunicationsController extends GetxController {
     // coonicationsDontRead.removeLast();
   }
 
-  void onTapComunication(
-    Comunication comunication,
-  ) async {
+  void onTapComunication({required Comunication comunication, bool goTochat = false}) async {
     if (Get.focusScope != null) {
       Get.focusScope!.unfocus();
     }
@@ -306,11 +305,16 @@ class ComunicationsController extends GetxController {
 
     // dontReadComunications.refresh();
     // si ya existe la pagina de comunication detail borrala y crea una nueva
+    if (goTochat && Get.isRegistered<ComunicationChatController>()) {
+      //  eliminar la pagina de chat
+      Get.back();
+      await 2.delay();
+    }
     if (Get.isRegistered<ComunicationDetailController>()) {
       Get.back();
-      await 1.delay();
+      await 2.delay();
     }
-    Get.toNamed(Routes.comunicationDetail, arguments: comunication);
+    Get.toNamed(Routes.comunicationDetail, arguments: {"comunication": comunication, "goToChat": goTochat});
     GlobalMemory.to.dataNotification = null;
   }
 }

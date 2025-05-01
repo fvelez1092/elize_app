@@ -377,3 +377,12 @@ String formatDate({required DateTime date, String initialText = "", bool showTim
       "$initialText$parsedCapitaliseDayOfWeekend ${date.day} de ${mapMonths[date.month]} del ${date.year}$timeParseado";
   return dateParseada;
 }
+
+String formatDateShort({required DateTime date, String initialText = "", bool showTime = true}) {
+  var parsedCapitaliseDayOfWeekend =
+      initialText.isNotEmpty ? " ${mapDays[date.weekday]!.toLowerCase()}" : mapDays[date.weekday]!;
+  var timeParseado = showTime ? " ${DateFormat("HH:mm").format(date)}" : "";
+  var dateParseada =
+      "$initialText${parsedCapitaliseDayOfWeekend.substring(0, 3)}. ${date.day} ${mapMonths[date.month]!.substring(0, 3)}. ${date.year}$timeParseado";
+  return dateParseada;
+}

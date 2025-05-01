@@ -1,0 +1,211 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
+import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class ComunicationChatController extends GetxController {
+  final isLoading = true.obs;
+
+  FocusNode fn = FocusNode();
+  final messagesWidget = <ChatMessage>[].obs;
+  TickerProvider tp;
+  late ComunicationProvider cp;
+  late ComunicationDetailController cdc;
+  late Comunication comunication;
+
+  ComunicationChatController({required this.tp});
+
+  final count = 0.obs;
+  @override
+  void onInit() {
+    cp = Get.find();
+    cdc = Get.find();
+    comunication = cdc.comunication;
+    super.onInit();
+  }
+
+  Future<void> getDetail(Function callback) async {
+    // await GlobalMemory.to.removeNotification();
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return;
+      }
+      isLoading.value = true;
+
+      // await EasyLoading.show(
+      //   dismissOnTap: false,
+      //   status: 'Cargando...',
+      //   maskType: EasyLoadingMaskType.black,
+      // );
+
+      var detail = await cp.getDetalle(
+          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          // idemisor: comunication.idEmisor!,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.id!);
+      if (detail.ok) {
+        comunication.emisor = detail.datos![0].emisor;
+        comunication.detalle = detail.datos![0].detalle;
+        cdc.files = detail.datos![0].archivos;
+        comunication.idEmisor = detail.datos![0].idEmisor;
+        comunication.respuestas = detail.datos![0].respuestas;
+        comunication.respuesta = detail.datos![0].respuesta;
+
+        // if (comunication.respuestas?.isNotEmpty ?? false) {
+        //   controllerExpantioTile.collapse();
+        // }
+
+        // for (var r in comunication.respuestas) {
+        //   responses.insert(0, r);
+        // }
+        // responses.refresh();
+        // llamar al callback
+        callback();
+        // callback();
+
+        //  hacer esto luego de 5 seg
+
+        // Future.delayed(const Duration(seconds: 3), () {
+        var comunicationToRemove = Get.find<HomeController>()
+            .dontReadComunications
+            .firstWhereOrNull((element) => element.id == comunication.id);
+        if (comunicationToRemove != null) {
+          Get.find<HomeController>().dontReadComunications.remove(comunicationToRemove);
+        }
+
+        var comunicationComunicationToRemove = Get.find<ComunicationsController>()
+            .coonicationsDontRead
+            .firstWhereOrNull((element) => element.id == comunication.id);
+        if (comunicationComunicationToRemove != null) {
+          Get.find<ComunicationsController>().coonicationsDontRead.remove(comunicationComunicationToRemove);
+        }
+        // });
+
+        // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
+      } else {
+        if (detail.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: detail.observacion);
+        } else {
+          showSnackBar(detail.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e, s) {
+      if (kDebugMode) {
+        print(s);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      // saveError(
+      //     action: "get",
+      //     error: e.toString(),
+      //     stackTrace: s.toString(),
+      //     proceso: "getDetail comunication detail repre",
+      //     token: dashboardController.modules.token);
+    } finally {
+      isLoading.value = false;
+      // await EasyLoading.dismiss();
+    }
+  }
+
+  Future<bool> sendComunication(String text) async {
+    try {
+      if (text.isEmpty) {
+        showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+        return false;
+      }
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        return false;
+      }
+      // isLoading.value = true;
+      // await EasyLoading.show(
+      //   dismissOnTap: false,
+      //   status: 'Cargando...',
+      //   maskType: EasyLoadingMaskType.black,
+      // );
+
+      var myResponse = Respuesta(comentario: text, subRespuestas: []);
+      // responses.insert(0, myResponse);
+      // textResponseController.clear();
+      // showTextArea.value = false;
+
+      var response = await cp.sendResponseComunication(
+          idEmisor: comunication.idEmisor!,
+          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.id!,
+          comentario: text);
+      if (response.ok) {
+        // myResponse = Respuesta(
+        //   id: response.datos!.id,
+        //   comentario: textResponseController.text,
+        // );
+
+        // showSnackBar(
+        //     response.observacion ?? "Respuesta registrada correctamente",
+        //     type: TypeSnackBar.success);
+        return true;
+      } else {
+        // responses.removeLast();
+
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+        return false;
+      }
+    } catch (e, s) {
+      // responses.removeLast();
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getDetail comunication detail repre",
+          token: dashboardController.modules.token);
+      return false;
+    } finally {
+      // isLoading.value = false;
+      // await EasyLoading.dismiss();
+    }
+  }
+
+  void encolarResponse(Respuesta respuesta) {
+    comunication.respuestas!.add(respuesta);
+    messagesWidget.insert(
+      0,
+      ChatMessage(
+        fn: fn,
+        // idMessage: respuesta.id!,
+        // nombre: respuesta.nombres ?? "desconocido",
+        // text: respuesta.comentario ?? "no texto",
+        r: respuesta  ,
+        isMyMessage: respuesta.respuestaDocente! ? false : true,
+        animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
+      ),
+    );
+  }
+
+  @override
+  void onClose() {}
+}

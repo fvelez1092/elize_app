@@ -127,7 +127,7 @@ class HomeView extends GetView<HomeController> {
                       onTap: () {
                         if (controller.loadingADrComunications.value) return;
                         Get.find<ComunicationsController>().onTapComunication(
-                          controller.dontReadComunications[index],
+                          comunication:controller.dontReadComunications[index],
                         );
                       },
                       child: Container(
