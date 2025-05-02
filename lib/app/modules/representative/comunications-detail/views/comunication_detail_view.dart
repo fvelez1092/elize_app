@@ -1,6 +1,9 @@
+import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_comunications_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
+import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -48,9 +51,10 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         child: Scaffold(
           resizeToAvoidBottomInset: true,
           backgroundColor: Get.theme.colorScheme.background,
-          floatingActionButton: (controller.comunication.respuesta ?? false)
+          floatingActionButton: (controller.comunication.respuesta ?? false) && (controller.comunication.enviarRespuesta??false)
               ? FloatingActionButton(
-                  onPressed: () => Get.toNamed(Routes.COMUNICATION_CHAT),
+                  onPressed: () => Get.toNamed(Routes.COMUNICATION_CHAT,
+                      arguments: controller.comunication),
                   backgroundColor: Get.theme.colorScheme.primary,
                   child: Icon(
                     Icons.chat_outlined,
@@ -235,7 +239,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         ),
 
         Obx(
-          () => !controller.isLoading.value && controller.comunication.emisor != null
+          () => !controller.isLoading.value &&
+                  controller.comunication.emisor != null
               ? Text(
                   controller.comunication.emisor ?? '',
                   style: TextStyle(
@@ -322,7 +327,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             ),
           ),
           Obx(
-            () => controller.isLoading.value ? const SizedBox.shrink() : detallesText(),
+            () => controller.isLoading.value
+                ? const SizedBox.shrink()
+                : detallesText(),
           ),
           Obx(
             () => !controller.isLoading.value && controller.files.isNotEmpty
@@ -360,7 +367,18 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                     ],
                   )
                 : const SizedBox.shrink(),
-          )
+          ),
+          if (controller.comunication.fechaCaducidad != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              formatDate(
+                initialText: "La comunicación se cerrará automáticamente el",
+            
+                date: controller.comunication.fechaCaducidad!,
+              ),
+              style: TextStyle(color: Get.theme.colorScheme.primaryContainer, fontStyle: FontStyle.italic),
+            ),
+          ]
         ],
       ),
     );
@@ -370,7 +388,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (controller.comunication.detalle != null && controller.comunication.detalle!.isNotEmpty) ...[
+        if (controller.comunication.detalle != null &&
+            controller.comunication.detalle!.isNotEmpty) ...[
           SizedBox(
             height: Get.height < 750 ? 12 : 15,
           ),
@@ -401,18 +420,25 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     );
   }
 
-  Container shadeContainer(String text, {TextStyle? style, correction = false}) {
+  Container shadeContainer(String text,
+      {TextStyle? style, correction = false}) {
     return Container(
         // width: 10,
         // height: 10,
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-            color: correction ? Get.theme.colorScheme.primary : Get.theme.colorScheme.surface,
+            color: correction
+                ? Get.theme.colorScheme.primary
+                : Get.theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(25)),
         child: Text(
           text,
-          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
+          style: style ??
+              const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: ColorsApp.titleDrawer),
         ));
   }
 }

@@ -1,34 +1,39 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
+import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/personal_comunication_chat_controller.dart';
 
-class PersonalComunicationChatView extends StatefulWidget {
+class PersonalComunicationChatView extends StatefulWidget{
   const PersonalComunicationChatView({super.key});
 
   @override
-  State<PersonalComunicationChatView> createState() => _PersonalComunicationChatViewState();
+  State<PersonalComunicationChatView> createState() =>
+      _PersonalComunicationChatViewState();
 }
 
-class _PersonalComunicationChatViewState extends State<PersonalComunicationChatView> with TickerProviderStateMixin {
+class _PersonalComunicationChatViewState
+    extends State<PersonalComunicationChatView> with TickerProviderStateMixin {
   late PersonalComunicationChatController controller;
-  List<AnimationController> animationControllers = [];
 
   @override
   void initState() {
-    controller = Get.put<PersonalComunicationChatController>(PersonalComunicationChatController(tp: this));
+    // controller = Get.put<PersonalComunicationChatController>(PersonalComunicationChatController(pcp: Get.find()));
+    controller = Get.find();
+    controller.setearTikker(this);
     controller.getDetail(callback: _loadHistory);
     super.initState();
   }
 
   void _loadHistory() async {
-    final history = controller.comunication.respuestas!.map((m) => ChatMessage(
+    if (!mounted) return;
+    final history = controller.respuestas.map((m) => ChatMessage(
         // etc: controller.controllerExpantioTile,
         fn: controller.fc,
         subrespuestas: m.subRespuestas!.obs,
@@ -38,7 +43,9 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
         // text: m.comentario ?? "no se encontro el mensaje",
         idSelected: controller.idResponseSelected,
         isMyMessage: m.respuestaDocente == true ? true : false,
-        animationController: AnimationController(vsync: this, duration: const Duration(milliseconds: 300))..forward()));
+        animationController: AnimationController(
+            vsync: this, duration: const Duration(milliseconds: 300))
+          ..forward()));
     // setState(() {
     // messagesWidget.insertAll(0, history);
     for (var element in history) {
@@ -47,11 +54,6 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
     // });
   }
 
-  // @override
-  // void dispose() {
-  //   controller.fc.dispose();
-  //   super.dispose();
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -60,15 +62,37 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
+          padding:
+              EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
           child: Column(
             children: [
               MyAppBarWidget(
                 withPadding: false,
                 onPressedBack: () => Get.back(),
-                text: "Caht de la comunicación",
+                text: "Chat de la comunicación",
                 showChangeRepresentative: false,
                 color: Get.theme.colorScheme.surface,
+                actions: [
+                  ItemSplashWidget(
+                    decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                    onTap: () {
+                      controller.getDetail(callback: _loadHistory);
+                    },
+                    child: SizedBox(
+                      // padding: const EdgeInsets.all(7),
+                      width: Get.height < 750 ? 40 : 50,
+                      height: Get.height < 750 ? 40 : 50,
+
+                      child: Icon(
+                        Icons.refresh_outlined,
+                        size: Get.height < 750 ? 20 : 24,
+                      ),
+                    ),
+                  )
+                ],
               ),
               Expanded(
                 child: Obx(
@@ -79,7 +103,8 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
                               physics: const BouncingScrollPhysics(),
                               itemCount: controller.messagesWidget.length,
                               reverse: true,
-                              itemBuilder: (_, i) => controller.messagesWidget[i],
+                              itemBuilder: (_, i) =>
+                                  controller.messagesWidget[i],
                             )
                           : const SizedBox.shrink(),
                 ),
@@ -91,7 +116,8 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
               //   //         : const SizedBox.shrink()),
               Obx(() => controller.idResponseSelected.value != -1
                   ? Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: Colors.grey[200],
@@ -112,8 +138,11 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
                                   ),
                                 ),
                                 Text(
-                                  controller.comunication.respuestas!
-                                          .firstWhere((element) => element.id == controller.idResponseSelected.value)
+                                  controller.respuestas
+                                          .firstWhere((element) =>
+                                              element.id ==
+                                              controller
+                                                  .idResponseSelected.value)
                                           .nombres ??
                                       "desconocido",
                                   style: const TextStyle(color: Colors.black87),
@@ -156,7 +185,9 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
                         //           ..forward()));
                         controller.fc.unfocus();
                         var respuesta = controller.messagesWidget
-                            .firstWhereOrNull((element) => element.r.id == controller.idResponseSelected.value);
+                            .firstWhereOrNull((element) =>
+                                element.r.id ==
+                                controller.idResponseSelected.value);
 
                         respuesta?.subrespuestas!.add(
                           Respuesta(
@@ -168,8 +199,9 @@ class _PersonalComunicationChatViewState extends State<PersonalComunicationChatV
 
                         if (!valid[0]) {
                           // remover el mensaje de la subrespuesta
-                          var respuesta =
-                              controller.messagesWidget.firstWhereOrNull((element) => element.r.id == valid[1]);
+                          var respuesta = controller.messagesWidget
+                              .firstWhereOrNull(
+                                  (element) => element.r.id == valid[1]);
                           // remover la ultima subrespuesta
                           respuesta?.subrespuestas!.removeLast();
                         }

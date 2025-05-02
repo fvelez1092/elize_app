@@ -1,3 +1,4 @@
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:get/get.dart';
 
 import 'package:elize/app/modules/comunication-chat/bindings/comunication_chat_binding.dart';
@@ -415,13 +416,15 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.COMUNICATION_CHAT,
-      page: () => ComunicationChatView(),
+      page: () => const ComunicationChatView(),
       binding: ComunicationChatBinding(),
+      arguments: Comunication,
     ),
     GetPage(
       name: _Paths.PERSONAL_COMUNICATION_CHAT,
-      page: () => PersonalComunicationChatView(),
+      page: () => const PersonalComunicationChatView(),
       binding: PersonalComunicationChatBinding(),
+      arguments: PersonalComunication
     ),
   ];
 }

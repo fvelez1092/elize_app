@@ -6,7 +6,6 @@ import 'package:elize/app/modules/representative/comunications/controllers/comun
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
@@ -31,7 +30,7 @@ class ComunicationDetailController extends GetxController {
   void onInit() async {
     cp = Get.find();
 
-    comunication = Get.arguments["comunication"];
+    comunication = Get.arguments;
 
     await getDetail();
     super.onInit();
@@ -39,12 +38,12 @@ class ComunicationDetailController extends GetxController {
 
   @override
   void onReady() {
-    var gotoChat = Get.arguments["goToChat"];
-    if (gotoChat ?? false) {
-      Get.toNamed(
-        Routes.COMUNICATION_CHAT,
-      );
-    }
+    // var gotoChat = Get.arguments["goToChat"];
+    // if (gotoChat ?? false) {
+    //   Get.toNamed(
+    //     Routes.COMUNICATION_CHAT,
+    //   );
+    // }
     super.onReady();
   }
 
@@ -76,8 +75,8 @@ class ComunicationDetailController extends GetxController {
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;
         comunication.idEmisor = detail.datos![0].idEmisor;
-        comunication.respuestas = detail.datos![0].respuestas;
-        comunication.respuesta = detail.datos![0].respuesta;
+        // comunication.respuestas = detail.datos![0].respuestas;
+        // comunication.respuesta = detail.datos![0].respuesta;
 
         // if (comunication.respuestas?.isNotEmpty ?? false) {
         //   controllerExpantioTile.collapse();

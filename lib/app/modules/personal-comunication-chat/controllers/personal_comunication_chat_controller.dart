@@ -1,9 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
-import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
-import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
+import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_chat_provider.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -14,23 +13,26 @@ import 'package:get/get.dart';
 
 class PersonalComunicationChatController extends GetxController {
   final isLoading = true.obs;
-  TickerProvider tp;
+  late TickerProvider tp;
   final idResponseSelected = (-1).obs;
   final messagesWidget = <ChatMessage>[].obs;
   FocusNode fc = FocusNode();
 
-  late PersonalComunicationProvider pcp;
-  late PersonalComunicationDetailController pcdc;
+  late PersonalComunicationChatProvider pcp;
   late PersonalComunication comunication;
+  List<Respuesta> respuestas = [];
 
-  PersonalComunicationChatController({required this.tp});
+  PersonalComunicationChatController({required this.pcp});
 
   @override
   void onInit() {
-    pcp = Get.find();
-    pcdc = Get.find();
-    comunication = pcdc.comunication;
+    comunication = Get.arguments;
+
     super.onInit();
+  }
+
+  setearTikker(TickerProvider tp) {
+    this.tp = tp;
   }
 
   Future<void> getDetail({required Function callback}) async {
@@ -39,32 +41,22 @@ class PersonalComunicationChatController extends GetxController {
 
       var response = await pcp.getDetailComunication(
         idEncabezado: comunication.idEncabezado!,
-        isPersonal: pcdc.isPersonal ? 1 : 0,
+        isPersonal: (comunication.isPersonal ?? false) ? 1 : 0,
+        // isPersonal: 0,
         idCategoria: comunication.idcategoria ?? 0,
         idemisor: comunication.idemisor ?? 0,
         token: dashboardController.modules.token,
       );
-      if (response.ok ?? false) {
-        comunication = comunication.copyWith(communication: response.datos![0]);
-        if (comunication.respuesta ?? false) {
-          // for (var r in comunication.respuestas!) {
-          //   responses.insert(0, r);
-          // }
-          // responses.refresh();
-          // llamar al callback
-          // if (comunication.respuestas?.isNotEmpty ?? false) {
-          //   controllerExpantioTile.collapse();
-          // }
-          // if (callback != null) {
-          callback();
-          // }
+      if (response.ok) {
+        for (var element in messagesWidget) {
+          element.animationController.dispose();
         }
-        // for (var r in comunication.respuestas) {
-        //   responses.insert(0, r);
-        // }
-        // responses.refresh();
-        // llamar al callback
-        // callback();
+        messagesWidget.clear();
+        respuestas.clear();
+        respuestas = response.datos;
+        isLoading.value = false;
+
+        callback();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -92,7 +84,8 @@ class PersonalComunicationChatController extends GetxController {
     var idRespuestaAux = idResponseSelected.value;
     try {
       if (idResponseSelected.value == -1) {
-        showSnackBar("debes seleccionar un mensaje para poder responder", type: TypeSnackBar.warning);
+        showSnackBar("debes seleccionar un mensaje para poder responder",
+            type: TypeSnackBar.warning);
         return [false, -1];
       }
       idResponseSelected.value = -1;
@@ -102,7 +95,8 @@ class PersonalComunicationChatController extends GetxController {
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return [false];
       }
       // isLoading.value = true;
@@ -118,7 +112,8 @@ class PersonalComunicationChatController extends GetxController {
       // textResponseController.clear();
       // showTextArea.value = false;
 
-      var resStudenOrRepre = comunication.respuestas!.firstWhereOrNull((element) => element.id == idRespuestaAux);
+      var resStudenOrRepre = respuestas
+          .firstWhereOrNull((element) => element.id == idRespuestaAux);
 
       var response = await pcp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
@@ -132,7 +127,7 @@ class PersonalComunicationChatController extends GetxController {
           idcomunicacion: comunication.idEncabezado!,
           comentario: text,
           idRespuesta: idRespuestaAux);
-      if (response.ok ?? false) {
+      if (response.ok) {
         //   // myResponse = Respuesta(
         //   //   id: response.datos!.id,
         //   //   comentario: textResponseController.text,
@@ -173,7 +168,7 @@ class PersonalComunicationChatController extends GetxController {
   }
 
   void encolarResponse(Respuesta respuesta) {
-    comunication.respuestas!.add(respuesta);
+    respuestas.add(respuesta);
     messagesWidget.insert(
       0,
       ChatMessage(
@@ -185,15 +180,13 @@ class PersonalComunicationChatController extends GetxController {
         // nombre: respuesta.nombres ?? "desconocido",
         // text: respuesta.comentario ?? "no texto",
         isMyMessage: false,
-        animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
+        animationController: AnimationController(
+            vsync: tp, duration: const Duration(milliseconds: 300))
+          ..forward(),
       ),
     );
   }
 
-  // @override
-  // void onClose() {
-  //   fc.dispose();
-
-  //   super.onClose();
-  // }
+  @override
+  void onClose() {}
 }

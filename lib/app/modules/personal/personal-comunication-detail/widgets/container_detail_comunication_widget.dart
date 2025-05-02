@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/widgets/info_people_comunication_widget.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
@@ -27,9 +28,13 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
   final PersonalComunicationDetailController pc = Get.find();
 
   final TextStyle style = TextStyle(
-      fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
+      fontSize: Get.height < 750 ? 12 : 14,
+      fontWeight: FontWeight.normal,
+      color: Get.theme.colorScheme.onSecondary);
   final TextStyle style2 = TextStyle(
-      fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w700, color: Get.theme.colorScheme.primaryContainer);
+      fontSize: Get.height < 750 ? 12 : 14,
+      fontWeight: FontWeight.w700,
+      color: Get.theme.colorScheme.primaryContainer);
   @override
   Widget build(BuildContext context) {
     // var tiempo = getTiempo(
@@ -51,11 +56,14 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
           color: Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(15),
         ),
-        padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+        padding: EdgeInsets.symmetric(
+            horizontal: GlobalMemory.to.padding.left,
+            vertical: GlobalMemory.to.padding.left),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(pc.getComunication.tipoComunicacion ?? "Tipo de comunicación", style: style2),
+            Text(pc.getComunication.tipoComunicacion ?? "Tipo de comunicación",
+                style: style2),
             SizedBox(height: Get.height < 750 ? 7 : 10),
             TagComunicationWidget(
               com: pc.getComunication,
@@ -101,7 +109,8 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             SizedBox(height: Get.height < 750 ? 7 : 10),
 
             Text("Personas:", style: style2),
-            if (pc.getComunication.totalReceptores == 1) SizedBox(height: Get.height < 750 ? 3 : 5),
+            if (pc.getComunication.totalReceptores == 1)
+              SizedBox(height: Get.height < 750 ? 3 : 5),
             Obx(
               () => Skeletonizer(
                 enabled: loading.value,
@@ -110,17 +119,21 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                     Text(
                         // pc.getComunication.totalReceptores == 1
                         //     ?
-                        pc.getComunication.nombreReceptor ?? "Receptor desconocido",
+                        pc.getComunication.nombreReceptor ??
+                            "Receptor desconocido",
                         // : 'Grupal (${pc.getComunication.totalReceptores ?? 0})',
                         style: style),
                     const SizedBox(width: 5),
-                    if (pc.getComunication.totalVistos != null && pc.getComunication.totalVistos != 0)
+                    if (pc.getComunication.totalVistos != null &&
+                        pc.getComunication.totalVistos != 0)
                       Row(
                         children: [
                           if (pc.getComunication.totalReceptores != 1) ...[
                             Text(
                               pc.getComunication.totalVistos?.toString() ?? "5",
-                              style: style2.copyWith(color: Get.theme.colorScheme.onPrimaryContainer),
+                              style: style2.copyWith(
+                                  color:
+                                      Get.theme.colorScheme.onPrimaryContainer),
                             ),
                             const SizedBox(width: 2),
                           ],
@@ -153,18 +166,23 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                           style: ButtonStyle(
 
                               // padding: MaterialStateProperty.all(const EdgeInsets.all(20)),
-                              backgroundColor: MaterialStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
-                              foregroundColor: MaterialStateProperty.all(Get.theme.colorScheme.surface)),
+                              backgroundColor: MaterialStateProperty.all(
+                                  Get.theme.colorScheme.onPrimaryContainer),
+                              foregroundColor: MaterialStateProperty.all(
+                                  Get.theme.colorScheme.surface)),
                           // backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
                           onPressed: () => modalBottomViewStudents(context,
-                              students: pc.getComunication.comunicacionesDetalle!,
+                              students:
+                                  pc.getComunication.comunicacionesDetalle!,
                               info: InfoPeopleComunicationWidget(
                                   read: pc.getComunication.totalVistos ?? 0,
                                   movil: pc.getComunication.totalMovil ?? 0,
                                   web: pc.getComunication.totalWeb ?? 0,
-                                  dontRead: pc.getComunication.totalNoVistos ?? 0)),
+                                  dontRead:
+                                      pc.getComunication.totalNoVistos ?? 0)),
                           child: Text(pc.getComunication.isPersonal == null
-                              ? Get.find<PersonalComunicationController>().isPersonal
+                              ? Get.find<PersonalComunicationController>()
+                                      .isPersonal
                                   ? "ver personal"
                                   : "ver estudiantes"
                               : pc.getComunication.isPersonal!
@@ -179,7 +197,9 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                 ),
               ),
             ),
-            ...itemValue(title: "Asunto:", value: pc.getComunication.asunto ?? "sin asunto"),
+            ...itemValue(
+                title: "Asunto:",
+                value: pc.getComunication.asunto ?? "sin asunto"),
             // detalle
             // ...itemValue(title: "Detalle:", value: "Detalle de la comunicación"),
 
@@ -229,6 +249,20 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                 title: "Creado:",
                 value:
                     "${mapDays[pc.getComunication.fechaCreacion!.weekday]!} ${pc.getComunication.fechaCreacion!.day} de ${mapMonths[pc.getComunication.fechaCreacion!.month]} del ${pc.getComunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaCreacion!)}"),
+
+            if (pc.comunication.fechaCaducidad != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                formatDate(
+                  initialText: "La comunicación se cerrará automáticamente el",
+                  date: pc.comunication.fechaCaducidad!,
+                ),
+                style: TextStyle(
+                    color: Get.theme.colorScheme.primaryContainer,
+                    fontStyle: FontStyle.italic),
+              ),
+            ]
+
             // modificacion
             // Obx(() => !loading.value && pc.getComunication.fechaActualizacionEncabezado != null
             //     ? Column(

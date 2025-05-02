@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

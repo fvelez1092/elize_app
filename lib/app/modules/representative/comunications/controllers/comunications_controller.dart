@@ -48,7 +48,8 @@ class ComunicationsController extends GetxController {
     scrollController = ScrollController();
     scrollController2 = ScrollController();
     scrollController.addListener(() async {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         if (isLoading.value || noMoreData) {
           return;
         }
@@ -56,7 +57,8 @@ class ComunicationsController extends GetxController {
       }
     });
     scrollController2.addListener(() async {
-      if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+      if (scrollController2.position.pixels ==
+          scrollController2.position.maxScrollExtent) {
         if (isLoading2.value || noMoreData2) {
           return;
         }
@@ -89,7 +91,8 @@ class ComunicationsController extends GetxController {
       // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       if (GlobalMemory.to.dataNotification != null) {
@@ -119,7 +122,8 @@ class ComunicationsController extends GetxController {
       }
       isLoading.value = true;
       var response = await cp.getComunications(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         tipo: 1,
         page: page,
@@ -175,7 +179,8 @@ class ComunicationsController extends GetxController {
       // if (!isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       if (GlobalMemory.to.dataNotification != null) {
@@ -206,7 +211,8 @@ class ComunicationsController extends GetxController {
       }
       isLoading2.value = true;
       var response = await cp.getComunications(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         tipo: 2,
         page: page2,
@@ -295,7 +301,8 @@ class ComunicationsController extends GetxController {
     // coonicationsDontRead.removeLast();
   }
 
-  void onTapComunication({required Comunication comunication, bool goTochat = false}) async {
+  void onTapComunication(
+      {required Comunication comunication, bool goTochat = false}) async {
     if (Get.focusScope != null) {
       Get.focusScope!.unfocus();
     }
@@ -305,16 +312,21 @@ class ComunicationsController extends GetxController {
 
     // dontReadComunications.refresh();
     // si ya existe la pagina de comunication detail borrala y crea una nueva
-    if (goTochat && Get.isRegistered<ComunicationChatController>()) {
-      //  eliminar la pagina de chat
-      Get.back();
-      await 2.delay();
+
+    if (goTochat) {
+      if (Get.isRegistered<ComunicationChatController>()) {
+        Get.back();
+
+        await 1.delay(); // Espera un momento para asegurar la eliminación
+      }
+      Get.toNamed(Routes.COMUNICATION_CHAT, arguments: comunication);
+    } else {
+      if (Get.isRegistered<ComunicationDetailController>()) {
+        Get.back();
+        await 1.delay();
+      }
+      Get.toNamed(Routes.comunicationDetail, arguments: comunication);
     }
-    if (Get.isRegistered<ComunicationDetailController>()) {
-      Get.back();
-      await 2.delay();
-    }
-    Get.toNamed(Routes.comunicationDetail, arguments: {"comunication": comunication, "goToChat": goTochat});
     GlobalMemory.to.dataNotification = null;
   }
 }

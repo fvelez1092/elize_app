@@ -17,7 +17,7 @@ class PersonalComunicationDetailView extends GetView<PersonalComunicationDetailC
         backgroundColor: Get.theme.colorScheme.background,
         floatingActionButton: (controller.comunication.respuesta ?? false)
             ? FloatingActionButton(
-                onPressed: () => Get.toNamed(Routes.PERSONAL_COMUNICATION_CHAT),
+                onPressed: () => Get.toNamed(Routes.PERSONAL_COMUNICATION_CHAT, arguments: controller.comunication),
                 backgroundColor: Get.theme.colorScheme.primary,
                 child: Icon(
                   Icons.chat_outlined,

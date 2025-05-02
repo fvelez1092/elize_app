@@ -1,8 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
-import 'package:elize/app/data/providers/representative/comunication_provider.dart';
-import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
+import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/providers/representative/comunication_chat_provider.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
@@ -18,20 +18,23 @@ class ComunicationChatController extends GetxController {
 
   FocusNode fn = FocusNode();
   final messagesWidget = <ChatMessage>[].obs;
-  TickerProvider tp;
-  late ComunicationProvider cp;
-  late ComunicationDetailController cdc;
+  late TickerProvider tp;
+  ComunicationChatProvider ccp;
+  
   late Comunication comunication;
+  List<Respuesta> respuestas = [];
 
-  ComunicationChatController({required this.tp});
+  ComunicationChatController({required this.ccp});
 
   final count = 0.obs;
   @override
   void onInit() {
-    cp = Get.find();
-    cdc = Get.find();
-    comunication = cdc.comunication;
+    comunication = Get.arguments;
     super.onInit();
+  }
+
+  void setearTickerProvider(TickerProvider tp) {
+    this.tp = tp;
   }
 
   Future<void> getDetail(Function callback) async {
@@ -50,30 +53,23 @@ class ComunicationChatController extends GetxController {
       //   maskType: EasyLoadingMaskType.black,
       // );
 
-      var detail = await cp.getDetalle(
+      var detail = await ccp.getChatComplete(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-          // idemisor: comunication.idEmisor!,
+          idemisor: comunication.idEmisor??0,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!);
       if (detail.ok) {
-        comunication.emisor = detail.datos![0].emisor;
-        comunication.detalle = detail.datos![0].detalle;
-        cdc.files = detail.datos![0].archivos;
-        comunication.idEmisor = detail.datos![0].idEmisor;
-        comunication.respuestas = detail.datos![0].respuestas;
-        comunication.respuesta = detail.datos![0].respuesta;
-
-        // if (comunication.respuestas?.isNotEmpty ?? false) {
-        //   controllerExpantioTile.collapse();
-        // }
-
-        // for (var r in comunication.respuestas) {
-        //   responses.insert(0, r);
-        // }
-        // responses.refresh();
-        // llamar al callback
+        // eliminar los animations contrller de meesagewidget
+        for (var element in messagesWidget) {
+          element.animationController.dispose();
+        }
+        messagesWidget.clear();
+        respuestas.clear();
+        respuestas = detail.datos;
+       
+        isLoading.value = false;
         callback();
         // callback();
 
@@ -138,12 +134,12 @@ class ComunicationChatController extends GetxController {
       //   maskType: EasyLoadingMaskType.black,
       // );
 
-      var myResponse = Respuesta(comentario: text, subRespuestas: []);
+      // var myResponse = Respuesta(comentario: text, subRespuestas: []);
       // responses.insert(0, myResponse);
       // textResponseController.clear();
       // showTextArea.value = false;
 
-      var response = await cp.sendResponseComunication(
+      var response = await ccp.sendResponseComunication(
           idEmisor: comunication.idEmisor!,
           idPediodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
@@ -191,7 +187,7 @@ class ComunicationChatController extends GetxController {
   }
 
   void encolarResponse(Respuesta respuesta) {
-    comunication.respuestas!.add(respuesta);
+    respuestas.add(respuesta);
     messagesWidget.insert(
       0,
       ChatMessage(

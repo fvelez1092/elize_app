@@ -1,11 +1,15 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/add_files_widget.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
+import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../controllers/personal_create_comunication_controller.dart';
 
@@ -322,19 +326,65 @@ class PersonalCreateComunicationView
                                     onChanged: (value) {
                                       controller.isResponse.value = value!;
                                     },
-                                    
                                   ),
                                 ),
-                                Text("Permitir respuestas", style: TextStyle(
-                                    color: Get.theme.colorScheme.onPrimary,
-                                    fontSize: Get.height < 700
-                                        ? 12
-                                        : Get.height < 750
-                                            ? 13
-                                            : 14),
-                                  )
+                                Text(
+                                  "Permitir respuestas",
+                                  style: TextStyle(
+                                      color: Get.theme.colorScheme.onPrimary,
+                                      fontSize: Get.height < 700
+                                          ? 12
+                                          : Get.height < 750
+                                              ? 13
+                                              : 14),
+                                )
                               ],
                             ),
+                            SizedBox(
+                              height: GlobalMemory.to.padding.left,
+                            ),
+                            Obx(() => controller.isResponse.value
+                                ? ItemSplashWidget(
+                                    onTap: () => showSelectDateTime(
+                                      text: "Fecha limite que pueden responder",
+                                      showSubtitle: false,
+                                      fecha: controller.dateEndResponse,
+                                      callback:
+                                          (DateTime? date, TimeOfDay? time) => {
+                                        controller.dateEndResponse = date,
+                                        controller.timeEndRespone = time,
+                                        if (date != null)
+                                          controller.fechaActivitie.value =
+                                              "${mapDays[date.weekday]!.toLowerCase()} ${date.day} de ${mapMonths[date.month]} del ${date.year}, ${DateFormat("HH:mm:ss").format(DateTime(date.year, date.month, date.day, time?.hour ?? date.hour, time?.minute ?? date.minute))}"
+                                        else
+                                          controller.fechaActivitie.value = ""
+                                      },
+                                      time: controller.timeEndRespone,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Get.theme.colorScheme.primary
+                                          .withOpacity(0.07),
+                                      borderRadius: BorderRadius.circular(5),
+
+                                      // elevacion
+                                    ),
+                                    child: Container(
+                                      width: Get.width,
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 15),
+                                      child: Text(
+                                        controller.fechaActivitie.value.isEmpty
+                                            ? "Seleccionar fecha limite que pueden responder"
+                                            : controller.fechaActivitie.value,
+                                        style: TextStyle(
+                                          color: Get.theme.colorScheme.onPrimary,
+                                          fontWeight: FontWeight.normal,
+                                          fontSize: Get.height < 750 ? 12 : 14,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : SizedBox.shrink()),
                             SizedBox(
                               height: GlobalMemory.to.padding.left,
                             ),

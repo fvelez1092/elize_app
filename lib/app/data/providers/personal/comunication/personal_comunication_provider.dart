@@ -72,6 +72,7 @@ class PersonalComunicationProvider extends GetConnect {
       required List<File> files,
       required int isPersonal,
       required bool respuesta,
+      required DateTime? fechaCaducidad,
       required String token}) async {
     final data = jsonEncode({
       "idTipo": idTipo,
@@ -80,7 +81,8 @@ class PersonalComunicationProvider extends GetConnect {
       "asunto": asunto,
       "detalle": detalle,
       "respuesta": respuesta,
-      "isPersonal": isPersonal
+      "isPersonal": isPersonal,
+      "fechaCaducidad": fechaCaducidad?.toIso8601String()
     });
 
     List<MultipartFile> multipartImageList = <MultipartFile>[];

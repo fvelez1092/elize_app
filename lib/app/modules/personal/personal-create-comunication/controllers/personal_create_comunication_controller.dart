@@ -26,8 +26,9 @@ class PersonalCreateComunicationController extends GetxController {
   final isResponse = false.obs;
   final formKey = GlobalKey<FormState>();
 
-  DateTime? dateProgramatedSelected;
-  TimeOfDay? timeProgramatedSelected;
+  DateTime? dateEndResponse;
+  TimeOfDay? timeEndRespone;
+  final fechaActivitie = "".obs;
 
   final typeComSelected = "0".obs;
   List<Map<String, dynamic>> typeComs = [
@@ -81,6 +82,16 @@ class PersonalCreateComunicationController extends GetxController {
       var detalle = detalleController.text;
       var personas = recepts.where((p0) => p0.selected.value);
       var personasReady = personas.map((e) => e.toJson()).toList();
+      DateTime? fechaCaducidad = isResponse.value?
+
+      // unir fecha y hora
+          DateTime(
+        dateEndResponse!.year,
+        dateEndResponse!.month,
+        dateEndResponse!.day,
+        timeEndRespone?.hour?? dateEndResponse!.hour,
+        timeEndRespone?.minute?? dateEndResponse!.minute,
+      ):null;
       var response = await pcp.postComunication(
           idTipo: typeComId,
           personas: personasReady,
@@ -88,6 +99,7 @@ class PersonalCreateComunicationController extends GetxController {
           asunto: asunto,
           detalle: detalle,
           respuesta:isResponse.value,
+          fechaCaducidad: fechaCaducidad,
           files: files,
           token: dashboardController.modules.token,
           isPersonal: isPersonal ? 1 : 0);

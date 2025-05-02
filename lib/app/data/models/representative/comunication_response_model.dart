@@ -5,6 +5,7 @@
 import 'dart:convert';
 
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
@@ -39,21 +40,24 @@ class ComunicationResponse {
 }
 
 class Comunication {
-  Comunication(
-      { this.id,
-       this.asunto,
-      this.emisor,
-       this.tipoComunicacion,
-      this.detalle,
-      //  this.comunicado,
-       this.fechaComunicacion,
-      //  this.comunicado2,
-       this.prioridadComunicacion,
-       this.visto,
-       this.archivos,
-       this.respuesta,
-      this.idEmisor,
-       this.respuestas});
+  Comunication({
+    this.id,
+    this.asunto,
+    this.emisor,
+    this.tipoComunicacion,
+    this.detalle,
+    //  this.comunicado,
+    this.fechaComunicacion,
+    //  this.comunicado2,
+    this.prioridadComunicacion,
+    this.visto,
+    this.archivos,
+    this.respuesta,
+    this.idEmisor,
+    this.respuestas,
+    this.enviarRespuesta,
+    this.fechaCaducidad,
+  });
 
   int? id;
   int? idEmisor;
@@ -68,37 +72,49 @@ class Comunication {
   bool? visto;
   dynamic archivos;
   bool? respuesta;
+  // solo por la notificacion qu eme llega una, para encolar
   List<Respuesta>? respuestas;
+  bool? enviarRespuesta;
+  DateTime? fechaCaducidad;
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(
-      id:json["id"]==null?null: json["id"] is int ? json["id"] : int.parse(json["id"]),
-      idEmisor: json["idemisor"],
-      asunto: json["asunto"],
-      emisor: json["emisor"],
-      tipoComunicacion: json["tipo_comunicacion"],
-      detalle: json["detalle"],
-      // comunicado: json["comunicado"],
-      fechaComunicacion: json["fecha_comunicacion"] == null
-          ? null
-          : DateTime.parse(json["fecha_comunicacion"]),
-      // comunicado2: json["comunicado2"] == null
-      //     ? null
-      //     : DateTime.parse(json["comunicado2"]),
-      prioridadComunicacion:json["prioridad_comunicacion"]!=null?
-          prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!:null,
-      visto: json["visto"] ?? false,
-      archivos:
-      
-      json["archivos"]==null?null:
-       json["archivos"] is bool
-          ? json["archivos"]
-          : List<MyFiles>.from(
-              json["archivos"].map((x) => MyFiles.fromJson(x))),
-      respuesta: json["respuesta"] ?? false,
-      respuestas: json["respuestas"] != null
-          ? List<Respuesta>.from(
-              json["respuestas"].map((x) => Respuesta.fromJson(x)))
-          : []);
+        id: json["id"] == null
+            ? null
+            : json["id"] is int
+                ? json["id"]
+                : int.parse(json["id"]),
+        idEmisor: json["idemisor"],
+        asunto: json["asunto"],
+        emisor: json["emisor"],
+        tipoComunicacion: json["tipo_comunicacion"],
+        detalle: json["detalle"],
+        // comunicado: json["comunicado"],
+        fechaComunicacion: json["fecha_comunicacion"] == null
+            ? null
+            : DateTime.parse(json["fecha_comunicacion"]),
+        // comunicado2: json["comunicado2"] == null
+        //     ? null
+        //     : DateTime.parse(json["comunicado2"]),
+        prioridadComunicacion: json["prioridad_comunicacion"] != null
+            ? prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!
+            : null,
+        visto: json["visto"] ?? false,
+        archivos: json["archivos"] == null
+            ? null
+            : json["archivos"] is bool
+                ? json["archivos"]
+                : List<MyFiles>.from(
+                    json["archivos"].map((x) => MyFiles.fromJson(x))),
+        respuesta: json["respuesta"] ?? false,
+        respuestas: json["respuestas"] != null
+            ? List<Respuesta>.from(
+                json["respuestas"].map((x) => Respuesta.fromJson(x)))
+            : [],
+        enviarRespuesta: json["enviarRespuesta"],
+        fechaCaducidad: json["fechaCaducidad"] != null
+            ? DateTime.tryParse(json["fechaCaducidad"])
+            : null,
+      );
 
   // Map<String, dynamic> toJson() => {
   //       "id": id,
@@ -114,51 +130,6 @@ class Comunication {
   //       "visto": visto,
   //       "archivos": List<dynamic>.from(archivos.map((x) => x.toJson())),
   //     };
-}
-
-class Respuesta {
-  int? id;
-  String? comentario;
-  DateTime? fechaCreacion;
-  bool? respuestaDocente;
-  String? nombres;
-  MyFiles? foto;
-  String? curso;
-  List<Respuesta>? subRespuestas;
-  int? idPersonaEstudiante;
-  int? idPersonaRepresentante;
-
-  Respuesta({
-    this.id,
-    this.comentario,
-    this.fechaCreacion,
-    this.respuestaDocente,
-    this.nombres,
-    this.foto,
-    this.curso,
-    this.subRespuestas,
-    this.idPersonaEstudiante,
-    this.idPersonaRepresentante,
-  });
-
-  factory Respuesta.fromJson(Map<String, dynamic> json) => Respuesta(
-        fechaCreacion: json["fechaCreacion"] == null
-            ? null
-            : DateTime.parse(json["fechaCreacion"]),
-        
-        id: json["id"],
-        comentario: json["comentario"],
-        respuestaDocente: json["respuestaDocente"],
-        curso: json["curso"],
-        nombres: json["nombres"],
-        foto: json["foto"] != null ? MyFiles.fromJson(json["foto"]) : null,
-        subRespuestas: json["subRespuestas"] != null
-            ? List<Respuesta>.from(
-                json["subRespuestas"].map((x) => Respuesta.fromJson(x)))
-            : [],
-        idPersonaEstudiante: json["idPersonaEstudiante"],
-        idPersonaRepresentante: json["idPersonaRepresentante"],
-      );
 }
 
 class DetalleComunicacion {

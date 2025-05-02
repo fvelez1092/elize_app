@@ -180,6 +180,7 @@ Future<TimeOfDay?> pickTime() {
 
 void showSelectDateTime({
   required String text,
+  bool showSubtitle = true,
   required DateTime? fecha,
   TimeOfDay? time,
   required Function(DateTime? date, TimeOfDay? time) callback,
@@ -201,8 +202,10 @@ void showSelectDateTime({
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if(showSubtitle)...[
+
           const Text(
-            "Establece la fecha para enviar la actividad a los estudiantes",
+            "Establece la fecha para enviar la actividad a los estudiantes",
             style: TextStyle(
               fontWeight: FontWeight.normal,
               fontSize: 12,
@@ -210,6 +213,7 @@ void showSelectDateTime({
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 15),
+          ],
           Wrap(
             // alignment: WrapAlignment.center,
             crossAxisAlignment: WrapCrossAlignment.center,

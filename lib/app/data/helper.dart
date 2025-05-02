@@ -14,12 +14,12 @@ import 'package:intl/intl.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.100.129:3100';
+// const String apiUrlTest = 'https://test.api.elize.com.ec';
+const String apiUrlTest = 'http://192.168.100.214:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.100.129:3100';
+// const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'http://192.168.100.214:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -39,6 +39,7 @@ const String justification = '/justificaciones';
 const String institutionalRepositoryUrl = '/representante/repositorio';
 const String schoolSuppliesUrl = '/comunicaciones/mis-utiles-escolares';
 const String classSheduleUrl = '/horarios/resumen';
+const String comunicationChatUrl = '/comunicaciones/respuestas';
 
 // estudiante
 const String studentUserUrl = '/usuarios/estudiante';
@@ -75,6 +76,8 @@ const String initialAttendancePersonalUrl = '/personal/aula/asistencias';
 const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
 
 const String comunicationPersonalUrl = '/personal/comunicacion';
+const String comunicationChatPersonalUrl = '/personal/comunicacion/respuestas';
+
 
 const int timeout = 60;
 

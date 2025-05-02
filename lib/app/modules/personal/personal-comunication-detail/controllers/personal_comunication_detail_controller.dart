@@ -4,7 +4,6 @@ import 'package:elize/app/data/models/personal/comunication/personal_comunicatio
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,12 +36,12 @@ class PersonalComunicationDetailController extends GetxController {
 
   @override
   onReady() {
-    var gotoChat = Get.arguments["gotoChat"];
-    if (gotoChat ?? false) {
-      Get.toNamed(
-        Routes.PERSONAL_COMUNICATION_CHAT,
-      );
-    }
+    // var gotoChat = Get.arguments["gotoChat"];
+    // if (gotoChat ?? false) {
+    //   Get.toNamed(
+    //     Routes.PERSONAL_COMUNICATION_CHAT,
+    //   );
+    // }
     super.onReady();
   }
 

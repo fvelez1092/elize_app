@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 
 PersonalComunicationResponseModel filterComunicationResponseModelFromJson(
@@ -102,8 +103,11 @@ class PersonalComunication {
   DateTime? fechaProgramacion;
 
   bool? respuesta;
-
+// por la notificacion para encolar
   List<Respuesta>? respuestas;
+
+  bool? enviarRespuesta;
+  DateTime? fechaCaducidad;
 
   PersonalComunication(
       {this.idEncabezado,
@@ -154,7 +158,10 @@ class PersonalComunication {
       this.fechaProgramacion,
       this.isPersonal,
       this.respuesta,
-      this.respuestas});
+      this.respuestas,
+      this.enviarRespuesta,
+      this.fechaCaducidad
+      });
 
   PersonalComunication copyWith({
     PersonalComunication? communication,
@@ -191,7 +198,9 @@ class PersonalComunication {
       prioridad: communication?.prioridad ?? prioridad,
       fechaProgramacion: communication?.fechaProgramacion ?? fechaProgramacion,
       respuesta: communication?.respuesta??respuesta,
-      respuestas: communication?.respuestas?? respuestas
+      respuestas: communication?.respuestas?? respuestas,
+      enviarRespuesta: communication?.enviarRespuesta??enviarRespuesta,
+      fechaCaducidad: communication?.fechaCaducidad??fechaCaducidad,
     );
   }
 
@@ -263,7 +272,11 @@ class PersonalComunication {
         respuestas:  json["respuestas"] != null
           ? List<Respuesta>.from(
               json["respuestas"].map((x) => Respuesta.fromJson(x)))
-          : []
+          : [],
+        enviarRespuesta: json["enviarRespuesta"],
+        fechaCaducidad: json["fechaCaducidad"] != null
+            ? DateTime.tryParse(json["fechaCaducidad"])
+            : null,
       );
 }
 
