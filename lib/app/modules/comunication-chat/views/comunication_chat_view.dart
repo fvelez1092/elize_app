@@ -1,5 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
@@ -11,46 +10,9 @@ import 'package:get/get.dart';
 
 import '../controllers/comunication_chat_controller.dart';
 
-class ComunicationChatView extends StatefulWidget {
+class ComunicationChatView extends GetView<ComunicationChatController> {
   const ComunicationChatView({super.key});
 
-  @override
-  State<ComunicationChatView> createState() => _ComunicationChatViewState();
-}
-
-class _ComunicationChatViewState extends State<ComunicationChatView>
-    with TickerProviderStateMixin {
-
-  @override
-  void initState() {
-    controller = Get.find();
-    controller.setearTickerProvider(this);
-    controller.getDetail(_loadHistory);
-    super.initState();
-  }
-
-  void _loadHistory() async {
-    // si estoy montado
-    if (!mounted) return;
-    final history = controller.respuestas.map((m) => ChatMessage(
-        fn: controller.fn,
-        // idMessage: m.id!,
-        // nombre: m.nombres ?? "desconocido",
-        // text: m.comentario ?? "no se encontro el mensaje",
-        r: m,
-        isMyMessage: m.respuestaDocente == true ? false : true,
-        animationController:  AnimationController(
-            vsync: this, duration: const Duration(milliseconds: 300))
-          ..forward()));
-    // setState(() {
-    // messagesWidget.insertAll(0, history);
-    for (var element in history) {
-      controller.messagesWidget.insert(0, element);
-    }
-    // });
-  }
-
-  late ComunicationChatController controller;
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -58,8 +20,7 @@ class _ComunicationChatViewState extends State<ComunicationChatView>
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding:
-              EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
+          padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
           child: Column(
             children: [
               MyAppBarWidget(
@@ -75,7 +36,7 @@ class _ComunicationChatViewState extends State<ComunicationChatView>
                       borderRadius: BorderRadius.circular(50),
                     ),
                     onTap: () {
-                      controller.getDetail(_loadHistory);
+                      controller.getDetail();
                     },
                     child: SizedBox(
                       // padding: const EdgeInsets.all(7),
@@ -99,8 +60,7 @@ class _ComunicationChatViewState extends State<ComunicationChatView>
                               physics: const BouncingScrollPhysics(),
                               itemCount: controller.messagesWidget.length,
                               reverse: true,
-                              itemBuilder: (_, i) =>
-                                  controller.messagesWidget[i],
+                              itemBuilder: (_, i) => controller.messagesWidget[i],
                             )
                           : const SizedBox.shrink(),
                 ),
@@ -112,19 +72,13 @@ class _ComunicationChatViewState extends State<ComunicationChatView>
                     controller.messagesWidget.insert(
                         0,
                         ChatMessage(
-                            fn: controller.fn,
-                            // idMessage: 0,
-                            // nombre: "Yo",
-                            // text: value,
-                            r: Respuesta(
-                                comentario: value,
-                                nombres:
-                                    dashboardController.modules.nombresUsuario),
-                            isMyMessage: true,
-                            animationController: AnimationController(
-                                vsync: this,
-                                duration: const Duration(milliseconds: 300))
-                              ..forward()));
+                          fn: controller.fn,
+                          // idMessage: 0,
+                          // nombre: "Yo",
+                          // text: value,
+                          r: Respuesta(comentario: value, nombres: dashboardController.modules.nombresUsuario),
+                          isMyMessage: true,
+                        ));
                     var valid = await controller.sendComunication(value);
                     if (!valid) {
                       controller.messagesWidget.removeAt(0);

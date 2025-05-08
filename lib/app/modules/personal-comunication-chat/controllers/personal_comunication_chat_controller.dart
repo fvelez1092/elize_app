@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 
 class PersonalComunicationChatController extends GetxController {
   final isLoading = true.obs;
-  late TickerProvider tp;
+  // late TickerProvider tp;
   final idResponseSelected = (-1).obs;
   final messagesWidget = <ChatMessage>[].obs;
   FocusNode fc = FocusNode();
@@ -27,15 +27,35 @@ class PersonalComunicationChatController extends GetxController {
   @override
   void onInit() {
     comunication = Get.arguments;
-
+    getDetail();
     super.onInit();
   }
 
-  setearTikker(TickerProvider tp) {
-    this.tp = tp;
+  // setearTikker(TickerProvider tp) {
+  //   this.tp = tp;
+  // }
+
+  void loadHistory() async {
+    final history = respuestas.map((m) => ChatMessage(
+          // etc: controller.controllerExpantioTile,
+          fn: fc,
+          subrespuestas: m.subRespuestas!.obs,
+          r: m,
+          // idMessage: m.id!,
+          // nombre: m.nombres ?? "desconocido",
+          // text: m.comentario ?? "no se encontro el mensaje",
+          idSelected: idResponseSelected,
+          isMyMessage: m.respuestaDocente == true ? true : false,
+        ));
+    // setState(() {
+    // messagesWidget.insertAll(0, history);
+    for (var element in history) {
+      messagesWidget.insert(0, element);
+    }
+    // });
   }
 
-  Future<void> getDetail({required Function callback}) async {
+  Future<void> getDetail() async {
     try {
       isLoading.value = true;
 
@@ -48,15 +68,15 @@ class PersonalComunicationChatController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok) {
-        for (var element in messagesWidget) {
-          element.animationController.dispose();
-        }
+        // for (var element in messagesWidget) {
+        //   element.animationController?.dispose();
+        // }
         messagesWidget.clear();
         respuestas.clear();
         respuestas = response.datos;
         isLoading.value = false;
 
-        callback();
+        loadHistory();
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -84,8 +104,7 @@ class PersonalComunicationChatController extends GetxController {
     var idRespuestaAux = idResponseSelected.value;
     try {
       if (idResponseSelected.value == -1) {
-        showSnackBar("debes seleccionar un mensaje para poder responder",
-            type: TypeSnackBar.warning);
+        showSnackBar("debes seleccionar un mensaje para poder responder", type: TypeSnackBar.warning);
         return [false, -1];
       }
       idResponseSelected.value = -1;
@@ -95,8 +114,7 @@ class PersonalComunicationChatController extends GetxController {
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!',
-            type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
         return [false];
       }
       // isLoading.value = true;
@@ -112,8 +130,7 @@ class PersonalComunicationChatController extends GetxController {
       // textResponseController.clear();
       // showTextArea.value = false;
 
-      var resStudenOrRepre = respuestas
-          .firstWhereOrNull((element) => element.id == idRespuestaAux);
+      var resStudenOrRepre = respuestas.firstWhereOrNull((element) => element.id == idRespuestaAux);
 
       var response = await pcp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
@@ -180,9 +197,7 @@ class PersonalComunicationChatController extends GetxController {
         // nombre: respuesta.nombres ?? "desconocido",
         // text: respuesta.comentario ?? "no texto",
         isMyMessage: false,
-        animationController: AnimationController(
-            vsync: tp, duration: const Duration(milliseconds: 300))
-          ..forward(),
+        // animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
       ),
     );
   }

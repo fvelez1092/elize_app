@@ -75,15 +75,17 @@ class PersonalComunicationController extends GetxController {
         fetchComunicationsRepre();
       }
     });
-    await fetchComunicationsPerso(isFirst: true);
-    scrollController2.addListener(() {
-      if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
-        if (isLoadingPerso.value || noMoreDataPerso) {
-          return;
+    if (aux.contains("personal")) {
+      await fetchComunicationsPerso(isFirst: true);
+      scrollController2.addListener(() {
+        if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+          if (isLoadingPerso.value || noMoreDataPerso) {
+            return;
+          }
+          fetchComunicationsPerso();
         }
-        fetchComunicationsPerso();
-      }
-    });
+      });
+    }
     super.onInit();
   }
 

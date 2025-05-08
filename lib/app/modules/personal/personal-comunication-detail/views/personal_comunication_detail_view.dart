@@ -15,16 +15,17 @@ class PersonalComunicationDetailView extends GetView<PersonalComunicationDetailC
     return SafeArea(
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.background,
-        floatingActionButton: (controller.comunication.respuesta ?? false)
-            ? FloatingActionButton(
-                onPressed: () => Get.toNamed(Routes.PERSONAL_COMUNICATION_CHAT, arguments: controller.comunication),
-                backgroundColor: Get.theme.colorScheme.primary,
-                child: Icon(
-                  Icons.chat_outlined,
-                  color: Get.theme.colorScheme.surface,
-                ),
-              )
-            : null,
+        floatingActionButton:
+            (controller.comunication.respuesta ?? false) && (controller.comunication.enviarRespuesta ?? false)
+                ? FloatingActionButton(
+                    onPressed: () => Get.toNamed(Routes.PERSONAL_COMUNICATION_CHAT, arguments: controller.comunication),
+                    backgroundColor: Get.theme.colorScheme.primary,
+                    child: Icon(
+                      Icons.chat_outlined,
+                      color: Get.theme.colorScheme.surface,
+                    ),
+                  )
+                : null,
         body: Column(children: [
           MyAppBarWidget(
             onPressedBack: () => Get.back(),

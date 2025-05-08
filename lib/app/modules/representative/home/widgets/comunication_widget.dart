@@ -74,7 +74,22 @@ class ComunicationWidget extends StatelessWidget {
                 child: _buildDate(),
               ),
               Row(
+                
                 children: [
+                   if (comunication.respuesta??false)
+                    // const SizedBox(width: 5),
+                    Icon(
+                      Icons.chat_outlined,
+                      // color: comunication.prioridadComunicacion ==
+                      //         PrioridadComunicacion.urgente
+                      //     ? Get.theme.colorScheme.onError
+                      //     : ColorsApp.warning,
+                      size: Get.height < 700
+                          ? 13
+                          : Get.height < 750
+                              ? 15
+                              : 18,
+                    ),
                   if ((comunication.archivos is bool &&
                           comunication.archivos) ||
                       (comunication.archivos is List &&

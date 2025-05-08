@@ -5,12 +5,10 @@ import 'package:get/get.dart';
 class PersonalComunicationChatBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<PersonalComunicationChatController>(
-      () => PersonalComunicationChatController(
+    Get.put<PersonalComunicationChatController>(
+      PersonalComunicationChatController(
         pcp: Get.put(PersonalComunicationChatProvider()),
-        
       ),
-       fenix: true
     );
   }
 }

@@ -68,6 +68,10 @@ class PersonalCreateComunicationController extends GetxController {
                 "Elimina algunos archivos por favor.");
         return;
       }
+      if (isResponse.value && dateEndResponse == null) {
+        showSnackBar("Ingresa la fecha limite para enviar respuestas", type: TypeSnackBar.warning);
+        return;
+      }
 
       Get.focusScope!.unfocus();
       await EasyLoading.show(
@@ -82,23 +86,25 @@ class PersonalCreateComunicationController extends GetxController {
       var detalle = detalleController.text;
       var personas = recepts.where((p0) => p0.selected.value);
       var personasReady = personas.map((e) => e.toJson()).toList();
-      DateTime? fechaCaducidad = isResponse.value?
+      DateTime? fechaCaducidad = isResponse.value
+          ?
 
-      // unir fecha y hora
+          // unir fecha y hora
           DateTime(
-        dateEndResponse!.year,
-        dateEndResponse!.month,
-        dateEndResponse!.day,
-        timeEndRespone?.hour?? dateEndResponse!.hour,
-        timeEndRespone?.minute?? dateEndResponse!.minute,
-      ):null;
+              dateEndResponse!.year,
+              dateEndResponse!.month,
+              dateEndResponse!.day,
+              timeEndRespone?.hour ?? dateEndResponse!.hour,
+              timeEndRespone?.minute ?? dateEndResponse!.minute,
+            )
+          : null;
       var response = await pcp.postComunication(
           idTipo: typeComId,
           personas: personasReady,
           idPrioridad: prioId,
           asunto: asunto,
           detalle: detalle,
-          respuesta:isResponse.value,
+          respuesta: isResponse.value,
           fechaCaducidad: fechaCaducidad,
           files: files,
           token: dashboardController.modules.token,

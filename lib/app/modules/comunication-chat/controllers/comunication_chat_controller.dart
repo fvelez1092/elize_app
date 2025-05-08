@@ -20,7 +20,7 @@ class ComunicationChatController extends GetxController {
   final messagesWidget = <ChatMessage>[].obs;
   late TickerProvider tp;
   ComunicationChatProvider ccp;
-  
+
   late Comunication comunication;
   List<Respuesta> respuestas = [];
 
@@ -30,6 +30,7 @@ class ComunicationChatController extends GetxController {
   @override
   void onInit() {
     comunication = Get.arguments;
+    getDetail();
     super.onInit();
   }
 
@@ -37,7 +38,26 @@ class ComunicationChatController extends GetxController {
     this.tp = tp;
   }
 
-  Future<void> getDetail(Function callback) async {
+  void loadHistory() async {
+    // si estoy montado
+    // if (!mounted) return;
+    final history = respuestas.map((m) => ChatMessage(
+          fn: fn,
+          // idMessage: m.id!,
+          // nombre: m.nombres ?? "desconocido",
+          // text: m.comentario ?? "no se encontro el mensaje",
+          r: m,
+          isMyMessage: m.respuestaDocente == true ? false : true,
+        ));
+    // setState(() {
+    // messagesWidget.insertAll(0, history);
+    for (var element in history) {
+      messagesWidget.insert(0, element);
+    }
+    // });
+  }
+
+  Future<void> getDetail() async {
     // await GlobalMemory.to.removeNotification();
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -57,20 +77,20 @@ class ComunicationChatController extends GetxController {
           idPediodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-          idemisor: comunication.idEmisor??0,
+          idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!);
       if (detail.ok) {
         // eliminar los animations contrller de meesagewidget
         for (var element in messagesWidget) {
-          element.animationController.dispose();
+          element.animationController?.dispose();
         }
         messagesWidget.clear();
         respuestas.clear();
         respuestas = detail.datos;
-       
+
         isLoading.value = false;
-        callback();
+        loadHistory();
         // callback();
 
         //  hacer esto luego de 5 seg
@@ -195,9 +215,9 @@ class ComunicationChatController extends GetxController {
         // idMessage: respuesta.id!,
         // nombre: respuesta.nombres ?? "desconocido",
         // text: respuesta.comentario ?? "no texto",
-        r: respuesta  ,
+        r: respuesta,
         isMyMessage: respuesta.respuestaDocente! ? false : true,
-        animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
+       
       ),
     );
   }

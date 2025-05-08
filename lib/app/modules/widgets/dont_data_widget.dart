@@ -25,7 +25,7 @@ class DontDataWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: Get.height < 750 ? 140 : 155,
+      height: height ?? (Get.height < 750 ? 140 : 155),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius),

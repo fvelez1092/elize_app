@@ -6,10 +6,8 @@ import '../controllers/comunication_chat_controller.dart';
 class ComunicationChatBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<ComunicationChatController>(
-       fenix: true,
-      () =>
-          ComunicationChatController(ccp: Get.put(ComunicationChatProvider())),
+    Get.put<ComunicationChatController>(
+       ComunicationChatController(ccp: Get.put(ComunicationChatProvider())),
     );
   }
 }

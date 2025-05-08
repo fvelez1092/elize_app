@@ -26,8 +26,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
     OneSignal.shared.setLogLevel(OSLogLevel.verbose, OSLogLevel.none);
   }
 
-  OneSignal.shared
-      .setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
+  OneSignal.shared.setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
     try {
       GlobalMemory.to.haveInstitutions();
       int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
@@ -35,12 +34,9 @@ Future<void> inicializeOneSignal(String apiKey) async {
         Get.offAllNamed(Routes.splash);
         return;
       }
-      var map = decript(
-          result.notification.additionalData!["abc"],
-          result.notification.additionalData!["iv"],
+      var map = decript(result.notification.additionalData!["abc"], result.notification.additionalData!["iv"],
           GlobalMemory.to.institution.idinstitucion);
-      var notification =
-          NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+      var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
       GlobalMemory.to.dataNotification = notification;
       if (Get.isRegistered<DashboardController>()) {
         if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
@@ -67,8 +63,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
     }
   });
 
-  OneSignal.shared.setNotificationWillShowInForegroundHandler(
-      (OSNotificationReceivedEvent event) {
+  OneSignal.shared.setNotificationWillShowInForegroundHandler((OSNotificationReceivedEvent event) {
     // print('FOREGROUND HANDLER CALLED WITH: ${event}');
 
     /// Display Notification, send null to not display
@@ -77,12 +72,9 @@ Future<void> inicializeOneSignal(String apiKey) async {
     try {
       if (Get.isRegistered<HomeController>()) {
         // para el representante o estudiante,  tengo que preguntar porque puede que la app este terminada y para mas que todo es para no generar errores inecesarios
-        var map = decript(
-            event.notification.additionalData!["abc"],
-            event.notification.additionalData!["iv"],
+        var map = decript(event.notification.additionalData!["abc"], event.notification.additionalData!["iv"],
             GlobalMemory.to.institution.idinstitucion);
-        var notification =
-            NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
         if (notification.comunicacionBidireccional) {
           // si tengo registrada pa page del detail de la comunicacion
@@ -104,8 +96,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
             }
           }
         } else {
-          if (notification.idpersonaEstudiante !=
-              dashboardController.representativeSelected?.idpersonaEstudiante) {
+          if (notification.idpersonaEstudiante != dashboardController.representativeSelected?.idpersonaEstudiante) {
             return;
           }
           var hc = Get.find<HomeController>();
@@ -121,18 +112,14 @@ Future<void> inicializeOneSignal(String apiKey) async {
         // para el personal
       } else if (Get.isRegistered<HomePersonalController>()) {
         // si es para el personal, tengo que preguntar porque puede que la app este terminada y para mas que todo es para no generar errores inecesarios`
-        var map = decript(
-            event.notification.additionalData!["abc"],
-            event.notification.additionalData!["iv"],
+        var map = decript(event.notification.additionalData!["abc"], event.notification.additionalData!["iv"],
             GlobalMemory.to.institution.idinstitucion);
-        var notification =
-            NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
         // si tengo registrado la page personal detail comunication controller
         if (Get.isRegistered<PersonalComunicationChatController>()) {
           var pccc = Get.find<PersonalComunicationChatController>();
-          if (pccc.comunication.idEncabezado ==
-              notification.datos.idEncabezado) {
+          if (pccc.comunication.idEncabezado == notification.datos.idEncabezado) {
             // esto no hay que hacer porque es una respuesta del repre no es la mia misma jeje
             // var respuesta = pcdc.messagesWidget.firstWhereOrNull((element) =>
             //     element.idMessage == pcdc.idResponseSelected.value);
@@ -166,8 +153,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
           action: "notifiction",
           error: e.toString(),
           stackTrace: s.toString(),
-          proceso:
-              "setNotificationWillShowInForegroundHandler one_signal_service",
+          proceso: "setNotificationWillShowInForegroundHandler one_signal_service",
           token: dashboardController.modules.token);
     }
   });
@@ -203,8 +189,7 @@ decript(String encripted, String ivApi, int idInstitution) {
   final key = aes.Key.fromUtf8(mykey);
   final iv = aes.IV.fromUtf8(ivApi);
 
-  final encrypter =
-      aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
+  final encrypter = aes.Encrypter(aes.AES(key, mode: aes.AESMode.cbc, padding: 'PKCS7'));
 
   final decrypted = encrypter.decrypt64(encripted, iv: iv);
 
@@ -218,6 +203,5 @@ decript(String encripted, String ivApi, int idInstitution) {
 }
 
 Future<void> setDeviceId() async {
-  GlobalMemory.to.userIdDevice =
-      await OneSignal.shared.getDeviceState().then((value) => value?.userId);
+  GlobalMemory.to.userIdDevice = await OneSignal.shared.getDeviceState().then((value) => value?.userId);
 }

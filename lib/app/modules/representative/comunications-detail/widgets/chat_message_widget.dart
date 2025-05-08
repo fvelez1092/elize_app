@@ -13,7 +13,7 @@ class ChatMessage extends StatelessWidget {
   // final int idMessage;
   final bool isMyMessage;
   final RxList<Respuesta>? subrespuestas;
-  final AnimationController animationController;
+  final AnimationController? animationController;
   final RxInt? idSelected;
   final FocusNode? fn;
   final String? namePrev;
@@ -22,7 +22,7 @@ class ChatMessage extends StatelessWidget {
     Key? key,
     // required this.text,
     required this.r,
-    required this.animationController,
+    this.animationController,
     required this.isMyMessage,
     // required this.nombre,
     // required this.idMessage,
@@ -37,17 +37,22 @@ class ChatMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // final authService= Provider.of<AuthService>(context, listen: false);
-    return FadeTransition(
-      opacity: animationController,
-      child: SizeTransition(
-        sizeFactor: CurvedAnimation(parent: animationController, curve: Curves.easeOut),
-        child: isMyMessage
-            ? _myMessage()
-            : GlobalMemory.to.isPersonal
-                ? _notMyMessagePersonal()
-                : _notMyMessage(),
-      ),
-    );
+    return isMyMessage
+        ? _myMessage()
+        : GlobalMemory.to.isPersonal
+            ? _notMyMessagePersonal()
+            : _notMyMessage();
+  }
+
+  Widget animated(Widget child) {
+    if (animationController != null) {
+      return FadeTransition(
+          opacity: animationController!,
+          child: SizeTransition(
+              sizeFactor: CurvedAnimation(parent: animationController!, curve: Curves.easeOut), child: child));
+    } else {
+      return child;
+    }
   }
 
   Widget respondable(Widget child) {
