@@ -26,9 +26,11 @@ class InputBoxChatWidget extends StatelessWidget {
           Flexible(
             child: TextField(
               onTap: onTap as void Function()?,
-              cursorHeight: 22,
+              cursorHeight: 20,
               style: const TextStyle(color: Colors.black87, fontSize: 14),
               controller: textController,
+              keyboardType: TextInputType.multiline,
+              maxLines: null,
               onSubmitted: (_) {
                 _handleSubmitted(textController.text);
 
