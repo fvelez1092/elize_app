@@ -35,7 +35,7 @@ class ComunicationWidget extends StatelessWidget {
             style: TextStyle(
               color: Get.theme.colorScheme.primaryContainer,
               fontSize: Get.height < 700
-                  ? 10
+                  ? 11
                   : Get.height < 750
                       ? 12
                       : 14,
@@ -45,7 +45,7 @@ class ComunicationWidget extends StatelessWidget {
           ),
           SizedBox(
               height: Get.height < 700
-                  ? 3
+                  ? 4
                   : Get.height < 750
                       ? 5
                       : 7),
@@ -54,7 +54,7 @@ class ComunicationWidget extends StatelessWidget {
             style: TextStyle(
                 color: Get.theme.colorScheme.onPrimary,
                 fontSize: Get.height < 700
-                    ? 8
+                    ? 9
                     : Get.height < 750
                         ? 10
                         : 12,
@@ -64,7 +64,7 @@ class ComunicationWidget extends StatelessWidget {
           ),
           SizedBox(
               height: Get.height < 700
-                  ? 3
+                  ? 4
                   : Get.height < 750
                       ? 5
                       : 7),
@@ -74,9 +74,8 @@ class ComunicationWidget extends StatelessWidget {
                 child: _buildDate(),
               ),
               Row(
-                
                 children: [
-                   if (comunication.respuesta??false)
+                  if (comunication.respuesta ?? false)
                     // const SizedBox(width: 5),
                     Icon(
                       Icons.chat_outlined,
@@ -90,10 +89,8 @@ class ComunicationWidget extends StatelessWidget {
                               ? 15
                               : 18,
                     ),
-                  if ((comunication.archivos is bool &&
-                          comunication.archivos) ||
-                      (comunication.archivos is List &&
-                          comunication.archivos.isNotEmpty))
+                  if ((comunication.archivos is bool && comunication.archivos) ||
+                      (comunication.archivos is List && comunication.archivos.isNotEmpty))
 
                     // rotate 90 degree
                     Transform.rotate(
@@ -110,16 +107,11 @@ class ComunicationWidget extends StatelessWidget {
                         // fontWeight: FontWeight.bold,
                       ),
                     ),
-                  if (comunication.prioridadComunicacion !=
-                      PrioridadComunicacion.normal)
+                  if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
                     // const SizedBox(width: 5),
                     Icon(
-                      comunication.prioridadComunicacion ==
-                              PrioridadComunicacion.urgente
-                          ? Icons.error
-                          : Icons.warning,
-                      color: comunication.prioridadComunicacion ==
-                              PrioridadComunicacion.urgente
+                      comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error : Icons.warning,
+                      color: comunication.prioridadComunicacion == PrioridadComunicacion.urgente
                           ? Get.theme.colorScheme.onError
                           : ColorsApp.warning,
                       size: Get.height < 700
@@ -146,7 +138,7 @@ class ComunicationWidget extends StatelessWidget {
       style: TextStyle(
         color: Get.theme.colorScheme.onSecondary,
         fontSize: Get.height < 700
-            ? 8
+            ? 9
             : Get.height < 750
                 ? 10
                 : 12,
