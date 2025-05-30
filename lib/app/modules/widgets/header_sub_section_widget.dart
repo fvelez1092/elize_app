@@ -32,7 +32,7 @@ class HeaderSubSectionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.background,
+        color: Get.theme.colorScheme.inverseSurface,
         // borderRadius: BorderRadius.circular(10),
       ),
       child: Column(

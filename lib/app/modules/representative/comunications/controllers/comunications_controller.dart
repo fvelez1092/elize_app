@@ -315,7 +315,7 @@ class ComunicationsController extends GetxController {
         controller.comunication = comunication;
         controller.getDetail();
       } else {
-        Get.toNamed(Routes.COMUNICATION_CHAT, arguments: comunication);
+        Get.toNamed(Routes.comunicationChat, arguments: comunication);
       }
     } else {
       if (Get.isRegistered<ComunicationDetailController>()) {

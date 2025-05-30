@@ -21,7 +21,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(children: [
           HeaderSubSectionWidget(
             onTap: () {
@@ -76,13 +76,13 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         if (coment)
           SpeedDialChild(
             child: const Icon(Icons.comment, size: 20),
-            backgroundColor: Get.theme.colorScheme.onBackground,
+            backgroundColor: Get.theme.colorScheme.onSurface,
             labelWidget: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               margin: const EdgeInsets.only(right: 15),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: Get.theme.colorScheme.background,
+                color: Get.theme.colorScheme.inverseSurface,
               ),
               child: const Text(
                 'Agregar comentario',
@@ -97,13 +97,13 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
               angle: 90 * 3.1416 / 180,
               child: const Icon(Icons.attach_file, size: 20),
             ),
-            backgroundColor: Get.theme.colorScheme.onBackground,
+            backgroundColor: Get.theme.colorScheme.onSurface,
             labelWidget: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               margin: const EdgeInsets.only(right: 15),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: Get.theme.colorScheme.background,
+                color: Get.theme.colorScheme.inverseSurface,
               ),
               child: const Text(
                 'Actualizar archivos',

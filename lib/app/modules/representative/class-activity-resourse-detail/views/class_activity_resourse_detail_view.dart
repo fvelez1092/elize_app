@@ -18,7 +18,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -80,7 +80,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
         ),
         SizedBox(height: Get.height < 750 ? 12 : 15),
         Divider(
-          color: Get.theme.colorScheme.background,
+          color: Get.theme.colorScheme.inverseSurface,
           thickness: 2,
           height: 2,
         ),
@@ -89,7 +89,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
           padding: const EdgeInsets.only(right: 20, left: 20, bottom: 20),
           child: Container(
             decoration: BoxDecoration(
-              color: Get.theme.colorScheme.onBackground,
+              color: Get.theme.colorScheme.onSurface,
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.all(Get.height < 750 ? 15 : 17),

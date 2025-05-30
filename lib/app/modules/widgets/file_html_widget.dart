@@ -21,7 +21,7 @@ class FileHtmlWidget extends StatelessWidget {
     return ItemSplashWidget(
       onTap: () => launchUrlU(urlFile),
       decoration: BoxDecoration(
-          color: isDark ? Get.theme.colorScheme.onBackground : Get.theme.colorScheme.surface,
+          color: isDark ? Get.theme.colorScheme.onInverseSurface : Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(100)),
       child: Container(
           // alignment: Alignment.center,

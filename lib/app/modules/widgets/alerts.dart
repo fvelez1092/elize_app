@@ -202,17 +202,16 @@ void showSelectDateTime({
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if(showSubtitle)...[
-
-          const Text(
-            "Establece la fecha para enviar la actividad a los estudiantes",
-            style: TextStyle(
-              fontWeight: FontWeight.normal,
-              fontSize: 12,
+          if (showSubtitle) ...[
+            const Text(
+              "Establece la fecha para enviar la actividad a los estudiantes",
+              style: TextStyle(
+                fontWeight: FontWeight.normal,
+                fontSize: 12,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 15),
+            const SizedBox(height: 15),
           ],
           Wrap(
             // alignment: WrapAlignment.center,
@@ -229,7 +228,7 @@ void showSelectDateTime({
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    color: Get.theme.colorScheme.onBackground,
+                    color: Get.theme.colorScheme.onInverseSurface,
                   ),
                   // height: 45,
                   // width: 150,
@@ -256,7 +255,7 @@ void showSelectDateTime({
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    color: Get.theme.colorScheme.onBackground,
+                    color: Get.theme.colorScheme.onInverseSurface,
                   ),
                   // height: 45,
                   // width: 150,

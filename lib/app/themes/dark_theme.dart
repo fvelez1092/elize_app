@@ -43,18 +43,16 @@ final darkTheme = ThemeData(
     primaryContainer: ColorsApp.negroTitles,
     secondary: ColorsApp.blue,
     secondaryContainer: ColorsApp.backsnack,
-    surface: Color(0XFFFFFFFF), //white
-    background: ColorsApp.background,
+    surface: Color(0XFFFFFFFF),
     error: ColorsApp.red,
     onPrimary: ColorsApp.titles, //letters
     onSecondary: ColorsApp.titlesSecundary,
     onSurface: Color(0xff5F6368),
-    onBackground: ColorsApp.lightGrey,
     onPrimaryContainer: Color(0xff0080F6),
     onSecondaryContainer: ColorsApp.cyan,
     // onInverseSurface: ColorsApp.success,
     onError: ColorsApp.red,
-    
+
     brightness: Brightness.light,
   ),
 );

@@ -100,8 +100,8 @@ class RoomClassTaskView extends GetView<RoomClassTaskController> {
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: Get.height < 750 ? 70 : 80,
-                      width: Get.height < 750 ? 70 : 80,
+                      // height: Get.height < 750 ? 70 : 80,
+                      // width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(

@@ -24,7 +24,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
         !controller.isLoading.value ? Get.back() : null;
       },
       child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: SafeArea(
             child: RefreshIndicator(
               onRefresh: () async {
@@ -67,7 +67,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
                                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                                   textTitle: "Sin actividades pendientes",
                                   textSubtitle: "¡Genial!, no tienes actividades por revisar",
-                                  height: Get.height < 750 ? 70 : 80,
+                                  // height: Get.height < 750 ? 70 : 80,
                                   width: Get.height < 750 ? 70 : 80,
                                 ),
                               )

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ContainerTag extends StatelessWidget {
-  const ContainerTag({super.key, required this.child, this.color, this.onPressed, this.padding, this.tag = true, this.borderRadius});
+  const ContainerTag(
+      {super.key, required this.child, this.color, this.onPressed, this.padding, this.tag = true, this.borderRadius});
   final Widget child;
   final Color? color;
   final VoidCallback? onPressed;
@@ -25,8 +26,8 @@ class ContainerTag extends StatelessWidget {
         ? Container(
             padding: padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
-              color: color ?? Get.theme.colorScheme.background,
-              borderRadius:borderRadius?? BorderRadius.circular(50),
+              color: color ?? Get.theme.colorScheme.surface,
+              borderRadius: borderRadius ?? BorderRadius.circular(50),
               // border: Border.all(
               //   color: madePayment.idestadoMovimiento == 2
               //       ? ColorsApp.success

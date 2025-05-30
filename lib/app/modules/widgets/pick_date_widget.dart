@@ -38,7 +38,7 @@ class PickDateWidget extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.onBackground,
+          color: Get.theme.colorScheme.onInverseSurface,
         ),
         alignment: Alignment.centerLeft,
         child: Obx(

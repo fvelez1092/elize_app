@@ -119,7 +119,7 @@ class CardPayWidget extends StatelessWidget {
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(5)),
               ),
-              fillColor: MaterialStateProperty.all(Get.theme.colorScheme.primary),
+              fillColor: WidgetStateProperty.all(Get.theme.colorScheme.primary),
               // hoverColor: Get.theme.colorScheme.primary,
 
               onChanged: (value) {
@@ -148,7 +148,7 @@ class CardPayWidget extends StatelessWidget {
   Widget disscount(String discount) => Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.onBackground,
+          color: Get.theme.colorScheme.onInverseSurface,
           // boxShadow: [
           //   BoxShadow(
           //     color: Colors.grey.withOpacity(0.5),
@@ -189,7 +189,7 @@ class CardPayWidget extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Get.theme.colorScheme.onBackground,
+              color: Get.theme.colorScheme.onInverseSurface,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,

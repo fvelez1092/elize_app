@@ -10,7 +10,8 @@ class MyButtonWidget extends StatelessWidget {
       this.icon,
       this.height,
       this.fontSize = 16,
-      this.backgroundColor, this.width});
+      this.backgroundColor,
+      this.width});
 
   final Function? onPressed;
   final String text;
@@ -26,7 +27,7 @@ class MyButtonWidget extends StatelessWidget {
     // final width = MediaQuery.of(context).size.width;
     final heightS = MediaQuery.of(context).size.height;
     return SizedBox(
-      width:width?? double.infinity,
+      width: width ?? double.infinity,
       height: height ?? heightS * 0.06,
       child: ElevatedButton(
         // style: ElevatedButton.styleFrom(
@@ -38,10 +39,10 @@ class MyButtonWidget extends StatelessWidget {
         onPressed: onPressed as void Function()?,
 
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(
+          backgroundColor: WidgetStateProperty.all(
             backgroundColor ?? Get.theme.colorScheme.primary,
           ),
-          shape: MaterialStateProperty.all(
+          shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),

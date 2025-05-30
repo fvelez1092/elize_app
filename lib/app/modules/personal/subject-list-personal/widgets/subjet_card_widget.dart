@@ -38,7 +38,7 @@ class SubjetCarWidget extends StatelessWidget {
           Divider(
             height: 1,
             thickness: 1,
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
           const SizedBox(height: 10),
           const Padding(

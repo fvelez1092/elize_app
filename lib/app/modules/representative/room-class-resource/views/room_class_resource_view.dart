@@ -71,8 +71,8 @@ class RoomClassResourceView extends GetView<RoomClassResourceController> {
                       svgDir: urlSvgDontData,
                       textTitle: titledontData,
                       textSubtitle: subtitleDontData,
-                      height: Get.height < 750 ? 70 : 80,
-                      width: Get.height < 750 ? 70 : 80,
+                      // height: Get.height < 750 ? 70 : 80,
+                      // width: Get.height < 750 ? 70 : 80,
                     ),
                   )
                 : ListView.builder(

@@ -1,10 +1,10 @@
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
-import 'package:get/get.dart';
-
+import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
 import 'package:elize/app/modules/comunication-chat/bindings/comunication_chat_binding.dart';
 import 'package:elize/app/modules/comunication-chat/views/comunication_chat_view.dart';
 import 'package:elize/app/modules/personal-comunication-chat/bindings/personal_comunication_chat_binding.dart';
 import 'package:elize/app/modules/personal-comunication-chat/views/personal_comunication_chat_view.dart';
+import 'package:elize/app/modules/personal/html-editor/views/html_editor_view.dart';
 import 'package:elize/app/modules/personal/personal-attendance/bindings/personal_attendance_binding.dart';
 import 'package:elize/app/modules/personal/personal-attendance/views/personal_attendance_view.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/bindings/personal_comunication_detail_binding.dart';
@@ -15,6 +15,7 @@ import 'package:elize/app/modules/representative/class-schedule/bindings/class_s
 import 'package:elize/app/modules/representative/class-schedule/views/class_schedule_view.dart';
 import 'package:elize/app/modules/representative/school-supplies/bindings/school_supplies_binding.dart';
 import 'package:elize/app/modules/representative/school-supplies/views/school_supplies_view.dart';
+import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
 import '../data/models/personal/activity_response_model.dart';
@@ -53,7 +54,6 @@ import '../modules/personal/create-resource/views/create_resource_view.dart';
 import '../modules/personal/home-personal/bindings/home_personal_binding.dart';
 import '../modules/personal/home-personal/views/home_personal_view.dart';
 import '../modules/personal/html-editor/bindings/html_editor_binding.dart';
-import '../modules/personal/html-editor/views/html_editor_view.dart';
 import '../modules/personal/personal-activity/bindings/personal_activity_binding.dart';
 import '../modules/personal/personal-activity/views/personal_activity_view.dart';
 import '../modules/personal/personal-classroom/bindings/personal_classroom_binding.dart';
@@ -120,9 +120,6 @@ import '../modules/representative/room_class_dashboard/bindings/room_class_dashb
 import '../modules/representative/room_class_dashboard/views/room_class_dashboard_view.dart';
 import '../modules/representative/task/bindings/task_binding.dart';
 import '../modules/representative/task/views/task_view.dart';
-
-import 'package:elize/app/data/models/personal/partial_curse_response_model.dart'
-    as personal_partial_curse;
 
 part 'app_routes.dart';
 
@@ -198,7 +195,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.comunicationDetail,
-      page: () => ComunicationDetailView(),
+      page: () => const ComunicationDetailView(),
       arguments: Comunication,
       binding: ComunicationDetailBinding(),
     ),
@@ -375,7 +372,8 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.htmlEditor,
-      page: () => HtmlEditorView(),
+      // page: () => HtmlEditorView(),
+      page: () => MyHtmlEditorView(),
       arguments: String,
       binding: HtmlEditorBinding(),
     ),
@@ -415,16 +413,15 @@ class AppPages {
       binding: ClassScheduleBinding(),
     ),
     GetPage(
-      name: _Paths.COMUNICATION_CHAT,
+      name: _Paths.comunicationChat,
       page: () => const ComunicationChatView(),
       binding: ComunicationChatBinding(),
       arguments: Comunication,
     ),
     GetPage(
-      name: _Paths.PERSONAL_COMUNICATION_CHAT,
-      page: () => const PersonalComunicationChatView(),
-      binding: PersonalComunicationChatBinding(),
-      arguments: PersonalComunication
-    ),
+        name: _Paths.personalComunicationChat,
+        page: () => const PersonalComunicationChatView(),
+        binding: PersonalComunicationChatBinding(),
+        arguments: PersonalComunication),
   ];
 }

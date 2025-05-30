@@ -2,7 +2,8 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class SendComunicationWidget extends StatelessWidget {
   const SendComunicationWidget(
@@ -70,41 +71,44 @@ class SendComunicationWidget extends StatelessWidget {
         ),
         // linea de progresso
         Container(
-          width: double.infinity,
-          height: Get.height < 750 ? 7 : 8,
-          decoration: BoxDecoration(
-            color: Colors.blue[100],
-            borderRadius: BorderRadius.circular(10),
-          ),
-          alignment: Alignment.centerLeft,
-          child:
-              // progresso en base al porcentaje
-              loading
-                  ? SkeletonLine(
-                      style: SkeletonLineStyle(
-                        width: double.infinity,
-                        height: Get.height < 750 ? 7 : 8,
+            width: double.infinity,
+            height: Get.height < 750 ? 7 : 8,
+            decoration: BoxDecoration(
+              color: Colors.blue[100],
+              borderRadius: BorderRadius.circular(10),
+            ),
+            alignment: Alignment.centerLeft,
+            child:
+                // progresso en base al porcentaje
+                // loading
+                //     ? SkeletonLine(
+                //         style: SkeletonLineStyle(
+                //           width: double.infinity,
+                //           height: Get.height < 750 ? 7 : 8,
+                //           borderRadius: BorderRadius.circular(10),
+                //         ),
+                //       )
+                //     :
+                Skeletonizer(
+              enabled: loading,
+              child: Row(
+                children: [
+                  Flexible(
+                    flex: percent.toInt(),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.blue,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                    )
-                  : Row(
-                      children: [
-                        Flexible(
-                          flex: percent.toInt(),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.blue,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                        ),
-                        Flexible(
-                          flex: 100 - percent.toInt(),
-                          child: const SizedBox.shrink(),
-                        ),
-                      ],
                     ),
-        )
+                  ),
+                  Flexible(
+                    flex: 100 - percent.toInt(),
+                    child: const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ))
       ],
     );
   }

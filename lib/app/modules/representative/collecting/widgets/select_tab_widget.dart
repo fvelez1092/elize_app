@@ -92,7 +92,7 @@ class SelectTabWidget extends StatelessWidget {
                   ),
                 ),
               );
-            }).toList(),
+            }),
           ]),
     );
   }

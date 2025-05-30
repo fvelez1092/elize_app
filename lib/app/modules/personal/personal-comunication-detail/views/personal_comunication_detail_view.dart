@@ -14,11 +14,11 @@ class PersonalComunicationDetailView extends GetView<PersonalComunicationDetailC
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         floatingActionButton:
             (controller.comunication.respuesta ?? false) && (controller.comunication.enviarRespuesta ?? false)
                 ? FloatingActionButton(
-                    onPressed: () => Get.toNamed(Routes.PERSONAL_COMUNICATION_CHAT, arguments: controller.comunication),
+                    onPressed: () => Get.toNamed(Routes.personalComunicationChat, arguments: controller.comunication),
                     backgroundColor: Get.theme.colorScheme.primary,
                     child: Icon(
                       Icons.chat_outlined,

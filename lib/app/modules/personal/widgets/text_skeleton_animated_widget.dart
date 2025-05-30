@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class TextSkeletonAnimatedWidet extends StatelessWidget {
   const TextSkeletonAnimatedWidet({
@@ -24,20 +25,25 @@ class TextSkeletonAnimatedWidet extends StatelessWidget {
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 200),
         switchInCurve: Curves.easeIn,
-        child: isLoading
-            ?
-            // skeleton linea
-            SkeletonLine(
-                style: SkeletonLineStyle(
-                  width: width ?? (Get.width * 0.50),
-                  height: height ?? (Get.height < 750 ? 20 : 25),
-                  borderRadius: BorderRadius.circular(5),
-                ),
-              )
-            : Text(
-                value ?? "",
-                style: style ?? TextStyle(fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal),
-              ),
+        child:
+            // isLoading
+            //     ?
+            //     // skeleton linea
+            //     SkeletonLine(
+            //         style: SkeletonLineStyle(
+            //           width: width ?? (Get.width * 0.50),
+            //           height: height ?? (Get.height < 750 ? 20 : 25),
+            //           borderRadius: BorderRadius.circular(5),
+            //         ),
+            //       )
+            //     :
+            Skeletonizer(
+          enabled: isLoading,
+          child: Text(
+            value ?? "texto de prueba",
+            style: style ?? TextStyle(fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal),
+          ),
+        ),
       ),
     );
   }

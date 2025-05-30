@@ -24,7 +24,7 @@ class AddFilesView extends GetView<AddFilesController> {
           !controller.isLoading.value ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: Column(
             children: [
               MyAppBarWidget(
@@ -89,10 +89,8 @@ class AddFilesView extends GetView<AddFilesController> {
           ? SingleChildScrollView(
               child: Column(
                 children: [
-                  ...controller.filesOldView
-                      .map((file) => itemFileOld(file, controller.filesOldView.indexOf(file)))
-                      .toList(),
-                  ...controller.files.map((file) => itemFileNew(file, controller.files.indexOf(file))).toList(),
+                  ...controller.filesOldView.map((file) => itemFileOld(file, controller.filesOldView.indexOf(file))),
+                  ...controller.files.map((file) => itemFileNew(file, controller.files.indexOf(file))),
                 ],
               ),
             )

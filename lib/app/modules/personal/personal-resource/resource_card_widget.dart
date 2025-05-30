@@ -4,7 +4,8 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class ResourceCardWidget extends StatelessWidget {
   const ResourceCardWidget({super.key, required this.resoure, required this.isLoading, this.selected = false});
@@ -31,13 +32,13 @@ class ResourceCardWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Skeleton(
-                isLoading: isLoading.value,
-                skeleton: Container(
-                  height: Get.height < 750 ? 12 : 14,
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                ),
+              Skeletonizer(
+                enabled: isLoading.value,
+                // skeleton: Container(
+                //   height: Get.height < 750 ? 12 : 14,
+                //   decoration:
+                //       BoxDecoration(color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                // ),
                 child: Text(
                   resoure?.nombre ?? "sin nombre",
                   style: TextStyle(
@@ -53,14 +54,14 @@ class ResourceCardWidget extends StatelessWidget {
               SizedBox(
                 height: Get.height < 750 ? 7 : 10,
               ),
-              Skeleton(
-                isLoading: isLoading.value,
-                skeleton: Container(
-                  width: Get.width * 0.6,
-                  height: Get.height < 750 ? 12 : 14,
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                ),
+              Skeletonizer(
+                enabled: isLoading.value,
+                // skeleton: Container(
+                //   width: Get.width * 0.6,
+                //   height: Get.height < 750 ? 12 : 14,
+                //   decoration:
+                //       BoxDecoration(color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                // ),
                 child: Text(
                   "${resoure?.archivos?.length.toString() ?? "sin"} ${resoure?.archivos?.length == 1 ? "archivo" : "archivos"} ",
                   // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
@@ -76,15 +77,20 @@ class ResourceCardWidget extends StatelessWidget {
                 height: Get.height < 750 ? 7 : 10,
               ),
               if (isLoading.value) ...[
-                Skeleton(
-                    isLoading: isLoading.value,
-                    skeleton: Container(
+                Skeletonizer(
+                    enabled: isLoading.value,
+                    // skeleton: Container(
+                    //   width: Get.width,
+                    //   height: Get.height < 750 ? 12 : 14,
+                    //   decoration: BoxDecoration(
+                    //       color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                    // ),
+                    child: Container(
                       width: Get.width,
                       height: Get.height < 750 ? 12 : 14,
                       decoration: BoxDecoration(
-                          color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                    ),
-                    child: const SizedBox.shrink()),
+                          color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                    )),
               ],
               if (resoure?.fechaCreacion != null) ...[
                 Text(

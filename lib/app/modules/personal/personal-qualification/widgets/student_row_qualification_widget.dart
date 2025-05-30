@@ -138,7 +138,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                             //   color: ColorsApp.black,
                             //   width: 1,
                             // ),
-                            color: Get.theme.colorScheme.onBackground,
+                            color: Get.theme.colorScheme.onInverseSurface,
                           ),
                           child:
 

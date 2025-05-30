@@ -23,7 +23,7 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(
           children: [
             MyAppBarWidget(text: "Detalle del pago", onPressedBack: () => Get.back()),

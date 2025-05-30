@@ -19,7 +19,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(children: [
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
@@ -113,7 +113,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
         vertical: GlobalMemory.to.padding.left,
       ),
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.background,
+        color: Get.theme.colorScheme.inverseSurface,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: Column(

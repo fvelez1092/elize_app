@@ -1,7 +1,8 @@
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class SendActivitiesWidget extends StatelessWidget {
   const SendActivitiesWidget(
@@ -46,28 +47,33 @@ class SendActivitiesWidget extends StatelessWidget {
           children: [
             Text("Actividades activas", style: textoStyle),
             const Spacer(),
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 40,
-                      height: Get.height < 750 ? 14 : 16,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  )
-                : Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: ColorsApp.green,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text("$activeActivities",
-                        style: TextStyle(
-                          fontSize: Get.height < 750 ? 14 : 16,
-                          fontWeight: FontWeight.bold,
-                          height: 1,
-                          color: Get.theme.colorScheme.surface,
-                        )),
-                  ),
+            // loading
+            //     ? SkeletonLine(
+            //         style: SkeletonLineStyle(
+            //           width: 40,
+            //           height: Get.height < 750 ? 14 : 16,
+            //           borderRadius: BorderRadius.circular(10),
+            //         ),
+            //       )
+            //     :
+
+            Skeletonizer(
+              enabled: loading,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: ColorsApp.green,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text("$activeActivities",
+                    style: TextStyle(
+                      fontSize: Get.height < 750 ? 14 : 16,
+                      fontWeight: FontWeight.bold,
+                      height: 1,
+                      color: Get.theme.colorScheme.surface,
+                    )),
+              ),
+            ),
           ],
         ),
         SizedBox(
@@ -86,16 +92,17 @@ class SendActivitiesWidget extends StatelessWidget {
             // Text("Actividades y estudiantes sin calificar", style: textoStyle),
             Text("Tareas", style: textoStyle),
             const Spacer(),
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  )
-                // : Text("$withoutQualification", style: styleNumber),
-                : Text("$allActivities", style: styleNumber),
+            // loading
+            //     ? SkeletonLine(
+            //         style: SkeletonLineStyle(
+            //           width: 30,
+            //           height: Get.height < 750 ? 14 : 16,
+            //           borderRadius: BorderRadius.circular(10),
+            //         ),
+            //       )
+            // : Text("$withoutQualification", style: styleNumber),
+            // :
+            Skeletonizer(enabled: loading, child: Text("$allActivities", style: styleNumber)),
           ],
         ),
         SizedBox(
@@ -106,16 +113,21 @@ class SendActivitiesWidget extends StatelessWidget {
             // Text("Estudiantes con correcciones pendientes", style: textoStyle),
             Text("Recursos", style: textoStyle),
             const Spacer(),
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  )
-                // : Text("$correctedActivities", style: styleNumber),
-                : Text("$resources", style: styleNumber),
+            // loading
+            //     ? SkeletonLine(
+            //         style: SkeletonLineStyle(
+            //           width: 30,
+            //           height: Get.height < 750 ? 14 : 16,
+            //           borderRadius: BorderRadius.circular(10),
+            //         ),
+            //       )
+            //     // : Text("$correctedActivities", style: styleNumber),
+            //     :
+
+            Skeletonizer(
+              enabled: loading,
+              child: Text("$resources", style: styleNumber),
+            )
           ],
         ),
         SizedBox(
@@ -126,16 +138,20 @@ class SendActivitiesWidget extends StatelessWidget {
             // Text("Estuduantes que no han entregado", style: textoStyle),
             Text("Incidencias", style: textoStyle),
             const Spacer(),
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  )
-                // : Text("$dontSendActivities", style: styleNumber),
-                : Text("$incidents", style: styleNumber),
+            // loading
+            //     ? SkeletonLine(
+            //         style: SkeletonLineStyle(
+            //           width: 30,
+            //           height: Get.height < 750 ? 14 : 16,
+            //           borderRadius: BorderRadius.circular(10),
+            //         ),
+            //       )
+            //     // : Text("$dontSendActivities", style: styleNumber),
+            //     :
+            Skeletonizer(
+              enabled: loading,
+              child: Text("$incidents", style: styleNumber),
+            )
           ],
         ),
         SizedBox(
@@ -146,16 +162,19 @@ class SendActivitiesWidget extends StatelessWidget {
             // Text("Estuduantes que no han entregado", style: textoStyle),
             Text("Justificaciones", style: textoStyle),
             const Spacer(),
-            loading
-                ? SkeletonLine(
-                    style: SkeletonLineStyle(
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  )
-                // : Text("$dontSendActivities", style: styleNumber),
-                : Text("$justifications", style: styleNumber),
+            // loading
+            //     ? SkeletonLine(
+            //         style: SkeletonLineStyle(
+            //           width: 30,
+            //           height: Get.height < 750 ? 14 : 16,
+            //           borderRadius: BorderRadius.circular(10),
+            //         ),
+            //       )
+            //     // : Text("$dontSendActivities", style: styleNumber),
+            //     : 
+                Skeletonizer(
+                  enabled: loading,
+                  child:Text("$justifications", style: styleNumber),)
           ],
         ),
       ],

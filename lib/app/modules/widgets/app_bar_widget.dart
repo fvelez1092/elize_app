@@ -28,7 +28,7 @@ class AppBarWidget extends StatelessWidget {
             onTap: onPressedBack,
             child: Container(
               decoration: BoxDecoration(
-                color: Get.theme.colorScheme.background,
+                color: Get.theme.colorScheme.inverseSurface,
                 borderRadius: const BorderRadius.all(Radius.circular(50)),
               ),
               padding: const EdgeInsets.all(7),

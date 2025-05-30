@@ -14,7 +14,7 @@ class StatePayWidget extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
             borderRadius: BorderRadius.circular(50),
             // border: Border.all(
             //   color: madePayment.idestadoMovimiento == 2
@@ -26,9 +26,7 @@ class StatePayWidget extends StatelessWidget {
           child: Text(
             madePayment.estadoMovimiento,
             style: TextStyle(
-              color: madePayment.idestadoMovimiento == 2
-                  ? ColorsApp.success
-                  : Get.theme.colorScheme.onSurface,
+              color: madePayment.idestadoMovimiento == 2 ? ColorsApp.success : Get.theme.colorScheme.onSurface,
               fontWeight: FontWeight.w700,
               fontSize: 12,
             ),

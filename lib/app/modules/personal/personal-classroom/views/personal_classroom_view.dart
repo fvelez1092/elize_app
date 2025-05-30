@@ -7,7 +7,8 @@ import 'package:elize/app/modules/personal/widgets/period_partial_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 import '../controllers/personal_classroom_controller.dart';
 
@@ -37,20 +38,21 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
           Expanded(
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              child: Obx(
-                () => Skeleton(
-                  isLoading: homeController.isLoadingDP.value,
-                  skeleton: const SkeletonWidget(),
-                  child: Obx(
-                    () => Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      // ignore: invalid_use_of_protected_member
-                      children: _buildList(
+              child: Skeletonizer(
+                enabled: homeController.isLoadingDP.value,
+                // skeleton: const SkeletonWidget(),
+
+                child: Obx(
+                  () => homeController.isLoadingDP.value
+                      ? const SkeletonWidget()
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           // ignore: invalid_use_of_protected_member
-                          cursosParalelos: controller.cursosParalelosView.value,
-                          cursos: controller.dataPartial?.cursos ?? []),
-                    ),
-                  ),
+                          children: _buildList(
+                              // ignore: invalid_use_of_protected_member
+                              cursosParalelos: controller.cursosParalelosView.value,
+                              cursos: controller.dataPartial?.cursos ?? []),
+                        ),
                 ),
               ),
             ),

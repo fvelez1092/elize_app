@@ -19,7 +19,7 @@ class PersonalComunicationDetailController extends GetxController {
 
   // final responses = <Respuesta>[].obs;
 
-  ExpansionTileController controllerExpantioTile = ExpansionTileController();
+  ExpansibleController controllerExpantioTile = ExpansibleController();
 
   PersonalComunicationDetailController({
     required this.pp,

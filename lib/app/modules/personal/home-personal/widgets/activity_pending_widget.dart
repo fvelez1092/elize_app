@@ -6,7 +6,8 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class ActivityPendingWidget extends StatelessWidget {
   const ActivityPendingWidget({super.key, required this.activity, this.loading = true});
@@ -15,9 +16,9 @@ class ActivityPendingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Skeleton(
-      isLoading: loading,
-      skeleton: skeleton(),
+    return Skeletonizer(
+      enabled: loading,
+      // skeleton: skeleton(),
       child: activity == null
           ? const SizedBox.shrink()
           : Column(
@@ -78,7 +79,7 @@ class ActivityPendingWidget extends StatelessWidget {
                 ),
                 if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0) ...[
                   ContainerTag(
-                    color: Get.theme.colorScheme.background,
+                    color: Get.theme.colorScheme.inverseSurface,
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     child: Text(
                       "${activity?.totalCorrecciones ?? 0} correccion",

@@ -28,45 +28,46 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  cached_network_image: ^3.3.1
-  connectivity_plus: ^6.0.3
-  cupertino_icons: ^1.0.2
+  cached_network_image: ^3.4.1
+  connectivity_plus: ^6.1.4
+  cupertino_icons: ^1.0.8
   d_chart: 2.3.0
-  encrypt: ^5.0.1
-  file_picker: ^6.1.1
+  encrypt: ^5.0.3
+  file_picker: ^10.1.9
   # fl_chart: ^0.36.2
   flutter:
     sdk: flutter
   # flutter_downloader: ^1.10.2
   flutter_easyloading: ^3.0.5
-  flutter_localization: ^0.2.0
+  flutter_localization: ^0.3.2
   # flutter_quill: ^8.1.1
   flutter_speed_dial: ^7.0.0
-  flutter_widget_from_html: ^0.15.2
-  get: ^4.6.5
+  flutter_widget_from_html: ^0.16.0
+  get: ^4.7.2
   get_storage: ^2.1.1
   google_fonts: ^6.2.1
   # hex: ^0.2.0
-  image_picker: ^1.1.1
-  intl: ^0.18.0
-  mime: ^1.0.4
-  onesignal_flutter: ^3.5.0
-  open_filex: ^4.6.0
+  image_picker: ^1.1.2
+  intl: ^0.20.0
+  light_html_editor: ^0.4.7
+  mime: ^2.0.0
+  onesignal_flutter: ^5.3.2
+  open_filex: ^4.7.0
   password_hash_plus: ^4.0.0
   # permission_handler: ^10.2.0
-  path_provider: ^2.1.4
-  pdf: ^3.11.2
-  quill_html_editor: ^2.2.8
-  skeletonizer: ^1.4.2
-  skeletons: 0.0.3
+  path_provider: ^2.1.5
+  pdf: ^3.11.3
+  # quill_html_editor: ^2.2.8
+  skeletonizer: ^2.0.1
+  # skeletons: 0.0.3
   table_calendar: ^3.0.9
   table_sticky_headers: ^2.0.5
-  upgrader: ^10.2.0
-  url_launcher: ^6.3.0
+  upgrader: ^11.4.0
+  url_launcher: ^6.3.1
 
 dev_dependencies:
-  flutter_launcher_icons: "^0.13.1"
-  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.14.3
+  flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
 

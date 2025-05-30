@@ -32,7 +32,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.onBackground,
+        color: Get.theme.colorScheme.onInverseSurface,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(

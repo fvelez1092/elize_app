@@ -40,7 +40,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
-          color: color ?? Get.theme.colorScheme.onBackground,
+          color: color ?? Get.theme.colorScheme.onInverseSurface,
         ),
         alignment: Alignment.center,
         child: list.isNotEmpty

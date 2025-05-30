@@ -20,7 +20,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -39,7 +39,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -58,7 +58,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -77,7 +77,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -96,7 +96,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -115,7 +115,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -134,7 +134,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
@@ -167,7 +167,7 @@ class TagComunicationWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(

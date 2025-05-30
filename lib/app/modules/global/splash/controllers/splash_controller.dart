@@ -83,7 +83,7 @@ class SplashController extends GetxController {
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             // plataforma: "MÓVIL",
-            serie: GlobalMemory.to.userIdDevice!,
+            serie: GlobalMemory.to.userIdDevice ?? "",
             showLoading: false);
         loading.value = false;
         if (response.ok) {
@@ -192,7 +192,7 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         // plataforma: "MÓVIL",
-        serie: GlobalMemory.to.userIdDevice!,
+        serie: GlobalMemory.to.userIdDevice ?? "",
         ifFirst: true);
     if (showLoading) {
       await EasyLoading.dismiss();

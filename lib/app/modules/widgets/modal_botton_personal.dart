@@ -375,7 +375,7 @@ modalBottomViewStudents(
                       const SizedBox(
                         height: 10,
                       ),
-                      ...students.map((e) => ItemStudentComunicationWidget(student: e)).toList()
+                      ...students.map((e) => ItemStudentComunicationWidget(student: e))
                     ],
                   )),
             ],

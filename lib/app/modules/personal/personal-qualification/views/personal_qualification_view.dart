@@ -40,7 +40,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
           canPop ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: RefreshIndicator(
             onRefresh: () async {
               if (controller.isLoading.value) return;
@@ -174,7 +174,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
               const SizedBox(width: 5),
               Container(
                   decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.onBackground,
+                    color: Get.theme.colorScheme.onSurface,
                     borderRadius: BorderRadius.circular(100),
                   ),
                   child: Padding(
@@ -245,7 +245,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                           },
                           child: Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onBackground,
+                                color: Get.theme.colorScheme.onInverseSurface,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Padding(
@@ -272,7 +272,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                           },
                           child: Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onBackground,
+                                color: Get.theme.colorScheme.onSurface,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Padding(
@@ -294,7 +294,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
             height: Get.height < 750 ? 7 : 10,
           ),
           Divider(
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
             thickness: 1,
             height: 1,
           )

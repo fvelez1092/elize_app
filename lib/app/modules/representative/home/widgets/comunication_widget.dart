@@ -22,7 +22,7 @@ class ComunicationWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: Get.theme.colorScheme.surface,
-        // color: Get.theme.colorScheme.onBackground,
+        // color: Get.theme.colorScheme.onInverseSurface,
         // border onley left
       ),
       child: Column(

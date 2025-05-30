@@ -8,12 +8,12 @@ import 'package:get/get.dart';
 import '../controllers/institutional_repository_controller.dart';
 
 class InstitutionalRepositoryView extends GetView<InstitutionalRepositoryController> {
-  const InstitutionalRepositoryView({Key? key}) : super(key: key);
+  const InstitutionalRepositoryView({super.key});
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(
           children: [
             MyAppBarWidget(

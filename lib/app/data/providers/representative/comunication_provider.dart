@@ -17,8 +17,8 @@ class ComunicationProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
+    httpClient.baseUrl =
+        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

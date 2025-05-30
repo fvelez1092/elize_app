@@ -19,7 +19,7 @@ class ChatMessage extends StatelessWidget {
   final String? namePrev;
 
   ChatMessage({
-    Key? key,
+    super.key,
     // required this.text,
     required this.r,
     this.animationController,
@@ -30,7 +30,7 @@ class ChatMessage extends StatelessWidget {
     this.subrespuestas,
     required this.fn,
     this.namePrev,
-  }) : super(key: key);
+  });
 
   final offset = 0.0.obs;
 
@@ -178,7 +178,7 @@ class ChatMessage extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.onBackground,
+                      color: Get.theme.colorScheme.onInverseSurface,
                       borderRadius: const BorderRadius.only(
                         topRight: Radius.circular(10),
                         bottomLeft: Radius.circular(10),

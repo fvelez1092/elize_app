@@ -5,8 +5,8 @@ import '../controllers/html_editor_controller.dart';
 class HtmlEditorBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<HtmlEditorController>(
-      () => HtmlEditorController(),
+    Get.lazyPut<MyHtmlEditorController>(
+      () => MyHtmlEditorController(),
     );
   }
 }

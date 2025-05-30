@@ -154,7 +154,7 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
             ? ContainerTag(
                 borderRadius: BorderRadius.circular(15),
                 padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                color: Get.theme.colorScheme.onBackground,
+                color: Get.theme.colorScheme.onInverseSurface,
                 child: const Text(
                   "Esta conversación ha finalizado, por lo tanto ya no podrás enviar respuestas.",
                   style: TextStyle(color: ColorsApp.success, fontStyle: FontStyle.italic),

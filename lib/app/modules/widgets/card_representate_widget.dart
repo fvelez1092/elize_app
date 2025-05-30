@@ -38,7 +38,9 @@ class CardRepresentateWidget extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: isSelected != null && isSelected! ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
+          color: isSelected != null && isSelected!
+              ? Get.theme.colorScheme.primary
+              : Get.theme.colorScheme.onInverseSurface,
           // color: Colors.red,
         ),
         child: Row(

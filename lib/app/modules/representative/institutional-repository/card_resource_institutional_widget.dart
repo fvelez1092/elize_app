@@ -5,7 +5,8 @@ import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class CardResourceInstitutionalWidget extends StatelessWidget {
   const CardResourceInstitutionalWidget({
@@ -29,52 +30,56 @@ class CardResourceInstitutionalWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left, vertical: 10),
       width: Get.width,
       margin: const EdgeInsets.only(bottom: 10),
-      child: Skeleton(
-        isLoading: loading,
-        skeleton: _skeleton(),
-        child: resource == null
-            ? const SizedBox.shrink()
-            : SizedBox(
-                width: double.infinity,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(
-                    resource!.nombre ?? '',
-                    style: TextStyle(
-                        fontSize: Get.height < 750 ? 12 : 14,
-                        fontWeight: FontWeight.w700,
-                        color: Get.theme.colorScheme.onSurface),
+      child: Skeletonizer(
+        enabled: loading,
+        // skeleton: _skeleton(),
+        child:
+            // resource == null
+            //     ? const SizedBox.shrink()
+            //     :
+            loading
+                ? _skeleton()
+                : SizedBox(
+                    width: double.infinity,
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(
+                        resource!.nombre ?? '',
+                        style: TextStyle(
+                            fontSize: Get.height < 750 ? 12 : 14,
+                            fontWeight: FontWeight.w700,
+                            color: Get.theme.colorScheme.onSurface),
+                      ),
+                      if (resource!.descripcion != null && resource!.descripcion!.isNotEmpty) ...[
+                        SizedBox(
+                          height: Get.height < 750 ? 7 : 10,
+                        ),
+                        // Text(
+                        //   resource!.descripcion ?? '',
+                        //   style: TextStyle(
+                        //       fontSize: Get.height < 750 ? 12 : 14,
+                        //       fontWeight: FontWeight.w400,
+                        //       color: Get.theme.colorScheme.onSurface),
+                        // ),
+                        HtmlWidget(
+                          resource!.descripcion!,
+                          textStyle: TextStyle(
+                              fontSize: Get.height < 750 ? 12 : 14,
+                              fontWeight: FontWeight.w400,
+                              color: Get.theme.colorScheme.onSurface),
+                        ),
+                      ],
+                      if (resource!.archivo != null) ...[
+                        SizedBox(
+                          height: Get.height < 750 ? 7 : 10,
+                        ),
+                        FileHtmlWidget(
+                          name: resource!.archivo!.nombre,
+                          urlFile: resource!.archivo!.path,
+                          isDark: true,
+                        )
+                      ]
+                    ]),
                   ),
-                  if (resource!.descripcion != null && resource!.descripcion!.isNotEmpty) ...[
-                    SizedBox(
-                      height: Get.height < 750 ? 7 : 10,
-                    ),
-                    // Text(
-                    //   resource!.descripcion ?? '',
-                    //   style: TextStyle(
-                    //       fontSize: Get.height < 750 ? 12 : 14,
-                    //       fontWeight: FontWeight.w400,
-                    //       color: Get.theme.colorScheme.onSurface),
-                    // ),
-                    HtmlWidget(
-                      resource!.descripcion!,
-                      textStyle: TextStyle(
-                          fontSize: Get.height < 750 ? 12 : 14,
-                          fontWeight: FontWeight.w400,
-                          color: Get.theme.colorScheme.onSurface),
-                    ),
-                  ],
-                  if (resource!.archivo != null) ...[
-                    SizedBox(
-                      height: Get.height < 750 ? 7 : 10,
-                    ),
-                    FileHtmlWidget(
-                      name: resource!.archivo!.nombre,
-                      urlFile: resource!.archivo!.path,
-                      isDark: true,
-                    )
-                  ]
-                ]),
-              ),
       ),
     );
   }
@@ -89,7 +94,7 @@ class CardResourceInstitutionalWidget extends StatelessWidget {
           height: Get.height < 750 ? 17 : 20,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
         SizedBox(
@@ -100,7 +105,7 @@ class CardResourceInstitutionalWidget extends StatelessWidget {
           height: Get.height < 750 ? 10 : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
         SizedBox(
@@ -111,7 +116,7 @@ class CardResourceInstitutionalWidget extends StatelessWidget {
           height: Get.height < 750 ? 18 : 22,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
       ],

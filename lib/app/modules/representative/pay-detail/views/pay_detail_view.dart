@@ -10,7 +10,7 @@ import 'package:intl/intl.dart';
 import '../controllers/pay_detail_controller.dart';
 
 class PayDetailView extends GetView<PayDetailController> {
-  const PayDetailView({Key? key}) : super(key: key);
+  const PayDetailView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class PayDetailView extends GetView<PayDetailController> {
         fontSize: Get.height < 750 ? 13 : 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -108,10 +108,10 @@ class PayDetailView extends GetView<PayDetailController> {
       height: 50,
       child: ElevatedButton(
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(
+          backgroundColor: WidgetStateProperty.all(
             Get.theme.colorScheme.primary,
           ),
-          shape: MaterialStateProperty.all(
+          shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
@@ -240,7 +240,7 @@ class PayDetailView extends GetView<PayDetailController> {
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: Get.theme.colorScheme.onBackground,
+                  color: Get.theme.colorScheme.onSurface,
                   // boxShadow: [
                   //   BoxShadow(
                   //     color: Colors.grey.withOpacity(0.5),

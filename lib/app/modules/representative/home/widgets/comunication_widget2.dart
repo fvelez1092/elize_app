@@ -4,7 +4,8 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class NewComunicationWidget extends StatelessWidget {
   const NewComunicationWidget({super.key, required this.comunication, this.loafing = true});
@@ -15,92 +16,97 @@ class NewComunicationWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     DateTime date = comunication?.fechaComunicacion! ?? DateTime.now();
     // ?? comunication.comunicado2!;
-    return Skeleton(
-      isLoading: loafing,
-      skeleton: skeleton(),
-      child: comunication == null
-          ? const SizedBox.shrink()
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                titleActivitie(),
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
-                Text(
-                  comunication!.asunto!,
-                  maxLines: 2,
-                  style: TextStyle(
-                      fontSize: Get.height < 700
-                          ? 9
-                          : Get.height < 750
-                              ? 10
-                              : 12,
-                      fontWeight: FontWeight.w400,
-                      color: Get.theme.colorScheme.primaryContainer),
-                ),
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
-                // if (comunication!.aulaVirtual.habilitarPlazoExtendido)
+    return Skeletonizer(
+      enabled: loafing,
+      // skeleton: skeleton(),
+      child:
 
-                Row(
+          // comunication == null
+          //     ? const SizedBox.shrink()
+          //     :
+          loafing
+              ? skeleton()
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    if (comunication!.archivos.isNotEmpty)
+                    titleActivitie(),
+                    SizedBox(
+                        height: Get.height < 700
+                            ? 4
+                            : Get.height < 750
+                                ? 7
+                                : 10),
+                    Text(
+                      comunication!.asunto!,
+                      maxLines: 2,
+                      style: TextStyle(
+                          fontSize: Get.height < 700
+                              ? 9
+                              : Get.height < 750
+                                  ? 10
+                                  : 12,
+                          fontWeight: FontWeight.w400,
+                          color: Get.theme.colorScheme.primaryContainer),
+                    ),
+                    SizedBox(
+                        height: Get.height < 700
+                            ? 4
+                            : Get.height < 750
+                                ? 7
+                                : 10),
+                    // if (comunication!.aulaVirtual.habilitarPlazoExtendido)
 
-                      // rotate 90 degree
-                      Transform.rotate(
-                        angle: 215 * 3.14 / 180,
-                        child: const Icon(
-                          Icons.attach_file,
-                          color: ColorsApp.black,
-                          size: 15,
-                          // bold
-                          // fontWeight: FontWeight.bold,
-                        ),
+                    Row(
+                      children: [
+                        if (comunication!.archivos.isNotEmpty)
+
+                          // rotate 90 degree
+                          Transform.rotate(
+                            angle: 215 * 3.14 / 180,
+                            child: const Icon(
+                              Icons.attach_file,
+                              color: ColorsApp.black,
+                              size: 15,
+                              // bold
+                              // fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        if (comunication!.prioridadComunicacion != PrioridadComunicacion.normal)
+                          // const SizedBox(width: 5),
+                          Icon(
+                            comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
+                                ? Icons.error
+                                : Icons.warning,
+                            color: comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
+                                ? Get.theme.colorScheme.onError
+                                : ColorsApp.warning,
+                            size: 15,
+                          )
+                      ],
+                    ),
+                    SizedBox(
+                        height: Get.height < 700
+                            ? 4
+                            : Get.height < 750
+                                ? 7
+                                : 10),
+                    Text(
+                      "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, "
+                      // format 24 hours
+                      "${DateFormat('HH:mm').format(date)}",
+                      style: TextStyle(
+                        fontSize: Get.height < 750
+                            ? 8
+                            : Get.height < 750
+                                ? 8
+                                : 10,
+                        fontWeight: FontWeight.w500,
+                        color: Get.theme.colorScheme.onSecondary,
                       ),
-                    if (comunication!.prioridadComunicacion != PrioridadComunicacion.normal)
-                      // const SizedBox(width: 5),
-                      Icon(
-                        comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
-                            ? Icons.error
-                            : Icons.warning,
-                        color: comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
-                            ? Get.theme.colorScheme.onError
-                            : ColorsApp.warning,
-                        size: 15,
-                      )
+                    )
                   ],
                 ),
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
-                Text(
-                  "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, "
-                  // format 24 hours
-                  "${DateFormat('HH:mm').format(date)}",
-                  style: TextStyle(
-                    fontSize: Get.height < 750
-                        ? 8
-                        : Get.height < 750
-                            ? 8
-                            : 10,
-                    fontWeight: FontWeight.w500,
-                    color: Get.theme.colorScheme.onSecondary,
-                  ),
-                )
-              ],
-            ),
     );
   }
 
@@ -118,7 +124,7 @@ class NewComunicationWidget extends StatelessWidget {
                   : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
         SizedBox(
@@ -136,7 +142,7 @@ class NewComunicationWidget extends StatelessWidget {
                   : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
         SizedBox(
@@ -154,7 +160,7 @@ class NewComunicationWidget extends StatelessWidget {
                   : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
         SizedBox(
@@ -172,7 +178,7 @@ class NewComunicationWidget extends StatelessWidget {
                   : 15,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
           ),
         ),
       ],

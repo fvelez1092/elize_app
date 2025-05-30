@@ -17,7 +17,7 @@ class StudentPickView extends GetView<StudentPickController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.background,
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
       body: SafeArea(
         child: Column(
           children: [
@@ -76,7 +76,7 @@ class StudentPickView extends GetView<StudentPickController> {
                           // const SizedBox(width: 5),
                           Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onBackground,
+                                color: Get.theme.colorScheme.onSurface,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               width: Get.height < 700
@@ -113,7 +113,7 @@ class StudentPickView extends GetView<StudentPickController> {
                     SizedBox(
                       width: double.infinity,
                       child: Divider(
-                        color: Get.theme.colorScheme.background,
+                        color: Get.theme.colorScheme.inverseSurface,
                         thickness: 3,
                         height: 3,
                       ),

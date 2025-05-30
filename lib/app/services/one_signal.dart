@@ -23,10 +23,10 @@ import 'package:onesignal_flutter/onesignal_flutter.dart';
 Future<void> inicializeOneSignal(String apiKey) async {
   //Remove this method to stop OneSignal Debugging
   if (!kReleaseMode) {
-    OneSignal.shared.setLogLevel(OSLogLevel.verbose, OSLogLevel.none);
+     OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
   }
 
-  OneSignal.shared.setNotificationOpenedHandler((OSNotificationOpenedResult result) async {
+  OneSignal.Notifications.addClickListener(( event) async {
     try {
       GlobalMemory.to.haveInstitutions();
       int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
@@ -34,7 +34,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
         Get.offAllNamed(Routes.splash);
         return;
       }
-      var map = decript(result.notification.additionalData!["abc"], result.notification.additionalData!["iv"],
+      var map = decript(event.notification.additionalData!["abc"], event.notification.additionalData!["iv"],
           GlobalMemory.to.institution.idinstitucion);
       var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
       GlobalMemory.to.dataNotification = notification;
@@ -63,11 +63,17 @@ Future<void> inicializeOneSignal(String apiKey) async {
     }
   });
 
-  OneSignal.shared.setNotificationWillShowInForegroundHandler((OSNotificationReceivedEvent event) {
+  OneSignal.Notifications.addForegroundWillDisplayListener(( event) {
     // print('FOREGROUND HANDLER CALLED WITH: ${event}');
 
+    // Reemplazo de setNotificationWillShowInForegroundHandler
+    event.preventDefault(); // Puedes evitar mostrarla automáticamente si quieres
+
+    // Mostrarla manualmente
+    OneSignal.Notifications.displayNotification(event.notification.notificationId);
+
     /// Display Notification, send null to not display
-    event.complete(event.notification);
+    // event.complete(event.notification);
 
     try {
       if (Get.isRegistered<HomeController>()) {
@@ -158,15 +164,15 @@ Future<void> inicializeOneSignal(String apiKey) async {
     }
   });
 
-  OneSignal.shared.setInAppMessageClickedHandler((OSInAppMessageAction action) {
+  OneSignal.InAppMessages.addClickListener((action) {
     //   this.setState(() {
     // });
     //  para que sirve setInAppMessageClickedHandler
     //  https://documentation.onesignal.com/docs/flutter-sdk#section--setinappmessageclickedhandler-
   });
-  await OneSignal.shared.setAppId(apiKey);
+  OneSignal.initialize(apiKey);
 
-  await OneSignal.shared.promptUserForPushNotificationPermission();
+  await OneSignal.Notifications.requestPermission(true);
   // concenso permiso para notificaciones pop up
   // await OneSignal.shared.consentGranted(true);
   // await OneSignal.shared.setRequiresUserPrivacyConsent(true);
@@ -174,7 +180,8 @@ Future<void> inicializeOneSignal(String apiKey) async {
   // iOS-only method to open launch URLs in Safari when set to false
   // if is ios
   if (GetPlatform.isIOS) {
-    await OneSignal.shared.setLaunchURLsInApp(false);
+    // await OneSignal.shared.setLaunchURLsInApp(false);
+     OneSignal.User.pushSubscription.optIn(); // Asegura recepción en iOS
   }
   // OneSignal.shared.setLaunchURLsInApp(false);
 }
@@ -203,5 +210,6 @@ decript(String encripted, String ivApi, int idInstitution) {
 }
 
 Future<void> setDeviceId() async {
-  GlobalMemory.to.userIdDevice = await OneSignal.shared.getDeviceState().then((value) => value?.userId);
+  final deviceState = await OneSignal.User.getOnesignalId();
+  GlobalMemory.to.userIdDevice = deviceState;
 }

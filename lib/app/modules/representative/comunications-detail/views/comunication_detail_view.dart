@@ -48,11 +48,11 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       child: SafeArea(
         child: Scaffold(
           resizeToAvoidBottomInset: true,
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           floatingActionButton:
               (controller.comunication.respuesta ?? false) && (controller.comunication.enviarRespuesta ?? false)
                   ? FloatingActionButton(
-                      onPressed: () => Get.toNamed(Routes.COMUNICATION_CHAT, arguments: controller.comunication),
+                      onPressed: () => Get.toNamed(Routes.comunicationChat, arguments: controller.comunication),
                       backgroundColor: Get.theme.colorScheme.primary,
                       child: Icon(
                         Icons.chat_outlined,
@@ -296,7 +296,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         vertical: Get.height < 750 ? 10 : 15,
       ),
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.background,
+        color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: Column(

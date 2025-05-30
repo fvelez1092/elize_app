@@ -30,7 +30,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
           !controller.isLoading.value ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: Column(
             children: [
               MyAppBarWidget(
@@ -140,7 +140,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                         ),
                       ),
                       Divider(
-                        color: Get.theme.colorScheme.background,
+                        color: Get.theme.colorScheme.inverseSurface,
                         thickness: 3,
                         height: 3,
                       ),
@@ -175,7 +175,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                             : const SizedBox.shrink(),
                       ),
                       Divider(
-                        color: Get.theme.colorScheme.background,
+                        color: Get.theme.colorScheme.inverseSurface,
                         thickness: 3,
                         height: 3,
                       ),
@@ -194,7 +194,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                         ),
                       ),
                       Divider(
-                        color: Get.theme.colorScheme.background,
+                        color: Get.theme.colorScheme.inverseSurface,
                         thickness: 3,
                         height: 3,
                       ),

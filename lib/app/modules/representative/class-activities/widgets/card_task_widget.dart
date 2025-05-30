@@ -164,7 +164,7 @@ class CardTaskWidget extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-                    color: Get.theme.colorScheme.background,
+                    color: Get.theme.colorScheme.inverseSurface,
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   child: Row(
@@ -217,7 +217,7 @@ class CardTaskWidget extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-                    color: Get.theme.colorScheme.background,
+                    color: Get.theme.colorScheme.inverseSurface,
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   child: Text(
@@ -239,7 +239,7 @@ class CardTaskWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.background,
+              color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Row(

@@ -17,7 +17,7 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: Column(
             children: [
               MyAppBarWidget(text: "Buzón de sugerencias", onPressedBack: () => Get.back()),
@@ -39,7 +39,7 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                           borderRadius: BorderRadius.circular(10),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black12,
                               spreadRadius: 5,
                               blurRadius: 7,
                               offset: const Offset(0, 3), // changes position of shadow

@@ -34,12 +34,12 @@ class MyAppBarWidget extends StatelessWidget {
       padding: withPadding ? GlobalMemory.to.padding : null,
       height: height * 0.077,
       alignment: Alignment.center,
-      color: color ?? Get.theme.colorScheme.background,
+      color: color ?? Get.theme.colorScheme.inverseSurface,
       child: Row(
         children: <Widget>[
           ItemSplashWidget(
             decoration: BoxDecoration(
-              color: color == null ? Get.theme.colorScheme.surface : Get.theme.colorScheme.onBackground,
+              color: color == null ? Get.theme.colorScheme.surface : Get.theme.colorScheme.onInverseSurface,
               borderRadius: BorderRadius.circular(50),
             ),
             onTap: onPressedBack ??

@@ -149,7 +149,7 @@ class MyDrawer extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
-                      color: ColorsApp.background,
+                      color: Get.theme.colorScheme.inverseSurface,
                     ),
                     child: Text(
                       'versión ${dashboardController.modules.version}',
@@ -219,7 +219,7 @@ class MyDrawer extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
                 color: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
-                    ? ColorsApp.background
+                    ? Get.theme.colorScheme.inverseSurface
                     : Colors.transparent,
               ),
               padding: EdgeInsets.symmetric(
@@ -311,7 +311,7 @@ class MyDrawer extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
         // margin: const EdgeInsets.symmetric(vertical: 3),
         decoration: BoxDecoration(
-          color: ColorsApp.background,
+          color: Get.theme.colorScheme.inverseSurface,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(

@@ -5,7 +5,6 @@
 import 'dart:convert';
 
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 

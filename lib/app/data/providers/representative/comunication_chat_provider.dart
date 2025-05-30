@@ -1,6 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:get/get.dart';
 
@@ -18,12 +17,10 @@ class ComunicationChatProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationChatUrl);
+    httpClient.baseUrl =
+        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationChatUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
-
- 
 
   Future<ComunicationRespuestasResponseModel> getChatComplete(
       {required int idPediodo,

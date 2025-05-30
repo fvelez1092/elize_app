@@ -24,7 +24,7 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
       },
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: Column(children: [
             MyAppBarWidget(
               onPressedBack: () => Get.back(),

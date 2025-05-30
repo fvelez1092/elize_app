@@ -25,7 +25,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
           !controller.isLoading.value ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -58,11 +58,11 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                             ? ElevatedButton(
                                 onPressed: () => showRoomClass(context),
                                 style: ButtonStyle(
-                                  backgroundColor: MaterialStateProperty.all(
-                                    Get.theme.colorScheme.onBackground,
+                                  backgroundColor: WidgetStateProperty.all(
+                                    Get.theme.colorScheme.onSurface,
                                   ),
                                   // sin elevacion
-                                  shape: MaterialStateProperty.all(
+                                  shape: WidgetStateProperty.all(
                                     RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),
                                     ),
@@ -106,7 +106,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                           contentPadding: const EdgeInsets.all(12),
                           filled: true,
                           hintText: "Agrega la descripción de la justificación",
-                          fillColor: Get.theme.colorScheme.onBackground,
+                          fillColor: Get.theme.colorScheme.onSurface,
                         ),
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
@@ -250,7 +250,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onBackground),
+                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onSurface),
                             child: Text(element["asignatura"]),
                           ),
                         ),
@@ -281,7 +281,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onBackground),
+                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onSurface),
                             child: Text(element.path.split("/").last),
                           ),
                         ),
@@ -308,10 +308,10 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
       height: 50,
       child: ElevatedButton(
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(
+          backgroundColor: WidgetStateProperty.all(
             Get.theme.colorScheme.primary,
           ),
-          shape: MaterialStateProperty.all(
+          shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),

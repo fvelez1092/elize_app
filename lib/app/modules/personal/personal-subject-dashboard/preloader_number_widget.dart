@@ -11,7 +11,7 @@ class PreloaderNumberWidget extends StatelessWidget {
         height: 25,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
-          color: Get.theme.colorScheme.background,
+          color: Get.theme.colorScheme.inverseSurface,
         ));
   }
 }

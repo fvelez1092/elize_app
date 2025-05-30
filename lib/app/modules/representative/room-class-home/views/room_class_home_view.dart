@@ -6,7 +6,9 @@ import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+
+// import 'package:skeletons/skeletons.dart';
 
 import '../controllers/room_class_home_controller.dart';
 
@@ -39,26 +41,32 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                   style: styleTitle,
                 ),
                 SizedBox(height: Get.height < 750 ? 5 : 7),
-                Text(
-                  controller.resume?.detalleClase.clase ?? "",
-                  style: styleTitle2.copyWith(
-                      color: dashboardController.classRoom.fotoClase != null
-                          ? Get.theme.colorScheme.surface
-                          : Get.theme.colorScheme.primaryContainer),
+                Skeletonizer(
+                  enabled: controller.isLoading.value,
+                  child: Text(
+                    controller.resume?.detalleClase.clase ?? "nombre de materiA",
+                    style: styleTitle2.copyWith(
+                        color: dashboardController.classRoom.fotoClase != null
+                            ? Get.theme.colorScheme.surface
+                            : Get.theme.colorScheme.primaryContainer),
+                  ),
                 ),
                 SizedBox(height: Get.height < 750 ? 5 : 7),
-                Text(
-                  controller.resume?.detalleClase.docente ?? "",
-                  style: styleSubTitle.copyWith(
-                      color: dashboardController.classRoom.fotoClase != null
-                          ? Get.theme.colorScheme.surface
-                          : Get.theme.colorScheme.onPrimary),
+                Skeletonizer(
+                  enabled: controller.isLoading.value,
+                  child: Text(
+                    controller.resume?.detalleClase.docente ?? "nombre del docente",
+                    style: styleSubTitle.copyWith(
+                        color: dashboardController.classRoom.fotoClase != null
+                            ? Get.theme.colorScheme.surface
+                            : Get.theme.colorScheme.onPrimary),
+                  ),
                 ),
                 if (dashboardController.classRoom.descripcionClase != null) SizedBox(height: Get.height < 750 ? 5 : 7),
                 if (dashboardController.classRoom.descripcionClase != null &&
                     dashboardController.classRoom.descripcionClase!.isNotEmpty)
                   Text(
-                    dashboardController.classRoom.descripcionClase ?? "",
+                    dashboardController.classRoom.descripcionClase ?? "descripcion olarga",
                     style: styleSubTitle2.copyWith(
                       color: Get.theme.colorScheme.surface.withOpacity(0.7),
                     ),
@@ -75,34 +83,34 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                   style: styleTitle,
                 ),
                 SizedBox(height: Get.height < 750 ? 5 : 7),
-                Skeleton(
-                  isLoading: controller.isLoading.value,
-                  skeleton: Container(
-                    width: Get.width * 0.4,
-                    height: Get.height < 750 ? 12 : 14,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
+                Skeletonizer(
+                  enabled: controller.isLoading.value,
+                  // skeleton: Container(
+                  //   width: Get.width * 0.4,
+                  //   height: Get.height < 750 ? 12 : 14,
+                  //   decoration: BoxDecoration(
+                  //     color: Colors.grey[300],
+                  //     borderRadius: BorderRadius.circular(10),
+                  //   ),
+                  // ),
                   child: Text(
-                    controller.resume?.detalleClase.estudiante ?? "",
+                    controller.resume?.detalleClase.estudiante ?? "nombre del estudiante",
                     style: styleTitle2,
                   ),
                 ),
                 SizedBox(height: Get.height < 750 ? 5 : 7),
-                Skeleton(
-                  isLoading: controller.isLoading.value,
-                  skeleton: Container(
-                    width: Get.width * 0.4,
-                    height: Get.height < 750 ? 10 : 12,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
+                Skeletonizer(
+                  enabled: controller.isLoading.value,
+                  // skeleton: Container(
+                  //   width: Get.width * 0.4,
+                  //   height: Get.height < 750 ? 10 : 12,
+                  //   decoration: BoxDecoration(
+                  //     color: Colors.grey[300],
+                  //     borderRadius: BorderRadius.circular(10),
+                  //   ),
+                  // ),
                   child: Text(
-                    controller.resume?.detalleClase.cursoParalelo ?? "",
+                    controller.resume?.detalleClase.cursoParalelo ?? "curso paralelo",
                     style: styleSubTitle,
                   ),
                 ),
@@ -147,7 +155,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                       // height: 25,
                       isLoading: controller.isLoading.value,
                       value: controller.isLoading.value && controller.resume == null
-                          ? ""
+                          ? "10"
                           : controller.resume!.tareas.finalizanHoy.toString(),
 
                       style: styleTitle2.copyWith(color: ColorsApp.danger),
@@ -167,7 +175,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                       // height: 25,
                       isLoading: controller.isLoading.value,
                       value: controller.isLoading.value && controller.resume == null
-                          ? ""
+                          ? "10"
                           : controller.resume!.tareas.retraso.toString(),
                       style: styleTitle2.copyWith(color: ColorsApp.danger),
                     ),
@@ -201,7 +209,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                             // height: 25,
                             isLoading: controller.isLoading.value,
                             value: controller.isLoading.value && controller.resume == null
-                                ? ""
+                                ? "10"
                                 : controller.resume!.actividades.activas.toString(),
                             style: styleTitle2.copyWith(color: ColorsApp.success),
                           ),
@@ -220,7 +228,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                             // height: 25,
                             isLoading: controller.isLoading.value,
                             value: controller.isLoading.value && controller.resume == null
-                                ? ""
+                                ? "10"
                                 : controller.resume!.actividades.finalizanHoy.toString(),
                             style: styleTitle2.copyWith(color: ColorsApp.danger),
                           ),
@@ -254,7 +262,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                               // height: 25,
                               isLoading: controller.isLoading.value,
                               value: controller.isLoading.value && controller.resume == null
-                                  ? ""
+                                  ? "10"
                                   : controller.resume!.actividades.retraso.toString(),
                               style: styleTitle2.copyWith(color: ColorsApp.danger),
                             ),
@@ -273,7 +281,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                               // height: 25,
                               isLoading: controller.isLoading.value,
                               value: controller.isLoading.value && controller.resume == null
-                                  ? ""
+                                  ? "10"
                                   : controller.resume!.actividades.correcciones.toString(),
                               style: styleTitle2.copyWith(color: Get.theme.colorScheme.primary.withOpacity(0.8)),
                             ),
@@ -295,7 +303,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
   // Text circleNumber(String number, TextStyle styleTitle2) {
   //   return
   //       //  CircleAvatar(
-  //       //   backgroundColor: Get.theme.colorScheme.background,
+  //       //   backgroundColor: Get.theme.colorScheme.inverseSurface,
   //       //   radius: 12,
   //       //   child:
   //       Text(

@@ -7,7 +7,8 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 // import encrypt
 
 class MyInfoWidget extends StatelessWidget {
@@ -266,43 +267,51 @@ class MyInfoWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              loadingTotal.value
-                  ? SkeletonLine(
-                      style: SkeletonLineStyle(
-                        width: 40,
-                        height: Get.height < 750 ? 12 : 15,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                    )
-                  : Text(
-                      text,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: TextStyle(
-                        color: Get.theme.colorScheme.surface,
-                        fontWeight: FontWeight.w500,
-                        fontSize: Get.height < 750 ? 12 : 15,
-                      ),
-                    ),
+              // loadingTotal.value
+              //     ? SkeletonLine(
+              //         style: SkeletonLineStyle(
+              //           width: 40,
+              //           height: Get.height < 750 ? 12 : 15,
+              //           borderRadius: BorderRadius.circular(5),
+              //         ),
+              //       )
+              //     :
+              Skeletonizer(
+                enabled: loadingTotal.value,
+                child: Text(
+                  text,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: TextStyle(
+                    color: Get.theme.colorScheme.surface,
+                    fontWeight: FontWeight.w500,
+                    fontSize: Get.height < 750 ? 12 : 15,
+                  ),
+                ),
+              ),
               const SizedBox(
                 height: 3,
               ),
-              loadingTotal.value
-                  ? SkeletonLine(
-                      style: SkeletonLineStyle(
-                        width: 30,
-                        height: Get.height < 750 ? 12 : 15,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                    )
-                  : Text(
-                      value,
-                      style: TextStyle(
-                        color: Get.theme.colorScheme.surface,
-                        fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
-                        fontSize: Get.height < 750 ? 12 : 14,
-                      ),
-                    ),
+              // loadingTotal.value
+              //     ? SkeletonLine(
+              //         style: SkeletonLineStyle(
+              //           width: 30,
+              //           height: Get.height < 750 ? 12 : 15,
+              //           borderRadius: BorderRadius.circular(5),
+              //         ),
+              //       )
+              //     :
+              Skeletonizer(
+                enabled: loadingTotal.value,
+                child: Text(
+                  value,
+                  style: TextStyle(
+                    color: Get.theme.colorScheme.surface,
+                    fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
+                    fontSize: Get.height < 750 ? 12 : 14,
+                  ),
+                ),
+              ),
             ],
           ),
         ),

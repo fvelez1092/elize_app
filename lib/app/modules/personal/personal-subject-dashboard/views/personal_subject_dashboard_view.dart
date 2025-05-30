@@ -10,7 +10,9 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+
+// import 'package:skeletons/skeletons.dart';
 
 import '../controllers/personal_subject_dashboard_controller.dart';
 
@@ -20,7 +22,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.background,
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
       body: Column(
         children: [
           // simulate safeArea
@@ -92,37 +94,8 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Container(
-          //   decoration: BoxDecoration(
-          //     borderRadius: BorderRadius.circular(50),
-          //     color: Get.theme.colorScheme.background,
-          //   ),
-          //   width: 100,
-          //   height: Get.height < 750 ? 30 : 34,
-          // ),
-          // const SizedBox(
-          //   width: 15,
-          // ),
-          // Container(
-          //   decoration: BoxDecoration(
-          //     borderRadius: BorderRadius.circular(50),
-          //     color: Get.theme.colorScheme.background,
-          //   ),
-          //   width: 100,
-          //   height: Get.height < 750 ? 30 : 34,
-          // ),
-          // const SizedBox(
-          //   width: 15,
-          // ),
-          // Container(
-          //   decoration: BoxDecoration(
-          //     borderRadius: BorderRadius.circular(50),
-          //     color: Get.theme.colorScheme.background,
-          //   ),
-          //   width: 80,
-          //   height: Get.height < 750 ? 30 : 34,
-          // ),
-          SkeletonItem(
+          Skeletonizer(
+            enabled: true,
             child: ContainerTag(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
@@ -130,14 +103,15 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 10 : 14),
               ),
             ),
           ),
           const SizedBox(
             width: 15,
           ),
-          SkeletonItem(
+          Skeletonizer(
+            enabled: true,
             child: ContainerTag(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
@@ -145,14 +119,15 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 10 : 14),
               ),
             ),
           ),
           const SizedBox(
             width: 15,
           ),
-          SkeletonItem(
+          Skeletonizer(
+            enabled: true,
             child: ContainerTag(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               // color: e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
@@ -160,7 +135,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               //     e.id == 2 ? () => Get.toNamed(Routes.personalActivity, arguments: controller.subject.idClase) : null,
               child: Text(
                 "desconocido",
-                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 14 : 16),
+                style: TextStyle(color: ColorsApp.black, fontSize: Get.height < 750 ? 10 : 14),
               ),
             ),
           ),
@@ -204,17 +179,17 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Actividades y estudiantes sin calificar", style: styleSubTitle),
-                  Obx(() => Skeleton(
-                        isLoading: controller.isLoading.value,
-                        skeleton: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              color: Get.theme.colorScheme.background,
-                            ),
-                            width: 30,
-                            height: styleNumber.fontSize),
+                  Obx(() => Skeletonizer(
+                        enabled: controller.isLoading.value,
+                        // skeleton: Container(
+                        //     decoration: BoxDecoration(
+                        //       borderRadius: BorderRadius.circular(50),
+                        //       color: Get.theme.colorScheme.inverseSurface,
+                        //     ),
+                        //     width: 30,
+                        //     height: styleNumber.fontSize),
                         child: Text(
-                          controller.resume?.actividades?.estudiantesSinCalificar?.toString() ?? "0",
+                          controller.resume?.actividades?.estudiantesSinCalificar?.toString() ?? "140",
                           style: styleNumber,
                         ),
                       ))
@@ -227,16 +202,17 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Estudiantes con correcciones pendientes", style: styleSubTitle),
-                  Obx(() => Skeleton(
-                        isLoading: controller.isLoading.value,
-                        skeleton: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              color: Get.theme.colorScheme.background,
-                            ),
-                            width: 30,
-                            height: styleNumber.fontSize),
-                        child: Text(controller.resume?.actividades?.estudiantesConCorreccion?.toString() ?? "0",
+                  Obx(() => Skeletonizer(
+                        enabled: controller.isLoading.value,
+                        // skeleton: Container(
+                        //     decoration: BoxDecoration(
+                        //       borderRadius: BorderRadius.circular(50),
+                        //       color: Get.theme.colorScheme.inverseSurface,
+                        //     ),
+                        //     width: 30,
+                        //     height: styleNumber.fontSize),
+
+                        child: Text(controller.resume?.actividades?.estudiantesConCorreccion?.toString() ?? "140",
                             style: styleNumber),
                       ))
                 ],
@@ -248,17 +224,17 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Estudiantes que no han entregado", style: styleSubTitle),
-                  Obx(() => Skeleton(
-                        isLoading: controller.isLoading.value,
-                        skeleton: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50),
-                            color: Get.theme.colorScheme.background,
-                          ),
-                          width: 30,
-                          height: Get.height < 750 ? 14 : 16,
-                        ),
-                        child: Text(controller.resume?.actividades?.estudiantesSinEntregar?.toString() ?? "0",
+                  Obx(() => Skeletonizer(
+                        enabled: controller.isLoading.value,
+                        // skeleton: Container(
+                        //   decoration: BoxDecoration(
+                        //     borderRadius: BorderRadius.circular(50),
+                        //     color: Get.theme.colorScheme.inverseSurface,
+                        //   ),
+                        //   width: 30,
+                        //   height: Get.height < 750 ? 14 : 16,
+                        // ),
+                        child: Text(controller.resume?.actividades?.estudiantesSinEntregar?.toString() ?? "140",
                             style: styleNumber),
                       ))
                 ],
@@ -269,7 +245,7 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
         Divider(
           height: 2,
           thickness: 2,
-          color: Get.theme.colorScheme.background,
+          color: Get.theme.colorScheme.surface,
         ),
         Container(
           padding: const EdgeInsets.all(15),
@@ -285,18 +261,18 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Actividades activas", style: styleSubTitle),
-                  Obx(() => Skeleton(
-                        isLoading: controller.isLoading.value,
-                        skeleton: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50),
-                            color: Get.theme.colorScheme.background,
-                          ),
-                          width: 30,
-                          height: Get.height < 750 ? 14 : 16,
-                        ),
+                  Obx(() => Skeletonizer(
+                        enabled: controller.isLoading.value,
+                        // skeleton: Container(
+                        //   decoration: BoxDecoration(
+                        //     borderRadius: BorderRadius.circular(50),
+                        //     color: Get.theme.colorScheme.inverseSurface,
+                        //   ),
+                        //   width: 30,
+                        //   height: Get.height < 750 ? 14 : 16,
+                        // ),
                         child: Text(
-                          controller.resume?.actividades?.actividadesActivas?.toString() ?? "0",
+                          controller.resume?.actividades?.actividadesActivas?.toString() ?? "140",
                           style: TextStyle(
                             color: ColorsApp.green,
                             fontSize: Get.height < 750 ? 16 : 18,
@@ -313,18 +289,18 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Actividades que finalizan hoy", style: styleSubTitle),
-                  Obx(() => Skeleton(
-                        isLoading: controller.isLoading.value,
-                        skeleton: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50),
-                            color: Get.theme.colorScheme.background,
-                          ),
-                          width: 30,
-                          height: Get.height < 750 ? 14 : 16,
-                        ),
+                  Obx(() => Skeletonizer(
+                        enabled: controller.isLoading.value,
+                        // skeleton: Container(
+                        //   decoration: BoxDecoration(
+                        //     borderRadius: BorderRadius.circular(50),
+                        //     color: Get.theme.colorScheme.inverseSurface,
+                        //   ),
+                        //   width: 30,
+                        //   height: Get.height < 750 ? 14 : 16,
+                        // ),
                         child: Text(
-                          controller.resume?.actividades?.actividadesFinalizanHoy?.toString() ?? "0",
+                          controller.resume?.actividades?.actividadesFinalizanHoy?.toString() ?? "140",
                           style: TextStyle(
                             color: Get.theme.colorScheme.error,
                             fontSize: Get.height < 750 ? 16 : 18,
@@ -374,22 +350,22 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               children: [
                 Text("Estudiantes", style: styleSubTitle),
                 Obx(
-                  () => Skeleton(
-                    isLoading: controller.isLoading.value,
-                    skeleton: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(50),
-                        color: Get.theme.colorScheme.background,
-                      ),
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                    ),
+                  () => Skeletonizer(
+                    enabled: controller.isLoading.value,
+                    // skeleton: Container(
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(50),
+                    //     color: Get.theme.colorScheme.inverseSurface,
+                    //   ),
+                    //   width: 30,
+                    //   height: Get.height < 750 ? 14 : 16,
+                    // ),
                     child: Text(
-                      controller.cursoParalelo.totalesEstudiantes?.matriculados.toString() ?? "0",
+                      controller.cursoParalelo.totalesEstudiantes?.matriculados.toString() ?? "140",
                       style: styleNumber,
                     ),
                   ),
-                ),
+                )
               ],
             ),
             SizedBox(
@@ -400,18 +376,19 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               children: [
                 Text("Actividades", style: styleSubTitle),
                 Obx(
-                  () => Skeleton(
-                    isLoading: controller.isLoading.value,
-                    skeleton: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(50),
-                        color: Get.theme.colorScheme.background,
-                      ),
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                    ),
+                  () => Skeletonizer(
+                    enabled: controller.isLoading.value,
+
+                    // skeleton: Container(
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(50),
+                    //     color: Get.theme.colorScheme.inverseSurface,
+                    //   ),
+                    //   width: 30,
+                    //   height: Get.height < 750 ? 14 : 16,
+                    // ),
                     child:
-                        Text(controller.resume?.actividades?.totalActividades?.toString() ?? "0", style: styleNumber),
+                        Text(controller.resume?.actividades?.totalActividades?.toString() ?? "140", style: styleNumber),
                   ),
                 ),
               ],
@@ -424,19 +401,19 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               children: [
                 Text("Incidencias", style: styleSubTitle),
                 Obx(
-                  () => Skeleton(
-                    isLoading: controller.isLoading.value,
-                    skeleton: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(50),
-                        color: Get.theme.colorScheme.background,
-                      ),
-                      width: 30,
-                      height: Get.height < 750 ? 14 : 16,
-                    ),
-                    child: Text(controller.resume?.resumen?.incidencias?.toString() ?? "0", style: styleNumber),
+                  () => Skeletonizer(
+                    enabled: controller.isLoading.value,
+                    // skeleton: Container(
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(50),
+                    //     color: Get.theme.colorScheme.inverseSurface,
+                    //   ),
+                    //   width: 30,
+                    //   height: Get.height < 750 ? 14 : 16,
+                    // ),
+                    child: Text(controller.resume?.resumen?.incidencias?.toString() ?? "140", style: styleNumber),
                   ),
-                ),
+                )
               ],
             ),
             SizedBox(
@@ -446,17 +423,17 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Justificaciones", style: styleSubTitle),
-                Obx(() => Skeleton(
-                      isLoading: controller.isLoading.value,
-                      skeleton: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                          color: Get.theme.colorScheme.background,
-                        ),
-                        width: 30,
-                        height: Get.height < 750 ? 14 : 16,
-                      ),
-                      child: Text(controller.resume?.resumen?.justificaciones?.toString() ?? "0", style: styleNumber),
+                Obx(() => Skeletonizer(
+                      enabled: controller.isLoading.value,
+                      // skeleton: Container(
+                      //   decoration: BoxDecoration(
+                      //     borderRadius: BorderRadius.circular(50),
+                      //     color: Get.theme.colorScheme.inverseSurface,
+                      //   ),
+                      //   width: 30,
+                      //   height: Get.height < 750 ? 14 : 16,
+                      // ),
+                      child: Text(controller.resume?.resumen?.justificaciones?.toString() ?? "140", style: styleNumber),
                     ))
               ],
             ),
@@ -467,17 +444,17 @@ class PersonalSubjectDashboardView extends GetView<PersonalSubjectDashboardContr
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Recursos", style: styleSubTitle),
-                Obx(() => Skeleton(
-                      isLoading: controller.isLoading.value,
-                      skeleton: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                          color: Get.theme.colorScheme.background,
-                        ),
-                        width: 30,
-                        height: Get.height < 750 ? 14 : 16,
-                      ),
-                      child: Text(controller.resume?.resumen?.recursos?.toString() ?? "0", style: styleNumber),
+                Obx(() => Skeletonizer(
+                      enabled: controller.isLoading.value,
+                      // skeleton: Container(
+                      //   decoration: BoxDecoration(
+                      //     borderRadius: BorderRadius.circular(50),
+                      //     color: Get.theme.colorScheme.inverseSurface,
+                      //   ),
+                      //   width: 30,
+                      //   height: Get.height < 750 ? 14 : 16,
+                      // ),
+                      child: Text(controller.resume?.resumen?.recursos?.toString() ?? "140", style: styleNumber),
                     ))
               ],
             ),

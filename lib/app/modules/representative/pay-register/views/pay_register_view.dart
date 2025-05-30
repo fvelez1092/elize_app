@@ -26,7 +26,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
           !controller.isLoading.value ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -88,7 +88,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
                                     padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(25),
-                                        color: Get.theme.colorScheme.onBackground),
+                                        color: Get.theme.colorScheme.onSurface),
                                     child: Text(controller.nameFile.value),
                                   ),
                                 ),
@@ -125,7 +125,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.onBackground,
+          color: Get.theme.colorScheme.onSurface,
         ),
         child: TextField(
           controller: controller,
@@ -150,7 +150,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
   //       width: double.infinity,
   //       decoration: BoxDecoration(
   //         borderRadius: BorderRadius.circular(10),
-  //         color: Get.theme.colorScheme.onBackground,
+  //         color: Get.theme.colorScheme.onInverseSurface,
   //       ),
   //       child: list.isNotEmpty
   //           ? DropdownButtonHideUnderline(
@@ -186,10 +186,10 @@ class PayRegisterView extends GetView<PayRegisterController> {
       height: 50,
       child: ElevatedButton(
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(
+          backgroundColor: WidgetStateProperty.all(
             Get.theme.colorScheme.primary,
           ),
-          shape: MaterialStateProperty.all(
+          shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),

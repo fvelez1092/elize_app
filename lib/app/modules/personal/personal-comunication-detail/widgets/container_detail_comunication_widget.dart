@@ -166,9 +166,9 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                           style: ButtonStyle(
 
                               // padding: MaterialStateProperty.all(const EdgeInsets.all(20)),
-                              backgroundColor: MaterialStateProperty.all(
+                              backgroundColor: WidgetStateProperty.all(
                                   Get.theme.colorScheme.onPrimaryContainer),
-                              foregroundColor: MaterialStateProperty.all(
+                              foregroundColor: WidgetStateProperty.all(
                                   Get.theme.colorScheme.surface)),
                           // backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
                           onPressed: () => modalBottomViewStudents(context,

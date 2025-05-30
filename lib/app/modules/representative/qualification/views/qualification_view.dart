@@ -9,7 +9,8 @@ import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 import '../controllers/qualification_controller.dart';
 
@@ -112,7 +113,7 @@ class QualificationView extends GetView<QualificationController> {
         Divider(
           height: 2,
           thickness: 2,
-          color: Get.theme.colorScheme.background,
+          color: Get.theme.colorScheme.inverseSurface,
         ),
         SizedBox(
           // color: Colors.red,
@@ -120,8 +121,25 @@ class QualificationView extends GetView<QualificationController> {
         ),
         Obx(
           () => controller.isLoading.value || controller.isLoadingN.value && controller.idPartialSelected.value != "-1"
-              ? SkeletonParagraph(
-                  style: const SkeletonParagraphStyle(lines: 4),
+              ?
+              // SkeletonParagraph(
+              //     style: const SkeletonParagraphStyle(lines: 4),
+              //   )
+              Column(
+                  children: List.generate(
+                      4,
+                      (index) => Skeletonizer(
+                            enabled: true,
+                            child: Container(
+                              width: double.infinity,
+                              height: 16, // Ajusta según el tamaño del texto
+                              margin: const EdgeInsets.symmetric(vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.grey[300], // Simula el efecto de carga
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          )),
                 )
               : controller.notes == null ||
                       controller.notes!.clases.detallado.notas.isEmpty ||

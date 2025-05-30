@@ -34,7 +34,7 @@ class InstitutionsView extends GetView<InstitutionsController> {
                   width: Get.height < 750 ? 38 : 42,
                   height: Get.height < 750 ? 38 : 42,
                   decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.background,
+                    color: Get.theme.colorScheme.inverseSurface,
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: const Icon(

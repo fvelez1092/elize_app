@@ -6,7 +6,8 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+// import 'package:skeletons/skeletons.dart';
 
 class ActivityCardWidget extends StatelessWidget {
   const ActivityCardWidget({super.key, required this.activity, required this.isLoading, this.selected = false});
@@ -36,23 +37,8 @@ class ActivityCardWidget extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Skeleton(
-                    isLoading: isLoading.value,
-                    skeleton: Container(
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                          color:
-                              // CONVERT '#696554' TO COLOR
-                              Color(
-                            int.parse(
-                                  '696554',
-                                  radix: 16,
-                                ) +
-                                0xFF000000,
-                          ),
-                          borderRadius: BorderRadius.circular(10)),
-                    ),
+                  Skeletonizer(
+                    enabled: isLoading.value,
                     child: Container(
                       width: 10,
                       height: 10,
@@ -75,13 +61,8 @@ class ActivityCardWidget extends StatelessWidget {
                   Expanded(
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Skeleton(
-                        isLoading: isLoading.value,
-                        skeleton: Container(
-                          height: Get.height < 750 ? 12 : 14,
-                          decoration: BoxDecoration(
-                              color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                        ),
+                      child: Skeletonizer(
+                        enabled: isLoading.value,
                         child: Text(
                           activity?.parametroCalificacion ?? "sin parametro",
                           style: TextStyle(
@@ -101,14 +82,14 @@ class ActivityCardWidget extends StatelessWidget {
               SizedBox(
                 height: Get.height < 750 ? 7 : 10,
               ),
-              Skeleton(
-                isLoading: isLoading.value,
-                skeleton: Container(
-                  width: Get.width * 0.6,
-                  height: Get.height < 750 ? 12 : 14,
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                ),
+              Skeletonizer(
+                enabled: isLoading.value,
+                // skeleton: Container(
+                //   width: Get.width * 0.6,
+                //   height: Get.height < 750 ? 12 : 14,
+                //   decoration:
+                //       BoxDecoration(color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                // ),
                 child: Text(
                   activity?.nombre ?? "sin nombre",
                   // "este es un nombre de tarea demasiado largo para que se pueda ver en la pantalla",
@@ -124,14 +105,14 @@ class ActivityCardWidget extends StatelessWidget {
                 height: Get.height < 750 ? 7 : 10,
               ),
               if (isLoading.value)
-                Skeleton(
-                    isLoading: isLoading.value,
-                    skeleton: Container(
-                      width: Get.width,
-                      height: Get.height < 750 ? 12 : 14,
-                      decoration: BoxDecoration(
-                          color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                    ),
+                Skeletonizer(
+                    enabled: isLoading.value,
+                    // skeleton: Container(
+                    //   width: Get.width,
+                    //   height: Get.height < 750 ? 12 : 14,
+                    //   decoration: BoxDecoration(
+                    //       color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                    // ),
                     child: const SizedBox.shrink()),
               if (isLoading.value)
                 SizedBox(
@@ -166,14 +147,14 @@ class ActivityCardWidget extends StatelessWidget {
                 ),
 
               if (isLoading.value)
-                Skeleton(
-                    isLoading: isLoading.value,
-                    skeleton: Container(
-                      width: Get.width / 4,
-                      height: Get.height < 750 ? 12 : 14,
-                      decoration: BoxDecoration(
-                          color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                    ),
+                Skeletonizer(
+                    enabled: isLoading.value,
+                    // skeleton: Container(
+                    //   width: Get.width / 4,
+                    //   height: Get.height < 750 ? 12 : 14,
+                    //   decoration: BoxDecoration(
+                    //       color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                    // ),
                     child: const SizedBox.shrink()),
 
               if (isLoading.value)
@@ -204,7 +185,7 @@ class ActivityCardWidget extends StatelessWidget {
                       ),
                     // if (activity!.isActive)
                     // ContainerTag(
-                    //   color: Get.theme.colorScheme.background,
+                    //   color: Get.theme.colorScheme.inverseSurface,
                     //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     //   child: Text(
                     //     "activa",
@@ -319,7 +300,7 @@ class ActivityCardWidget extends StatelessWidget {
                     ],
                     if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0)
                       ContainerTag(
-                        color: Get.theme.colorScheme.background,
+                        color: Get.theme.colorScheme.inverseSurface,
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         child: Text(
                           "${activity?.totalCorrecciones ?? 0} ${activity?.totalCorrecciones == "1" ? "corrección" : "correcciones"}",
@@ -333,14 +314,14 @@ class ActivityCardWidget extends StatelessWidget {
               ),
 
               if (isLoading.value)
-                Skeleton(
-                    isLoading: isLoading.value,
-                    skeleton: Container(
-                      width: Get.width,
-                      height: Get.height < 750 ? 12 : 14,
-                      decoration: BoxDecoration(
-                          color: Get.theme.colorScheme.background, borderRadius: BorderRadius.circular(10)),
-                    ),
+                Skeletonizer(
+                    enabled: isLoading.value,
+                    // skeleton: Container(
+                    //   width: Get.width,
+                    //   height: Get.height < 750 ? 12 : 14,
+                    //   decoration: BoxDecoration(
+                    //       color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                    // ),
                     child: const SizedBox.shrink()),
 
               // fecha de entrega
@@ -362,7 +343,7 @@ class ActivityCardWidget extends StatelessWidget {
                   height: Get.height < 750 ? 7 : 10,
                 ),
                 ContainerTag(
-                  color: Get.theme.colorScheme.background,
+                  color: Get.theme.colorScheme.inverseSurface,
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   child: Text(
                     "Inactiva",

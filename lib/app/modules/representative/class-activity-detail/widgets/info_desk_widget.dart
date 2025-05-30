@@ -104,7 +104,7 @@ class InfoDeskWidget extends StatelessWidget {
                       ],
                     ),
                   ))
-              .toList(),
+              ,
           if (!controller.activitie.detalleActividad.archivos) ...[
             ShadeContainerWidget(
                 text: "Esta actividad no permite archivos",

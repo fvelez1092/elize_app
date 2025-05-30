@@ -16,7 +16,7 @@ class MyTitleBarWidget extends StatelessWidget {
   final Widget? iconTitle;
 
   const MyTitleBarWidget({
-    Key? key,
+    super.key,
     this.title,
     this.sizeTitle,
     this.actions,
@@ -26,7 +26,7 @@ class MyTitleBarWidget extends StatelessWidget {
     this.paddingbottom,
     this.width,
     this.iconTitle,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

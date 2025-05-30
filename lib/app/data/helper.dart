@@ -119,7 +119,7 @@ Future<void> logout({String? text, bool showLoading = true}) async {
           idpersona: GlobalMemory.to.institution.idpersona,
           token: token,
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          serie: GlobalMemory.to.userIdDevice!);
+          serie: GlobalMemory.to.userIdDevice??"");
       // ignore: empty_catches
     } catch (e) {}
   }

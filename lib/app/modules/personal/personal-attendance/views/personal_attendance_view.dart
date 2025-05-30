@@ -48,7 +48,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
         child: GestureDetector(
           onTap: controller.removeOverlay,
           child: Scaffold(
-            backgroundColor: Get.theme.colorScheme.background,
+            backgroundColor: Get.theme.colorScheme.inverseSurface,
             body: RefreshIndicator(
               onRefresh: () async {
                 if (controller.isLoading.value) return;
@@ -389,7 +389,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       height: 50,
                       selected: controller.attendanceSelected,
                       list: controller.attendanceVisible,
-                      color: Get.theme.colorScheme.onBackground,
+                      // color: Get.theme.colorScheme.onSurface,
                       fontWeight: FontWeight.bold,
                       onTap: controller.removeOverlay,
                       textLoading: "Filtros",
@@ -508,8 +508,8 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
           color: Colors.transparent,
           child: Card(
             elevation: 10,
-            shadowColor: Get.theme.colorScheme.onBackground,
-            color: Get.theme.colorScheme.onBackground,
+            shadowColor: Get.theme.colorScheme.onSurface,
+            color: Get.theme.colorScheme.onSurface,
             child: Container(
               // alignment: Alignment.topCenter,
               // width: 100,
@@ -525,7 +525,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                   for (var i = 0; i < controller.attendanceVisible.length; i++)
                     ElevatedButton(
                       style: ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all(
+                        backgroundColor: WidgetStateProperty.all(
                           Get.theme.colorScheme.surface,
                         ),
                       ),

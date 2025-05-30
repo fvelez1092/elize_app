@@ -28,7 +28,7 @@ class InputWidget extends StatelessWidget {
   final Color? color;
 
   InputWidget({
-    Key? key,
+    super.key,
     this.prefixicon,
     this.oscure = false,
     this.suffixicon,
@@ -51,7 +51,7 @@ class InputWidget extends StatelessWidget {
     this.maxLines = 1,
     this.textAlign,
     this.color,
-  }) : super(key: key) {
+  }) {
     oscureText.value = oscure;
   }
 
@@ -79,7 +79,11 @@ class InputWidget extends StatelessWidget {
             : onTap != null
                 ? onTap!()
                 : null,
-        textInputAction: next ? TextInputAction.next : newLine? TextInputAction.none:null,
+        textInputAction: next
+            ? TextInputAction.next
+            : newLine
+                ? TextInputAction.none
+                : null,
         // textInputAction: TextInputAction.none,
         inputFormatters: inputsFormaters,
         onChanged: onChangeF,
@@ -91,7 +95,7 @@ class InputWidget extends StatelessWidget {
         textAlign: textAlign ?? TextAlign.start,
         keyboardType: typeKeyboard,
         decoration: InputDecoration(
-          // fillColor: Get.theme.colorScheme.onBackground,
+          // fillColor: Get.theme.colorScheme.onInverseSurface,
           // filled: true,
           hintText: hintText,
           hintStyle: TextStyle(

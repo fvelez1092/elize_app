@@ -127,7 +127,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                             margin: const EdgeInsets.symmetric(
                               vertical: 3.0,
                             ));
-                      }).toList(),
+                      }),
                     ],
                   ),
                 )),
@@ -553,7 +553,7 @@ void showModalRoles({required List<Rol> roles, required indexPeriod}) {
   Get.dialog(
     AlertDialog(
       // elevation: 1,
-      backgroundColor: Get.theme.colorScheme.background,
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(
           Radius.circular(20),
@@ -647,7 +647,7 @@ void editAttendance(
             InputWidget(
               hintText: "Observación",
               controller: textEditingController,
-              // color: Get.theme.colorScheme.onBackground,
+              // color: Get.theme.colorScheme.onInverseSurface,
               next: false,
             ),
             const SizedBox(height: 10),

@@ -27,7 +27,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
           !controller.isLoading.value ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.background,
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
           body: SingleChildScrollView(
             child: Column(
               children: [

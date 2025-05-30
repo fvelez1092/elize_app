@@ -88,7 +88,7 @@ class InfoDetailWidget extends StatelessWidget {
         ),
         // SizedBox(height: Get.height < 750 ? 12 : 15),
         Divider(
-          color: Get.theme.colorScheme.background,
+          color: Get.theme.colorScheme.inverseSurface,
           thickness: 3,
           height: 3,
         ),
@@ -113,8 +113,7 @@ class InfoDetailWidget extends StatelessWidget {
                             // CONVERT '#696554' TO COLOR
                             Color(
                           int.parse(
-                                controller.activitie.detalleActividad.color
-                                    .replaceAll('#', ''),
+                                controller.activitie.detalleActividad.color.replaceAll('#', ''),
                                 radix: 16,
                               ) +
                               0xFF000000,
@@ -124,8 +123,7 @@ class InfoDetailWidget extends StatelessWidget {
                   SizedBox(width: Get.height < 750 ? 5 : 8),
                   Expanded(
                     child: Text(
-                      controller
-                          .activitie.detalleActividad.parametroCalificacion,
+                      controller.activitie.detalleActividad.parametroCalificacion,
                       style: TextStyle(
                           fontSize: Get.height < 700
                               ? 10
@@ -179,7 +177,7 @@ class InfoDetailWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.onBackground,
+        color: Get.theme.colorScheme.onInverseSurface,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
@@ -187,10 +185,8 @@ class InfoDetailWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (controller.activitie.detalleActividad.fechaCreacion != null)
-              Text("Fecha de creación:", style: style2),
-            if (controller.activitie.detalleActividad.fechaCreacion != null)
-              SizedBox(height: Get.height < 750 ? 3 : 5),
+            if (controller.activitie.detalleActividad.fechaCreacion != null) Text("Fecha de creación:", style: style2),
+            if (controller.activitie.detalleActividad.fechaCreacion != null) SizedBox(height: Get.height < 750 ? 3 : 5),
             if (controller.activitie.detalleActividad.fechaCreacion != null)
               Text(
                   "${mapDays[controller.activitie.detalleActividad.fechaCreacion!.weekday]!} ${controller.activitie.detalleActividad.fechaCreacion!.day} de ${mapMonths[controller.activitie.detalleActividad.fechaCreacion!.month]} del ${controller.activitie.detalleActividad.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.activitie.detalleActividad.fechaCreacion!)}",
@@ -199,21 +195,16 @@ class InfoDetailWidget extends StatelessWidget {
               SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Título:", style: style2),
             SizedBox(height: Get.height < 750 ? 3 : 5),
-            Text(
-                "${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
+            Text("${controller.activitie.detalleActividad.nombre} (${controller.activitie.detalleActividad.alias})",
                 style: style),
             SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Descripción:", style: style2),
             SizedBox(height: Get.height < 750 ? 3 : 5),
 
-            HtmlWidget(controller.activitie.detalleActividad.instrucciones,
-                textStyle: style),
-            if (controller.activitie.detalleEntrega.entregar)
-              SizedBox(height: Get.height < 750 ? 7 : 10),
-            if (controller.activitie.detalleEntrega.entregar)
-              Text("Fecha de entrega:", style: style2),
-            if (controller.activitie.detalleEntrega.entregar)
-              SizedBox(height: Get.height < 750 ? 3 : 5),
+            HtmlWidget(controller.activitie.detalleActividad.instrucciones, textStyle: style),
+            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: Get.height < 750 ? 7 : 10),
+            if (controller.activitie.detalleEntrega.entregar) Text("Fecha de entrega:", style: style2),
+            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
 
             if (controller.activitie.detalleEntrega.entregar)
               Text(
@@ -224,8 +215,7 @@ class InfoDetailWidget extends StatelessWidget {
                   //     ? controller.activitie.detalleEntrega.fechaDeberExtendido!
                   //     : controller.activitie.detalleEntrega.fechaEntrega),
                   style: style),
-            if (controller.activitie.detalleEntrega.entregar)
-              SizedBox(height: Get.height < 750 ? 3 : 5),
+            if (controller.activitie.detalleEntrega.entregar) SizedBox(height: Get.height < 750 ? 3 : 5),
             if (controller.activitie.detalleEntrega.entregar)
               Text(
                   "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
@@ -238,17 +228,13 @@ class InfoDetailWidget extends StatelessWidget {
                       fontWeight: FontWeight.normal,
                       fontStyle: FontStyle.normal,
                       color: Get.theme.colorScheme.primary)),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: Get.height < 750 ? 7 : 10),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               Text("Archivo adjunto:", style: style2),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: Get.height < 750 ? 6 : 8),
-            if (controller.activitie.detalleActividad.instruccionesArchivo !=
-                null)
+            if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               // GestureDetector(
               //   onTap: () async => downloadFile(
               //       controller.activitie.detalleActividad
@@ -274,10 +260,8 @@ class InfoDetailWidget extends StatelessWidget {
               //   ),
               // ),
               FileHtmlWidget(
-                name: controller
-                    .activitie.detalleActividad.instruccionesArchivo["nombre"],
-                urlFile: controller
-                    .activitie.detalleActividad.instruccionesArchivo["path"],
+                name: controller.activitie.detalleActividad.instruccionesArchivo["nombre"],
+                urlFile: controller.activitie.detalleActividad.instruccionesArchivo["path"],
                 isDark: false,
               )
             // if (controller.activitie.detalle.instruccionesArchivo != null)

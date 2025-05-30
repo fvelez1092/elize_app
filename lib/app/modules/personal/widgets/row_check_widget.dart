@@ -91,7 +91,7 @@ class RowCheckWidget extends StatelessWidget {
                             : Get.height < 750
                                 ? 44
                                 : 48,
-                        color: Get.theme.colorScheme.background,
+                        color: Get.theme.colorScheme.inverseSurface,
                         child: urlImage != null
                             ? Obx(
                                 () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online

@@ -28,16 +28,12 @@ class ShadeContainerWidget extends StatelessWidget {
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-          color: color ?? Get.theme.colorScheme.onBackground,
+          color: color ?? Get.theme.colorScheme.onInverseSurface,
           borderRadius: borderRadios ?? BorderRadius.circular(borderRadius),
         ),
         child: Text(
           text,
-          style: style ??
-              const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: ColorsApp.titleDrawer),
+          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
         ));
   }
 }

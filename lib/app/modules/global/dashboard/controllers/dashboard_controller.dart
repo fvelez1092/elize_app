@@ -114,7 +114,7 @@ class DashboardController extends GetxController {
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             // plataforma: "MÓVIL",
-            serie: GlobalMemory.to.userIdDevice!,
+            serie: GlobalMemory.to.userIdDevice ?? "",
           );
 
           if (response.ok) {
@@ -237,7 +237,7 @@ class DashboardController extends GetxController {
               idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
               tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
               // plataforma: "MÓVIL",
-              serie: GlobalMemory.to.userIdDevice!,
+              serie: GlobalMemory.to.userIdDevice ?? "",
             );
             if (response.ok) {
               // await GlobalMemory.to.saveModulesFromRepresentative(
@@ -286,7 +286,7 @@ class DashboardController extends GetxController {
           controller.comunication = comunication;
           controller.getDetail();
         } else {
-          Get.toNamed(Routes.PERSONAL_COMUNICATION_CHAT, arguments: comunication);
+          Get.toNamed(Routes.personalComunicationChat, arguments: comunication);
         }
 
         // que se monte otra poagina luego de esta
@@ -346,7 +346,7 @@ class DashboardController extends GetxController {
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         // plataforma: "MÓVIL",
-        serie: GlobalMemory.to.userIdDevice!,
+        serie: GlobalMemory.to.userIdDevice ?? "",
       );
       // matar todos los controladores de scrroll del la pagina de tareas y comunicaciones
       // Get.find<ComunicationsController>().scrollController.dispose();

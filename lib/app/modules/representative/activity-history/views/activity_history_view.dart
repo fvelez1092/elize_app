@@ -14,7 +14,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
     style = MediaQuery.of(context).size.width > 375 ? const TextStyle(fontSize: 14) : const TextStyle(fontSize: 12);
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.background,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: Column(
           children: [
             MyAppBarWidget(
@@ -53,7 +53,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                                     // decoration: BoxDecoration(
                                     //   borderRadius:
                                     //       const BorderRadius.all(Radius.circular(5)),
-                                    //   // color: Get.theme.colorScheme.onBackground,
+                                    //   // color: Get.theme.colorScheme.onInverseSurface,
                                     // ),
                                     width: 40,
                                     alignment: Alignment.center,
@@ -134,7 +134,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
         Container(
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(5)),
-            color: value ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onBackground,
+            color: value ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onSurface,
           ),
           width: 40,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -190,7 +190,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
   //                       // decoration: BoxDecoration(
   //                       //   borderRadius:
   //                       //       const BorderRadius.all(Radius.circular(5)),
-  //                       //   // color: Get.theme.colorScheme.onBackground,
+  //                       //   // color: Get.theme.colorScheme.onInverseSurface,
   //                       // ),
   //                       padding: const EdgeInsets.symmetric(
   //                           horizontal: 5, vertical: 2),
@@ -208,7 +208,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
   //                       decoration: BoxDecoration(
   //                         borderRadius:
   //                             const BorderRadius.all(Radius.circular(5)),
-  //                         color: Get.theme.colorScheme.onBackground,
+  //                         color: Get.theme.colorScheme.onInverseSurface,
   //                       ),
   //                       padding: const EdgeInsets.symmetric(
   //                           horizontal: 10, vertical: 2),

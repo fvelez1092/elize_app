@@ -199,7 +199,7 @@ class EventsWidget extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-            color: Get.theme.colorScheme.background,
+            color: Get.theme.colorScheme.inverseSurface,
             borderRadius: BorderRadius.circular(500),
           ),
           // padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
