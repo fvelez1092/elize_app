@@ -24,6 +24,9 @@ class DashboardView extends StatelessWidget {
       controller.modulesMain.firstWhere((element) => controller.idModuleSelected.value == element.id);
   bool get isComunicationPersonal => moduleSelected.nombreModulo == "comunicacion_personal";
   bool get isPrincipal => moduleSelected.modulo.toLowerCase() == "principal";
+
+  // si estoy en el mudulo de comunicaciones del representante
+  bool get isComunicationRepresentative => moduleSelected.modulo == "Mis comunicaciones";
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
@@ -152,7 +155,21 @@ class DashboardView extends StatelessWidget {
                           )
                         : const SizedBox.shrink(),
               )
-            : null,
+            : Obx(() => isComunicationRepresentative
+                ? SizedBox(
+                    width: 51,
+                    height: 51,
+                    child: FloatingActionButton(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      backgroundColor: Get.theme.colorScheme.primary,
+                      foregroundColor: Get.theme.colorScheme.surface,
+                      onPressed: () => Get.toNamed(
+                        Routes.createComunication,
+                      ),
+                      child: const Icon(Icons.edit_outlined),
+                    ),
+                  )
+                : SizedBox.shrink()),
       ),
     );
   }

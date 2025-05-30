@@ -21,34 +21,36 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(children: [
-          HeaderSubSectionWidget(
-            onTap: () {
-              // showNotification();
-              Get.back();
-            },
-            isFirstActivate: indexTab,
-            title: "Detalle de actividad",
-            subTitle1: "Detalle",
-            subTitle2: "Mesa de trabajo",
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
+          body: Column(children: [
+            HeaderSubSectionWidget(
+              onTap: () {
+                // showNotification();
+                Get.back();
+              },
+              isFirstActivate: indexTab,
+              title: "Detalle de actividad",
+              subTitle1: "Detalle",
+              subTitle2: "Mesa de trabajo",
+            ),
+            Expanded(
+                child: Obx(() => indexTab.value == 0
+                    ? InfoDetailWidget(
+                        controller: controller,
+                      )
+                    : InfoDeskWidget(controller: controller)))
+          ]),
+          floatingActionButton:
+               Obx(() => indexTab.value == 1 &&
+                      controller.activitie.finalizado == false &&
+                      (controller.activitie.detalleActividad.archivos || controller.activitie.detalleActividad.comentarios)
+                  ?
+              myFloatingActionButton(
+            files: controller.activitie.detalleActividad.archivos,
+            coment: controller.activitie.detalleActividad.comentarios,
+          )
+          : const SizedBox.shrink()),
           ),
-          Expanded(
-              child: Obx(() => indexTab.value == 0
-                  ? InfoDetailWidget(
-                      controller: controller,
-                    )
-                  : InfoDeskWidget(controller: controller)))
-        ]),
-        floatingActionButton: Obx(() => indexTab.value == 1 &&
-                controller.activitie.finalizado == false &&
-                (controller.activitie.detalleActividad.archivos || controller.activitie.detalleActividad.comentarios)
-            ? myFloatingActionButton(
-                files: controller.activitie.detalleActividad.archivos,
-                coment: controller.activitie.detalleActividad.comentarios,
-              )
-            : const SizedBox.shrink()),
-      ),
     );
   }
 
@@ -76,7 +78,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
         if (coment)
           SpeedDialChild(
             child: const Icon(Icons.comment, size: 20),
-            backgroundColor: Get.theme.colorScheme.onSurface,
+            backgroundColor: Get.theme.colorScheme.onInverseSurface,
             labelWidget: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               margin: const EdgeInsets.only(right: 15),
@@ -97,7 +99,7 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
               angle: 90 * 3.1416 / 180,
               child: const Icon(Icons.attach_file, size: 20),
             ),
-            backgroundColor: Get.theme.colorScheme.onSurface,
+            backgroundColor: Get.theme.colorScheme.onInverseSurface,
             labelWidget: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               margin: const EdgeInsets.only(right: 15),

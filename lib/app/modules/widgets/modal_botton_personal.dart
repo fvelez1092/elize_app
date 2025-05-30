@@ -32,6 +32,7 @@ modalBottomPartials(
         topRight: Radius.circular(20),
       )),
       context: context,
+      useSafeArea: true,
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
@@ -174,7 +175,7 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
       )),
       context: context,
       // height 50% screen
-
+      useSafeArea: true,
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SingleChildScrollView(
@@ -249,7 +250,7 @@ modalBottomActionsComunication(
       )),
       context: context,
       // height 50% screen
-
+      useSafeArea: true,
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {

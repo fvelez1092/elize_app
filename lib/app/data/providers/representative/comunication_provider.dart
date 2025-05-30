@@ -1,7 +1,11 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/comunication_response_model.dart';
 import 'package:get/get.dart';
+import 'package:mime/mime.dart';
 
 class ComunicationProvider extends GetConnect {
   @override
@@ -107,6 +111,46 @@ class ComunicationProvider extends GetConnect {
     );
     // //print(response.body);
 
+    return response.body;
+  }
+
+  Future<ComunicationResponse> postComunication(
+      {required List<Map<String, int>> personas,
+      required String asunto,
+      required String detalle,
+      required List<File> files,
+      required int idPersonaEstudiante,
+      required int idPersonaRepresentante,
+      required int idPEriodo,
+      required String token}) async {
+    final data = jsonEncode({"personas": personas, "asunto": asunto, "detalle": detalle, "idperiodo": idPEriodo});
+
+    List<MultipartFile> multipartImageList = <MultipartFile>[];
+    if (files.isNotEmpty) {
+      for (var i = 0; i < files.length; i++) {
+        multipartImageList.add(
+          MultipartFile(
+            files[i],
+            filename: files[i].path,
+            contentType: lookupMimeType(files[i].path)!,
+          ), //mapa que te devuelve el mimetype corresponddiente
+        );
+      }
+    }
+
+    FormData form = FormData({});
+    form.fields.add(MapEntry("data", data));
+    for (var element in multipartImageList) {
+      form.files.add(MapEntry("files", element));
+    }
+
+    var response = await post(
+      "/registrar?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante",
+      form,
+      headers: {
+        "x-access-token": token,
+      },
+    );
     return response.body;
   }
 }

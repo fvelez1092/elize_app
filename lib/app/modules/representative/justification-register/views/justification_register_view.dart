@@ -59,7 +59,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                                 onPressed: () => showRoomClass(context),
                                 style: ButtonStyle(
                                   backgroundColor: WidgetStateProperty.all(
-                                    Get.theme.colorScheme.onSurface,
+                                    Get.theme.colorScheme.onInverseSurface,
                                   ),
                                   // sin elevacion
                                   shape: WidgetStateProperty.all(
@@ -106,7 +106,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                           contentPadding: const EdgeInsets.all(12),
                           filled: true,
                           hintText: "Agrega la descripción de la justificación",
-                          fillColor: Get.theme.colorScheme.onSurface,
+                          fillColor: Get.theme.colorScheme.onInverseSurface,
                         ),
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
@@ -250,7 +250,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onSurface),
+                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onInverseSurface),
                             child: Text(element["asignatura"]),
                           ),
                         ),
@@ -281,7 +281,7 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onSurface),
+                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onInverseSurface),
                             child: Text(element.path.split("/").last),
                           ),
                         ),

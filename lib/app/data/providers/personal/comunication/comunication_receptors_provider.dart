@@ -3,7 +3,7 @@ import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
 import 'package:get/get.dart';
 
-class PersonalComunicationReceptorsProvider extends GetConnect {
+class ComunicationReceptorsProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
@@ -13,7 +13,7 @@ class PersonalComunicationReceptorsProvider extends GetConnect {
 
       return ReceptorsStudentResponseModel.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl;
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
@@ -26,7 +26,26 @@ class PersonalComunicationReceptorsProvider extends GetConnect {
   }) async {
     ////print(body);
     final response = await get(
-      '/receptores?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal',
+      '$comunicationPersonalUrl/receptores?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal',
+      headers: {
+        "x-access-token": token,
+      },
+      // query: body
+    );
+    // //print(response.body);
+    return response.body;
+  }
+
+  Future<ReceptorsStudentResponseModel> getPersonalApi({
+    required String token,
+    required int idperiodo,
+    required int idinstitucion,
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+  }) async {
+    ////print(body);
+    final response = await get(
+      '$comunicationReceptorsPersonalUrl?idperiodo=$idperiodo&idinstitucion=$idinstitucion&idpersona_representante=$idPersonaRepresentante&idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

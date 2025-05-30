@@ -29,7 +29,7 @@ void main() async {
   Get.put(ConnectionSubscriptionController());
 
   // await initNotifications();
-  await inicializeOneSignal("a11e7c78-5215-4447-b597-bfca883a5752");
+  await inicializeOneSignal("a11e7c78-5215-4447-b597-getbfca883a5752");
 
   // Plugin must be initialized before using
   // await FlutterDownloader.initialize(

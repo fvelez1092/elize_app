@@ -17,7 +17,7 @@ class SplashController extends GetxController {
   @override
   void onInit() async {
     GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.035);
-    //  await  GlobalMemory.to.box.erase();
+    // await GlobalMemory.to.box.erase();
     // remove box
     super.onInit();
   }
@@ -122,9 +122,7 @@ class SplashController extends GetxController {
     } else {
       if (GlobalMemory.to.haveInstitutions()) {
         // si solo tengo una institucion
-        while (GlobalMemory.to.userIdDevice == null) {
-          await setDeviceId();
-        }
+
         if (GlobalMemory.to.institutions!.length == 1) {
           GlobalMemory.to.saveInstitutionSelected(0);
           var nextRoute = Routes.accessTypes;
@@ -203,6 +201,9 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
       //     id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
       if (response.recuperacion) {
         return Get.offAndToNamed(Routes.confirmPassword);
+      }
+      while (GlobalMemory.to.userIdDevice == null) {
+        await setDeviceId();
       }
       return Get.offAllNamed(Routes.dashboard, arguments: response);
     } else {

@@ -1,30 +1,17 @@
-import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
-import 'package:elize/app/modules/comunication-chat/bindings/comunication_chat_binding.dart';
-import 'package:elize/app/modules/comunication-chat/views/comunication_chat_view.dart';
-import 'package:elize/app/modules/personal-comunication-chat/bindings/personal_comunication_chat_binding.dart';
-import 'package:elize/app/modules/personal-comunication-chat/views/personal_comunication_chat_view.dart';
-import 'package:elize/app/modules/personal/html-editor/views/html_editor_view.dart';
-import 'package:elize/app/modules/personal/personal-attendance/bindings/personal_attendance_binding.dart';
-import 'package:elize/app/modules/personal/personal-attendance/views/personal_attendance_view.dart';
-import 'package:elize/app/modules/personal/personal-comunication-detail/bindings/personal_comunication_detail_binding.dart';
-import 'package:elize/app/modules/personal/personal-comunication-detail/views/personal_comunication_detail_view.dart';
-import 'package:elize/app/modules/personal/personal-create-comunication/bindings/personal_create_comunication_binding.dart';
-import 'package:elize/app/modules/personal/personal-create-comunication/views/personal_create_comunication_view.dart';
-import 'package:elize/app/modules/representative/class-schedule/bindings/class_schedule_binding.dart';
-import 'package:elize/app/modules/representative/class-schedule/views/class_schedule_view.dart';
-import 'package:elize/app/modules/representative/school-supplies/bindings/school_supplies_binding.dart';
-import 'package:elize/app/modules/representative/school-supplies/views/school_supplies_view.dart';
 import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
 import '../data/models/personal/activity_response_model.dart';
+import '../data/models/personal/comunication/personal_comunication_response_model.dart';
 import '../data/models/representative/activitie_response_model.dart';
 import '../data/models/representative/class_room_response_model.dart';
 import '../data/models/representative/comunication_response_model.dart';
 import '../data/models/representative/justification_response_model.dart';
 import '../data/models/representative/made_payments_response_model.dart';
 import '../data/models/representative/resource_response_model.dart';
+import '../modules/comunication-chat/bindings/comunication_chat_binding.dart';
+import '../modules/comunication-chat/views/comunication_chat_view.dart';
 import '../modules/global/acces-tipes/bindings/acces_tipes_binding.dart';
 import '../modules/global/acces-tipes/views/acces_tipes_view.dart';
 import '../modules/global/change-registers/bindings/change_registers_binding.dart';
@@ -47,6 +34,8 @@ import '../modules/global/suggestions-mailbox/bindings/suggestions_mailbox_bindi
 import '../modules/global/suggestions-mailbox/views/suggestions_mailbox_view.dart';
 import '../modules/global/terms-conditions/bindings/terms_conditions_binding.dart';
 import '../modules/global/terms-conditions/views/terms_conditions_view.dart';
+import '../modules/personal-comunication-chat/bindings/personal_comunication_chat_binding.dart';
+import '../modules/personal-comunication-chat/views/personal_comunication_chat_view.dart';
 import '../modules/personal/create-activitie/bindings/create_activity_binding.dart';
 import '../modules/personal/create-activitie/views/create_activity_view.dart';
 import '../modules/personal/create-resource/bindings/create_resorce_binding.dart';
@@ -54,12 +43,19 @@ import '../modules/personal/create-resource/views/create_resource_view.dart';
 import '../modules/personal/home-personal/bindings/home_personal_binding.dart';
 import '../modules/personal/home-personal/views/home_personal_view.dart';
 import '../modules/personal/html-editor/bindings/html_editor_binding.dart';
+import '../modules/personal/html-editor/views/html_editor_view.dart';
 import '../modules/personal/personal-activity/bindings/personal_activity_binding.dart';
 import '../modules/personal/personal-activity/views/personal_activity_view.dart';
+import '../modules/personal/personal-attendance/bindings/personal_attendance_binding.dart';
+import '../modules/personal/personal-attendance/views/personal_attendance_view.dart';
 import '../modules/personal/personal-classroom/bindings/personal_classroom_binding.dart';
 import '../modules/personal/personal-classroom/views/personal_classroom_view.dart';
+import '../modules/personal/personal-comunication-detail/bindings/personal_comunication_detail_binding.dart';
+import '../modules/personal/personal-comunication-detail/views/personal_comunication_detail_view.dart';
 import '../modules/personal/personal-comunication/bindings/personal_comunication_binding.dart';
 import '../modules/personal/personal-comunication/views/personal_comunication_view.dart';
+import '../modules/personal/personal-create-comunication/bindings/personal_create_comunication_binding.dart';
+import '../modules/personal/personal-create-comunication/views/personal_create_comunication_view.dart';
 import '../modules/personal/personal-qualification/bindings/personal_qualification_binding.dart';
 import '../modules/personal/personal-qualification/views/personal_qualification_view.dart';
 import '../modules/personal/personal-resource/bindings/personal_resource_binding.dart';
@@ -80,6 +76,8 @@ import '../modules/representative/class-activity-detail/bindings/class_activity_
 import '../modules/representative/class-activity-detail/views/class_activity_detail_view.dart';
 import '../modules/representative/class-activity-resourse-detail/bindings/class_activity_resourse_detail_binding.dart';
 import '../modules/representative/class-activity-resourse-detail/views/class_activity_resourse_detail_view.dart';
+import '../modules/representative/class-schedule/bindings/class_schedule_binding.dart';
+import '../modules/representative/class-schedule/views/class_schedule_view.dart';
 import '../modules/representative/collecting/bindings/collecting_binding.dart';
 import '../modules/representative/collecting/views/collecting_view.dart';
 import '../modules/representative/comunications-detail/bindings/comunication_detail_binding.dart';
@@ -88,6 +86,8 @@ import '../modules/representative/comunications/bindings/comunications_binding.d
 import '../modules/representative/comunications/views/comunications_view.dart';
 import '../modules/representative/confirm-password/bindings/confirm_password_binding.dart';
 import '../modules/representative/confirm-password/views/confirm_password_view.dart';
+import '../modules/representative/create-comunication/bindings/create_comunication_binding.dart';
+import '../modules/representative/create-comunication/views/create_comunication_view.dart';
 import '../modules/representative/home/bindings/home_binding.dart';
 import '../modules/representative/home/views/home_view.dart';
 import '../modules/representative/institutional-repository/bindings/institutional_repository_binding.dart';
@@ -118,6 +118,8 @@ import '../modules/representative/room-class/bindings/room_class_binding.dart';
 import '../modules/representative/room-class/views/room_class_view.dart';
 import '../modules/representative/room_class_dashboard/bindings/room_class_dashboard_binding.dart';
 import '../modules/representative/room_class_dashboard/views/room_class_dashboard_view.dart';
+import '../modules/representative/school-supplies/bindings/school_supplies_binding.dart';
+import '../modules/representative/school-supplies/views/school_supplies_view.dart';
 import '../modules/representative/task/bindings/task_binding.dart';
 import '../modules/representative/task/views/task_view.dart';
 
@@ -423,5 +425,10 @@ class AppPages {
         page: () => const PersonalComunicationChatView(),
         binding: PersonalComunicationChatBinding(),
         arguments: PersonalComunication),
+    GetPage(
+      name: _Paths.createComunication,
+      page: () => const CreateComunicationView(),
+      binding: CreateComunicationBinding(),
+    ),
   ];
 }

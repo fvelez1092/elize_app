@@ -174,7 +174,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
               const SizedBox(width: 5),
               Container(
                   decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.onSurface,
+                    color: Get.theme.colorScheme.onInverseSurface,
                     borderRadius: BorderRadius.circular(100),
                   ),
                   child: Padding(
@@ -272,7 +272,7 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                           },
                           child: Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onSurface,
+                                color: Get.theme.colorScheme.onInverseSurface,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Padding(

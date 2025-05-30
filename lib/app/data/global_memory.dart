@@ -7,6 +7,7 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 
 class GlobalMemory {
   GetStorage box = GetStorage();
@@ -63,6 +64,7 @@ class GlobalMemory {
 
   Future<void> logout() async {
     await box.erase();
+    await OneSignal.logout();
     GlobalMemory.to.isLogout = false;
     cleanMemory();
     Get.offAllNamed(Routes.login);

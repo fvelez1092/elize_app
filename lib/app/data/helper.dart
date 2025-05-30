@@ -11,15 +11,16 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 // import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
 
-const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.100.214:3100';
+// const String apiUrlTest = 'https://test.api.elize.com.ec';
+const String apiUrlTest = 'http://192.168.100.214:3100';
 // const String apiUrlTest = 'http://192.168.100.224:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
-const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.100.214:3100';
+// const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'http://192.168.100.214:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 const String userUrl = '/usuarios';
@@ -40,6 +41,7 @@ const String institutionalRepositoryUrl = '/representante/repositorio';
 const String schoolSuppliesUrl = '/comunicaciones/mis-utiles-escolares';
 const String classSheduleUrl = '/horarios/resumen';
 const String comunicationChatUrl = '/comunicaciones/respuestas';
+const String comunicationReceptorsPersonalUrl = '/comunicaciones/personal';
 
 // estudiante
 const String studentUserUrl = '/usuarios/estudiante';
@@ -77,7 +79,6 @@ const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
 
 const String comunicationPersonalUrl = '/personal/comunicacion';
 const String comunicationChatPersonalUrl = '/personal/comunicacion/respuestas';
-
 
 const int timeout = 60;
 
@@ -119,7 +120,7 @@ Future<void> logout({String? text, bool showLoading = true}) async {
           idpersona: GlobalMemory.to.institution.idpersona,
           token: token,
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          serie: GlobalMemory.to.userIdDevice??"");
+          serie: GlobalMemory.to.userIdDevice ?? "");
       // ignore: empty_catches
     } catch (e) {}
   }
@@ -195,7 +196,10 @@ Future<ModulesResponse> fetchInitialData({
     serie: serie,
     accedioLogin: ifFirst ? 'si' : 'no',
   );
-  GlobalMemory.to.box.write("token", respuesta.token);
+  if (respuesta.ok) {
+    await OneSignal.login(respuesta.token);
+    GlobalMemory.to.box.write("token", respuesta.token);
+  }
 
   if (GlobalMemory.to.isStudent) {
     // GlobalMemory.to.saveIdRepresentative(idRepresentante: respuesta.representados![0].idpersonaEstudiante);

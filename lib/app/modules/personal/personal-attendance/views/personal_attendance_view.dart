@@ -508,8 +508,8 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
           color: Colors.transparent,
           child: Card(
             elevation: 10,
-            shadowColor: Get.theme.colorScheme.onSurface,
-            color: Get.theme.colorScheme.onSurface,
+            shadowColor: Get.theme.colorScheme.onInverseSurface,
+            color: Get.theme.colorScheme.onInverseSurface,
             child: Container(
               // alignment: Alignment.topCenter,
               // width: 100,

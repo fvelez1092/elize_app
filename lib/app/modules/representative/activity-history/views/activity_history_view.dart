@@ -134,7 +134,7 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
         Container(
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(5)),
-            color: value ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onSurface,
+            color: value ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onInverseSurface,
           ),
           width: 40,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),

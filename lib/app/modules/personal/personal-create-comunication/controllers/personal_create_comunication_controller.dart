@@ -4,7 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
-import 'package:elize/app/data/providers/personal/comunication/personal_comunication_receptors_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -46,17 +46,18 @@ class PersonalCreateComunicationController extends GetxController {
   var stateCom = true.obs;
   RxList<Repector> recepts = <Repector>[].obs;
 
-  PersonalComunicationReceptorsProvider rp;
+  ComunicationReceptorsProvider rp;
   PersonalComunicationProvider pcp;
 
   PersonalCreateComunicationController({required this.rp, required this.pcp});
 
   Future<void> createComunication() async {
     try {
-      if (!formKey.currentState!.validate() || recepts.isEmpty) {
+      var personas = recepts.where((p0) => p0.selected.value);
+      if (!formKey.currentState!.validate() || personas.isEmpty) {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
-        if (recepts.isEmpty) {
+        if (personas.isEmpty) {
           showSnackBar("Agrega al menos a una persona", type: TypeSnackBar.warning);
         }
         return;
@@ -84,7 +85,7 @@ class PersonalCreateComunicationController extends GetxController {
       var prioId = priorities[int.parse(priorityComSelected.value)]["id"];
       var asunto = asuntoController.text;
       var detalle = detalleController.text;
-      var personas = recepts.where((p0) => p0.selected.value);
+      
       var personasReady = personas.map((e) => e.toJson()).toList();
       DateTime? fechaCaducidad = isResponse.value
           ?

@@ -76,7 +76,7 @@ class StudentPickView extends GetView<StudentPickController> {
                           // const SizedBox(width: 5),
                           Container(
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onSurface,
+                                color: Get.theme.colorScheme.onInverseSurface,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               width: Get.height < 700

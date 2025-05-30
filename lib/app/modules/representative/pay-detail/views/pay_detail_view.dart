@@ -240,7 +240,7 @@ class PayDetailView extends GetView<PayDetailController> {
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: Get.theme.colorScheme.onSurface,
+                  color: Get.theme.colorScheme.onInverseSurface,
                   // boxShadow: [
                   //   BoxShadow(
                   //     color: Colors.grey.withOpacity(0.5),

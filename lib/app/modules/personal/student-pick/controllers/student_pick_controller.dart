@@ -52,7 +52,8 @@ class StudentPickController extends GetxController {
     }
     studentsView.value = students.where((element) {
       return element.nombre!.toLowerCase().contains(searchController.text.toLowerCase()) ||
-          element.cursoParalelo!.toLowerCase().contains(searchController.text.toLowerCase());
+          (element.cursoParalelo ?? '').toLowerCase().contains(searchController.text.toLowerCase()) ||
+          (element.cargo ?? '').toLowerCase().contains(searchController.text.toLowerCase());
     }).toList();
     isLoading.value = false;
     // });

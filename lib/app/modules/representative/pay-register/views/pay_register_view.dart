@@ -88,7 +88,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
                                     padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(25),
-                                        color: Get.theme.colorScheme.onSurface),
+                                        color: Get.theme.colorScheme.onInverseSurface),
                                     child: Text(controller.nameFile.value),
                                   ),
                                 ),
@@ -125,7 +125,7 @@ class PayRegisterView extends GetView<PayRegisterController> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.onSurface,
+          color: Get.theme.colorScheme.onInverseSurface,
         ),
         child: TextField(
           controller: controller,

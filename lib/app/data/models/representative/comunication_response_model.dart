@@ -18,6 +18,7 @@ class ComunicationResponse {
     required this.observacion,
     required this.datos,
     required this.verNotas,
+    required this.showButtonCreateComunication,
   });
 
   bool ok;
@@ -25,17 +26,15 @@ class ComunicationResponse {
   dynamic observacion;
   List<Comunication>? datos;
   bool verNotas;
+  bool? showButtonCreateComunication;
 
-  factory ComunicationResponse.fromJson(Map<String, dynamic> json) =>
-      ComunicationResponse(
+  factory ComunicationResponse.fromJson(Map<String, dynamic> json) => ComunicationResponse(
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
-        datos: json["datos"] == null
-            ? []
-            : List<Comunication>.from(
-                json["datos"].map((x) => Comunication.fromJson(x))),
+        datos: json["datos"] == null ? [] : List<Comunication>.from(json["datos"].map((x) => Comunication.fromJson(x))),
         verNotas: json["ver_notas"] ?? false,
+        showButtonCreateComunication: json["show_button_create_comunication"],
       );
 }
 
@@ -89,9 +88,7 @@ class Comunication {
         tipoComunicacion: json["tipo_comunicacion"],
         detalle: json["detalle"],
         // comunicado: json["comunicado"],
-        fechaComunicacion: json["fecha_comunicacion"] == null
-            ? null
-            : DateTime.parse(json["fecha_comunicacion"]),
+        fechaComunicacion: json["fecha_comunicacion"] == null ? null : DateTime.parse(json["fecha_comunicacion"]),
         // comunicado2: json["comunicado2"] == null
         //     ? null
         //     : DateTime.parse(json["comunicado2"]),
@@ -103,17 +100,13 @@ class Comunication {
             ? null
             : json["archivos"] is bool
                 ? json["archivos"]
-                : List<MyFiles>.from(
-                    json["archivos"].map((x) => MyFiles.fromJson(x))),
+                : List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x))),
         respuesta: json["respuesta"] ?? false,
         respuestas: json["respuestas"] != null
-            ? List<Respuesta>.from(
-                json["respuestas"].map((x) => Respuesta.fromJson(x)))
+            ? List<Respuesta>.from(json["respuestas"].map((x) => Respuesta.fromJson(x)))
             : [],
         enviarRespuesta: json["enviarRespuesta"],
-        fechaCaducidad: json["fechaCaducidad"] != null
-            ? DateTime.tryParse(json["fechaCaducidad"])
-            : null,
+        fechaCaducidad: json["fechaCaducidad"] != null ? DateTime.tryParse(json["fechaCaducidad"]) : null,
       );
 
   // Map<String, dynamic> toJson() => {
@@ -157,8 +150,7 @@ class DetalleComunicacion {
   bool visto;
   String archivos;
 
-  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
-      DetalleComunicacion(
+  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) => DetalleComunicacion(
         id: json["id"],
         emisor: json["emisor"],
         asunto: json["asunto"],
@@ -203,4 +195,3 @@ final prioridadComunicacionValues = EnumValues({
 //   "Comunicación general": TipoComunicacion.comunicacionGeneral,
 //   "Calendario de actividades": TipoComunicacion.calendarioDeActividades
 // });
-
