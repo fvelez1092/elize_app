@@ -377,6 +377,13 @@ void showModalHorario({required Horario h, required Hora hora}) {
           const Text("Hora fin:", style: TextStyle(fontWeight: FontWeight.bold)),
           Text(hora.horaFin ?? "sin nombre", style: const TextStyle(fontWeight: FontWeight.normal)),
           const SizedBox(height: 10),
+          // observacion
+          const Text("Observación:", style: TextStyle(fontWeight: FontWeight.bold)),
+          HtmlWidget(
+            hora.observacion ?? "No tiene observación",
+            textStyle: const TextStyle(fontWeight: FontWeight.normal),
+          ),
+          const SizedBox(height: 20),
           MyButtonWidget(
             onPressed: () {
               Get.back();

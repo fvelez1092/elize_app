@@ -42,6 +42,7 @@ class ComunicationChatController extends GetxController {
     // si estoy montado
     // if (!mounted) return;
     final history = respuestas.map((m) => ChatMessage(
+      isRespondable: false,
           fn: fn,
           // idMessage: m.id!,
           // nombre: m.nombres ?? "desconocido",
@@ -211,6 +212,7 @@ class ComunicationChatController extends GetxController {
     messagesWidget.insert(
       0,
       ChatMessage(
+        isRespondable: false,
         fn: fn,
         // idMessage: respuesta.id!,
         // nombre: respuesta.nombres ?? "desconocido",

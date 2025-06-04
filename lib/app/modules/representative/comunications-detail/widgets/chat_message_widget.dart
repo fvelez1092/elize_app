@@ -11,6 +11,7 @@ class ChatMessage extends StatelessWidget {
   // final String text;
   // final String nombre;
   // final int idMessage;
+  final bool isRespondable;
   final bool isMyMessage;
   final RxList<Respuesta>? subrespuestas;
   final AnimationController? animationController;
@@ -30,6 +31,7 @@ class ChatMessage extends StatelessWidget {
     this.subrespuestas,
     required this.fn,
     this.namePrev,
+    required this.isRespondable,
   });
 
   final offset = 0.0.obs;
@@ -259,6 +261,6 @@ class ChatMessage extends StatelessWidget {
       // ),
     );
 
-    return respondable(child);
+    return isRespondable ? respondable(child) : child;
   }
 }

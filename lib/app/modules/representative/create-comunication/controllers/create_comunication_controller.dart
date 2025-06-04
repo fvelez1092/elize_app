@@ -90,11 +90,11 @@ class CreateComunicationController extends GetxController {
         token: dashboardController.modules.token,
       );
 
-      if (response.ok ?? false) {
+      if (response.ok) {
         //  ToDo
         // print(response);
 
-        // Get.back();
+        Get.back();
         // if (Get.isRegistered<PersonalComunicationController>()) {
         //   var cController = Get.find<PersonalComunicationController>();
         //   if (cController.isPersonal) {

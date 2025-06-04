@@ -23,10 +23,10 @@ import 'package:onesignal_flutter/onesignal_flutter.dart';
 Future<void> inicializeOneSignal(String apiKey) async {
   //Remove this method to stop OneSignal Debugging
   if (!kReleaseMode) {
-     OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+    OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
   }
 
-  OneSignal.Notifications.addClickListener(( event) async {
+  OneSignal.Notifications.addClickListener((event) async {
     try {
       GlobalMemory.to.haveInstitutions();
       int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
@@ -63,7 +63,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
     }
   });
 
-  OneSignal.Notifications.addForegroundWillDisplayListener(( event) {
+  OneSignal.Notifications.addForegroundWillDisplayListener((event) {
     // print('FOREGROUND HANDLER CALLED WITH: ${event}');
 
     // Reemplazo de setNotificationWillShowInForegroundHandler
@@ -181,7 +181,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
   // if is ios
   if (GetPlatform.isIOS) {
     // await OneSignal.shared.setLaunchURLsInApp(false);
-     OneSignal.User.pushSubscription.optIn(); // Asegura recepción en iOS
+    OneSignal.User.pushSubscription.optIn(); // Asegura recepción en iOS
   }
   // OneSignal.shared.setLaunchURLsInApp(false);
 }
@@ -210,6 +210,12 @@ decript(String encripted, String ivApi, int idInstitution) {
 }
 
 Future<void> setDeviceId() async {
-  final deviceState = await OneSignal.User.getOnesignalId();
+  await 3.delay(); // Espera 3 segundos para asegurarse de que OneSignal esté inicializado
+  final deviceState = OneSignal.User.pushSubscription.id;
+  if (deviceState == null || deviceState.isEmpty) {
+    // return
+    // await OneSignal.logout();
+    return;
+  }
   GlobalMemory.to.userIdDevice = deviceState;
 }

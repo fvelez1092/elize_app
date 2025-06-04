@@ -122,7 +122,9 @@ class SplashController extends GetxController {
     } else {
       if (GlobalMemory.to.haveInstitutions()) {
         // si solo tengo una institucion
-
+        while (GlobalMemory.to.userIdDevice == null) {
+          await setDeviceId();
+        }
         if (GlobalMemory.to.institutions!.length == 1) {
           GlobalMemory.to.saveInstitutionSelected(0);
           var nextRoute = Routes.accessTypes;

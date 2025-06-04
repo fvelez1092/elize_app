@@ -24,6 +24,8 @@ class PersonalComunicationChatController extends GetxController {
 
   PersonalComunicationChatController({required this.pcp});
 
+  get isRecibida => comunication.idcategoria == 1;
+
   @override
   void onInit() {
     comunication = Get.arguments;
@@ -37,6 +39,7 @@ class PersonalComunicationChatController extends GetxController {
 
   void loadHistory() async {
     final history = respuestas.map((m) => ChatMessage(
+          isRespondable: !isRecibida,
           // etc: controller.controllerExpantioTile,
           fn: fc,
           subrespuestas: m.subRespuestas!.obs,
@@ -103,7 +106,7 @@ class PersonalComunicationChatController extends GetxController {
   Future<List> sendComunication(String text) async {
     var idRespuestaAux = idResponseSelected.value;
     try {
-      if (idResponseSelected.value == -1) {
+      if (idResponseSelected.value == -1 && !isRecibida) {
         showSnackBar("debes seleccionar un mensaje para poder responder", type: TypeSnackBar.warning);
         return [false, -1];
       }
@@ -135,7 +138,6 @@ class PersonalComunicationChatController extends GetxController {
       var response = await pcp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
           idPediodo: GlobalMemory.to.periodSelected.idperiodo,
-         
           idPersonaEstudiante: resStudenOrRepre?.idPersonaEstudiante ?? 0,
           idPersonaRepresentante: resStudenOrRepre?.idPersonaRepresentante ?? 0,
           token: dashboardController.modules.token,
@@ -169,12 +171,12 @@ class PersonalComunicationChatController extends GetxController {
       }
       // responses.removeLast();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      saveError(
-          action: "get",
-          error: e.toString(),
-          stackTrace: s.toString(),
-          proceso: "getDetail comunication detail repre",
-          token: dashboardController.modules.token);
+      // saveError(
+      //     action: "get",
+      //     error: e.toString(),
+      //     stackTrace: s.toString(),
+      //     proceso: "getDetail comunication detail repre",
+      //     token: dashboardController.modules.token);
       return [false, idRespuestaAux];
     } finally {
       // isLoading.value = false;
@@ -187,6 +189,7 @@ class PersonalComunicationChatController extends GetxController {
     messagesWidget.insert(
       0,
       ChatMessage(
+        isRespondable: !isRecibida,
         subrespuestas: respuesta.subRespuestas!.obs,
         fn: fc,
         idSelected: idResponseSelected,

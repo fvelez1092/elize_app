@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
+import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
@@ -87,7 +88,7 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
         //   //         ? const Divider(height: 1, color: Colors.black)
         //   //         : const SizedBox.shrink()),
 
-        Obx(() => controller.idResponseSelected.value == -1
+        Obx(() => controller.idResponseSelected.value == -1 && !controller.isRecibida
             ? Container(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
@@ -162,7 +163,7 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
               )
             : Obx(
                 () => EnableWidget(
-                  absorber: controller.idResponseSelected.value == -1,
+                  absorber: controller.idResponseSelected.value == -1 && !controller.isRecibida,
                   child: InputBoxChatWidget(
                       focusNode: controller.fc,
                       handleSubmitted: (value) async {
@@ -178,6 +179,29 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
                         //             vsync: this,
                         //             duration: const Duration(milliseconds: 300))
                         //           ..forward()));
+
+                        if (controller.isRecibida) {
+                          // aniadir la respuesta a la lista de respuestas
+                          controller.respuestas.add(
+                            Respuesta(
+                              comentario: value,
+                            ),
+                          );
+                          controller.messagesWidget.insert(
+                            0,
+                            ChatMessage(
+                              isRespondable: false,
+                              subrespuestas: <Respuesta>[].obs,
+                              fn: controller.fc,
+                              idSelected: controller.idResponseSelected,
+                              r: Respuesta(
+                                comentario: value,
+                                // nombres: GlobalMemory.to.modules.nombresUsuario,
+                              ),
+                              isMyMessage: true,
+                            ),
+                          );
+                        }
                         controller.fc.unfocus();
                         var respuesta = controller.messagesWidget
                             .firstWhereOrNull((element) => element.r.id == controller.idResponseSelected.value);

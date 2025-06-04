@@ -225,68 +225,74 @@ class DashboardController extends GetxController {
       // aqui deberia hacer para el caso de personal y en personal mismo
       else {
         // Get.find<PersonalComunicationController>().;
-        if (GlobalMemory.to.rol.idrol != idRol) {
-          try {
-            var response = await fetchInitialData(
-              idinstitucion: GlobalMemory.to.institution.idinstitucion,
-              idperiodo: GlobalMemory.to.periodSelected.idperiodo,
-              idpersona: GlobalMemory.to.institution.idpersona,
-              idpersonaEstudiante: null,
-              indexRol: GlobalMemory.to.rolSelectedIndex,
-              indexPeriod: GlobalMemory.to.periodSelectedIndex,
-              idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
-              tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
-              // plataforma: "MÓVIL",
-              serie: GlobalMemory.to.userIdDevice ?? "",
-            );
-            if (response.ok) {
-              // await GlobalMemory.to.saveModulesFromRepresentative(
-              //     modules: response, id: representative.idpersonaEstudiante);
-              if (response.recuperacion) {
-                return Get.offAndToNamed(Routes.confirmPassword);
-              }
-              return Get.offAllNamed(Routes.dashboard, arguments: response);
-            } else {
-              if (response.exit == true && GlobalMemory.to.isLogout == false) {
-                logout(text: response.observacion);
-              } else {
-                showSnackBar(response.observacion, type: TypeSnackBar.warning);
-              }
-            }
-          } catch (e, s) {
-            if (kDebugMode) {
-              print(e);
-            }
-            showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
-            saveError(
-              action: "get",
-              error: e.toString(),
-              stackTrace: s.toString(),
-              proceso: "goToComunicationFromNotification getModules change rol dashboard",
-              token: modules.token,
-            );
-          }
-        }
+        // if (GlobalMemory.to.rol.idrol != idRol) {
+        //   try {
+        //     var response = await fetchInitialData(
+        //       idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        //       idperiodo: GlobalMemory.to.periodSelected.idperiodo,
+        //       idpersona: GlobalMemory.to.institution.idpersona,
+        //       idpersonaEstudiante: null,
+        //       indexRol: GlobalMemory.to.rolSelectedIndex,
+        //       indexPeriod: GlobalMemory.to.periodSelectedIndex,
+        //       idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
+        //       tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
+        //       // plataforma: "MÓVIL",
+        //       serie: GlobalMemory.to.userIdDevice ?? "",
+        //     );
+        //     if (response.ok) {
+        //       // await GlobalMemory.to.saveModulesFromRepresentative(
+        //       //     modules: response, id: representative.idpersonaEstudiante);
+        //       if (response.recuperacion) {
+        //         return Get.offAndToNamed(Routes.confirmPassword);
+        //       }
+        //       return Get.offAllNamed(Routes.dashboard, arguments: response);
+        //     } else {
+        //       if (response.exit == true && GlobalMemory.to.isLogout == false) {
+        //         logout(text: response.observacion);
+        //       } else {
+        //         showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        //       }
+        //     }
+        //   } catch (e, s) {
+        //     if (kDebugMode) {
+        //       print(e);
+        //     }
+        //     showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+        //     saveError(
+        //       action: "get",
+        //       error: e.toString(),
+        //       stackTrace: s.toString(),
+        //       proceso: "goToComunicationFromNotification getModules change rol dashboard",
+        //       token: modules.token,
+        //     );
+        //   }
+        // }
 
         if (Get.focusScope != null) {
           Get.focusScope!.unfocus();
         }
-
-        PersonalComunication comunication = c as PersonalComunication;
-        if (Get.isRegistered<PersonalComunicationChatController>()) {
-          // Get.back();
-          // // // eliminar de memory a el controller PersonalComunicationChatController
-          // // await Get.delete<PersonalComunicationChatController>();
-          // // // eliminar el provedor de ese controlador
-          // // await Get.delete<PersonalComunicationChatProvider>();
-
-          // await 1.delay(); // Espera un momento para asegurar la eliminación
-
-          PersonalComunicationChatController controller = Get.find();
-          controller.comunication = comunication;
-          controller.getDetail();
+        if (!gotoChat) {
+          // quiere decir que es una comunicacion que me envio un representante porque solo pueden caer dos tipos de comunicaciones
+          // la comunicacion cuando me respondio alguien en el chat, o
+          // la comunicacion que me envio un representante
+          // entonces aqui estoy cuando un repre me envio una comunicacion
         } else {
-          Get.toNamed(Routes.personalComunicationChat, arguments: comunication);
+          PersonalComunication comunication = c as PersonalComunication;
+          if (Get.isRegistered<PersonalComunicationChatController>()) {
+            // Get.back();
+            // // // eliminar de memory a el controller PersonalComunicationChatController
+            // // await Get.delete<PersonalComunicationChatController>();
+            // // // eliminar el provedor de ese controlador
+            // // await Get.delete<PersonalComunicationChatProvider>();
+
+            // await 1.delay(); // Espera un momento para asegurar la eliminación
+
+            PersonalComunicationChatController controller = Get.find();
+            controller.comunication = comunication;
+            controller.getDetail();
+          } else {
+            Get.toNamed(Routes.personalComunicationChat, arguments: comunication);
+          }
         }
 
         // que se monte otra poagina luego de esta

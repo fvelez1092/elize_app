@@ -72,6 +72,7 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                     controller.messagesWidget.insert(
                         0,
                         ChatMessage(
+                          isRespondable: false,
                           fn: controller.fn,
                           // idMessage: 0,
                           // nombre: "Yo",

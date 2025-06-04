@@ -354,7 +354,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                                 name: element.nombre,
                                 urlFile: element.path,
                                 margin: const EdgeInsets.only(bottom: 10),
-                                isDark: false,
+                                isDark: true,
                               ),
                             )
                             .toList(),
