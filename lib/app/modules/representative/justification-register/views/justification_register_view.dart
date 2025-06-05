@@ -9,24 +9,27 @@ import 'package:get/get.dart';
 
 import '../controllers/justification_register_controller.dart';
 
-class JustificationRegisterView extends GetView<JustificationRegisterController> {
+class JustificationRegisterView
+    extends GetView<JustificationRegisterController> {
   const JustificationRegisterView({super.key});
 
   @override
   Widget build(BuildContext context) {
     final stileTextBasic = TextStyle(
-        fontSize: Get.height < 750 ? 13 : 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
+        fontSize: Get.height < 750 ? 13 : 15,
+        fontWeight: FontWeight.w400,
+        color: Get.theme.colorScheme.onPrimary);
     // final FocusNode focusNode = FocusNode();
-    return SafeArea(
-      child: PopScope(
-        canPop: false,
-        onPopInvoked: (value) {
-          if (value) return;
-          !controller.isLoading.value ? Get.back() : null;
-        },
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyAppBarWidget(
@@ -54,7 +57,9 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                       SizedBox(height: Get.height < 750 ? 7 : 10),
                       Align(
                         alignment: Alignment.center,
-                        child: Obx(() => controller.tipoJustificacionSelected.value == "1"
+                        child: Obx(() => controller
+                                    .tipoJustificacionSelected.value ==
+                                "1"
                             ? ElevatedButton(
                                 onPressed: () => showRoomClass(context),
                                 style: ButtonStyle(
@@ -74,13 +79,15 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                                     Text(
                                       "seleccionar clases",
                                       style: TextStyle(
-                                          color: Get.theme.colorScheme.onPrimaryContainer,
+                                          color: Get.theme.colorScheme
+                                              .onPrimaryContainer,
                                           fontSize: Get.height < 750 ? 14 : 16,
                                           fontWeight: FontWeight.bold),
                                     ),
                                     Icon(
                                       Icons.add,
-                                      color: Get.theme.colorScheme.onPrimaryContainer,
+                                      color: Get
+                                          .theme.colorScheme.onPrimaryContainer,
                                     )
                                   ],
                                 ),
@@ -89,7 +96,9 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
                       Obx(() =>
-                          controller.tipoJustificacionSelected.value == "1" ? printClases() : const SizedBox.shrink()),
+                          controller.tipoJustificacionSelected.value == "1"
+                              ? printClases()
+                              : const SizedBox.shrink()),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
                       Text("Descripción", style: stileTextBasic),
                       SizedBox(height: Get.height < 750 ? 3 : 5),
@@ -128,17 +137,24 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                         ],
                       ),
                       SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Obx(() => Text(!controller.moreDyas.value ? "Fecha" : "fecha de inicio", style: stileTextBasic)),
+                      Obx(() => Text(
+                          !controller.moreDyas.value
+                              ? "Fecha"
+                              : "fecha de inicio",
+                          style: stileTextBasic)),
                       SizedBox(height: Get.height < 750 ? 3 : 5),
                       Obx(
                         () => controller.dateTextfinal.value != "dffd"
                             ? PickDateWidget(
                                 dateText: controller.dateTextInitial,
                                 changeDate: (DateTime? value) {
-                                  controller.dateInitial = value ?? controller.dateInitial;
+                                  controller.dateInitial =
+                                      value ?? controller.dateInitial;
                                 },
-                                currentDate: controller.dateInitial?.subtract(const Duration(days: 1)),
-                                maxDate: controller.dateEnd?.subtract(const Duration(days: 1)),
+                                currentDate: controller.dateInitial
+                                    ?.subtract(const Duration(days: 1)),
+                                maxDate: controller.dateEnd
+                                    ?.subtract(const Duration(days: 1)),
                               )
                             : const SizedBox.shrink(),
                       ),
@@ -152,14 +168,18 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                           ? SizedBox(height: Get.height < 750 ? 3 : 5)
                           : const SizedBox.shrink()),
                       Obx(
-                        () => controller.moreDyas.value && controller.dateTextInitial.value != "dffd"
+                        () => controller.moreDyas.value &&
+                                controller.dateTextInitial.value != "dffd"
                             ? PickDateWidget(
                                 dateText: controller.dateTextfinal,
                                 changeDate: (DateTime? value) {
-                                  controller.dateEnd = value ?? controller.dateEnd;
+                                  controller.dateEnd =
+                                      value ?? controller.dateEnd;
                                 },
-                                currentDate: controller.dateInitial?.add(const Duration(days: 1)),
-                                minDate: controller.dateInitial?.add(const Duration(days: 1)),
+                                currentDate: controller.dateInitial
+                                    ?.add(const Duration(days: 1)),
+                                minDate: controller.dateInitial
+                                    ?.add(const Duration(days: 1)),
                               )
                             : const SizedBox.shrink(),
                       ),
@@ -205,21 +225,27 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                   itemCount: controller.listRoomclass.length,
                   itemBuilder: (context, index) => ListTile(
                     onTap: () {
-                      if (controller.classSelected.contains(controller.listRoomclass[index])) {
-                        controller.classSelected.remove(controller.listRoomclass[index]);
+                      if (controller.classSelected
+                          .contains(controller.listRoomclass[index])) {
+                        controller.classSelected
+                            .remove(controller.listRoomclass[index]);
                       } else {
-                        controller.classSelected.add(controller.listRoomclass[index]);
+                        controller.classSelected
+                            .add(controller.listRoomclass[index]);
                       }
                     },
                     title: Text(controller.listRoomclass[index]["asignatura"]),
                     trailing: Obx(
                       () => Checkbox(
-                          value: controller.classSelected.contains(controller.listRoomclass[index]),
+                          value: controller.classSelected
+                              .contains(controller.listRoomclass[index]),
                           onChanged: (value) {
                             if (value!) {
-                              controller.classSelected.add(controller.listRoomclass[index]);
+                              controller.classSelected
+                                  .add(controller.listRoomclass[index]);
                             } else {
-                              controller.classSelected.remove(controller.listRoomclass[index]);
+                              controller.classSelected
+                                  .remove(controller.listRoomclass[index]);
                             }
                           }),
                     ),
@@ -247,10 +273,12 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                       children: [
                         Expanded(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 15, vertical: 10),
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onInverseSurface),
+                                borderRadius: BorderRadius.circular(25),
+                                color: Get.theme.colorScheme.onInverseSurface),
                             child: Text(element["asignatura"]),
                           ),
                         ),
@@ -278,10 +306,12 @@ class JustificationRegisterView extends GetView<JustificationRegisterController>
                       children: [
                         Expanded(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 15, vertical: 10),
                             margin: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(25), color: Get.theme.colorScheme.onInverseSurface),
+                                borderRadius: BorderRadius.circular(25),
+                                color: Get.theme.colorScheme.onInverseSurface),
                             child: Text(element.path.split("/").last),
                           ),
                         ),

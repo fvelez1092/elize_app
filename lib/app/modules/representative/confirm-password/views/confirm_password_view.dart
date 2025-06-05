@@ -21,9 +21,9 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
-    return SafeArea(
-      child: Scaffold(
-        body: Container(
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
           width: double.infinity,
           // color: ColorsApp.blue,
           padding: const EdgeInsets.symmetric(horizontal: 30),
@@ -56,7 +56,10 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                   ),
                   Text(
                     "Recuperar contraseña",
-                    style: TextStyle(color: Get.theme.colorScheme.primary, fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.primary,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
                     height: 20,
@@ -172,7 +175,9 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                           return;
                         }
                         controller.changePasswodr(
-                            currentPasswordController.text, passwordController.text, passwordConfirmController.text);
+                            currentPasswordController.text,
+                            passwordController.text,
+                            passwordConfirmController.text);
                       },
                       text: "Recuperar contraseña",
                       isLoading: controller.isLoading)

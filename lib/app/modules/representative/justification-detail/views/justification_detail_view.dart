@@ -17,10 +17,10 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(children: [
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(children: [
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
             text: "Detalle de la justificación",
@@ -60,7 +60,9 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
             height: Get.height < 750 ? 12 : 15,
           ),
           Text(
-            controller.justi.idtipojustificacion != justyClase ? "Justificación por día" : "Justificación por clase",
+            controller.justi.idtipojustificacion != justyClase
+                ? "Justificación por día"
+                : "Justificación por clase",
             style: TextStyle(
               fontSize: Get.height < 750 ? 17 : 20,
               color: Get.theme.colorScheme.primaryContainer,

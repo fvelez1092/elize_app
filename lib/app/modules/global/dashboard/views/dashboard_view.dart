@@ -20,17 +20,21 @@ class DashboardView extends StatelessWidget {
 
   DashboardView({super.key});
 
-  Module get moduleSelected =>
-      controller.modulesMain.firstWhere((element) => controller.idModuleSelected.value == element.id);
-  bool get isComunicationPersonal => moduleSelected.nombreModulo == "comunicacion_personal";
+  Module get moduleSelected => controller.modulesMain
+      .firstWhere((element) => controller.idModuleSelected.value == element.id);
+  bool get isComunicationPersonal =>
+      moduleSelected.nombreModulo == "comunicacion_personal";
   bool get isPrincipal => moduleSelected.modulo.toLowerCase() == "principal";
 
   // si estoy en el mudulo de comunicaciones del representante
-  bool get isComunicationRepresentative => moduleSelected.modulo == "Mis comunicaciones";
+  bool get isComunicationRepresentative =>
+      moduleSelected.modulo == "Mis comunicaciones";
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
-      dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
+      dialogStyle: Platform.isIOS
+          ? UpgradeDialogStyle.cupertino
+          : UpgradeDialogStyle.material,
       showIgnore: false,
       showLater: false,
       upgrader: Upgrader(
@@ -40,45 +44,54 @@ class DashboardView extends StatelessWidget {
       key: const Key('upgrade_alert'),
       child: Scaffold(
         backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(
-          children: [
-            // simulate safeArea
-            SizedBox(
-              height: MediaQuery.of(context).padding.top,
-              // color: Get.theme.colorScheme.surface,
-            ),
-            GlobalMemory.to.isPersonal
-                ? Obx(
-                    () => MyAppBarWidget(
-                      showChangeRepresentative: true,
-                      partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
-                          ? null
-                          : Get.find<HomePersonalController>().isLoadingDP.value
-                              ? []
-                              : Get.find<HomePersonalController>().dataPartial?.parciales,
+        body: SafeArea(
+          child: Column(
+            children: [
+              // simulate safeArea
+              // SizedBox(
+              //   height: MediaQuery.of(context).padding.top,
+              //   // color: Get.theme.colorScheme.surface,
+              // ),
+              GlobalMemory.to.isPersonal
+                  ? Obx(
+                      () => MyAppBarWidget(
+                        showChangeRepresentative: true,
+                        partials: controller.idModuleSelected.value == 1 ||
+                                controller.idModuleSelected.value == 7
+                            ? null
+                            : Get.find<HomePersonalController>()
+                                    .isLoadingDP
+                                    .value
+                                ? []
+                                : Get.find<HomePersonalController>()
+                                    .dataPartial
+                                    ?.parciales,
+                      ),
+                    )
+                  : MyAppBarWidget(
+                      showChangeRepresentative: !GlobalMemory.to.isStudent,
                     ),
-                  )
-                : MyAppBarWidget(
-                    showChangeRepresentative: !GlobalMemory.to.isStudent,
+              //  SizedBox(height: Get.height < 750 ? 7 : 10),
+              Expanded(
+                child: Obx(
+                  //for repaint page of item bottom navigation bar selected
+                  () => IndexedStack(
+                    index: controller.selectedIndex.value,
+                    children: [
+                      ...controller.modulesMain // call all my modules
+                          .map((e) => GlobalMemory.to.isPersonal
+                              ? myModulesPersonal[e.icono] ??
+                                  const Center(child: Text('no hay widget'))
+                              : myModules[e.icono] ??
+                                  const Center(child: Text('no hay widget')))
+                          .toList()
+                          .cast<Widget>(),
+                    ],
                   ),
-            //  SizedBox(height: Get.height < 750 ? 7 : 10),
-            Expanded(
-              child: Obx(
-                //for repaint page of item bottom navigation bar selected
-                () => IndexedStack(
-                  index: controller.selectedIndex.value,
-                  children: [
-                    ...controller.modulesMain // call all my modules
-                        .map((e) => GlobalMemory.to.isPersonal
-                            ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
-                            : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
-                        .toList()
-                        .cast<Widget>(),
-                  ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         bottomNavigationBar: Obx(
           () => BottomNavigationBar(
@@ -127,29 +140,36 @@ class DashboardView extends StatelessWidget {
         floatingActionButton: GlobalMemory.to.isPersonal
             ? Obx(
                 () => isComunicationPersonal &&
-                        moduleSelected.modulosDetalle!.first.actividades.first.privilegios.first.registrar
+                        moduleSelected.modulosDetalle!.first.actividades.first
+                            .privilegios.first.registrar
                     ? SizedBox(
                         width: 51,
                         height: 51,
                         child: FloatingActionButton(
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10)),
                           backgroundColor: Get.theme.colorScheme.primary,
                           foregroundColor: Get.theme.colorScheme.surface,
-                          onPressed: () => Get.toNamed(Routes.personalCreateComunication,
-                              arguments: Get.find<PersonalComunicationController>().isPersonal),
+                          onPressed: () => Get.toNamed(
+                              Routes.personalCreateComunication,
+                              arguments:
+                                  Get.find<PersonalComunicationController>()
+                                      .isPersonal),
                           child: const Icon(Icons.edit_outlined),
                         ),
                       )
                     : GlobalMemory.to.isPersonal &&
                             isPrincipal &&
                             (controller.modulesMain
-                                    .firstWhereOrNull((element) => element.id == 13)
+                                    .firstWhereOrNull(
+                                        (element) => element.id == 13)
                                     ?.modulosDetalle!
                                     .isNotEmpty ??
                                 false)
                         ? SpeedDialPersonalWidget(
                             modulosDetalle: controller.modulesMain
-                                    .firstWhereOrNull((element) => element.id == 13)
+                                    .firstWhereOrNull(
+                                        (element) => element.id == 13)
                                     ?.modulosDetalle! ??
                                 [],
                           )
@@ -160,7 +180,8 @@ class DashboardView extends StatelessWidget {
                     width: 51,
                     height: 51,
                     child: FloatingActionButton(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
                       backgroundColor: Get.theme.colorScheme.primary,
                       foregroundColor: Get.theme.colorScheme.surface,
                       onPressed: () => Get.toNamed(

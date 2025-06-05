@@ -9,17 +9,18 @@ import 'package:get/get.dart';
 
 import '../controllers/class_activity_resourse_detail_controller.dart';
 
-class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetailController> {
+class ClassActivityResourseDetailView
+    extends GetView<ClassActivityResourseDetailController> {
   const ClassActivityResourseDetailView({
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             MyAppBarWidget(
@@ -44,7 +45,9 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
 
   Widget _infoDetail() {
     TextStyle style = TextStyle(
-        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
+        fontSize: Get.height < 750 ? 12 : 14,
+        fontWeight: FontWeight.normal,
+        color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
         fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
@@ -62,7 +65,9 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                   ),
               SizedBox(height: Get.height < 750 ? 7 : 10),
               Text(controller.resourse.docente,
-                  style: style2.copyWith(fontWeight: FontWeight.w600, fontSize: Get.height < 750 ? 10 : 12)
+                  style: style2.copyWith(
+                      fontWeight: FontWeight.w600,
+                      fontSize: Get.height < 750 ? 10 : 12)
                   // const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ColorsApp.textAppBarSection),
                   ),
               SizedBox(height: Get.height < 750 ? 7 : 10),
@@ -113,7 +118,8 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                   "Descripción:",
                   style: style2,
                 ),
-                if (controller.resourse.detalles != null && controller.resourse.detalles!.isNotEmpty) ...[
+                if (controller.resourse.detalles != null &&
+                    controller.resourse.detalles!.isNotEmpty) ...[
                   SizedBox(height: Get.height < 750 ? 3 : 5),
                   HtmlWidget(controller.resourse.detalles!, textStyle: style),
                 ],

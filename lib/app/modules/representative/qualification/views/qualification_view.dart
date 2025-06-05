@@ -75,7 +75,8 @@ class QualificationView extends GetView<QualificationController> {
 
   List<Widget> widgets() => [
         Padding(
-          padding: EdgeInsets.only(right: 20, left: 20, top: Get.height < 750 ? 17 : 20),
+          padding: EdgeInsets.only(
+              right: 20, left: 20, top: Get.height < 750 ? 17 : 20),
           child: Column(
             children: [
               Obx(
@@ -83,7 +84,8 @@ class QualificationView extends GetView<QualificationController> {
                   textMessage1: "Promedio general",
                   textTotal: controller.notes?.promedioGeneral.description,
                   total: controller.notes?.promedioGeneral.promedio,
-                  isLoading: controller.isLoading.value || controller.isLoadingN.value,
+                  isLoading:
+                      controller.isLoading.value || controller.isLoadingN.value,
                 ),
               ),
               SizedBox(
@@ -95,7 +97,8 @@ class QualificationView extends GetView<QualificationController> {
                   textTotal: controller.notes?.comportamiento.description,
                   // total: controller.comportamiento.value,
                   total: controller.notes?.comportamiento.promedio,
-                  isLoading: controller.isLoading.value || controller.isLoadingN.value,
+                  isLoading:
+                      controller.isLoading.value || controller.isLoadingN.value,
                 ),
               ),
               SizedBox(
@@ -120,7 +123,9 @@ class QualificationView extends GetView<QualificationController> {
           height: Get.height < 750 ? 7 : 10,
         ),
         Obx(
-          () => controller.isLoading.value || controller.isLoadingN.value && controller.idPartialSelected.value != "-1"
+          () => controller.isLoading.value ||
+                  controller.isLoadingN.value &&
+                      controller.idPartialSelected.value != "-1"
               ?
               // SkeletonParagraph(
               //     style: const SkeletonParagraphStyle(lines: 4),
@@ -135,7 +140,8 @@ class QualificationView extends GetView<QualificationController> {
                               height: 16, // Ajusta según el tamaño del texto
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               decoration: BoxDecoration(
-                                color: Colors.grey[300], // Simula el efecto de carga
+                                color: Colors
+                                    .grey[300], // Simula el efecto de carga
                                 borderRadius: BorderRadius.circular(4),
                               ),
                             ),
@@ -155,11 +161,17 @@ class QualificationView extends GetView<QualificationController> {
                   : Obx(
                       () => controller.isDetail.value != 1
                           ? Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 20),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20),
                               // color: Colors.red,
-                              height: controller.notes!.clases.detallado.notas.length == 1
+                              height: controller.notes!.clases.detallado.notas
+                                          .length ==
+                                      1
                                   ? 75
-                                  : (controller.notes!.clases.detallado.notas.length * 40.toDouble()) + 40,
+                                  : (controller.notes!.clases.detallado.notas
+                                              .length *
+                                          40.toDouble()) +
+                                      40,
                               child: TableStikyWidget(
                                 mydata: controller.notes!.clases.detallado,
                                 // filas: const [],

@@ -55,22 +55,34 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   )
                 : Obx(
                     () => SearchWidget(
-                      controller:
-                          controller.isPersonal ? controller.searchControllerPerso : controller.searchController,
-                      onSearchChanged:
-                          controller.isPersonal ? controller.onSearchChangedPerso : controller.onSearchChanged,
-                      clearSearch: controller.isPersonal ? controller.clearSearchPerso : controller.clearSearch,
-                      isSearching: controller.isPersonal ? controller.isLoadingPerso : controller.isLoading,
+                      controller: controller.isPersonal
+                          ? controller.searchControllerPerso
+                          : controller.searchController,
+                      onSearchChanged: controller.isPersonal
+                          ? controller.onSearchChangedPerso
+                          : controller.onSearchChanged,
+                      clearSearch: controller.isPersonal
+                          ? controller.clearSearchPerso
+                          : controller.clearSearch,
+                      isSearching: controller.isPersonal
+                          ? controller.isLoadingPerso
+                          : controller.isLoading,
                     ),
                   ),
             SizedBox(height: GlobalMemory.to.padding.left),
             Expanded(
               child: Obx(
                 () => ListComunicationPersonal(
-                  sc: !controller.isPersonal ? controller.scrollController1 : controller.scrollController2,
+                  sc: !controller.isPersonal
+                      ? controller.scrollController1
+                      : controller.scrollController2,
                   isPerso: controller.isPersonal,
-                  loading: !controller.isPersonal ? controller.isLoading.value : controller.isLoadingPerso.value,
-                  comunications: !controller.isPersonal ? controller.comunicationsRepre : controller.comunicationsPerso,
+                  loading: !controller.isPersonal
+                      ? controller.isLoading.value
+                      : controller.isLoadingPerso.value,
+                  comunications: !controller.isPersonal
+                      ? controller.comunicationsRepre
+                      : controller.comunicationsPerso,
                 ),
               ),
             ),
@@ -98,7 +110,9 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 text: "Categoría",
                 onTap: () => modalBottomSelectItems(
                   Get.context,
-                  list: controller.filterComunication?.categoriasRepresentante ?? [],
+                  list:
+                      controller.filterComunication?.categoriasRepresentante ??
+                          [],
                   itemSelected: controller.categorySelectedRepre,
                   title: "Categorías",
                 ),

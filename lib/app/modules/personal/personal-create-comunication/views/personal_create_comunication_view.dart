@@ -12,7 +12,8 @@ import 'package:intl/intl.dart';
 
 import '../controllers/personal_create_comunication_controller.dart';
 
-class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationController> {
+class PersonalCreateComunicationView
+    extends GetView<PersonalCreateComunicationController> {
   const PersonalCreateComunicationView({super.key});
 
   @override
@@ -23,10 +24,10 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
         if (value) return;
         !controller.isLoading.value ? Get.back() : null;
       },
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
               // simulate safeArea
 
@@ -37,7 +38,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                   InkWell(
                     onTap: () async {
                       if (controller.isLoading.value) return;
-                      var response = await confirmAlert(text: "¿Está seguro de registrar la comunicación?");
+                      var response = await confirmAlert(
+                          text: "¿Está seguro de registrar la comunicación?");
                       if (response == true) {
                         controller.createComunication();
                       }
@@ -235,11 +237,13 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
 
               Expanded(
                 child: Container(
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(15)),
                   margin: GlobalMemory.to.padding,
                   padding: EdgeInsets.symmetric(
-                      horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                      horizontal: GlobalMemory.to.padding.left,
+                      vertical: GlobalMemory.to.padding.left),
                   child: SingleChildScrollView(
                     child: Form(
                       key: controller.formKey,
@@ -262,7 +266,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                                 Obx(() => Text(
                                       "${controller.recepts.where((element) => element.selected.value == true).length} ${controller.isPersonal ? "personal" : "estudiantes"}",
                                       style: TextStyle(
-                                          color: Get.theme.colorScheme.onPrimary,
+                                          color:
+                                              Get.theme.colorScheme.onPrimary,
                                           fontSize: Get.height < 700
                                               ? 12
                                               : Get.height < 750
@@ -271,27 +276,29 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                                     )),
                                 TextButton(
                                   style: ButtonStyle(
-                                      foregroundColor:
-                                          WidgetStateProperty.all(Get.theme.colorScheme.onPrimaryContainer)),
-                                  child: Obx(() => controller.isLoadingReceptors.value
-                                      ? const CircularProgressIndicator()
-                                      : Row(
-                                          children: [
-                                            Text(
-                                              "Agregar",
-                                              style: TextStyle(
-                                                  fontSize: Get.height < 700
-                                                      ? 12
-                                                      : Get.height < 750
-                                                          ? 13
-                                                          : 14),
-                                            ),
-                                            const Icon(
-                                              Icons.add_outlined,
-                                              // size: 20,
-                                            )
-                                          ],
-                                        )),
+                                      foregroundColor: WidgetStateProperty.all(
+                                          Get.theme.colorScheme
+                                              .onPrimaryContainer)),
+                                  child: Obx(
+                                      () => controller.isLoadingReceptors.value
+                                          ? const CircularProgressIndicator()
+                                          : Row(
+                                              children: [
+                                                Text(
+                                                  "Agregar",
+                                                  style: TextStyle(
+                                                      fontSize: Get.height < 700
+                                                          ? 12
+                                                          : Get.height < 750
+                                                              ? 13
+                                                              : 14),
+                                                ),
+                                                const Icon(
+                                                  Icons.add_outlined,
+                                                  // size: 20,
+                                                )
+                                              ],
+                                            )),
                                   onPressed: () => controller.getReceptors(),
                                 )
                               ],
@@ -341,7 +348,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                                       text: "Fecha limite que pueden responder",
                                       showSubtitle: false,
                                       fecha: controller.dateEndResponse,
-                                      callback: (DateTime? date, TimeOfDay? time) => {
+                                      callback:
+                                          (DateTime? date, TimeOfDay? time) => {
                                         controller.dateEndResponse = date,
                                         controller.timeEndRespone = time,
                                         if (date != null)
@@ -353,20 +361,23 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                                       time: controller.timeEndRespone,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                                      color: Get.theme.colorScheme.primary
+                                          .withOpacity(0.07),
                                       borderRadius: BorderRadius.circular(5),
 
                                       // elevacion
                                     ),
                                     child: Container(
                                       width: Get.width,
-                                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 15),
                                       child: Text(
                                         controller.fechaActivitie.value.isEmpty
                                             ? "Seleccionar fecha limite que pueden responder"
                                             : controller.fechaActivitie.value,
                                         style: TextStyle(
-                                          color: Get.theme.colorScheme.onPrimary,
+                                          color:
+                                              Get.theme.colorScheme.onPrimary,
                                           fontWeight: FontWeight.normal,
                                           fontSize: Get.height < 750 ? 12 : 14,
                                         ),
@@ -382,7 +393,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                               controller: controller.asuntoController,
                               next: false,
                               validator: (value) {
-                                if (value!.isEmpty) return "Este campo es obligatorio";
+                                if (value!.isEmpty)
+                                  return "Este campo es obligatorio";
                                 return null;
                               },
                             ),
@@ -390,7 +402,8 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                               height: GlobalMemory.to.padding.left,
                             ),
                             InputWidget(
-                              hintText: "Escribe el contenido de la comunicación",
+                              hintText:
+                                  "Escribe el contenido de la comunicación",
                               controller: controller.detalleController,
                               next: false,
                               maxLines: 5,

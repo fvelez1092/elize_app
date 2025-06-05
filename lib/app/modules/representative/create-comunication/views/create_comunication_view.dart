@@ -17,10 +17,10 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
         if (value) return;
         !controller.isLoading.value ? Get.back() : null;
       },
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
               // simulate safeArea
 
@@ -49,11 +49,13 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
 
               Expanded(
                 child: Container(
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(15)),
                   margin: GlobalMemory.to.padding,
                   padding: EdgeInsets.symmetric(
-                      horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                      horizontal: GlobalMemory.to.padding.left,
+                      vertical: GlobalMemory.to.padding.left),
                   child: SingleChildScrollView(
                     child: Form(
                       key: controller.formKey,
@@ -76,7 +78,8 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                                 Obx(() => Text(
                                       "${controller.recepts.where((element) => element.selected.value == true).length} personal seleccionado",
                                       style: TextStyle(
-                                          color: Get.theme.colorScheme.onPrimary,
+                                          color:
+                                              Get.theme.colorScheme.onPrimary,
                                           fontSize: Get.height < 700
                                               ? 12
                                               : Get.height < 750
@@ -85,27 +88,29 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                                     )),
                                 TextButton(
                                   style: ButtonStyle(
-                                      foregroundColor:
-                                          WidgetStateProperty.all(Get.theme.colorScheme.onPrimaryContainer)),
-                                  child: Obx(() => controller.isLoadingReceptors.value
-                                      ? const CircularProgressIndicator()
-                                      : Row(
-                                          children: [
-                                            Text(
-                                              "Agregar",
-                                              style: TextStyle(
-                                                  fontSize: Get.height < 700
-                                                      ? 12
-                                                      : Get.height < 750
-                                                          ? 13
-                                                          : 14),
-                                            ),
-                                            const Icon(
-                                              Icons.add_outlined,
-                                              // size: 20,
-                                            )
-                                          ],
-                                        )),
+                                      foregroundColor: WidgetStateProperty.all(
+                                          Get.theme.colorScheme
+                                              .onPrimaryContainer)),
+                                  child: Obx(
+                                      () => controller.isLoadingReceptors.value
+                                          ? const CircularProgressIndicator()
+                                          : Row(
+                                              children: [
+                                                Text(
+                                                  "Agregar",
+                                                  style: TextStyle(
+                                                      fontSize: Get.height < 700
+                                                          ? 12
+                                                          : Get.height < 750
+                                                              ? 13
+                                                              : 14),
+                                                ),
+                                                const Icon(
+                                                  Icons.add_outlined,
+                                                  // size: 20,
+                                                )
+                                              ],
+                                            )),
                                   onPressed: () => controller.getReceptors(),
                                 )
                               ],
@@ -196,7 +201,8 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                               controller: controller.asuntoController,
                               next: false,
                               validator: (value) {
-                                if (value!.isEmpty) return "Este campo es obligatorio";
+                                if (value!.isEmpty)
+                                  return "Este campo es obligatorio";
                                 return null;
                               },
                             ),
@@ -204,7 +210,8 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                               height: GlobalMemory.to.padding.left,
                             ),
                             InputWidget(
-                              hintText: "Escribe el contenido de la comunicación",
+                              hintText:
+                                  "Escribe el contenido de la comunicación",
                               controller: controller.detalleController,
                               next: false,
                               maxLines: 5,

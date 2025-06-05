@@ -14,12 +14,14 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
-              MyAppBarWidget(text: "Términos y condiciones", onPressedBack: () => Get.back()),
+              MyAppBarWidget(
+                  text: "Términos y condiciones",
+                  onPressedBack: () => Get.back()),
               // const SizedBox(height: 15),
               Expanded(
                   child: BodyWidget(
@@ -36,7 +38,7 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
                 ],
               ))
             ],
-          )),
-    );
+          ),
+        ));
   }
 }

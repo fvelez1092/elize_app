@@ -20,10 +20,10 @@ class CollectingView extends GetView<CollectingController> {
   CollectingView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(
           children: [
             // SizedBox(
             //   height: MediaQuery.of(context).padding.top,
@@ -40,8 +40,12 @@ class CollectingView extends GetView<CollectingController> {
                 child: BodyWidget(children: [
                   Obx(
                     () => Text(
-                      indexTAb.value == 0 ? "Deuda con retraso de pago" : "Total pagado",
-                      style: TextStyle(fontSize: Get.height < 700 ? 12 : 14, fontWeight: FontWeight.w400),
+                      indexTAb.value == 0
+                          ? "Deuda con retraso de pago"
+                          : "Total pagado",
+                      style: TextStyle(
+                          fontSize: Get.height < 700 ? 12 : 14,
+                          fontWeight: FontWeight.w400),
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -51,7 +55,9 @@ class CollectingView extends GetView<CollectingController> {
                     children: [
                       Obx(
                         () => Text(
-                            indexTAb.value == 0 ? "\$${controller.totalExpiredWallet}" : "\$${controller.totalPayMade}",
+                            indexTAb.value == 0
+                                ? "\$${controller.totalExpiredWallet}"
+                                : "\$${controller.totalPayMade}",
                             style: TextStyle(
                                 fontSize: Get.height < 700
                                     ? 27
@@ -82,27 +88,34 @@ class CollectingView extends GetView<CollectingController> {
                     () => indexTAb.value == 0
                         ? controller.isLoading.value && controller.data == null
                             ? const Center(child: CircularProgressIndicator())
-                            : controller.data == null || controller.data!.productos.isEmpty
+                            : controller.data == null ||
+                                    controller.data!.productos.isEmpty
                                 ? Container(
-                                    margin: const EdgeInsets.symmetric(vertical: 5),
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 5),
                                     child: const DontDataWidget(
                                       svgDir: 'assets/svgs/bank-card.svg',
                                       textTitle: "Estás al día",
-                                      textSubtitle: "¡Genial!, no tienes deudas pendientes por pagar.",
+                                      textSubtitle:
+                                          "¡Genial!, no tienes deudas pendientes por pagar.",
                                       // height: Get.height < 750 ? 70 : 80,
                                       // width: Get.height < 750 ? 70 : 80,
                                     ),
                                   )
                                 : _payP()
-                        : controller.isLoading2.value && controller.madePayment == null
+                        : controller.isLoading2.value &&
+                                controller.madePayment == null
                             ? const Center(child: CircularProgressIndicator())
-                            : controller.madePayment == null || controller.madePayment!.isEmpty
+                            : controller.madePayment == null ||
+                                    controller.madePayment!.isEmpty
                                 ? Container(
-                                    margin: const EdgeInsets.symmetric(vertical: 5),
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 5),
                                     child: const DontDataWidget(
                                       svgDir: 'assets/svgs/bill-receipt.svg',
                                       textTitle: "Sin pagos realizados",
-                                      textSubtitle: "¡Aún no has realizado pagos!",
+                                      textSubtitle:
+                                          "¡Aún no has realizado pagos!",
                                       // height: Get.height < 750 ? 70 : 80,
                                       // width: Get.height < 750 ? 70 : 80,
                                     ),
@@ -113,7 +126,9 @@ class CollectingView extends GetView<CollectingController> {
               ),
             ),
             Obx(
-              () => controller.pays.isNotEmpty && indexTAb.value == 0 ? myFloatinButton() : const SizedBox.shrink(),
+              () => controller.pays.isNotEmpty && indexTAb.value == 0
+                  ? myFloatinButton()
+                  : const SizedBox.shrink(),
             ),
           ],
         ),
@@ -166,7 +181,8 @@ class CollectingView extends GetView<CollectingController> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Text("\$${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))}",
+            Text(
+                "\$${valorParseado(controller.pays.values.map((e) => e).reduce((value, element) => value + element))}",
                 style: TextStyle(
                     fontSize: Get.height < 700
                         ? 17

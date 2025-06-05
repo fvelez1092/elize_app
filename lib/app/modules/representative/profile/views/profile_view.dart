@@ -16,10 +16,10 @@ class ProfileView extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
               MyAppBarWidget(
                 text:
@@ -38,8 +38,11 @@ class ProfileView extends GetView<ProfileController> {
                           borderRadius: BorderRadius.circular(100),
                           child: Obx(
                             // ignore: unrelated_type_equality_checks
-                            () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                                    (dashboardController.modules.fotoPerfil != null)
+                            () => ConnectionSubscriptionController
+                                            .to.status.value ==
+                                        ConnecctionStatus.online &&
+                                    (dashboardController.modules.fotoPerfil !=
+                                        null)
                                 ? Image.network(
                                     "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
 
@@ -58,13 +61,15 @@ class ProfileView extends GetView<ProfileController> {
                           ),
                         ),
                       ),
-                      Obx(() => controller.isloading.value ? const SizedBox.shrink() : FormProfileWidget()),
+                      Obx(() => controller.isloading.value
+                          ? const SizedBox.shrink()
+                          : FormProfileWidget()),
                     ],
                   )
                 ],
               ))
             ],
-          )),
-    );
+          ),
+        ));
   }
 }

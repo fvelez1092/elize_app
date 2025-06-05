@@ -46,7 +46,10 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                       // title: "Asignatura",
                       subject: controller.subject.asignatura,
                       teacher: controller.subject.docente,
-                      cursoParalelo: Get.find<PersonalSubjectDashboardController>().cursoParalelo.cursoParalelo,
+                      cursoParalelo:
+                          Get.find<PersonalSubjectDashboardController>()
+                              .cursoParalelo
+                              .cursoParalelo,
                       partial: controller.partialSelected,
                     ),
                     SizedBox(height: GlobalMemory.to.padding.right),
@@ -60,24 +63,31 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                     SizedBox(height: GlobalMemory.to.padding.right),
                     Expanded(
                       child: Obx(
-                        () => controller.listResourcesView.isEmpty && !controller.isLoading.value
+                        () => controller.listResourcesView.isEmpty &&
+                                !controller.isLoading.value
                             ? SingleChildScrollView(
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 child: DontDataWidget(
                                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                                   textTitle: "Sin recursos creados",
-                                  textSubtitle: "No tienes recursos creados para esta asignatura.",
-                                  height: Get.height < 750 ? 70 : 80,
-                                  width: Get.height < 750 ? 70 : 80,
+                                  textSubtitle:
+                                      "No tienes recursos creados para esta asignatura.",
+                                  // height: Get.height < 750 ? 70 : 80,
+                                  // width: Get.height < 750 ? 70 : 80,
                                 ),
                               )
                             : ListView.builder(
-                                itemCount: controller.listResourcesView.isEmpty || controller.isLoading.value
-                                    ? 5
-                                    : controller.listResourcesView.length,
+                                itemCount:
+                                    controller.listResourcesView.isEmpty ||
+                                            controller.isLoading.value
+                                        ? 5
+                                        : controller.listResourcesView.length,
                                 physics: const AlwaysScrollableScrollPhysics(),
-                                itemBuilder: (BuildContext context, int index) => Container(
-                                  margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.right),
+                                itemBuilder:
+                                    (BuildContext context, int index) =>
+                                        Container(
+                                  margin: EdgeInsets.only(
+                                      bottom: GlobalMemory.to.padding.right),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(15),
                                     child: Material(
@@ -85,8 +95,12 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                                       child: InkWell(
                                         splashColor: Colors.transparent,
                                         onTap: () {
-                                          if (controller.isLoading.value) return;
-                                          modalBottomActionsResource(context, controller.listResourcesView[index]);
+                                          if (controller.isLoading.value)
+                                            return;
+                                          modalBottomActionsResource(
+                                              context,
+                                              controller
+                                                  .listResourcesView[index]);
                                           // controller.activitySelected.value = controller.listResourcesView[index].id!;
                                         },
                                         child:
@@ -102,10 +116,14 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                                             //               controller.listActivitiesView[index].id),
                                             // ),
                                             ResourceCardWidget(
-                                                resoure: controller.isLoading.value
+                                                resoure: controller
+                                                        .isLoading.value
                                                     ? null
-                                                    : controller.listResourcesView[index],
-                                                isLoading: controller.isLoading),
+                                                    : controller
+                                                            .listResourcesView[
+                                                        index],
+                                                isLoading:
+                                                    controller.isLoading),
                                       ),
                                     ),
                                   ),

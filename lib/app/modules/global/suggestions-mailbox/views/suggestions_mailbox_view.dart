@@ -15,12 +15,14 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
   SuggestionsMailboxView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
-              MyAppBarWidget(text: "Buzón de sugerencias", onPressedBack: () => Get.back()),
+              MyAppBarWidget(
+                  text: "Buzón de sugerencias",
+                  onPressedBack: () => Get.back()),
               const SizedBox(height: 15),
               Expanded(
                   child: BodyWidget(
@@ -29,7 +31,9 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                     children: [
                       const LogoWidget(),
                       const SizedBox(height: 15),
-                      Text("Describe alguna sugerencia que tengas, ¡te escuchamos!", style: Get.textTheme.titleMedium),
+                      Text(
+                          "Describe alguna sugerencia que tengas, ¡te escuchamos!",
+                          style: Get.textTheme.titleMedium),
                       const SizedBox(height: 15),
                       Container(
                         width: double.infinity,
@@ -42,7 +46,8 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                               color: Colors.black12,
                               spreadRadius: 5,
                               blurRadius: 7,
-                              offset: const Offset(0, 3), // changes position of shadow
+                              offset: const Offset(
+                                  0, 3), // changes position of shadow
                             ),
                           ],
                         ),
@@ -50,8 +55,9 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                           controller: textcontroller,
                           focusNode: focusNode,
                           maxLines: 5,
-                          decoration:
-                              const InputDecoration(border: InputBorder.none, contentPadding: EdgeInsets.all(10)),
+                          decoration: const InputDecoration(
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.all(10)),
                         ),
                       ),
                       const SizedBox(height: 15),
@@ -63,7 +69,8 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                       MyButtonWidget(
                           onPressed: () {
                             if (textcontroller.text.isNotEmpty) {
-                              controller.sendSuggestions(text: textcontroller.text);
+                              controller.sendSuggestions(
+                                  text: textcontroller.text);
                             } else {
                               // foco en el textfield
                               focusNode.requestFocus();
@@ -75,7 +82,7 @@ class SuggestionsMailboxView extends GetView<SuggestionsMailboxController> {
                 ],
               ))
             ],
-          )),
-    );
+          ),
+        ));
   }
 }

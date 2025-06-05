@@ -22,34 +22,35 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: PopScope(
-        canPop: false,
-        onPopInvoked: (value) async {
-          controller.removeOverlay();
-          if (value) return;
-          bool canPop = false;
-          if (controller.isLoading.value) {
-            canPop = false;
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) async {
+        controller.removeOverlay();
+        if (value) return;
+        bool canPop = false;
+        if (controller.isLoading.value) {
+          canPop = false;
+        } else {
+          var studentsChangedNote = controller.studentsEditAttendance();
+          if (!studentsChangedNote.isNotEmpty) {
+            canPop = true;
           } else {
-            var studentsChangedNote = controller.studentsEditAttendance();
-            if (!studentsChangedNote.isNotEmpty) {
-              canPop = true;
-            } else {
-              var response = await confirmAlert(
-                  text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
-                  colorBtnConfirm: Get.theme.colorScheme.primary);
+            var response = await confirmAlert(
+                text:
+                    "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
+                colorBtnConfirm: Get.theme.colorScheme.primary);
 
-              canPop = response ?? false;
-            }
+            canPop = response ?? false;
           }
-          canPop ? Get.back() : null;
-        },
-        child: GestureDetector(
-          onTap: controller.removeOverlay,
-          child: Scaffold(
-            backgroundColor: Get.theme.colorScheme.inverseSurface,
-            body: RefreshIndicator(
+        }
+        canPop ? Get.back() : null;
+      },
+      child: GestureDetector(
+        onTap: controller.removeOverlay,
+        child: Scaffold(
+          backgroundColor: Get.theme.colorScheme.inverseSurface,
+          body: SafeArea(
+            child: RefreshIndicator(
               onRefresh: () async {
                 if (controller.isLoading.value) return;
                 await controller.getAttendanceDaily();
@@ -61,10 +62,12 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     onPressedBack: () async {
                       // if (controller.isLoading.value) return;
                       controller.removeOverlay();
-                      var studentsChangedNote = controller.studentsEditAttendance();
+                      var studentsChangedNote =
+                          controller.studentsEditAttendance();
                       if (studentsChangedNote.isNotEmpty) {
                         var response = await confirmAlert(
-                            text: "Tiene asistencias modificadas, ¿Desea salir sin guardar?",
+                            text:
+                                "Tiene asistencias modificadas, ¿Desea salir sin guardar?",
                             colorBtnConfirm: Get.theme.colorScheme.primary);
                         if (response ?? false) {
                           Get.back();
@@ -82,8 +85,10 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                   controller.removeOverlay();
 
                                   var response = await confirmAlert(
-                                    text: "¿Estás seguro de guardar las asistencias?",
-                                    colorBtnConfirm: Get.theme.colorScheme.primary,
+                                    text:
+                                        "¿Estás seguro de guardar las asistencias?",
+                                    colorBtnConfirm:
+                                        Get.theme.colorScheme.primary,
                                     textBtnConfirm: "Guardar",
                                   );
                                   if (response == true) {
@@ -111,17 +116,24 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                     value: 1,
                                     child: const Text("Modificar asistencia"),
                                     onTap: () async => {
-                                          if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                                          if (FocusScope.of(context).hasFocus)
+                                            FocusScope.of(context).unfocus(),
                                           editAttendance(
                                             context,
-                                            observation: controller.textObservationController.text,
+                                            observation: controller
+                                                .textObservationController.text,
                                             state: controller.state.value,
-                                            onTapSave: () => controller.saveAttendance(edit: true),
-                                            controllerToEdit: controller.textObservationController,
+                                            onTapSave: () => controller
+                                                .saveAttendance(edit: true),
+                                            controllerToEdit: controller
+                                                .textObservationController,
                                             stateToEdit: controller.state,
-                                            attendanceSelected: controller.attendanceSelected,
-                                            attendance: controller.attendanceVisible,
-                                            studentsAtendance: controller.studentsAtendance,
+                                            attendanceSelected:
+                                                controller.attendanceSelected,
+                                            attendance:
+                                                controller.attendanceVisible,
+                                            studentsAtendance:
+                                                controller.studentsAtendance,
                                           )
                                         }),
                                 PopupMenuItem(
@@ -131,16 +143,20 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                           // await 0.3.delay(),
                                           // si tengo un foco de teclado cerrarlo
                                           // si el widget esta montado
-                                          if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                                          if (FocusScope.of(context).hasFocus)
+                                            FocusScope.of(context).unfocus(),
                                           // Get.back(),
                                           // showModal("title", "message"),
                                           confirmAlert(
-                                                  text: "¿Estás seguro de eliminar las asistencias?",
-                                                  colorBtnConfirm: Get.theme.colorScheme.error,
+                                                  text:
+                                                      "¿Estás seguro de eliminar las asistencias?",
+                                                  colorBtnConfirm: Get
+                                                      .theme.colorScheme.error,
                                                   textBtnConfirm: "Eliminar")
                                               .then((value) {
                                             if (value == true) {
-                                              controller.saveAttendance(deleteA: true);
+                                              controller.saveAttendance(
+                                                  deleteA: true);
                                             }
                                           }),
                                         }),
@@ -201,7 +217,8 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                               style: TextStyle(
                                 color: Color(
                                   int.parse(
-                                        e["color"]?.replaceAll('#', '') ?? '696554',
+                                        e["color"]?.replaceAll('#', '') ??
+                                            '696554',
                                         radix: 16,
                                       ) +
                                       0xFF000000,
@@ -283,7 +300,9 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                     var response = await showPickDateTime(
                       lastDate: controller.dateFinal,
                       firstDate: controller.dateInitial,
-                      days: controller.days.isEmpty ? null : controller.days.map((e) => e.numeroDia!).toList(),
+                      days: controller.days.isEmpty
+                          ? null
+                          : controller.days.map((e) => e.numeroDia!).toList(),
                       initialDate: controller.dateSelected.value,
                     );
                     if (response != null) {
@@ -323,7 +342,9 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                             () => Text(
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              formatDate(date: controller.dateSelected.value, showTime: false),
+                              formatDate(
+                                  date: controller.dateSelected.value,
+                                  showTime: false),
                               style: TextStyle(
                                 color: Get.theme.colorScheme.onSurface,
                                 fontSize: Get.height < 750 ? 10 : 12,
@@ -354,7 +375,9 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
       margin: EdgeInsets.symmetric(
         horizontal: GlobalMemory.to.padding.left,
       ),
-      padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+      padding: EdgeInsets.symmetric(
+          horizontal: GlobalMemory.to.padding.left,
+          vertical: GlobalMemory.to.padding.left),
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(borderRadius),
@@ -372,7 +395,9 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       text: TextSpan(
                         text:
                             "No hay asistencias registradas en este día. Si deseas registrar asistencias para el día seleccionado, por favor llena la información de abajo y dale clic al botón ",
-                        style: TextStyle(color: Get.theme.colorScheme.onSurface, fontSize: Get.height < 750 ? 12 : 14),
+                        style: TextStyle(
+                            color: Get.theme.colorScheme.onSurface,
+                            fontSize: Get.height < 750 ? 12 : 14),
                         children: [
                           TextSpan(
                             text: "Crear asistencia",
@@ -397,11 +422,15 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                       // height: 20,
                     ),
                     const SizedBox(height: 10),
-                    InputWidget(hintText: "Observación", controller: controller.textObservationController),
+                    InputWidget(
+                        hintText: "Observación",
+                        controller: controller.textObservationController),
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        Text("Estado:", style: TextStyle(color: Get.theme.colorScheme.onSurface)),
+                        Text("Estado:",
+                            style: TextStyle(
+                                color: Get.theme.colorScheme.onSurface)),
                         Obx(() => Switch(
                             value: controller.state.value,
                             onChanged: (value) {
@@ -422,14 +451,18 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                         //   stateToEdit: controller.state,
                         // );
                         controller.createAttendance(
-                            observation: controller.textObservationController.text, state: controller.state.value);
+                            observation:
+                                controller.textObservationController.text,
+                            state: controller.state.value);
                       },
                     ),
                   ],
                 ),
               )
             : ListView.builder(
-                itemCount: controller.isLoading.value ? 10 : (controller.days.isEmpty ? 1 : controller.students.length)
+                itemCount: controller.isLoading.value
+                    ? 10
+                    : (controller.days.isEmpty ? 1 : controller.students.length)
                 //  + 1
                 ,
                 itemBuilder: (context, index) {
@@ -443,7 +476,9 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                               textTitle: "No tienes horarios disponibles",
                             )
                           : StudentRowAttendanceWidget(
-                              onTap: (RenderBox? renderBox) => _showOverlay(context, renderBox, indexStudent: index),
+                              onTap: (RenderBox? renderBox) => _showOverlay(
+                                  context, renderBox,
+                                  indexStudent: index),
                               isloading: controller.isLoading,
                               student: controller.isLoading.value
                                   ? null
@@ -456,7 +491,10 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                                       int.parse(
                                             controller.attendance
                                                     .firstWhere((p0) =>
-                                                        controller.studentsAtendance[index].idtipoAsistenciaSelected ==
+                                                        controller
+                                                            .studentsAtendance[
+                                                                index]
+                                                            .idtipoAsistenciaSelected ==
                                                         p0["id"])["color"]
                                                     ?.replaceAll('#', '') ??
                                                 '696554',
@@ -476,14 +514,17 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
     );
   }
 
-  void _showOverlay(BuildContext context, RenderBox? renderBox, {required int indexStudent}) {
+  void _showOverlay(BuildContext context, RenderBox? renderBox,
+      {required int indexStudent}) {
     // si ya exiuste uno lo removemos
     controller.removeOverlay();
-    controller.overlayEntry = _createOverlayEntry(context, renderBox, indexStudent: indexStudent);
+    controller.overlayEntry =
+        _createOverlayEntry(context, renderBox, indexStudent: indexStudent);
     Overlay.of(context).insert(controller.overlayEntry!);
   }
 
-  OverlayEntry _createOverlayEntry(BuildContext context, RenderBox? renderBox, {required int indexStudent}) {
+  OverlayEntry _createOverlayEntry(BuildContext context, RenderBox? renderBox,
+      {required int indexStudent}) {
     final position = renderBox?.localToGlobal(Offset.zero);
     final size = renderBox?.size;
     double overlayTop;
@@ -533,14 +574,17 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
                           style: TextStyle(
                             color: Color(
                               int.parse(
-                                    controller.attendanceVisible[i]["color"]?.replaceAll('#', '') ?? '696554',
+                                    controller.attendanceVisible[i]["color"]
+                                            ?.replaceAll('#', '') ??
+                                        '696554',
                                     radix: 16,
                                   ) +
                                   0xFF000000,
                             ),
                           )),
                       onPressed: () {
-                        controller.studentsAtendance[indexStudent].idtipoAsistenciaSelected =
+                        controller.studentsAtendance[indexStudent]
+                                .idtipoAsistenciaSelected =
                             controller.attendanceVisible[i]["id"];
 
                         controller.studentsAtendance.refresh();
