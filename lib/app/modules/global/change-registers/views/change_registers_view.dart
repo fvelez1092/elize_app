@@ -14,12 +14,13 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
-              MyAppBarWidget(text: "Registro de cambios", onPressedBack: () => Get.back()),
+              MyAppBarWidget(
+                  text: "Registro de cambios", onPressedBack: () => Get.back()),
               // const SizedBox(height: 15),
               Expanded(
                   child: BodyWidget(
@@ -33,7 +34,9 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
                         child: Text(
                           "Versiones",
                           style: TextStyle(
-                              fontSize: 16, color: Get.theme.colorScheme.primary, fontWeight: FontWeight.w900),
+                              fontSize: 16,
+                              color: Get.theme.colorScheme.primary,
+                              fontWeight: FontWeight.w900),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -71,8 +74,8 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
                 ],
               ))
             ],
-          )),
-    );
+          ),
+        ));
   }
 
   Column versionMain(Version e) {
@@ -82,7 +85,9 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
         Row(
           children: [
             const Text("Versión: ", style: TextStyle(fontSize: 13)),
-            Text(e.version, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+            Text(e.version,
+                style:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
           ],
         ),
         const SizedBox(height: 5),
@@ -93,7 +98,8 @@ class ChangeRegistersView extends GetView<ChangeRegistersController> {
             Expanded(
               child: Text(
                 e.fechaProduccion2,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                style:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                 // overflow: TextOverflow.ellipsis,
                 // softWrap: false,
                 maxLines: 2,

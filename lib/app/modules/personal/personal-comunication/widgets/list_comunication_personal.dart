@@ -13,7 +13,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 class ListComunicationPersonal extends StatelessWidget {
   const ListComunicationPersonal(
-      {super.key, required this.sc, required this.isPerso, required this.loading, required this.comunications});
+      {super.key,
+      required this.sc,
+      required this.isPerso,
+      required this.loading,
+      required this.comunications});
   final ScrollController sc;
   final bool isPerso;
   final bool loading;
@@ -36,13 +40,16 @@ class ListComunicationPersonal extends StatelessWidget {
                   : comunications.length,
       itemBuilder: (BuildContext context, int index) {
         var imLoading = index < comunications.length ? false : true;
-        var haveCom = comunications.isEmpty || index >= comunications.length ? null : comunications[index];
+        var haveCom = comunications.isEmpty || index >= comunications.length
+            ? null
+            : comunications[index];
 
         return notDatta
             ? const DontDataWidget(
                 svgDir: "assets/svgs/si-comunication.svg",
                 textTitle: "Sin comunicaciones",
-                textSubtitle: "Aún no tienes comunicaciones enviadas o por leer.",
+                textSubtitle:
+                    "Aún no tienes comunicaciones enviadas o por leer.",
               )
             : Container(
                 margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.left),
@@ -67,7 +74,10 @@ class ListComunicationPersonal extends StatelessWidget {
                               // }
                               // modalBottomActionsComunication(context, comunication: haveCom!, isPersonal: isPerso);
                               Get.toNamed(Routes.personalComunicationDetail,
-                                  arguments: {"comunication": haveCom!, "isPersonal": isPerso});
+                                  arguments: {
+                                    "comunication": haveCom!,
+                                    "isPersonal": isPerso
+                                  });
                             },
                             decoration: BoxDecoration(
                               color: Colors.transparent,
@@ -79,15 +89,17 @@ class ListComunicationPersonal extends StatelessWidget {
                             ),
                           ),
                   ),
-                  previewDate:
-                      index == 0 || index >= comunications.length ? null : comunications[index - 1].fechaCreacion,
+                  previewDate: index == 0 || index >= comunications.length
+                      ? null
+                      : comunications[index - 1].fechaCreacion,
                 ),
               );
       },
     );
   }
 
-  Widget wratWithDate({required DateTime? date, required Widget child, DateTime? previewDate}) {
+  Widget wratWithDate(
+      {required DateTime? date, required Widget child, DateTime? previewDate}) {
     var paintNewDate = false;
     if (date != null && !isSameDay(previewDate, date)) {
       paintNewDate = true;

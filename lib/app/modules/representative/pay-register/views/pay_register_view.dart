@@ -13,21 +13,23 @@ import '../controllers/pay_register_controller.dart';
 
 class PayRegisterView extends GetView<PayRegisterController> {
   final stileTextBasic = TextStyle(
-      fontSize: Get.height < 750 ? 13 : 15, fontWeight: FontWeight.w400, color: Get.theme.colorScheme.onPrimary);
+      fontSize: Get.height < 750 ? 13 : 15,
+      fontWeight: FontWeight.w400,
+      color: Get.theme.colorScheme.onPrimary);
 
   PayRegisterView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: PopScope(
-        canPop: false,
-        onPopInvoked: (value) {
-          if (value) return;
-          !controller.isLoading.value ? Get.back() : null;
-        },
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyAppBarWidget(
@@ -47,13 +49,18 @@ class PayRegisterView extends GetView<PayRegisterController> {
                         style: stileTextBasic,
                       ),
                       MyDropDownFilledWidget(
-                          selected: controller.valueTypePay, list: controller.typePay, type: PaymentType),
+                          selected: controller.valueTypePay,
+                          list: controller.typePay,
+                          type: PaymentType),
                       SizedBox(height: Get.height < 750 ? 12 : 15),
                       Text(
                         "Entidad bancaria",
                         style: stileTextBasic,
                       ),
-                      MyDropDownFilledWidget(selected: controller.valueBanc, list: controller.banksEntity, type: Bank),
+                      MyDropDownFilledWidget(
+                          selected: controller.valueBanc,
+                          list: controller.banksEntity,
+                          type: Bank),
                       SizedBox(height: Get.height < 750 ? 12 : 15),
                       Text(
                         "Código del comprobante",
@@ -85,10 +92,12 @@ class PayRegisterView extends GetView<PayRegisterController> {
                               children: [
                                 Expanded(
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 10),
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(25),
-                                        color: Get.theme.colorScheme.onInverseSurface),
+                                        color: Get.theme.colorScheme
+                                            .onInverseSurface),
                                     child: Text(controller.nameFile.value),
                                   ),
                                 ),
@@ -131,8 +140,11 @@ class PayRegisterView extends GetView<PayRegisterController> {
           controller: controller,
           decoration: InputDecoration(
             border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 15),
-            labelStyle: TextStyle(color: Get.theme.colorScheme.onSurface, fontWeight: FontWeight.w600),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 0, vertical: 15),
+            labelStyle: TextStyle(
+                color: Get.theme.colorScheme.onSurface,
+                fontWeight: FontWeight.w600),
           ),
           style: TextStyle(
               fontSize: Get.height < 750 ? 16 : 18,

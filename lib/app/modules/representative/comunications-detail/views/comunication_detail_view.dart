@@ -45,22 +45,23 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         if (value) return;
         !controller.isLoading.value ? Get.back() : null;
       },
-      child: SafeArea(
-        child: Scaffold(
-          resizeToAvoidBottomInset: true,
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          floatingActionButton:
-              (controller.comunication.respuesta ?? false) && (controller.comunication.enviarRespuesta ?? false)
-                  ? FloatingActionButton(
-                      onPressed: () => Get.toNamed(Routes.comunicationChat, arguments: controller.comunication),
-                      backgroundColor: Get.theme.colorScheme.primary,
-                      child: Icon(
-                        Icons.chat_outlined,
-                        color: Get.theme.colorScheme.surface,
-                      ),
-                    )
-                  : null,
-          body: Column(children: [
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        floatingActionButton: (controller.comunication.respuesta ?? false) &&
+                (controller.comunication.enviarRespuesta ?? false)
+            ? FloatingActionButton(
+                onPressed: () => Get.toNamed(Routes.comunicationChat,
+                    arguments: controller.comunication),
+                backgroundColor: Get.theme.colorScheme.primary,
+                child: Icon(
+                  Icons.chat_outlined,
+                  color: Get.theme.colorScheme.surface,
+                ),
+              )
+            : null,
+        body: SafeArea(
+          child: Column(children: [
             MyAppBarWidget(
               onPressedBack: () => Get.back(),
               text: "Comunicación",
@@ -126,26 +127,26 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             //         })
             //     : const SizedBox.shrink()
           ]),
-          // floatingActionButton: Obx(
-          //   () => !controller.showTextArea.value &&
-          //           controller.comunication.respuesta
-          //       ? FloatingActionButton(
-          //           onPressed: () async {
-          //             controller.showTextArea.value = true;
-          //             await 0.1.delay();
-          //             scrollcontroller.animateTo(
-          //                 scrollcontroller.position.maxScrollExtent,
-          //                 duration: const Duration(milliseconds: 200),
-          //                 curve: Curves.ease);
-          //           },
-          //           child: Icon(
-          //             Icons.edit_outlined,
-          //             color: Get.theme.primaryColor,
-          //           ),
-          //         )
-          //       : const SizedBox.shrink(),
-          // ),
         ),
+        // floatingActionButton: Obx(
+        //   () => !controller.showTextArea.value &&
+        //           controller.comunication.respuesta
+        //       ? FloatingActionButton(
+        //           onPressed: () async {
+        //             controller.showTextArea.value = true;
+        //             await 0.1.delay();
+        //             scrollcontroller.animateTo(
+        //                 scrollcontroller.position.maxScrollExtent,
+        //                 duration: const Duration(milliseconds: 200),
+        //                 curve: Curves.ease);
+        //           },
+        //           child: Icon(
+        //             Icons.edit_outlined,
+        //             color: Get.theme.primaryColor,
+        //           ),
+        //         )
+        //       : const SizedBox.shrink(),
+        // ),
       ),
     );
   }
@@ -237,7 +238,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         ),
 
         Obx(
-          () => !controller.isLoading.value && controller.comunication.emisor != null
+          () => !controller.isLoading.value &&
+                  controller.comunication.emisor != null
               ? Text(
                   controller.comunication.emisor ?? '',
                   style: TextStyle(
@@ -324,7 +326,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             ),
           ),
           Obx(
-            () => controller.isLoading.value ? const SizedBox.shrink() : detallesText(),
+            () => controller.isLoading.value
+                ? const SizedBox.shrink()
+                : detallesText(),
           ),
           Obx(
             () => !controller.isLoading.value && controller.files.isNotEmpty
@@ -370,7 +374,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                 initialText: "La comunicación se cerrará automáticamente el",
                 date: controller.comunication.fechaCaducidad!,
               ),
-              style: TextStyle(color: Get.theme.colorScheme.primaryContainer, fontStyle: FontStyle.italic),
+              style: TextStyle(
+                  color: Get.theme.colorScheme.primaryContainer,
+                  fontStyle: FontStyle.italic),
             ),
           ]
         ],
@@ -382,7 +388,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (controller.comunication.detalle != null && controller.comunication.detalle!.isNotEmpty) ...[
+        if (controller.comunication.detalle != null &&
+            controller.comunication.detalle!.isNotEmpty) ...[
           SizedBox(
             height: Get.height < 750 ? 12 : 15,
           ),
@@ -413,18 +420,25 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
     );
   }
 
-  Container shadeContainer(String text, {TextStyle? style, correction = false}) {
+  Container shadeContainer(String text,
+      {TextStyle? style, correction = false}) {
     return Container(
         // width: 10,
         // height: 10,
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-            color: correction ? Get.theme.colorScheme.primary : Get.theme.colorScheme.surface,
+            color: correction
+                ? Get.theme.colorScheme.primary
+                : Get.theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(25)),
         child: Text(
           text,
-          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
+          style: style ??
+              const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: ColorsApp.titleDrawer),
         ));
   }
 }

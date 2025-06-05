@@ -19,20 +19,21 @@ class CreateResourceView extends GetView<CreateResourceController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: PopScope(
-        canPop: false,
-        onPopInvoked: (value) {
-          if (value) return;
-          !controller.isLoading.value ? Get.back() : null;
-        },
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: SingleChildScrollView(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: SingleChildScrollView(
             child: Column(
               children: [
                 MyAppBarWidget(
-                  text: "${controller.edit == null ? 'Registrar' : 'Modificar'} recurso",
+                  text:
+                      "${controller.edit == null ? 'Registrar' : 'Modificar'} recurso",
                   onPressedBack: () {
                     // if (controller.isLoading.value) return;
                     Get.back();
@@ -41,9 +42,11 @@ class CreateResourceView extends GetView<CreateResourceController> {
                     IconButton(
                       onPressed: () async {
                         if (controller.isLoading.value) return;
-                        if (!controller.formKey.currentState!.validate()) return;
+                        if (!controller.formKey.currentState!.validate())
+                          return;
                         var response = await confirmAlert(
-                            text: "¿Está seguro de ${controller.edit == null ? 'registrar' : 'modificar'} el recurso?");
+                            text:
+                                "¿Está seguro de ${controller.edit == null ? 'registrar' : 'modificar'} el recurso?");
                         if (response == true) {
                           controller.createResource();
                         }
@@ -108,10 +111,15 @@ class CreateResourceView extends GetView<CreateResourceController> {
           onChanged: controller.onChangeCurseParalelo,
         ),
         SizedBox(height: Get.height < 750 ? 6 : 8),
-        MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
+        MyDropDownFilledWidget(
+            selected: controller.subjectSelected,
+            list: controller.subjects,
+            haveMargin: false),
         SizedBox(height: Get.height < 750 ? 6 : 8),
         MyDropDownFilledWidget(
-            selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
+            selected: controller.modalityPartialSelected,
+            list: controller.modalityPartial,
+            haveMargin: false),
         SizedBox(height: Get.height < 750 ? 6 : 8)
       ],
       InputWidget(
@@ -141,7 +149,8 @@ class CreateResourceView extends GetView<CreateResourceController> {
             // elevacion
           ),
           onTap: () async {
-            var resp = await Get.toNamed(Routes.htmlEditor, arguments: controller.descripcionResource.value);
+            var resp = await Get.toNamed(Routes.htmlEditor,
+                arguments: controller.descripcionResource.value);
             controller.descripcionResource.value = resp;
           },
           child: Container(
@@ -158,7 +167,8 @@ class CreateResourceView extends GetView<CreateResourceController> {
                       : controller.descripcionResource.value,
                   textStyle: controller.descripcionResource.value.isEmpty
                       ? TextStyle(
-                          color: Get.theme.colorScheme.onPrimary.withOpacity(0.8),
+                          color:
+                              Get.theme.colorScheme.onPrimary.withOpacity(0.8),
                           fontWeight: FontWeight.normal,
                           fontSize: Get.height < 750 ? 11 : 12,
                         )

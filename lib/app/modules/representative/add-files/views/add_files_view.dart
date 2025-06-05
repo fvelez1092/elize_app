@@ -16,19 +16,20 @@ class AddFilesView extends GetView<AddFilesController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: PopScope(
-        canPop: false,
-        onPopInvoked: (value) {
-          if (value) return;
-          !controller.isLoading.value ? Get.back() : null;
-        },
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) {
+        if (value) return;
+        !controller.isLoading.value ? Get.back() : null;
+      },
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(
             children: [
               MyAppBarWidget(
-                text: "Actualización de ${controller.isFile ? "archivos" : "comentario"}",
+                text:
+                    "Actualización de ${controller.isFile ? "archivos" : "comentario"}",
                 onPressedBack: () {
                   if (controller.isLoading.value) return;
                   Get.back();
@@ -41,14 +42,17 @@ class AddFilesView extends GetView<AddFilesController> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     ContainerSectionWidget(
-                      children: controller.isFile ? _addFiles(context) : _addComent(),
+                      children:
+                          controller.isFile ? _addFiles(context) : _addComent(),
                     ),
                     const SizedBox(height: 15),
                     SizedBox(
                       width: 150,
                       child: Obx(
                         () => MyButtonWidget(
-                          onPressed: !controller.isLoading.value ? controller.sendFiles : null,
+                          onPressed: !controller.isLoading.value
+                              ? controller.sendFiles
+                              : null,
                           text: "Guardar",
                           height: 50,
                           isLoading: controller.isLoading,
@@ -85,12 +89,15 @@ class AddFilesView extends GetView<AddFilesController> {
         ),
       ),
       const SizedBox(height: 15),
-      Obx(() => controller.files.isNotEmpty || controller.filesOldView.isNotEmpty
+      Obx(() => controller.files.isNotEmpty ||
+              controller.filesOldView.isNotEmpty
           ? SingleChildScrollView(
               child: Column(
                 children: [
-                  ...controller.filesOldView.map((file) => itemFileOld(file, controller.filesOldView.indexOf(file))),
-                  ...controller.files.map((file) => itemFileNew(file, controller.files.indexOf(file))),
+                  ...controller.filesOldView.map((file) =>
+                      itemFileOld(file, controller.filesOldView.indexOf(file))),
+                  ...controller.files.map((file) =>
+                      itemFileNew(file, controller.files.indexOf(file))),
                 ],
               ),
             )
@@ -123,7 +130,8 @@ class AddFilesView extends GetView<AddFilesController> {
           IconButton(
             onPressed: () {
               controller.files.removeAt(index);
-              controller.totalWeight = controller.totalWeight - file.lengthSync();
+              controller.totalWeight =
+                  controller.totalWeight - file.lengthSync();
             },
             icon: const Icon(Icons.delete, color: Colors.red),
           )
@@ -175,7 +183,8 @@ class AddFilesView extends GetView<AddFilesController> {
             IconButton(
               onPressed: () {
                 controller.filesOldView.removeAt(index);
-                controller.filesOld[controller.filesOld.indexOf(file)].eliminado = true;
+                controller.filesOld[controller.filesOld.indexOf(file)]
+                    .eliminado = true;
                 controller.totalWeight = controller.totalWeight - file.size;
               },
               icon: const Icon(Icons.delete, color: Colors.red),

@@ -12,36 +12,38 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_qualification_controller.dart';
 
-class PersonalQualificationView extends GetView<PersonalQualificationController> {
+class PersonalQualificationView
+    extends GetView<PersonalQualificationController> {
   const PersonalQualificationView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: PopScope(
-        canPop: false,
-        onPopInvoked: (value) async {
-          if (value) return;
-          bool canPop = false;
-          if (controller.isLoading.value) {
-            canPop = false;
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) async {
+        if (value) return;
+        bool canPop = false;
+        if (controller.isLoading.value) {
+          canPop = false;
+        } else {
+          var studentsChangedNote = controller.studentsChangedNote();
+          if (!studentsChangedNote.isNotEmpty) {
+            canPop = true;
           } else {
-            var studentsChangedNote = controller.studentsChangedNote();
-            if (!studentsChangedNote.isNotEmpty) {
-              canPop = true;
-            } else {
-              var response = await confirmAlert(
-                  text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
-                  colorBtnConfirm: Get.theme.colorScheme.primary);
+            var response = await confirmAlert(
+                text:
+                    "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
+                colorBtnConfirm: Get.theme.colorScheme.primary);
 
-              canPop = response ?? false;
-            }
+            canPop = response ?? false;
           }
-          canPop ? Get.back() : null;
-        },
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: RefreshIndicator(
+        }
+        canPop ? Get.back() : null;
+      },
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: RefreshIndicator(
             onRefresh: () async {
               if (controller.isLoading.value) return;
               await controller.getQualification();
@@ -55,7 +57,8 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                     var studentsChangedNote = controller.studentsChangedNote();
                     if (studentsChangedNote.isNotEmpty) {
                       var response = await confirmAlert(
-                          text: "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
+                          text:
+                              "Tiene estudiantes con notas modificadas, ¿Desea salir sin guardar?",
                           colorBtnConfirm: Get.theme.colorScheme.primary);
                       if (response ?? false) {
                         Get.back();
@@ -135,22 +138,32 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                 ),
               )
             : ListView.builder(
-                itemCount: controller.isLoading.value ? 10 : (controller.data?.estudiantes?.length ?? 0) + 1,
+                itemCount: controller.isLoading.value
+                    ? 10
+                    : (controller.data?.estudiantes?.length ?? 0) + 1,
                 itemBuilder: (context, index) {
                   return index == 0
                       ? topAllStudents(context)
                       : StudentRowQualificationWidget(
                           isloading: controller.isLoading,
-                          value: controller.isLoading.value ? null : controller.studentsSelected[index - 1],
-                          student: controller.isLoading.value ? null : controller.data?.estudiantes?[index - 1],
-                          texteditindController: controller.isLoading.value || !controller.isCuantitative
+                          value: controller.isLoading.value
+                              ? null
+                              : controller.studentsSelected[index - 1],
+                          student: controller.isLoading.value
+                              ? null
+                              : controller.data?.estudiantes?[index - 1],
+                          texteditindController: controller.isLoading.value ||
+                                  !controller.isCuantitative
                               ? null
                               : controller.listQualification[index - 1],
-                          delivered: controller.isLoading.value || controller.isCuantitative
+                          delivered: controller.isLoading.value ||
+                                  controller.isCuantitative
                               ? null
                               : controller.deliveredQualification[index - 1],
-                          maxNote: (double.parse(controller.data?.notaMaxima ?? "10.0")),
-                          minNote: (double.parse(controller.data?.notaMinima ?? "0.0")),
+                          maxNote: (double.parse(
+                              controller.data?.notaMaxima ?? "10.0")),
+                          minNote: (double.parse(
+                              controller.data?.notaMinima ?? "0.0")),
                           decimals: controller.data?.decimals ?? 2,
                           showChecbox: controller.allStudents);
                 },
@@ -170,7 +183,9 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Obx(() => Checkbox(
-                  value: controller.allStudents.value, onChanged: (value) => controller.onSelectAllStudents(value!))),
+                  value: controller.allStudents.value,
+                  onChanged: (value) =>
+                      controller.onSelectAllStudents(value!))),
               const SizedBox(width: 5),
               Container(
                   decoration: BoxDecoration(
@@ -190,7 +205,8 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const TextSkeletonAnimatedWidet(isLoading: false, value: "Todos los estudiantes"),
+                    const TextSkeletonAnimatedWidet(
+                        isLoading: false, value: "Todos los estudiantes"),
                     const SizedBox(height: 3),
                     Row(
                       children: [
@@ -264,8 +280,10 @@ class PersonalQualificationView extends GetView<PersonalQualificationController>
                               decimal: controller.data?.decimals ?? 2,
                               note: controller.noteAllstudents,
                               observation: controller.observationAllstudents,
-                              maxNote: (double.parse(controller.data?.notaMaxima ?? "10")),
-                              minNote: (double.parse(controller.data?.notaMinima ?? "0")),
+                              maxNote: (double.parse(
+                                  controller.data?.notaMaxima ?? "10")),
+                              minNote: (double.parse(
+                                  controller.data?.notaMinima ?? "0")),
                               isCuantitative: controller.isCuantitative,
                               activa: controller.activa,
                             );

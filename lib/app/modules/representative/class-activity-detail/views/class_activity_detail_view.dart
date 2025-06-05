@@ -19,38 +19,37 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(children: [
-            HeaderSubSectionWidget(
-              onTap: () {
-                // showNotification();
-                Get.back();
-              },
-              isFirstActivate: indexTab,
-              title: "Detalle de actividad",
-              subTitle1: "Detalle",
-              subTitle2: "Mesa de trabajo",
-            ),
-            Expanded(
-                child: Obx(() => indexTab.value == 0
-                    ? InfoDetailWidget(
-                        controller: controller,
-                      )
-                    : InfoDeskWidget(controller: controller)))
-          ]),
-          floatingActionButton:
-               Obx(() => indexTab.value == 1 &&
-                      controller.activitie.finalizado == false &&
-                      (controller.activitie.detalleActividad.archivos || controller.activitie.detalleActividad.comentarios)
-                  ?
-              myFloatingActionButton(
-            files: controller.activitie.detalleActividad.archivos,
-            coment: controller.activitie.detalleActividad.comentarios,
-          )
-          : const SizedBox.shrink()),
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(children: [
+          HeaderSubSectionWidget(
+            onTap: () {
+              // showNotification();
+              Get.back();
+            },
+            isFirstActivate: indexTab,
+            title: "Detalle de actividad",
+            subTitle1: "Detalle",
+            subTitle2: "Mesa de trabajo",
           ),
+          Expanded(
+              child: Obx(() => indexTab.value == 0
+                  ? InfoDetailWidget(
+                      controller: controller,
+                    )
+                  : InfoDeskWidget(controller: controller)))
+        ]),
+      ),
+      floatingActionButton: Obx(() => indexTab.value == 1 &&
+              controller.activitie.finalizado == false &&
+              (controller.activitie.detalleActividad.archivos ||
+                  controller.activitie.detalleActividad.comentarios)
+          ? myFloatingActionButton(
+              files: controller.activitie.detalleActividad.archivos,
+              coment: controller.activitie.detalleActividad.comentarios,
+            )
+          : const SizedBox.shrink()),
     );
   }
 
@@ -91,7 +90,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
                 style: TextStyle(fontSize: 15.0),
               ),
             ),
-            onTap: () => Get.toNamed(Routes.addFiles, arguments: {"isFile": false, "activitie": controller.activitie}),
+            onTap: () => Get.toNamed(Routes.addFiles, arguments: {
+              "isFile": false,
+              "activitie": controller.activitie
+            }),
           ),
         if (files)
           SpeedDialChild(

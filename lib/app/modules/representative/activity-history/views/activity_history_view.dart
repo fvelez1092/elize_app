@@ -11,11 +11,13 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
   @override
   Widget build(BuildContext context) {
     TextStyle style = const TextStyle(fontSize: 12);
-    style = MediaQuery.of(context).size.width > 375 ? const TextStyle(fontSize: 14) : const TextStyle(fontSize: 12);
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(
+    style = MediaQuery.of(context).size.width > 375
+        ? const TextStyle(fontSize: 14)
+        : const TextStyle(fontSize: 12);
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(
           children: [
             MyAppBarWidget(
               text: "Historial",
@@ -28,11 +30,18 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                   padding: const EdgeInsets.symmetric(vertical: 3),
                   child: ContainerSectionWidget(
                     children: [
-                      row(text: "Enviado", value: controller.activitie.detalleEntrega.entregado, style: style),
+                      row(
+                          text: "Enviado",
+                          value: controller.activitie.detalleEntrega.entregado,
+                          style: style),
                       SizedBox(
                         height: Get.height < 750 ? 7 : 10,
                       ),
-                      row(text: "Calificado", value: controller.activitie.detalleCalificacion.calificado, style: style),
+                      row(
+                          text: "Calificado",
+                          value: controller
+                              .activitie.detalleCalificacion.calificado,
+                          style: style),
                       SizedBox(
                         height: Get.height < 750 ? 7 : 10,
                       ),
@@ -40,15 +49,19 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Calificación", style: style),
-                          if (controller.activitie.detalleCalificacion.mostrarCalificacion &&
-                                  controller.activitie.detalleCalificacion.calificado
+                          if (controller.activitie.detalleCalificacion
+                                      .mostrarCalificacion &&
+                                  controller
+                                      .activitie.detalleCalificacion.calificado
                               //  &&
                               // !controller
                               // .activitie.detalleEntrega.habilitarPlazoExtendido
                               //  &&
                               // controller.activitie.detalleEntrega.entregado
                               )
-                            controller.activitie.detalleCalificacion.modoCalificacion == "CUMPLIMIENTO"
+                            controller.activitie.detalleCalificacion
+                                        .modoCalificacion ==
+                                    "CUMPLIMIENTO"
                                 ? Container(
                                     // decoration: BoxDecoration(
                                     //   borderRadius:
@@ -57,22 +70,28 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                                     // ),
                                     width: 40,
                                     alignment: Alignment.center,
-                                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5, vertical: 2),
                                     child: Icon(
-                                      controller.activitie.detalleCalificacion.calificacion
+                                      controller.activitie.detalleCalificacion
+                                              .calificacion
                                           ? Icons.task_alt
                                           : Icons.unpublished_outlined,
-                                      color: controller.activitie.detalleCalificacion.calificacion
+                                      color: controller.activitie
+                                              .detalleCalificacion.calificacion
                                           ? Colors.green
                                           : Colors.red,
                                     ),
                                   )
                                 : Text(
-                                    controller.activitie.detalleCalificacion.calificacion ?? "",
+                                    controller.activitie.detalleCalificacion
+                                            .calificacion ??
+                                        "",
                                     style: TextStyle(
                                         fontSize: Get.height < 750 ? 14 : 16,
                                         fontWeight: FontWeight.w900,
-                                        color: Get.theme.colorScheme.onSecondary),
+                                        color:
+                                            Get.theme.colorScheme.onSecondary),
                                   ),
                         ],
                       ),
@@ -83,13 +102,16 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Calificado el", style: style),
-                          if (controller.activitie.detalleCalificacion.mostrarCalificacion
+                          if (controller.activitie.detalleCalificacion
+                                  .mostrarCalificacion
                               //     &&
                               // !controller.activitie.detalleEntrega
                               //     .habilitarPlazoExtendido &&
                               // controller.activitie.detalleEntrega.entregado
                               )
-                            Text(controller.activitie.detalleMesaTrabajo.fechaDeberCalificado ?? ""),
+                            Text(controller.activitie.detalleMesaTrabajo
+                                    .fechaDeberCalificado ??
+                                ""),
                         ],
                       ),
                     ],
@@ -112,11 +134,16 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: ContainerSectionWidget(
         children: [
-          row(text: "Habilitado para corregir", value: controller.activitie.detalleEntrega.habilitarDeber),
+          row(
+              text: "Habilitado para corregir",
+              value: controller.activitie.detalleEntrega.habilitarDeber),
           SizedBox(
             height: Get.height < 750 ? 7 : 10,
           ),
-          row(text: "Habilitado con plazo", value: controller.activitie.detalleEntrega.habilitarPlazoExtendido),
+          row(
+              text: "Habilitado con plazo",
+              value:
+                  controller.activitie.detalleEntrega.habilitarPlazoExtendido),
         ],
       ),
     );
@@ -134,7 +161,9 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
         Container(
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(5)),
-            color: value ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onInverseSurface,
+            color: value
+                ? Get.theme.colorScheme.primary
+                : Get.theme.colorScheme.onInverseSurface,
           ),
           width: 40,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -143,7 +172,9 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
             style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: value ? Get.theme.colorScheme.surface : Get.theme.colorScheme.onSecondary),
+                color: value
+                    ? Get.theme.colorScheme.surface
+                    : Get.theme.colorScheme.onSecondary),
             textAlign: TextAlign.center,
           ),
         ),
@@ -256,7 +287,10 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           SizedBox(
             height: Get.height < 750 ? 4 : 7,
           ),
-          Text(controller.activitie.detalleMesaTrabajo.fechaArchivoSubida ?? "".toString(), style: style),
+          Text(
+              controller.activitie.detalleMesaTrabajo.fechaArchivoSubida ??
+                  "".toString(),
+              style: style),
 
           SizedBox(
             height: Get.height < 750 ? 9 : 12,
@@ -267,13 +301,16 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                 fontWeight: FontWeight.bold,
               )),
           // split controller.activitie.aulaVirtual.fechaArchivoSubidaModificacion ","
-          if (controller.activitie.detalleMesaTrabajo.fechaArchivoSubidaModificacion.isNotEmpty)
+          if (controller.activitie.detalleMesaTrabajo
+              .fechaArchivoSubidaModificacion.isNotEmpty)
             SizedBox(
               height: Get.height < 750 ? 4 : 7,
             ),
 
-          if (controller.activitie.detalleMesaTrabajo.fechaArchivoSubidaModificacion.isNotEmpty)
-            for (var item in controller.activitie.detalleMesaTrabajo.fechaArchivoSubidaModificacion)
+          if (controller.activitie.detalleMesaTrabajo
+              .fechaArchivoSubidaModificacion.isNotEmpty)
+            for (var item in controller
+                .activitie.detalleMesaTrabajo.fechaArchivoSubidaModificacion)
               Text(item, style: style)
         ],
       ),
@@ -292,7 +329,10 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
           SizedBox(
             height: Get.height < 750 ? 4 : 7,
           ),
-          Text(controller.activitie.detalleMesaTrabajo.fechaComentarioSubida ?? "".toString(), style: style),
+          Text(
+              controller.activitie.detalleMesaTrabajo.fechaComentarioSubida ??
+                  "".toString(),
+              style: style),
           SizedBox(
             height: Get.height < 750 ? 9 : 12,
           ),
@@ -302,13 +342,16 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
                 fontWeight: FontWeight.bold,
               )),
 
-          if (controller.activitie.detalleMesaTrabajo.fechaComentarioSubidaModificacion.isNotEmpty)
+          if (controller.activitie.detalleMesaTrabajo
+              .fechaComentarioSubidaModificacion.isNotEmpty)
             SizedBox(
               height: Get.height < 750 ? 4 : 7,
             ),
           // split controller.activitie.aulaVirtual.fechaComentarioSubidaModificacion ","
-          if (controller.activitie.detalleMesaTrabajo.fechaComentarioSubidaModificacion.isNotEmpty)
-            for (var item in controller.activitie.detalleMesaTrabajo.fechaComentarioSubidaModificacion)
+          if (controller.activitie.detalleMesaTrabajo
+              .fechaComentarioSubidaModificacion.isNotEmpty)
+            for (var item in controller
+                .activitie.detalleMesaTrabajo.fechaComentarioSubidaModificacion)
               Text(item, style: style)
         ],
       ),

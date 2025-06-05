@@ -21,12 +21,13 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       color: Get.theme.colorScheme.onPrimary);
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(
           children: [
-            MyAppBarWidget(text: "Detalle del pago", onPressedBack: () => Get.back()),
+            MyAppBarWidget(
+                text: "Detalle del pago", onPressedBack: () => Get.back()),
             // const SizedBox(height: 15),
             Expanded(
               child: BodyWidget(
@@ -130,23 +131,29 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                         height: 4,
                       ),
                     if (controller.madePayment.datosFacturacion != null)
-                      Text(controller.madePayment.datosFacturacion!.correo, style: stileTextBasic),
+                      Text(controller.madePayment.datosFacturacion!.correo,
+                          style: stileTextBasic),
                     const SizedBox(height: 15),
                     main(),
                     Container(
                       height: 55,
                       decoration: const BoxDecoration(
                         color: Color(0xffEBECF0),
-                        borderRadius:
-                            BorderRadius.only(bottomLeft: Radius.circular(10), bottomRight: Radius.circular(10)),
+                        borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(10),
+                            bottomRight: Radius.circular(10)),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 15),
                       child: Row(
                         children: [
-                          Text("Total", style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 17)),
+                          Text("Total",
+                              style: stileTextBasic.copyWith(
+                                  fontWeight: FontWeight.w800, fontSize: 17)),
                           const Spacer(),
-                          Text("\$${double.parse(controller.madePayment.total).toStringAsFixed(2)}",
-                              style: stileTextBasic.copyWith(fontWeight: FontWeight.w800, fontSize: 18)),
+                          Text(
+                              "\$${double.parse(controller.madePayment.total).toStringAsFixed(2)}",
+                              style: stileTextBasic.copyWith(
+                                  fontWeight: FontWeight.w800, fontSize: 18)),
                         ],
                       ),
                     )
@@ -167,7 +174,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
       decoration: const BoxDecoration(
         color: Color(0xffF0F3FC),
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)),
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(10), topRight: Radius.circular(10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +214,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
           otherItems("Iva", "\$${0.0.toStringAsFixed(2)}"),
 
           const SizedBox(height: 4),
-          otherItems("Descuento", "\$${controller.disscount.toStringAsFixed(2)}"),
+          otherItems(
+              "Descuento", "\$${controller.disscount.toStringAsFixed(2)}"),
         ],
       ),
     );
@@ -217,7 +226,8 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
       children: [
         Text(text, style: stileTextBasic),
         const Spacer(),
-        Text(value, style: stileTextBasic.copyWith(fontWeight: FontWeight.w800)),
+        Text(value,
+            style: stileTextBasic.copyWith(fontWeight: FontWeight.w800)),
       ],
     );
   }
@@ -236,12 +246,14 @@ class PayMadeRegisterView extends GetView<PayMadeRegisterController> {
                     Expanded(
                       child: Text(
                         e.producto,
-                        style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                        style: stileTextBasic.copyWith(
+                            fontWeight: FontWeight.w800),
                       ),
                     ),
                     Text(
                       "\$${e.deuda.toStringAsFixed(2)}",
-                      style: stileTextBasic.copyWith(fontWeight: FontWeight.w800),
+                      style:
+                          stileTextBasic.copyWith(fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),

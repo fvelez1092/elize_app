@@ -7,26 +7,28 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_comunication_detail_controller.dart';
 
-class PersonalComunicationDetailView extends GetView<PersonalComunicationDetailController> {
+class PersonalComunicationDetailView
+    extends GetView<PersonalComunicationDetailController> {
   const PersonalComunicationDetailView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        floatingActionButton:
-            (controller.comunication.respuesta ?? false) && (controller.comunication.enviarRespuesta ?? false)
-                ? FloatingActionButton(
-                    onPressed: () => Get.toNamed(Routes.personalComunicationChat, arguments: controller.comunication),
-                    backgroundColor: Get.theme.colorScheme.primary,
-                    child: Icon(
-                      Icons.chat_outlined,
-                      color: Get.theme.colorScheme.surface,
-                    ),
-                  )
-                : null,
-        body: Column(children: [
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      floatingActionButton: (controller.comunication.respuesta ?? false) &&
+              (controller.comunication.enviarRespuesta ?? false)
+          ? FloatingActionButton(
+              onPressed: () => Get.toNamed(Routes.personalComunicationChat,
+                  arguments: controller.comunication),
+              backgroundColor: Get.theme.colorScheme.primary,
+              child: Icon(
+                Icons.chat_outlined,
+                color: Get.theme.colorScheme.surface,
+              ),
+            )
+          : null,
+      body: SafeArea(
+        child: Column(children: [
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
             text: "Comunicación detalle",

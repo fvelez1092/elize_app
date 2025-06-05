@@ -22,10 +22,10 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
         if (value) return;
         !controller.isLoading.value ? Get.back() : null;
       },
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
-          body: Column(children: [
+      child: Scaffold(
+        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        body: SafeArea(
+          child: Column(children: [
             MyAppBarWidget(
               onPressedBack: () => Get.back(),
               text: "Útiles escolares",
@@ -59,11 +59,15 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
                     ListView.builder(
                       itemBuilder: controller.utiles.isEmpty
                           ? (context, index) => const DontDataWidget(
-                              svgDir: "assets/svgs/work-note 1.svg", textTitle: "No hay útiles escolares asignados")
-                          : (context, index) => subContainer(controller.utiles[index]
-                              // controller.utiles[index]
-                              ),
-                      itemCount: controller.utiles.isEmpty ? 1 : controller.utiles.length,
+                              svgDir: "assets/svgs/work-note 1.svg",
+                              textTitle: "No hay útiles escolares asignados")
+                          : (context, index) =>
+                              subContainer(controller.utiles[index]
+                                  // controller.utiles[index]
+                                  ),
+                      itemCount: controller.utiles.isEmpty
+                          ? 1
+                          : controller.utiles.length,
                     )),
                 //   ),
               ),
@@ -113,7 +117,9 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
             ),
           ),
           Obx(
-            () => controller.isLoading.value ? const SizedBox.shrink() : detallesText(util.detalle),
+            () => controller.isLoading.value
+                ? const SizedBox.shrink()
+                : detallesText(util.detalle),
           ),
           Obx(
             () => !controller.isLoading.value && util.archivo != null

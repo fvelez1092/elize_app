@@ -7,14 +7,15 @@ import 'package:get/get.dart';
 
 import '../controllers/institutional_repository_controller.dart';
 
-class InstitutionalRepositoryView extends GetView<InstitutionalRepositoryController> {
+class InstitutionalRepositoryView
+    extends GetView<InstitutionalRepositoryController> {
   const InstitutionalRepositoryView({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
-        body: Column(
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      body: SafeArea(
+        child: Column(
           children: [
             MyAppBarWidget(
               text: "Mi repositorio institucional",
@@ -50,7 +51,8 @@ class InstitutionalRepositoryView extends GetView<InstitutionalRepositoryControl
         //   height: Get.height < 750 ? 7 : 10,
         // ),
         Expanded(
-          child: controller.institutionalRepositories.isEmpty && !controller.isLoading.value
+          child: controller.institutionalRepositories.isEmpty &&
+                  !controller.isLoading.value
               ? const SingleChildScrollView(
                   physics: AlwaysScrollableScrollPhysics(),
                   child: DontDataWidget(
@@ -63,10 +65,14 @@ class InstitutionalRepositoryView extends GetView<InstitutionalRepositoryControl
                 )
               : ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: controller.isLoading.value ? 5 : controller.institutionalRepositories.length,
+                  itemCount: controller.isLoading.value
+                      ? 5
+                      : controller.institutionalRepositories.length,
                   itemBuilder: (context, index) {
                     return CardResourceInstitutionalWidget(
-                      resource: controller.isLoading.value ? null : controller.institutionalRepositories[index],
+                      resource: controller.isLoading.value
+                          ? null
+                          : controller.institutionalRepositories[index],
                       loading: controller.isLoading.value,
                       // onTap: () {
                       //   Get.toNamed(Routes.classActivityResourceDetail,

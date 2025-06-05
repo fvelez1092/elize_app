@@ -107,7 +107,8 @@ class PersonalComunicationChatController extends GetxController {
     var idRespuestaAux = idResponseSelected.value;
     try {
       if (idResponseSelected.value == -1 && !isRecibida) {
-        showSnackBar("debes seleccionar un mensaje para poder responder", type: TypeSnackBar.warning);
+        showSnackBar("debes seleccionar un mensaje para poder responder",
+            type: TypeSnackBar.warning);
         return [false, -1];
       }
       idResponseSelected.value = -1;
@@ -117,7 +118,8 @@ class PersonalComunicationChatController extends GetxController {
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return [false];
       }
       // isLoading.value = true;
@@ -133,7 +135,8 @@ class PersonalComunicationChatController extends GetxController {
       // textResponseController.clear();
       // showTextArea.value = false;
 
-      var resStudenOrRepre = respuestas.firstWhereOrNull((element) => element.id == idRespuestaAux);
+      var resStudenOrRepre = respuestas
+          .firstWhereOrNull((element) => element.id == idRespuestaAux);
 
       var response = await pcp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
@@ -171,12 +174,12 @@ class PersonalComunicationChatController extends GetxController {
       }
       // responses.removeLast();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // saveError(
-      //     action: "get",
-      //     error: e.toString(),
-      //     stackTrace: s.toString(),
-      //     proceso: "getDetail comunication detail repre",
-      //     token: dashboardController.modules.token);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getDetail comunication detail repre",
+          token: dashboardController.modules.token);
       return [false, idRespuestaAux];
     } finally {
       // isLoading.value = false;
