@@ -7,6 +7,7 @@ import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_co
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
+import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 // ignore: depend_on_referenced_packages
 import 'package:flutter_svg/flutter_svg.dart';
@@ -254,11 +255,15 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 formatDate(
-                  initialText: "La comunicación se cerrará automáticamente el",
+                  initialText: !(pc.comunication.enviarRespuesta ?? true)
+                    ? "La comunicación se cerró"
+                    :  "La comunicación se cerrará automáticamente el",
                   date: pc.comunication.fechaCaducidad!,
                 ),
                 style: TextStyle(
-                    color: Get.theme.colorScheme.primaryContainer,
+                    color: !(pc.comunication.enviarRespuesta ?? true)
+                      ? ColorsApp.success
+                      : Get.theme.colorScheme.primaryContainer,
                     fontStyle: FontStyle.italic),
               ),
             ]
