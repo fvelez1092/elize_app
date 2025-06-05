@@ -116,7 +116,7 @@ class ChatMessage extends StatelessWidget {
                   Text(
                     r.nombres ?? "desconocido",
                     style:
-                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.bold, fontSize: 12),
                   ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -175,7 +175,7 @@ class ChatMessage extends StatelessWidget {
               children: [
                 Text(
                   r.nombres ?? "desconocido",
-                  style: TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                  style: TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.bold, fontSize: 12),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
