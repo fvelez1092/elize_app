@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
-import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -85,7 +85,7 @@ class PersonalCreateComunicationController extends GetxController {
       var prioId = priorities[int.parse(priorityComSelected.value)]["id"];
       var asunto = asuntoController.text;
       var detalle = detalleController.text;
-      
+
       var personasReady = personas.map((e) => e.toJson()).toList();
       DateTime? fechaCaducidad = isResponse.value
           ?
