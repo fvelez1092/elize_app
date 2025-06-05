@@ -146,7 +146,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                               TextFormField(
                             textAlign: TextAlign.center,
                             controller: texteditindController,
-                            keyboardType: TextInputType.number,
+                            keyboardType: TextInputType.numberWithOptions(decimal: true),
                             inputFormatters: [
                               // NUMEROS DECIMALES CON $decimals DIGITOS
                               // FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
