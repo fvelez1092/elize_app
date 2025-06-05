@@ -36,44 +36,46 @@ modalBottomPartials(
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SizedBox(
-          // height: Get.size.height * 0.75,
-          height: Get.height * 0.55,
-          // padding: const EdgeInsets.only(
-          //   top: 20,
-          // ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(title: "Parciales", subtitle: "Selecciona un parcial", centerTitleHeight: true),
-              const SizedBox(
-                height: 15,
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
-                  child: ListView.builder(
-                      itemCount: partials?.length ?? 0,
-                      itemBuilder: (context, index) {
-                        if (partials == null) return const SizedBox();
-                        return GestureDetector(
-                          onTap: () {
-                            var homecontroller = Get.find<HomePersonalController>();
-                            homecontroller.changePartial(partials[index]);
-                            Get.back();
-                          },
-                          child: CardRepresentateWidget(
-                            names: "${partials[index].modalidadDetalle} - ${partials[index].nombre}",
-                            isSelected: Get.find<HomePersonalController>().partialSelectedOther?.idParcial ==
-                                partials[index].idParcial,
-                            isPartials: true,
-                            alias: partials[index].alias,
-                          ),
-                        );
-                      }),
+        return SafeArea(
+          child: SizedBox(
+            // height: Get.size.height * 0.75,
+            height: Get.height * 0.55,
+            // padding: const EdgeInsets.only(
+            //   top: 20,
+            // ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(title: "Parciales", subtitle: "Selecciona un parcial", centerTitleHeight: true),
+                const SizedBox(
+                  height: 15,
                 ),
-              )
-            ],
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                    child: ListView.builder(
+                        itemCount: partials?.length ?? 0,
+                        itemBuilder: (context, index) {
+                          if (partials == null) return const SizedBox();
+                          return GestureDetector(
+                            onTap: () {
+                              var homecontroller = Get.find<HomePersonalController>();
+                              homecontroller.changePartial(partials[index]);
+                              Get.back();
+                            },
+                            child: CardRepresentateWidget(
+                              names: "${partials[index].modalidadDetalle} - ${partials[index].nombre}",
+                              isSelected: Get.find<HomePersonalController>().partialSelectedOther?.idParcial ==
+                                  partials[index].idParcial,
+                              isPartials: true,
+                              alias: partials[index].alias,
+                            ),
+                          );
+                        }),
+                  ),
+                )
+              ],
+            ),
           ),
         );
       });
@@ -178,59 +180,61 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
       useSafeArea: true,
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(title: title, divider: true, centerTitleHeight: true),
-              Column(
-                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: list.map((e) {
-                  return itemTap(
-                    context,
-                    text: e.nombre ?? "",
-                    onTap: () async {
-                      itemSelected.value = e.id!;
-                      await onTapItem();
-                      // Get.back();
-                    },
-                    right: Obx(
-                      () =>
-                          // Container(
-                          //   height: 20,
-                          //   width: 20,
-                          //   decoration: BoxDecoration(
-                          //     borderRadius: BorderRadius.circular(4),
-                          //     border: Border.all(
-                          //       color:
-                          //           itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                          //       width: 1,
-                          //     ),
-                          //     color: itemSelected.value == e.id
-                          //         ? Get.theme.colorScheme.onPrimaryContainer
-                          //         : Colors.transparent,
-                          //   ),
-                          // ),
-                          SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: AbsorbPointer(
-                          absorbing: true,
-                          child: Checkbox(
-                            value: itemSelected.value == e.id,
-                            onChanged: (value) {
-                              // esto no toma importancia porque se esta tomando el ontal del itemTap
-                              itemSelected.value = value == true ? e.id! : 0;
-                            },
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(title: title, divider: true, centerTitleHeight: true),
+                Column(
+                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: list.map((e) {
+                    return itemTap(
+                      context,
+                      text: e.nombre ?? "",
+                      onTap: () async {
+                        itemSelected.value = e.id!;
+                        await onTapItem();
+                        // Get.back();
+                      },
+                      right: Obx(
+                        () =>
+                            // Container(
+                            //   height: 20,
+                            //   width: 20,
+                            //   decoration: BoxDecoration(
+                            //     borderRadius: BorderRadius.circular(4),
+                            //     border: Border.all(
+                            //       color:
+                            //           itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
+                            //       width: 1,
+                            //     ),
+                            //     color: itemSelected.value == e.id
+                            //         ? Get.theme.colorScheme.onPrimaryContainer
+                            //         : Colors.transparent,
+                            //   ),
+                            // ),
+                            SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: AbsorbPointer(
+                            absorbing: true,
+                            child: Checkbox(
+                              value: itemSelected.value == e.id,
+                              onChanged: (value) {
+                                // esto no toma importancia porque se esta tomando el ontal del itemTap
+                                itemSelected.value = value == true ? e.id! : 0;
+                              },
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  );
-                }).toList(),
-              )
-            ],
+                    );
+                  }).toList(),
+                )
+              ],
+            ),
           ),
         );
       });
@@ -254,61 +258,63 @@ modalBottomActionsComunication(
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
-        return SingleChildScrollView(
-          child: Column(
-            // mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(
-                title: "Opciones",
-                subtitle: "Opciones de la comunicación selecionada",
-                divider: true,
-                centerTitleHeight: true,
-              ),
-              Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Get.height < 700
-                        ? 5
-                        : Get.height < 750
-                            ? 7
-                            : 10,
-                  ),
-                  child: Column(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      itemTap(context,
-                          text: "Ver comunicación",
-                          icon: Icons.remove_red_eye_outlined,
-                          onTap: () => {
-                                Get.toNamed(Routes.personalComunicationDetail,
-                                    arguments: {"comunication": comunication, "isPersonal": isPersonal})
-                              }),
-                      EnableWidget(
-                        absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
-                        child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
-                          Get.toNamed(Routes.personalComunicationDetail, arguments: comunication);
-                        }),
-                      ),
-                      if (Get.isRegistered<PersonalComunicationController>())
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              // mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(
+                  title: "Opciones",
+                  subtitle: "Opciones de la comunicación selecionada",
+                  divider: true,
+                  centerTitleHeight: true,
+                ),
+                Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: Get.height < 700
+                          ? 5
+                          : Get.height < 750
+                              ? 7
+                              : 10,
+                    ),
+                    child: Column(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        itemTap(context,
+                            text: "Ver comunicación",
+                            icon: Icons.remove_red_eye_outlined,
+                            onTap: () => {
+                                  Get.toNamed(Routes.personalComunicationDetail,
+                                      arguments: {"comunication": comunication, "isPersonal": isPersonal})
+                                }),
                         EnableWidget(
-                          absorber:
-                              !isPersonal && !((comunication.programado ?? false) || (comunication.borrador ?? false)),
-                          child: itemTap(context, text: "Eliminar comunicación", icon: Icons.delete_outline,
-                              onTap: () async {
-                            var confirm = await confirmAlert(
-                                colorBtnConfirm: ColorsApp.danger,
-                                textBtnConfirm: "Eliminar",
-                                text: "Confirmar eliminar comunicación",
-                                subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
-                            if (confirm ?? false) {
-                              Get.find<PersonalComunicationController>()
-                                  .deleteComunication(id: comunication.idEncabezado!);
-                            }
+                          absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
+                          child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
+                            Get.toNamed(Routes.personalComunicationDetail, arguments: comunication);
                           }),
                         ),
-                    ],
-                  ))
-            ],
+                        if (Get.isRegistered<PersonalComunicationController>())
+                          EnableWidget(
+                            absorber: !isPersonal &&
+                                !((comunication.programado ?? false) || (comunication.borrador ?? false)),
+                            child: itemTap(context, text: "Eliminar comunicación", icon: Icons.delete_outline,
+                                onTap: () async {
+                              var confirm = await confirmAlert(
+                                  colorBtnConfirm: ColorsApp.danger,
+                                  textBtnConfirm: "Eliminar",
+                                  text: "Confirmar eliminar comunicación",
+                                  subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
+                              if (confirm ?? false) {
+                                Get.find<PersonalComunicationController>()
+                                    .deleteComunication(id: comunication.idEncabezado!);
+                              }
+                            }),
+                          ),
+                      ],
+                    ))
+              ],
+            ),
           ),
         );
       });
@@ -332,37 +338,27 @@ modalBottomViewStudents(
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
-        return SingleChildScrollView(
-          child: Column(
-            // mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ...topModal(
-                title: "Personas de la comunicación",
-                // subtitle: "Modifica o elimina la actividad seleccionada",
-                divider: true,
-                centerTitleHeight: true,
-              ),
-              SizedBox(
-                height: Get.height < 700
-                    ? 5
-                    : Get.height < 750
-                        ? 7
-                        : 10,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    // vertical: Get.height < 700
-                    //     ? 5
-                    //     : Get.height < 750
-                    //         ? 7
-                    //         : 10,
-                    horizontal: 20),
-                child: info,
-              ),
-              Padding(
-                  // color: Colors.red.shade100,
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              // mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ...topModal(
+                  title: "Personas de la comunicación",
+                  // subtitle: "Modifica o elimina la actividad seleccionada",
+                  divider: true,
+                  centerTitleHeight: true,
+                ),
+                SizedBox(
+                  height: Get.height < 700
+                      ? 5
+                      : Get.height < 750
+                          ? 7
+                          : 10,
+                ),
+                Padding(
                   padding: const EdgeInsets.symmetric(
                       // vertical: Get.height < 700
                       //     ? 5
@@ -370,16 +366,28 @@ modalBottomViewStudents(
                       //         ? 7
                       //         : 10,
                       horizontal: 20),
-                  child: Column(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      ...students.map((e) => ItemStudentComunicationWidget(student: e))
-                    ],
-                  )),
-            ],
+                  child: info,
+                ),
+                Padding(
+                    // color: Colors.red.shade100,
+                    padding: const EdgeInsets.symmetric(
+                        // vertical: Get.height < 700
+                        //     ? 5
+                        //     : Get.height < 750
+                        //         ? 7
+                        //         : 10,
+                        horizontal: 20),
+                    child: Column(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        ...students.map((e) => ItemStudentComunicationWidget(student: e))
+                      ],
+                    )),
+              ],
+            ),
           ),
         );
       });
@@ -402,61 +410,63 @@ modalBottomActions(
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
-        return SingleChildScrollView(
-          child: Column(
-            // mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(
-                title: "Opciones",
-                subtitle: "Modifica o elimina la actividad seleccionada",
-                divider: true,
-                centerTitleHeight: true,
-              ),
-              Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Get.height < 700
-                        ? 5
-                        : Get.height < 750
-                            ? 7
-                            : 10,
-                  ),
-                  child: Column(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      itemTap(context,
-                          text: "Ver actividad",
-                          icon: Icons.remove_red_eye_outlined,
-                          onTap: () => modalShowActivity(context, activity)),
-                      itemTap(context,
-                          text: "Calificar actividad",
-                          icon: Icons.event_available,
-                          onTap: () => Get.toNamed(Routes.personalQualification, arguments: {
-                                "idactividad": activity.id,
-                                "idclase": activity.idclase,
-                                "idparcial": activity.idparcial,
-                                "idcursoparalelo": activity.idcursoparalelo,
-                                "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
-                                "activa": activity.isActive,
-                                "entrego": activity.entregado,
-                              })),
-                      itemTap(context, text: "Modificar actividad", icon: Icons.edit_outlined, onTap: () {
-                        Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
-                      }),
-                      if (Get.isRegistered<PersonalActivityController>())
-                        itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
-                          var confirm = await confirmAlert(
-                              colorBtnConfirm: ColorsApp.danger,
-                              textBtnConfirm: "Eliminar",
-                              text: "Confirmar eliminar actividad",
-                              subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
-                          if (confirm ?? false) {
-                            Get.find<PersonalActivityController>().deleteActivity(activity.id!);
-                          }
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              // mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(
+                  title: "Opciones",
+                  subtitle: "Modifica o elimina la actividad seleccionada",
+                  divider: true,
+                  centerTitleHeight: true,
+                ),
+                Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: Get.height < 700
+                          ? 5
+                          : Get.height < 750
+                              ? 7
+                              : 10,
+                    ),
+                    child: Column(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        itemTap(context,
+                            text: "Ver actividad",
+                            icon: Icons.remove_red_eye_outlined,
+                            onTap: () => modalShowActivity(context, activity)),
+                        itemTap(context,
+                            text: "Calificar actividad",
+                            icon: Icons.event_available,
+                            onTap: () => Get.toNamed(Routes.personalQualification, arguments: {
+                                  "idactividad": activity.id,
+                                  "idclase": activity.idclase,
+                                  "idparcial": activity.idparcial,
+                                  "idcursoparalelo": activity.idcursoparalelo,
+                                  "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
+                                  "activa": activity.isActive,
+                                  "entrego": activity.entregado,
+                                })),
+                        itemTap(context, text: "Modificar actividad", icon: Icons.edit_outlined, onTap: () {
+                          Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
                         }),
-                    ],
-                  ))
-            ],
+                        if (Get.isRegistered<PersonalActivityController>())
+                          itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
+                            var confirm = await confirmAlert(
+                                colorBtnConfirm: ColorsApp.danger,
+                                textBtnConfirm: "Eliminar",
+                                text: "Confirmar eliminar actividad",
+                                subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
+                            if (confirm ?? false) {
+                              Get.find<PersonalActivityController>().deleteActivity(activity.id!);
+                            }
+                          }),
+                      ],
+                    ))
+              ],
+            ),
           ),
         );
       });
@@ -478,47 +488,49 @@ modalBottomActionsResource(
 
       isScrollControlled: false, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(
-                  title: "Opciones",
-                  subtitle: "Modifica o elimina el recurso seleccionado",
-                  divider: true,
-                  centerTitleHeight: true),
-              Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Get.height < 700
-                        ? 5
-                        : Get.height < 750
-                            ? 7
-                            : 10,
-                  ),
-                  child: Column(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      itemTap(context,
-                          text: "Ver recurso",
-                          icon: Icons.remove_red_eye_outlined,
-                          onTap: () => modalShowResource(context, resource)),
-                      itemTap(context, text: "Modificar recurso", icon: Icons.edit_outlined, onTap: () {
-                        Get.toNamed(Routes.personalCreateResource,
-                            arguments: PersonalResource.fromJson(resource.toJson()));
-                      }),
-                      if (Get.isRegistered<PersonalResourceController>())
-                        itemTap(context, text: "Eliminar recurso", icon: Icons.delete_outline, onTap: () async {
-                          var confirm = await confirmAlert(
-                            text: "¿Está seguro de eliminar este recurso?",
-                          );
-                          if (confirm ?? false) {
-                            Get.find<PersonalResourceController>().deleteResource(resource.id!);
-                          }
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(
+                    title: "Opciones",
+                    subtitle: "Modifica o elimina el recurso seleccionado",
+                    divider: true,
+                    centerTitleHeight: true),
+                Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: Get.height < 700
+                          ? 5
+                          : Get.height < 750
+                              ? 7
+                              : 10,
+                    ),
+                    child: Column(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        itemTap(context,
+                            text: "Ver recurso",
+                            icon: Icons.remove_red_eye_outlined,
+                            onTap: () => modalShowResource(context, resource)),
+                        itemTap(context, text: "Modificar recurso", icon: Icons.edit_outlined, onTap: () {
+                          Get.toNamed(Routes.personalCreateResource,
+                              arguments: PersonalResource.fromJson(resource.toJson()));
                         }),
-                    ],
-                  ))
-            ],
+                        if (Get.isRegistered<PersonalResourceController>())
+                          itemTap(context, text: "Eliminar recurso", icon: Icons.delete_outline, onTap: () async {
+                            var confirm = await confirmAlert(
+                              text: "¿Está seguro de eliminar este recurso?",
+                            );
+                            if (confirm ?? false) {
+                              Get.find<PersonalResourceController>().deleteResource(resource.id!);
+                            }
+                          }),
+                      ],
+                    ))
+              ],
+            ),
           ),
         );
       });

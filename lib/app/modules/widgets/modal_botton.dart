@@ -28,60 +28,63 @@ modalBottomRepresentatives(context, {List<Representado>? representatives, List<P
       // height 50% screen
       isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
-        return SizedBox(
-          // height: Get.size.height * 0.75,
-          height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
-              ? MediaQuery.of(context).size.height * 0.65
-              : (length * 75) + 150,
-          // padding: const EdgeInsets.only(
-          //   top: 20,
-          // ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(
-                  title: periodos != null ? "Periodos lectivos y roles" : "Mis representados",
-                  subtitle: "Selecciona un ${periodos != null ? "periodo lectivo" : "representado"}"),
-              const SizedBox(
-                height: 15,
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
-                  child: ListView.builder(
-                      itemCount: GlobalMemory.to.isPersonal ? periodos!.length : representatives!.length,
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            if (representatives != null) {
-                              dashboardController.onTapCardChangeRepresentativeRole(
-                                index: index,
-                              );
-                            } else {
-                              Get.back();
-                              showModalRoles(
-                                roles: GlobalMemory.to.accessType.datosPersonal![index].roles,
-                                indexPeriod: index,
-                              );
-                            }
-                          },
-                          child: CardRepresentateWidget(
-                            names: representatives?[index].estudiante ?? periodos![index].periodo,
-                            course: representatives?[index].cursoParalelo,
-                            // paralelo: representatives?[index].paralelo,
-                            // modality: "[${representatives?[index].seccion}]",
-                            urlImage: representatives?[index].rutaFoto ?? periodos![index].logoPeriodoCorto!.thumbnail,
-                            isSelected: (!GlobalMemory.to.isPersonal &&
-                                    representatives?[index].idpersonaEstudiante ==
-                                        dashboardController.representativeSelected!.idpersonaEstudiante) ||
-                                (GlobalMemory.to.isPersonal &&
-                                    periodos![index].idperiodo == GlobalMemory.to.periodSelected.idperiodo),
-                          ),
-                        );
-                      }),
+        return SafeArea(
+          child: SizedBox(
+            // height: Get.size.height * 0.75,
+            height: ((length * 75) + 150) > MediaQuery.of(context).size.height * 0.65
+                ? MediaQuery.of(context).size.height * 0.65
+                : (length * 75) + 150,
+            // padding: const EdgeInsets.only(
+            //   top: 20,
+            // ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(
+                    title: periodos != null ? "Periodos lectivos y roles" : "Mis representados",
+                    subtitle: "Selecciona un ${periodos != null ? "periodo lectivo" : "representado"}"),
+                const SizedBox(
+                  height: 15,
                 ),
-              )
-            ],
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                    child: ListView.builder(
+                        itemCount: GlobalMemory.to.isPersonal ? periodos!.length : representatives!.length,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () {
+                              if (representatives != null) {
+                                dashboardController.onTapCardChangeRepresentativeRole(
+                                  index: index,
+                                );
+                              } else {
+                                Get.back();
+                                showModalRoles(
+                                  roles: GlobalMemory.to.accessType.datosPersonal![index].roles,
+                                  indexPeriod: index,
+                                );
+                              }
+                            },
+                            child: CardRepresentateWidget(
+                              names: representatives?[index].estudiante ?? periodos![index].periodo,
+                              course: representatives?[index].cursoParalelo,
+                              // paralelo: representatives?[index].paralelo,
+                              // modality: "[${representatives?[index].seccion}]",
+                              urlImage:
+                                  representatives?[index].rutaFoto ?? periodos![index].logoPeriodoCorto!.thumbnail,
+                              isSelected: (!GlobalMemory.to.isPersonal &&
+                                      representatives?[index].idpersonaEstudiante ==
+                                          dashboardController.representativeSelected!.idpersonaEstudiante) ||
+                                  (GlobalMemory.to.isPersonal &&
+                                      periodos![index].idperiodo == GlobalMemory.to.periodSelected.idperiodo),
+                            ),
+                          );
+                        }),
+                  ),
+                )
+              ],
+            ),
           ),
         );
       });
@@ -101,45 +104,50 @@ modalBottomPickFilesOptions(context,
 
       isScrollControlled: false,
       builder: (builder) {
-        return SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...topModal(
-                  title: "Opciones", subtitle: "Opciones para subir archivos", centerTitleHeight: true, divider: true),
-              Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Get.height < 700
-                        ? 10
-                        : Get.height < 750
-                            ? 12
-                            : 15,
-                  ),
-                  child: Column(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      if (Platform.isIOS)
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(
+                    title: "Opciones",
+                    subtitle: "Opciones para subir archivos",
+                    centerTitleHeight: true,
+                    divider: true),
+                Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: Get.height < 700
+                          ? 10
+                          : Get.height < 750
+                              ? 12
+                              : 15,
+                    ),
+                    child: Column(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        if (Platform.isIOS)
+                          itemTap(context,
+                              text: "Archivos",
+                              icon: Icons.folder_outlined,
+                              onTap: () => pickFilesManager(
+                                  action: action, galery: true, multiple: multiple, allDocuments: true)),
                         itemTap(context,
-                            text: "Archivos",
-                            icon: Icons.folder_outlined,
-                            onTap: () =>
-                                pickFilesManager(action: action, galery: true, multiple: multiple, allDocuments: true)),
-                      itemTap(context,
-                          text: Platform.isIOS ? "De la galería" : "De mis archivos",
-                          icon: Platform.isIOS ? Icons.photo_outlined : Icons.folder_outlined,
-                          onTap: () => pickFilesManager(
-                              action: action, galery: true, multiple: multiple, allDocuments: Platform.isAndroid)),
-                      itemTap(context, text: "De la cámara", icon: Icons.photo_camera_outlined, onTap: () {
-                        pickFilesManager(
-                          action: action,
-                          galery: false,
-                          multiple: multiple,
-                        );
-                      }),
-                    ],
-                  ))
-            ],
+                            text: Platform.isIOS ? "De la galería" : "De mis archivos",
+                            icon: Platform.isIOS ? Icons.photo_outlined : Icons.folder_outlined,
+                            onTap: () => pickFilesManager(
+                                action: action, galery: true, multiple: multiple, allDocuments: Platform.isAndroid)),
+                        itemTap(context, text: "De la cámara", icon: Icons.photo_camera_outlined, onTap: () {
+                          pickFilesManager(
+                            action: action,
+                            galery: false,
+                            multiple: multiple,
+                          );
+                        }),
+                      ],
+                    ))
+              ],
+            ),
           ),
         );
       });
