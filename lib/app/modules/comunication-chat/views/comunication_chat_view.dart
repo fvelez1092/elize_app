@@ -3,6 +3,7 @@ import 'package:elize/app/data/models/representative/comunication_respuestas_res
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +63,16 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                               reverse: true,
                               itemBuilder: (_, i) => controller.messagesWidget[i],
                             )
-                          : const SizedBox.shrink(),
+                          : const Center(
+                              child: DontDataWidget(
+                                svgDir: "assets/svgs/si-comunication.svg",
+                                height: 175,
+                                // width: 20,
+
+                                textTitle: "Aún no hay mensajes",
+                                textSubtitle: "Aún no tienes comunicaciones enviadas o por leer.",
+                              ),
+                            ),
                 ),
               ),
               InputBoxChatWidget(
