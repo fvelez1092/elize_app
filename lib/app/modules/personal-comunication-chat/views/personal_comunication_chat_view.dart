@@ -90,11 +90,11 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
 
         Obx(() => controller.idResponseSelected.value == -1 && !controller.isRecibida
             ? Container(
-                padding: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.symmetric(vertical: 7),
                 child: Text(
-                  "Desliza el mensaje hacia la izquierda para responder.",
+                  "Desliza el mensaje hacia la derecha para responder.",
                   style: TextStyle(
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     fontSize: Get.height < 750 ? 11 : 12,
                     color: ColorsApp.titles2,
                   ),
