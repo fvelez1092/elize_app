@@ -118,12 +118,14 @@ class Horario {
   String? alias;
   List<Docente>? docentes;
   String? tipo;
+  String? observacion;
 
   Horario({
     this.nombre,
     this.alias,
     this.docentes,
     this.tipo,
+    this.observacion,
   });
 
   factory Horario.fromJson(Map<String, dynamic> json) => Horario(
@@ -131,6 +133,7 @@ class Horario {
         alias: json["alias"],
         docentes: json["docentes"] == null ? [] : List<Docente>.from(json["docentes"]!.map((x) => Docente.fromJson(x))),
         tipo: json["tipo"],
+        observacion: json["observacion"],
       );
 
   // Map<String, dynamic> toJson() => {
