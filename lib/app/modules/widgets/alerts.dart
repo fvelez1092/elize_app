@@ -380,7 +380,7 @@ void showModalHorario({required Horario h, required Hora hora}) {
           // observacion
           const Text("Observación:", style: TextStyle(fontWeight: FontWeight.bold)),
           HtmlWidget(
-            hora.observacion ?? "No tiene observación",
+            h.observacion ?? "No tiene observación",
             textStyle: const TextStyle(fontWeight: FontWeight.normal),
           ),
           const SizedBox(height: 20),
