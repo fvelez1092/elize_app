@@ -59,6 +59,7 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
     // final List<CalendarEventData> events = ;
 
     return Scaffold(
+      backgroundColor: Get.theme.colorScheme.inverseSurface,
       body: SafeArea(
         child: Column(
           children: [
@@ -178,9 +179,7 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
                       controller.isLoading.value
                           ? const Center(child: CircularProgressIndicator())
                           : TableSheduleWidget(
-                              dias: controller.dias,
-                              horarios: controller.horarios,
-                              horas: controller.horas),
+                              dias: controller.dias, horarios: controller.horarios, horas: controller.horas),
                 ),
               ),
             ),
@@ -191,8 +190,7 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
         width: 51,
         height: 51,
         child: FloatingActionButton(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           backgroundColor: Get.theme.colorScheme.primary,
           foregroundColor: Get.theme.colorScheme.surface,
           onPressed: () {
