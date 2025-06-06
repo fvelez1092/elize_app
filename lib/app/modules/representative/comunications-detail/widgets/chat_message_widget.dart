@@ -160,7 +160,6 @@ class ChatMessage extends StatelessWidget {
       margin: const EdgeInsets.only(right: 50, bottom: 5, top: 15
           // left: 5,
           ),
-      // color: Colors.red.shade100,
       child: Row(
         children: [
           PhotoWidget(
