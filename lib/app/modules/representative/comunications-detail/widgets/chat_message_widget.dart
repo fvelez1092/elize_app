@@ -103,6 +103,7 @@ class ChatMessage extends StatelessWidget {
         bottom: 5,
         left: 50,
       ),
+      // color: Colors.red,
       child: Row(
         // mainAxisSize: MainAxisSize.min,
         // crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,11 +157,10 @@ class ChatMessage extends StatelessWidget {
 
   Widget _notMyMessage() {
     return Container(
-      margin: const EdgeInsets.only(
-        right: 50,
-        bottom: 5,
-        // left: 5,
-      ),
+      margin: const EdgeInsets.only(right: 50, bottom: 5, top: 15
+          // left: 5,
+          ),
+      // color: Colors.red.shade100,
       child: Row(
         children: [
           PhotoWidget(
