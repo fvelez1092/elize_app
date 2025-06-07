@@ -95,8 +95,9 @@ class PersonalResourceView extends GetView<PersonalResourceController> {
                                       child: InkWell(
                                         splashColor: Colors.transparent,
                                         onTap: () {
-                                          if (controller.isLoading.value)
+                                          if (controller.isLoading.value) {
                                             return;
+                                          }
                                           modalBottomActionsResource(
                                               context,
                                               controller

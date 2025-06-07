@@ -201,8 +201,9 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                               controller: controller.asuntoController,
                               next: false,
                               validator: (value) {
-                                if (value!.isEmpty)
+                                if (value!.isEmpty) {
                                   return "Este campo es obligatorio";
+                                }
                                 return null;
                               },
                             ),

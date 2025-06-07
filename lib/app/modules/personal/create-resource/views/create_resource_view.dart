@@ -42,8 +42,9 @@ class CreateResourceView extends GetView<CreateResourceController> {
                     IconButton(
                       onPressed: () async {
                         if (controller.isLoading.value) return;
-                        if (!controller.formKey.currentState!.validate())
+                        if (!controller.formKey.currentState!.validate()) {
                           return;
+                        }
                         var response = await confirmAlert(
                             text:
                                 "¿Está seguro de ${controller.edit == null ? 'registrar' : 'modificar'} el recurso?");
