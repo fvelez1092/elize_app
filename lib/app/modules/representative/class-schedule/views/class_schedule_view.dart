@@ -71,6 +71,15 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
                   Get.back();
                 },
                 showChangeRepresentative: false,
+                actions: [
+                  IconButton(
+                    onPressed: () {
+                      controller.isLoading.value = true;
+                      controller.fetchData();
+                    },
+                    icon: const Icon(Icons.refresh_rounded),
+                  ),
+                ],
               ),
             Expanded(
               child: Padding(
@@ -78,108 +87,10 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
                   horizontal: GlobalMemory.to.padding.left,
                 ),
                 child: Obx(
-                  () =>
-                      //  CalendarControllerProvider(
-                      //   controller: EventController()..addAll(calendarEvent(controller.horarios)),
-                      //   child: DayView(
-                      //     eventTileBuilder: (date, events, boundary, startDuration, endDuration) => Container(
-                      //       decoration: BoxDecoration(
-                      //         // border: Border.all(color: Colors.black),
-                      //         color: Get.theme.colorScheme.primary.withOpacity(0.99),
-                      //         borderRadius: BorderRadius.circular(5),
-                      //       ),
-                      //       padding: const EdgeInsets.all(8),
-                      //       margin: const EdgeInsets.all(4),
-                      //       child: Column(
-                      //         crossAxisAlignment: CrossAxisAlignment.center,
-                      //         mainAxisAlignment: MainAxisAlignment.center,
-                      //         children: [
-                      //           Text(
-                      //             ' ${events.first.title}',
-                      //             style: const TextStyle(
-                      //               fontWeight: FontWeight.bold,
-                      //             ),
-                      //             maxLines: 1,
-                      //             overflow: TextOverflow.ellipsis,
-                      //           ),
-                      //           // Row(
-                      //           //   mainAxisAlignment: MainAxisAlignment.center,
-                      //           //   children: [
-                      //           //     Text(
-                      //           //       'Inicio: ${startDuration.hour}:${startDuration.minute.remainder(60)}',
-                      //           //     ),
-                      //           //     const SizedBox(width: 10),
-                      //           //     Text(
-                      //           //       'Fin: ${endDuration.hour}:${endDuration.minute.remainder(60)}',
-                      //           //     ),
-                      //           //   ],
-                      //           // ),
-                      //           // Text(
-                      //           //   'Fin: ${endDuration.inHours}:${endDuration.inMinutes.remainder(60)}',
-                      //           // ),
-                      //           // Text(
-                      //           //   'Docentes: ${events.first.description}',
-                      //           // ),
-                      //         ],
-                      //       ),
-                      //     ),
-                      //     showHalfHours: true,
-                      //     showQuarterHours: true,
-                      //     hourIndicatorSettings: const HourIndicatorSettings(
-                      //       // height: 20,
-                      //       // width: 20,
-                      //       color: Colors.black,
-                      //       // textStyle: TextStyle(
-                      //       //   fontSize: 12,
-                      //       //   fontWeight: FontWeight.bold,
-                      //       // ),
-                      //     ),
-                      //     halfHourIndicatorSettings: const HourIndicatorSettings(
-                      //       // height: 20,
-                      //       // width: 20,
-                      //       color: Colors.black,
-                      //       startHour: 7,
-                      //       // textStyle: TextStyle(
-                      //       //   fontSize: 12,
-                      //       //   fontWeight: FontWeight.bold,
-                      //       // ),
-                      //     ),
-                      //     // showVerticalLine: false,
-                      //     maxDay: getViernesSiguiente(),
-                      //     minDay: getLunesAnterior(),
-                      //     startHour: 7,
-                      //     endHour: 14,
-                      //     heightPerMinute: 2.5,
-                      //     // minuteSlotSize: MinuteSlotSize.minutes15,
-                      //     // width: Get.width,
-                      //     // emulateVerticalOffsetBy: 0,
-                      //     onEventTap: (event, date) {
-                      //       print('Evento: ${event.first.title} ');
-                      //     },
-                      //     // timeStringBuilder: (date, {secondaryDate}) => '${date.hour}:${date.minute.remainder(60)}',
-                      //     // dayTitleBuilder: (date) =>
-                      //     //     // mostrar lunes, martes, miercoles, jueves, viernes
-                      //     //     Center(
-                      //     //   child: Text(
-                      //     //     date.weekday == 1
-                      //     //         ? 'Lunes'
-                      //     //         : date.weekday == 2
-                      //     //             ? 'Martes'
-                      //     //             : date.weekday == 3
-                      //     //                 ? 'Miercoles'
-                      //     //                 : date.weekday == 4
-                      //     //                     ? 'Jueves'
-                      //     //                     : 'Viernes',
-                      //     //     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                      //     //   ),
-                      //     // ),
-                      //   ),
-                      // ),
-
-                      controller.isLoading.value
-                          ? const Center(child: CircularProgressIndicator())
-                          : TableSheduleWidget(
-                              dias: controller.dias, horarios: controller.horarios, horas: controller.horas),
+                  () => controller.isLoading.value
+                      ? const Center(child: CircularProgressIndicator())
+                      : TableSheduleWidget(
+                          dias: controller.dias, horarios: controller.horarios, horas: controller.horas),
                 ),
               ),
             ),
