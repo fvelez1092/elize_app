@@ -6,7 +6,9 @@ import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -390,16 +392,52 @@ class PersonalCreateComunicationView extends GetView<PersonalCreateComunicationC
                             SizedBox(
                               height: GlobalMemory.to.padding.left,
                             ),
-                            InputWidget(
-                              hintText: "Escribe el contenido de la comunicación",
-                              controller: controller.detalleController,
-                              next: false,
-                              maxLines: 5,
-                              // newLine: true,
-                              // validator: (value) {
-                              //   if (value!.isEmpty) return "Este campo es obligatorio";
-                              //   return null;
-                              // },
+                            // InputWidget(
+                            //   hintText: "Escribe el contenido de la comunicación",
+                            //   controller: controller.detalleController,
+                            //   next: false,
+                            //   maxLines: 5,
+                            //   // newLine: true,
+                            //   // validator: (value) {
+                            //   //   if (value!.isEmpty) return "Este campo es obligatorio";
+                            //   //   return null;
+                            //   // },
+                            // ),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(5),
+                              child: ItemSplashWidget(
+                                decoration: BoxDecoration(
+                                  color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                                  borderRadius: BorderRadius.circular(5),
+                                  // elevacion
+                                ),
+                                onTap: () async {
+                                  var resp = await Get.toNamed(Routes.htmlEditor,
+                                      arguments: controller.descripcionResource.value);
+                                  controller.descripcionResource.value = resp;
+                                },
+                                child: Container(
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                                    borderRadius: BorderRadius.circular(5),
+                                    // elevacion
+                                  ),
+                                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                  child: Obx(() => HtmlWidget(
+                                        controller.descripcionResource.value.isEmpty
+                                            ? "Escribe el contenido de la comunicación"
+                                            : controller.descripcionResource.value,
+                                        textStyle: controller.descripcionResource.value.isEmpty
+                                            ? TextStyle(
+                                                color: Get.theme.colorScheme.onPrimary.withOpacity(0.8),
+                                                fontWeight: FontWeight.normal,
+                                                fontSize: Get.height < 750 ? 11 : 12,
+                                              )
+                                            : null,
+                                      )),
+                                ),
+                              ),
                             ),
                             SizedBox(
                               height: GlobalMemory.to.padding.left,

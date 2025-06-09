@@ -21,7 +21,8 @@ class CreateComunicationController extends GetxController {
   final formKey = GlobalKey<FormState>();
   RxList<Repector> recepts = <Repector>[].obs;
   TextEditingController asuntoController = TextEditingController();
-  TextEditingController detalleController = TextEditingController();
+  final descripcionResource = "".obs;
+  // TextEditingController detalleController = TextEditingController();
 
   RxList<File> files = <File>[].obs;
   int totalWeight = 0;
@@ -64,7 +65,7 @@ class CreateComunicationController extends GetxController {
       // var typeComId = typeComs[int.parse(typeComSelected.value)]["id"];
       // var prioId = priorities[int.parse(priorityComSelected.value)]["id"];
       var asunto = asuntoController.text;
-      var detalle = detalleController.text;
+      var detalle = descripcionResource.value;
 
       var personasReady = personas.map((e) => e.toJson()).toList();
       // DateTime? fechaCaducidad = isResponse.value
