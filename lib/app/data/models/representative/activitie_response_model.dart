@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class ActivitieResponse {
   bool ok;
   bool? exit;
@@ -61,7 +59,7 @@ class DetalleActividad {
   bool comentarios;
   bool archivos;
   String instrucciones;
-  dynamic instruccionesArchivo;
+  List<MyFiles>? instruccionesArchivo;
   String? observacion;
   DateTime? fechaCreacion;
 
@@ -102,7 +100,9 @@ class DetalleActividad {
         instrucciones: json["instrucciones"],
         instruccionesArchivo: json["instrucciones_archivo"] == null || json["instrucciones_archivo"] == ""
             ? null
-            : jsonDecode(json["instrucciones_archivo"]),
+            : List<MyFiles>.from(
+                json["instrucciones_archivo"].map((x) => MyFiles.fromJson(x)),
+              ),
         observacion: json["observacion"],
         fechaCreacion: json["fecha_creacion"] != null ? DateTime.parse(json["fecha_creacion"]) : null,
       );

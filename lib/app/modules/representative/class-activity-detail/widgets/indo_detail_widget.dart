@@ -231,7 +231,7 @@ class InfoDetailWidget extends StatelessWidget {
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: Get.height < 750 ? 7 : 10),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
-              Text("Archivo adjunto:", style: style2),
+              Text("Archivos adjuntos:", style: style2),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
               SizedBox(height: Get.height < 750 ? 6 : 8),
             if (controller.activitie.detalleActividad.instruccionesArchivo != null)
@@ -259,11 +259,17 @@ class InfoDetailWidget extends StatelessWidget {
               //     ),
               //   ),
               // ),
-              FileHtmlWidget(
-                name: controller.activitie.detalleActividad.instruccionesArchivo["nombre"],
-                urlFile: controller.activitie.detalleActividad.instruccionesArchivo["path"],
-                isDark: false,
+              ...controller.activitie.detalleActividad.instruccionesArchivo!.map(
+                (file) => Padding(
+                  padding: EdgeInsets.only(bottom: Get.height < 750 ? 8 : 10),
+                  child: FileHtmlWidget(
+                    name: file.nombre,
+                    urlFile: file.path,
+                    isDark: false,
+                  ),
+                ),
               )
+
             // if (controller.activitie.detalle.instruccionesArchivo != null)
           ],
         ),
