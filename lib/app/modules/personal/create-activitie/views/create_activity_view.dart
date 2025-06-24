@@ -1,3 +1,4 @@
+import 'package:elize/app/modules/utils/html_content_utils.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -34,7 +35,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
           body: Column(
             children: [
               MyAppBarWidget(
-                text: "${controller.edit != null ? "Modificar" : "Crear"} actividad",
+                text:
+                    "${controller.edit != null ? "Modificar" : "Crear"} actividad",
                 onPressedBack: () {
                   // if (controller.isLoading.value) return;
                   Get.back();
@@ -43,7 +45,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
                   InkWell(
                     onTap: () async {
                       if (controller.isLoading.value) return;
-                      var response = await confirmAlert(text: "¿Está seguro de registrar la actividad?");
+                      var response = await confirmAlert(
+                          text: "¿Está seguro de registrar la actividad?");
                       if (response == true) {
                         controller.createActivitie();
                       }
@@ -69,19 +72,26 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                 // si tengo un foco de teclado cerrarlo
                                 // si el widget esta montado
                                 // ignore: use_build_context_synchronously
-                                if (FocusScope.of(context).hasFocus) FocusScope.of(context).unfocus(),
+                                if (FocusScope.of(context).hasFocus)
+                                  FocusScope.of(context).unfocus(),
                                 // Get.back(),
                                 // showModal("title", "message"),
                                 showSelectDateTime(
                                     text: "Programar actividad",
                                     fecha: controller.dateProgramatedSelected,
-                                    callback: (DateTime? date, TimeOfDay? time) => {
-                                          controller.isProgramated.value = false,
+                                    callback: (DateTime? date,
+                                            TimeOfDay? time) =>
+                                        {
+                                          controller.isProgramated.value =
+                                              false,
                                           controller.isProgramated.value = true,
 
-                                          controller.dateProgramatedSelected = date,
-                                          controller.timeProgramatedSelected = time,
-                                          controller.isProgramated.value = date != null && time != null
+                                          controller.dateProgramatedSelected =
+                                              date,
+                                          controller.timeProgramatedSelected =
+                                              time,
+                                          controller.isProgramated.value =
+                                              date != null && time != null
                                           // controller.fechaActivitie.text = "${date.day}/${date.month}/${date.year} ${time.format(Get.context!)}"
                                         },
                                     time: controller.timeProgramatedSelected),
@@ -105,7 +115,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
                         () => controller.isProgramated.value
                             ? Container(
                                 width: Get.width,
-                                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15, vertical: 12),
                                 margin: EdgeInsets.only(
                                   left: GlobalMemory.to.padding.left,
                                   right: GlobalMemory.to.padding.left,
@@ -131,7 +142,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
 
                       Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                            horizontal: GlobalMemory.to.padding.left,
+                            vertical: GlobalMemory.to.padding.left),
                         child: Form(
                           key: controller.formKey,
                           child: Column(
@@ -150,14 +162,17 @@ class CreateActivityView extends GetView<CreateActivityController> {
                             left: GlobalMemory.to.padding.left,
                             top: GlobalMemory.to.padding.left,
                             right: GlobalMemory.to.padding.left,
-                            bottom: !controller.showVirtualCalendar.value ? GlobalMemory.to.padding.left : 0,
+                            bottom: !controller.showVirtualCalendar.value
+                                ? GlobalMemory.to.padding.left
+                                : 0,
                           ),
                           child: RowCheckWidget(
                             value: controller.showVirtualCalendar,
-                            tooltipText: "Si activas esta casilla, la actividad se mostrará en la agenda virtual",
+                            tooltipText:
+                                "Si activas esta casilla, la actividad se mostrará en la agenda virtual",
                             // child: textRowCheck("Esta actividad se mostrará en la agenda virtual"),
-                            child:
-                                textRowCheck("Mostrar actividad en la agenda virtual del representante y estudiante"),
+                            child: textRowCheck(
+                                "Mostrar actividad en la agenda virtual del representante y estudiante"),
                           ),
                         ),
                       ),
@@ -187,7 +202,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                   right: GlobalMemory.to.padding.left,
                                   top: GlobalMemory.to.padding.left)
                               : EdgeInsets.symmetric(
-                                  horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                                  horizontal: GlobalMemory.to.padding.left,
+                                  vertical: GlobalMemory.to.padding.left),
                           child: Column(
                             children: myChildren3(),
                           ),
@@ -200,10 +216,13 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       ),
                       Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                            horizontal: GlobalMemory.to.padding.left,
+                            vertical: GlobalMemory.to.padding.left),
                         child: Obx(
                           () => Column(
-                            children: myChildren4(showActivity: controller.showVirtualCalendar.value),
+                            children: myChildren4(
+                                showActivity:
+                                    controller.showVirtualCalendar.value),
                           ),
                         ),
                       ),
@@ -223,7 +242,10 @@ class CreateActivityView extends GetView<CreateActivityController> {
       EnableWidget(
         absorber: controller.edit != null,
         child: MyDropDownFilledWidget(
-            selected: controller.studentSelected, list: controller.students, type: Map, haveMargin: false),
+            selected: controller.studentSelected,
+            list: controller.students,
+            type: Map,
+            haveMargin: false),
       ),
       controller.studentSelected.value == "1"
           ? EnableWidget(
@@ -245,7 +267,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
                     style: TextButton.styleFrom(
                       foregroundColor: Get.theme.colorScheme.onPrimaryContainer,
                       // backgroundColor: ColorsApp.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5)),
                     ),
                     child: Obx(
                       () => controller.studenPickLoading.value
@@ -320,7 +343,9 @@ class CreateActivityView extends GetView<CreateActivityController> {
       Row(
         children: [
           Obx(
-            () => Switch(value: controller.state.value, onChanged: (value) => controller.state.value = value),
+            () => Switch(
+                value: controller.state.value,
+                onChanged: (value) => controller.state.value = value),
           ),
           // const SizedBox(width: 10),
           textRowCheck("Estado de la actividad"),
@@ -404,7 +429,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
                     // ),
                     child: Container(
                       width: Get.width,
-                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 15, vertical: 12),
                       decoration: BoxDecoration(
                         color: Get.theme.colorScheme.primary.withOpacity(0.07),
                         borderRadius: BorderRadius.circular(5),
@@ -430,7 +456,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
       //  quiero hacer un validador que no tenga un widget de flutter como el textformfield
       //  y que se pueda validar con el formkey
 
-      Obx(() => controller.setDeadline.value && controller.fechaActivitie.value.isEmpty
+      Obx(() => controller.setDeadline.value &&
+              controller.fechaActivitie.value.isEmpty
           ? Align(
               alignment: Alignment.centerLeft,
               child: Text(
@@ -457,11 +484,16 @@ class CreateActivityView extends GetView<CreateActivityController> {
         ),
       if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
       if (!controller.inSubject)
-        MyDropDownFilledWidget(selected: controller.subjectSelected, list: controller.subjects, haveMargin: false),
+        MyDropDownFilledWidget(
+            selected: controller.subjectSelected,
+            list: controller.subjects,
+            haveMargin: false),
       if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
       if (!controller.inSubject)
         MyDropDownFilledWidget(
-            selected: controller.modalityPartialSelected, list: controller.modalityPartial, haveMargin: false),
+            selected: controller.modalityPartialSelected,
+            list: controller.modalityPartial,
+            haveMargin: false),
       if (!controller.inSubject) SizedBox(height: Get.height < 750 ? 6 : 8),
       InputWidget(
         hintText: "Escribe el nombre de una actividad",
@@ -501,7 +533,8 @@ class CreateActivityView extends GetView<CreateActivityController> {
           child: InkWell(
             splashColor: Colors.transparent,
             onTap: () async {
-              var resp = await Get.toNamed(Routes.htmlEditor, arguments: controller.instructions.value);
+              var resp = await Get.toNamed(Routes.htmlEditor,
+                  arguments: controller.instructions.value);
               controller.instructions.value = resp;
             },
             child: Ink(
@@ -512,14 +545,15 @@ class CreateActivityView extends GetView<CreateActivityController> {
                   borderRadius: BorderRadius.circular(5),
                   // elevacion
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                 child: Obx(() => HtmlWidget(
-                      controller.instructions.value.isEmpty
-                          ? "Agrega las directrices para realizar la actividad"
-                          : controller.instructions.value,
+                      HtmlContentUtils.formatForDisplay(
+                          controller.instructions.value),
                       textStyle: controller.instructions.value.isEmpty
                           ? TextStyle(
-                              color: Get.theme.colorScheme.onPrimary.withOpacity(0.8),
+                              color: Get.theme.colorScheme.onPrimary
+                                  .withOpacity(0.8),
                               fontWeight: FontWeight.normal,
                               fontSize: Get.height < 750 ? 11 : 12,
                             )
