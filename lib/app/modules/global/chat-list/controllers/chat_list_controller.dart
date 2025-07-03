@@ -31,7 +31,7 @@ class ActiveChat {
   String get formattedTime {
     final now = DateTime.now();
     final difference = now.difference(lastMessageTime);
-    
+
     if (difference.inDays > 0) {
       return '${difference.inDays}d';
     } else if (difference.inHours > 0) {
@@ -52,13 +52,12 @@ class ActiveChat {
 
 /// Controlador para la lista de chats activos P2P
 class ChatListController extends GetxController {
-  
   // Estado de carga
   final isLoading = false.obs;
-  
+
   // Lista de chats activos (temporal - en fase posterior se conectará con API)
   final activeChats = <ActiveChat>[].obs;
-  
+
   @override
   void onInit() {
     super.onInit();
@@ -69,13 +68,12 @@ class ChatListController extends GetxController {
   Future<void> _loadActiveChats() async {
     try {
       isLoading.value = true;
-      
+
       // Simular delay de carga
       await Future.delayed(const Duration(milliseconds: 500));
-      
+
       // TODO: En fases posteriores, reemplazar con llamada real a API
       _loadMockChats();
-      
     } catch (e, s) {
       if (kDebugMode) {
         print('Error al cargar chats: $e');
@@ -96,7 +94,8 @@ class ChatListController extends GetxController {
           id: 1,
           participantName: 'María González',
           participantRole: 'Representante de Juan González',
-          lastMessage: 'Gracias por la información sobre la tarea de matemáticas',
+          lastMessage:
+              'Gracias por la información sobre la tarea de matemáticas',
           lastMessageTime: DateTime.now().subtract(const Duration(minutes: 15)),
           isUnread: true,
           studentId: 101,
@@ -105,7 +104,8 @@ class ChatListController extends GetxController {
           id: 2,
           participantName: 'Carlos Pérez',
           participantRole: 'Representante de Ana Pérez',
-          lastMessage: 'Buenos días, quisiera consultar sobre las calificaciones',
+          lastMessage:
+              'Buenos días, quisiera consultar sobre las calificaciones',
           lastMessageTime: DateTime.now().subtract(const Duration(hours: 2)),
           isUnread: false,
           studentId: 102,
@@ -118,7 +118,8 @@ class ChatListController extends GetxController {
           id: 3,
           participantName: 'Prof. Luis Ramírez',
           participantRole: 'Docente de Matemáticas',
-          lastMessage: 'El estudiante ha mostrado mejoras en los últimos exámenes',
+          lastMessage:
+              'El estudiante ha mostrado mejoras en los últimos exámenes',
           lastMessageTime: DateTime.now().subtract(const Duration(minutes: 30)),
           isUnread: true,
         ),
@@ -141,7 +142,7 @@ class ChatListController extends GetxController {
       'Abriendo chat con ${chat.participantName}',
       type: TypeSnackBar.info,
     );
-    
+
     // Marcar como leído si no lo estaba
     if (chat.isUnread) {
       final index = activeChats.indexWhere((c) => c.id == chat.id);

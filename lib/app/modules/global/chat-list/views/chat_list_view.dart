@@ -34,11 +34,11 @@ class ChatListView extends GetView<ChatListController> {
                   if (controller.isLoading.value) {
                     return _buildLoadingState();
                   }
-                  
+
                   if (controller.activeChats.isEmpty) {
                     return _buildEmptyState();
                   }
-                  
+
                   return _buildChatList();
                 }),
               ),
@@ -69,9 +69,9 @@ class ChatListView extends GetView<ChatListController> {
       child: DontDataWidget(
         svgDir: 'assets/svgs/no-comunication.svg',
         textTitle: "Sin chats activos",
-        textSubtitle: GlobalMemory.to.isPersonal 
-          ? "Inicia una conversación con representantes o estudiantes"
-          : "Inicia una conversación con el personal docente",
+        textSubtitle: GlobalMemory.to.isPersonal
+            ? "Inicia una conversación con representantes o estudiantes"
+            : "Inicia una conversación con el personal docente",
       ),
     );
   }
@@ -113,9 +113,9 @@ class ChatListView extends GetView<ChatListController> {
           children: [
             // Avatar del participante
             _buildAvatar(chat),
-            
+
             const SizedBox(width: 12),
-            
+
             // Contenido del chat
             Expanded(
               child: Column(
@@ -130,7 +130,9 @@ class ChatListView extends GetView<ChatListController> {
                         child: Text(
                           chat.participantName,
                           style: TextStyle(
-                            fontWeight: chat.isUnread ? FontWeight.bold : FontWeight.w600,
+                            fontWeight: chat.isUnread
+                                ? FontWeight.bold
+                                : FontWeight.w600,
                             fontSize: Get.height < 700 ? 14 : 16,
                             color: Get.theme.colorScheme.onSurface,
                           ),
@@ -138,23 +140,25 @@ class ChatListView extends GetView<ChatListController> {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      
+
                       // Hora del último mensaje
                       Text(
                         chat.formattedTime,
                         style: TextStyle(
                           fontSize: Get.height < 700 ? 11 : 12,
-                          color: chat.isUnread 
-                            ? Get.theme.colorScheme.primary
-                            : Get.theme.colorScheme.onSecondary,
-                          fontWeight: chat.isUnread ? FontWeight.bold : FontWeight.normal,
+                          color: chat.isUnread
+                              ? Get.theme.colorScheme.primary
+                              : Get.theme.colorScheme.onSecondary,
+                          fontWeight: chat.isUnread
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                         ),
                       ),
                     ],
                   ),
-                  
+
                   const SizedBox(height: 2),
-                  
+
                   // Rol del participante (si existe)
                   if (chat.participantRole != null) ...[
                     Text(
@@ -169,7 +173,7 @@ class ChatListView extends GetView<ChatListController> {
                     ),
                     const SizedBox(height: 4),
                   ],
-                  
+
                   // Último mensaje
                   Row(
                     children: [
@@ -178,16 +182,18 @@ class ChatListView extends GetView<ChatListController> {
                           chat.getTruncatedMessage(40), // Máximo 40 caracteres
                           style: TextStyle(
                             fontSize: Get.height < 700 ? 12 : 13,
-                            color: chat.isUnread 
-                              ? Get.theme.colorScheme.onSurface
-                              : Get.theme.colorScheme.onSecondary,
-                            fontWeight: chat.isUnread ? FontWeight.w500 : FontWeight.normal,
+                            color: chat.isUnread
+                                ? Get.theme.colorScheme.onSurface
+                                : Get.theme.colorScheme.onSecondary,
+                            fontWeight: chat.isUnread
+                                ? FontWeight.w500
+                                : FontWeight.normal,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      
+
                       // Indicador de no leído
                       if (chat.isUnread) ...[
                         const SizedBox(width: 8),
@@ -219,28 +225,29 @@ class ChatListView extends GetView<ChatListController> {
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.primary.withOpacity(0.1),
         shape: BoxShape.circle,
-        border: chat.isUnread 
-          ? Border.all(color: Get.theme.colorScheme.primary, width: 2)
-          : null,
+        border: chat.isUnread
+            ? Border.all(color: Get.theme.colorScheme.primary, width: 2)
+            : null,
       ),
       child: chat.participantAvatar != null
-        ? ClipOval(
-            child: Image.network(
-              chat.participantAvatar!,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => _buildDefaultAvatar(chat),
-            ),
-          )
-        : _buildDefaultAvatar(chat),
+          ? ClipOval(
+              child: Image.network(
+                chat.participantAvatar!,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    _buildDefaultAvatar(chat),
+              ),
+            )
+          : _buildDefaultAvatar(chat),
     );
   }
 
   /// Avatar por defecto con iniciales
   Widget _buildDefaultAvatar(ActiveChat chat) {
     final initials = chat.participantName.isNotEmpty
-      ? chat.participantName.split(' ').take(2).map((e) => e[0]).join('')
-      : '?';
-    
+        ? chat.participantName.split(' ').take(2).map((e) => e[0]).join('')
+        : '?';
+
     return Center(
       child: Text(
         initials.toUpperCase(),

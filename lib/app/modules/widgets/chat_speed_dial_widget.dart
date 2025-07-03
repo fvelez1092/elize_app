@@ -5,7 +5,7 @@ import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
 
 /// Widget de botón flotante con animación para módulo de comunicaciones
-/// 
+///
 /// Proporciona dos opciones:
 /// 1. Crear Comunicación (funcionalidad existente)
 /// 2. Abrir Chats (nueva funcionalidad P2P)
@@ -23,29 +23,29 @@ class ChatSpeedDialWidget extends StatelessWidget {
       // Configuración de animación
       animatedIcon: AnimatedIcons.add_event,
       animatedIconTheme: const IconThemeData(size: 25.0),
-      
+
       // Configuración de apariencia
       backgroundColor: Get.theme.colorScheme.primary,
       foregroundColor: Get.theme.colorScheme.surface,
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      
+
       // Configuración de espaciado
       spacing: 10,
       spaceBetweenChildren: 7,
       childrenButtonSize: const Size(43, 53),
       buttonSize: const Size(51, 51),
-      
+
       // Configuración de comportamiento
       closeManually: false,
       curve: Curves.easeInOut,
       overlayColor: Colors.black,
       overlayOpacity: 0.4,
-      
+
       // Tooltip
       tooltip: 'Opciones de Comunicación',
       heroTag: 'chat-speed-dial-hero-tag',
-      
+
       children: [
         // Opción 1: Crear Comunicación (existente)
         SpeedDialChild(
@@ -55,7 +55,8 @@ class ChatSpeedDialWidget extends StatelessWidget {
             color: Get.theme.colorScheme.onSurface,
           ),
           backgroundColor: Get.theme.colorScheme.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           elevation: 4,
           label: 'Crear Comunicación',
           labelWidget: Container(
@@ -83,7 +84,7 @@ class ChatSpeedDialWidget extends StatelessWidget {
           ),
           onTap: () => _navigateToCreateCommunication(),
         ),
-        
+
         // Opción 2: Abrir Chats (nuevo)
         SpeedDialChild(
           child: Icon(
@@ -92,7 +93,8 @@ class ChatSpeedDialWidget extends StatelessWidget {
             color: Get.theme.colorScheme.onSurface,
           ),
           backgroundColor: Get.theme.colorScheme.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           elevation: 4,
           label: 'Abrir Chats',
           labelWidget: Container(

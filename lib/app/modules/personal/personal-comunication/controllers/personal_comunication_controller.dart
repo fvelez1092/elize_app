@@ -67,7 +67,8 @@ class PersonalComunicationController extends GetxController {
     await fetchComunicationsRepre(isFirst: true);
 
     scrollController1.addListener(() {
-      if (scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
+      if (scrollController1.position.pixels ==
+          scrollController1.position.maxScrollExtent) {
         // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
         if (isLoading.value || noMoreData) {
           return;
@@ -78,7 +79,8 @@ class PersonalComunicationController extends GetxController {
     if (aux.contains("personal")) {
       await fetchComunicationsPerso(isFirst: true);
       scrollController2.addListener(() {
-        if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+        if (scrollController2.position.pixels ==
+            scrollController2.position.maxScrollExtent) {
           if (isLoadingPerso.value || noMoreDataPerso) {
             return;
           }
@@ -114,16 +116,21 @@ class PersonalComunicationController extends GetxController {
       // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       var response = await fp.getFiltros(
-          token: dashboardController.modules.token, idinstitucion: GlobalMemory.to.institution.idinstitucion);
+          token: dashboardController.modules.token,
+          idinstitucion: GlobalMemory.to.institution.idinstitucion);
       if (response.ok ?? false) {
         filterComunication = response.datos;
-        categorySelectedRepre.value = filterComunication!.categoriasRepresentante![0].id!;
-        categorySelectedPerso.value = filterComunication!.categoriasPersonal![0].id!;
-        typeSelectedRepre.value = filterComunication!.tiposRepresentante![0].id!;
+        categorySelectedRepre.value =
+            filterComunication!.categoriasRepresentante![0].id!;
+        categorySelectedPerso.value =
+            filterComunication!.categoriasPersonal![0].id!;
+        typeSelectedRepre.value =
+            filterComunication!.tiposRepresentante![0].id!;
         typeSelectedPerso.value = filterComunication!.tiposPersonal![0].id!;
         prioritySelectedRepre.value = filterComunication!.prioridad![0].id!;
         fileSelectedRepre.value = filterComunication!.archivos![0].id!;
@@ -163,7 +170,8 @@ class PersonalComunicationController extends GetxController {
       // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       // }
@@ -245,7 +253,8 @@ class PersonalComunicationController extends GetxController {
       // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       // }

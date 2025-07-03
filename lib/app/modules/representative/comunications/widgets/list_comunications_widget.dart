@@ -7,6 +7,7 @@ import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ListComunicationsWidget extends StatelessWidget {
   const ListComunicationsWidget({
@@ -60,7 +61,7 @@ class ListComunicationsWidget extends StatelessWidget {
 
           Expanded(
             child: Obx(
-              () => list.isEmpty
+              () => list.isEmpty && !isLoading.value
                   ? SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       child: DontDataWidget(
@@ -76,32 +77,66 @@ class ListComunicationsWidget extends StatelessWidget {
                       controller: scrollController,
                       // shrinkWrap: true,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      itemCount: isLoading.value && list.isNotEmpty
-                          ? list.length + 1
-                          : list.length,
+                      itemCount: list.isEmpty && isLoading.value
+                          ? 5 // Mostrar 5 elementos skeleton cuando está cargando inicial
+                          : isLoading.value && list.isNotEmpty
+                              ? list.length +
+                                  3 // Mostrar 3 elementos skeleton adicionales cuando carga más
+                              : list.length,
                       itemBuilder: (context, index) {
-                        if (isLoading.value &&
-                            index == list.length &&
-                            list.isNotEmpty) {
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        }
+                        // Determinar si este elemento es un skeleton
+                        bool isSkeletonItem = list.isEmpty
+                            ? true // Todos los elementos son skeleton si no hay datos
+                            : index >=
+                                list.length; // Solo los elementos adicionales son skeleton
+
+                        // Si es skeleton, crear un elemento mock para el Skeletonizer
+                        Comunication displayItem = isSkeletonItem
+                            ? Comunication(
+                                id: 0,
+                                asunto: "Título de comunicación de prueba",
+                                detalle:
+                                    "Este es un contenido de prueba para mostrar el efecto skeleton loading.",
+                                fechaComunicacion: DateTime.now(),
+                                tipo: "Comunicado",
+                                emisor: "Emisor de prueba",
+                                archivos: [],
+                                visto: false,
+                              )
+                            : list[index];
+
                         var now = DateTime.now();
                         bool paint = true;
                         var tiempo = getTiempo(
-                            list[index].fechaComunicacion ?? now, now);
-                        // datePaint = list[index].fechaComunicacion;
-                        if (isSameDay(
-                            datePaint, list[index].fechaComunicacion!)) {
-                          paint = false;
-                        } else {
-                          datePaint = list[index].fechaComunicacion;
+                            displayItem.fechaComunicacion ?? now, now);
+
+                        // Solo calcular datePaint para elementos reales
+                        if (!isSkeletonItem) {
+                          if (isSameDay(
+                              datePaint, displayItem.fechaComunicacion!)) {
+                            paint = false;
+                          } else {
+                            datePaint = displayItem.fechaComunicacion;
+                          }
                         }
-                        // else {
-                        //   datePaint = null;
-                        // }
-                        return paint
+
+                        Widget comunicationWidget = GestureDetector(
+                          onTap: isSkeletonItem
+                              ? null
+                              : () {
+                                  controller.onTapComunication(
+                                    comunication: displayItem,
+                                  );
+                                },
+                          child: Skeletonizer(
+                            enabled: isSkeletonItem,
+                            child: ComunicationWidget(
+                              comunication: displayItem,
+                            ),
+                          ),
+                        );
+
+                        return paint && !isSkeletonItem
                             ? Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -116,7 +151,6 @@ class ListComunicationsWidget extends StatelessWidget {
                                                 datePaint!.month ==
                                                     DateTime.now().month
                                             ? "Hoy"
-                                            // : '${item.comunicado2!.day}'
                                             : "${tiempo["strTime"].split(" ")[1].toString().capitalize} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                                         style: TextStyle(
                                             color:
@@ -132,8 +166,6 @@ class ListComunicationsWidget extends StatelessWidget {
                                         padding: const EdgeInsets.symmetric(
                                             vertical: 5),
                                         child: Text(
-                                          // month to string
-                                          // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
                                           "${datePaint!.day} ${mapMonths[datePaint!.month]!.substring(0, 3)} ${datePaint!.year}",
                                           style: TextStyle(
                                             color: const Color(0xff969696),
@@ -151,28 +183,10 @@ class ListComunicationsWidget extends StatelessWidget {
                                   SizedBox(
                                     height: Get.height < 750 ? 7 : 10,
                                   ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      controller.onTapComunication(
-                                        comunication: list[index],
-                                      );
-                                    },
-                                    child: ComunicationWidget(
-                                      comunication: list[index],
-                                    ),
-                                  ),
+                                  comunicationWidget,
                                 ],
                               )
-                            : GestureDetector(
-                                onTap: () {
-                                  controller.onTapComunication(
-                                    comunication: list[index],
-                                  );
-                                },
-                                child: ComunicationWidget(
-                                  comunication: list[index],
-                                ),
-                              );
+                            : comunicationWidget;
                       },
                     ),
             ),
