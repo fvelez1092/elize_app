@@ -11,19 +11,49 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+/// Controller para la gestión del chat de comunicaciones personales.
+/// Maneja el intercambio de mensajes entre docentes/administrativos y estudiantes/representantes.
+///
+/// Funcionalidades principales:
+/// - Carga de historial de mensajes
+/// - Envío de respuestas
+/// - Auto-scroll y gestión de UI reactiva
+/// - Estados de carga y validaciones
 class PersonalComunicationChatController extends GetxController {
+  // Estados reactivos
+  /// Indica si el chat está cargando datos iniciales
   final isLoading = true.obs;
-  // late TickerProvider tp;
+
+  /// Indica si se está enviando un mensaje actualmente
+  final isSending = false.obs;
+
+  /// ID del mensaje seleccionado para responder (-1 = ninguno seleccionado)
   final idResponseSelected = (-1).obs;
+
+  /// Lista reactiva de widgets de mensajes para mostrar en el chat
   final messagesWidget = <ChatMessage>[].obs;
+
+  // Controllers de UI
+  /// Controller para auto-scroll del ListView de mensajes
+  final scrollController = ScrollController();
+
+  /// FocusNode para el campo de texto de entrada
   FocusNode fc = FocusNode();
 
+  // Dependencias y datos
+  /// Provider para las operaciones de chat
   late PersonalComunicationChatProvider pcp;
+
+  /// Comunicación actual en el chat
   late PersonalComunication comunication;
+
+  /// Lista de respuestas cargadas desde el servidor
   List<Respuesta> respuestas = [];
 
   PersonalComunicationChatController({required this.pcp});
 
+  /// Determina si la comunicación es de tipo "recibida" (categoría 1)
+  /// Las comunicaciones recibidas permiten responder sin seleccionar mensaje previo
   get isRecibida => comunication.idcategoria == 1;
 
   @override
@@ -37,6 +67,7 @@ class PersonalComunicationChatController extends GetxController {
   //   this.tp = tp;
   // }
 
+  /// Convierte las respuestas del servidor en widgets de chat y los agrega a la lista
   void loadHistory() async {
     final history = respuestas.map((m) => ChatMessage(
           isRespondable: !isRecibida,
@@ -58,6 +89,7 @@ class PersonalComunicationChatController extends GetxController {
     // });
   }
 
+  /// Carga el historial de mensajes de la comunicación actual desde el servidor
   Future<void> getDetail() async {
     try {
       isLoading.value = true;
@@ -103,6 +135,13 @@ class PersonalComunicationChatController extends GetxController {
     }
   }
 
+  /// Envía una respuesta al chat actual
+  ///
+  /// [text] Contenido del mensaje a enviar
+  ///
+  /// Returns: [List] con [bool success, int? messageId]
+  /// - [0]: true si se envió correctamente, false en caso de error
+  /// - [1]: ID del mensaje (solo si hay error para restaurar selección)
   Future<List> sendComunication(String text) async {
     var idRespuestaAux = idResponseSelected.value;
     try {
@@ -113,7 +152,7 @@ class PersonalComunicationChatController extends GetxController {
       }
       idResponseSelected.value = -1;
       if (text.isEmpty) {
-        showSnackBar("esribe una respuesta", type: TypeSnackBar.warning);
+        showSnackBar("escribe una respuesta", type: TypeSnackBar.warning);
         return [false];
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -122,18 +161,9 @@ class PersonalComunicationChatController extends GetxController {
             type: TypeSnackBar.warning);
         return [false];
       }
-      // isLoading.value = true;
-      // await EasyLoading.show(
-      //   dismissOnTap: false,
-      //   statusS: 'Cargando...',
-      //   maskType: EasyLoadingMaskType.black,
-      // );
 
-      // var myResponse = Respuesta(comentario: text);
-      // responses.insert(0, myResponse);
-
-      // textResponseController.clear();
-      // showTextArea.value = false;
+      // Indicar que se está enviando
+      isSending.value = true;
 
       var resStudenOrRepre = respuestas
           .firstWhereOrNull((element) => element.id == idRespuestaAux);
@@ -147,20 +177,12 @@ class PersonalComunicationChatController extends GetxController {
           idcomunicacion: comunication.idEncabezado!,
           comentario: text,
           idRespuesta: idRespuestaAux);
-      if (response.ok) {
-        //   // myResponse = Respuesta(
-        //   //   id: response.datos!.id,
-        //   //   comentario: textResponseController.text,
-        //   // );
 
-        //   // showSnackBar(
-        //   //     response.observacion ?? "Respuesta registrada correctamente",
-        //   //     type: TypeSnackBar.success);
-        // idResponseSelected.value = -1;
+      if (response.ok) {
+        // Auto-scroll después de enviar exitosamente
+        scrollToTop();
         return [true];
       } else {
-        // responses.removeLast();
-
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -172,21 +194,23 @@ class PersonalComunicationChatController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      // responses.removeLast();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
-          action: "get",
+          action: "send",
           error: e.toString(),
           stackTrace: s.toString(),
-          proceso: "getDetail comunication detail repre",
+          proceso: "sendResponse comunication chat personal",
           token: dashboardController.modules.token);
       return [false, idRespuestaAux];
     } finally {
-      // isLoading.value = false;
-      // await EasyLoading.dismiss();
+      isSending.value = false;
     }
   }
 
+  /// Agrega una nueva respuesta recibida en tiempo real al chat
+  /// Utilizado para notificaciones push o actualizaciones automáticas
+  ///
+  /// [respuesta] Nueva respuesta a mostrar en el chat
   void encolarResponse(Respuesta respuesta) {
     respuestas.add(respuesta);
     messagesWidget.insert(
@@ -197,15 +221,28 @@ class PersonalComunicationChatController extends GetxController {
         fn: fc,
         idSelected: idResponseSelected,
         r: respuesta,
-        // idMessage: respuesta.id!,
-        // nombre: respuesta.nombres ?? "desconocido",
-        // text: respuesta.comentario ?? "no texto",
         isMyMessage: false,
-        // animationController: AnimationController(vsync: tp, duration: const Duration(milliseconds: 300))..forward(),
       ),
     );
+    scrollToTop();
+  }
+
+  /// Hace scroll automático hacia el mensaje más reciente (parte superior)
+  /// Se ejecuta después de enviar mensajes o recibir nuevas respuestas
+  void scrollToTop() {
+    if (scrollController.hasClients) {
+      scrollController.animateTo(
+        0.0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
   }
 
   @override
-  void onClose() {}
+  void onClose() {
+    scrollController.dispose();
+    fc.dispose();
+    super.onClose();
+  }
 }

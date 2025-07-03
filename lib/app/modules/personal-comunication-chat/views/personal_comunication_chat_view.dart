@@ -13,6 +13,17 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_comunication_chat_controller.dart';
 
+/// Vista principal del chat de comunicaciones personales.
+///
+/// Presenta una interfaz de chat con:
+/// - AppBar con botón de refresh
+/// - Lista de mensajes con scroll reverso (nuevos arriba)
+/// - Indicador para responder a mensajes específicos
+/// - Input box para escribir respuestas
+/// - Estados de loading y empty
+///
+/// La vista es completamente reactiva y se actualiza automáticamente
+/// cuando cambian los estados en el controller.
 class PersonalComunicationChatView
     extends GetView<PersonalComunicationChatController> {
   const PersonalComunicationChatView({super.key});
@@ -32,6 +43,8 @@ class PersonalComunicationChatView
     );
   }
 
+  /// Construye la estructura principal del chat
+  /// Utiliza un Scaffold con Column que contiene AppBar, Lista de mensajes e Input
   Column base() {
     return Column(
       children: [
@@ -63,22 +76,22 @@ class PersonalComunicationChatView
             )
           ],
         ),
+        // Área principal del chat con estados reactivos
         Expanded(
           child: Obx(() => controller.isLoading.value
               ? const Center(child: CircularProgressIndicator())
               : controller.messagesWidget.isNotEmpty
                   ? ListView.builder(
+                      controller: controller.scrollController,
                       physics: const BouncingScrollPhysics(),
                       itemCount: controller.messagesWidget.length,
-                      reverse: true,
+                      reverse: true, // Mensajes nuevos arriba
                       itemBuilder: (_, i) => controller.messagesWidget[i],
                     )
                   : const Center(
                       child: DontDataWidget(
                         svgDir: "assets/svgs/si-comunication.svg",
                         height: 175,
-                        // width: 20,
-
                         textTitle: "Aún no hay mensajes",
                         textSubtitle:
                             "Aún no tienes comunicaciones enviadas o por leer.",
@@ -86,11 +99,7 @@ class PersonalComunicationChatView
                     )),
         ),
 
-        //   // Obx(() =>
-        //   //     !controller.isLoading.value && controller.comunication.respuesta
-        //   //         ? const Divider(height: 1, color: Colors.black)
-        //   //         : const SizedBox.shrink()),
-
+        // Indicadores de ayuda y respuesta seleccionada
         Obx(() =>
             controller.idResponseSelected.value == -1 && !controller.isRecibida
                 ? Container(
@@ -106,6 +115,8 @@ class PersonalComunicationChatView
                     ),
                   )
                 : const SizedBox.shrink()),
+
+        // Indicador visual del mensaje seleccionado para responder
         Obx(
           () => controller.idResponseSelected.value != -1
               ? Container(
@@ -156,8 +167,7 @@ class PersonalComunicationChatView
               : const SizedBox.shrink(),
         ),
 
-        // (controller.comunication.respuesta ?? false)
-        // ?
+        // Área de input o indicador de conversación finalizada
         !(controller.comunication.enviarRespuesta ?? true)
             ? ContainerTag(
                 borderRadius: BorderRadius.circular(15),
@@ -172,8 +182,11 @@ class PersonalComunicationChatView
               )
             : Obx(
                 () => EnableWidget(
-                  absorber: controller.idResponseSelected.value == -1 &&
-                      !controller.isRecibida,
+                  // Deshabilita input cuando no hay mensaje seleccionado (para comunicaciones enviadas)
+                  // o cuando se está enviando un mensaje
+                  absorber: (controller.idResponseSelected.value == -1 &&
+                          !controller.isRecibida) ||
+                      controller.isSending.value,
                   child: InputBoxChatWidget(
                       focusNode: controller.fc,
                       handleSubmitted: (value) async {
@@ -206,11 +219,12 @@ class PersonalComunicationChatView
                               idSelected: controller.idResponseSelected,
                               r: Respuesta(
                                 comentario: value,
-                                // nombres: GlobalMemory.to.modules.nombresUsuario,
                               ),
                               isMyMessage: true,
                             ),
                           );
+                          // Auto-scroll después de insertar mensaje
+                          controller.scrollToTop();
                         }
                         controller.fc.unfocus();
                         var respuesta = controller.messagesWidget
