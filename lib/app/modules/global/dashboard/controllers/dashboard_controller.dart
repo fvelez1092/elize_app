@@ -50,7 +50,8 @@ class DashboardController extends GetxController {
     } else {
       // personal = GlobalMemory.to.periodSelected;
     }
-    modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
+    modulesMain =
+        modules.modulos.where((element) => element.menuMovil).toList();
     idModuleSelected.value = modulesMain.first.id;
     super.onInit();
   }
@@ -66,10 +67,12 @@ class DashboardController extends GetxController {
             c: GlobalMemory.to.dataNotification!.datos,
             tab: GlobalMemory.to.dataNotification!.tab,
             idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
-            idRepresentative: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
+            idRepresentative:
+                GlobalMemory.to.dataNotification!.idpersonaEstudiante,
             idpersona: GlobalMemory.to.dataNotification!.idpersona,
             idRol: GlobalMemory.to.dataNotification!.idRol,
-            gotoChat: GlobalMemory.to.dataNotification!.comunicacionBidireccional);
+            gotoChat:
+                GlobalMemory.to.dataNotification!.comunicacionBidireccional);
       }
     }
     super.onReady();
@@ -96,8 +99,8 @@ class DashboardController extends GetxController {
     if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
       int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
       if (idRepresentative != idRepresentativeActual) {
-        var representative =
-            GlobalMemory.to.representatives!.firstWhere((element) => element.idpersonaEstudiante == idRepresentative);
+        var representative = GlobalMemory.to.representatives!.firstWhere(
+            (element) => element.idpersonaEstudiante == idRepresentative);
 
         // var modules = GlobalMemory.to.haveModulesFromRepresentative(
         //     idPerosnaEstudiante: idRepresentative);
@@ -140,7 +143,8 @@ class DashboardController extends GetxController {
               action: "get",
               error: e.toString(),
               stackTrace: s.toString(),
-              proceso: "goToComunicationFromNotification getModules change representante dashboard",
+              proceso:
+                  "goToComunicationFromNotification getModules change representante dashboard",
               token: modules.token);
         }
 
@@ -151,7 +155,8 @@ class DashboardController extends GetxController {
       //   Get.back();
       // }
 
-      Get.find<ComunicationsController>().onTapComunication(comunication: c, goTochat: gotoChat);
+      Get.find<ComunicationsController>()
+          .onTapComunication(comunication: c, goTochat: gotoChat);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
@@ -291,7 +296,8 @@ class DashboardController extends GetxController {
             controller.comunication = comunication;
             controller.getDetail();
           } else {
-            Get.toNamed(Routes.personalComunicationChat, arguments: comunication);
+            Get.toNamed(Routes.personalComunicationChat,
+                arguments: comunication);
           }
         }
 
@@ -301,7 +307,8 @@ class DashboardController extends GetxController {
       }
     } else {
       // si soy estudiante
-      Get.find<ComunicationsController>().onTapComunication(comunication: c, goTochat: gotoChat);
+      Get.find<ComunicationsController>()
+          .onTapComunication(comunication: c, goTochat: gotoChat);
       GlobalMemory.to.dataNotification = null;
     }
   }
@@ -320,16 +327,19 @@ class DashboardController extends GetxController {
     }
     // aqui hacer peticiones si el el periodo selected
     idModuleSelected.value = m.id;
-    selectedIndex.value = modulesMain.indexWhere((element) => element.id == m.id);
+    selectedIndex.value =
+        modulesMain.indexWhere((element) => element.id == m.id);
   }
 
-  void onTapCardChangeRepresentativeRole({required int index, int? indexPeriod}) async {
+  void onTapCardChangeRepresentativeRole(
+      {required int index, int? indexPeriod}) async {
     // si me enviand el index del periodo quiere decir que estoy mostrando los roles osea estoy en personal
     // GlobalMemory.to.representativeSelected = index;
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       if (GlobalMemory.to.isPersonal) {
@@ -345,8 +355,9 @@ class DashboardController extends GetxController {
             ? GlobalMemory.to.periods[indexPeriod!].idperiodo
             : GlobalMemory.to.representatives![index].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante:
-            GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
+        idpersonaEstudiante: GlobalMemory.to.isPersonal
+            ? null
+            : GlobalMemory.to.representatives![index].idpersonaEstudiante,
         indexRol: index,
         indexPeriod: indexPeriod,
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,

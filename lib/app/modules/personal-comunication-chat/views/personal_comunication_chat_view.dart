@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
@@ -13,7 +13,8 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_comunication_chat_controller.dart';
 
-class PersonalComunicationChatView extends GetView<PersonalComunicationChatController> {
+class PersonalComunicationChatView
+    extends GetView<PersonalComunicationChatController> {
   const PersonalComunicationChatView({super.key});
 
   @override
@@ -23,7 +24,8 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
+          padding:
+              EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
           child: base(),
         ),
       ),
@@ -78,7 +80,8 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
                         // width: 20,
 
                         textTitle: "Aún no hay mensajes",
-                        textSubtitle: "Aún no tienes comunicaciones enviadas o por leer.",
+                        textSubtitle:
+                            "Aún no tienes comunicaciones enviadas o por leer.",
                       ),
                     )),
         ),
@@ -88,24 +91,26 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
         //   //         ? const Divider(height: 1, color: Colors.black)
         //   //         : const SizedBox.shrink()),
 
-        Obx(() => controller.idResponseSelected.value == -1 && !controller.isRecibida
-            ? Container(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: Text(
-                  "Desliza el mensaje hacia la derecha para responder.",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: Get.height < 750 ? 11 : 12,
-                    color: ColorsApp.titles2,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              )
-            : const SizedBox.shrink()),
+        Obx(() =>
+            controller.idResponseSelected.value == -1 && !controller.isRecibida
+                ? Container(
+                    padding: const EdgeInsets.symmetric(vertical: 7),
+                    child: Text(
+                      "Desliza el mensaje hacia la derecha para responder.",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: Get.height < 750 ? 11 : 12,
+                        color: ColorsApp.titles2,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                : const SizedBox.shrink()),
         Obx(
           () => controller.idResponseSelected.value != -1
               ? Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
@@ -127,7 +132,9 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
                             ),
                             Text(
                               controller.respuestas
-                                      .firstWhere((element) => element.id == controller.idResponseSelected.value)
+                                      .firstWhere((element) =>
+                                          element.id ==
+                                          controller.idResponseSelected.value)
                                       .nombres ??
                                   "desconocido",
                               style: const TextStyle(color: Colors.black87),
@@ -154,16 +161,19 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
         !(controller.comunication.enviarRespuesta ?? true)
             ? ContainerTag(
                 borderRadius: BorderRadius.circular(15),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                 color: Get.theme.colorScheme.onInverseSurface,
                 child: const Text(
                   "Esta conversación ha finalizado, por lo tanto ya no podrás enviar respuestas.",
-                  style: TextStyle(color: ColorsApp.success, fontStyle: FontStyle.italic),
+                  style: TextStyle(
+                      color: ColorsApp.success, fontStyle: FontStyle.italic),
                 ),
               )
             : Obx(
                 () => EnableWidget(
-                  absorber: controller.idResponseSelected.value == -1 && !controller.isRecibida,
+                  absorber: controller.idResponseSelected.value == -1 &&
+                      !controller.isRecibida,
                   child: InputBoxChatWidget(
                       focusNode: controller.fc,
                       handleSubmitted: (value) async {
@@ -204,7 +214,9 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
                         }
                         controller.fc.unfocus();
                         var respuesta = controller.messagesWidget
-                            .firstWhereOrNull((element) => element.r.id == controller.idResponseSelected.value);
+                            .firstWhereOrNull((element) =>
+                                element.r.id ==
+                                controller.idResponseSelected.value);
 
                         respuesta?.subrespuestas!.add(
                           Respuesta(
@@ -216,8 +228,9 @@ class PersonalComunicationChatView extends GetView<PersonalComunicationChatContr
 
                         if (!valid[0]) {
                           // remover el mensaje de la subrespuesta
-                          var respuesta =
-                              controller.messagesWidget.firstWhereOrNull((element) => element.r.id == valid[1]);
+                          var respuesta = controller.messagesWidget
+                              .firstWhereOrNull(
+                                  (element) => element.r.id == valid[1]);
                           // remover la ultima subrespuesta
                           respuesta?.subrespuestas!.removeLast();
                         }

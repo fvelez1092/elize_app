@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,7 +51,9 @@ class ChatMessage extends StatelessWidget {
       return FadeTransition(
           opacity: animationController!,
           child: SizeTransition(
-              sizeFactor: CurvedAnimation(parent: animationController!, curve: Curves.easeOut), child: child));
+              sizeFactor: CurvedAnimation(
+                  parent: animationController!, curve: Curves.easeOut),
+              child: child));
     } else {
       return child;
     }
@@ -116,11 +118,14 @@ class ChatMessage extends StatelessWidget {
                 if (namePrev != r.nombres)
                   Text(
                     r.nombres ?? "desconocido",
-                    style:
-                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.bold, fontSize: 12),
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.onSecondary,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12),
                   ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                     color: Get.theme.colorScheme.onPrimaryContainer,
                     borderRadius: const BorderRadius.only(
@@ -131,15 +136,18 @@ class ChatMessage extends StatelessWidget {
                   ),
                   child: Text(
                     r.comentario ?? "no hay texto",
-                    style: TextStyle(color: Get.theme.colorScheme.surface, fontSize: 14),
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.surface, fontSize: 14),
                     textAlign: TextAlign.start,
                   ),
                 ),
                 if (r.fechaCreacion != null)
                   Text(
                     formatDateShort(date: r.fechaCreacion!),
-                    style:
-                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.onSecondary,
+                        fontWeight: FontWeight.w200,
+                        fontSize: 12),
                   ),
               ],
             ),
@@ -174,10 +182,14 @@ class ChatMessage extends StatelessWidget {
               children: [
                 Text(
                   r.nombres ?? "desconocido",
-                  style: TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.bold, fontSize: 12),
+                  style: TextStyle(
+                      color: Get.theme.colorScheme.onSecondary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                       color: Get.theme.colorScheme.onInverseSurface,
                       borderRadius: const BorderRadius.only(
@@ -185,7 +197,9 @@ class ChatMessage extends StatelessWidget {
                         bottomLeft: Radius.circular(10),
                         bottomRight: Radius.circular(10),
                       ),
-                      border: idSelected?.value == r.id! ? Border.all(width: 4, color: Colors.black) : null),
+                      border: idSelected?.value == r.id!
+                          ? Border.all(width: 4, color: Colors.black)
+                          : null),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -196,7 +210,9 @@ class ChatMessage extends StatelessWidget {
                       // ),
                       Text(
                         r.comentario ?? "no hay texto",
-                        style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontSize: 14),
+                        style: TextStyle(
+                            color: Get.theme.colorScheme.onPrimary,
+                            fontSize: 14),
                         textAlign: TextAlign.start,
                       ),
                     ],
@@ -205,8 +221,10 @@ class ChatMessage extends StatelessWidget {
                 if (r.fechaCreacion != null)
                   Text(
                     formatDateShort(date: r.fechaCreacion!),
-                    style:
-                        TextStyle(color: Get.theme.colorScheme.onSecondary, fontWeight: FontWeight.w200, fontSize: 12),
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.onSecondary,
+                        fontWeight: FontWeight.w200,
+                        fontSize: 12),
                   ),
               ],
             ),
@@ -233,7 +251,8 @@ class ChatMessage extends StatelessWidget {
                     return Container(
                       // alignment: Alignment.centerLeft,
                       // width: double.minPositive,
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
                       margin: const EdgeInsets.only(
                         right: 50,
                         bottom: 5,
@@ -248,7 +267,8 @@ class ChatMessage extends StatelessWidget {
                           )),
                       child: Text(
                         e.comentario ?? "",
-                        style: TextStyle(color: Get.theme.colorScheme.surface, fontSize: 14),
+                        style: TextStyle(
+                            color: Get.theme.colorScheme.surface, fontSize: 14),
                         textAlign: TextAlign.start,
                       ),
                     );

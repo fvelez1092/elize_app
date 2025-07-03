@@ -6,7 +6,9 @@ class ComunicationsBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<ComunicationsController>(
-      () => ComunicationsController(cp: Get.find()),
+      () => ComunicationsController(
+          comunicationProvider: Get.find(),
+          filterComunicationProvider: Get.find()),
     );
   }
 }

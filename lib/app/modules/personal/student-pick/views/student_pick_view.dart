@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
+import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/modules/personal/widgets/row_check_widget.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -72,7 +72,8 @@ class StudentPickView extends GetView<StudentPickController> {
                         children: [
                           Obx(() => Checkbox(
                               value: controller.allStudents.value,
-                              onChanged: (value) => controller.onSelectAllStudents(value!))),
+                              onChanged: (value) =>
+                                  controller.onSelectAllStudents(value!))),
                           // const SizedBox(width: 5),
                           Container(
                               decoration: BoxDecoration(
@@ -100,8 +101,11 @@ class StudentPickView extends GetView<StudentPickController> {
                               children: [
                                 TextSkeletonAnimatedWidet(
                                     isLoading: false,
-                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-                                    value: controller.title!.split(" ")[1] == "personal"
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15),
+                                    value: controller.title!.split(" ")[1] ==
+                                            "personal"
                                         ? "Todo el personal"
                                         : "Todos los estudiantes"),
                               ],
@@ -121,7 +125,8 @@ class StudentPickView extends GetView<StudentPickController> {
                     // const SizedBox(height: 2),
                     Expanded(
                       child: ListView.builder(
-                        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()
+                        physics: const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics()
                             // parent: ClampingScrollPhysics()
                             ),
                         itemCount: controller.studentsView.length,
@@ -131,10 +136,13 @@ class StudentPickView extends GetView<StudentPickController> {
                             child: RowCheckWidget(
                               withoutHeight: true,
                               value: controller.studentsView[index].selected,
-                              urlImage: controller.studentsView[index].runtimeType == Repector
+                              urlImage: controller
+                                          .studentsView[index].runtimeType ==
+                                      Repector
                                   ? controller.studentsView[index].foto?.path
                                   : null,
-                              initialName: controller.studentsView[index].nombre[0],
+                              initialName:
+                                  controller.studentsView[index].nombre[0],
                               // height: 100,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,13 +152,22 @@ class StudentPickView extends GetView<StudentPickController> {
                                     controller.studentsView[index].nombre,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.bold),
                                   ),
-                                  if (controller.studentsView[index].runtimeType == Repector &&
-                                      controller.studentsView[index].cursoParalelo != null)
+                                  if (controller.studentsView[index]
+                                              .runtimeType ==
+                                          Repector &&
+                                      controller.studentsView[index]
+                                              .cursoParalelo !=
+                                          null)
                                     Text(
-                                      controller.studentsView[index].cursoParalelo,
-                                      style: TextStyle(color: Get.theme.colorScheme.onPrimary, fontSize: 11),
+                                      controller
+                                          .studentsView[index].cursoParalelo,
+                                      style: TextStyle(
+                                          color:
+                                              Get.theme.colorScheme.onPrimary,
+                                          fontSize: 11),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),

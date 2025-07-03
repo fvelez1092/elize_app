@@ -34,7 +34,8 @@ modalBottomPartials(
       context: context,
       useSafeArea: true,
       // height 50% screen
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SafeArea(
           child: SizedBox(
@@ -46,26 +47,34 @@ modalBottomPartials(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ...topModal(title: "Parciales", subtitle: "Selecciona un parcial", centerTitleHeight: true),
+                ...topModal(
+                    title: "Parciales",
+                    subtitle: "Selecciona un parcial",
+                    centerTitleHeight: true),
                 const SizedBox(
                   height: 15,
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                     child: ListView.builder(
                         itemCount: partials?.length ?? 0,
                         itemBuilder: (context, index) {
                           if (partials == null) return const SizedBox();
                           return GestureDetector(
                             onTap: () {
-                              var homecontroller = Get.find<HomePersonalController>();
+                              var homecontroller =
+                                  Get.find<HomePersonalController>();
                               homecontroller.changePartial(partials[index]);
                               Get.back();
                             },
                             child: CardRepresentateWidget(
-                              names: "${partials[index].modalidadDetalle} - ${partials[index].nombre}",
-                              isSelected: Get.find<HomePersonalController>().partialSelectedOther?.idParcial ==
+                              names:
+                                  "${partials[index].modalidadDetalle} - ${partials[index].nombre}",
+                              isSelected: Get.find<HomePersonalController>()
+                                      .partialSelectedOther
+                                      ?.idParcial ==
                                   partials[index].idParcial,
                               isPartials: true,
                               alias: partials[index].alias,
@@ -166,9 +175,12 @@ modalBottomPartials(
 //         );
 //       });
 // }
-modalBottomSelectItems(context, {required List<Item> list, required String title, required RxInt itemSelected}) {
-  final onTapItem = Get.find<PersonalComunicationController>().fetchOnchangeFilters;
-  // var length = 10;
+modalBottomSelectItems(context,
+    {required List<Item> list,
+    required String title,
+    required RxInt itemSelected}) {
+  final onTapItem =
+      Get.find<PersonalComunicationController>().fetchOnchangeFilters;
   showModalBottomSheet(
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
@@ -176,9 +188,8 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
         topRight: Radius.circular(20),
       )),
       context: context,
-      // height 50% screen
       useSafeArea: true,
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled: true,
       builder: (builder) {
         return SafeArea(
           child: SingleChildScrollView(
@@ -186,53 +197,77 @@ modalBottomSelectItems(context, {required List<Item> list, required String title
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ...topModal(title: title, divider: true, centerTitleHeight: true),
-                Column(
-                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: list.map((e) {
-                    return itemTap(
-                      context,
-                      text: e.nombre ?? "",
-                      onTap: () async {
-                        itemSelected.value = e.id!;
-                        await onTapItem();
-                        // Get.back();
-                      },
-                      right: Obx(
-                        () =>
-                            // Container(
-                            //   height: 20,
-                            //   width: 20,
-                            //   decoration: BoxDecoration(
-                            //     borderRadius: BorderRadius.circular(4),
-                            //     border: Border.all(
-                            //       color:
-                            //           itemSelected.value == e.id ? Get.theme.colorScheme.onPrimaryContainer : ColorsApp.black,
-                            //       width: 1,
-                            //     ),
-                            //     color: itemSelected.value == e.id
-                            //         ? Get.theme.colorScheme.onPrimaryContainer
-                            //         : Colors.transparent,
-                            //   ),
-                            // ),
-                            SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: AbsorbPointer(
-                            absorbing: true,
-                            child: Checkbox(
-                              value: itemSelected.value == e.id,
-                              onChanged: (value) {
-                                // esto no toma importancia porque se esta tomando el ontal del itemTap
-                                itemSelected.value = value == true ? e.id! : 0;
-                              },
+                ...topModal(
+                    title: title, divider: true, centerTitleHeight: true),
+                Obx(() => Column(
+                      children: list.map((e) {
+                        return InkWell(
+                          onTap: () async {
+                            // Determinar el nuevo valor antes de asignar
+                            int newValue;
+                            if (itemSelected.value == e.id) {
+                              newValue = 0; // Cambiar a "Todos"
+                            } else {
+                              newValue = e.id!; // Seleccionar el item actual
+                            }
+
+                            // Cerrar el modal primero
+                            Get.back();
+
+                            // Luego asignar el valor y ejecutar callback
+                            itemSelected.value = newValue;
+                            await onTapItem();
+                          },
+                          splashColor: Colors.transparent,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 15, vertical: 5),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color: Colors.transparent,
+                            ),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: Get.height < 700
+                                    ? 5
+                                    : Get.height < 750
+                                        ? 7
+                                        : 10),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    e.nombre ?? "",
+                                    style: TextStyle(
+                                        color: Get.theme.colorScheme.onPrimary,
+                                        fontWeight: FontWeight.normal,
+                                        fontSize: Get.height < 700
+                                            ? 12
+                                            : Get.height < 750
+                                                ? 14
+                                                : 16),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: AbsorbPointer(
+                                    absorbing: true,
+                                    child: Checkbox(
+                                      value: itemSelected.value == e.id,
+                                      onChanged: (value) {
+                                        // No hace nada, el tap se maneja arriba
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                )
+                        );
+                      }).toList(),
+                    ))
               ],
             ),
           ),
@@ -255,7 +290,8 @@ modalBottomActionsComunication(
       context: context,
       // height 50% screen
       useSafeArea: true,
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
         return SafeArea(
@@ -286,28 +322,39 @@ modalBottomActionsComunication(
                             icon: Icons.remove_red_eye_outlined,
                             onTap: () => {
                                   Get.toNamed(Routes.personalComunicationDetail,
-                                      arguments: {"comunication": comunication, "isPersonal": isPersonal})
+                                      arguments: {
+                                        "comunication": comunication,
+                                        "isPersonal": isPersonal
+                                      })
                                 }),
                         EnableWidget(
-                          absorber: !((comunication.programado ?? false) || (comunication.borrador ?? false)),
-                          child: itemTap(context, text: "Modificar comunicación", icon: Icons.edit_outlined, onTap: () {
-                            Get.toNamed(Routes.personalComunicationDetail, arguments: comunication);
+                          absorber: !((comunication.programado ?? false) ||
+                              (comunication.borrador ?? false)),
+                          child: itemTap(context,
+                              text: "Modificar comunicación",
+                              icon: Icons.edit_outlined, onTap: () {
+                            Get.toNamed(Routes.personalComunicationDetail,
+                                arguments: comunication);
                           }),
                         ),
                         if (Get.isRegistered<PersonalComunicationController>())
                           EnableWidget(
                             absorber: !isPersonal &&
-                                !((comunication.programado ?? false) || (comunication.borrador ?? false)),
-                            child: itemTap(context, text: "Eliminar comunicación", icon: Icons.delete_outline,
-                                onTap: () async {
+                                !((comunication.programado ?? false) ||
+                                    (comunication.borrador ?? false)),
+                            child: itemTap(context,
+                                text: "Eliminar comunicación",
+                                icon: Icons.delete_outline, onTap: () async {
                               var confirm = await confirmAlert(
                                   colorBtnConfirm: ColorsApp.danger,
                                   textBtnConfirm: "Eliminar",
                                   text: "Confirmar eliminar comunicación",
-                                  subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
+                                  subText:
+                                      "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
                               if (confirm ?? false) {
                                 Get.find<PersonalComunicationController>()
-                                    .deleteComunication(id: comunication.idEncabezado!);
+                                    .deleteComunication(
+                                        id: comunication.idEncabezado!);
                               }
                             }),
                           ),
@@ -335,7 +382,8 @@ modalBottomViewStudents(
       context: context,
       // height 50% screen
       useSafeArea: true,
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
         return SafeArea(
@@ -383,7 +431,8 @@ modalBottomViewStudents(
                         const SizedBox(
                           height: 10,
                         ),
-                        ...students.map((e) => ItemStudentComunicationWidget(student: e))
+                        ...students.map(
+                            (e) => ItemStudentComunicationWidget(student: e))
                       ],
                     )),
               ],
@@ -407,7 +456,8 @@ modalBottomActions(
       context: context,
       // height 50% screen
 
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
 
       builder: (builder) {
         return SafeArea(
@@ -440,27 +490,39 @@ modalBottomActions(
                         itemTap(context,
                             text: "Calificar actividad",
                             icon: Icons.event_available,
-                            onTap: () => Get.toNamed(Routes.personalQualification, arguments: {
-                                  "idactividad": activity.id,
-                                  "idclase": activity.idclase,
-                                  "idparcial": activity.idparcial,
-                                  "idcursoparalelo": activity.idcursoparalelo,
-                                  "isCuantitative": activity.modoCalificacion == "CUANTITATIVO",
-                                  "activa": activity.isActive,
-                                  "entrego": activity.entregado,
-                                })),
-                        itemTap(context, text: "Modificar actividad", icon: Icons.edit_outlined, onTap: () {
-                          Get.toNamed(Routes.personalCreateActivitie, arguments: activity);
+                            onTap: () => Get.toNamed(
+                                    Routes.personalQualification,
+                                    arguments: {
+                                      "idactividad": activity.id,
+                                      "idclase": activity.idclase,
+                                      "idparcial": activity.idparcial,
+                                      "idcursoparalelo":
+                                          activity.idcursoparalelo,
+                                      "isCuantitative":
+                                          activity.modoCalificacion ==
+                                              "CUANTITATIVO",
+                                      "activa": activity.isActive,
+                                      "entrego": activity.entregado,
+                                    })),
+                        itemTap(context,
+                            text: "Modificar actividad",
+                            icon: Icons.edit_outlined, onTap: () {
+                          Get.toNamed(Routes.personalCreateActivitie,
+                              arguments: activity);
                         }),
                         if (Get.isRegistered<PersonalActivityController>())
-                          itemTap(context, text: "Eliminar actividad", icon: Icons.delete_outline, onTap: () async {
+                          itemTap(context,
+                              text: "Eliminar actividad",
+                              icon: Icons.delete_outline, onTap: () async {
                             var confirm = await confirmAlert(
                                 colorBtnConfirm: ColorsApp.danger,
                                 textBtnConfirm: "Eliminar",
                                 text: "Confirmar eliminar actividad",
-                                subText: "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
+                                subText:
+                                    "¿Deseas eliminar este registro?, Si lo haces ya no podrás recuperarlo.");
                             if (confirm ?? false) {
-                              Get.find<PersonalActivityController>().deleteActivity(activity.id!);
+                              Get.find<PersonalActivityController>()
+                                  .deleteActivity(activity.id!);
                             }
                           }),
                       ],
@@ -486,7 +548,8 @@ modalBottomActionsResource(
       context: context,
       // height 50% screen
 
-      isScrollControlled: false, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          false, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SafeArea(
           child: SingleChildScrollView(
@@ -514,17 +577,23 @@ modalBottomActionsResource(
                             text: "Ver recurso",
                             icon: Icons.remove_red_eye_outlined,
                             onTap: () => modalShowResource(context, resource)),
-                        itemTap(context, text: "Modificar recurso", icon: Icons.edit_outlined, onTap: () {
+                        itemTap(context,
+                            text: "Modificar recurso",
+                            icon: Icons.edit_outlined, onTap: () {
                           Get.toNamed(Routes.personalCreateResource,
-                              arguments: PersonalResource.fromJson(resource.toJson()));
+                              arguments:
+                                  PersonalResource.fromJson(resource.toJson()));
                         }),
                         if (Get.isRegistered<PersonalResourceController>())
-                          itemTap(context, text: "Eliminar recurso", icon: Icons.delete_outline, onTap: () async {
+                          itemTap(context,
+                              text: "Eliminar recurso",
+                              icon: Icons.delete_outline, onTap: () async {
                             var confirm = await confirmAlert(
                               text: "¿Está seguro de eliminar este recurso?",
                             );
                             if (confirm ?? false) {
-                              Get.find<PersonalResourceController>().deleteResource(resource.id!);
+                              Get.find<PersonalResourceController>()
+                                  .deleteResource(resource.id!);
                             }
                           }),
                       ],
@@ -536,7 +605,12 @@ modalBottomActionsResource(
       });
 }
 
-InkWell itemTap(context, {required text, IconData? icon, required Function onTap, Widget? left, Widget? right}) {
+InkWell itemTap(context,
+    {required text,
+    IconData? icon,
+    required Function onTap,
+    Widget? left,
+    Widget? right}) {
   return InkWell(
     onTap: () {
       Get.back();
@@ -561,7 +635,10 @@ InkWell itemTap(context, {required text, IconData? icon, required Function onTap
         child: Row(
           children: [
             if (left != null) ...[left, const SizedBox(width: 10)],
-            if (icon != null) Icon(icon, color: Get.theme.colorScheme.onPrimary, size: Get.height < 750 ? 20 : 24),
+            if (icon != null)
+              Icon(icon,
+                  color: Get.theme.colorScheme.onPrimary,
+                  size: Get.height < 750 ? 20 : 24),
             if (icon != null) const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -599,7 +676,8 @@ modalShowActivity(context, Activity activity) {
       useSafeArea: true,
       elevation: 0,
       // height 50% screen
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SingleChildScrollView(
           // height: Get.height * 0.70,
@@ -625,7 +703,8 @@ modalShowActivity(context, Activity activity) {
                                 // CONVERT '#696554' TO COLOR
                                 Color(
                               int.parse(
-                                    activity.color?.replaceAll('#', '') ?? "696554",
+                                    activity.color?.replaceAll('#', '') ??
+                                        "696554",
                                     radix: 16,
                                   ) +
                                   0xFF000000,
@@ -666,23 +745,30 @@ modalShowResource(context, PersonalResource resource) {
       )),
       context: context,
       // height 50% screen
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            ...topModal(title: "Detalle del recurso", centerTitleHeight: true, divider: true),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 25,
-                vertical: Get.height < 700
-                    ? 10
-                    : Get.height < 750
-                        ? 12
-                        : 15,
-              ),
-              child: ContainerDetailResourceWidget(resource: resource),
-            ),
-          ]),
+          child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...topModal(
+                    title: "Detalle del recurso",
+                    centerTitleHeight: true,
+                    divider: true),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: Get.height < 700
+                        ? 10
+                        : Get.height < 750
+                            ? 12
+                            : 15,
+                  ),
+                  child: ContainerDetailResourceWidget(resource: resource),
+                ),
+              ]),
         );
       });
 }
@@ -700,7 +786,8 @@ modalBottomSubjects(
       )),
       context: context,
       // height 50% screen
-      isScrollControlled: true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
+      isScrollControlled:
+          true, // Esta propiedad hace que el BottomSheet ocupe toda la pantalla
       builder: (builder) {
         return SizedBox(
           height: Get.height * 0.4,
@@ -714,7 +801,9 @@ modalBottomSubjects(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ...topModal(
-                  title: "Asignaturas", subtitle: "Selecciona una asignatura para continuar", centerTitleHeight: true),
+                  title: "Asignaturas",
+                  subtitle: "Selecciona una asignatura para continuar",
+                  centerTitleHeight: true),
               Expanded(
                 child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -746,10 +835,14 @@ modalBottomSubjects(
                                 ? ContainerTag(
                                     // color: Colors.amber,
                                     borderRadius: BorderRadius.circular(10),
-                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 7, vertical: 3),
                                     child: Text(
                                       "Finalizado",
-                                      style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer),
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: Get.theme.colorScheme
+                                              .onPrimaryContainer),
                                     ),
                                   )
                                 : const SizedBox.shrink(),
@@ -758,7 +851,8 @@ modalBottomSubjects(
                                 return;
                               } else {
                                 Get.back();
-                                Get.toNamed(Routes.personalSubjectDashboard, arguments: e);
+                                Get.toNamed(Routes.personalSubjectDashboard,
+                                    arguments: e);
                               }
                             },
                           );
@@ -809,7 +903,9 @@ List<Widget> topModal(
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: centerTitleHeight ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+            crossAxisAlignment: centerTitleHeight
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Column(

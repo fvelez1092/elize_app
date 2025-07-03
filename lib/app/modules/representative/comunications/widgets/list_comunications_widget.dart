@@ -1,5 +1,5 @@
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/widgets/comunication_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ListComunicationsWidget extends StatelessWidget {
-  ListComunicationsWidget({
+  const ListComunicationsWidget({
     super.key,
     required this.list,
     required this.isLoading,
@@ -23,7 +23,7 @@ class ListComunicationsWidget extends StatelessWidget {
     required this.subtitleDontData,
   });
 
-  final List<Comunication> list;
+  final RxList<Comunication> list;
   final RxBool isLoading;
   final Function({bool isFirst}) onRefresh;
   final VoidCallback onSearchChanged;
@@ -33,10 +33,12 @@ class ListComunicationsWidget extends StatelessWidget {
   final String urlSvgDontData;
   final String titledontData;
   final String subtitleDontData;
-  final controller = Get.find<ComunicationsController>();
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<ComunicationsController>();
+    print(
+        "🔄 ListComunicationsWidget - RECONSTRUYENDO con ${list.length} elementos");
     DateTime? datePaint;
     return RefreshIndicator(
       onRefresh: () async {
@@ -57,35 +59,41 @@ class ListComunicationsWidget extends StatelessWidget {
           ), // Espacio para elementos superiores
 
           Expanded(
-            child: list.isEmpty
-                ? SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    child: DontDataWidget(
-                      svgDir: urlSvgDontData,
-                      textTitle: titledontData,
-                      textSubtitle: subtitleDontData,
-                      // height: Get.height < 750 ? 100 : 80,
-                      // width: Get.height < 750 ? 70 : 80,
-                    ),
-                  )
-                : Obx(
-                    () => ListView.builder(
+            child: Obx(
+              () => list.isEmpty
+                  ? SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: DontDataWidget(
+                        svgDir: urlSvgDontData,
+                        textTitle: titledontData,
+                        textSubtitle: subtitleDontData,
+                        // height: Get.height < 750 ? 100 : 80,
+                        // width: Get.height < 750 ? 70 : 80,
+                      ),
+                    )
+                  : ListView.builder(
                       padding: const EdgeInsets.all(0),
                       controller: scrollController,
                       // shrinkWrap: true,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
+                      itemCount: isLoading.value && list.isNotEmpty
+                          ? list.length + 1
+                          : list.length,
                       itemBuilder: (context, index) {
-                        if (isLoading.value && index == list.length && list.isNotEmpty) {
+                        if (isLoading.value &&
+                            index == list.length &&
+                            list.isNotEmpty) {
                           return const Center(
                             child: CircularProgressIndicator(),
                           );
                         }
                         var now = DateTime.now();
                         bool paint = true;
-                        var tiempo = getTiempo(list[index].fechaComunicacion ?? now, now);
+                        var tiempo = getTiempo(
+                            list[index].fechaComunicacion ?? now, now);
                         // datePaint = list[index].fechaComunicacion;
-                        if (isSameDay(datePaint, list[index].fechaComunicacion!)) {
+                        if (isSameDay(
+                            datePaint, list[index].fechaComunicacion!)) {
                           paint = false;
                         } else {
                           datePaint = list[index].fechaComunicacion;
@@ -98,16 +106,21 @@ class ListComunicationsWidget extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     children: [
                                       Text(
-                                        datePaint!.day == DateTime.now().day && datePaint!.month == DateTime.now().month
+                                        datePaint!.day == DateTime.now().day &&
+                                                datePaint!.month ==
+                                                    DateTime.now().month
                                             ? "Hoy"
                                             // : '${item.comunicado2!.day}'
                                             : "${tiempo["strTime"].split(" ")[1].toString().capitalize} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
                                         style: TextStyle(
-                                            color: Get.theme.colorScheme.primary,
+                                            color:
+                                                Get.theme.colorScheme.primary,
                                             fontSize: Get.height < 700
                                                 ? 13
                                                 : Get.height < 750
@@ -116,7 +129,8 @@ class ListComunicationsWidget extends StatelessWidget {
                                             fontWeight: FontWeight.w700),
                                       ),
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 5),
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 5),
                                         child: Text(
                                           // month to string
                                           // "${mapMonths[item.fechaComunicacion?.month ?? item.comunicado2!.month]!.toUpperCase()} ${item.fechaComunicacion?.year ?? item.comunicado2!.year}",
@@ -161,7 +175,7 @@ class ListComunicationsWidget extends StatelessWidget {
                               );
                       },
                     ),
-                  ),
+            ),
           ),
         ],
       ),

@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
@@ -36,7 +36,9 @@ class ComunicationsWidget extends StatelessWidget {
       //   const SizedBox(
       //     height: 10,
       //   ),
-      Obx(() => (all && cc.isLoading.value && cc.coonicationsDontRead.isEmpty) ||
+      Obx(() => (all &&
+                  cc.isLoading.value &&
+                  cc.comunicationsDontRead.isEmpty) ||
               (!all &&
                   hc.loadingADrComunications.value &&
                   hc.dontReadComunications.isEmpty &&
@@ -44,7 +46,9 @@ class ComunicationsWidget extends StatelessWidget {
           ? const Center(
               child: CircularProgressIndicator(),
             )
-          : Column(children: _buildComunications2(all ? cc.coonicationsDontRead : hc.dontReadComunications))),
+          : Column(
+              children: _buildComunications2(
+                  all ? cc.comunicationsDontRead : hc.dontReadComunications))),
     ]);
   }
 
@@ -93,7 +97,8 @@ class ComunicationsWidget extends StatelessWidget {
                     DontDataWidget(
                       svgDir: 'assets/svgs/check 1.svg',
                       textTitle: "Sin actividades pendientes",
-                      textSubtitle: "¡Genial!, no tienes actividades pendientes por hacer",
+                      textSubtitle:
+                          "¡Genial!, no tienes actividades pendientes por hacer",
                       height: Get.height < 750 ? 70 : 80,
                       width: Get.height < 750 ? 70 : 80,
                     ),
@@ -108,7 +113,8 @@ class ComunicationsWidget extends StatelessWidget {
 
     if (!all) {
       // sub list limit 5
-      mysComunications = mysComunications.sublist(0, mysComunications.length > 5 ? 5 : mysComunications.length);
+      mysComunications = mysComunications.sublist(
+          0, mysComunications.length > 5 ? 5 : mysComunications.length);
     }
 
     // var now = DateTime.now();
@@ -169,7 +175,7 @@ class ComunicationsWidget extends StatelessWidget {
       items.add(GestureDetector(
         onTap: () {
           cc.onTapComunication(
-            comunication:item,
+            comunication: item,
           );
         },
         child: ComunicationWidget(

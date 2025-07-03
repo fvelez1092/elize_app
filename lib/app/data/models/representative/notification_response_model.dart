@@ -6,7 +6,7 @@ import 'dart:convert';
 
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
@@ -35,7 +35,8 @@ class NotificationResponseModel {
   bool comunicacionBidireccional;
   dynamic datos;
 
-  factory NotificationResponseModel.fromJson(Map<String, dynamic> json) => NotificationResponseModel(
+  factory NotificationResponseModel.fromJson(Map<String, dynamic> json) =>
+      NotificationResponseModel(
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
         idpersonaEstudiante: json["idpersona_estudiante"],
@@ -88,12 +89,14 @@ class Datos {
         asunto: json["asunto"],
         contenido: json["contenido"],
         tipoComunicacion: json["tipo_comunicacion"],
-        prioridadComunicacion: prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
+        prioridadComunicacion:
+            prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!,
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
         tab: tapValues.map[json["tab"]]!,
         archivos: json["archivos"] != null && json["archivos"].isNotEmpty
-            ? List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x)))
+            ? List<MyFiles>.from(
+                json["archivos"].map((x) => MyFiles.fromJson(x)))
             : [],
         // archivosUrl: json["archivosUrl"]!=null && json["archivosUrl"].isNotEmpty
         //     ? filesFromJson(json["archivosUrl"])

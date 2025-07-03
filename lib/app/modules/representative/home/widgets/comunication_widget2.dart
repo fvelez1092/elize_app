@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +8,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 // import 'package:skeletons/skeletons.dart';
 
 class NewComunicationWidget extends StatelessWidget {
-  const NewComunicationWidget({super.key, required this.comunication, this.loafing = true});
+  const NewComunicationWidget(
+      {super.key, required this.comunication, this.loafing = true});
   final Comunication? comunication;
   final bool loafing;
 
@@ -72,13 +73,16 @@ class NewComunicationWidget extends StatelessWidget {
                               // fontWeight: FontWeight.bold,
                             ),
                           ),
-                        if (comunication!.prioridadComunicacion != PrioridadComunicacion.normal)
+                        if (comunication!.prioridadComunicacion !=
+                            PrioridadComunicacion.normal)
                           // const SizedBox(width: 5),
                           Icon(
-                            comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
+                            comunication!.prioridadComunicacion ==
+                                    PrioridadComunicacion.urgente
                                 ? Icons.error
                                 : Icons.warning,
-                            color: comunication!.prioridadComunicacion == PrioridadComunicacion.urgente
+                            color: comunication!.prioridadComunicacion ==
+                                    PrioridadComunicacion.urgente
                                 ? Get.theme.colorScheme.onError
                                 : ColorsApp.warning,
                             size: 15,
@@ -187,7 +191,7 @@ class NewComunicationWidget extends StatelessWidget {
 
   Widget titleActivitie() {
     return Text(
-      comunication!.tipoComunicacion!,
+      comunication!.tipo!,
       style: TextStyle(
         fontSize: Get.height < 700
             ? 11

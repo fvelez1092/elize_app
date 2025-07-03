@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -21,7 +21,8 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.surface,
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
+          padding:
+              EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
           child: Column(
             children: [
               MyAppBarWidget(
@@ -61,7 +62,8 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                               physics: const BouncingScrollPhysics(),
                               itemCount: controller.messagesWidget.length,
                               reverse: true,
-                              itemBuilder: (_, i) => controller.messagesWidget[i],
+                              itemBuilder: (_, i) =>
+                                  controller.messagesWidget[i],
                             )
                           : const Center(
                               child: DontDataWidget(
@@ -70,7 +72,8 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                                 // width: 20,
 
                                 textTitle: "Aún no hay mensajes",
-                                textSubtitle: "Aún no tienes comunicaciones enviadas o por leer.",
+                                textSubtitle:
+                                    "Aún no tienes comunicaciones enviadas o por leer.",
                               ),
                             ),
                 ),
@@ -87,7 +90,10 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                           // idMessage: 0,
                           // nombre: "Yo",
                           // text: value,
-                          r: Respuesta(comentario: value, nombres: dashboardController.modules.nombresUsuario),
+                          r: Respuesta(
+                              comentario: value,
+                              nombres:
+                                  dashboardController.modules.nombresUsuario),
                           isMyMessage: true,
                         ));
                     var valid = await controller.sendComunication(value);

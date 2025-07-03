@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
+import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
@@ -59,7 +59,8 @@ class PersonalCreateComunicationController extends GetxController {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
         if (personas.isEmpty) {
-          showSnackBar("Agrega al menos a una persona", type: TypeSnackBar.warning);
+          showSnackBar("Agrega al menos a una persona",
+              type: TypeSnackBar.warning);
         }
         return;
       }
@@ -71,7 +72,8 @@ class PersonalCreateComunicationController extends GetxController {
         return;
       }
       if (isResponse.value && dateEndResponse == null) {
-        showSnackBar("Ingresa la fecha limite para enviar respuestas", type: TypeSnackBar.warning);
+        showSnackBar("Ingresa la fecha limite para enviar respuestas",
+            type: TypeSnackBar.warning);
         return;
       }
 
@@ -125,7 +127,8 @@ class PersonalCreateComunicationController extends GetxController {
             cController.fetchComunicationsRepre(isFirst: true);
           }
         }
-        showSnackBar(response.observacion ?? "Comunicació creada correctamente", type: TypeSnackBar.success);
+        showSnackBar(response.observacion ?? "Comunicació creada correctamente",
+            type: TypeSnackBar.success);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -162,12 +165,15 @@ class PersonalCreateComunicationController extends GetxController {
     isPersonal = Get.arguments;
     PersonalComunicationController pcc = Get.find();
     var filters = pcc.filterComunication!;
-    priorities.addAll(filters.prioridad!.map((e) => {"id": e.id, "name": e.nombre}));
+    priorities
+        .addAll(filters.prioridad!.map((e) => {"id": e.id, "name": e.nombre}));
     priorities.removeWhere((e) => e["id"] == 0);
     if (isPersonal) {
-      typeComs.addAll(filters.tiposPersonal!.map((e) => {"id": e.id, "name": e.nombre}));
+      typeComs.addAll(
+          filters.tiposPersonal!.map((e) => {"id": e.id, "name": e.nombre}));
     } else {
-      typeComs.addAll(filters.tiposRepresentante!.map((e) => {"id": e.id, "name": e.nombre}));
+      typeComs.addAll(filters.tiposRepresentante!
+          .map((e) => {"id": e.id, "name": e.nombre}));
     }
     typeComs.removeWhere((e) => e["id"] == 0);
 
@@ -178,7 +184,10 @@ class PersonalCreateComunicationController extends GetxController {
     if (recepts.isNotEmpty) {
       return Get.toNamed(Routes.personalStudentPick,
           arguments: recepts,
-          parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}", "searchMultiple": "1"});
+          parameters: {
+            "title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}",
+            "searchMultiple": "1"
+          });
     }
     try {
       isLoadingReceptors.value = true;
@@ -192,7 +201,10 @@ class PersonalCreateComunicationController extends GetxController {
         recepts.value = response.datos!;
         Get.toNamed(Routes.personalStudentPick,
             arguments: recepts,
-            parameters: {"title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}", "searchMultiple": "1"});
+            parameters: {
+              "title": "Seleccionar ${isPersonal ? "personal" : "estudiantes"}",
+              "searchMultiple": "1"
+            });
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_chat_provider.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';

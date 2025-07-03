@@ -1,9 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/data/providers/representative/activitie_pending_provider.dart';
-import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -45,7 +45,8 @@ class HomeController extends GetxController {
   Future<void> onRefreshData() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!',
+          type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
@@ -64,12 +65,14 @@ class HomeController extends GetxController {
       loadingTotal.value = true;
       var response = await totalHomeProvider.getTotal(
         token: dashboardController.modules.token,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       loadingTotal.value = false;
       if (response.ok) {
-        totalDeuda.value =
-            response.datos![0].dedua is int ? response.datos![0].dedua.toDouble() : response.datos![0].dedua;
+        totalDeuda.value = response.datos![0].dedua is int
+            ? response.datos![0].dedua.toDouble()
+            : response.datos![0].dedua;
         // totalDeuda.value = 88;
         totalTareas.value = response.datos![0].total;
       } else {
@@ -110,23 +113,29 @@ class HomeController extends GetxController {
           }
         }
       } catch (e, s) {
-        showSnackBar("eror al esperar a que termine de cargar detalle de comunicacion", type: TypeSnackBar.warning);
+        showSnackBar(
+            "eror al esperar a que termine de cargar detalle de comunicacion",
+            type: TypeSnackBar.warning);
         saveError(
-          action: "app logic noti",
-          error: e.toString(),
-          stackTrace: s.toString(),
-          proceso: "wait 200 miliseconds to mounted comunication detail when from notification",
-          token: dashboardController.modules.token);
+            action: "app logic noti",
+            error: e.toString(),
+            stackTrace: s.toString(),
+            proceso:
+                "wait 200 miliseconds to mounted comunication detail when from notification",
+            token: dashboardController.modules.token);
       }
       loadingADrComunications.value = true;
       var response = await cp.getDontReadComunication(
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       if (response.ok) {
         dontReadComunications.value = response.datos!;
+
         // sort by date desc
-        dontReadComunications.sort((a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
+        dontReadComunications.sort(
+            (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -155,8 +164,10 @@ class HomeController extends GetxController {
     try {
       var response = await app.getActivitiesPending(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idestudiante: dashboardController.representativeSelected!.idestudiante,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idestudiante:
+              dashboardController.representativeSelected!.idestudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idMatricula: dashboardController.representativeSelected!.idmatricula,
           token: dashboardController.modules.token);
       if (response.ok == true) {

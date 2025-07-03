@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
-import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 class ComunicationDetailController extends GetxController {
   late Comunication comunication;
   List files = [];
-  late ComunicationProvider cp;
+  late ComunicationProvider rComunicationProvider;
   final isLoading = true.obs;
 
   // final responses = <Respuesta>[].obs;
@@ -28,7 +28,7 @@ class ComunicationDetailController extends GetxController {
 
   @override
   void onInit() async {
-    cp = Get.find();
+    rComunicationProvider = Get.find();
 
     comunication = Get.arguments;
 
@@ -52,7 +52,8 @@ class ComunicationDetailController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;
@@ -63,9 +64,10 @@ class ComunicationDetailController extends GetxController {
       //   maskType: EasyLoadingMaskType.black,
       // );
 
-      var detail = await cp.getDetalle(
+      var detail = await rComunicationProvider.getDetalle(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           // idemisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
@@ -97,18 +99,23 @@ class ComunicationDetailController extends GetxController {
             .dontReadComunications
             .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationToRemove != null) {
-          Get.find<HomeController>().dontReadComunications.remove(comunicationToRemove);
+          Get.find<HomeController>()
+              .dontReadComunications
+              .remove(comunicationToRemove);
         }
 
-        var comunicationComunicationToRemove = Get.find<ComunicationsController>()
-            .coonicationsDontRead
-            .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationComunicationToRemove != null) {
-          Get.find<ComunicationsController>().coonicationsDontRead.remove(comunicationComunicationToRemove);
+        var comunicationComunicationToUpdate =
+            Get.find<ComunicationsController>()
+                .allComunications
+                .firstWhereOrNull((element) => element.id == comunication.id);
+        if (comunicationComunicationToUpdate != null) {
+          // Marcar como leída en lugar de eliminar
+          comunicationComunicationToUpdate.visto = true;
+          // Refrescar la lista para actualizar la UI
+          Get.find<ComunicationsController>().allComunications.refresh();
         }
-        // });
 
-        // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
+        // Get.find<ComunicationsController>().comunicationsDontRead.refresh();
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: detail.observacion);
@@ -121,12 +128,12 @@ class ComunicationDetailController extends GetxController {
         print(s);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // saveError(
-      //     action: "get",
-      //     error: e.toString(),
-      //     stackTrace: s.toString(),
-      //     proceso: "getDetail comunication detail repre",
-      //     token: dashboardController.modules.token);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "getDetail comunication detail",
+          token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
       // await EasyLoading.dismiss();

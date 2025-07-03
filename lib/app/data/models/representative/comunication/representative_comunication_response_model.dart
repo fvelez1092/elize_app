@@ -5,7 +5,7 @@
 import 'dart:convert';
 
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
@@ -28,14 +28,19 @@ class ComunicationResponse {
   bool verNotas;
   bool? showButtonCreateComunication;
 
-  factory ComunicationResponse.fromJson(Map<String, dynamic> json) => ComunicationResponse(
-        ok: json["ok"],
-        exit: json["exit"],
-        observacion: json["observacion"],
-        datos: json["datos"] == null ? [] : List<Comunication>.from(json["datos"].map((x) => Comunication.fromJson(x))),
-        verNotas: json["ver_notas"] ?? false,
-        showButtonCreateComunication: json["show_button_create_comunication"],
-      );
+  factory ComunicationResponse.fromJson(Map<String, dynamic> json) {
+    return ComunicationResponse(
+      ok: json["ok"] ?? false,
+      exit: json["exit"],
+      observacion: json["observacion"],
+      datos: json["datos"] == null
+          ? []
+          : List<Comunication>.from(
+              json["datos"].map((x) => Comunication.fromJson(x))),
+      verNotas: json["ver_notas"] ?? false,
+      showButtonCreateComunication: json["show_button_create_comunication"],
+    );
+  }
 }
 
 class Comunication {
@@ -43,7 +48,7 @@ class Comunication {
     this.id,
     this.asunto,
     this.emisor,
-    this.tipoComunicacion,
+    this.tipo,
     this.detalle,
     //  this.comunicado,
     this.fechaComunicacion,
@@ -62,7 +67,7 @@ class Comunication {
   int? idEmisor;
   String? asunto;
   String? emisor;
-  String? tipoComunicacion;
+  String? tipo;
   String? detalle;
   // String comunicado;
   DateTime? fechaComunicacion;
@@ -85,44 +90,31 @@ class Comunication {
         idEmisor: json["idemisor"],
         asunto: json["asunto"],
         emisor: json["emisor"],
-        tipoComunicacion: json["tipo_comunicacion"],
+        tipo: json["tipo_comunicacion"],
         detalle: json["detalle"],
-        // comunicado: json["comunicado"],
-        fechaComunicacion: json["fecha_comunicacion"] == null ? null : DateTime.parse(json["fecha_comunicacion"]),
-        // comunicado2: json["comunicado2"] == null
-        //     ? null
-        //     : DateTime.parse(json["comunicado2"]),
+        fechaComunicacion: json["fecha_comunicacion"] == null
+            ? null
+            : DateTime.parse(json["fecha_comunicacion"]),
         prioridadComunicacion: json["prioridad_comunicacion"] != null
-            ? prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!
+            ? prioridadComunicacionValues.map[json["prioridad_comunicacion"]]
             : null,
         visto: json["visto"] ?? false,
         archivos: json["archivos"] == null
             ? null
             : json["archivos"] is bool
                 ? json["archivos"]
-                : List<MyFiles>.from(json["archivos"].map((x) => MyFiles.fromJson(x))),
+                : List<MyFiles>.from(
+                    json["archivos"].map((x) => MyFiles.fromJson(x))),
         respuesta: json["respuesta"] ?? false,
         respuestas: json["respuestas"] != null
-            ? List<Respuesta>.from(json["respuestas"].map((x) => Respuesta.fromJson(x)))
+            ? List<Respuesta>.from(
+                json["respuestas"].map((x) => Respuesta.fromJson(x)))
             : [],
         enviarRespuesta: json["enviarRespuesta"],
-        fechaCaducidad: json["fechaCaducidad"] != null ? DateTime.tryParse(json["fechaCaducidad"]) : null,
+        fechaCaducidad: json["fechaCaducidad"] != null
+            ? DateTime.tryParse(json["fechaCaducidad"])
+            : null,
       );
-
-  // Map<String, dynamic> toJson() => {
-  //       "id": id,
-  //       "asunto": asunto,
-  //       "emisor": emisor,
-  //       "tipo_comunicacion": tipoComunicacion,
-  //       "detalle": detalle,
-  //       // "comunicado": comunicado,
-  //       "fecha_comunicacion": fechaComunicacion?.toIso8601String(),
-  //       // "comunicado2":
-  //       //     comunicado2 == null ? null : comunicado2!.toIso8601String(),
-  //       "prioridad_comunicacion": prioridadComunicacionValues.reverse[prioridadComunicacion],
-  //       "visto": visto,
-  //       "archivos": List<dynamic>.from(archivos.map((x) => x.toJson())),
-  //     };
 }
 
 class DetalleComunicacion {
@@ -130,7 +122,7 @@ class DetalleComunicacion {
     required this.id,
     required this.emisor,
     required this.asunto,
-    required this.tipoComunicacion,
+    required this.tipo,
     required this.detalle,
     required this.comunicado,
     required this.fechaComunicacion,
@@ -142,7 +134,7 @@ class DetalleComunicacion {
   int id;
   String emisor;
   String asunto;
-  String tipoComunicacion;
+  String tipo;
   String detalle;
   String comunicado;
   DateTime fechaComunicacion;
@@ -150,11 +142,12 @@ class DetalleComunicacion {
   bool visto;
   String archivos;
 
-  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) => DetalleComunicacion(
+  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
+      DetalleComunicacion(
         id: json["id"],
         emisor: json["emisor"],
         asunto: json["asunto"],
-        tipoComunicacion: json["tipo_comunicacion"],
+        tipo: json["tipo_comunicacion"],
         detalle: json["detalle"],
         comunicado: json["comunicado"],
         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
@@ -167,7 +160,7 @@ class DetalleComunicacion {
         "id": id,
         "emisor": emisor,
         "asunto": asunto,
-        "tipo_comunicacion": tipoComunicacion,
+        "tipo": tipo,
         "detalle": detalle,
         "comunicado": comunicado,
         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
@@ -187,6 +180,13 @@ final prioridadComunicacionValues = EnumValues({
   "NORMAL": PrioridadComunicacion.normal,
   "PREOCUPANTE": PrioridadComunicacion.preocupante,
   "URGENTE": PrioridadComunicacion.urgente,
+  // Agregamos variaciones comunes que puede enviar el backend
+  "Normal": PrioridadComunicacion.normal,
+  "Preocupante": PrioridadComunicacion.preocupante,
+  "Urgente": PrioridadComunicacion.urgente,
+  "normal": PrioridadComunicacion.normal,
+  "preocupante": PrioridadComunicacion.preocupante,
+  "urgente": PrioridadComunicacion.urgente,
 });
 
 // enum TipoComunicacion { comunicacionGeneral, calendarioDeActividades }

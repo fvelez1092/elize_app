@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/personal/comunication/receptors_comunication_response_model.dart';
+import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
-import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -39,7 +39,8 @@ class CreateComunicationController extends GetxController {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
         if (personas.isEmpty) {
-          showSnackBar("Agrega al menos a una persona", type: TypeSnackBar.warning);
+          showSnackBar("Agrega al menos a una persona",
+              type: TypeSnackBar.warning);
         }
         return;
       }
@@ -82,7 +83,8 @@ class CreateComunicationController extends GetxController {
       //     : null;
       var response = await cp.postComunication(
         personas: personasReady,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         idPEriodo: dashboardController.representativeSelected!.idperiodo,
         asunto: asunto,
@@ -104,7 +106,8 @@ class CreateComunicationController extends GetxController {
         //     cController.fetchComunicationsRepre(isFirst: true);
         //   }
         // }
-        showSnackBar(response.observacion ?? "Comunicació creada correctamente", type: TypeSnackBar.success);
+        showSnackBar(response.observacion ?? "Comunicació creada correctamente",
+            type: TypeSnackBar.success);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -139,21 +142,27 @@ class CreateComunicationController extends GetxController {
   Future<void> getReceptors() async {
     if (recepts.isNotEmpty) {
       return Get.toNamed(Routes.personalStudentPick,
-          arguments: recepts, parameters: {"title": "Seleccionar personal", "searchMultiple": "1"});
+          arguments: recepts,
+          parameters: {"title": "Seleccionar personal", "searchMultiple": "1"});
     }
     try {
       isLoadingReceptors.value = true;
       var response = await rp.getPersonalApi(
         idperiodo: dashboardController.representativeSelected!.idperiodo,
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
         recepts.value = response.datos!;
         Get.toNamed(Routes.personalStudentPick,
-            arguments: recepts, parameters: {"title": "Seleccionar personal", "searchMultiple": "1"});
+            arguments: recepts,
+            parameters: {
+              "title": "Seleccionar personal",
+              "searchMultiple": "1"
+            });
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

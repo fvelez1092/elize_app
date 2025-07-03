@@ -8,7 +8,8 @@ import 'package:elize/app/data/providers/representative/activitie_provider.dart'
 import 'package:elize/app/data/providers/representative/calendar_provider.dart';
 import 'package:elize/app/data/providers/representative/class_room_provider.dart';
 import 'package:elize/app/data/providers/representative/class_schedule_provider.dart';
-import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/data/providers/representative/comunication/representative_filter_comunication_provider.dart';
+import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/note_provider.dart';
 import 'package:elize/app/data/providers/representative/partial_provider.dart';
 import 'package:elize/app/data/providers/representative/task_provider.dart';
@@ -40,8 +41,8 @@ class DashboardBinding extends Bindings {
           pcp: Get.put(PartialCurseProvider()),
         ),
       );
-      Get.lazyPut<PersonalComunicationController>(()=>
-        PersonalComunicationController(
+      Get.lazyPut<PersonalComunicationController>(
+        () => PersonalComunicationController(
           fp: Get.put(FilterComunicationProvider()),
           pc: Get.put(PersonalComunicationProvider()),
         ),
@@ -50,23 +51,32 @@ class DashboardBinding extends Bindings {
         PersonalClassRoomController(),
       );
     } else {
+      // Registrar providers independientemente ANTES de usarlos
+      Get.put<ComunicationProvider>(ComunicationProvider());
+      Get.put<RepresentativeFilterComunicationProvider>(
+          RepresentativeFilterComunicationProvider());
+
       Get.put<HomeController>(HomeController(
         app: Get.put(ActivitiePendingProvider()),
-        cp: Get.put(ComunicationProvider()),
+        cp: Get.find<ComunicationProvider>(),
         totalHomeProvider: Get.put(TotalHomeProvider()),
       ));
+
       Get.lazyPut<RoomClassController>(
         () => RoomClassController(cp: Get.put(ClassRoomProvider())),
       );
 
-      Get.put<QualificationController>(
-          QualificationController(pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
+      Get.put<QualificationController>(QualificationController(
+          pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
       Get.lazyPut<ComunicationsController>(
-        () => ComunicationsController(cp: Get.find()),
+        () => ComunicationsController(
+            comunicationProvider: Get.find(),
+            filterComunicationProvider: Get.find()),
       );
 
-      Get.lazyPut<CalendarController>(() => CalendarController(cp: Get.put(CalendarProvider())));
+      Get.lazyPut<CalendarController>(
+          () => CalendarController(cp: Get.put(CalendarProvider())));
 
       // Get.lazyPut<CollectingController>(() => CollectingController(
       //       cp: Get.put(CollectingProvider()),
@@ -80,9 +90,9 @@ class DashboardBinding extends Bindings {
         ),
       );
 
-       Get.put<ClassScheduleController>(
-       ClassScheduleController(csp: Get.put( ClassScheduleProvider())),
-    );
+      Get.put<ClassScheduleController>(
+        ClassScheduleController(csp: Get.put(ClassScheduleProvider())),
+      );
 
       Get.lazyPut<ActivitieProvider>(
         () => ActivitieProvider(),

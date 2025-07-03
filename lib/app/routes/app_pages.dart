@@ -1,4 +1,5 @@
-import 'package:elize/app/data/models/personal/partial_curse_response_model.dart' as personal_partial_curse;
+import 'package:elize/app/data/models/personal/partial_curse_response_model.dart'
+    as personal_partial_curse;
 import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
@@ -6,7 +7,7 @@ import '../data/models/personal/activity_response_model.dart';
 import '../data/models/personal/comunication/personal_comunication_response_model.dart';
 import '../data/models/representative/activitie_response_model.dart';
 import '../data/models/representative/class_room_response_model.dart';
-import '../data/models/representative/comunication_response_model.dart';
+import '../data/models/representative/comunication/representative_comunication_response_model.dart';
 import '../data/models/representative/justification_response_model.dart';
 import '../data/models/representative/made_payments_response_model.dart';
 import '../data/models/representative/resource_response_model.dart';
@@ -192,7 +193,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.comunications,
-      page: () => const ComunicationsView(),
+      page: () => const RepresentativeComunicationsView(),
       binding: ComunicationsBinding(),
     ),
     GetPage(

@@ -14,7 +14,8 @@ final Map<String, Widget> myModules = {
   "home": const HomeView(),
   "school": const RoomClassView(),
   "emoji_events": const QualificationView(),
-  "local_post_office": const ComunicationsView(),
+  "local_post_office":
+      const RepresentativeComunicationsView(), // antes: ComunicationsView
   "account_balance_wallet": CollectingView(),
   "calendar_today": CalendarView(),
   "note_alt": const TaskView(),

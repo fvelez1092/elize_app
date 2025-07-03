@@ -1,8 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication_respuestas_response_model.dart';
-import 'package:elize/app/data/providers/representative/comunication_chat_provider.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/providers/representative/comunication/comunication_chat_provider.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
@@ -42,7 +42,7 @@ class ComunicationChatController extends GetxController {
     // si estoy montado
     // if (!mounted) return;
     final history = respuestas.map((m) => ChatMessage(
-      isRespondable: false,
+          isRespondable: false,
           fn: fn,
           // idMessage: m.id!,
           // nombre: m.nombres ?? "desconocido",
@@ -63,7 +63,8 @@ class ComunicationChatController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;
@@ -76,7 +77,8 @@ class ComunicationChatController extends GetxController {
 
       var detail = await ccp.getChatComplete(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
@@ -101,14 +103,20 @@ class ComunicationChatController extends GetxController {
             .dontReadComunications
             .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationToRemove != null) {
-          Get.find<HomeController>().dontReadComunications.remove(comunicationToRemove);
+          Get.find<HomeController>()
+              .dontReadComunications
+              .remove(comunicationToRemove);
         }
 
-        var comunicationComunicationToRemove = Get.find<ComunicationsController>()
-            .coonicationsDontRead
-            .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationComunicationToRemove != null) {
-          Get.find<ComunicationsController>().coonicationsDontRead.remove(comunicationComunicationToRemove);
+        var comunicationComunicationToUpdate =
+            Get.find<ComunicationsController>()
+                .allComunications
+                .firstWhereOrNull((element) => element.id == comunication.id);
+        if (comunicationComunicationToUpdate != null) {
+          // Marcar como leída en lugar de eliminar
+          comunicationComunicationToUpdate.visto = true;
+          // Refrescar la lista para actualizar la UI
+          Get.find<ComunicationsController>().allComunications.refresh();
         }
         // });
 
@@ -145,7 +153,8 @@ class ComunicationChatController extends GetxController {
       }
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return false;
       }
       // isLoading.value = true;
@@ -163,7 +172,8 @@ class ComunicationChatController extends GetxController {
       var response = await ccp.sendResponseComunication(
           idEmisor: comunication.idEmisor!,
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!,
@@ -219,7 +229,6 @@ class ComunicationChatController extends GetxController {
         // text: respuesta.comentario ?? "no texto",
         r: respuesta,
         isMyMessage: respuesta.respuestaDocente! ? false : true,
-       
       ),
     );
   }

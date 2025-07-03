@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +29,7 @@ class ComunicationWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            comunication.tipoComunicacion!,
+            comunication.tipo!,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -89,8 +89,10 @@ class ComunicationWidget extends StatelessWidget {
                               ? 15
                               : 18,
                     ),
-                  if ((comunication.archivos is bool && comunication.archivos) ||
-                      (comunication.archivos is List && comunication.archivos.isNotEmpty))
+                  if ((comunication.archivos is bool &&
+                          comunication.archivos) ||
+                      (comunication.archivos is List &&
+                          comunication.archivos.isNotEmpty))
 
                     // rotate 90 degree
                     Transform.rotate(
@@ -107,11 +109,16 @@ class ComunicationWidget extends StatelessWidget {
                         // fontWeight: FontWeight.bold,
                       ),
                     ),
-                  if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
+                  if (comunication.prioridadComunicacion !=
+                      PrioridadComunicacion.normal)
                     // const SizedBox(width: 5),
                     Icon(
-                      comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error : Icons.warning,
-                      color: comunication.prioridadComunicacion == PrioridadComunicacion.urgente
+                      comunication.prioridadComunicacion ==
+                              PrioridadComunicacion.urgente
+                          ? Icons.error
+                          : Icons.warning,
+                      color: comunication.prioridadComunicacion ==
+                              PrioridadComunicacion.urgente
                           ? Get.theme.colorScheme.onError
                           : ColorsApp.warning,
                       size: Get.height < 700

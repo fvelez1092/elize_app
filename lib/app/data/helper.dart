@@ -48,14 +48,17 @@ const String studentClassRoomUrl = '/estudiante/aula';
 const String studentClassRoomResumeUrl = '/estudiante/aula/resumen-clase';
 const String studentTaskUrl = '/estudiante/aula/mostrar-tareas';
 const String studentActivitieUrl = '/estudiante/aula/mostrar-actividades';
-const String studentRefreshActivitieUrl = '/estudiante/aula/actualizar-actividad';
-const String studentActivitiePendingUrl = '/estudiante/aula/mostrar-actividades-pendientes';
+const String studentRefreshActivitieUrl =
+    '/estudiante/aula/actualizar-actividad';
+const String studentActivitiePendingUrl =
+    '/estudiante/aula/mostrar-actividades-pendientes';
 const String studentResourseUrl = '/estudiante/aula/mostrar-recursos';
 const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
 const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
 const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
 const String studentInstitutionalRepositoryUrl = '/estudiante/repositorio';
-const String studentSchoolSuppliesUrl = '/estudiante/comunicaciones/mis-utiles-escolares';
+const String studentSchoolSuppliesUrl =
+    '/estudiante/comunicaciones/mis-utiles-escolares';
 const String studentClassSheduleUrl = '/estudiante/horarios/resumen';
 
 // personal
@@ -77,6 +80,10 @@ const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
 
 const String comunicationPersonalUrl = '/personal/comunicacion';
 const String comunicationChatPersonalUrl = '/personal/comunicacion/respuestas';
+
+const String comunicationRepresentanteUrl = '/comunicaciones';
+const String comunicationChatRepresentanteUrl =
+    '/personal/comunicacion/respuestas';
 
 const int timeout = 60;
 
@@ -204,8 +211,9 @@ Future<ModulesResponse> fetchInitialData({
   } else if (!GlobalMemory.to.isPersonal) {
     GlobalMemory.to.saveIdRepresentative(idRepresentante: idpersonaEstudiante!);
     // vamos a actualizard los representatives del globalmemory y de local storage
-    GlobalMemory.to.accessType.representatives =
-        List.from(respuesta.representados!.map((e) => Representative.fromJson(e.toJson())));
+    GlobalMemory.to.accessType.representatives = List.from(respuesta
+        .representados!
+        .map((e) => Representative.fromJson(e.toJson())));
     GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
   } else {
     // if (changeToRepresentative) {
@@ -371,21 +379,27 @@ bool isSameDay(DateTime? date1, DateTime date2) {
   if (date1 == null) {
     return false;
   }
-  return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
+  return date1.year == date2.year &&
+      date1.month == date2.month &&
+      date1.day == date2.day;
 }
 
-String formatDate({required DateTime date, String initialText = "", bool showTime = true}) {
-  var parsedCapitaliseDayOfWeekend =
-      initialText.isNotEmpty ? " ${mapDays[date.weekday]!.toLowerCase()}" : mapDays[date.weekday]!;
+String formatDate(
+    {required DateTime date, String initialText = "", bool showTime = true}) {
+  var parsedCapitaliseDayOfWeekend = initialText.isNotEmpty
+      ? " ${mapDays[date.weekday]!.toLowerCase()}"
+      : mapDays[date.weekday]!;
   var timeParseado = showTime ? ", ${DateFormat("HH:mm:ss").format(date)}" : "";
   var dateParseada =
       "$initialText$parsedCapitaliseDayOfWeekend ${date.day} de ${mapMonths[date.month]} del ${date.year}$timeParseado";
   return dateParseada;
 }
 
-String formatDateShort({required DateTime date, String initialText = "", bool showTime = true}) {
-  var parsedCapitaliseDayOfWeekend =
-      initialText.isNotEmpty ? " ${mapDays[date.weekday]!.toLowerCase()}" : mapDays[date.weekday]!;
+String formatDateShort(
+    {required DateTime date, String initialText = "", bool showTime = true}) {
+  var parsedCapitaliseDayOfWeekend = initialText.isNotEmpty
+      ? " ${mapDays[date.weekday]!.toLowerCase()}"
+      : mapDays[date.weekday]!;
   var timeParseado = showTime ? " ${DateFormat("HH:mm").format(date)}" : "";
   var dateParseada =
       "$initialText${parsedCapitaliseDayOfWeekend.substring(0, 3)}. ${date.day} ${mapMonths[date.month]!.substring(0, 3)}. ${date.year}$timeParseado";

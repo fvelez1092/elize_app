@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
-import 'package:elize/app/data/models/representative/comunication_response_model.dart';
-import 'package:elize/app/data/providers/representative/comunication_provider.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_filter_comunication_response_model.dart';
+import 'package:elize/app/data/providers/representative/comunication/representative_filter_comunication_provider.dart';
+import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/modules/comunication-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -15,54 +17,59 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ComunicationsController extends GetxController {
-  ComunicationProvider cp;
-  ComunicationsController({required this.cp});
+  late ScrollController scrollController;
 
-  final isActive = 0.obs;
+  ComunicationProvider comunicationProvider;
+  RepresentativeFilterComunicationProvider filterComunicationProvider;
+  FilterComunication? filterComunication;
+  ComunicationsController(
+      {required this.comunicationProvider,
+      required this.filterComunicationProvider});
 
   final searchController = TextEditingController();
-  final searchController2 = TextEditingController();
-
-  late ScrollController scrollController;
-  late ScrollController scrollController2;
 
   Timer? _debounce;
-  Timer? _debounce2;
 
   final isLoading = false.obs;
-  final isLoading2 = false.obs;
 
   bool noMoreData = false;
-  bool noMoreData2 = false;
 
   int page = 1;
-  int page2 = 1;
 
-  RxList<Comunication> coonicationsDontRead = <Comunication>[].obs;
+  RxList<Comunication> allComunications = <Comunication>[].obs;
 
-  RxList<Comunication> comunicationsRead = <Comunication>[].obs;
+  // Getter para obtener solo las comunicaciones no leídas
+  List<Comunication> get comunicationsDontRead =>
+      allComunications.where((element) => element.visto != true).toList();
+
+  final stateSelected = 0.obs;
+  final categorySelected = 0.obs;
+  final typeSelected = 0.obs;
+  final prioritySelected = 0.obs;
+  final fileSelected = 0.obs;
+  final dateSelected = "".obs;
+
+  // Variables reactivas para los datos de filtros
+  final RxList<Item> estadosData = <Item>[].obs;
+  final RxList<Item> categoriasData = <Item>[].obs;
+  final RxList<Item> tiposData = <Item>[].obs;
+  final RxList<Item> prioridadData = <Item>[].obs;
+  final RxList<Item> archivosData = <Item>[].obs;
 
   @override
   void onInit() {
-    // classRoom = Get.arguments as ClassRoom;
     scrollController = ScrollController();
-    scrollController2 = ScrollController();
+
     scrollController.addListener(() async {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         if (isLoading.value || noMoreData) {
           return;
         }
-        await fetchActiveTask();
+        await fetchComunications();
       }
     });
-    scrollController2.addListener(() async {
-      if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
-        if (isLoading2.value || noMoreData2) {
-          return;
-        }
-        await fetchFinishTask();
-      }
-    });
+
     super.onInit();
   }
 
@@ -70,76 +77,91 @@ class ComunicationsController extends GetxController {
   void onReady() {
     super.onReady();
 
-    fetchActiveTask(isFirst: true);
-    fetchFinishTask(isFirst: true);
+    fetchFilters().then((_) {
+      fetchComunications(isFirst: true);
+    }).catchError((error, stackTrace) {
+      // Continuar con el resto aunque falle fetchFilters
+      fetchComunications(isFirst: true);
+    });
   }
 
   @override
   void onClose() {
-    // scrollController.dispose();
-    // scrollController2.dispose();
+    scrollController.dispose();
     super.onClose();
   }
 
-  Future<void> fetchActiveTask({
+  /// Espera a que se registre el controlador de detalle de comunicación
+  /// y que no esté cargando.
+  Future _esperarNotificaciones() async {
+    while (!Get.isRegistered<ComunicationDetailController>()) {
+      // Si estoy cargando, aguantarme hasta que termine de cargar
+      await Future.delayed(const Duration(milliseconds: 200));
+    }
+
+    // Verificar si el controlador está cargando
+    while (Get.find<ComunicationDetailController>().isLoading.value) {
+      await Future.delayed(const Duration(milliseconds: 200));
+    }
+  }
+
+  Future<void> fetchComunications({
     bool isFirst = false,
     bool search = false,
   }) async {
     try {
-      // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
-      if (GlobalMemory.to.dataNotification != null) {
-        // esperar a que se monte
-        // while (!Get.isRegistered<ComunicationDetailController>()) {
-        //   await Future.delayed(const Duration(milliseconds: 200));
-        //   // si estoy cargando aguantarme hasta que termine de cargar
-        //   while (Get.find<ComunicationDetailController>().isLoading.value) {
-        //     await Future.delayed(const Duration(milliseconds: 200));
-        //   }
-        // }
-        while (!Get.isRegistered<ComunicationDetailController>()) {
-          // Si estoy cargando, aguantarme hasta que termine de cargar
-          await Future.delayed(const Duration(milliseconds: 200));
-        }
-
-        // Verificar si el controlador está cargando
-        while (Get.find<ComunicationDetailController>().isLoading.value) {
-          await Future.delayed(const Duration(milliseconds: 200));
-        }
-      }
-      // }
+      _esperarNotificaciones();
 
       if (isFirst) {
         page = 1;
         noMoreData = false;
       }
       isLoading.value = true;
-      var response = await cp.getComunications(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        tipo: 1,
-        page: page,
-        search: searchController.text,
-        token: dashboardController.modules.token,
-      );
+
+      print("🚀 fetchComunications - Iniciando con parámetros:");
+      print("  - Página: $page");
+      print("  - Búsqueda: '${searchController.text}'");
+      print(
+          "  - Categoría: ${categorySelected.value != 0 ? categorySelected.value : 'null'}");
+      print(
+          "  - Tipo: ${typeSelected.value != 0 ? typeSelected.value : 'null'}");
+      print(
+          "  - Prioridad: ${prioritySelected.value != 0 ? prioritySelected.value : 'null'}");
+      print(
+          "  - Archivo: ${fileSelected.value != 0 ? fileSelected.value : 'null'}");
+      print(
+          "  - Estado: ${stateSelected.value != 0 ? stateSelected.value : 'null'}");
+
+      var response = await getComunications();
+
       if (response.ok) {
+        print(
+            "✅ fetchComunications - Respuesta OK. Datos recibidos: ${response.datos?.length ?? 0}");
         if (response.datos!.isNotEmpty) {
           if (page == 1) {
-            coonicationsDontRead.clear();
+            print("🧹 fetchComunications - Limpiando lista en página 1");
+            allComunications.clear();
           }
           if (response.datos!.length < 10) {
             noMoreData = true;
           }
-          coonicationsDontRead.addAll(response.datos!);
+          print(
+              "➕ fetchComunications - Agregando ${response.datos!.length} elementos");
+          allComunications.addAll(response.datos!);
+          print(
+              "📊 fetchComunications - Total elementos en lista: ${allComunications.length}");
         } else {
-          if (isFirst) {
-            coonicationsDontRead.clear();
+          // Si no hay datos y es la primera página, limpiar la lista
+          if (page == 1) {
+            print("🧹 fetchComunications - Sin datos, limpiando lista");
+            allComunications.clear();
           }
-
           noMoreData = true;
         }
       } else {
@@ -160,76 +182,83 @@ class ComunicationsController extends GetxController {
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),
-          proceso: "fetchActiveTAsk comunications repre",
+          proceso: "fetchComunications",
           token: dashboardController.modules.token);
     }
     isLoading.value = false;
     page++;
   }
 
-  Future<void> fetchFinishTask({
-    bool isFirst = false,
-    bool search = false,
-  }) async {
+  Future<void> fetchOnchangeFilters() async {
     try {
-      // if (!isFirst) {
+      print("🔍 EJECUTANDO fetchOnchangeFilters - Aplicando filtros");
+
+      // Reiniciar paginación y datos
+      page = 1;
+      noMoreData = false;
+
+      // Limpiar la lista y hacer scroll al inicio
+      allComunications.clear();
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(0);
+      }
+
+      // Hacer fetch con los filtros aplicados
+      await fetchComunications(isFirst: true);
+
+      print("✅ fetchOnchangeFilters - Proceso completado");
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar('Error aplicando filtros', type: TypeSnackBar.error);
+    }
+  }
+
+  Future<void> fetchFilters() async {
+    try {
       final conecction = ConnectionSubscriptionController.to.status.value;
+
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
-      if (GlobalMemory.to.dataNotification != null) {
-        // esperar a que se monte
-        // while (!Get.isRegistered<ComunicationDetailController>()) {
-        //   // si estoy cargando aguantarme hasta que termine de cargar
-        //   await Future.delayed(const Duration(milliseconds: 200));
-        //   while (Get.find<ComunicationDetailController>().isLoading.value) {
-        //     await Future.delayed(const Duration(milliseconds: 200));
-        //   }
-        // }
 
-        while (!Get.isRegistered<ComunicationDetailController>()) {
-          // Si estoy cargando, aguantarme hasta que termine de cargar
-          await Future.delayed(const Duration(milliseconds: 200));
+      var response = await filterComunicationProvider.getFiltros(
+          token: dashboardController.modules.token,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona);
+
+      if (response.ok == true) {
+        filterComunication = response.datos;
+
+        // Asignar datos a las variables reactivas
+        if (filterComunication?.estado?.isNotEmpty == true) {
+          estadosData.assignAll(filterComunication!.estado!);
+          stateSelected.value = filterComunication!.estado![0].id!;
         }
 
-        // Verificar si el controlador está cargando
-        while (Get.find<ComunicationDetailController>().isLoading.value) {
-          await Future.delayed(const Duration(milliseconds: 200));
-        }
-      }
-      // }
-
-      if (isFirst) {
-        page2 = 1;
-        noMoreData2 = false;
-      }
-      isLoading2.value = true;
-      var response = await cp.getComunications(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
-        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        tipo: 2,
-        page: page2,
-        search: searchController2.text,
-        token: dashboardController.modules.token,
-      );
-      if (response.ok) {
-        if (response.datos!.isNotEmpty) {
-          if (page2 == 1) {
-            comunicationsRead.clear();
-          }
-          if (response.datos!.length < 10) {
-            noMoreData2 = true;
-          }
-          comunicationsRead.addAll(response.datos!);
-        } else {
-          if (isFirst) {
-            comunicationsRead.clear();
-          }
-          noMoreData2 = true;
+        if (filterComunication?.categorias?.isNotEmpty == true) {
+          categoriasData.assignAll(filterComunication!.categorias!);
+          categorySelected.value = filterComunication!.categorias![0].id!;
         }
 
-        // print(listActivitiesActives);
+        if (filterComunication?.tipos?.isNotEmpty == true) {
+          tiposData.assignAll(filterComunication!.tipos!);
+          typeSelected.value = filterComunication!.tipos![0].id!;
+        }
+
+        if (filterComunication?.prioridad?.isNotEmpty == true) {
+          prioridadData.assignAll(filterComunication!.prioridad!);
+          prioritySelected.value = filterComunication!.prioridad![0].id!;
+        }
+
+        if (filterComunication?.archivos?.isNotEmpty == true) {
+          archivosData.assignAll(filterComunication!.archivos!);
+          fileSelected.value = filterComunication!.archivos![0].id!;
+        }
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -241,33 +270,38 @@ class ComunicationsController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      if (!isFirst) {
-        showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),
-          proceso: "fetchcFinishTask comunications repre",
+          proceso: "getFilters comunication personal",
           token: dashboardController.modules.token);
+      rethrow;
     }
-    isLoading2.value = false;
-    page2++;
+  }
+
+  Future<ComunicationResponse> getComunications() async {
+    return await comunicationProvider.getComunications(
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+        page: page,
+        search: searchController.text,
+        categoria: categorySelected.value != 0 ? categorySelected.value : null,
+        tipo: typeSelected.value != 0 ? typeSelected.value : null,
+        prioridad: prioritySelected.value != 0 ? prioritySelected.value : null,
+        archivo: fileSelected.value != 0 ? fileSelected.value : null,
+        estado: stateSelected.value != 0 ? stateSelected.value : null,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
+        token: dashboardController.modules.token);
   }
 
   void onSearchChanged() {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      fetchActiveTask(isFirst: true, search: true);
-    });
-  }
-
-  void onSearchChanged2() {
-    if (_debounce2?.isActive ?? false) _debounce2!.cancel();
-    _debounce2 = Timer(const Duration(milliseconds: 1000), () {
-      // Hacer la petición de búsqueda aquí
-      fetchFinishTask(isFirst: true, search: true);
+      fetchComunications(isFirst: true, search: true);
     });
   }
 
@@ -276,26 +310,19 @@ class ComunicationsController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-    fetchActiveTask(isFirst: true);
-  }
-
-  void clearSearch2() {
-    searchController2.clear();
-
-    // clear focus and close keyboard
-    Get.focusScope!.unfocus();
-    fetchFinishTask(isFirst: true);
+    fetchComunications(isFirst: true);
   }
 
   void addComunication(Comunication comunication) {
     // only push home becose is rigth now
-    coonicationsDontRead.insert(0, comunication);
+    allComunications.insert(0, comunication);
     // delete last element
 // para analizar
-    // coonicationsDontRead.removeLast();
+    // allComunications.removeLast();
   }
 
-  void onTapComunication({required Comunication comunication, bool goTochat = false}) async {
+  void onTapComunication(
+      {required Comunication comunication, bool goTochat = false}) async {
     if (Get.focusScope != null) {
       Get.focusScope!.unfocus();
     }
@@ -325,5 +352,93 @@ class ComunicationsController extends GetxController {
       Get.toNamed(Routes.comunicationDetail, arguments: comunication);
     }
     GlobalMemory.to.dataNotification = null;
+  }
+
+  // Métodos para cambiar filtros individuales
+  void onCategoryChanged(int categoryId) {
+    print("🔄 FILTRO CATEGORÍA CAMBIADO: $categoryId");
+    // Si ya está seleccionado el mismo filtro, cambiar a "Todos" (0)
+    if (categorySelected.value == categoryId && categoryId != 0) {
+      categorySelected.value = 0;
+      print("🔄 FILTRO CATEGORÍA TOGGLE: Cambiado a 'Todos'");
+    } else {
+      categorySelected.value = categoryId;
+    }
+    fetchOnchangeFilters();
+  }
+
+  void onTypeChanged(int typeId) {
+    print("🔄 FILTRO TIPO CAMBIADO: $typeId");
+    // Si ya está seleccionado el mismo filtro, cambiar a "Todos" (0)
+    if (typeSelected.value == typeId && typeId != 0) {
+      typeSelected.value = 0;
+      print("🔄 FILTRO TIPO TOGGLE: Cambiado a 'Todos'");
+    } else {
+      typeSelected.value = typeId;
+    }
+    fetchOnchangeFilters();
+  }
+
+  void onPriorityChanged(int priorityId) {
+    print("🔄 FILTRO PRIORIDAD CAMBIADO: $priorityId");
+    // Si ya está seleccionado el mismo filtro, cambiar a "Todos" (0)
+    if (prioritySelected.value == priorityId && priorityId != 0) {
+      prioritySelected.value = 0;
+      print("🔄 FILTRO PRIORIDAD TOGGLE: Cambiado a 'Todos'");
+    } else {
+      prioritySelected.value = priorityId;
+    }
+    fetchOnchangeFilters();
+  }
+
+  void onFileChanged(int fileId) {
+    print("🔄 FILTRO ARCHIVO CAMBIADO: $fileId");
+    // Si ya está seleccionado el mismo filtro, cambiar a "Todos" (0)
+    if (fileSelected.value == fileId && fileId != 0) {
+      fileSelected.value = 0;
+      print("🔄 FILTRO ARCHIVO TOGGLE: Cambiado a 'Todos'");
+    } else {
+      fileSelected.value = fileId;
+    }
+    fetchOnchangeFilters();
+  }
+
+  void onStateChanged(int stateId) {
+    print("🔄 FILTRO ESTADO CAMBIADO: $stateId");
+    // Si ya está seleccionado el mismo filtro, cambiar a "Todos" (0)
+    if (stateSelected.value == stateId && stateId != 0) {
+      stateSelected.value = 0;
+      print("🔄 FILTRO ESTADO TOGGLE: Cambiado a 'Todos'");
+    } else {
+      stateSelected.value = stateId;
+    }
+    fetchOnchangeFilters();
+  }
+
+  void onDateChanged(String date) {
+    print("🔄 FILTRO FECHA CAMBIADO: $date");
+    // Para fechas, si es la misma fecha, limpiar
+    if (dateSelected.value == date && date.isNotEmpty) {
+      dateSelected.value = "";
+      print("🔄 FILTRO FECHA TOGGLE: Limpiado");
+    } else {
+      dateSelected.value = date;
+    }
+    fetchOnchangeFilters();
+  }
+
+  void clearAllFilters() {
+    categorySelected.value = 0; // 0 = "Todos"
+    typeSelected.value = 0; // 0 = "Todos"
+    prioritySelected.value = 0; // 0 = "Todos"
+    fileSelected.value = 0; // 0 = "Todos"
+    stateSelected.value = 0; // 0 = "Todos"
+
+    searchController.clear();
+    dateSelected.value = "";
+
+    print("✅ FILTROS LIMPIADOS - TODOS EN 0 (TODOS)");
+
+    fetchOnchangeFilters();
   }
 }

@@ -20,20 +20,41 @@ class DashboardView extends StatelessWidget {
 
   DashboardView({super.key});
 
-  Module get moduleSelected =>
-      controller.modulesMain.firstWhere((element) => controller.idModuleSelected.value == element.id);
-  bool get isComunicationPersonal => moduleSelected.nombreModulo == "comunicacion_personal";
-  bool get isPrincipal => moduleSelected.modulo.toLowerCase() == "principal";
+  Module get moduleSelected => controller.modulesMain
+      .firstWhere((element) => controller.idModuleSelected.value == element.id);
+  bool get isComunicationPersonal =>
+      moduleSelected.nombreModulo == "comunicacion_personal";
 
-  // si estoy en el mudulo de comunicaciones del representante
-  bool get isComunicationRepresentative => moduleSelected.modulo == "Mis comunicaciones";
+  // si estoy en el módulo de comunicaciones del representante (verifica por nombreModulo)
+  bool get isCommunicationRepresentativeByName =>
+      moduleSelected.nombreModulo == "local_post_office";
+
+  // si estoy en el módulo de comunicaciones del representante (verifica por modulo)
+  bool get isCommunicationRepresentativeByModule =>
+      moduleSelected.modulo == "Mis comunicaciones";
+
+  // Getter principal para determinar si estamos en la vista de comunicaciones del representante
+  bool get isCommunicationRepresentative {
+    // Debug prints para ver qué valores tienen los módulos
+    // print('DEBUG - ${GlobalMemory.to.}');
+
+    bool byName = isCommunicationRepresentativeByName;
+    bool byModule = isCommunicationRepresentativeByModule;
+    bool result = byName || byModule;
+
+    return result;
+  }
+
+  bool get isPrincipal => moduleSelected.modulo.toLowerCase() == "principal";
 
   // muestra o nmo el boton de crear comunicacion
   // bool get showCreateComunicationRepresentative =>
   @override
   Widget build(BuildContext context) {
     return UpgradeAlert(
-      dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
+      dialogStyle: Platform.isIOS
+          ? UpgradeDialogStyle.cupertino
+          : UpgradeDialogStyle.material,
       showIgnore: false,
       showLater: false,
       upgrader: Upgrader(
@@ -55,11 +76,16 @@ class DashboardView extends StatelessWidget {
                     ? Obx(
                         () => MyAppBarWidget(
                           showChangeRepresentative: true,
-                          partials: controller.idModuleSelected.value == 1 || controller.idModuleSelected.value == 7
+                          partials: controller.idModuleSelected.value == 1 ||
+                                  controller.idModuleSelected.value == 7
                               ? null
-                              : Get.find<HomePersonalController>().isLoadingDP.value
+                              : Get.find<HomePersonalController>()
+                                      .isLoadingDP
+                                      .value
                                   ? []
-                                  : Get.find<HomePersonalController>().dataPartial?.parciales,
+                                  : Get.find<HomePersonalController>()
+                                      .dataPartial
+                                      ?.parciales,
                         ),
                       )
                     : MyAppBarWidget(
@@ -74,8 +100,10 @@ class DashboardView extends StatelessWidget {
                       children: [
                         ...controller.modulesMain // call all my modules
                             .map((e) => GlobalMemory.to.isPersonal
-                                ? myModulesPersonal[e.icono] ?? const Center(child: Text('no hay widget'))
-                                : myModules[e.icono] ?? const Center(child: Text('no hay widget')))
+                                ? myModulesPersonal[e.icono] ??
+                                    const Center(child: Text('no hay widget'))
+                                : myModules[e.icono] ??
+                                    const Center(child: Text('no hay widget')))
                             .toList()
                             .cast<Widget>(),
                       ],
@@ -132,35 +160,61 @@ class DashboardView extends StatelessWidget {
           floatingActionButton: GlobalMemory.to.isPersonal
               ? Obx(
                   () => isComunicationPersonal &&
-                          moduleSelected.modulosDetalle!.first.actividades.first.privilegios.first.registrar
+                          moduleSelected.modulosDetalle!.first.actividades.first
+                              .privilegios.first.registrar
                       ? SizedBox(
                           width: 51,
                           height: 51,
                           child: FloatingActionButton(
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
                             backgroundColor: Get.theme.colorScheme.primary,
                             foregroundColor: Get.theme.colorScheme.surface,
-                            onPressed: () => Get.toNamed(Routes.personalCreateComunication,
-                                arguments: Get.find<PersonalComunicationController>().isPersonal),
+                            onPressed: () => Get.toNamed(
+                                Routes.personalCreateComunication,
+                                arguments:
+                                    Get.find<PersonalComunicationController>()
+                                        .isPersonal),
                             child: const Icon(Icons.edit_outlined),
                           ),
                         )
                       : GlobalMemory.to.isPersonal &&
                               isPrincipal &&
                               (controller.modulesMain
-                                      .firstWhereOrNull((element) => element.id == 13)
+                                      .firstWhereOrNull(
+                                          (element) => element.id == 13)
                                       ?.modulosDetalle!
                                       .isNotEmpty ??
                                   false)
                           ? SpeedDialPersonalWidget(
                               modulosDetalle: controller.modulesMain
-                                      .firstWhereOrNull((element) => element.id == 13)
+                                      .firstWhereOrNull(
+                                          (element) => element.id == 13)
                                       ?.modulosDetalle! ??
                                   [],
                             )
                           : const SizedBox.shrink(),
                 )
-              : null
+              : Obx(
+                  // antes null
+                  () => isCommunicationRepresentative &&
+                          moduleSelected.modulosDetalle!.first.actividades.first
+                              .privilegios.first.registrar
+                      ? SizedBox(
+                          width: 51,
+                          height: 51,
+                          child: FloatingActionButton(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
+                            backgroundColor: Get.theme.colorScheme.primary,
+                            foregroundColor: Get.theme.colorScheme.surface,
+                            onPressed: () =>
+                                Get.toNamed(Routes.createComunication),
+                            child: const Icon(Icons.edit_outlined),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                )
 
           // Obx(() => isComunicationRepresentative
           //     ? SizedBox(

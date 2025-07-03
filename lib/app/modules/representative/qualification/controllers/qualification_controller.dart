@@ -51,7 +51,8 @@ class QualificationController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+          showSnackBar('¡No tienes conexión a internet!',
+              type: TypeSnackBar.warning);
           // refreshController.refreshCompleted();
           return;
         }
@@ -61,7 +62,8 @@ class QualificationController extends GetxController {
       // }
       var response = await pp.getPartials(
         idPediodo: dashboardController.representativeSelected!.idperiodo,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       // sort by date desc
@@ -123,6 +125,7 @@ class QualificationController extends GetxController {
       isLoading.value = false;
     } catch (e, s) {
       if (kDebugMode) {
+        // "type 'Null' is not a subtype of type 'FutureOr<PartialResponseModel>'"
         print(e);
       }
       if (!isFirst) {
@@ -141,7 +144,8 @@ class QualificationController extends GetxController {
 
   void onchangePartial(String? value) async {
     if (value != null) {
-      partialSelected = partials.firstWhere((element) => element.id == int.parse(value));
+      partialSelected =
+          partials.firstWhere((element) => element.id == int.parse(value));
       idPartialSelected.value = value;
     }
     await fetchNotes();
@@ -159,7 +163,8 @@ class QualificationController extends GetxController {
       // throw Exception('Error forzado');
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -171,7 +176,8 @@ class QualificationController extends GetxController {
       // await 3.delay();
       var response = await np.getNotes(
         idPediodo: dashboardController.representativeSelected!.idperiodo,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idmatricula: dashboardController.representativeSelected!.idmatricula,
         idmodalidadDetalle: partialSelected.idmodalidadDetalle,
         idparcial: idPartialSelected.value,
@@ -193,7 +199,8 @@ class QualificationController extends GetxController {
         print(e);
       }
       // si en los modulos tengo el modulo de qualificacion
-      if (dashboardController.modulesMain.any((element) => element.icono == 'emoji_events')) {
+      if (dashboardController.modulesMain
+          .any((element) => element.icono == 'emoji_events')) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
       saveError(
