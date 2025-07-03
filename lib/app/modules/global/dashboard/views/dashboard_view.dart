@@ -1,16 +1,15 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/widgets/chat_speed_dial_widget.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/global/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
-import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/utils/modules.dart';
 import 'package:elize/app/modules/utils/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:upgrader/upgrader.dart';
@@ -162,21 +161,8 @@ class DashboardView extends StatelessWidget {
                   () => isComunicationPersonal &&
                           moduleSelected.modulosDetalle!.first.actividades.first
                               .privilegios.first.registrar
-                      ? SizedBox(
-                          width: 51,
-                          height: 51,
-                          child: FloatingActionButton(
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10)),
-                            backgroundColor: Get.theme.colorScheme.primary,
-                            foregroundColor: Get.theme.colorScheme.surface,
-                            onPressed: () => Get.toNamed(
-                                Routes.personalCreateComunication,
-                                arguments:
-                                    Get.find<PersonalComunicationController>()
-                                        .isPersonal),
-                            child: const Icon(Icons.edit_outlined),
-                          ),
+                      ? ChatSpeedDialWidget(
+                          isPersonal: true,
                         )
                       : GlobalMemory.to.isPersonal &&
                               isPrincipal &&
@@ -196,22 +182,11 @@ class DashboardView extends StatelessWidget {
                           : const SizedBox.shrink(),
                 )
               : Obx(
-                  // antes null
                   () => isCommunicationRepresentative &&
                           moduleSelected.modulosDetalle!.first.actividades.first
                               .privilegios.first.registrar
-                      ? SizedBox(
-                          width: 51,
-                          height: 51,
-                          child: FloatingActionButton(
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10)),
-                            backgroundColor: Get.theme.colorScheme.primary,
-                            foregroundColor: Get.theme.colorScheme.surface,
-                            onPressed: () =>
-                                Get.toNamed(Routes.createComunication),
-                            child: const Icon(Icons.edit_outlined),
-                          ),
+                      ? ChatSpeedDialWidget(
+                          isPersonal: false,
                         )
                       : const SizedBox.shrink(),
                 )

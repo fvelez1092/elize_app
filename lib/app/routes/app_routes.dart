@@ -60,6 +60,7 @@ abstract class Routes {
   static const comunicationChat = _Paths.comunicationChat;
   static const personalComunicationChat = _Paths.personalComunicationChat;
   static const createComunication = _Paths.createComunication;
+  static const chatList = _Paths.chatList;
 }
 
 abstract class _Paths {
@@ -119,4 +120,5 @@ abstract class _Paths {
   static const comunicationChat = '/comunication-chat';
   static const personalComunicationChat = '/personal-comunication-chat';
   static const createComunication = '/create-comunication';
+  static const chatList = '/chat-list';
 }
