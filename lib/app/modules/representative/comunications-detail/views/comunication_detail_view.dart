@@ -371,13 +371,11 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             const SizedBox(height: 10),
             Text(
               formatDate(
-                initialText: !(controller.comunication.enviarRespuesta ?? true)
-                    ? "La comunicación se cerró"
-                    : "La comunicación se cerrará automáticamente el",
+                initialText: _getCloseMessageText(),
                 date: controller.comunication.fechaCaducidad!,
               ),
               style: TextStyle(
-                  color: !(controller.comunication.enviarRespuesta ?? true)
+                  color: _isDatePast()
                       ? ColorsApp.success
                       : Get.theme.colorScheme.primaryContainer,
                   fontStyle: FontStyle.italic),
@@ -444,5 +442,26 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   fontWeight: FontWeight.w600,
                   color: ColorsApp.titleDrawer),
         ));
+  }
+
+  /// Determina si la fecha de caducidad ya pasó
+  bool _isDatePast() {
+    if (controller.comunication.fechaCaducidad == null) return false;
+    return DateTime.now().isAfter(controller.comunication.fechaCaducidad!);
+  }
+
+  /// Obtiene el texto apropiado para el mensaje de cierre
+  String _getCloseMessageText() {
+    if (controller.comunication.fechaCaducidad == null) {
+      return "La comunicación";
+    }
+
+    bool isPast = _isDatePast();
+
+    if (isPast) {
+      return "La comunicación se cerró el";
+    } else {
+      return "La comunicación se cerrará automáticamente el";
+    }
   }
 }

@@ -91,8 +91,26 @@ class ComunicationProvider extends GetConnect {
     );
 
     try {
-      print("🚀 Comunications fetched successfully: ${response.body}");
-      return ComunicationResponse.fromJson(response.body);
+      print("🚀 Raw response from backend: ${response.body}");
+
+      var parsedResponse = ComunicationResponse.fromJson(response.body);
+
+      // Debug: Imprimir información de las primeras comunicaciones
+      if (parsedResponse.datos?.isNotEmpty == true) {
+        print("🔍 DEBUG First communication:");
+        var firstCom = parsedResponse.datos!.first;
+        print("   ID: ${firstCom.id}");
+        print("   Asunto: '${firstCom.asunto}'");
+        print("   idcategoria: ${firstCom.idcategoria}");
+        print("   categoria: '${firstCom.categoria}'");
+        print("   visto: ${firstCom.visto}");
+        print("   emisor: '${firstCom.emisor}'");
+        print("   ---");
+      }
+
+      print(
+          "🚀 Comunications parsed successfully with ${parsedResponse.datos?.length ?? 0} items");
+      return parsedResponse;
     } catch (e) {
       print("🚨 Error parsing getComunications: $e");
       return ComunicationResponse(

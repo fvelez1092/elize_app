@@ -255,15 +255,14 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 formatDate(
-                  initialText: !(pc.comunication.enviarRespuesta ?? true)
-                    ? "La comunicación se cerró"
-                    :  "La comunicación se cerrará automáticamente el",
+                  initialText:
+                      _getCloseMessageText(pc.comunication.fechaCaducidad!),
                   date: pc.comunication.fechaCaducidad!,
                 ),
                 style: TextStyle(
-                    color: !(pc.comunication.enviarRespuesta ?? true)
-                      ? ColorsApp.success
-                      : Get.theme.colorScheme.primaryContainer,
+                    color: _isDatePast(pc.comunication.fechaCaducidad!)
+                        ? ColorsApp.success
+                        : Get.theme.colorScheme.primaryContainer,
                     fontStyle: FontStyle.italic),
               ),
             ]
@@ -306,5 +305,21 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
         ),
       ),
     ];
+  }
+
+  /// Determina si la fecha de caducidad ya pasó
+  bool _isDatePast(DateTime fechaCaducidad) {
+    return DateTime.now().isAfter(fechaCaducidad);
+  }
+
+  /// Obtiene el texto apropiado para el mensaje de cierre
+  String _getCloseMessageText(DateTime fechaCaducidad) {
+    bool isPast = _isDatePast(fechaCaducidad);
+
+    if (isPast) {
+      return "La comunicación se cerró el";
+    } else {
+      return "La comunicación se cerrará automáticamente el";
+    }
   }
 }

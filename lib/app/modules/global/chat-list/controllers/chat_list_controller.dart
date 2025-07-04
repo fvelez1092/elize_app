@@ -96,7 +96,7 @@ class ChatListController extends GetxController {
           id: 1,
           participantName: 'María González',
           participantRole: 'Representante de Juan González',
-          lastMessage: 'Gracias por la información sobr...',
+          lastMessage: 'Gracias por la información...',
           lastMessageTime: DateTime.now().subtract(const Duration(minutes: 15)),
           isUnread: true,
           studentId: 101,

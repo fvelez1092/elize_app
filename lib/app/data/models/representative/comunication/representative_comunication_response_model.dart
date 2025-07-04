@@ -50,9 +50,7 @@ class Comunication {
     this.emisor,
     this.tipo,
     this.detalle,
-    //  this.comunicado,
     this.fechaComunicacion,
-    //  this.comunicado2,
     this.prioridadComunicacion,
     this.visto,
     this.archivos,
@@ -61,6 +59,22 @@ class Comunication {
     this.respuestas,
     this.enviarRespuesta,
     this.fechaCaducidad,
+    // Campos esenciales para etiquetas
+    this.categoria,
+    this.idcategoria,
+    this.borrador,
+    this.programado,
+    this.favorito,
+    this.importante,
+    this.papelera,
+    // Campos esenciales para destinatarios y estado de visto
+    this.totalReceptores,
+    this.totalVistos,
+    this.totalNoVistos,
+    this.nombreReceptor,
+    this.idprioridad,
+    // Solo si vienen del mismo endpoint
+    this.comunicacionesDetalle,
   });
 
   int? id;
@@ -69,17 +83,33 @@ class Comunication {
   String? emisor;
   String? tipo;
   String? detalle;
-  // String comunicado;
   DateTime? fechaComunicacion;
-  // DateTime? comunicado2;
   PrioridadComunicacion? prioridadComunicacion;
   bool? visto;
   dynamic archivos;
   bool? respuesta;
-  // solo por la notificacion qu eme llega una, para encolar
   List<Respuesta>? respuestas;
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
+
+  // Campos esenciales para etiquetas
+  String? categoria; // "Enviado", "Recibido", etc.
+  int? idcategoria; // 1 = recibido, 2 = enviado, etc.
+  bool? borrador; // Si está en borrador
+  bool? programado; // Si está programado
+  bool? favorito; // Si está marcado como favorito
+  bool? importante; // Si está marcado como importante
+  bool? papelera; // Si está en papelera
+  
+  // Campos esenciales para destinatarios y estado de visto
+  int? totalReceptores; // Total de personas que recibieron
+  int? totalVistos; // Cuántos ya lo vieron
+  int? totalNoVistos; // Cuántos no lo han visto
+  String? nombreReceptor; // Nombre del receptor (para individuales)
+  int? idprioridad; // ID de prioridad (1=normal, 2=preocupante, 3=urgente)
+  
+  // Lista de destinatarios con estado de visto (solo si viene del mismo endpoint)
+  List<RepresentativeComunicacionDetalle>? comunicacionesDetalle;
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(
         id: json["id"] == null
@@ -114,6 +144,25 @@ class Comunication {
         fechaCaducidad: json["fechaCaducidad"] != null
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
+        // Campos esenciales para etiquetas
+        categoria: json["categoria"],
+        idcategoria: json["idcategoria"] ?? json["idCategoria"],
+        borrador: json["borrador"],
+        programado: json["programado"],
+        favorito: json["favorito"],
+        importante: json["importante"],
+        papelera: json["papelera"],
+        // Campos esenciales para destinatarios
+        totalReceptores: json["totalReceptores"],
+        totalVistos: json["totalVistos"],
+        totalNoVistos: json["totalNoVistos"],
+        nombreReceptor: json["nombreReceptor"],
+        idprioridad: json["idprioridad"] ?? json["idPrioridad"],
+        // Lista de destinatarios (solo si viene del mismo endpoint)
+        comunicacionesDetalle: json["comunicaciones_detalle"] == null
+            ? null
+            : List<RepresentativeComunicacionDetalle>.from(json["comunicaciones_detalle"]!
+                .map((x) => RepresentativeComunicacionDetalle.fromJson(x))),
       );
 }
 
@@ -170,6 +219,31 @@ class DetalleComunicacion {
       };
 }
 
+/// Detalle simplificado de destinatarios para comunicaciones del representante
+class RepresentativeComunicacionDetalle {
+  String? receptor;           // Nombre del destinatario (docente/personal)
+  bool? visto;               // Si ya vio la comunicación
+  DateTime? fechaVisto;      // Cuándo la vio
+  String? vistoPlataforma;   // Desde dónde la vio (móvil, web)
+
+  RepresentativeComunicacionDetalle({
+    this.receptor,
+    this.visto,
+    this.fechaVisto,
+    this.vistoPlataforma,
+  });
+
+  factory RepresentativeComunicacionDetalle.fromJson(Map<String, dynamic> json) =>
+      RepresentativeComunicacionDetalle(
+        receptor: json["receptor"],
+        visto: json["visto"],
+        fechaVisto: json["fechaVisto"] == null
+            ? null
+            : DateTime.tryParse(json["fechaVisto"]),
+        vistoPlataforma: json["vistoPlataforma"],
+      );
+}
+
 enum PrioridadComunicacion {
   normal,
   preocupante,
@@ -180,7 +254,7 @@ final prioridadComunicacionValues = EnumValues({
   "NORMAL": PrioridadComunicacion.normal,
   "PREOCUPANTE": PrioridadComunicacion.preocupante,
   "URGENTE": PrioridadComunicacion.urgente,
-  // Agregamos variaciones comunes que puede enviar el backend
+  // Variaciones comunes del backend
   "Normal": PrioridadComunicacion.normal,
   "Preocupante": PrioridadComunicacion.preocupante,
   "Urgente": PrioridadComunicacion.urgente,
