@@ -91,7 +91,8 @@ class ComunicationProvider extends GetConnect {
     );
 
     try {
-      print("🚀 Raw response from backend: ${response.body}");
+      print(
+          "🚀 [GET_COMUNICATIONS] Raw response from backend: ${response.body}");
 
       var parsedResponse = ComunicationResponse.fromJson(response.body);
 
@@ -104,8 +105,25 @@ class ComunicationProvider extends GetConnect {
         print("   idcategoria: ${firstCom.idcategoria}");
         print("   categoria: '${firstCom.categoria}'");
         print("   visto: ${firstCom.visto}");
+        print("   respuesta: ${firstCom.respuesta}");
+        print("   enviarRespuesta: ${firstCom.enviarRespuesta}");
         print("   emisor: '${firstCom.emisor}'");
         print("   ---");
+
+        // Debug: Buscar comunicaciones con respuesta: true
+        var comunicacionesConRespuesta = parsedResponse.datos!
+            .where((com) => com.respuesta == true)
+            .toList();
+        if (comunicacionesConRespuesta.isNotEmpty) {
+          print(
+              "🔥 COMUNICACIONES CON RESPUESTA=TRUE (${comunicacionesConRespuesta.length}):");
+          for (var com in comunicacionesConRespuesta.take(3)) {
+            print(
+                "   📝 ${com.asunto} -> respuesta: ${com.respuesta}, enviarRespuesta: ${com.enviarRespuesta}");
+          }
+        } else {
+          print("⚠️ NO se encontraron comunicaciones con respuesta=true");
+        }
       }
 
       print(
@@ -138,7 +156,23 @@ class ComunicationProvider extends GetConnect {
     );
 
     try {
-      return ComunicationResponse.fromJson(response.body);
+      print("🚀 [GET_DETALLE] Raw response from backend: ${response.body}");
+
+      var parsedResponse = ComunicationResponse.fromJson(response.body);
+
+      // Debug: Imprimir información específica del detalle
+      if (parsedResponse.datos?.isNotEmpty == true) {
+        var detalle = parsedResponse.datos!.first;
+        print("🔍 [GET_DETALLE] Communication detail:");
+        print("   ID: ${detalle.id}");
+        print("   Asunto: '${detalle.asunto}'");
+        print("   respuesta: ${detalle.respuesta}");
+        print("   enviarRespuesta: ${detalle.enviarRespuesta}");
+        print("   visto: ${detalle.visto}");
+        print("   ---");
+      }
+
+      return parsedResponse;
     } catch (e) {
       print("🚨 Error parsing getDetalle: $e");
       return ComunicationResponse(

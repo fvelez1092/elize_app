@@ -48,18 +48,30 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.inverseSurface,
-        floatingActionButton: (controller.comunication.respuesta ?? false) &&
-                (controller.comunication.enviarRespuesta ?? false)
-            ? FloatingActionButton(
-                onPressed: () => Get.toNamed(Routes.comunicationChat,
-                    arguments: controller.comunication),
-                backgroundColor: Get.theme.colorScheme.primary,
-                child: Icon(
-                  Icons.chat_outlined,
-                  color: Get.theme.colorScheme.surface,
-                ),
-              )
-            : null,
+        floatingActionButton: () {
+          bool respuesta = controller.comunication.respuesta ?? false;
+          bool enviarRespuesta =
+              controller.comunication.enviarRespuesta ?? false;
+          bool shouldShow = respuesta && enviarRespuesta;
+
+          print('[DEBUG] FloatingActionButton en Representante:');
+          print('  respuesta: $respuesta');
+          print('  enviarRespuesta: $enviarRespuesta');
+          print('  shouldShow: $shouldShow');
+          print('  asunto: ${controller.comunication.asunto}');
+
+          return shouldShow
+              ? FloatingActionButton(
+                  onPressed: () => Get.toNamed(Routes.comunicationChat,
+                      arguments: controller.comunication),
+                  backgroundColor: Get.theme.colorScheme.primary,
+                  child: Icon(
+                    Icons.chat_outlined,
+                    color: Get.theme.colorScheme.surface,
+                  ),
+                )
+              : null;
+        }(),
         body: SafeArea(
           child: Column(children: [
             MyAppBarWidget(
