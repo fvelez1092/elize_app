@@ -1,5 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
@@ -94,8 +96,7 @@ class ChatListController extends GetxController {
           id: 1,
           participantName: 'María González',
           participantRole: 'Representante de Juan González',
-          lastMessage:
-              'Gracias por la información sobre la tarea de matemáticas',
+          lastMessage: 'Gracias por la información sobr...',
           lastMessageTime: DateTime.now().subtract(const Duration(minutes: 15)),
           isUnread: true,
           studentId: 101,
@@ -104,8 +105,7 @@ class ChatListController extends GetxController {
           id: 2,
           participantName: 'Carlos Pérez',
           participantRole: 'Representante de Ana Pérez',
-          lastMessage:
-              'Buenos días, quisiera consultar sobre las calificaciones',
+          lastMessage: 'Buenos días, quisiera consultar...',
           lastMessageTime: DateTime.now().subtract(const Duration(hours: 2)),
           isUnread: false,
           studentId: 102,
@@ -162,12 +162,123 @@ class ChatListController extends GetxController {
     }
   }
 
-  /// Inicia un nuevo chat
-  void startNewChat() {
-    // TODO: Implementar selección de destinatarios en Fase 2
+  /// Inicia un nuevo chat navegando a la selección de destinatarios
+  void startNewChat() async {
+    try {
+      if (kDebugMode) {
+        print('🚀 Iniciando nuevo chat...');
+      }
+
+      // TODO: En implementación real, cargar usuarios disponibles desde API
+      // Por ahora usamos datos mock para demostrar la funcionalidad
+      final mockUsers = _createMockUsers();
+
+      if (kDebugMode) {
+        print('📋 Usuarios mock creados: ${mockUsers.length}');
+        print('🎯 Navegando a: ${Routes.chatRecipientSelection}');
+      }
+
+      final selectedUsers = await Get.toNamed(
+        Routes.chatRecipientSelection,
+        arguments: {
+          'users': mockUsers,
+          'title': 'Nuevo Chat',
+          'searchMultiple': true,
+        },
+      );
+
+      if (kDebugMode) {
+        print('✅ Resultado de selección: $selectedUsers');
+      }
+
+      if (selectedUsers != null && selectedUsers is List<Repector>) {
+        _createChatWithUsers(selectedUsers);
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('❌ Error al iniciar nuevo chat: $e');
+      }
+      showSnackBar(
+        'Error al cargar destinatarios',
+        type: TypeSnackBar.error,
+      );
+    }
+  }
+
+  /// Crea usuarios mock para la demo (temporal)
+  RxList<Repector> _createMockUsers() {
+    if (GlobalMemory.to.isPersonal) {
+      // Personal puede chatear con estudiantes y representantes
+      return [
+        Repector(
+          nombre: 'María González',
+          cargo: 'Representante',
+          cursoParalelo: 'Juan González - 5to A',
+          idPersona: 201,
+          selected: false.obs,
+        ),
+        Repector(
+          nombre: 'Carlos Pérez',
+          cargo: 'Representante',
+          cursoParalelo: 'Ana Pérez - 3ro B',
+          idPersona: 202,
+          selected: false.obs,
+        ),
+        Repector(
+          nombre: 'Ana López',
+          cargo: 'Estudiante',
+          cursoParalelo: '6to A',
+          idPersona: 203,
+          selected: false.obs,
+        ),
+      ].obs;
+    } else {
+      // Representantes pueden chatear con personal
+      return [
+        Repector(
+          nombre: 'Prof. Luis Ramírez',
+          cargo: 'Docente de Matemáticas',
+          cursoParalelo: '5to A',
+          idPersona: 301,
+          selected: false.obs,
+        ),
+        Repector(
+          nombre: 'Prof. Elena Torres',
+          cargo: 'Docente de Lengua',
+          cursoParalelo: '5to A',
+          idPersona: 302,
+          selected: false.obs,
+        ),
+        Repector(
+          nombre: 'Dra. Carmen Silva',
+          cargo: 'Coordinadora Académica',
+          cursoParalelo: 'Primaria',
+          idPersona: 303,
+          selected: false.obs,
+        ),
+      ].obs;
+    }
+  }
+
+  /// Crea chats con los usuarios seleccionados
+  void _createChatWithUsers(List<Repector> users) {
+    for (final user in users) {
+      final newChat = ActiveChat(
+        id: DateTime.now().millisecondsSinceEpoch + user.idPersona!,
+        participantName: user.nombre ?? 'Usuario desconocido',
+        participantRole: user.cargo,
+        lastMessage: 'Chat iniciado',
+        lastMessageTime: DateTime.now(),
+        isUnread: false,
+        studentId: user.idPersona,
+      );
+
+      activeChats.insert(0, newChat);
+    }
+
     showSnackBar(
-      'Función en desarrollo - Fase 2',
-      type: TypeSnackBar.info,
+      'Chat${users.length > 1 ? 's' : ''} creado${users.length > 1 ? 's' : ''} exitosamente',
+      type: TypeSnackBar.success,
     );
   }
 

@@ -1,14 +1,17 @@
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
+import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
 
 /// Widget de botón flotante con animación para módulo de comunicaciones
 ///
-/// Proporciona dos opciones:
-/// 1. Crear Comunicación (funcionalidad existente)
-/// 2. Abrir Chats (nueva funcionalidad P2P)
+/// Replicado del diseño de SpeedDialPersonalWidget del dashboard con:
+/// - Mismo estilo visual y comportamiento
+/// - Sub-botones con bordes rectangulares redondeados
+/// - Ícono de menú/close (no calendario/X como se sugirió originalmente)
+/// - Colores y espaciado consistentes
 class ChatSpeedDialWidget extends StatelessWidget {
   final bool isPersonal;
 
@@ -20,109 +23,97 @@ class ChatSpeedDialWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SpeedDial(
-      // Configuración de animación
-      animatedIcon: AnimatedIcons.add_event,
+      // Configuración de animación - igual que dashboard
+      animatedIcon: AnimatedIcons.menu_close,
       animatedIconTheme: const IconThemeData(size: 25.0),
 
-      // Configuración de apariencia
+      // Configuración de apariencia - igual que dashboard
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Get.theme.colorScheme.surface,
+      foregroundColor: Colors.white,
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
 
-      // Configuración de espaciado
+      // Configuración de espaciado - igual que dashboard
       spacing: 10,
       spaceBetweenChildren: 7,
       childrenButtonSize: const Size(43, 53),
       buttonSize: const Size(51, 51),
 
-      // Configuración de comportamiento
+      // Configuración de comportamiento - igual que dashboard
       closeManually: false,
-      curve: Curves.easeInOut,
-      overlayColor: Colors.black,
-      overlayOpacity: 0.4,
+      curve: Curves.bounceIn,
+      overlayColor: Colors.white,
+      overlayOpacity: 0.92,
 
-      // Tooltip
+      // Configuración de eventos
+      onOpen: () {},
+      onClose: () {},
+
       tooltip: 'Opciones de Comunicación',
       heroTag: 'chat-speed-dial-hero-tag',
 
       children: [
-        // Opción 1: Crear Comunicación (existente)
+        // Opción 1: Crear Comunicación (existente) - estilo dashboard
         SpeedDialChild(
           child: Icon(
             Icons.edit_outlined,
-            size: 22,
-            color: Get.theme.colorScheme.onSurface,
+            size: 25,
+            color: ColorsApp.black,
           ),
-          backgroundColor: Get.theme.colorScheme.surface,
+          backgroundColor: ColorsApp.speelchildColor,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          elevation: 4,
+          elevation: 0,
           label: 'Crear Comunicación',
           labelWidget: Container(
             margin: const EdgeInsets.only(right: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: Get.theme.colorScheme.surface,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
               'Crear Comunicación',
               style: TextStyle(
-                color: Get.theme.colorScheme.onSurface,
+                color: Get.theme.colorScheme.onPrimary,
                 fontSize: Get.height < 750 ? 13 : 15,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
               ),
+              textAlign: TextAlign.center,
             ),
           ),
+          visible: true,
           onTap: () => _navigateToCreateCommunication(),
         ),
 
-        // Opción 2: Abrir Chats (nuevo)
+        // Opción 2: Abrir Chats (nuevo) - estilo dashboard
         SpeedDialChild(
           child: Icon(
             Icons.chat_outlined,
-            size: 22,
-            color: Get.theme.colorScheme.onSurface,
+            size: 25,
+            color: ColorsApp.black,
           ),
-          backgroundColor: Get.theme.colorScheme.surface,
+          backgroundColor: ColorsApp.speelchildColor,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          elevation: 4,
+          elevation: 0,
           label: 'Abrir Chats',
           labelWidget: Container(
             margin: const EdgeInsets.only(right: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: Get.theme.colorScheme.surface,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
               'Abrir Chats',
               style: TextStyle(
-                color: Get.theme.colorScheme.onSurface,
+                color: Get.theme.colorScheme.onPrimary,
                 fontSize: Get.height < 750 ? 13 : 15,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
               ),
+              textAlign: TextAlign.center,
             ),
           ),
+          visible: true,
           onTap: () => _navigateToChatList(),
         ),
       ],
+
+      // Ícono principal - usar + como en dashboard
+      child: const Icon(Icons.add),
     );
   }
 
@@ -145,7 +136,6 @@ class ChatSpeedDialWidget extends StatelessWidget {
 
   /// Navega a la vista de lista de chats (nueva funcionalidad)
   void _navigateToChatList() {
-    // TODO: Implementar en Fase 1 - Vista base
     Get.toNamed(Routes.chatList);
   }
 }

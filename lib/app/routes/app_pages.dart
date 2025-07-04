@@ -19,6 +19,8 @@ import '../modules/global/change-registers/bindings/change_registers_binding.dar
 import '../modules/global/change-registers/views/change_registers_view.dart';
 import '../modules/global/chat-list/bindings/chat_list_binding.dart';
 import '../modules/global/chat-list/views/chat_list_view.dart';
+import '../modules/global/chat-recipient-selection/bindings/chat_recipient_selection_binding.dart';
+import '../modules/global/chat-recipient-selection/views/chat_recipient_selection_view.dart';
 import '../modules/global/dashboard/bindings/dashboard_binding.dart';
 import '../modules/global/dashboard/views/dashboard_view.dart';
 import '../modules/global/institutions/bindings/institutions_binding.dart';
@@ -437,6 +439,11 @@ class AppPages {
       name: _Paths.chatList,
       page: () => const ChatListView(),
       binding: ChatListBinding(),
+    ),
+    GetPage(
+      name: _Paths.chatRecipientSelection,
+      page: () => const ChatRecipientSelectionView(),
+      binding: ChatRecipientSelectionBinding(),
     ),
   ];
 }

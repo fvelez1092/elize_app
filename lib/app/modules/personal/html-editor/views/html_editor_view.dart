@@ -8,6 +8,7 @@ import '../controllers/html_editor_controller.dart';
 
 class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
   const MyHtmlEditorView({super.key});
+
   // var htmlinit = Get.arguments ?? '';
   // final HtmlEditorController controllerh = HtmlEditorController();
 
@@ -21,10 +22,12 @@ class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
             child: Column(
               children: [
                 MyAppBarWidget(
-                  text: "Directrices de actividad",
-                  withPadding: false,                  onPressedBack: () async {
+                  text: 'Editor de texto',
+                  withPadding: false,
+                  onPressedBack: () async {
                     // Usar el método del controlador para procesar el contenido
-                    String processedContent = await controller.getContentForStorage();
+                    String processedContent =
+                        await controller.getContentForStorage();
 
                     Get.back(
                       result: processedContent,
