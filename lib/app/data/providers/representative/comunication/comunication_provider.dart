@@ -59,7 +59,6 @@ class ComunicationProvider extends GetConnect {
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      print("🚨 [GET_DONT_READ] Error parsing: $e");
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -110,19 +109,9 @@ class ComunicationProvider extends GetConnect {
     final response = await get(url, headers: {"x-access-token": token});
 
     try {
-      print(
-          "🚀 [GET_COMUNICATIONS] Raw response from backend: ${response.body}");
-
       var parsedResponse = ComunicationResponse.fromJson(response.body);
-
-      // Debug detallado de las comunicaciones recibidas
-      _debugCommunications(parsedResponse);
-
-      print(
-          "🚀 [GET_COMUNICATIONS] Parsed successfully with ${parsedResponse.datos?.length ?? 0} items");
       return parsedResponse;
     } catch (e) {
-      print("🚨 [GET_COMUNICATIONS] Error parsing: $e");
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -149,25 +138,9 @@ class ComunicationProvider extends GetConnect {
     );
 
     try {
-      print("🚀 [GET_DETALLE] Raw response from backend: ${response.body}");
-
       var parsedResponse = ComunicationResponse.fromJson(response.body);
-
-      // Debug: Información específica del detalle
-      if (parsedResponse.datos?.isNotEmpty == true) {
-        var detalle = parsedResponse.datos!.first;
-        print("🔍 [GET_DETALLE] Communication detail:");
-        print("   ID: ${detalle.id}");
-        print("   Asunto: '${detalle.asunto}'");
-        print("   respuesta: ${detalle.respuesta}");
-        print("   enviarRespuesta: ${detalle.enviarRespuesta}");
-        print("   visto: ${detalle.visto}");
-        print("   ---");
-      }
-
       return parsedResponse;
     } catch (e) {
-      print("🚨 [GET_DETALLE] Error parsing: $e");
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -214,7 +187,6 @@ class ComunicationProvider extends GetConnect {
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      print("🚨 [SEND_RESPONSE] Error parsing: $e");
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -279,7 +251,6 @@ class ComunicationProvider extends GetConnect {
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      print("🚨 [POST_COMUNICATION] Error parsing: $e");
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -300,41 +271,6 @@ class ComunicationProvider extends GetConnect {
       return url + '&$filterName=$value';
     }
     return url;
-  }
-
-  /// Imprime información de debug detallada sobre las comunicaciones
-  ///
-  /// [response] Respuesta parseada del backend
-  void _debugCommunications(ComunicationResponse response) {
-    if (response.datos?.isNotEmpty == true) {
-      // Información de la primera comunicación
-      var firstCom = response.datos!.first;
-      print("🔍 [DEBUG] First communication:");
-      print("   ID: ${firstCom.id}");
-      print("   Asunto: '${firstCom.asunto}'");
-      print("   idcategoria: ${firstCom.idcategoria}");
-      print("   categoria: '${firstCom.categoria}'");
-      print("   visto: ${firstCom.visto}");
-      print("   respuesta: ${firstCom.respuesta}");
-      print("   enviarRespuesta: ${firstCom.enviarRespuesta}");
-      print("   emisor: '${firstCom.emisor}'");
-      print("   ---");
-
-      // Buscar comunicaciones con respuesta habilitada
-      var comunicacionesConRespuesta =
-          response.datos!.where((com) => com.respuesta == true).toList();
-
-      if (comunicacionesConRespuesta.isNotEmpty) {
-        print(
-            "🔥 [DEBUG] COMUNICACIONES CON RESPUESTA=TRUE (${comunicacionesConRespuesta.length}):");
-        for (var com in comunicacionesConRespuesta.take(3)) {
-          print(
-              "   📝 ${com.asunto} -> respuesta: ${com.respuesta}, enviarRespuesta: ${com.enviarRespuesta}");
-        }
-      } else {
-        print("⚠️ [DEBUG] NO se encontraron comunicaciones con respuesta=true");
-      }
-    }
   }
 
   /// Crea una respuesta de error estándar para manejo de excepciones

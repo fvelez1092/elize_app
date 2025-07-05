@@ -23,7 +23,7 @@ class FilterComunicationProvider extends GetConnect {
     httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
 
-    print('[FilterComunicationProvider] Provider inicializado');
+
   }
 
   /// Obtiene los filtros disponibles para comunicaciones
@@ -47,10 +47,10 @@ class FilterComunicationProvider extends GetConnect {
         },
       );
 
-      print('[FilterComunicationProvider] Filtros obtenidos exitosamente');
+
       return response.body;
     } catch (e) {
-      print('[FilterComunicationProvider] Error al obtener filtros: $e');
+
       rethrow;
     }
   }

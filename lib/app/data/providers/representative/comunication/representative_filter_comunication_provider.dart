@@ -57,13 +57,8 @@ class RepresentativeFilterComunicationProvider extends GetConnect {
 
     try {
       final response = await get(url, headers: {"x-access-token": token});
-
-      print("🔍 [GET_FILTROS] Request URL: ${httpClient.baseUrl}$url");
-      print("🔍 [GET_FILTROS] Response status: ${response.statusCode}");
-
       return FilterComunicationResponseModel.fromJson(response.body);
     } catch (e) {
-      print("🚨 [GET_FILTROS] Error: $e");
       return _createErrorResponse("Error obteniendo filtros: $e");
     }
   }

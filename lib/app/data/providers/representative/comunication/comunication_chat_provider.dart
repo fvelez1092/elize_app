@@ -65,15 +65,9 @@ class ComunicationChatProvider extends GetConnect {
         '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion&idemisor=$idemisor';
 
     try {
-      print(
-          "🚀 [GET_CHAT] Fetching chat history for communication $idcomunicacion");
-
       final response = await get(url, headers: {"x-access-token": token});
-
-      print("🚀 [GET_CHAT] Chat loaded successfully");
       return response.body;
     } catch (e) {
-      print("🚨 [GET_CHAT] Error fetching chat: $e");
       return _createErrorResponse("Error obteniendo historial de chat: $e");
     }
   }
@@ -112,15 +106,9 @@ class ComunicationChatProvider extends GetConnect {
     };
 
     try {
-      print("🚀 [SEND_CHAT] Sending message to communication $idcomunicacion");
-      print("🔍 [SEND_CHAT] Message length: ${comentario.length} characters");
-
       final response = await post('', body, headers: {"x-access-token": token});
-
-      print("🚀 [SEND_CHAT] Message sent successfully");
       return response.body;
     } catch (e) {
-      print("🚨 [SEND_CHAT] Error sending message: $e");
       return _createErrorResponse("Error enviando mensaje: $e");
     }
   }

@@ -23,8 +23,6 @@ class ComunicationReceptorsProvider extends GetConnect {
     // Configurar URL base y timeout
     httpClient.baseUrl = GlobalMemory.to.apiUrl;
     httpClient.timeout = const Duration(seconds: timeout);
-
-    print('[ComunicationReceptorsProvider] Provider inicializado');
   }
 
   /// Obtiene la lista de receptores disponibles para comunicaciones
@@ -44,9 +42,6 @@ class ComunicationReceptorsProvider extends GetConnect {
     required int isPersonal,
   }) async {
     try {
-      print(
-          '[ComunicationReceptorsProvider] Obteniendo receptores para persona: $idpersona');
-
       final response = await get(
         '$comunicationPersonalUrl/receptores?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal',
         headers: {
@@ -54,10 +49,8 @@ class ComunicationReceptorsProvider extends GetConnect {
         },
       );
 
-      print('[ComunicationReceptorsProvider] Respuesta obtenida exitosamente');
       return response.body;
     } catch (e) {
-      print('[ComunicationReceptorsProvider] Error al obtener receptores: $e');
       rethrow;
     }
   }
@@ -79,9 +72,6 @@ class ComunicationReceptorsProvider extends GetConnect {
     required int idPersonaRepresentante,
   }) async {
     try {
-      print(
-          '[ComunicationReceptorsProvider] Obteniendo personal para estudiante: $idPersonaEstudiante, representante: $idPersonaRepresentante');
-
       final response = await get(
         '$comunicationReceptorsPersonalUrl?idperiodo=$idperiodo&idinstitucion=$idinstitucion&idpersona_representante=$idPersonaRepresentante&idpersona_estudiante=$idPersonaEstudiante',
         headers: {
@@ -89,12 +79,8 @@ class ComunicationReceptorsProvider extends GetConnect {
         },
       );
 
-      print(
-          '[ComunicationReceptorsProvider] Información del personal obtenida exitosamente');
       return response.body;
     } catch (e) {
-      print(
-          '[ComunicationReceptorsProvider] Error al obtener información del personal: $e');
       rethrow;
     }
   }

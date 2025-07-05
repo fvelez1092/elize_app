@@ -30,7 +30,7 @@ class PersonalComunicationProvider extends GetConnect {
     httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
 
-    print('[PersonalComunicationProvider] Provider inicializado');
+
   }
 
   /// Obtiene la lista de comunicaciones con filtros aplicados
@@ -193,10 +193,10 @@ class PersonalComunicationProvider extends GetConnect {
         },
       );
 
-      print('[PersonalComunicationProvider] Comunicación creada exitosamente');
+
       return response.body;
     } catch (e) {
-      print('[PersonalComunicationProvider] Error al crear comunicación: $e');
+
       rethrow;
     }
   }
@@ -245,10 +245,10 @@ class PersonalComunicationProvider extends GetConnect {
         },
       );
 
-      print('[PersonalComunicationProvider] Respuesta enviada exitosamente');
+
       return response.body;
     } catch (e) {
-      print('[PersonalComunicationProvider] Error al enviar respuesta: $e');
+
       rethrow;
     }
   }
