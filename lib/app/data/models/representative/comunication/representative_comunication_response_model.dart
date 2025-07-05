@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
@@ -48,6 +49,7 @@ class Comunication {
     this.id,
     this.asunto,
     this.emisor,
+    this.idEmisor,
     this.tipo,
     this.detalle,
     this.fechaComunicacion,
@@ -55,7 +57,6 @@ class Comunication {
     this.visto,
     this.archivos,
     this.respuesta,
-    this.idEmisor,
     this.respuestas,
     this.enviarRespuesta,
     this.fechaCaducidad,
@@ -100,16 +101,45 @@ class Comunication {
   bool? favorito; // Si está marcado como favorito
   bool? importante; // Si está marcado como importante
   bool? papelera; // Si está en papelera
-  
+
   // Campos esenciales para destinatarios y estado de visto
   int? totalReceptores; // Total de personas que recibieron
   int? totalVistos; // Cuántos ya lo vieron
   int? totalNoVistos; // Cuántos no lo han visto
   String? nombreReceptor; // Nombre del receptor (para individuales)
   int? idprioridad; // ID de prioridad (1=normal, 2=preocupante, 3=urgente)
-  
+
   // Lista de destinatarios con estado de visto (solo si viene del mismo endpoint)
   List<RepresentativeComunicacionDetalle>? comunicacionesDetalle;
+
+  /// Determina si esta comunicación fue enviada por el representante actual
+  /// Estrategia: Comparar idEmisor con el ID del representante actual
+  bool get isEnviado {
+    final currentRepresentativeId = GlobalMemory.to.haveIdRepresentative();
+    if (currentRepresentativeId != null && idEmisor != null) {
+      return idEmisor == currentRepresentativeId;
+    }
+
+    // Fallback: Si no hay ID disponible, usar lógica heurística
+    // Los mensajes con respuesta=false generalmente son enviados
+    // porque no se puede responder a mensajes propios
+    return respuesta == false;
+  }
+
+  /// Determina si esta comunicación fue recibida por el representante
+  bool get isRecibido {
+    return !isEnviado;
+  }
+
+  /// Obtiene la categoría calculada basada en si es enviado o recibido
+  String get categoriaCalculada {
+    return isEnviado ? "Enviado" : "Recibido";
+  }
+
+  /// Obtiene el ID de categoría calculado
+  int get idcategoriaCalculada {
+    return isEnviado ? 2 : 1; // 1 = recibido, 2 = enviado
+  }
 
   factory Comunication.fromJson(Map<String, dynamic> json) => Comunication(
         id: json["id"] == null
@@ -161,8 +191,9 @@ class Comunication {
         // Lista de destinatarios (solo si viene del mismo endpoint)
         comunicacionesDetalle: json["comunicaciones_detalle"] == null
             ? null
-            : List<RepresentativeComunicacionDetalle>.from(json["comunicaciones_detalle"]!
-                .map((x) => RepresentativeComunicacionDetalle.fromJson(x))),
+            : List<RepresentativeComunicacionDetalle>.from(
+                json["comunicaciones_detalle"]!
+                    .map((x) => RepresentativeComunicacionDetalle.fromJson(x))),
       );
 }
 
@@ -221,10 +252,10 @@ class DetalleComunicacion {
 
 /// Detalle simplificado de destinatarios para comunicaciones del representante
 class RepresentativeComunicacionDetalle {
-  String? receptor;           // Nombre del destinatario (docente/personal)
-  bool? visto;               // Si ya vio la comunicación
-  DateTime? fechaVisto;      // Cuándo la vio
-  String? vistoPlataforma;   // Desde dónde la vio (móvil, web)
+  String? receptor; // Nombre del destinatario (docente/personal)
+  bool? visto; // Si ya vio la comunicación
+  DateTime? fechaVisto; // Cuándo la vio
+  String? vistoPlataforma; // Desde dónde la vio (móvil, web)
 
   RepresentativeComunicacionDetalle({
     this.receptor,
@@ -233,7 +264,8 @@ class RepresentativeComunicacionDetalle {
     this.vistoPlataforma,
   });
 
-  factory RepresentativeComunicacionDetalle.fromJson(Map<String, dynamic> json) =>
+  factory RepresentativeComunicacionDetalle.fromJson(
+          Map<String, dynamic> json) =>
       RepresentativeComunicacionDetalle(
         receptor: json["receptor"],
         visto: json["visto"],

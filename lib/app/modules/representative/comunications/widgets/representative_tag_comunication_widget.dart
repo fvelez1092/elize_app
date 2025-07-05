@@ -257,7 +257,7 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
   /// Determina la categoría cuando no viene del backend
   String _getCategoriaFallback() {
     // Lógica temporal hasta que el backend envíe las categorías
-    // Por ahora asumimos que todo es "Recibido" para representantes
-    return "Recibido";
+    // Por ahora asumimos que todo es "Sin categoría" para representantes
+    return "No se cargaron las categorías";
   }
 }

@@ -39,7 +39,6 @@ class ClassActivitiesController extends GetxController {
   int page2 = 1;
 
   RxList<Activitie> listActivitiesActives = <Activitie>[].obs;
-
   RxList<Activitie> listActivitiesFinish = <Activitie>[].obs;
 
   @override
