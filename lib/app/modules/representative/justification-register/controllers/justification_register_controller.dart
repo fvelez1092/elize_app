@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/providers/representative/justification_provider.dart';
 import 'package:elize/app/modules/representative/justification/controllers/justification_controller.dart';
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';

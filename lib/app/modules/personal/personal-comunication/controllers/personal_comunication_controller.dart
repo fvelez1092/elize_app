@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/filter_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/filter_comunication_provider.dart';

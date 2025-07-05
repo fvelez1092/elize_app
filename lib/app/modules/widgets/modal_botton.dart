@@ -137,34 +137,22 @@ modalBottomSelectItems(context,
                       children: list.map((e) {
                         return InkWell(
                           onTap: () {
-                            print(
-                                "🔥 MODAL TAP - Item clickeado: ${e.id}, valor actual: ${itemSelected.value}");
-
                             // Cerrar el modal primero
                             Get.back();
 
                             // Usar el callback específico si está disponible
                             if (onSelectionChanged != null) {
-                              print(
-                                  "🔥 MODAL - Usando callback específico para item: ${e.id}");
                               // Pasar el ID clickeado al método específico
                               onSelectionChanged(e.id!);
                             } else {
-                              print("🔥 MODAL - Usando callback genérico");
                               // Para callback genérico, manejamos el toggle aquí
                               int newValue;
                               if (itemSelected.value == e.id) {
                                 newValue = 0; // Cambiar a "Todos"
-                                print("🔥 MODAL - Toggle a 'Todos' (0)");
                               } else {
                                 newValue = e.id!; // Seleccionar el item actual
-                                print(
-                                    "🔥 MODAL - Seleccionando item: $newValue");
                               }
-
                               itemSelected.value = newValue;
-                              print(
-                                  "🔥 MODAL - Valor final asignado: ${itemSelected.value}");
                               Get.find<ComunicationsController>()
                                   .fetchOnchangeFilters();
                             }

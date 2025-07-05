@@ -108,8 +108,6 @@ class ComunicationWidget extends StatelessWidget {
                   if (comunication.respuesta ?? false) ...[
                     // const SizedBox(width: 5),
                     () {
-                      print(
-                          "💬 Chat icon shown for: ${comunication.asunto} (respuesta: ${comunication.respuesta})");
                       return Icon(
                         Icons.chat_outlined,
                         // color: comunication.prioridadComunicacion ==
@@ -168,12 +166,6 @@ class ComunicationWidget extends StatelessWidget {
   /// Regla: categoría = recibido && visto = false
   bool _shouldShowOrangeBorder() {
     // Debug: Imprimir valores para diagnosticar
-    print("🔍 DEBUG Border Orange:");
-    print("   ID: ${comunication.id}");
-    print("   idcategoria: ${comunication.idcategoria}");
-    print("   categoria: '${comunication.categoria}'");
-    print("   visto: ${comunication.visto}");
-    print("   asunto: '${comunication.asunto}'");
 
     // Lógica principal: comunicación recibida y no vista
     bool isRecibido = (comunication.idcategoria == 1 ||
@@ -186,14 +178,7 @@ class ComunicationWidget extends StatelessWidget {
       // Si no hay categoría definida, asumir que es recibida si no está vista
       noVisto = (comunication.visto == false);
       isRecibido = true; // Asumir recibida por defecto
-      print("   FALLBACK mode - assuming received if not seen");
     }
-
-    print("   isRecibido: $isRecibido");
-    print("   noVisto: $noVisto");
-    print("   shouldShow: ${isRecibido && noVisto}");
-    print("   ---");
-
     return isRecibido && noVisto;
   }
 

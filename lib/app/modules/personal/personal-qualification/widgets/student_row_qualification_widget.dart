@@ -1,4 +1,4 @@
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/modules/personal/personal-qualification/controllers/personal_qualification_controller.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';

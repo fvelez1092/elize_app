@@ -1,4 +1,4 @@
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

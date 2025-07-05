@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:get/get.dart';

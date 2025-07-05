@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/note_response_model.dart';
 import 'package:elize/app/data/models/representative/partial_response_model.dart';
 import 'package:elize/app/data/providers/representative/note_provider.dart';

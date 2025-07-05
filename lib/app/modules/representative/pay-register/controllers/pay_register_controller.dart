@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/bank_response_model.dart';
 import 'package:elize/app/data/models/representative/payment_type_response_model.dart';
 import 'package:elize/app/data/providers/representative/bank_provider.dart';

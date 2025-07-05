@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';

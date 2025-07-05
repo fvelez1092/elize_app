@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/class_schedule_response_model.dart';
 import 'package:elize/app/data/providers/representative/class_schedule_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';

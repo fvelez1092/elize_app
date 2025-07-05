@@ -1,4 +1,4 @@
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
 import 'package:elize/app/data/providers/personal/qualification_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';

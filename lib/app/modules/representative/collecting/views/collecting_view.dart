@@ -1,4 +1,4 @@
-import 'package:elize/app/data/helper.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/card_made_pay_widget.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/card_pay_widget.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/select_tab_widget.dart';
