@@ -7,15 +7,45 @@ import 'package:elize/app/data/models/representative/comunication/representative
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 
+/// Provider para gestionar las comunicaciones del módulo Representante
+///
+/// Responsabilidades:
+/// - Obtener comunicaciones no leídas
+/// - Listar comunicaciones con filtros y paginación
+/// - Obtener detalles de comunicaciones específicas
+/// - Enviar respuestas a comunicaciones
+/// - Crear nuevas comunicaciones
+///
+/// Endpoints principales:
+/// - GET /no-leidas - Comunicaciones no leídas
+/// - GET /mostrar - Lista de comunicaciones con filtros
+/// - GET /ver-detalle-comunicacion - Detalle específico
+/// - POST /respuesta - Enviar respuesta
+/// - POST /registrar - Crear comunicación
 class ComunicationProvider extends GetConnect {
+  // ════════════════════════════════════════════════════════════════════════
+  // CONFIGURACIÓN INICIAL
+  // ════════════════════════════════════════════════════════════════════════
+
   @override
   void onInit() {
-    // No configurar defaultDecoder para manejar errores manualmente
+    // Configurar URL base según el tipo de usuario (Estudiante vs Representante)
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
         (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
+  // ════════════════════════════════════════════════════════════════════════
+  // MÉTODOS DE OBTENCIÓN DE DATOS
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Obtiene las comunicaciones no leídas para un representante
+  ///
+  /// [idPersonaEstudiante] ID del estudiante representado
+  /// [idPersonaRepresentante] ID del representante
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Lista de comunicaciones no leídas
   Future<ComunicationResponse> getDontReadComunication({
     required int idPersonaEstudiante,
     required int idPersonaRepresentante,
@@ -23,72 +53,61 @@ class ComunicationProvider extends GetConnect {
   }) async {
     final response = await get(
       '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',
-      headers: {
-        "x-access-token": token,
-      },
+      headers: {"x-access-token": token},
     );
 
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      print("🚨 Error parsing getDontReadComunication: $e");
-      return ComunicationResponse(
-        ok: false,
-        exit: null,
-        observacion: "Error parsing response: $e",
-        datos: [],
-        verNotas: false,
-        showButtonCreateComunication: false,
-      );
+      print("🚨 [GET_DONT_READ] Error parsing: $e");
+      return _createErrorResponse("Error parsing response: $e");
     }
   }
 
-  Future<ComunicationResponse> getComunications(
-      {required int idPersonaEstudiante,
-      required int idPersonaRepresentante,
-      required int page,
-      String search = '',
-      int? categoria,
-      int? tipo,
-      int? prioridad,
-      int? archivo,
-      int? estado,
-      int? idPeriodo,
-      required String token}) async {
-    // Construir la URL con filtros opcionales
+  /// Obtiene lista de comunicaciones con filtros y paginación
+  ///
+  /// [idPersonaEstudiante] ID del estudiante representado
+  /// [idPersonaRepresentante] ID del representante
+  /// [page] Número de página para paginación
+  /// [search] Término de búsqueda (opcional)
+  /// [categoria] Filtro por categoría (opcional)
+  /// [tipo] Filtro por tipo de comunicación (opcional)
+  /// [prioridad] Filtro por prioridad (opcional)
+  /// [archivo] Filtro por existencia de archivos (opcional)
+  /// [estado] Filtro por estado (opcional)
+  /// [idPeriodo] ID del período académico
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Lista paginada de comunicaciones con debug info
+  Future<ComunicationResponse> getComunications({
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+    required int page,
+    String search = '',
+    int? categoria,
+    int? tipo,
+    int? prioridad,
+    int? archivo,
+    int? estado,
+    int? idPeriodo,
+    required String token,
+  }) async {
+    // Construir URL con parámetros base
     String url =
         '/mostrar?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idperiodo=$idPeriodo&pagina=$page';
 
-    if (categoria != null && categoria != 0) {
-      url += '&categoria=$categoria';
-    }
-
-    if (tipo != null && tipo != 0) {
-      url += '&tipo=$tipo';
-    }
-
-    if (prioridad != null && prioridad != 0) {
-      url += '&prioridad=$prioridad';
-    }
-
-    if (archivo != null && archivo != 0) {
-      url += '&archivo=$archivo';
-    }
-
-    if (estado != null && estado != 0) {
-      url += '&estado=$estado';
-    }
+    // Agregar filtros opcionales (solo si no son nulos o cero)
+    url = _addOptionalFilter(url, 'categoria', categoria);
+    url = _addOptionalFilter(url, 'tipo', tipo);
+    url = _addOptionalFilter(url, 'prioridad', prioridad);
+    url = _addOptionalFilter(url, 'archivo', archivo);
+    url = _addOptionalFilter(url, 'estado', estado);
 
     if (search.isNotEmpty) {
       url += '&dato=$search';
     }
 
-    final response = await get(
-      url,
-      headers: {
-        "x-access-token": token,
-      },
-    );
+    final response = await get(url, headers: {"x-access-token": token});
 
     try {
       print(
@@ -96,63 +115,37 @@ class ComunicationProvider extends GetConnect {
 
       var parsedResponse = ComunicationResponse.fromJson(response.body);
 
-      // Debug: Imprimir información de las primeras comunicaciones
-      if (parsedResponse.datos?.isNotEmpty == true) {
-        print("🔍 DEBUG First communication:");
-        var firstCom = parsedResponse.datos!.first;
-        print("   ID: ${firstCom.id}");
-        print("   Asunto: '${firstCom.asunto}'");
-        print("   idcategoria: ${firstCom.idcategoria}");
-        print("   categoria: '${firstCom.categoria}'");
-        print("   visto: ${firstCom.visto}");
-        print("   respuesta: ${firstCom.respuesta}");
-        print("   enviarRespuesta: ${firstCom.enviarRespuesta}");
-        print("   emisor: '${firstCom.emisor}'");
-        print("   ---");
-
-        // Debug: Buscar comunicaciones con respuesta: true
-        var comunicacionesConRespuesta = parsedResponse.datos!
-            .where((com) => com.respuesta == true)
-            .toList();
-        if (comunicacionesConRespuesta.isNotEmpty) {
-          print(
-              "🔥 COMUNICACIONES CON RESPUESTA=TRUE (${comunicacionesConRespuesta.length}):");
-          for (var com in comunicacionesConRespuesta.take(3)) {
-            print(
-                "   📝 ${com.asunto} -> respuesta: ${com.respuesta}, enviarRespuesta: ${com.enviarRespuesta}");
-          }
-        } else {
-          print("⚠️ NO se encontraron comunicaciones con respuesta=true");
-        }
-      }
+      // Debug detallado de las comunicaciones recibidas
+      _debugCommunications(parsedResponse);
 
       print(
-          "🚀 Comunications parsed successfully with ${parsedResponse.datos?.length ?? 0} items");
+          "🚀 [GET_COMUNICATIONS] Parsed successfully with ${parsedResponse.datos?.length ?? 0} items");
       return parsedResponse;
     } catch (e) {
-      print("🚨 Error parsing getComunications: $e");
-      return ComunicationResponse(
-        ok: false,
-        exit: null,
-        observacion: "Error parsing response: $e",
-        datos: [],
-        verNotas: false,
-        showButtonCreateComunication: false,
-      );
+      print("🚨 [GET_COMUNICATIONS] Error parsing: $e");
+      return _createErrorResponse("Error parsing response: $e");
     }
   }
 
-  Future<ComunicationResponse> getDetalle(
-      {required int idPediodo,
-      required int idPersonaEstudiante,
-      required int idPersonaRepresentante,
-      required int idcomunicacion,
-      required String token}) async {
+  /// Obtiene el detalle completo de una comunicación específica
+  ///
+  /// [idPediodo] ID del período académico
+  /// [idPersonaEstudiante] ID del estudiante representado
+  /// [idPersonaRepresentante] ID del representante
+  /// [idcomunicacion] ID de la comunicación a consultar
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Detalle completo de la comunicación con archivos y respuestas
+  Future<ComunicationResponse> getDetalle({
+    required int idPediodo,
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+    required int idcomunicacion,
+    required String token,
+  }) async {
     final response = await get(
       '/ver-detalle-comunicacion?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion',
-      headers: {
-        "x-access-token": token,
-      },
+      headers: {"x-access-token": token},
     );
 
     try {
@@ -160,7 +153,7 @@ class ComunicationProvider extends GetConnect {
 
       var parsedResponse = ComunicationResponse.fromJson(response.body);
 
-      // Debug: Imprimir información específica del detalle
+      // Debug: Información específica del detalle
       if (parsedResponse.datos?.isNotEmpty == true) {
         var detalle = parsedResponse.datos!.first;
         print("🔍 [GET_DETALLE] Communication detail:");
@@ -174,26 +167,35 @@ class ComunicationProvider extends GetConnect {
 
       return parsedResponse;
     } catch (e) {
-      print("🚨 Error parsing getDetalle: $e");
-      return ComunicationResponse(
-        ok: false,
-        exit: null,
-        observacion: "Error parsing response: $e",
-        datos: [],
-        verNotas: false,
-        showButtonCreateComunication: false,
-      );
+      print("🚨 [GET_DETALLE] Error parsing: $e");
+      return _createErrorResponse("Error parsing response: $e");
     }
   }
 
-  Future<ComunicationResponse> sendResponseComunication(
-      {required int idPediodo,
-      required int idPersonaEstudiante,
-      required int idPersonaRepresentante,
-      required int idcomunicacion,
-      required int idEmisor,
-      required String comentario,
-      required String token}) async {
+  // ════════════════════════════════════════════════════════════════════════
+  // MÉTODOS DE ENVÍO DE DATOS
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Envía una respuesta a una comunicación existente
+  ///
+  /// [idPediodo] ID del período académico
+  /// [idPersonaEstudiante] ID del estudiante representado
+  /// [idPersonaRepresentante] ID del representante
+  /// [idcomunicacion] ID de la comunicación a responder
+  /// [idEmisor] ID del emisor original
+  /// [comentario] Texto de la respuesta
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Confirmación del envío de la respuesta
+  Future<ComunicationResponse> sendResponseComunication({
+    required int idPediodo,
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+    required int idcomunicacion,
+    required int idEmisor,
+    required String comentario,
+    required String token,
+  }) async {
     var body = {
       "idpersona_estudiante": idPersonaEstudiante,
       "idpersona_representante": idPersonaRepresentante,
@@ -202,38 +204,44 @@ class ComunicationProvider extends GetConnect {
       "idperiodo": idPediodo,
       "comentario": comentario
     };
+
     final response = await post(
       '/respuesta',
       body,
-      headers: {
-        "x-access-token": token,
-      },
+      headers: {"x-access-token": token},
     );
 
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      print("🚨 Error parsing sendResponseComunication: $e");
-      return ComunicationResponse(
-        ok: false,
-        exit: null,
-        observacion: "Error parsing response: $e",
-        datos: [],
-        verNotas: false,
-        showButtonCreateComunication: false,
-      );
+      print("🚨 [SEND_RESPONSE] Error parsing: $e");
+      return _createErrorResponse("Error parsing response: $e");
     }
   }
 
-  Future<ComunicationResponse> postComunication(
-      {required List<Map<String, int>> personas,
-      required String asunto,
-      required String detalle,
-      required List<File> files,
-      required int idPersonaEstudiante,
-      required int idPersonaRepresentante,
-      required int idPEriodo,
-      required String token}) async {
+  /// Crea una nueva comunicación con archivos adjuntos
+  ///
+  /// [personas] Lista de destinatarios con sus IDs
+  /// [asunto] Asunto de la comunicación
+  /// [detalle] Contenido detallado (puede incluir HTML)
+  /// [files] Lista de archivos adjuntos
+  /// [idPersonaEstudiante] ID del estudiante representado
+  /// [idPersonaRepresentante] ID del representante
+  /// [idPEriodo] ID del período académico
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Confirmación de la creación de la comunicación
+  Future<ComunicationResponse> postComunication({
+    required List<Map<String, int>> personas,
+    required String asunto,
+    required String detalle,
+    required List<File> files,
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+    required int idPEriodo,
+    required String token,
+  }) async {
+    // Preparar datos JSON
     final data = jsonEncode({
       "personas": personas,
       "asunto": asunto,
@@ -241,6 +249,7 @@ class ComunicationProvider extends GetConnect {
       "idperiodo": idPEriodo
     });
 
+    // Procesar archivos adjuntos
     List<MultipartFile> multipartImageList = <MultipartFile>[];
     if (files.isNotEmpty) {
       for (var i = 0; i < files.length; i++) {
@@ -254,6 +263,7 @@ class ComunicationProvider extends GetConnect {
       }
     }
 
+    // Crear FormData
     FormData form = FormData({});
     form.fields.add(MapEntry("data", data));
     for (var element in multipartImageList) {
@@ -263,23 +273,83 @@ class ComunicationProvider extends GetConnect {
     var response = await post(
       "/registrar?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante",
       form,
-      headers: {
-        "x-access-token": token,
-      },
+      headers: {"x-access-token": token},
     );
 
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      print("🚨 Error parsing postComunication: $e");
-      return ComunicationResponse(
-        ok: false,
-        exit: null,
-        observacion: "Error parsing response: $e",
-        datos: [],
-        verNotas: false,
-        showButtonCreateComunication: false,
-      );
+      print("🚨 [POST_COMUNICATION] Error parsing: $e");
+      return _createErrorResponse("Error parsing response: $e");
     }
+  }
+
+  // ════════════════════════════════════════════════════════════════════════
+  // MÉTODOS AUXILIARES PRIVADOS
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Agrega un filtro opcional a la URL si el valor no es nulo o cero
+  ///
+  /// [url] URL base a la que agregar el filtro
+  /// [filterName] Nombre del parámetro de filtro
+  /// [value] Valor del filtro (puede ser null)
+  ///
+  /// Returns: URL con el filtro agregado si procede
+  String _addOptionalFilter(String url, String filterName, int? value) {
+    if (value != null && value != 0) {
+      return url + '&$filterName=$value';
+    }
+    return url;
+  }
+
+  /// Imprime información de debug detallada sobre las comunicaciones
+  ///
+  /// [response] Respuesta parseada del backend
+  void _debugCommunications(ComunicationResponse response) {
+    if (response.datos?.isNotEmpty == true) {
+      // Información de la primera comunicación
+      var firstCom = response.datos!.first;
+      print("🔍 [DEBUG] First communication:");
+      print("   ID: ${firstCom.id}");
+      print("   Asunto: '${firstCom.asunto}'");
+      print("   idcategoria: ${firstCom.idcategoria}");
+      print("   categoria: '${firstCom.categoria}'");
+      print("   visto: ${firstCom.visto}");
+      print("   respuesta: ${firstCom.respuesta}");
+      print("   enviarRespuesta: ${firstCom.enviarRespuesta}");
+      print("   emisor: '${firstCom.emisor}'");
+      print("   ---");
+
+      // Buscar comunicaciones con respuesta habilitada
+      var comunicacionesConRespuesta =
+          response.datos!.where((com) => com.respuesta == true).toList();
+
+      if (comunicacionesConRespuesta.isNotEmpty) {
+        print(
+            "🔥 [DEBUG] COMUNICACIONES CON RESPUESTA=TRUE (${comunicacionesConRespuesta.length}):");
+        for (var com in comunicacionesConRespuesta.take(3)) {
+          print(
+              "   📝 ${com.asunto} -> respuesta: ${com.respuesta}, enviarRespuesta: ${com.enviarRespuesta}");
+        }
+      } else {
+        print("⚠️ [DEBUG] NO se encontraron comunicaciones con respuesta=true");
+      }
+    }
+  }
+
+  /// Crea una respuesta de error estándar para manejo de excepciones
+  ///
+  /// [message] Mensaje de error descriptivo
+  ///
+  /// Returns: ComunicationResponse con estado de error
+  ComunicationResponse _createErrorResponse(String message) {
+    return ComunicationResponse(
+      ok: false,
+      exit: null,
+      observacion: message,
+      datos: [],
+      verNotas: false,
+      showButtonCreateComunication: false,
+    );
   }
 }

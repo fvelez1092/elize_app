@@ -9,49 +9,127 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 
+/// Clase singleton para manejar la memoria global de la aplicación Elize
+///
+/// Esta clase gestiona el estado global, preferencias del usuario,
+/// configuración de la aplicación y persistencia de datos usando GetStorage.
+///
+/// Responsabilidades:
+/// - Gestión de sesiones de usuario
+/// - Configuración de instituciones y tipos de acceso
+/// - Manejo de períodos académicos y roles
+/// - Persistencia de datos del usuario
+/// - Control de navegación y logout
 class GlobalMemory {
+  // ════════════════════════════════════════════════════════════════════════
+  // SINGLETON Y STORAGE
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Instancia de GetStorage para persistencia local
   GetStorage box = GetStorage();
 
-  late EdgeInsets padding;
-  NotificationResponseModel? dataNotification;
-  bool isLogout =
-      false; // esta variable es para saber si se hizo logout o no (para que no se haga doble, tripe, etc, logout). Es para saber que ya me estoy deslogeando (bandera)
-
-  String? userIdDevice;
-
-  List<Institution>? institutions;
-  late int institutionSelected;
-
-  late int tipoAccesoSelected;
-
-  Institution get institution => institutions![institutionSelected];
-
-  TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
-
-  // late bool isRepresentative;
-  List<Representative>? get representatives => accessType.representatives;
-  // Representative get representative => representatives[representativeSelected];
-  // late int representativeSelected;
+  /// Singleton pattern - Acceso global a la instancia
   static GlobalMemory get to => Get.find();
 
+  // ════════════════════════════════════════════════════════════════════════
+  // CONFIGURACIÓN DE LA APLICACIÓN
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// URL base de la API
   String apiUrl = "";
 
-  // estudiante
-  List<Period>? get periodsStudent => accessType.periodosEstudiante;
-  Period get periodStudentSelected => periodsStudent![periodSelectedIndex];
-  late int periodStudentSelectedIndex;
+  /// Padding general de la aplicación para diferentes tamaños de pantalla
+  late EdgeInsets padding;
 
-  // estos solo se van a poder acceder si es personal
-  List<Period> get periods => accessType.datosPersonal!;
-  Period get periodSelected => periods[periodSelectedIndex];
-  Rol get rol => periodSelected.roles[rolSelectedIndex];
-  late int periodSelectedIndex;
+  /// ID único del dispositivo para notificaciones push
+  String? userIdDevice;
 
-  late int rolSelectedIndex;
+  // ════════════════════════════════════════════════════════════════════════
+  // CONTROL DE SESIÓN Y LOGOUT
+  // ════════════════════════════════════════════════════════════════════════
 
+  /// Flag para prevenir múltiples logout simultáneos
+  /// Evita que se ejecuten varios logout al mismo tiempo
+  bool isLogout = false;
+
+  /// Datos de notificaciones push recibidas
+  NotificationResponseModel? dataNotification;
+
+  // ════════════════════════════════════════════════════════════════════════
+  // INSTITUCIONES Y CONFIGURACIÓN INICIAL
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Lista de instituciones disponibles para el usuario
+  List<Institution>? institutions;
+
+  /// Índice de la institución seleccionada
+  late int institutionSelected;
+
+  /// Índice del tipo de acceso seleccionado (Personal, Estudiante, etc.)
+  late int tipoAccesoSelected;
+
+  /// Institución actualmente seleccionada
+  Institution get institution => institutions![institutionSelected];
+
+  /// Tipo de acceso actual basado en la institución seleccionada
+  TiposAcceso get accessType => institution.tiposAccesos[tipoAccesoSelected];
+
+  // ════════════════════════════════════════════════════════════════════════
+  // TIPOS DE USUARIO
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Indica si el usuario actual es personal docente/administrativo
   late bool isPersonal;
+
+  /// Indica si el usuario actual es estudiante
   late bool isStudent;
 
+  // ════════════════════════════════════════════════════════════════════════
+  // MÓDULO PERSONAL DOCENTE/ADMINISTRATIVO
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Lista de períodos académicos disponibles para personal
+  List<Period> get periods => accessType.datosPersonal!;
+
+  /// Período académico seleccionado por el personal
+  Period get periodSelected => periods[periodSelectedIndex];
+
+  /// Índice del período seleccionado para personal
+  late int periodSelectedIndex;
+
+  /// Rol actual del usuario dentro del período seleccionado
+  Rol get rol => periodSelected.roles[rolSelectedIndex];
+
+  /// Índice del rol seleccionado
+  late int rolSelectedIndex;
+
+  // ════════════════════════════════════════════════════════════════════════
+  // MÓDULO ESTUDIANTE
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Lista de períodos académicos disponibles para estudiantes
+  List<Period>? get periodsStudent => accessType.periodosEstudiante;
+
+  /// Período académico seleccionado por el estudiante
+  Period get periodStudentSelected =>
+      periodsStudent![periodStudentSelectedIndex];
+
+  /// Índice del período seleccionado para estudiante
+  late int periodStudentSelectedIndex;
+
+  // ════════════════════════════════════════════════════════════════════════
+  // MÓDULO REPRESENTANTE
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Lista de representados (estudiantes) asociados al representante
+  List<Representative>? get representatives => accessType.representatives;
+
+  // ════════════════════════════════════════════════════════════════════════
+  // MÉTODOS DE GESTIÓN DE SESIÓN
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Limpia toda la memoria global y resetea valores por defecto
+  /// Se ejecuta durante logout o limpieza de sesión
   void cleanMemory() {
     isPersonal = false;
     isStudent = false;
@@ -62,6 +140,14 @@ class GlobalMemory {
     rolSelectedIndex = 0;
   }
 
+  /// Cierra sesión del usuario y limpia todos los datos
+  ///
+  /// Pasos:
+  /// 1. Borra storage local
+  /// 2. Logout de OneSignal (notificaciones)
+  /// 3. Resetea flag de logout
+  /// 4. Limpia memoria
+  /// 5. Navega a login
   Future<void> logout() async {
     await box.erase();
     await OneSignal.logout();
@@ -70,24 +156,47 @@ class GlobalMemory {
     Get.offAllNamed(Routes.login);
   }
 
+  // ════════════════════════════════════════════════════════════════════════
+  // GESTIÓN DE INSTITUCIONES
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Guarda la lista de instituciones en storage local y memoria
+  ///
+  /// [instituciones] Lista de instituciones obtenida del backend
   Future<void> saveInstitutions(List<Institution> instituciones) async {
-    // institutions = loginResponse.instituciones;
     institutions = instituciones;
     await box.write("instituciones", institutionsToJson(instituciones));
   }
 
+  /// Verifica si existen instituciones guardadas y las carga en memoria
+  ///
+  /// Returns: true si hay instituciones guardadas, false en caso contrario
+  bool haveInstitutions() {
+    if (box.hasData("instituciones")) {
+      institutions =
+          LoginResponse.institutionsFromJson(box.read("instituciones"));
+      return true;
+    }
+    return false;
+  }
+
+  /// Actualiza el estado de recuperación de contraseña en las instituciones
+  /// Se ejecuta cuando se cambia el estado de recuperación
   void updateRestablecer() async {
-    // institution.recuperacion = false;
     await box.write("instituciones", institutionsToJson(institutions!));
   }
 
-  // save institution selected
+  /// Guarda el índice de la institución seleccionada
+  ///
+  /// [index] Índice de la institución en la lista
   Future<void> saveInstitutionSelected(int index) async {
     institutionSelected = index;
     await box.write("institutionSelected", index);
   }
 
-  // get institution selected
+  /// Recupera el índice de la institución seleccionada desde storage
+  ///
+  /// Returns: Índice de la institución o null si no existe
   int? haveInstitutionSelected() {
     if (box.hasData("institutionSelected")) {
       institutionSelected = box.read("institutionSelected");
@@ -96,8 +205,16 @@ class GlobalMemory {
     return null;
   }
 
-  // SAVE ACCESS TYPE SELECTED
-  // se guarda el index del tipo de acceso seleccionado
+  // ════════════════════════════════════════════════════════════════════════
+  // GESTIÓN DE TIPOS DE ACCESO
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Guarda el tipo de acceso seleccionado y determina el tipo de usuario
+  ///
+  /// [index] Índice del tipo de acceso en la lista
+  ///
+  /// Automáticamente determina si es Personal o Estudiante basado en
+  /// la disponibilidad de datosPersonal y periodosEstudiante
   Future<void> saveAccessTypeSelected(int index) async {
     tipoAccesoSelected = index;
     isPersonal = accessType.datosPersonal != null;
@@ -105,7 +222,9 @@ class GlobalMemory {
     await box.write("tipoAccesoSelected", index);
   }
 
-  // GET TIPO period SELECTED
+  /// Recupera el tipo de acceso seleccionado desde storage
+  ///
+  /// Returns: Índice del tipo de acceso o null si no existe
   int? haveAccessTypeSelected() {
     if (box.hasData("tipoAccesoSelected")) {
       tipoAccesoSelected = box.read("tipoAccesoSelected");
@@ -116,12 +235,21 @@ class GlobalMemory {
     return null;
   }
 
+  // ════════════════════════════════════════════════════════════════════════
+  // GESTIÓN DE PERÍODOS ACADÉMICOS (PERSONAL)
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Guarda el período seleccionado para usuarios del personal
+  ///
+  /// [index] Índice del período en la lista de períodos disponibles
   Future<void> savePeriodSelected(int index) async {
     periodSelectedIndex = index;
     await box.write("periodSelected", index);
   }
 
-  // GET TIPO period SELECTED
+  /// Recupera el período seleccionado para personal desde storage
+  ///
+  /// Returns: Índice del período o null si no existe
   int? havePeriodSelected() {
     if (box.hasData("periodSelected")) {
       periodSelectedIndex = box.read("periodSelected");
@@ -130,13 +258,21 @@ class GlobalMemory {
     return null;
   }
 
-  // save periodStudentSelected
+  // ════════════════════════════════════════════════════════════════════════
+  // GESTIÓN DE PERÍODOS ACADÉMICOS (ESTUDIANTE)
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Guarda el período seleccionado para estudiantes
+  ///
+  /// [index] Índice del período en la lista de períodos de estudiante
   Future<void> savePeriodStudentSelected(int index) async {
     periodStudentSelectedIndex = index;
     await box.write("periodStudentSelected", index);
   }
 
-  // get periodStudentSelected
+  /// Recupera el período seleccionado para estudiante desde storage
+  ///
+  /// Returns: Índice del período o null si no existe
   int? havePeriodStudentSelected() {
     if (box.hasData("periodStudentSelected")) {
       periodStudentSelectedIndex = box.read("periodStudentSelected");
@@ -145,20 +281,21 @@ class GlobalMemory {
     return null;
   }
 
-  // se guarda index del rol seleccionado
+  // ════════════════════════════════════════════════════════════════════════
+  // GESTIÓN DE ROLES (PERSONAL)
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Guarda el rol seleccionado para usuarios del personal
+  ///
+  /// [index] Índice del rol dentro del período seleccionado
   Future<void> saveRolSelected({required int index}) async {
     rolSelectedIndex = index;
     await box.write("rolSelected", index);
   }
 
-  // remove rol selected
-
-  void removeRolSelected() {
-    box.remove("rolSelected");
-    box.remove('partialCurse');
-    box.remove('periodSelected');
-  }
-
+  /// Recupera el rol seleccionado desde storage
+  ///
+  /// Returns: Índice del rol o null si no existe
   int? haveRol() {
     if (box.hasData("rolSelected")) {
       rolSelectedIndex = box.read("rolSelected");
@@ -167,20 +304,33 @@ class GlobalMemory {
     return null;
   }
 
-  // have institutions
-  bool haveInstitutions() {
-    if (box.hasData("instituciones")) {
-      institutions = LoginResponse.institutionsFromJson(box.read("instituciones"));
-      return true;
-    }
-    return false;
+  /// Elimina el rol seleccionado y datos relacionados del storage
+  ///
+  /// Se ejecuta cuando se cambia de institución o se resetea la selección
+  /// También limpia datos de cursos parciales y períodos
+  void removeRolSelected() {
+    box.remove("rolSelected");
+    box.remove('partialCurse');
+    box.remove('periodSelected');
   }
 
-  // se guarda el id des representante mas no el index
+  // ════════════════════════════════════════════════════════════════════════
+  // GESTIÓN DE REPRESENTANTES
+  // ════════════════════════════════════════════════════════════════════════
+
+  /// Guarda el ID del representante seleccionado (no el índice)
+  ///
+  /// [idRepresentante] ID único del representante/estudiante
+  ///
+  /// Nota: Se guarda el ID y no el índice para mayor robustez
+  /// ante cambios en las listas
   Future<void> saveIdRepresentative({required int idRepresentante}) async {
     await box.write("idRepresentante", idRepresentante);
   }
 
+  /// Recupera el ID del representante seleccionado desde storage
+  ///
+  /// Returns: ID del representante o null si no existe
   int? haveIdRepresentative() {
     if (box.hasData("idRepresentante")) {
       return box.read("idRepresentante");
@@ -188,14 +338,31 @@ class GlobalMemory {
     return null;
   }
 
-  Future<void> updateRepresentatives(List<Representado> representatives) async {}
+  /// Actualiza la lista de representados para un representante
+  ///
+  /// [representatives] Lista actualizada de representados
+  ///
+  /// TODO: Implementar funcionalidad completa
+  Future<void> updateRepresentatives(List<Representado> representatives) async {
+    // Implementación pendiente
+  }
 
-  // Future<void> saveModulesFromRepresentative({required ModulesResponse modules, required int id}) async {
+  // ════════════════════════════════════════════════════════════════════════
+  // MÉTODOS DE MÓDULOS (COMENTADOS - PARA REFERENCIA FUTURA)
+  // ════════════════════════════════════════════════════════════════════════
+
+  // /// Guarda los módulos disponibles para un representante específico
+  // Future<void> saveModulesFromRepresentative({
+  //   required ModulesResponse modules,
+  //   required int id
+  // }) async {
   //   await box.write("modules_$id", modules.toJson());
   // }
 
-  // ModulesResponse haveModulesFromRepresentative(
-  //     {required int idPerosnaEstudiante}) {
-  //   return ModulesResponse.fromJson(box.read("modules_$idPerosnaEstudiante"));
+  // /// Recupera los módulos de un representante específico
+  // ModulesResponse haveModulesFromRepresentative({
+  //   required int idPersonaEstudiante
+  // }) {
+  //   return ModulesResponse.fromJson(box.read("modules_$idPersonaEstudiante"));
   // }
 }
