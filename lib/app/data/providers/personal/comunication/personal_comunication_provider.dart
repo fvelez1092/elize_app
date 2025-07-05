@@ -62,9 +62,6 @@ class PersonalComunicationProvider extends GetConnect {
     int? fecha,
   }) async {
     try {
-      print(
-          '[PersonalComunicationProvider] Obteniendo comunicaciones - página: $page, búsqueda: "$search"');
-
       final response = await get(
         '?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal&categoria=$categoria&tipo=$tipo&prioridad=$prioridad&archivo=$archivo&pagina=$page&dato=$search&fecha=${fecha ?? ""}',
         headers: {
@@ -72,12 +69,8 @@ class PersonalComunicationProvider extends GetConnect {
         },
       );
 
-      print(
-          '[PersonalComunicationProvider] Comunicaciones obtenidas exitosamente');
       return response.body;
     } catch (e) {
-      print(
-          '[PersonalComunicationProvider] Error al obtener comunicaciones: $e');
       rethrow;
     }
   }
@@ -99,9 +92,6 @@ class PersonalComunicationProvider extends GetConnect {
     required String token,
   }) async {
     try {
-      print(
-          '[PersonalComunicationProvider] Obteniendo detalle de comunicación: $idEncabezado');
-
       final response = await get(
         '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor',
         headers: {
@@ -109,12 +99,8 @@ class PersonalComunicationProvider extends GetConnect {
         },
       );
 
-      print(
-          '[PersonalComunicationProvider] Detalle de comunicación obtenido exitosamente');
       return response.body;
     } catch (e) {
-      print(
-          '[PersonalComunicationProvider] Error al obtener detalle de comunicación: $e');
       rethrow;
     }
   }
@@ -146,9 +132,6 @@ class PersonalComunicationProvider extends GetConnect {
     required String token,
   }) async {
     try {
-      print(
-          '[PersonalComunicationProvider] Creando nueva comunicación: "$asunto"');
-
       final data = jsonEncode({
         "idTipo": idTipo,
         "personas": personas,
@@ -163,8 +146,6 @@ class PersonalComunicationProvider extends GetConnect {
       // Procesar archivos adjuntos
       List<MultipartFile> multipartImageList = <MultipartFile>[];
       if (files.isNotEmpty) {
-        print(
-            '[PersonalComunicationProvider] Procesando ${files.length} archivos adjuntos');
         for (var i = 0; i < files.length; i++) {
           multipartImageList.add(
             MultipartFile(
@@ -220,9 +201,6 @@ class PersonalComunicationProvider extends GetConnect {
     required String token,
   }) async {
     try {
-      print(
-          '[PersonalComunicationProvider] Enviando respuesta a comunicación: $idcomunicacion');
-
       var body = {
         "idcomunicacion": idcomunicacion,
         "idemisor": idEmisor,

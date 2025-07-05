@@ -42,9 +42,6 @@ class PersonalComunicationChatProvider extends GetConnect {
     required String token,
   }) async {
     try {
-      print(
-          '[PersonalComunicationChatProvider] Obteniendo detalle de chat: $idEncabezado');
-
       final response = await get(
         '?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor',
         headers: {
@@ -52,12 +49,8 @@ class PersonalComunicationChatProvider extends GetConnect {
         },
       );
 
-      print(
-          '[PersonalComunicationChatProvider] Detalle de chat obtenido exitosamente');
       return response.body;
     } catch (e) {
-      print(
-          '[PersonalComunicationChatProvider] Error al obtener detalle de chat: $e');
       rethrow;
     }
   }
@@ -85,9 +78,6 @@ class PersonalComunicationChatProvider extends GetConnect {
     required String token,
   }) async {
     try {
-      print(
-          '[PersonalComunicationChatProvider] Enviando respuesta en chat: $idcomunicacion');
-
       var body = {
         "idcomunicacion": idcomunicacion,
         "idemisor": idEmisor,
@@ -106,12 +96,8 @@ class PersonalComunicationChatProvider extends GetConnect {
         },
       );
 
-      print(
-          '[PersonalComunicationChatProvider] Respuesta en chat enviada exitosamente');
       return response.body;
     } catch (e) {
-      print(
-          '[PersonalComunicationChatProvider] Error al enviar respuesta en chat: $e');
       rethrow;
     }
   }

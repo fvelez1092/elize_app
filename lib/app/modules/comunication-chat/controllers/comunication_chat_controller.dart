@@ -9,7 +9,6 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -128,10 +127,7 @@ class ComunicationChatController extends GetxController {
           showSnackBar(detail.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e, s) {
-      if (kDebugMode) {
-        print(s);
-      }
+    } catch (e) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // saveError(
       //     action: "get",
@@ -200,9 +196,6 @@ class ComunicationChatController extends GetxController {
       }
     } catch (e, s) {
       // responses.removeLast();
-      if (kDebugMode) {
-        print(e);
-      }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",

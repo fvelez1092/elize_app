@@ -115,7 +115,6 @@ class FilterComunication {
         nombre: values['nombre'] ?? values['tipo'] ?? 'Sin nombre',
       );
     } catch (e) {
-      print("Error parsing item string: $itemString - Error: $e");
       return Item(id: 0, nombre: "Error parsing");
     }
   }

@@ -1,6 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -55,20 +54,11 @@ class ChatRecipientSelectionController extends GetxController {
 
   @override
   void onInit() {
-    if (kDebugMode) {
-      print('🎯 ChatRecipientSelectionController iniciado');
-    }
-
     // Obtener argumentos de navegación
     final arguments = Get.arguments ?? {};
     allUsers = arguments['users'] ?? <Repector>[].obs;
     title = arguments['title'];
     searchMultiple = arguments['searchMultiple'] ?? true;
-
-    if (kDebugMode) {
-      print('📋 Argumentos recibidos: $arguments');
-      print('👥 Usuarios recibidos: ${allUsers.length}');
-    }
 
     // Inicializar vista con todos los usuarios
     usersView.value = allUsers.toList();

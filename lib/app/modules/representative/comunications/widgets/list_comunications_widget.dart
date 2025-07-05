@@ -38,8 +38,6 @@ class ListComunicationsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<ComunicationsController>();
-    print(
-        "🔄 ListComunicationsWidget - RECONSTRUYENDO con ${list.length} elementos");
     DateTime? datePaint;
     return RefreshIndicator(
       onRefresh: () async {

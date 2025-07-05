@@ -75,7 +75,7 @@ class ChatListController extends GetxController {
 
       // TODO: En fases posteriores, reemplazar con llamada real a API
       _loadMockChats();
-    } catch (e, s) {
+    } catch (e) {
       showSnackBar('Error al cargar chats', type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;

@@ -54,12 +54,6 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
               controller.comunication.enviarRespuesta ?? false;
           bool shouldShow = respuesta && enviarRespuesta;
 
-          print('[DEBUG] FloatingActionButton en Representante:');
-          print('  respuesta: $respuesta');
-          print('  enviarRespuesta: $enviarRespuesta');
-          print('  shouldShow: $shouldShow');
-          print('  asunto: ${controller.comunication.asunto}');
-
           return shouldShow
               ? FloatingActionButton(
                   onPressed: () => Get.toNamed(Routes.comunicationChat,
