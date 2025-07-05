@@ -28,16 +28,12 @@ class ActivityProvider extends GetConnect {
     required int idparcial,
     required int idcursoparalelo,
   }) async {
-    ////print(body);
     final response = await get(
       '?idclase=$idclase&idparcial=$idparcial&idcursoparalelo=$idcursoparalelo&search=edit 2',
       headers: {
         "x-access-token": token,
       },
-      // query: body
     );
-    // //print(response.body);
-
     return response.body;
   }
 

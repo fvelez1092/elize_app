@@ -29,7 +29,8 @@ class RoomClassController extends GetxController {
     if (!isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -37,7 +38,8 @@ class RoomClassController extends GetxController {
     try {
       isLoading.value = true;
       var response = await cp.getClassRooms(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       if (response.ok) {

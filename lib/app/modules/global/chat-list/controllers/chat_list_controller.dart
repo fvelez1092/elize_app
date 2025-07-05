@@ -2,7 +2,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 /// Modelo temporal para chats activos
@@ -77,10 +76,6 @@ class ChatListController extends GetxController {
       // TODO: En fases posteriores, reemplazar con llamada real a API
       _loadMockChats();
     } catch (e, s) {
-      if (kDebugMode) {
-        print('Error al cargar chats: $e');
-        print('StackTrace: $s');
-      }
       showSnackBar('Error al cargar chats', type: TypeSnackBar.error);
     } finally {
       isLoading.value = false;
@@ -165,18 +160,9 @@ class ChatListController extends GetxController {
   /// Inicia un nuevo chat navegando a la selección de destinatarios
   void startNewChat() async {
     try {
-      if (kDebugMode) {
-        print('🚀 Iniciando nuevo chat...');
-      }
-
       // TODO: En implementación real, cargar usuarios disponibles desde API
       // Por ahora usamos datos mock para demostrar la funcionalidad
       final mockUsers = _createMockUsers();
-
-      if (kDebugMode) {
-        print('📋 Usuarios mock creados: ${mockUsers.length}');
-        print('🎯 Navegando a: ${Routes.chatRecipientSelection}');
-      }
 
       final selectedUsers = await Get.toNamed(
         Routes.chatRecipientSelection,
@@ -187,17 +173,10 @@ class ChatListController extends GetxController {
         },
       );
 
-      if (kDebugMode) {
-        print('✅ Resultado de selección: $selectedUsers');
-      }
-
       if (selectedUsers != null && selectedUsers is List<Repector>) {
         _createChatWithUsers(selectedUsers);
       }
     } catch (e) {
-      if (kDebugMode) {
-        print('❌ Error al iniciar nuevo chat: $e');
-      }
       showSnackBar(
         'Error al cargar destinatarios',
         type: TypeSnackBar.error,

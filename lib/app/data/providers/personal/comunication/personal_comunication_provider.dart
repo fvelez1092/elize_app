@@ -29,8 +29,6 @@ class PersonalComunicationProvider extends GetConnect {
     // Configurar URL base y timeout
     httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
-
-
   }
 
   /// Obtiene la lista de comunicaciones con filtros aplicados
@@ -193,10 +191,8 @@ class PersonalComunicationProvider extends GetConnect {
         },
       );
 
-
       return response.body;
     } catch (e) {
-
       rethrow;
     }
   }
@@ -245,10 +241,8 @@ class PersonalComunicationProvider extends GetConnect {
         },
       );
 
-
       return response.body;
     } catch (e) {
-
       rethrow;
     }
   }

@@ -7,10 +7,12 @@ import 'package:url_launcher/url_launcher.dart';
 void pickFilesManager(
     {bool multiple = false,
     bool allDocuments = false,
-    required void Function({FilePickerResult? result, XFile? imageCamera}) action,
+    required void Function({FilePickerResult? result, XFile? imageCamera})
+        action,
     required bool galery}) async {
   if (galery) {
-    pickFilesGalery(multiple: multiple, action: action, allDocuments: allDocuments);
+    pickFilesGalery(
+        multiple: multiple, action: action, allDocuments: allDocuments);
   } else {
     pickCameraImage(action: action);
   }
@@ -19,7 +21,8 @@ void pickFilesManager(
 void pickFilesGalery(
     {bool multiple = false,
     bool allDocuments = false,
-    required void Function({FilePickerResult? result, XFile? imageCamera}) action}) async {
+    required void Function({FilePickerResult? result, XFile? imageCamera})
+        action}) async {
   FilePickerResult? result;
   try {
     result = await FilePicker.platform.pickFiles(
@@ -50,7 +53,9 @@ void pickFilesGalery(
   }
 }
 
-void pickCameraImage({required void Function({FilePickerResult? result, XFile? imageCamera}) action}) async {
+void pickCameraImage(
+    {required void Function({FilePickerResult? result, XFile? imageCamera})
+        action}) async {
   XFile? photo;
   try {
     final ImagePicker picker = ImagePicker();

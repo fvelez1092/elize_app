@@ -28,7 +28,8 @@ class SchoolSuppliesController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       // isloading.value = true;
@@ -39,8 +40,10 @@ class SchoolSuppliesController extends GetxController {
       );
       var response = await ssp.getData(
         idPediodo: dashboardController.representativeSelected!.idperiodo,
-        idcursoParalelo: dashboardController.representativeSelected!.idcursoparalelo,
-        idpersonEstudiante:  dashboardController.representativeSelected!.idpersonaEstudiante,
+        idcursoParalelo:
+            dashboardController.representativeSelected!.idcursoparalelo,
+        idpersonEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
@@ -49,7 +52,8 @@ class SchoolSuppliesController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
-          showSnackBar(response.observacion ?? "error al obtener información", type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? "error al obtener información",
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {

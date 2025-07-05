@@ -23,8 +23,6 @@ class PersonalComunicationChatProvider extends GetConnect {
     // Configurar URL base y timeout
     httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationChatPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
-
-
   }
 
   /// Obtiene los detalles de una comunicación para el chat

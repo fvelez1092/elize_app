@@ -1,4 +1,3 @@
-
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/helper.dart';
 import 'package:elize/app/data/models/representative/class_room_response_model.dart';
@@ -14,12 +13,14 @@ class ClassRoomProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentClassRoomUrl: classRoomUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentClassRoomUrl : classRoomUrl);
     // timeout
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<ClassRoomResponse> getClassRooms({required int idPersonaEstudiante, required String token}) async {
+  Future<ClassRoomResponse> getClassRooms(
+      {required int idPersonaEstudiante, required String token}) async {
     ////print(body);
     final response = await get(
       '/mostrar-clases?idpersona_estudiante=$idPersonaEstudiante',

@@ -85,14 +85,16 @@ class HomePersonalController extends GetxController {
   Future getDataResume() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!',
+          type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
     try {
       isLoading.value = true;
-      var response =
-          await hpp.getData(token: dashboardController.modules.token, idParcial: partialSelected!.idParcial!);
+      var response = await hpp.getData(
+          token: dashboardController.modules.token,
+          idParcial: partialSelected!.idParcial!);
       if (response.ok) {
         data = response.datos;
       } else {
@@ -142,22 +144,27 @@ class HomePersonalController extends GetxController {
       //   personalClassRoomController.dataPartial = dataPartial;
       //   return;
       // }
-      var response = await pcp.getData(token: dashboardController.modules.token, idParcial: idParcial);
+      var response = await pcp.getData(
+          token: dashboardController.modules.token, idParcial: idParcial);
       if (response.ok!) {
         dataPartial = response.datos!;
 
-        personalClassRoomController.cursosParalelosView.value = dataPartial!.cursosParalelos ?? [];
+        personalClassRoomController.cursosParalelosView.value =
+            dataPartial!.cursosParalelos ?? [];
         // box.write('partialCurse', dataPartial!.toJson());
 
         personalClassRoomController.dataPartial = dataPartial;
 
-        partialSelected = dataPartial?.parciales?.firstWhereOrNull((element) => element.enCurso == true) ??
+        partialSelected = dataPartial?.parciales
+                ?.firstWhereOrNull((element) => element.enCurso == true) ??
             dataPartial?.parciales?.first;
-        partialSelectedTexto.value = "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
+        partialSelectedTexto.value =
+            "${partialSelected?.modalidadDetalle} - ${partialSelected?.nombre ?? ''}";
         if (idParcial == null) {
           partialSelectedOther = partialSelected;
           personalClassRoomController.partialSelected = partialSelected;
-          personalClassRoomController.partialSelectedText.value = partialSelectedTexto.value;
+          personalClassRoomController.partialSelectedText.value =
+              partialSelectedTexto.value;
         }
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

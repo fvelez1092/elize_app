@@ -17,15 +17,18 @@ class SchoolSuppliesProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl =
-        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentSchoolSuppliesUrl : schoolSuppliesUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent
+            ? studentSchoolSuppliesUrl
+            : schoolSuppliesUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<SchoolSuppliesResponseModel> getData(
-      {required int idPediodo, required int idcursoParalelo,
+      {required int idPediodo,
+      required int idcursoParalelo,
       required int idpersonEstudiante,
-       required String token}) async {
+      required String token}) async {
     ////print(body);
     final response = await get(
       '?idperiodo=$idPediodo&idcurso_paralelo=$idcursoParalelo&idpersona_estudiante=$idpersonEstudiante',

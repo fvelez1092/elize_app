@@ -13,12 +13,15 @@ class CalendarProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentCalendarUrl: calendarUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentCalendarUrl : calendarUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<CalendarResponseModel> getEvents(
-      {required int idPediodo, required int idPersonaEstudiante, required String token}) async {
+      {required int idPediodo,
+      required int idPersonaEstudiante,
+      required String token}) async {
     ////print(body);
     final response = await get(
       '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante',

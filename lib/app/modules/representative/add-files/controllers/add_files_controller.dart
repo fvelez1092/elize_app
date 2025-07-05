@@ -132,7 +132,8 @@ class AddFilesController extends GetxController {
         filesOld: filesOld,
         idPediodo: dashboardController.representativeSelected!.idperiodo,
         idestudiante: dashboardController.representativeSelected!.idestudiante,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idclase: activitie.detalleActividad.idclase,
         idparcial: activitie.detalleActividad.idparcial,
@@ -143,10 +144,14 @@ class AddFilesController extends GetxController {
       if (response.ok == true) {
         // if have push activity detail
         if (Get.isRegistered<ClassActivitiesController>()) {
-          await Get.find<ClassActivitiesController>().fetchActiveTask(isFirst: true);
-          await Get.find<ClassActivitiesController>().fetchFinishTask(isFirst: true);
-          await Get.find<RoomClassTaskController>().fetchActiveTask(isFirst: true);
-          await Get.find<RoomClassTaskController>().fetchFinishTask(isFirst: true);
+          await Get.find<ClassActivitiesController>()
+              .fetchActiveTask(isFirst: true);
+          await Get.find<ClassActivitiesController>()
+              .fetchFinishTask(isFirst: true);
+          await Get.find<RoomClassTaskController>()
+              .fetchActiveTask(isFirst: true);
+          await Get.find<RoomClassTaskController>()
+              .fetchFinishTask(isFirst: true);
 
           Get.find<TaskController>().fetchFinishTask(isFirst: true);
           Get.find<TaskController>().fetchActiveTask(isFirst: true);

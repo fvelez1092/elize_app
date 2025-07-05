@@ -48,4 +48,7 @@ app.*.map.json
 # # FVM Version Cache
 # .fvm/
 
+
+# Documentos .md que no deben ser versionados
 /debugin_docs/*
+/documentacion-privada/*

@@ -18,7 +18,8 @@ class PartialCurseProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<PartialCurseResponseModel> getData({required String token, int? idParcial}) async {
+  Future<PartialCurseResponseModel> getData(
+      {required String token, int? idParcial}) async {
     ////print(body);
     final response = await get(
       '?idParcial=${idParcial ?? ""}',

@@ -37,7 +37,8 @@ class MyInfoPersonalWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               radius: Get.height < 750 ? 27 : 31,
               child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                () => ConnectionSubscriptionController.to.status.value ==
+                            ConnecctionStatus.online &&
                         dashboardController.modules.fotoPerfil != null
                     ? Image.network(
                         "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
@@ -119,7 +120,9 @@ class MyInfoPersonalWidget extends StatelessWidget {
                 ],
               ),
             )
-          : PeriodPartialWidget(selectedPartial: selectedPartial, isLoading: loadingActivePartial),
+          : PeriodPartialWidget(
+              selectedPartial: selectedPartial,
+              isLoading: loadingActivePartial),
     ]);
   }
 

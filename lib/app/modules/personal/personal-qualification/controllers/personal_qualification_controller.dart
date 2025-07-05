@@ -51,7 +51,8 @@ class PersonalQualificationController extends GetxController {
     if (data == null) return [];
     if (isCuantitative) {
       for (var i = 0; i < data!.estudiantes!.length; i++) {
-        if ((data!.estudiantes![i].calificacion ?? "") != listQualification[i].text) {
+        if ((data!.estudiantes![i].calificacion ?? "") !=
+            listQualification[i].text) {
           var studentNotas = data!.estudiantes![i].toNotas();
           studentNotas["nota"] = listQualification[i].text;
           students.add(studentNotas);
@@ -62,7 +63,8 @@ class PersonalQualificationController extends GetxController {
         // if (data!.estudiantes![i].calificacion != null) {
         // si la nota del estudiante es nota minima quiere decil que es false
         // entonces si es diferente a la nota que tiene en deliveredQualification es porque cambio y debo agregarlo
-        if ((data!.estudiantes![i].calificacion ?? data!.notaMinima) == data!.notaMinima) {
+        if ((data!.estudiantes![i].calificacion ?? data!.notaMinima) ==
+            data!.notaMinima) {
           if (deliveredQualification[i].value) {
             var studentNotas = data!.estudiantes![i].toNotas();
             studentNotas["nota"] = data!.notaMaxima;
@@ -91,7 +93,9 @@ class PersonalQualificationController extends GetxController {
   Future<void> getQualification() async {
     var studentAlter = studentsChangedNote();
     if (studentAlter.isNotEmpty) {
-      var response = await confirmAlert(text: "Tiene estudiantes con notas modificadas, ¿Desea refrescar igualmente?");
+      var response = await confirmAlert(
+          text:
+              "Tiene estudiantes con notas modificadas, ¿Desea refrescar igualmente?");
       if (!(response ?? false)) {
         return;
       }
@@ -99,7 +103,8 @@ class PersonalQualificationController extends GetxController {
 
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!',
+          type: TypeSnackBar.warning);
       // refreshController.refreshCompleted();
       return;
     }
@@ -117,12 +122,18 @@ class PersonalQualificationController extends GetxController {
       );
       if (response.ok == true) {
         data = response.datos;
-        commentstotal.value = data!.estudiantes!.where((element) => element.comentarioIcono ?? false).length;
-        filestotal.value = data!.estudiantes!.where((element) => element.archivoIcono ?? false).length;
+        commentstotal.value = data!.estudiantes!
+            .where((element) => element.comentarioIcono ?? false)
+            .length;
+        filestotal.value = data!.estudiantes!
+            .where((element) => element.archivoIcono ?? false)
+            .length;
         totales.value = data!.totales!;
         if (isCuantitative) {
-          listQualification =
-              data!.estudiantes!.map((e) => TextEditingController(text: e.calificacion?.toString())).toList();
+          listQualification = data!.estudiantes!
+              .map((e) =>
+                  TextEditingController(text: e.calificacion?.toString()))
+              .toList();
         } else {
           deliveredQualification = data!.estudiantes!.map((e) {
             if (e.calificacion == null) {
@@ -139,7 +150,7 @@ class PersonalQualificationController extends GetxController {
     } catch (e, s) {
       if (kDebugMode) print(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-       saveError(
+      saveError(
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),
@@ -154,7 +165,8 @@ class PersonalQualificationController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -164,7 +176,10 @@ class PersonalQualificationController extends GetxController {
             element.calificacion = noteAllstudents;
           } else {
             element.calificacion =
-                deliveredQualification[data!.estudiantes!.indexOf(element)].value ? data!.notaMaxima : data!.notaMinima;
+                deliveredQualification[data!.estudiantes!.indexOf(element)]
+                        .value
+                    ? data!.notaMaxima
+                    : data!.notaMinima;
           }
         }
       }
@@ -197,7 +212,7 @@ class PersonalQualificationController extends GetxController {
       }
     } catch (e, s) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-       saveError(
+      saveError(
           action: "post",
           error: e.toString(),
           stackTrace: s.toString(),
@@ -230,7 +245,8 @@ class PersonalQualificationController extends GetxController {
           listQualification[data!.estudiantes!.indexOf(element)].text = note;
         } else {
           // element.calificacion = note == data!.notaMaxima ? data!.notaMaxima : data!.notaMinima;
-          deliveredQualification[data!.estudiantes!.indexOf(element)].value = note;
+          deliveredQualification[data!.estudiantes!.indexOf(element)].value =
+              note;
         }
         element.observacion = observation;
       }
@@ -239,21 +255,22 @@ class PersonalQualificationController extends GetxController {
   }
 
   // function for put habilitarDeber habilitar p[lazo extendido]
-  void putHabilitarDeber(
-      bool habilitarDeber, bool habilitarPlazoExtendido, DateTime? fechaPlazoExtendido, TimeOfDay? time) {
+  void putHabilitarDeber(bool habilitarDeber, bool habilitarPlazoExtendido,
+      DateTime? fechaPlazoExtendido, TimeOfDay? time) {
     for (var element in data!.estudiantes!) {
       if (studentsSelected[data!.estudiantes!.indexOf(element)].value) {
         // si son diferentes habilitarDeber, habilitarPlazoExtendido, fechaPlazoExtendido, changeModal = true
         if ((element.habilitarDeber ?? false) != habilitarDeber ||
-            (element.habilitarPlazoExtendido ?? false) != habilitarPlazoExtendido ||
+            (element.habilitarPlazoExtendido ?? false) !=
+                habilitarPlazoExtendido ||
             element.fechaDeberExtendido != fechaPlazoExtendido) {
           element.changeModal = true;
         }
         element.habilitarDeber = habilitarDeber;
         element.habilitarPlazoExtendido = habilitarPlazoExtendido;
         element.fechaDeberExtendido = habilitarPlazoExtendido
-            ? DateTime(
-                fechaPlazoExtendido!.year, fechaPlazoExtendido.month, fechaPlazoExtendido.day, time!.hour, time.minute)
+            ? DateTime(fechaPlazoExtendido!.year, fechaPlazoExtendido.month,
+                fechaPlazoExtendido.day, time!.hour, time.minute)
             : null;
       }
     }

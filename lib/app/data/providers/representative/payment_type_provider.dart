@@ -17,7 +17,8 @@ class PaymentTypeProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<PaymentTypeResponseModel> getPaymentsType({required String token, required int idPersonaEstudiante}) async {
+  Future<PaymentTypeResponseModel> getPaymentsType(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-tipos-pagos?idpersona_estudiante=$idPersonaEstudiante',

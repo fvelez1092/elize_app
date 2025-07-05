@@ -24,7 +24,8 @@ class PersonalSubjectDashboardController extends GetxController {
   void onInit() async {
     subject = Get.arguments;
     cursoParalelo = classroomController.dataPartial!.cursosParalelos!
-        .firstWhere((element) => element.idCursoParalelo == subject.idCursoParalelo);
+        .firstWhere(
+            (element) => element.idCursoParalelo == subject.idCursoParalelo);
     partialSelected = classroomController.partialSelected!;
     await getData();
     super.onInit();
@@ -44,7 +45,8 @@ class PersonalSubjectDashboardController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
-          showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? unexpectedError,
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {

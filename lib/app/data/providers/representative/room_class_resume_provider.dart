@@ -13,13 +13,18 @@ class RoomClassResumeProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentClassRoomResumeUrl: classRoomResumeUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent
+            ? studentClassRoomResumeUrl
+            : classRoomResumeUrl);
     // timeout
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<ClassRoomResumeResponseModel> getResume(
-      {required int idPersonaEstudiante, required int idCurso, required String token}) async {
+      {required int idPersonaEstudiante,
+      required int idCurso,
+      required String token}) async {
     ////print(body);
     final response = await get(
       '?idpersona_estudiante=$idPersonaEstudiante&idclase=$idCurso',

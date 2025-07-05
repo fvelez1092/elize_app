@@ -15,7 +15,8 @@ class RepresentativesController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       if (!GlobalMemory.to.isPersonal) {
@@ -32,10 +33,15 @@ class RepresentativesController extends GetxController {
               ? GlobalMemory.to.periodSelected.idperiodo
               : GlobalMemory.to.representatives![index].idperiodo,
           idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante:
-              GlobalMemory.to.isPersonal ? null : GlobalMemory.to.representatives![index].idpersonaEstudiante,
-          indexRol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rolSelectedIndex : null,
-          indexPeriod: GlobalMemory.to.isPersonal ? GlobalMemory.to.periodSelectedIndex : null,
+          idpersonaEstudiante: GlobalMemory.to.isPersonal
+              ? null
+              : GlobalMemory.to.representatives![index].idpersonaEstudiante,
+          indexRol: GlobalMemory.to.isPersonal
+              ? GlobalMemory.to.rolSelectedIndex
+              : null,
+          indexPeriod: GlobalMemory.to.isPersonal
+              ? GlobalMemory.to.periodSelectedIndex
+              : null,
           idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
           tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
           // plataforma: "MÓVIL",

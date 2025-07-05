@@ -38,7 +38,8 @@ class PayRegisterController extends GetxController {
 
   PayRegisterProvider prp;
 
-  PayRegisterController({required this.bp, required this.ptp, required this.prp});
+  PayRegisterController(
+      {required this.bp, required this.ptp, required this.prp});
   @override
   void onInit() {
     Future.wait([
@@ -53,11 +54,13 @@ class PayRegisterController extends GetxController {
 
   Future<void> registerPay() async {
     if (codeComprobante.text.isEmpty) {
-      showSnackBar("Ingrese el código del comprobante", type: TypeSnackBar.error);
+      showSnackBar("Ingrese el código del comprobante",
+          type: TypeSnackBar.error);
       return;
     }
     if (dateText.value.isEmpty || datePay == null) {
-      showSnackBar("Ingrese la fecha del comprobante", type: TypeSnackBar.error);
+      showSnackBar("Ingrese la fecha del comprobante",
+          type: TypeSnackBar.error);
       return;
     }
     if (file == null) {
@@ -104,7 +107,8 @@ class PayRegisterController extends GetxController {
             : "${cc.data!.datosFacturacion!.apellidoPaterno} ${cc.data!.datosFacturacion!.apellidoMaterno} ${cc.data!.datosFacturacion!.nombres}",
         file: file!,
         token: dashboardController.modules.token,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       if (response.ok) {
         await cc.refresPage();
@@ -138,12 +142,14 @@ class PayRegisterController extends GetxController {
     try {
       var result = await bp.getbanks(
         token: dashboardController.modules.token,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       if (result.ok) {
         banksEntity.value = result.datos!;
         try {
-          valueBanc.value = result.datos!.indexWhere((element) => element.id == 3).toString();
+          valueBanc.value =
+              result.datos!.indexWhere((element) => element.id == 3).toString();
         } catch (e) {
           valueBanc.value = "0";
         }
@@ -164,13 +170,15 @@ class PayRegisterController extends GetxController {
     try {
       var result = await ptp.getPaymentsType(
         token: dashboardController.modules.token,
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
       );
       if (result.ok) {
         typePay.value = result.datos!;
 
         try {
-          valueTypePay.value = result.datos!.indexWhere((element) => element.id == 3).toString();
+          valueTypePay.value =
+              result.datos!.indexWhere((element) => element.id == 3).toString();
         } catch (e) {
           valueBanc.value = "0";
         }

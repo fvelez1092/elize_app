@@ -27,7 +27,9 @@ class ContainerSectionWidget extends StatelessWidget {
       width: double.infinity,
       margin: margin,
       padding: padding ??
-          EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+          EdgeInsets.symmetric(
+              horizontal: GlobalMemory.to.padding.left,
+              vertical: GlobalMemory.to.padding.left),
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(15),
@@ -43,7 +45,8 @@ class ContainerSectionWidget extends StatelessWidget {
             : null,
         image: file != null
             ? DecorationImage(
-                colorFilter: ColorFilter.mode(Colors.black.withOpacity(0.9), BlendMode.dstATop),
+                colorFilter: ColorFilter.mode(
+                    Colors.black.withOpacity(0.9), BlendMode.dstATop),
                 image: NetworkImage("$filesUrl/${file?.path}"),
                 fit: BoxFit.cover,
               )

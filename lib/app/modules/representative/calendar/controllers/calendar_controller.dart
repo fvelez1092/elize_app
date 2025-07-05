@@ -29,7 +29,8 @@ class CalendarController extends GetxController {
       if (!isFirst) {
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+          showSnackBar('¡No tienes conexión a internet!',
+              type: TypeSnackBar.warning);
           // refreshController.refreshCompleted();
           return;
         }
@@ -37,7 +38,8 @@ class CalendarController extends GetxController {
       isLoading.value = true;
       var response = await cp.getEvents(
           idPediodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           token: dashboardController.modules.token);
       if (response.ok == true) {
         events.value = response.datos;

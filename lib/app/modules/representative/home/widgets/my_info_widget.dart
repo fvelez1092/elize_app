@@ -31,7 +31,8 @@ class MyInfoWidget extends StatelessWidget {
                 backgroundColor: Colors.transparent,
                 radius: Get.height < 750 ? 25 : 27,
                 child: Obx(
-                  () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                  () => ConnectionSubscriptionController.to.status.value ==
+                              ConnecctionStatus.online &&
                           dashboardController.modules.fotoPerfil != null
                       ? FadeInImage.assetNetwork(
                           fadeInCurve: Curves.easeIn,
@@ -63,7 +64,9 @@ class MyInfoWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(dashboardController.representativeSelected?.estudiante ?? "Mi nombre de profe",
+                Text(
+                    dashboardController.representativeSelected?.estudiante ??
+                        "Mi nombre de profe",
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 12 : 15,
                         color: Get.theme.colorScheme.onPrimary,
@@ -73,7 +76,8 @@ class MyInfoWidget extends StatelessWidget {
                 ),
                 Text(
                   // "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
-                  dashboardController.representativeSelected?.cursoParalelo ?? "Curso",
+                  dashboardController.representativeSelected?.cursoParalelo ??
+                      "Curso",
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 11 : 14,
                       color: Get.theme.colorScheme.onSurface,
@@ -162,7 +166,8 @@ class MyInfoWidget extends StatelessWidget {
             ? Flexible(
                 flex: 2,
                 child: EnableWidget(
-                  absorber: !dashboardController.modules.modulos.any((element) => element.id == 27),
+                  absorber: !dashboardController.modules.modulos
+                      .any((element) => element.id == 27),
                   child: GestureDetector(
                     onTap: () => Get.toNamed(Routes.collecting),
                     child: Container(
@@ -170,7 +175,9 @@ class MyInfoWidget extends StatelessWidget {
                       child: Obx(
                         () => subItem(
                           icon: Icons.account_balance_wallet_outlined,
-                          text: controller.totalDeuda.value == 0 ? "Sin" : "Deuda",
+                          text: controller.totalDeuda.value == 0
+                              ? "Sin"
+                              : "Deuda",
                           value: controller.totalDeuda.value == 0
                               ? "deuda"
                               : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
@@ -183,17 +190,19 @@ class MyInfoWidget extends StatelessWidget {
             : Flexible(
                 flex: 2,
                 child: GestureDetector(
-                  onTap: () =>
-                      dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-                          // url de tareas
-                          element.url == "mis_comunicaciones")),
+                  onTap: () => dashboardController.onItemTappedDrawer(
+                      dashboardController.modules.modulos
+                          .firstWhere((element) =>
+                              // url de tareas
+                              element.url == "mis_comunicaciones")),
                   child: Container(
                     color: Colors.transparent,
                     child: Obx(
                       () => subItem(
                         icon: Icons.local_post_office_outlined,
                         text: "Comunicaciones jeje para test",
-                        value: controller.dontReadComunications.length.toString(),
+                        value:
+                            controller.dontReadComunications.length.toString(),
                       ),
                     ),
                   ),
@@ -213,9 +222,10 @@ class MyInfoWidget extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               // ir a tareas
-              dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
-                  // url de tareas
-                  element.url == "mis_tareas"));
+              dashboardController.onItemTappedDrawer(
+                  dashboardController.modules.modulos.firstWhere((element) =>
+                      // url de tareas
+                      element.url == "mis_tareas"));
             },
             child: Container(
               margin: const EdgeInsets.only(left: 10),
@@ -224,7 +234,9 @@ class MyInfoWidget extends StatelessWidget {
                 () => subItem(
                   icon: Icons.school_outlined,
                   text: controller.totalTareas.value == 0 ? "Sin" : "Tareas",
-                  value: controller.totalTareas.value == 0 ? "tareas" : controller.totalTareas.value.toString(),
+                  value: controller.totalTareas.value == 0
+                      ? "tareas"
+                      : controller.totalTareas.value.toString(),
                 ),
               ),
             ),
@@ -234,7 +246,8 @@ class MyInfoWidget extends StatelessWidget {
     );
   }
 
-  Widget subItem({required String text, required IconData icon, required String value}) {
+  Widget subItem(
+      {required String text, required IconData icon, required String value}) {
     return Row(
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.start,
@@ -307,7 +320,9 @@ class MyInfoWidget extends StatelessWidget {
                   value,
                   style: TextStyle(
                     color: Get.theme.colorScheme.surface,
-                    fontWeight: value == "tareas" || value == "deuda" ? FontWeight.normal : FontWeight.w700,
+                    fontWeight: value == "tareas" || value == "deuda"
+                        ? FontWeight.normal
+                        : FontWeight.w700,
                     fontSize: Get.height < 750 ? 12 : 14,
                   ),
                 ),

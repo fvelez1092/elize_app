@@ -36,9 +36,11 @@ class ClassScheduleController extends GetxController {
       var response = await csp.getData(
         idPediodo: dashboardController.representativeSelected!.idperiodo,
         // idPediodo: 101,
-        idcursoParalelo: dashboardController.representativeSelected!.idcursoparalelo,
+        idcursoParalelo:
+            dashboardController.representativeSelected!.idcursoparalelo,
         // idcursoParalelo: 1441,
-        idpersonEstudiante:  dashboardController.representativeSelected!.idpersonaEstudiante,
+        idpersonEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
         // token:
         //     "eyJhbGciOiJIUzI1NiJ9.eyJpZGluc3RpdHVjaW9uIjozMywiaWRwZXJzb25hIjoyNDM4NSwiaWR1c3VhcmlvIjo5MzQwLCJpZHBlcmlvZG8iOjgwLCJpZHJvbCI6bnVsbCwiaWR0aXBvX2FjY2VzbyI6MywidGlwb19hY2Nlc28iOiJSRVBSRVNFTlRBTlRFIiwiY2VkdWxhIjoiMTU5OTk4ODg3NTU1Iiwibm9tYnJlc191c3VhcmlvIjoiQ0FTVFJPIE1VRU5URVMgTEFEWSJ9.7YAtiZsGeS835aJG-N8QEwdCvi1QYyLFUWo8YHAU6kg",
@@ -52,7 +54,8 @@ class ClassScheduleController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
-          showSnackBar(response.observacion ?? "error al obtener información", type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? "error al obtener información",
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {
@@ -112,14 +115,17 @@ class ClassScheduleController extends GetxController {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text('Horario de clases', style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold)),
+              pw.Text('Horario de clases',
+                  style: pw.TextStyle(
+                      fontSize: 24, fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 20),
               pw.TableHelper.fromTextArray(
                 headers: headers,
                 data: data,
                 border: pw.TableBorder.all(),
                 cellAlignment: pw.Alignment.centerLeft,
-                headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14),
+                headerStyle:
+                    pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14),
                 cellStyle: const pw.TextStyle(fontSize: 12),
               ),
             ],

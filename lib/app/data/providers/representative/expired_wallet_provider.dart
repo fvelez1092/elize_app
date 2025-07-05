@@ -17,7 +17,8 @@ class ExpiredWalletProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<ExpiredWalletResponseModel> getExpiredWallet({required String token, required int idPersonaEstudiante}) async {
+  Future<ExpiredWalletResponseModel> getExpiredWallet(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-cartera-vencida?idpersona_estudiante=$idPersonaEstudiante',
@@ -31,7 +32,8 @@ class ExpiredWalletProvider extends GetConnect {
     return response.body;
   }
 
-  Future<ExpiredWalletResponseModel> getTotalPay({required String token, required int idPersonaEstudiante}) async {
+  Future<ExpiredWalletResponseModel> getTotalPay(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-pago-total?idpersona_estudiante=$idPersonaEstudiante',

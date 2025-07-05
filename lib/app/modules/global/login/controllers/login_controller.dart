@@ -39,11 +39,13 @@ class LoginController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       if (emailLController.text.isEmpty || passwordLController.text.isEmpty) {
-        showSnackBar('Ingrese las credenciales de acceso', type: TypeSnackBar.warning);
+        showSnackBar('Ingrese las credenciales de acceso',
+            type: TypeSnackBar.warning);
         return;
       }
       isLoading.value = true;
@@ -57,7 +59,9 @@ class LoginController extends GetxController {
         // usuariosTest.body is a list of users
         // si el usuario existe en la lista de usuarios test
         List users = usuariosTest.body;
-        var user = users.firstWhere((element) => element['usuario'] == emailLController.text, orElse: () => null);
+        var user = users.firstWhere(
+            (element) => element['usuario'] == emailLController.text,
+            orElse: () => null);
 
         if (user != null) {
           GlobalMemory.to.box.write("isTest", true);
@@ -73,7 +77,9 @@ class LoginController extends GetxController {
         password: passwordLController.text,
       );
       // await 2.delay();
-      if (loginresponse.ok && loginresponse.instituciones != null && loginresponse.instituciones!.isNotEmpty) {
+      if (loginresponse.ok &&
+          loginresponse.instituciones != null &&
+          loginresponse.instituciones!.isNotEmpty) {
         // Get.offAllNamed(Routes.HOME);
         formKey.currentState!.reset();
         GlobalMemory.to.saveInstitutions(loginresponse.instituciones!);
@@ -113,7 +119,8 @@ class LoginController extends GetxController {
         //     type: "success");
       } else {
         isLoading.value = false;
-        showSnackBar(loginresponse.observacion ?? "Error al iniciar", type: TypeSnackBar.error);
+        showSnackBar(loginresponse.observacion ?? "Error al iniciar",
+            type: TypeSnackBar.error);
       }
     } catch (e) {
       isLoading.value = false;

@@ -15,7 +15,8 @@ class NoteProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentNoteUrl: noteUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentNoteUrl : noteUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

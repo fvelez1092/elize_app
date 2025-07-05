@@ -31,8 +31,9 @@ class ChangeRegistersController extends GetxController {
     // await 2.delay();
     try {
       var response = await vp.getVersions(
-        idpersonaEstudiante:
-            GlobalMemory.to.isPersonal ? null : dashboardController.representativeSelected!.idpersonaEstudiante,
+        idpersonaEstudiante: GlobalMemory.to.isPersonal
+            ? null
+            : dashboardController.representativeSelected!.idpersonaEstudiante,
         idrol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rol.idrol : null,
         isPersonal: GlobalMemory.to.isPersonal,
         token: dashboardController.modules.token,
@@ -44,7 +45,9 @@ class ChangeRegistersController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion ?? "Error al obtener el registro de cambios", type: TypeSnackBar.warning);
+          showSnackBar(
+              response.observacion ?? "Error al obtener el registro de cambios",
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {

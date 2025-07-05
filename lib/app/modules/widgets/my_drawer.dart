@@ -37,25 +37,30 @@ class MyDrawer extends StatelessWidget {
             // if (!GlobalMemory.to.isPersonal)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Obx(() => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
-                      (GlobalMemory.to.isPersonal
-                          ? dashboardController.modules.logoPeriodo != null
-                          : dashboardController.representativeSelected!.logoPeriodo != null)
-                  ? Image.network(
-                      GlobalMemory.to.isPersonal
-                          ? "$filesUrl/${dashboardController.modules.logoPeriodo!.path}"
-                          : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
-                      width: double.infinity,
-                      height: Get.height * 0.08,
-                      fit: BoxFit.contain,
-                      alignment: Alignment.center,
-                      // cacheHeight: 20 ,
-                    )
-                  : const LogoWidget()),
+              child: Obx(() =>
+                  ConnectionSubscriptionController.to.status.value ==
+                              ConnecctionStatus.online &&
+                          (GlobalMemory.to.isPersonal
+                              ? dashboardController.modules.logoPeriodo != null
+                              : dashboardController
+                                      .representativeSelected!.logoPeriodo !=
+                                  null)
+                      ? Image.network(
+                          GlobalMemory.to.isPersonal
+                              ? "$filesUrl/${dashboardController.modules.logoPeriodo!.path}"
+                              : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
+                          width: double.infinity,
+                          height: Get.height * 0.08,
+                          fit: BoxFit.contain,
+                          alignment: Alignment.center,
+                          // cacheHeight: 20 ,
+                        )
+                      : const LogoWidget()),
             ),
             const SizedBox(height: 10),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15),
+              padding:
+                  EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15),
               child: Text(dashboardController.modules.institucion,
                   // "unidad educativa san fransisco de sales de rocafuerte fiscomisional y misional salesiano, 2023",
                   style: TextStyle(
@@ -146,7 +151,8 @@ class MyDrawer extends StatelessWidget {
                     textAlign: TextAlign.left,
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       color: Get.theme.colorScheme.inverseSurface,
@@ -210,24 +216,47 @@ class MyDrawer extends StatelessWidget {
             dc.onItemTappedDrawer(e);
           },
           splashColor: Colors.transparent,
-          highlightColor: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
+          highlightColor: dc.modules.modulos
+                      .where((e) => e.menuMovil)
+                      .toList()
+                      .indexOf(e) ==
+                  dc.selectedIndex.value
               ? Colors.transparent
               : null,
           child: Container(
               margin: EdgeInsets.only(
-                  top: Get.height < 700 ? 3.5 : 5, bottom: Get.height < 700 ? 3.5 : 5, right: 15, left: 15),
+                  top: Get.height < 700 ? 3.5 : 5,
+                  bottom: Get.height < 700 ? 3.5 : 5,
+                  right: 15,
+                  left: 15),
               decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)),
-                color: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value
+                borderRadius: const BorderRadius.only(
+                    topRight: Radius.circular(20),
+                    bottomRight: Radius.circular(20)),
+                color: dc.modules.modulos
+                            .where((e) => e.menuMovil)
+                            .toList()
+                            .indexOf(e) ==
+                        dc.selectedIndex.value
                     ? Get.theme.colorScheme.inverseSurface
                     : Colors.transparent,
               ),
               padding: EdgeInsets.symmetric(
-                  horizontal: 12, vertical: dc.modules.modulos.indexOf(e) == dc.selectedIndex.value ? 10 : 6),
+                  horizontal: 12,
+                  vertical:
+                      dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
+                          ? 10
+                          : 6),
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
-                isSelected: dc.modules.modulos.where((e) => e.menuMovil).toList().indexOf(e) == dc.selectedIndex.value,
-                icondata: (GlobalMemory.to.isPersonal ? myIconsModulesPersonal[e.icono] : myIconsModules[e.icono]) ??
+                isSelected: dc.modules.modulos
+                        .where((e) => e.menuMovil)
+                        .toList()
+                        .indexOf(e) ==
+                    dc.selectedIndex.value,
+                icondata: (GlobalMemory.to.isPersonal
+                        ? myIconsModulesPersonal[e.icono]
+                        : myIconsModules[e.icono]) ??
                     Icons.help_outline,
                 text: e.modulo,
               )),
@@ -276,7 +305,8 @@ class MyDrawer extends StatelessWidget {
             },
             child: Container(
               // color: Colors.blue,
-              padding: EdgeInsets.symmetric(horizontal: 28, vertical: Get.height < 700 ? 9 : 10),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 28, vertical: Get.height < 700 ? 9 : 10),
               child: Row(
                 children: [
                   Icon(
@@ -321,7 +351,8 @@ class MyDrawer extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(50),
               child: Obx(
-                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                () => ConnectionSubscriptionController.to.status.value ==
+                            ConnecctionStatus.online &&
                         dashboardController.modules.fotoPerfil != null
                     ? Image.network(
                         "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
@@ -363,7 +394,8 @@ class MyDrawer extends StatelessWidget {
 
   Container _containerItem(Widget child) => Container(
         // color: Colors.red,
-        margin: EdgeInsets.symmetric(horizontal: 15, vertical: Get.height < 700 ? 3.5 : 5),
+        margin: EdgeInsets.symmetric(
+            horizontal: 15, vertical: Get.height < 700 ? 3.5 : 5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
         ),
@@ -372,11 +404,17 @@ class MyDrawer extends StatelessWidget {
         child: child,
       );
 
-  Row _itemRow({required IconData icondata, required String text, bool isSelected = false}) => Row(
+  Row _itemRow(
+          {required IconData icondata,
+          required String text,
+          bool isSelected = false}) =>
+      Row(
         children: [
           Icon(
             icondata,
-            color: isSelected ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onPrimary,
+            color: isSelected
+                ? Get.theme.colorScheme.primary
+                : Get.theme.colorScheme.onPrimary,
             size: Get.height < 700
                 ? 19
                 : Get.height < 750
@@ -393,7 +431,9 @@ class MyDrawer extends StatelessWidget {
                       : Get.height < 750
                           ? 12
                           : 14,
-                  color: isSelected ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onPrimary,
+                  color: isSelected
+                      ? Get.theme.colorScheme.primary
+                      : Get.theme.colorScheme.onPrimary,
                   fontWeight: FontWeight.w500),
             ),
           ),

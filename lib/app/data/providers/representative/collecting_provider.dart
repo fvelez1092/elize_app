@@ -17,7 +17,8 @@ class CollectingProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<CollectingResponseModel> getProducts({required String token, required int idPersonaEstudiante}) async {
+  Future<CollectingResponseModel> getProducts(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-deudas?idpersona_estudiante=$idPersonaEstudiante',

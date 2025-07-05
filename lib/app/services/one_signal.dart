@@ -67,8 +67,6 @@ Future<void> inicializeOneSignal(String apiKey) async {
   });
 
   OneSignal.Notifications.addForegroundWillDisplayListener((event) {
-    // print('FOREGROUND HANDLER CALLED WITH: ${event}');
-
     // Reemplazo de setNotificationWillShowInForegroundHandler
     event
         .preventDefault(); // Puedes evitar mostrarla automáticamente si quieres

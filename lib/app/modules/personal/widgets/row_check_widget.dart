@@ -94,17 +94,21 @@ class RowCheckWidget extends StatelessWidget {
                         color: Get.theme.colorScheme.inverseSurface,
                         child: urlImage != null
                             ? Obx(
-                                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                                () => ConnectionSubscriptionController
+                                            .to.status.value ==
+                                        ConnecctionStatus.online
                                     ? FadeInImage.assetNetwork(
                                         fadeInCurve: Curves.easeIn,
-                                        placeholder: "assets/images/app_logo2.png",
+                                        placeholder:
+                                            "assets/images/app_logo2.png",
                                         fit: BoxFit.cover,
                                         image:
                                             // Image.network(
                                             "$filesUrl/${urlImage!}",
                                         // height: Get.height < 750 ? 50 : 54,
                                         // width: Get.height < 750 ? 50 : 54,
-                                        imageErrorBuilder: (_, e, a) => Image.asset(
+                                        imageErrorBuilder: (_, e, a) =>
+                                            Image.asset(
                                           "assets/images/app_logo2.png",
                                           // width: 80,
                                           // height: 80,

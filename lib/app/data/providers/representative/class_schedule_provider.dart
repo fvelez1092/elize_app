@@ -17,8 +17,8 @@ class ClassScheduleProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl =
-        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentClassSheduleUrl : classSheduleUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentClassSheduleUrl : classSheduleUrl);
     // httpClient.baseUrl =
     //     GlobalMemory.to.apiUrl + classSheduleUrl;
     httpClient.timeout = const Duration(seconds: timeout);

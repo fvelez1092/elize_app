@@ -32,8 +32,10 @@ class ProfileController extends GetxController {
     await getProfile();
     ciController = TextEditingController(text: profile?.cedula ?? "");
     namesController = TextEditingController(text: profile?.nombres ?? "");
-    lastNameMotherController = TextEditingController(text: profile?.apellidoMaterno ?? "");
-    lastNamepatherController = TextEditingController(text: profile?.apellidoPaterno ?? "");
+    lastNameMotherController =
+        TextEditingController(text: profile?.apellidoMaterno ?? "");
+    lastNamepatherController =
+        TextEditingController(text: profile?.apellidoPaterno ?? "");
     emailController = TextEditingController(text: profile?.correo ?? "");
     phoneController = TextEditingController(text: profile?.celular ?? "");
     addressController = TextEditingController(text: profile?.direccion ?? "");
@@ -57,7 +59,8 @@ class ProfileController extends GetxController {
       var response = await provider.getPerfil(
           idpersona: GlobalMemory.to.institution.idpersona,
           idpersonaEstudiante:
-              dashboardController.representativeSelected?.idpersonaEstudiante ?? GlobalMemory.to.institution.idpersona,
+              dashboardController.representativeSelected?.idpersonaEstudiante ??
+                  GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token);
       await EasyLoading.dismiss();
       if (response.ok) {
@@ -95,7 +98,8 @@ class ProfileController extends GetxController {
     FocusScope.of(Get.context!).unfocus();
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
-      showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+      showSnackBar('¡No tienes conexión a internet!',
+          type: TypeSnackBar.warning);
       return;
     }
     // isloading.value = true;
@@ -107,8 +111,8 @@ class ProfileController extends GetxController {
     int? idRepresentativeActual = GlobalMemory.to.haveIdRepresentative();
     Representative? representative;
     if (idRepresentativeActual != null) {
-      representative = GlobalMemory.to.representatives!
-          .firstWhere((element) => element.idpersonaEstudiante == idRepresentativeActual);
+      representative = GlobalMemory.to.representatives!.firstWhere(
+          (element) => element.idpersonaEstudiante == idRepresentativeActual);
     }
     var profileToSend = Perfil.fromJson(profile!.toJson());
     profileToSend.nombres = namesController.text;
@@ -121,7 +125,8 @@ class ProfileController extends GetxController {
     var response = await provider.setPerfil(
         perfil: profileToSend,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: representative?.idpersonaEstudiante??GlobalMemory.to.institution.idpersona,
+        idpersonaEstudiante: representative?.idpersonaEstudiante ??
+            GlobalMemory.to.institution.idpersona,
         token: dashboardController.modules.token);
     await EasyLoading.dismiss();
     if (response.ok) {

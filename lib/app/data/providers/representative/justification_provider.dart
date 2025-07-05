@@ -23,7 +23,9 @@ class JustificationProvider extends GetConnect {
   }
 
   Future<JustificationResponseModel> getJustifications(
-      {required int idPersonaEstudiante, required int idmatricula, required String token}) async {
+      {required int idPersonaEstudiante,
+      required int idmatricula,
+      required String token}) async {
     ////print(body);
     final response = await get(
       '?idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula',

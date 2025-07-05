@@ -15,12 +15,15 @@ class PartialProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentPartialUrl: partialUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentPartialUrl : partialUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
   Future<PartialResponseModel> getPartials(
-      {required int idPediodo, required int idPersonaEstudiante, required String token}) async {
+      {required int idPediodo,
+      required int idPersonaEstudiante,
+      required String token}) async {
     ////print(body);
     final response = await get(
       '/?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante',

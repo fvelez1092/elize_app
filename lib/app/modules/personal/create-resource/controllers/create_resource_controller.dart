@@ -54,11 +54,15 @@ class CreateResourceController extends GetxController {
     controller = Get.find<HomePersonalController>();
     edit = Get.arguments;
     for (var element in controller.dataPartial!.cursosParalelos!) {
-      curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
+      curseParalelo
+          .add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
     int count = 0;
     for (var element in controller.dataPartial!.parciales!) {
-      modalityPartial.add({"id": element.idParcial, "name": "${element.nombre!} ${element.modalidadDetalle!}"});
+      modalityPartial.add({
+        "id": element.idParcial,
+        "name": "${element.nombre!} ${element.modalidadDetalle!}"
+      });
       count++;
       if (element.enCurso == true) {
         modalityPartialSelected.value = count.toString();
@@ -76,7 +80,9 @@ class CreateResourceController extends GetxController {
       descripcionResource.value = edit!.detalles ?? "";
       filesOld = edit!.archivos ?? [];
       filesOldView.value = edit!.archivos ?? [];
-      totalWeightOld = edit!.archivos?.fold(0, (previousValue, element) => previousValue! + element.size) ?? 0;
+      totalWeightOld = edit!.archivos?.fold(
+              0, (previousValue, element) => previousValue! + element.size) ??
+          0;
     }
     super.onInit();
   }
@@ -97,8 +103,9 @@ class CreateResourceController extends GetxController {
       );
       isLoading.value = true;
       // var s: curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
-      var idClase =
-          inSubject ? personalResourceController!.subject.idClase : subjects[int.parse(subjectSelected.value)]["id"];
+      var idClase = inSubject
+          ? personalResourceController!.subject.idClase
+          : subjects[int.parse(subjectSelected.value)]["id"];
       var idParcial = inSubject
           ? personalResourceController!.partialSelected.idParcial
           : modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
@@ -125,7 +132,9 @@ class CreateResourceController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion ?? "Error al ${edit != null ? "modificar" : "crear"} el recurso",
+          showSnackBar(
+              response.observacion ??
+                  "Error al ${edit != null ? "modificar" : "crear"} el recurso",
               type: TypeSnackBar.warning);
         }
       }
@@ -223,8 +232,9 @@ class CreateResourceController extends GetxController {
   void onChangeCurseParalelo(String value) {
     // find all subjects by idCursoParalelo
     var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
-    var listSubjects =
-        controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();
+    var listSubjects = controller.dataPartial!.clases!
+        .where((element) => element.idCursoParalelo == idCursoParalelo)
+        .toList();
     subjects.clear();
     subjects.add({"id": "0", "name": "Seleccione una asignatura"});
     for (var element in listSubjects) {

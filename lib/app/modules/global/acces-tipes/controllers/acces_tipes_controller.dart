@@ -74,15 +74,17 @@ class AccesTipesController extends GetxController {
       var response = await fetchInitialData(
           showLoading: false,
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          idperiodo: GlobalMemory.to.accessType.periodosEstudiante![0].idperiodo,
+          idperiodo:
+              GlobalMemory.to.accessType.periodosEstudiante![0].idperiodo,
           idpersona: GlobalMemory.to.institution.idpersona,
-          idpersonaEstudiante: GlobalMemory.to.accessType.periodosEstudiante![0].idPersonaEstudiante,
+          idpersonaEstudiante: GlobalMemory
+              .to.accessType.periodosEstudiante![0].idPersonaEstudiante,
           // indexRol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rolSelectedIndex : null,
           // indexPeriod: GlobalMemory.to.accessType.periodosEstudiante![0]
           idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
           tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
           // plataforma: "MÓVIL",
-          serie: GlobalMemory.to.userIdDevice??"",
+          serie: GlobalMemory.to.userIdDevice ?? "",
           ifFirst: true);
       if (showLoading) {
         await EasyLoading.dismiss();
@@ -110,7 +112,8 @@ class AccesTipesController extends GetxController {
         await EasyLoading.dismiss();
       }
       logout(showLoading: false);
-      return showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+      return showSnackBar("Error al cargar los módulos",
+          type: TypeSnackBar.error);
     }
   }
 }

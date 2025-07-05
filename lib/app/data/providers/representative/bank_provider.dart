@@ -17,7 +17,8 @@ class BankProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<BankResponseModel> getbanks({required String token, required int idPersonaEstudiante}) async {
+  Future<BankResponseModel> getbanks(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-bancos?idpersona_estudiante=$idPersonaEstudiante',

@@ -41,9 +41,9 @@ class ModulesProvider extends GetConnect {
       "serie": serie,
       "accedio_login": accedioLogin,
     };
-    ////print(body);
-    final response = await post('${GlobalMemory.to.apiUrl + userUrl}/iniciar_modulos', body);
-    // //print(response.body);
+
+    final response =
+        await post('${GlobalMemory.to.apiUrl + userUrl}/iniciar_modulos', body);
 
     return response.body;
   }

@@ -32,7 +32,8 @@ class JustificationController extends GetxController {
     if (!isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -40,7 +41,8 @@ class JustificationController extends GetxController {
     try {
       isLoading.value = true;
       var response = await jp.getJustifications(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         idmatricula: dashboardController.representativeSelected!.idmatricula,
         token: dashboardController.modules.token,
       );

@@ -43,7 +43,8 @@ class TaskController extends GetxController {
   @override
   void onInit() {
     scrollController.addListener(() async {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         if (isLoading.value || noMoreData) {
           return;
         }
@@ -51,7 +52,8 @@ class TaskController extends GetxController {
       }
     });
     scrollController2.addListener(() async {
-      if (scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+      if (scrollController2.position.pixels ==
+          scrollController2.position.maxScrollExtent) {
         if (isLoading2.value || noMoreData2) {
           return;
         }
@@ -85,7 +87,8 @@ class TaskController extends GetxController {
       // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       // }
@@ -96,7 +99,8 @@ class TaskController extends GetxController {
       }
       isLoading.value = true;
       var response = await ap.getTask(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         tipo: 1,
         page: page,
         search: searchController.text,
@@ -150,7 +154,8 @@ class TaskController extends GetxController {
       // if (!isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         return;
       }
       // }
@@ -161,7 +166,8 @@ class TaskController extends GetxController {
       }
       isLoading2.value = true;
       var response = await ap.getTask(
-        idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
         tipo: 2,
         page: page2,
         search: searchController2.text,

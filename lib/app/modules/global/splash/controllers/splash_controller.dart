@@ -16,7 +16,8 @@ class SplashController extends GetxController {
   // on init
   @override
   void onInit() async {
-    GlobalMemory.to.padding = EdgeInsets.symmetric(horizontal: Get.width * 0.035);
+    GlobalMemory.to.padding =
+        EdgeInsets.symmetric(horizontal: Get.width * 0.035);
     // await GlobalMemory.to.box.erase();
     // remove box
     super.onInit();
@@ -45,7 +46,9 @@ class SplashController extends GetxController {
     // si tengo un representante seleccionado
 
     // representative or personal
-    if (idRepresentative != null || indexRol != null || periodStudentSelected != null) {
+    if (idRepresentative != null ||
+        indexRol != null ||
+        periodStudentSelected != null) {
       while (GlobalMemory.to.userIdDevice == null) {
         await setDeviceId();
       }
@@ -55,8 +58,8 @@ class SplashController extends GetxController {
         GlobalMemory.to.haveInstitutionSelected();
 
         GlobalMemory.to.haveAccessTypeSelected();
-        var representative = GlobalMemory.to.representatives
-            ?.firstWhereOrNull((element) => element.idpersonaEstudiante == idRepresentative);
+        var representative = GlobalMemory.to.representatives?.firstWhereOrNull(
+            (element) => element.idpersonaEstudiante == idRepresentative);
 
         if (idRepresentative == null) {
           GlobalMemory.to.havePeriodSelected();
@@ -70,16 +73,20 @@ class SplashController extends GetxController {
 
         final conecction = ConnectionSubscriptionController.to.status.value;
         if (conecction == ConnecctionStatus.offline) {
-          return showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+          return showSnackBar('¡No tienes conexión a internet!',
+              type: TypeSnackBar.warning);
           // refreshController.refreshCompleted();
         }
         var response = await fetchInitialData(
             idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: idRepresentative != null ? representative!.idperiodo : GlobalMemory.to.periodSelected.idperiodo,
+            idperiodo: idRepresentative != null
+                ? representative!.idperiodo
+                : GlobalMemory.to.periodSelected.idperiodo,
             idpersona: GlobalMemory.to.institution.idpersona,
             idpersonaEstudiante: representative?.idpersonaEstudiante,
             indexRol: indexRol,
-            indexPeriod: indexRol != null ? GlobalMemory.to.periodSelectedIndex : null,
+            indexPeriod:
+                indexRol != null ? GlobalMemory.to.periodSelectedIndex : null,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             // plataforma: "MÓVIL",
@@ -140,7 +147,8 @@ class SplashController extends GetxController {
               }
             } else {
               if (GlobalMemory.to.accessType.periodosEstudiante != null) {
-                if (GlobalMemory.to.accessType.periodosEstudiante!.length == 1) {
+                if (GlobalMemory.to.accessType.periodosEstudiante!.length ==
+                    1) {
                   await GlobalMemory.to.savePeriodStudentSelected(0);
                   // nextRoute = Routes.splash;
                   getModulesStudent();
@@ -186,7 +194,8 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.accessType.periodosEstudiante![0].idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
-        idpersonaEstudiante: GlobalMemory.to.accessType.periodosEstudiante![0].idPersonaEstudiante,
+        idpersonaEstudiante: GlobalMemory
+            .to.accessType.periodosEstudiante![0].idPersonaEstudiante,
         // indexRol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rolSelectedIndex : null,
         // indexPeriod: GlobalMemory.to.accessType.periodosEstudiante![0]
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
@@ -223,6 +232,7 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
       await EasyLoading.dismiss();
     }
     logout(showLoading: false);
-    return showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+    return showSnackBar("Error al cargar los módulos",
+        type: TypeSnackBar.error);
   }
 }

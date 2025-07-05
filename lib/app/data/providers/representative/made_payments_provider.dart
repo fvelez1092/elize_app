@@ -17,7 +17,8 @@ class MadePaymentsProvider extends GetConnect {
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<MadePaymentsResponseModel> getMoviments({required String token, required int idPersonaEstudiante}) async {
+  Future<MadePaymentsResponseModel> getMoviments(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/mostrar-movimientos?idpersona_estudiante=$idPersonaEstudiante',

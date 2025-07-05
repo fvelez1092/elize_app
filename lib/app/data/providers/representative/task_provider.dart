@@ -15,7 +15,8 @@ class TaskProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentTaskUrl: taskUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? studentTaskUrl : taskUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

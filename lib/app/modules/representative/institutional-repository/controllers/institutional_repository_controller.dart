@@ -29,7 +29,8 @@ class InstitutionalRepositoryController extends GetxController {
     if (!isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -38,7 +39,8 @@ class InstitutionalRepositoryController extends GetxController {
       isLoading.value = true;
       var response = await irp.getResourses(
         token: dashboardController.modules.token,
-        idPersonaEstudiante: dashboardController.representativeSelected?.idpersonaEstudiante,
+        idPersonaEstudiante:
+            dashboardController.representativeSelected?.idpersonaEstudiante,
       );
       if (response.ok) {
         institutionalRepositories.value = response.datos!;

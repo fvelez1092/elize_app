@@ -24,7 +24,8 @@ class PhotoWidget extends StatelessWidget {
           height: height ?? (Get.height < 750 ? 28 : 33),
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 300),
-            child: Obx(() => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+            child: Obx(() => ConnectionSubscriptionController.to.status.value ==
+                        ConnecctionStatus.online &&
                     ((urlPhoto1 != null || urlPhoto2 != null))
                 ? Image.network(
                     "$filesUrl/${urlPhoto1 ?? urlPhoto2}",

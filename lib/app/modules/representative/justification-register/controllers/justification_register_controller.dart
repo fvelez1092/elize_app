@@ -52,7 +52,10 @@ class JustificationRegisterController extends GetxController {
     descriptionController = TextEditingController();
     listRoomclass = Get.find<RoomClassController>()
         .list
-        .map((element) => {"asignatura": element.asignatura, "id": element.idClase.toString()})
+        .map((element) => {
+              "asignatura": element.asignatura,
+              "id": element.idClase.toString()
+            })
         .toList();
     super.onInit();
   }
@@ -103,12 +106,15 @@ class JustificationRegisterController extends GetxController {
     try {
       var qController = Get.find<QualificationController>();
       var response = await jp.registerJustification(
-          idcursoparalelo: dashboardController.representativeSelected!.idcursoparalelo,
+          idcursoparalelo:
+              dashboardController.representativeSelected!.idcursoparalelo,
           idparcial: int.parse(qController.idPartialSelected.value),
           idperiodo: dashboardController.representativeSelected!.idperiodo,
           idmatricula: dashboardController.representativeSelected!.idmatricula,
           idpersonaRepresentante: GlobalMemory.to.institution.idpersona,
-          idtipojustificacion: int.parse(listTipoJustificativa[int.parse(tipoJustificacionSelected.value)]["id"]!),
+          idtipojustificacion: int.parse(
+              listTipoJustificativa[int.parse(tipoJustificacionSelected.value)]
+                  ["id"]!),
           clases: classSelected,
           fecha: [
             DateFormat('yyyy-MM-dd').format(dateInitial!),
@@ -119,7 +125,8 @@ class JustificationRegisterController extends GetxController {
           idpersona: GlobalMemory.to.institution.idpersona,
           idusuario: GlobalMemory.to.institution.idusuario,
           idinstitucion: GlobalMemory.to.institution.idinstitucion,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           token: dashboardController.modules.token);
 
       if (response.ok) {
@@ -138,7 +145,8 @@ class JustificationRegisterController extends GetxController {
       if (kDebugMode) {
         print(e);
       }
-      showSnackBar("Error al registrar la justificación", type: TypeSnackBar.error);
+      showSnackBar("Error al registrar la justificación",
+          type: TypeSnackBar.error);
       saveError(
           action: "post",
           error: e.toString(),

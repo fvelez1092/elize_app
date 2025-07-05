@@ -13,8 +13,10 @@ class ActivitiePendingProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl =
-        GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentActivitiePendingUrl : activitiePendingUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent
+            ? studentActivitiePendingUrl
+            : activitiePendingUrl);
     httpClient.timeout = const Duration(seconds: timeout);
   }
 

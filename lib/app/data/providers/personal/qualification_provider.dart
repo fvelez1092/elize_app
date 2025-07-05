@@ -18,7 +18,9 @@ class QualificationProvider extends GetConnect {
   }
 
   Future<QualificationResponseModel> getData(
-      {required String token, required int idactividad, required int idcursoparalelo}) async {
+      {required String token,
+      required int idactividad,
+      required int idcursoparalelo}) async {
     ////print(body);
     final response = await get(
       '?idactividad=$idactividad&idcursoparalelo=$idcursoparalelo',

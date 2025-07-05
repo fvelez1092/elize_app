@@ -26,7 +26,8 @@ class PersonalResourceController extends GetxController {
 
   @override
   void onInit() async {
-    subject = classroomController.dataPartial!.clases!.firstWhere((element) => element.idClase == Get.arguments);
+    subject = classroomController.dataPartial!.clases!
+        .firstWhere((element) => element.idClase == Get.arguments);
     partialSelected = classroomController.partialSelected!;
     await getData();
     super.onInit();
@@ -44,7 +45,9 @@ class PersonalResourceController extends GetxController {
       return;
     }
     listResourcesView.value = listResources.where((element) {
-      return element.nombre!.toLowerCase().contains(searchController.text.toLowerCase());
+      return element.nombre!
+          .toLowerCase()
+          .contains(searchController.text.toLowerCase());
     }).toList();
     isLoading.value = false;
     // });
@@ -64,7 +67,8 @@ class PersonalResourceController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -83,7 +87,8 @@ class PersonalResourceController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion ?? "Error al obtener los recursos", type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? "Error al obtener los recursos",
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {
@@ -104,7 +109,8 @@ class PersonalResourceController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        showSnackBar('¡No tienes conexión a internet!', type: TypeSnackBar.warning);
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
         // refreshController.refreshCompleted();
         return;
       }
@@ -114,16 +120,20 @@ class PersonalResourceController extends GetxController {
         maskType: EasyLoadingMaskType.black,
       );
       // isLoading.value = true;
-      var response = await rp.deleteData(token: dashboardController.modules.token, idResource: idResource);
+      var response = await rp.deleteData(
+          token: dashboardController.modules.token, idResource: idResource);
       if (response.ok ?? false) {
-        showSnackBar(response.observacion ?? 'Se elimino correctamente la actividad', type: TypeSnackBar.success);
+        showSnackBar(
+            response.observacion ?? 'Se elimino correctamente la actividad',
+            type: TypeSnackBar.success);
         listResourcesView.removeWhere((element) => element.id == idResource);
         listResources.removeWhere((element) => element.id == idResource);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion ?? "Error al eliminar el recurso", type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? "Error al eliminar el recurso",
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {

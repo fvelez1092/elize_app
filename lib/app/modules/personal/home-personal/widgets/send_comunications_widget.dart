@@ -30,7 +30,10 @@ class SendComunicationWidget extends StatelessWidget {
             width: 40,
             isLoading: loading,
             value: "$totalSend",
-            style: TextStyle(height: 1, fontSize: Get.height < 750 ? 22 : 25, fontWeight: FontWeight.bold)),
+            style: TextStyle(
+                height: 1,
+                fontSize: Get.height < 750 ? 22 : 25,
+                fontWeight: FontWeight.bold)),
         SizedBox(
           height: Get.height < 750 ? 2 : 3,
         ),

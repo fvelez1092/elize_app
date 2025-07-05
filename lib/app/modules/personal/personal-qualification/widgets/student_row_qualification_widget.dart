@@ -102,8 +102,9 @@ class StudentRowQualificationWidget extends StatelessWidget {
                 children: [
                   SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      child:
-                          Obx(() => TextSkeletonAnimatedWidet(isLoading: isloading.value, value: student?.estudiante))),
+                      child: Obx(() => TextSkeletonAnimatedWidet(
+                          isLoading: isloading.value,
+                          value: student?.estudiante))),
                   const SizedBox(height: 3),
                   Row(
                     children: [
@@ -146,7 +147,8 @@ class StudentRowQualificationWidget extends StatelessWidget {
                               TextFormField(
                             textAlign: TextAlign.center,
                             controller: texteditindController,
-                            keyboardType: TextInputType.numberWithOptions(decimal: true),
+                            keyboardType:
+                                TextInputType.numberWithOptions(decimal: true),
                             inputFormatters: [
                               // NUMEROS DECIMALES CON $decimals DIGITOS
                               // FilteringTextInputFormatter.allow(RegExp(r'^(\d+)?\.?\d{0,2}')),
@@ -154,13 +156,17 @@ class StudentRowQualificationWidget extends StatelessWidget {
 
                               FilteringTextInputFormatter.allow(
                                 // ignore: prefer_interpolation_to_compose_strings
-                                RegExp(r'^(\d+)?[.,]?\d{0,' + decimals.toString() + '}'),
+                                RegExp(r'^(\d+)?[.,]?\d{0,' +
+                                    decimals.toString() +
+                                    '}'),
                               ),
                             ],
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               contentPadding: EdgeInsets.symmetric(
-                                  vertical: Get.height < 700 ? 13 : 12), // Ajusta este valor para centrar el cursor
+                                  vertical: Get.height < 700
+                                      ? 13
+                                      : 12), // Ajusta este valor para centrar el cursor
                               hintStyle: const TextStyle(
                                 fontSize: 12,
                                 color: ColorsApp.black,
@@ -189,21 +195,29 @@ class StudentRowQualificationWidget extends StatelessWidget {
                                 value = value.replaceAll(",", ".");
                                 texteditindController!.text = value;
                                 // cursor al final
-                                texteditindController!.selection = TextSelection.fromPosition(
-                                    TextPosition(offset: texteditindController!.text.length));
+                                texteditindController!.selection =
+                                    TextSelection.fromPosition(TextPosition(
+                                        offset: texteditindController!
+                                            .text.length));
                               }
                               if (double.parse(value) > maxNote) {
-                                texteditindController!.text = maxNote.toString();
+                                texteditindController!.text =
+                                    maxNote.toString();
                                 // cursor al final
-                                texteditindController!.selection = TextSelection.fromPosition(
-                                    TextPosition(offset: texteditindController!.text.length));
+                                texteditindController!.selection =
+                                    TextSelection.fromPosition(TextPosition(
+                                        offset: texteditindController!
+                                            .text.length));
                               }
                               // nota minima
                               if (double.parse(value) < minNote) {
-                                texteditindController!.text = minNote.toString();
+                                texteditindController!.text =
+                                    minNote.toString();
                                 // cursor al final
-                                texteditindController!.selection = TextSelection.fromPosition(
-                                    TextPosition(offset: texteditindController!.text.length));
+                                texteditindController!.selection =
+                                    TextSelection.fromPosition(TextPosition(
+                                        offset: texteditindController!
+                                            .text.length));
                               }
                             },
                           ),

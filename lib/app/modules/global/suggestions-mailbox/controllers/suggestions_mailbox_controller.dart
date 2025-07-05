@@ -24,8 +24,10 @@ class SuggestionsMailboxController extends GetxController {
     try {
       var response = await up.setSuggesst(
           idpersona: GlobalMemory.to.institution.idpersona,
-          idPeriodo: dashboardController.representativeSelected?.idperiodo ?? GlobalMemory.to.periodSelected.idperiodo,
-          idpersonaEstudiante: dashboardController.representativeSelected?.idpersonaEstudiante,
+          idPeriodo: dashboardController.representativeSelected?.idperiodo ??
+              GlobalMemory.to.periodSelected.idperiodo,
+          idpersonaEstudiante:
+              dashboardController.representativeSelected?.idpersonaEstudiante,
           idUsuario: GlobalMemory.to.institution.idusuario,
           token: dashboardController.modules.token,
           isPersonal: GlobalMemory.to.isPersonal,
@@ -34,12 +36,14 @@ class SuggestionsMailboxController extends GetxController {
       if (response.ok) {
         Get.back();
         Get.back();
-        showSnackBar(response.observacion ?? "Sugerencia enviada correctamente", type: TypeSnackBar.success);
+        showSnackBar(response.observacion ?? "Sugerencia enviada correctamente",
+            type: TypeSnackBar.success);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion ?? "Error al enviar sugerencia", type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? "Error al enviar sugerencia",
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {

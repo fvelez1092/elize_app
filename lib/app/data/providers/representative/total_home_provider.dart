@@ -13,11 +13,13 @@ class TotalHomeProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? "/estudiante" : "");
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent ? "/estudiante" : "");
     httpClient.timeout = const Duration(seconds: timeout);
   }
 
-  Future<TotalHomeResponseModel> getTotal({required String token, required int idPersonaEstudiante}) async {
+  Future<TotalHomeResponseModel> getTotal(
+      {required String token, required int idPersonaEstudiante}) async {
     ////print(body);
     final response = await get(
       '/principal?idpersona_estudiante=$idPersonaEstudiante',

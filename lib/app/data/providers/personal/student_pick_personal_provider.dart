@@ -18,7 +18,9 @@ class StudentPickPersonalProvider extends GetConnect {
   }
 
   Future<StudentPickResponseModel> getEstudents(
-      {required int idperiodo, required int idcursoparalelo, required String token}) async {
+      {required int idperiodo,
+      required int idcursoparalelo,
+      required String token}) async {
     final response = await get(
       '?idperiodo=$idperiodo&idcursoparalelo=$idcursoparalelo',
       headers: {

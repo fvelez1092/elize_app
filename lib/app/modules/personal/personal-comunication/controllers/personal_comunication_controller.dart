@@ -76,7 +76,7 @@ class PersonalComunicationController extends GetxController {
         fetchComunicationsRepre();
       }
     });
-    
+
     if (aux.contains("personal")) {
       await fetchComunicationsPerso(isFirst: true);
       scrollController2.addListener(() {
@@ -93,24 +93,14 @@ class PersonalComunicationController extends GetxController {
     // Listener para cambio de pestañas - cargar datos automáticamente
     if (aux.length > 1) {
       isPerso.listen((tabIndex) {
-        if (kDebugMode) {
-          print('🔄 Cambio de pestaña detectado: ${tabIndex == 0 ? "Representante" : "Personal"}');
-        }
-        
         if (tabIndex == 1) {
           // Cambió a pestaña "Personal"
           if (comunicationsPerso.isEmpty && !isLoadingPerso.value) {
-            if (kDebugMode) {
-              print('📋 Cargando comunicaciones de Personal automáticamente...');
-            }
             fetchComunicationsPerso(isFirst: true);
           }
         } else {
-          // Cambió a pestaña "Representante"  
+          // Cambió a pestaña "Representante"
           if (comunicationsRepre.isEmpty && !isLoading.value) {
-            if (kDebugMode) {
-              print('📋 Cargando comunicaciones de Representante automáticamente...');
-            }
             fetchComunicationsRepre(isFirst: true);
           }
         }

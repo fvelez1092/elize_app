@@ -15,7 +15,9 @@ class ContainerDetailActivityWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextStyle style = TextStyle(
-        fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
+        fontSize: Get.height < 750 ? 12 : 14,
+        fontWeight: FontWeight.normal,
+        color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
         fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
@@ -26,7 +28,10 @@ class ContainerDetailActivityWidget extends StatelessWidget {
     //         : activity.detalleEntrega.fechaEntrega,
     //     activity.detalleEntrega.fechaActual);
     var tiempo = activity.entregar
-        ? getTiempo(activity.fechaActualizacion != null ? activity.fechaEntrega! : activity.fechaEntrega!,
+        ? getTiempo(
+            activity.fechaActualizacion != null
+                ? activity.fechaEntrega!
+                : activity.fechaEntrega!,
             activity.fechaActual!)
         : {"time": 0, "strTime": "", "type": MyTime.days};
     return Container(
@@ -53,12 +58,15 @@ class ContainerDetailActivityWidget extends StatelessWidget {
             Text("${activity.nombre}", style: style),
             SizedBox(height: Get.height < 750 ? 7 : 10),
 
-            if (activity.instrucciones != null && activity.instrucciones!.isNotEmpty ||
+            if (activity.instrucciones != null &&
+                    activity.instrucciones!.isNotEmpty ||
                 activity.instruccionesArchivo != null) ...[
               Text("Instrucciones:", style: style2),
-              if (activity.instrucciones != null && activity.instrucciones!.isNotEmpty) ...[
+              if (activity.instrucciones != null &&
+                  activity.instrucciones!.isNotEmpty) ...[
                 SizedBox(height: Get.height < 750 ? 3 : 5),
-                HtmlWidget(activity.instrucciones ?? "sin instrucciones", textStyle: style),
+                HtmlWidget(activity.instrucciones ?? "sin instrucciones",
+                    textStyle: style),
               ],
               if (activity.instruccionesArchivo != null) ...[
                 SizedBox(height: Get.height < 750 ? 7 : 10),
@@ -99,7 +107,8 @@ class ContainerDetailActivityWidget extends StatelessWidget {
 
             ...itemYesNo(
                 title: "Mostrar en la agenda virtual:",
-                value: (activity.mostrarAgenda != null && activity.mostrarAgenda!),
+                value:
+                    (activity.mostrarAgenda != null && activity.mostrarAgenda!),
                 style: style,
                 style2: style2),
 
@@ -119,7 +128,8 @@ class ContainerDetailActivityWidget extends StatelessWidget {
                 activity.estudiantes != null && activity.estudiantes!.isNotEmpty
                     ? "${activity.estudiantes!.length} estudiante${activity.estudiantes!.length == 1 ? "" : "s"}"
                     : "Todos(as)",
-                style: style.copyWith(color: Get.theme.colorScheme.onPrimaryContainer)),
+                style: style.copyWith(
+                    color: Get.theme.colorScheme.onPrimaryContainer)),
 
             ...itemYesNoWithDate(
               title: "Los estudiantes entregan:",
@@ -147,7 +157,11 @@ class ContainerDetailActivityWidget extends StatelessWidget {
               style2: style2,
             ),
 
-            ...itemYesNo(title: "La actividad se califica:", value: activity.calificable, style: style, style2: style2),
+            ...itemYesNo(
+                title: "La actividad se califica:",
+                value: activity.calificable,
+                style: style,
+                style2: style2),
 
             SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Modo de calificación:", style: style2),
@@ -155,9 +169,16 @@ class ContainerDetailActivityWidget extends StatelessWidget {
 
             Text(activity.modoCalificacion ?? "", style: style),
 
-            ...itemYesNo(title: "Permitir subir archivos:", value: activity.archivos, style: style, style2: style2),
             ...itemYesNo(
-                title: "Permitir realizar comentarios:", value: activity.comentarios, style: style, style2: style2),
+                title: "Permitir subir archivos:",
+                value: activity.archivos,
+                style: style,
+                style2: style2),
+            ...itemYesNo(
+                title: "Permitir realizar comentarios:",
+                value: activity.comentarios,
+                style: style,
+                style2: style2),
 
             if (!(activity.estado ?? true)) ...[
               SizedBox(
@@ -165,10 +186,13 @@ class ContainerDetailActivityWidget extends StatelessWidget {
               ),
               ContainerTag(
                 color: Get.theme.colorScheme.surface,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 child: Text(
                   "Inactiva",
-                  style: TextStyle(color: Get.theme.colorScheme.primaryContainer, fontSize: Get.height < 750 ? 10 : 12),
+                  style: TextStyle(
+                      color: Get.theme.colorScheme.primaryContainer,
+                      fontSize: Get.height < 750 ? 10 : 12),
                 ),
               ),
             ]
@@ -181,7 +205,10 @@ class ContainerDetailActivityWidget extends StatelessWidget {
   }
 
   List<Widget> itemYesNo(
-      {required String title, required bool value, required TextStyle style, required TextStyle style2}) {
+      {required String title,
+      required bool value,
+      required TextStyle style,
+      required TextStyle style2}) {
     return [
       SizedBox(height: Get.height < 750 ? 7 : 10),
       Text(title, style: style2),
@@ -210,7 +237,8 @@ class ContainerDetailActivityWidget extends StatelessWidget {
                 date != null
                     ? "($dateTextPrev ${date.day} de ${mapMonths[date.month]} del ${date.year} - ${DateFormat('HH:mm').format(date)})"
                     : "( Sin fecha de entrega )",
-                style: style.copyWith(color: Get.theme.colorScheme.onPrimaryContainer)),
+                style: style.copyWith(
+                    color: Get.theme.colorScheme.onPrimaryContainer)),
         ],
       ),
     ];

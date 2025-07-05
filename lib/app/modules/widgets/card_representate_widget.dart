@@ -60,7 +60,9 @@ class CardRepresentateWidget extends StatelessWidget {
                         radius: 22,
                         child: urlImage != null
                             ? Obx(
-                                () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online
+                                () => ConnectionSubscriptionController
+                                            .to.status.value ==
+                                        ConnecctionStatus.online
                                     ? Image.network(
                                         "$filesUrl/$urlImage",
                                         fit: BoxFit.cover,
@@ -81,7 +83,8 @@ class CardRepresentateWidget extends StatelessWidget {
                                     fontSize: 20,
                                     color: isSelected != null && isSelected!
                                         ? Get.theme.colorScheme.surface
-                                        : Get.theme.colorScheme.secondaryContainer,
+                                        : Get.theme.colorScheme
+                                            .secondaryContainer,
                                     fontWeight: FontWeight.w900))),
                   )
                 : const SizedBox.shrink(),
@@ -136,7 +139,9 @@ class CardRepresentateWidget extends StatelessWidget {
                               color: isSelected != null && isSelected!
                                   ? Get.theme.colorScheme.surface
                                   : ColorsApp.titleDrawer,
-                              fontWeight: isSelected != null && isSelected! ? FontWeight.w400 : FontWeight.normal),
+                              fontWeight: isSelected != null && isSelected!
+                                  ? FontWeight.w400
+                                  : FontWeight.normal),
                         ),
                         // if (paralelo != null)
                         //   Text(

@@ -42,7 +42,8 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                         : 48,
                 color: Get.theme.colorScheme.inverseSurface,
                 child: Obx(
-                  () => ConnectionSubscriptionController.to.status.value == ConnecctionStatus.online &&
+                  () => ConnectionSubscriptionController.to.status.value ==
+                              ConnecctionStatus.online &&
                           student.fotoMatricula?.thumbnail != null
                       // ? Image.network(
                       //     "$filesUrl/${student.fotoMatricula!.thumbnail}",
@@ -50,7 +51,8 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                       //     errorBuilder: (_, e, a) => const SizedBox.shrink(),
                       //   )
                       ? CachedNetworkImage(
-                          imageUrl: "$filesUrl/${student.fotoMatricula!.thumbnail}",
+                          imageUrl:
+                              "$filesUrl/${student.fotoMatricula!.thumbnail}",
                           fit: BoxFit.cover,
                           errorWidget: (_, e, a) => const SizedBox.shrink(),
                         )

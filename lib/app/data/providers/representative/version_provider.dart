@@ -23,11 +23,10 @@ class VersionProvider extends GetConnect {
     int? idrol,
     required bool isPersonal,
     required bool isStudent,
-
     required String token,
   }) async {
     var response = await get(
-      '${(isPersonal ? personalUserUrl : isStudent? studentUserUrl:("$userUrl/representante"))}/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
+      '${(isPersonal ? personalUserUrl : isStudent ? studentUserUrl : ("$userUrl/representante"))}/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
       headers: {
         "x-access-token": token,
       },

@@ -85,17 +85,22 @@ class CreateActivityController extends GetxController {
     controller = Get.find<HomePersonalController>();
     edit = Get.arguments;
     for (var element in controller.dataPartial!.cursosParalelos!) {
-      curseParalelo.add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
+      curseParalelo
+          .add({"id": element.idCursoParalelo, "name": element.cursoParalelo});
     }
     for (var element in controller.dataPartial!.parametrosCalificacion!) {
-      parameterCalification.add({"id": element.idParametroCalificacion, "name": element.nombre});
+      parameterCalification
+          .add({"id": element.idParametroCalificacion, "name": element.nombre});
     }
     for (var element in controller.dataPartial!.modoCalificacion!) {
       modeCalification.add({"id": element.idModo, "name": element.nombre});
     }
     int count = 0;
     for (var element in controller.dataPartial!.parciales!) {
-      modalityPartial.add({"id": element.idParcial, "name": "${element.nombre!} ${element.modalidadDetalle!}"});
+      modalityPartial.add({
+        "id": element.idParcial,
+        "name": "${element.nombre!} ${element.modalidadDetalle!}"
+      });
       count++;
       if (element.enCurso == true) {
         modalityPartialSelected.value = count.toString();
@@ -107,32 +112,44 @@ class CreateActivityController extends GetxController {
       inSubject = true;
       modeCalificationSelected.value =
           // al indice donde el id es igual a 1
-          modeCalification.indexWhere((element) => element["id"] == 1).toString();
+          modeCalification
+              .indexWhere((element) => element["id"] == 1)
+              .toString();
     }
     if (edit != null) {
-      curseParaleloSelected.value =
-          curseParalelo.indexWhere((element) => element["id"] == edit!.idcursoparalelo).toString();
-      parameterCalificationSelected.value =
-          parameterCalification.indexWhere((element) => element["id"] == edit!.idparametroCalificacion).toString();
-      modeCalificationSelected.value =
-          modeCalification.indexWhere((element) => element["id"] == edit!.idmodoCalificacion).toString();
-      modalityPartialSelected.value =
-          modalityPartial.indexWhere((element) => element["id"] == edit!.idparcial).toString();
+      curseParaleloSelected.value = curseParalelo
+          .indexWhere((element) => element["id"] == edit!.idcursoparalelo)
+          .toString();
+      parameterCalificationSelected.value = parameterCalification
+          .indexWhere(
+              (element) => element["id"] == edit!.idparametroCalificacion)
+          .toString();
+      modeCalificationSelected.value = modeCalification
+          .indexWhere((element) => element["id"] == edit!.idmodoCalificacion)
+          .toString();
+      modalityPartialSelected.value = modalityPartial
+          .indexWhere((element) => element["id"] == edit!.idparcial)
+          .toString();
       onChangeCurseParalelo(curseParaleloSelected.value);
-      subjectSelected.value = subjects.indexWhere((element) => element["id"] == edit!.idclase).toString();
+      subjectSelected.value = subjects
+          .indexWhere((element) => element["id"] == edit!.idclase)
+          .toString();
       nameActivitie.text = edit!.nombre!;
       instructions.value = edit!.instrucciones ?? "";
       dateActivitieSelected = edit!.fechaEntrega;
-      timeActivitieSelected = edit!.fechaEntrega == null ? null : TimeOfDay.fromDateTime(edit!.fechaEntrega!);
+      timeActivitieSelected = edit!.fechaEntrega == null
+          ? null
+          : TimeOfDay.fromDateTime(edit!.fechaEntrega!);
       if (edit!.fechaEntrega != null) {
         fechaActivitie.value =
             "${mapDays[edit!.fechaEntrega!.weekday]!.toLowerCase()} ${edit!.fechaEntrega!.day} de ${mapMonths[edit!.fechaEntrega!.month]} del ${edit!.fechaEntrega!.year}, ${DateFormat("HH:mm:ss").format(edit!.fechaEntrega!)}";
       }
 
       dateProgramatedSelected = edit!.fechaProgramacion;
-      timeProgramatedSelected = dateActivitieSelected == null || edit!.fechaProgramacion == null
-          ? null
-          : TimeOfDay.fromDateTime(dateProgramatedSelected!);
+      timeProgramatedSelected =
+          dateActivitieSelected == null || edit!.fechaProgramacion == null
+              ? null
+              : TimeOfDay.fromDateTime(dateProgramatedSelected!);
       showVirtualCalendar.value = edit!.mostrarAgenda ?? false;
       sendComunication.value = edit!.comunicar ?? false;
       setDeadline.value = edit!.entregar;
@@ -141,16 +158,26 @@ class CreateActivityController extends GetxController {
           : edit!.estudiantes!.isEmpty
               ? "0"
               : "1";
-      studentsPick.value = edit!.estudiantes == null && edit!.estudiantes!.isEmpty
-          ? []
-          : edit!.estudiantes!.map((e) => StudentPick(id: e.id!, nombre: e.estudiante!, selected: true.obs)).toList();
+      studentsPick.value =
+          edit!.estudiantes == null && edit!.estudiantes!.isEmpty
+              ? []
+              : edit!.estudiantes!
+                  .map((e) => StudentPick(
+                      id: e.id!, nombre: e.estudiante!, selected: true.obs))
+                  .toList();
       isCalificable.value = edit!.calificable;
       showCalicationCalendar.value = edit!.mostrarCalificacion ?? false;
       canUploadFiles.value = edit!.archivos;
       canUploadComment.value = edit!.comentarios;
-      filesOldView.value = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
-      filesOld = edit!.instruccionesArchivo != null ? [edit!.instruccionesArchivo!] : [];
-      totalWeightOld = edit!.instruccionesArchivo != null ? edit!.instruccionesArchivo!.size : 0;
+      filesOldView.value = edit!.instruccionesArchivo != null
+          ? [edit!.instruccionesArchivo!]
+          : [];
+      filesOld = edit!.instruccionesArchivo != null
+          ? [edit!.instruccionesArchivo!]
+          : [];
+      totalWeightOld = edit!.instruccionesArchivo != null
+          ? edit!.instruccionesArchivo!.size
+          : 0;
       isProgramated.value = edit!.programar;
       state.value = edit!.estado ?? false;
     }
@@ -161,7 +188,8 @@ class CreateActivityController extends GetxController {
   }
 
   Future pickStudents() async {
-    var idCursoParalelo = curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
+    var idCursoParalelo =
+        curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
     // validate idCursoParalelo
     if (idCursoParalelo == "0" && !inSubject) {
       showSnackBar("Seleccione un curso-paralelo", type: TypeSnackBar.warning);
@@ -179,7 +207,9 @@ class CreateActivityController extends GetxController {
       var token = dashboardController.modules.token;
       var response = await sppp.getEstudents(
         idperiodo: idPeriodo,
-        idcursoparalelo: inSubject ? activityController!.subject.idCursoParalelo! : idCursoParalelo,
+        idcursoparalelo: inSubject
+            ? activityController!.subject.idCursoParalelo!
+            : idCursoParalelo,
         token: token,
       );
       if (response.ok) {
@@ -192,7 +222,8 @@ class CreateActivityController extends GetxController {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
-          showSnackBar(response.observacion ?? unexpectedError, type: TypeSnackBar.warning);
+          showSnackBar(response.observacion ?? unexpectedError,
+              type: TypeSnackBar.warning);
         }
       }
     } catch (e, s) {
@@ -204,7 +235,8 @@ class CreateActivityController extends GetxController {
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),
-          proceso: "pickStudents, traer los estudiantes al momento de seleccionar estudiantes",
+          proceso:
+              "pickStudents, traer los estudiantes al momento de seleccionar estudiantes",
           token: dashboardController.modules.token);
     } finally {
       studenPickLoading.value = false;
@@ -237,12 +269,17 @@ class CreateActivityController extends GetxController {
       var idCursoParalelo = inSubject
           ? activityController!.subject.idCursoParalelo!
           : curseParalelo[int.parse(curseParaleloSelected.value)]["id"];
-      var idClase = inSubject ? activityController!.subject.idClase! : subjects[int.parse(subjectSelected.value)]["id"];
+      var idClase = inSubject
+          ? activityController!.subject.idClase!
+          : subjects[int.parse(subjectSelected.value)]["id"];
       var idParcial = inSubject
           ? activityController!.partialSelected.idParcial!
           : modalityPartial[int.parse(modalityPartialSelected.value)]["id"];
-      var idParametroCalificacion = parameterCalification[int.parse(parameterCalificationSelected.value)]["id"];
-      var idModo = modeCalification[int.parse(modeCalificationSelected.value)]["id"];
+      var idParametroCalificacion =
+          parameterCalification[int.parse(parameterCalificationSelected.value)]
+              ["id"];
+      var idModo =
+          modeCalification[int.parse(modeCalificationSelected.value)]["id"];
       var showCalendar = showVirtualCalendar.value;
       var sendComunication = this.sendComunication.value;
       var setDeadline = this.setDeadline.value;
@@ -260,19 +297,25 @@ class CreateActivityController extends GetxController {
         estado: state.value,
         filesOld: filesOld,
         idParcial: idParcial,
-        modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]["name"],
+        modalidad: modalityPartial[int.parse(modalityPartialSelected.value)]
+            ["name"],
         idClase: idClase,
-        clase: inSubject ? activityController!.subject.asignatura! : subjects[int.parse(subjectSelected.value)]["name"],
+        clase: inSubject
+            ? activityController!.subject.asignatura!
+            : subjects[int.parse(subjectSelected.value)]["name"],
         idCursoParalelo: idCursoParalelo,
         curso: inSubject
             ?
             // find in curseParalelo el map que tengo el idCursoParalelo
-            curseParalelo.firstWhere((element) => element["id"] == activityController!.subject.idCursoParalelo!)["name"]
+            curseParalelo.firstWhere((element) =>
+                element["id"] ==
+                activityController!.subject.idCursoParalelo!)["name"]
             :
             // activityController!.subject.idCursoParalelo!:
             curseParalelo[int.parse(curseParaleloSelected.value)]["name"],
         idParametroCalificacion: idParametroCalificacion,
-        parametro: parameterCalification[int.parse(parameterCalificationSelected.value)]["name"],
+        parametro: parameterCalification[
+            int.parse(parameterCalificationSelected.value)]["name"],
         idModoCalificacion: isCalificable ? idModo : null,
         mostrarAgenda: showCalendar,
         enviarComunicacion: !showCalendar ? false : sendComunication,
@@ -328,13 +371,17 @@ class CreateActivityController extends GetxController {
         if (Get.isRegistered<PersonalActivityController>()) {
           Get.find<PersonalActivityController>().getData();
         }
-        showSnackBar(response.observacion ?? "Actividad ${edit != null ? "modificada" : "creada"} correctamente",
+        showSnackBar(
+            response.observacion ??
+                "Actividad ${edit != null ? "modificada" : "creada"} correctamente",
             type: TypeSnackBar.success);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion ?? dontCandoIt);
         } else {
-          showSnackBar(response.observacion ?? "Error al ${edit != null ? "modificar" : "crear"} la actividad",
+          showSnackBar(
+              response.observacion ??
+                  "Error al ${edit != null ? "modificar" : "crear"} la actividad",
               type: TypeSnackBar.warning);
         }
       }
@@ -446,8 +493,9 @@ class CreateActivityController extends GetxController {
     studentsPick.clear();
     // find all subjects by idCursoParalelo
     var idCursoParalelo = curseParalelo[int.parse(value)]["id"];
-    var listSubjects =
-        controller.dataPartial!.clases!.where((element) => element.idCursoParalelo == idCursoParalelo).toList();
+    var listSubjects = controller.dataPartial!.clases!
+        .where((element) => element.idCursoParalelo == idCursoParalelo)
+        .toList();
     subjects.clear();
     subjects.add({"id": "0", "name": "Seleccione una asignatura"});
     for (var element in listSubjects) {
