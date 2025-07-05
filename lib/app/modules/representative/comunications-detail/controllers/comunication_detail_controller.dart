@@ -65,7 +65,7 @@ class ComunicationDetailController extends GetxController {
       // );
 
       var detail = await rComunicationProvider.getDetalle(
-          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante:
               dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,

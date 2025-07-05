@@ -19,12 +19,12 @@ class CalendarProvider extends GetConnect {
   }
 
   Future<CalendarResponseModel> getEvents(
-      {required int idPediodo,
+      {required int idPeriodo,
       required int idPersonaEstudiante,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante',
+      '?periodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },

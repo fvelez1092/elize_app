@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/authentication_helper.dart';
+import 'package:elize/app/helpers/error_management_helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/perfil_response_model.dart';
 import 'package:elize/app/data/providers/representative/perfil_provider.dart';
@@ -69,7 +70,7 @@ class ProfileController extends GetxController {
         // showBottomPerfil(Get.context!, profile);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
-          logout(text: response.observacion);
+          AuthenticationHelper.logout(text: response.observacion);
         } else {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
@@ -82,11 +83,11 @@ class ProfileController extends GetxController {
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // }
-      saveError(
+      ErrorManagementHelper.reportErrorToServer(
           action: "get",
           error: e.toString(),
           stackTrace: s.toString(),
-          proceso: "getProfile profile repre",
+          process: "getProfile profile repre",
           token: dashboardController.modules.token);
     }
 

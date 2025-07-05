@@ -47,12 +47,11 @@ class ComunicationResponse {
 class Comunication {
   Comunication({
     this.id,
+    this.idEmisor,
     this.asunto,
     this.emisor,
-    this.idEmisor,
     this.tipo,
     this.detalle,
-    this.fechaComunicacion,
     this.prioridadComunicacion,
     this.visto,
     this.archivos,
@@ -60,6 +59,7 @@ class Comunication {
     this.respuestas,
     this.enviarRespuesta,
     this.fechaCaducidad,
+    this.fechaComunicacion,
     // Campos esenciales para etiquetas
     this.categoria,
     this.idcategoria,

@@ -163,7 +163,7 @@ class HomeController extends GetxController {
     loadingActivities.value = true;
     try {
       var response = await app.getActivitiesPending(
-          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
           idestudiante:
               dashboardController.representativeSelected!.idestudiante,
           idPersonaEstudiante:

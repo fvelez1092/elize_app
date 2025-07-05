@@ -39,7 +39,7 @@ class SchoolSuppliesController extends GetxController {
         maskType: EasyLoadingMaskType.black,
       );
       var response = await ssp.getData(
-        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
         idcursoParalelo:
             dashboardController.representativeSelected!.idcursoparalelo,
         idpersonEstudiante:

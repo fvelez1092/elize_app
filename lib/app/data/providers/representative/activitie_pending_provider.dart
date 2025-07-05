@@ -21,7 +21,7 @@ class ActivitiePendingProvider extends GetConnect {
   }
 
   Future<ActivitiePendingResponseModel> getActivitiesPending(
-      {required int idPediodo,
+      {required int idPeriodo,
       required int idPersonaEstudiante,
       required int idMatricula,
       required int idestudiante,

@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/error_management_helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:get/get.dart';
 
@@ -32,9 +33,9 @@ class ComunicationChatProvider extends GetConnect {
     // Configurar URL base según el tipo de usuario
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
         (GlobalMemory.to.isStudent
-            ? studentComunicationUrl
-            : comunicationChatUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+            ? StudentEndpoints.communication
+            : RepresentativeEndpoints.communicationChat);
+    httpClient.timeout = Duration(seconds: ApiConfig.timeout);
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -43,7 +44,7 @@ class ComunicationChatProvider extends GetConnect {
 
   /// Obtiene el historial completo de chat para una comunicación específica
   ///
-  /// [idPediodo] ID del período académico
+  /// [idPeriodo] ID del período académico
   /// [idemisor] ID del emisor original de la comunicación
   /// [idPersonaEstudiante] ID del estudiante representado
   /// [idPersonaRepresentante] ID del representante
@@ -54,7 +55,7 @@ class ComunicationChatProvider extends GetConnect {
   /// ordenadas cronológicamente, incluyendo información del emisor
   /// de cada mensaje y timestamps.
   Future<ComunicationRespuestasResponseModel> getChatComplete({
-    required int idPediodo,
+    required int idPeriodo,
     required int idemisor,
     required int idPersonaEstudiante,
     required int idPersonaRepresentante,
@@ -62,19 +63,23 @@ class ComunicationChatProvider extends GetConnect {
     required String token,
   }) async {
     final url =
-        '?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion&idemisor=$idemisor';
+        '?periodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion&idemisor=$idemisor';
 
     try {
       final response = await get(url, headers: {"x-access-token": token});
       return response.body;
     } catch (e) {
+      ErrorManagementHelper.error(
+        "Error obteniendo historial de chat",
+        details: "Error: $e",
+      );
       return _createErrorResponse("Error obteniendo historial de chat: $e");
     }
   }
 
   /// Envía una nueva respuesta al chat de una comunicación
   ///
-  /// [idPediodo] ID del período académico
+  /// [idPeriodo] ID del período académico
   /// [idPersonaEstudiante] ID del estudiante representado
   /// [idPersonaRepresentante] ID del representante
   /// [idcomunicacion] ID de la comunicación a la que se responde
@@ -88,7 +93,7 @@ class ComunicationChatProvider extends GetConnect {
   /// para formato. El sistema valida y sanitiza el contenido antes
   /// de almacenarlo.
   Future<ComunicationRespuestasResponseModel> sendResponseComunication({
-    required int idPediodo,
+    required int idPeriodo,
     required int idPersonaEstudiante,
     required int idPersonaRepresentante,
     required int idcomunicacion,
@@ -101,7 +106,7 @@ class ComunicationChatProvider extends GetConnect {
       "idpersona_representante": idPersonaRepresentante,
       "idcomunicacion": idcomunicacion,
       "idemisor": idEmisor,
-      "idperiodo": idPediodo,
+      "idperiodo": idPeriodo,
       "comentario": comentario
     };
 
@@ -109,6 +114,10 @@ class ComunicationChatProvider extends GetConnect {
       final response = await post('', body, headers: {"x-access-token": token});
       return response.body;
     } catch (e) {
+      ErrorManagementHelper.error(
+        "Error enviando mensaje de chat",
+        details: "Error: $e",
+      );
       return _createErrorResponse("Error enviando mensaje: $e");
     }
   }

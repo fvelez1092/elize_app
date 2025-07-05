@@ -170,7 +170,7 @@ class PersonalComunicationChatController extends GetxController {
 
       var response = await pcp.sendResponseComunication(
           idEmisor: comunication.idemisor!,
-          idPediodo: GlobalMemory.to.periodSelected.idperiodo,
+          idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
           idPersonaEstudiante: resStudenOrRepre?.idPersonaEstudiante ?? 0,
           idPersonaRepresentante: resStudenOrRepre?.idPersonaRepresentante ?? 0,
           token: dashboardController.modules.token,

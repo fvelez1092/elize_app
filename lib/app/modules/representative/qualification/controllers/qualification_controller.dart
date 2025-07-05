@@ -61,7 +61,7 @@ class QualificationController extends GetxController {
       isLoading.value = true;
       // }
       var response = await pp.getPartials(
-        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
         token: dashboardController.modules.token,
@@ -175,7 +175,7 @@ class QualificationController extends GetxController {
       // var nFinal = !partialSelected.evaluacion && partialSelected.supletorio;
       // await 3.delay();
       var response = await np.getNotes(
-        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
         idmatricula: dashboardController.representativeSelected!.idmatricula,

@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_filter_comunication_response_model.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/error_management_helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 /// Provider para gestionar los filtros de comunicaciones del módulo Representante
@@ -24,8 +25,9 @@ class RepresentativeFilterComunicationProvider extends GetConnect {
   @override
   void onInit() {
     // Configurar URL base específica para filtros de representante
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationRepresentanteUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl =
+        GlobalMemory.to.apiUrl + RepresentativeEndpoints.communication;
+    httpClient.timeout = Duration(seconds: ApiConfig.timeout);
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -59,6 +61,10 @@ class RepresentativeFilterComunicationProvider extends GetConnect {
       final response = await get(url, headers: {"x-access-token": token});
       return FilterComunicationResponseModel.fromJson(response.body);
     } catch (e) {
+      ErrorManagementHelper.error(
+        "Error obteniendo filtros de comunicación",
+        details: "Error: $e",
+      );
       return _createErrorResponse("Error obteniendo filtros: $e");
     }
   }

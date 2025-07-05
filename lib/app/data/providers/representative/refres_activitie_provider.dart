@@ -26,7 +26,7 @@ class RefreshActivitieProvider extends GetConnect {
   }
 
   Future<RefreshActivitieResponseModel> postActivitieFile(
-      {required int idPediodo,
+      {required int idPeriodo,
       required int idPersonaEstudiante,
       required int idestudiante,
       required int idactividad,
@@ -39,7 +39,7 @@ class RefreshActivitieProvider extends GetConnect {
       required int idinstitucion,
       required String token}) async {
     final data = jsonEncode({
-      "idperiodo": idPediodo,
+      "idperiodo": idPeriodo,
       "idpersona_estudiante": idPersonaEstudiante,
       "idestudiante": idestudiante,
       "idactividad": idactividad,

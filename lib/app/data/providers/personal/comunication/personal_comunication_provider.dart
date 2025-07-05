@@ -180,7 +180,7 @@ class PersonalComunicationProvider extends GetConnect {
 
   /// Envía una respuesta a una comunicación existente
   ///
-  /// [idPediodo] ID del periodo académico (nota: typo en parámetro original)
+  /// [idPeriodo] ID del periodo académico (nota: typo en parámetro original)
   /// [idcomunicacion] ID de la comunicación a responder
   /// [idEmisor] ID del emisor de la respuesta
   /// [comentario] Contenido de la respuesta
@@ -191,7 +191,7 @@ class PersonalComunicationProvider extends GetConnect {
   ///
   /// Returns [PersonalComunicationResponseModel] con el resultado del envío
   Future<PersonalComunicationResponseModel> sendResponseComunication({
-    required int idPediodo,
+    required int idPeriodo,
     required int idcomunicacion,
     required int idEmisor,
     required String comentario,
@@ -206,7 +206,7 @@ class PersonalComunicationProvider extends GetConnect {
         "idemisor": idEmisor,
         "idPersonaEstudiante": idPersonaEstudiante,
         "idPersonaRepresentante": idPersonaRepresentante,
-        "idperiodo": idPediodo,
+        "idperiodo": idPeriodo,
         "comentario": comentario,
         "idrespuesta": idRespuesta
       };

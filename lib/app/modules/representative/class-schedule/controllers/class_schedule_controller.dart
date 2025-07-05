@@ -34,8 +34,8 @@ class ClassScheduleController extends GetxController {
       isLoading(true);
 
       var response = await csp.getData(
-        idPediodo: dashboardController.representativeSelected!.idperiodo,
-        // idPediodo: 101,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
+        // idPeriodo: 101,
         idcursoParalelo:
             dashboardController.representativeSelected!.idcursoparalelo,
         // idcursoParalelo: 1441,

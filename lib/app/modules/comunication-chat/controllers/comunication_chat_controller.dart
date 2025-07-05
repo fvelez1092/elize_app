@@ -75,7 +75,7 @@ class ComunicationChatController extends GetxController {
       // );
 
       var detail = await ccp.getChatComplete(
-          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante:
               dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
@@ -167,7 +167,7 @@ class ComunicationChatController extends GetxController {
 
       var response = await ccp.sendResponseComunication(
           idEmisor: comunication.idEmisor!,
-          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante:
               dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,

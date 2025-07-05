@@ -57,7 +57,7 @@ class PersonalComunicationChatProvider extends GetConnect {
 
   /// Envía una respuesta en el chat de una comunicación
   ///
-  /// [idPediodo] ID del periodo académico (nota: typo en parámetro original)
+  /// [idPeriodo] ID del periodo académico (nota: typo en parámetro original)
   /// [idcomunicacion] ID de la comunicación a responder
   /// [idEmisor] ID del emisor de la respuesta
   /// [comentario] Contenido de la respuesta en el chat
@@ -68,7 +68,7 @@ class PersonalComunicationChatProvider extends GetConnect {
   ///
   /// Returns [ComunicationRespuestasResponseModel] con el resultado del envío
   Future<ComunicationRespuestasResponseModel> sendResponseComunication({
-    required int idPediodo,
+    required int idPeriodo,
     required int idcomunicacion,
     required int idEmisor,
     required String comentario,
@@ -83,7 +83,7 @@ class PersonalComunicationChatProvider extends GetConnect {
         "idemisor": idEmisor,
         "idPersonaEstudiante": idPersonaEstudiante,
         "idPersonaRepresentante": idPersonaRepresentante,
-        "idperiodo": idPediodo,
+        "idperiodo": idPeriodo,
         "comentario": comentario,
         "idrespuesta": idRespuesta
       };

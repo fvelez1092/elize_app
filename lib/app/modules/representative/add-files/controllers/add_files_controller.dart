@@ -130,7 +130,7 @@ class AddFilesController extends GetxController {
         comentario: !isFile ? comentController.text : null,
         files: files,
         filesOld: filesOld,
-        idPediodo: dashboardController.representativeSelected!.idperiodo,
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
         idestudiante: dashboardController.representativeSelected!.idestudiante,
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,

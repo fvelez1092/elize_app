@@ -37,7 +37,7 @@ class CalendarController extends GetxController {
       }
       isLoading.value = true;
       var response = await cp.getEvents(
-          idPediodo: dashboardController.representativeSelected!.idperiodo,
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
           idPersonaEstudiante:
               dashboardController.representativeSelected!.idpersonaEstudiante,
           token: dashboardController.modules.token);

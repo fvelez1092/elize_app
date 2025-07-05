@@ -22,7 +22,7 @@ class ActivitieProvider extends GetConnect {
 
   Future<ActivitieResponse> getActivitiesClass(
       {
-      // required int idPediodo,
+      // required int idPeriodo,
       required int idPersonaEstudiante,
       // required int idEstudiante,
       int page = 1,

@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/error_management_helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
@@ -31,8 +32,11 @@ class ComunicationProvider extends GetConnect {
   void onInit() {
     // Configurar URL base según el tipo de usuario (Estudiante vs Representante)
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentComunicationUrl : comunicationUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+        (GlobalMemory.to.isStudent
+            ? StudentEndpoints.communication
+            : RepresentativeEndpoints.communication);
+    httpClient.timeout = Duration(seconds: ApiConfig.timeout);
+    super.onInit();
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -51,14 +55,19 @@ class ComunicationProvider extends GetConnect {
     required int idPersonaRepresentante,
     required String token,
   }) async {
-    final response = await get(
-      '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',
-      headers: {"x-access-token": token},
-    );
-
     try {
+      final response = await get(
+        '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',
+        headers: {"x-access-token": token},
+      );
+
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
+      ErrorManagementHelper.error(
+        "Error al obtener comunicaciones no leídas",
+        details: "Error parsing response: $e",
+      );
+
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -118,7 +127,7 @@ class ComunicationProvider extends GetConnect {
 
   /// Obtiene el detalle completo de una comunicación específica
   ///
-  /// [idPediodo] ID del período académico
+  /// [idPeriodo] ID del período académico
   /// [idPersonaEstudiante] ID del estudiante representado
   /// [idPersonaRepresentante] ID del representante
   /// [idcomunicacion] ID de la comunicación a consultar
@@ -126,14 +135,14 @@ class ComunicationProvider extends GetConnect {
   ///
   /// Returns: Detalle completo de la comunicación con archivos y respuestas
   Future<ComunicationResponse> getDetalle({
-    required int idPediodo,
+    required int idPeriodo,
     required int idPersonaEstudiante,
     required int idPersonaRepresentante,
     required int idcomunicacion,
     required String token,
   }) async {
     final response = await get(
-      '/ver-detalle-comunicacion?periodo=$idPediodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion',
+      '/ver-detalle-comunicacion?periodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion',
       headers: {"x-access-token": token},
     );
 
@@ -151,7 +160,7 @@ class ComunicationProvider extends GetConnect {
 
   /// Envía una respuesta a una comunicación existente
   ///
-  /// [idPediodo] ID del período académico
+  /// [idPeriodo] ID del período académico
   /// [idPersonaEstudiante] ID del estudiante representado
   /// [idPersonaRepresentante] ID del representante
   /// [idcomunicacion] ID de la comunicación a responder
@@ -161,7 +170,7 @@ class ComunicationProvider extends GetConnect {
   ///
   /// Returns: Confirmación del envío de la respuesta
   Future<ComunicationResponse> sendResponseComunication({
-    required int idPediodo,
+    required int idPeriodo,
     required int idPersonaEstudiante,
     required int idPersonaRepresentante,
     required int idcomunicacion,
@@ -174,7 +183,7 @@ class ComunicationProvider extends GetConnect {
       "idpersona_representante": idPersonaRepresentante,
       "idcomunicacion": idcomunicacion,
       "idemisor": idEmisor,
-      "idperiodo": idPediodo,
+      "idperiodo": idPeriodo,
       "comentario": comentario
     };
 
@@ -268,7 +277,7 @@ class ComunicationProvider extends GetConnect {
   /// Returns: URL con el filtro agregado si procede
   String _addOptionalFilter(String url, String filterName, int? value) {
     if (value != null && value != 0) {
-      return url + '&$filterName=$value';
+      return '$url&$filterName=$value';
     }
     return url;
   }

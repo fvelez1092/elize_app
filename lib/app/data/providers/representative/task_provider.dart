@@ -22,7 +22,7 @@ class TaskProvider extends GetConnect {
 
   Future<ActivitieResponse> getTask(
       {
-      // required int idPediodo,
+      // required int idPeriodo,
       required int idPersonaEstudiante,
       // required int idEstudiante,
       required int tipo,

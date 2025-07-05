@@ -1,3 +1,22 @@
+// ═══════════════════════════════════════════════════════════════════════════════
+// ARCHIVO HELPER LEGACY - MANTIENE COMPATIBILIDAD CON IMPORTACIONES EXISTENTES
+// ═══════════════════════════════════════════════════════════════════════════════
+//
+// NOTA: Este archivo está deprecado. Los nuevos desarrollos deben usar:
+// - import 'package:elize/app/helpers/helpers.dart';
+// - import 'package:elize/app/helpers/authentication_helper.dart';
+// - import 'package:elize/app/helpers/error_management_helper.dart';
+// - import 'package:elize/app/helpers/api_constants.dart';
+//
+// Las siguientes exportaciones mantienen compatibilidad temporal con el código existente.
+
+// Reexportaciones de los nuevos helpers
+export 'package:elize/app/helpers/authentication_helper.dart';
+export 'package:elize/app/helpers/error_management_helper.dart';
+export 'package:elize/app/helpers/api_constants.dart';
+export 'package:elize/app/helpers/format_helper.dart';
+export 'package:elize/app/helpers/data_initialization_helper.dart';
+
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';

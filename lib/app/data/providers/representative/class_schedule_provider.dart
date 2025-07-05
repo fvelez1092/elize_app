@@ -25,13 +25,13 @@ class ClassScheduleProvider extends GetConnect {
   }
 
   Future<ClassScheduleResponseModel> getData(
-      {required int idPediodo,
+      {required int idPeriodo,
       required int idcursoParalelo,
       required int idpersonEstudiante,
       required String token}) async {
     ////print(body);
     final response = await get(
-      '?idperiodo=$idPediodo&idcurso_paralelo=$idcursoParalelo&idpersona_estudiante=$idpersonEstudiante',
+      '?idperiodo=$idPeriodo&idcurso_paralelo=$idcursoParalelo&idpersona_estudiante=$idpersonEstudiante',
 
       headers: {
         "x-access-token": token,
