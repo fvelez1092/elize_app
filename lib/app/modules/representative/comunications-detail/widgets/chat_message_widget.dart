@@ -38,12 +38,77 @@ class ChatMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Verificar si es un separador de fecha o hora
+    if (_isSeparator()) {
+      return _buildSeparator();
+    }
+
     // final authService= Provider.of<AuthService>(context, listen: false);
     return isMyMessage
         ? _myMessage()
         : GlobalMemory.to.isPersonal
             ? _notMyMessagePersonal()
             : _notMyMessage();
+  }
+
+  /// Verifica si este mensaje es un separador de fecha o hora
+  bool _isSeparator() {
+    return r.nombres == "SEPARATOR_DATE" || r.nombres == "SEPARATOR_TIME";
+  }
+
+  /// Construye el widget separador
+  Widget _buildSeparator() {
+    final isDateSeparator = r.nombres == "SEPARATOR_DATE";
+    final text = r.comentario ?? "";
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              height: 1,
+              color: Get.theme.colorScheme.onSurface.withOpacity(0.3),
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 15),
+            padding: EdgeInsets.symmetric(
+              horizontal: isDateSeparator ? 12 : 8,
+              vertical: isDateSeparator ? 6 : 4,
+            ),
+            decoration: BoxDecoration(
+              color: isDateSeparator
+                  ? Get.theme.colorScheme.primary.withOpacity(0.1)
+                  : Get.theme.colorScheme.onSurface.withOpacity(0.05),
+              borderRadius: BorderRadius.circular(isDateSeparator ? 12 : 8),
+              border: isDateSeparator
+                  ? Border.all(
+                      color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                      width: 1,
+                    )
+                  : null,
+            ),
+            child: Text(
+              text,
+              style: TextStyle(
+                color: isDateSeparator
+                    ? Get.theme.colorScheme.primary
+                    : Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                fontSize: isDateSeparator ? 13 : 11,
+                fontWeight: isDateSeparator ? FontWeight.w600 : FontWeight.w500,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Container(
+              height: 1,
+              color: Get.theme.colorScheme.onSurface.withOpacity(0.3),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget animated(Widget child) {
@@ -115,13 +180,27 @@ class ChatMessage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                if (namePrev != r.nombres)
+                // Solo mostrar "Yo" si es diferente al mensaje anterior
+                // Para mensajes propios, siempre usar "Yo" como identificador
+                if (namePrev == null || namePrev != "Yo")
                   Text(
-                    r.nombres ?? "desconocido",
+                    "Yo", // Siempre mostrar "Yo" para mensajes propios
                     style: TextStyle(
                         color: Get.theme.colorScheme.onSecondary,
                         fontWeight: FontWeight.bold,
                         fontSize: 12),
+                  ),
+                // Etiqueta de tiempo ARRIBA del mensaje
+                if (r.fechaCreacion != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      formatDateShort(date: r.fechaCreacion!),
+                      style: TextStyle(
+                          color: Get.theme.colorScheme.onSecondary,
+                          fontWeight: FontWeight.w200,
+                          fontSize: 12),
+                    ),
                   ),
                 Container(
                   padding:
@@ -141,14 +220,6 @@ class ChatMessage extends StatelessWidget {
                     textAlign: TextAlign.start,
                   ),
                 ),
-                if (r.fechaCreacion != null)
-                  Text(
-                    formatDateShort(date: r.fechaCreacion!),
-                    style: TextStyle(
-                        color: Get.theme.colorScheme.onSecondary,
-                        fontWeight: FontWeight.w200,
-                        fontSize: 12),
-                  ),
               ],
             ),
           ),
@@ -203,6 +274,18 @@ class ChatMessage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Etiqueta de tiempo ARRIBA del mensaje
+                      if (r.fechaCreacion != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Text(
+                            formatDateShort(date: r.fechaCreacion!),
+                            style: TextStyle(
+                                color: Get.theme.colorScheme.onSecondary,
+                                fontWeight: FontWeight.w200,
+                                fontSize: 12),
+                          ),
+                        ),
                       // Text(
                       //   r.nombres ?? "desconocido",
                       //   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
@@ -218,14 +301,6 @@ class ChatMessage extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (r.fechaCreacion != null)
-                  Text(
-                    formatDateShort(date: r.fechaCreacion!),
-                    style: TextStyle(
-                        color: Get.theme.colorScheme.onSecondary,
-                        fontWeight: FontWeight.w200,
-                        fontSize: 12),
-                  ),
               ],
             ),
           ),

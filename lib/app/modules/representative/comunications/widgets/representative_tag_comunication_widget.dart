@@ -20,7 +20,7 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
       runSpacing: 5,
       children: [
         // Etiqueta "Nuevo" para comunicaciones recibidas no vistas
-        if (com?.idcategoria == 1 && (com?.visto == false))
+        if (com?.isRecibido == true && (com?.visto == false))
           Container(
             decoration: BoxDecoration(
               borderRadius:
@@ -42,143 +42,27 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
           ),
 
         // Etiqueta de categoría principal (Enviado/Recibido)
-        if (!(com?.programado == true || com?.borrador == true))
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              com?.categoria ?? _getCategoriaFallback(),
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: com?.idcategoria == 1
-                      ? ColorsApp.success // Verde para "Recibido"
-                      : Get.theme.colorScheme
-                          .onPrimaryContainer), // Default para "Enviado"
-            ),
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+            color: Get.theme.colorScheme.inverseSurface,
           ),
-
-        // Estado de visto para comunicaciones enviadas
-        if (com?.idcategoria == 2 && com?.totalReceptores != null) // Enviadas
-          _buildVistoStatus(),
-
-        // Etiqueta "Programado"
-        if (com?.programado ?? false)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              "Programado",
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onPrimaryContainer),
-            ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Text(
+            com?.categoriaCalculada ?? "Sin categoría",
+            style: TextStyle(
+                fontSize: Get.height < 700
+                    ? 10
+                    : Get.height < 750
+                        ? 11
+                        : 12,
+                fontWeight: FontWeight.w600,
+                color: com?.isRecibido == true
+                    ? ColorsApp.success // Verde para "Recibido"
+                    : Get.theme.colorScheme
+                        .onPrimaryContainer), // Azul para "Enviado"
           ),
-
-        // Etiqueta "Borrador"
-        if (com?.borrador ?? false)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              "Borrador",
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onSurface),
-            ),
-          ),
-
-        // Etiqueta "Favorito"
-        if (com?.favorito ?? false)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              "Favorito",
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.primary),
-            ),
-          ),
-
-        // Etiqueta "Importante"
-        if (com?.importante ?? false)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              "Importante",
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.primary),
-            ),
-          ),
-
-        // Etiqueta "Papelera"
-        if (com?.papelera ?? false)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              "Papelera",
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onSurface),
-            ),
-          ),
+        ),
 
         // Etiqueta de prioridad (si no es normal y se quiere mostrar completa)
         if ((com?.idprioridad != null && com?.idprioridad != 1) &&
@@ -207,57 +91,5 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
           ),
       ],
     );
-  }
-
-  /// Widget para mostrar el estado de visto en comunicaciones enviadas
-  Widget _buildVistoStatus() {
-    if (com?.totalReceptores == null) return const SizedBox.shrink();
-
-    final totalReceptores = com!.totalReceptores!;
-    final totalVistos = com?.totalVistos ?? 0;
-    final nombreReceptor = com?.nombreReceptor;
-
-    String statusText;
-    Color statusColor = Get.theme.colorScheme.onPrimaryContainer;
-
-    if (totalReceptores == 1) {
-      // Enviado a una persona
-      statusText = "Enviado a $nombreReceptor";
-      if (totalVistos == 1) {
-        statusColor = ColorsApp.success; // Verde si ya lo vio
-      }
-    } else {
-      // Enviado a varios
-      statusText = "Enviado a varios";
-      if (totalVistos == totalReceptores) {
-        statusColor = ColorsApp.success; // Verde si todos lo vieron
-      }
-    }
-
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
-        color: Get.theme.colorScheme.inverseSurface,
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Text(
-        statusText,
-        style: TextStyle(
-            fontSize: Get.height < 700
-                ? 10
-                : Get.height < 750
-                    ? 11
-                    : 12,
-            fontWeight: FontWeight.w600,
-            color: statusColor),
-      ),
-    );
-  }
-
-  /// Determina la categoría cuando no viene del backend
-  String _getCategoriaFallback() {
-    // Lógica temporal hasta que el backend envíe las categorías
-    // Por ahora asumimos que todo es "Sin categoría" para representantes
-    return "No se cargaron las categorías";
   }
 }

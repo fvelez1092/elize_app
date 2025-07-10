@@ -1,6 +1,7 @@
 /// Utilidad para manejar las transformaciones de contenido HTML
 /// entre diferentes contextos: almacenamiento, edición y previsualización
-class HtmlContentUtils {  /// Prepara el contenido HTML para ser editado en el editor
+class HtmlContentUtils {
+  /// Prepara el contenido HTML para ser editado en el editor
   /// Elimina elementos que puedan causar problemas en el editor
   /// pero preserva estilos importantes como alineación
   static String prepareForEditing(String htmlContent) {
@@ -31,21 +32,21 @@ class HtmlContentUtils {  /// Prepara el contenido HTML para ser editado en el e
       'text-align',
       'list-style-type', // Para listas
     ];
-    
+
     // Procesar cada atributo style
     return content.replaceAllMapped(
       RegExp(r'\s*style\s*=\s*"([^"]*)"'),
       (match) {
         String styleContent = match.group(1)!;
-        
+
         // Dividir en propiedades individuales
         List<String> properties = styleContent.split(';');
         List<String> preservedProperties = [];
-        
+
         for (String property in properties) {
           String trimmedProperty = property.trim();
           if (trimmedProperty.isEmpty) continue;
-          
+
           // Verificar si es una propiedad importante
           for (String important in importantProperties) {
             if (trimmedProperty.toLowerCase().startsWith('$important:')) {
@@ -54,12 +55,12 @@ class HtmlContentUtils {  /// Prepara el contenido HTML para ser editado en el e
             }
           }
         }
-        
+
         // Si hay propiedades preservadas, mantener el atributo style
         if (preservedProperties.isNotEmpty) {
           return ' style="${preservedProperties.join('; ')}"';
         }
-        
+
         // Si no hay propiedades importantes, eliminar el atributo
         return '';
       },
@@ -74,7 +75,8 @@ class HtmlContentUtils {  /// Prepara el contenido HTML para ser editado en el e
     String cleanContent = editorContent.trim();
 
     // Decodificar escapes Unicode (\u003C -> <, etc.)
-    cleanContent = _decodeUnicodeEscapes(cleanContent);    // Limpiar escapes de caracteres específicos que son problemáticos en HTML
+    cleanContent = _decodeUnicodeEscapes(
+        cleanContent); // Limpiar escapes de caracteres específicos que son problemáticos en HTML
     // Solo limpiar escapes que definitivamente son problemáticos
     cleanContent = cleanContent.replaceAll(r'\#', '#'); // \# -> #
     cleanContent = cleanContent.replaceAll(r'\"', '"'); // \" -> "
@@ -138,28 +140,29 @@ class HtmlContentUtils {  /// Prepara el contenido HTML para ser editado en el e
 
     return content;
   }
+
   /// Corrige backslashes que podrían haber reemplazado comillas
   static String _fixReplacedQuotes(String input) {
     String result = input;
-    
+
     // Patrón 1: \palabra\ (backslash-palabra-backslash) → "palabra"
     result = result.replaceAllMapped(
       RegExp(r'\\([a-zA-ZáéíóúÁÉÍÓÚñÑ][a-zA-ZáéíóúÁÉÍÓÚñÑ\s]*?)\\'),
       (match) => '"${match.group(1)}"',
     );
-    
+
     // Patrón 2: espacio + backslash + palabra (al inicio de "frase")
     result = result.replaceAllMapped(
       RegExp(r'(\s)\\([a-zA-ZáéíóúÁÉÍÓÚñÑ])'),
       (match) => '${match.group(1)}"${match.group(2)}',
     );
-    
+
     // Patrón 3: palabra + backslash + espacio (al final de "frase")
     result = result.replaceAllMapped(
       RegExp(r'([a-zA-ZáéíóúÁÉÍÓÚñÑ])\\(\s)'),
       (match) => '${match.group(1)}"${match.group(2)}',
     );
-    
+
     return result;
   }
 }

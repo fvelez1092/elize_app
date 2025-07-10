@@ -28,6 +28,9 @@ class ComunicationsController extends GetxController {
 
   final searchController = TextEditingController();
 
+  /// Indica si se está realizando una búsqueda actualmente
+  final isSearching = false.obs;
+
   Timer? _debounce;
 
   final isLoading = false.obs;
@@ -55,6 +58,78 @@ class ComunicationsController extends GetxController {
   final RxList<Item> tiposData = <Item>[].obs;
   final RxList<Item> prioridadData = <Item>[].obs;
   final RxList<Item> archivosData = <Item>[].obs;
+
+  // ═══════════════════════════════════════════════════════════════════════════════
+  // MÉTODOS ESTÁTICOS PARA CLASIFICACIÓN DINÁMICA
+  // ═══════════════════════════════════════════════════════════════════════════════
+
+  /// Obtiene el ID de la categoría "Enviados" desde los filtros del backend
+  ///
+  /// Returns el ID de la categoría "Enviados" o null si no se encuentra
+  static int? getIdCategoriaEnviados() {
+    try {
+      final controller = Get.find<ComunicationsController>();
+      final categoriasDisponibles = controller.categoriasData;
+
+      final categoriaEnviados = categoriasDisponibles.firstWhereOrNull(
+          (item) => item.nombre?.toLowerCase().contains('enviado') == true);
+
+      return categoriaEnviados?.id;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Obtiene el ID de la categoría "Recibidos" desde los filtros del backend
+  ///
+  /// Returns el ID de la categoría "Recibidos" o null si no se encuentra
+  static int? getIdCategoriaRecibidos() {
+    try {
+      final controller = Get.find<ComunicationsController>();
+      final categoriasDisponibles = controller.categoriasData;
+
+      final categoriaRecibidos = categoriasDisponibles.firstWhereOrNull(
+          (item) => item.nombre?.toLowerCase().contains('recibido') == true);
+
+      return categoriaRecibidos?.id;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Determina si una categoría ID corresponde a "Enviados" de forma dinámica
+  ///
+  /// [categoriaId] ID de la categoría a verificar
+  /// Returns true si corresponde a "Enviados", false en caso contrario
+  static bool isCategoriaDinamicaEnviados(int? categoriaId) {
+    if (categoriaId == null) return false;
+
+    final idEnviados = getIdCategoriaEnviados();
+    if (idEnviados != null) {
+      return categoriaId == idEnviados;
+    }
+
+    // Fallback: usar patrón conocido del backend como último recurso
+    // categoria: 3 = Enviados (según análisis de datos del usuario)
+    return categoriaId == 3;
+  }
+
+  /// Determina si una categoría ID corresponde a "Recibidos" de forma dinámica
+  ///
+  /// [categoriaId] ID de la categoría a verificar
+  /// Returns true si corresponde a "Recibidos", false en caso contrario
+  static bool isCategoriaDinamicaRecibidos(int? categoriaId) {
+    if (categoriaId == null) return false;
+
+    final idRecibidos = getIdCategoriaRecibidos();
+    if (idRecibidos != null) {
+      return categoriaId == idRecibidos;
+    }
+
+    // Fallback: usar patrón conocido del backend como último recurso
+    // categoria: 1 = Recibidos (según análisis de datos del usuario)
+    return categoriaId == 1;
+  }
 
   @override
   void onInit() {
@@ -167,6 +242,15 @@ class ComunicationsController extends GetxController {
     page++;
   }
 
+  /// Aplica filtros activos y refresca la lista de comunicaciones
+  ///
+  /// Este método se ejecuta automáticamente cuando cambian los filtros:
+  /// - Reinicia la paginación a la página 1
+  /// - Limpia la lista actual de comunicaciones
+  /// - Hace scroll al inicio
+  /// - Ejecuta nueva búsqueda con filtros aplicados
+  ///
+  /// Es el método central para aplicar cambios de filtrado en tiempo real.
   Future<void> fetchOnchangeFilters() async {
     try {
       // Reiniciar paginación y datos
@@ -271,22 +355,41 @@ class ComunicationsController extends GetxController {
         token: dashboardController.modules.token);
   }
 
+  /// Maneja los cambios en el campo de búsqueda de comunicaciones
+  /// Incluye debounce y indicador de carga para mejorar UX
   void onSearchChanged() {
+    // Mostrar indicador de carga inmediatamente
+    isSearching.value = true;
+
     if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1000), () {
-      // Hacer la petición de búsqueda aquí
-      fetchComunications(isFirst: true, search: true);
+    _debounce = Timer(const Duration(milliseconds: 1000), () async {
+      try {
+        // Hacer la petición de búsqueda aquí
+        await fetchComunications(isFirst: true, search: true);
+      } finally {
+        // Ocultar indicador de carga
+        isSearching.value = false;
+      }
     });
   }
 
+  /// Limpia la búsqueda y restaura la vista
   void clearSearch() {
     searchController.clear();
+    isSearching.value = false;
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
     fetchComunications(isFirst: true);
   }
 
+  /// Añade una nueva comunicación al inicio de la lista
+  ///
+  /// [comunication] La comunicación a añadir
+  ///
+  /// Típicamente usado para agregar comunicaciones recibidas en tiempo real
+  /// mediante notificaciones push. La comunicación se inserta al inicio
+  /// para mantener el orden cronológico.
   void addComunication(Comunication comunication) {
     // only push home becose is rigth now
     allComunications.insert(0, comunication);
@@ -302,7 +405,22 @@ class ComunicationsController extends GetxController {
     }
 
     if (isLoading.value) return;
-    comunication.visto = true;
+
+    // Crear una nueva instancia marcada como vista usando copyWith
+    var updatedComunication = comunication.copyWith(visto: true);
+
+    // Encontrar el índice del elemento original en la lista
+    int index =
+        allComunications.indexWhere((element) => element.id == comunication.id);
+    if (index != -1) {
+      // Reemplazar el elemento original con el actualizado
+      allComunications[index] = updatedComunication;
+      // Refrescar la lista para actualizar la UI
+      allComunications.refresh();
+
+      // Usar la instancia actualizada para el resto del método
+      comunication = updatedComunication;
+    }
 
     // dontReadComunications.refresh();
     // si ya existe la pagina de comunication detail borrala y crea una nueva
@@ -400,5 +518,43 @@ class ComunicationsController extends GetxController {
     dateSelected.value = "";
 
     fetchOnchangeFilters();
+  }
+
+  /// Obtiene todas las comunicaciones sin aplicar filtros actuales
+  /// Específicamente para chats activos que no deben verse afectados por filtros
+  Future<List<Comunication>> fetchAllComunicationsForActiveChats() async {
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        return [];
+      }
+
+      var response = await comunicationProvider.getComunications(
+        idPersonaEstudiante:
+            dashboardController.representativeSelected!.idpersonaEstudiante,
+        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+        page: 1,
+        search: '', // Sin búsqueda específica
+        // No aplicar filtros - usar valores por defecto para obtener todas las comunicaciones
+        categoria: null, // Todas las categorías
+        tipo: null, // Todos los tipos
+        prioridad: null, // Todas las prioridades
+        archivo: null, // Con y sin archivos
+        estado: null, // Todos los estados
+        idPeriodo: dashboardController.representativeSelected!.idperiodo,
+        token: dashboardController.modules.token,
+      );
+
+      if (response.ok == true) {
+        return response.datos ?? [];
+      } else {
+        return [];
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error obteniendo comunicaciones para chats activos: $e');
+      }
+      return [];
+    }
   }
 }

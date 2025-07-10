@@ -12,16 +12,28 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 class PersonalComunicationController extends GetxController {
   final searchController = TextEditingController();
   final searchControllerPerso = TextEditingController();
-  Timer? _debounce;
+
+  // Logger para debug de comunicaciones
+  final Logger _logger = Logger(
+    printer: PrettyPrinter(
+      methodCount: 0,
+      errorMethodCount: 3,
+      lineLength: 80,
+      colors: true,
+      printEmojis: true,
+      printTime: true,
+    ),
+  );
+
   int page = 1;
   bool noMoreData = false;
   final isLoading = true.obs;
 
-  Timer? _debouncePerso;
   int pagePerso = 1;
   bool noMoreDataPerso = false;
   final isLoadingPerso = false.obs;
@@ -44,6 +56,18 @@ class PersonalComunicationController extends GetxController {
   final fileSelectedRepre = 0.obs;
   final fileSelectedPerso = 0.obs;
   final dateSelected = "".obs;
+
+  /// Indica si se está realizando una búsqueda de representante
+  final isSearchingRepre = false.obs;
+
+  /// Indica si se está realizando una búsqueda de personal
+  final isSearchingPerso = false.obs;
+
+  /// Timer para debounce de búsqueda representante
+  Timer? _debounce;
+
+  /// Timer para debounce de búsqueda personal
+  Timer? _debouncePerso;
 
   PersonalComunicationController({required this.fp, required this.pc});
 
@@ -110,6 +134,15 @@ class PersonalComunicationController extends GetxController {
     super.onInit();
   }
 
+  /// Aplica filtros y refresca la vista correspondiente (personal o representante)
+  ///
+  /// Este método se ejecuta cuando cambian los filtros y necesita recargar
+  /// las comunicaciones con los nuevos criterios aplicados.
+  ///
+  /// Funcionalidades:
+  /// - Hace scroll al inicio de la lista
+  /// - Refresca las comunicaciones con filtros aplicados
+  /// - Maneja ambos modos: personal y representante
   Future<void> fetchOnchangeFilters() async {
     try {
       if (isPersonal) {
@@ -130,6 +163,16 @@ class PersonalComunicationController extends GetxController {
     }
   }
 
+  /// Obtiene los filtros disponibles desde el backend
+  ///
+  /// Carga las opciones de filtrado específicas de la institución:
+  /// - Categorías para personal y representante (separadas)
+  /// - Tipos de comunicación (personal y representante)
+  /// - Prioridades disponibles
+  /// - Opciones de archivos adjuntos
+  ///
+  /// Los filtros se configuran automáticamente con valores por defecto
+  /// después de la carga exitosa.
   Future<void> fetchFilters() async {
     try {
       // if (isFirst) {
@@ -174,6 +217,12 @@ class PersonalComunicationController extends GetxController {
     }
   }
 
+  /// Añade una nueva comunicación a la lista (método placeholder)
+  ///
+  /// [com] La comunicación a añadir
+  ///
+  /// NOTA: Actualmente comentado. En futuras versiones podría usarse
+  /// para agregar comunicaciones en tiempo real.
   void addComunication(PersonalComunication com) {
     // isLoading.value = true;
     // com.tipoComunicacion = com.tipoComunicacion!.toLowerCase();
@@ -209,6 +258,17 @@ class PersonalComunicationController extends GetxController {
             duration: const Duration(milliseconds: 500), curve: Curves.ease);
       }
       // await 1.delay();
+
+      // 🐛 DEBUG: Parametros enviados al API para REPRESENTANTE
+      _logger.d('📤 FETCH COMUNICACIONES REPRESENTANTE');
+      _logger.d('🔹 isPersonal: 0 (comunicaciones de representantes)');
+      _logger.d(
+          '🔹 categoria: ${categorySelectedRepre.value} (0=todas, 1=recibidas, 2=enviadas)');
+      _logger.d('🔹 idpersona: ${GlobalMemory.to.institution.idpersona}');
+      _logger.d('🔹 search: "${searchController.text}"');
+      _logger.d('🔹 page: $page');
+      _logger.d('🔹 token: ${dashboardController.modules.token}');
+
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
@@ -224,6 +284,36 @@ class PersonalComunicationController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
+        // 🐛 DEBUG: Respuesta del API para REPRESENTANTE
+        _logger.d('📥 RESPUESTA COMUNICACIONES REPRESENTANTE');
+        _logger.d('🔹 ok: ${response.ok}');
+        _logger.d('🔹 total comunicaciones: ${response.datos?.length ?? 0}');
+
+        if (response.datos?.isNotEmpty == true) {
+          // Debug de las primeras 3 comunicaciones para verificar clasificación
+          for (int i = 0; i < response.datos!.length && i < 3; i++) {
+            final comm = response.datos![i];
+            _logger.d('🔸 Comunicación $i:');
+            _logger.d('   • idEncabezado: ${comm.idEncabezado}');
+            _logger.d('   • idcategoria: ${comm.idcategoria}');
+            _logger.d('   • idemisor: ${comm.idemisor}');
+            _logger.d('   • isPersonal: ${comm.isPersonal}');
+            _logger.d('   • asunto: "${comm.asunto}"');
+            _logger.d('   • tipoComunicacion: "${comm.tipoComunicacion}"');
+            _logger.d('   • categoria (backend): "${comm.categoria}"');
+            _logger
+                .d('   • 🔧 LÓGICA FINAL - BACKEND CORREGIDO (REPRESENTANTE):');
+            _logger
+                .d('     - categoriaCalculada: "${comm.categoriaCalculada}"');
+            _logger.d('     - isEnviado: ${comm.isEnviado}');
+            _logger.d('     - isRecibido: ${comm.isRecibido}');
+            _logger.d(
+                '     - ✅ USA campo categoria backend: ${comm.categoria != null}');
+            _logger.d(
+                '     - Fallback idemisor: ${comm.idemisor} vs ${GlobalMemory.to.institution.idpersona}');
+          }
+        }
+
         if (response.datos!.isNotEmpty) {
           if (page == 1) {
             comunicationsRepre.clear();
@@ -249,16 +339,21 @@ class PersonalComunicationController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        print('❌ Error en fetchComunicationsRepre: $e');
+        print('📍 StackTrace: $s');
       }
       if (!isFirst) {
         page--;
       }
-      // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchComunicationsRepre personal",
+          token: dashboardController.modules.token);
     }
     isLoading.value = false;
     // page++;
@@ -289,6 +384,17 @@ class PersonalComunicationController extends GetxController {
             duration: const Duration(milliseconds: 500), curve: Curves.ease);
       }
       isLoadingPerso.value = true;
+
+      // 🐛 DEBUG: Parametros enviados al API para PERSONAL
+      _logger.d('📤 FETCH COMUNICACIONES PERSONAL');
+      _logger.d('🔹 isPersonal: 1 (comunicaciones del docente)');
+      _logger.d(
+          '🔹 categoria: ${categorySelectedPerso.value} (0=todas, 1=recibidas, 2=enviadas)');
+      _logger.d('🔹 idpersona: ${GlobalMemory.to.institution.idpersona}');
+      _logger.d('🔹 search: "${searchControllerPerso.text}"');
+      _logger.d('🔹 page: $pagePerso');
+      _logger.d('🔹 token: ${dashboardController.modules.token}');
+
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
@@ -304,6 +410,35 @@ class PersonalComunicationController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
+        // 🐛 DEBUG: Respuesta del API para PERSONAL
+        _logger.d('📥 RESPUESTA COMUNICACIONES PERSONAL');
+        _logger.d('🔹 ok: ${response.ok}');
+        _logger.d('🔹 total comunicaciones: ${response.datos?.length ?? 0}');
+
+        if (response.datos?.isNotEmpty == true) {
+          // Debug de las primeras 3 comunicaciones para verificar clasificación
+          for (int i = 0; i < response.datos!.length && i < 3; i++) {
+            final comm = response.datos![i];
+            _logger.d('🔸 Comunicación $i:');
+            _logger.d('   • idEncabezado: ${comm.idEncabezado}');
+            _logger.d('   • idcategoria: ${comm.idcategoria}');
+            _logger.d('   • idemisor: ${comm.idemisor}');
+            _logger.d('   • isPersonal: ${comm.isPersonal}');
+            _logger.d('   • asunto: "${comm.asunto}"');
+            _logger.d('   • tipoComunicacion: "${comm.tipoComunicacion}"');
+            _logger.d('   • categoria (backend): "${comm.categoria}"');
+            _logger.d('   • 🔧 LÓGICA FINAL - BACKEND CORREGIDO (PERSONAL):');
+            _logger
+                .d('     - categoriaCalculada: "${comm.categoriaCalculada}"');
+            _logger.d('     - isEnviado: ${comm.isEnviado}');
+            _logger.d('     - isRecibido: ${comm.isRecibido}');
+            _logger.d(
+                '     - ✅ USA campo categoria backend: ${comm.categoria != null}');
+            _logger.d(
+                '     - Fallback idemisor: ${comm.idemisor} vs ${GlobalMemory.to.institution.idpersona}');
+          }
+        }
+
         if (response.datos!.isNotEmpty) {
           if (pagePerso == 1) {
             comunicationsPerso.clear();
@@ -329,16 +464,21 @@ class PersonalComunicationController extends GetxController {
           showSnackBar(response.observacion, type: TypeSnackBar.warning);
         }
       }
-    } catch (e) {
+    } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        print('❌ Error en fetchComunicationsPerso: $e');
+        print('📍 StackTrace: $s');
       }
       if (!isFirst) {
         pagePerso--;
       }
-      // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      // }
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchComunicationsPerso personal",
+          token: dashboardController.modules.token);
     }
     isLoadingPerso.value = false;
     // pagePerso++;
@@ -348,36 +488,56 @@ class PersonalComunicationController extends GetxController {
   //   page = index + 1;
   //   fetchComunicationsRepre(isFirst: true);
   // }
+  /// Maneja los cambios en el campo de búsqueda de representante
+  /// Incluye debounce y indicador de carga para mejorar UX
   void onSearchChanged() {
+    // Mostrar indicador de carga inmediatamente
+    isSearchingRepre.value = true;
+
     if (_debounce?.isActive ?? false) _debounce!.cancel();
-    _debounce = Timer(const Duration(milliseconds: 800), () {
-      // Hacer la petición de búsqueda aquí
-      fetchComunicationsRepre(isFirst: true, search: true);
+    _debounce = Timer(const Duration(milliseconds: 800), () async {
+      try {
+        // Hacer la petición de búsqueda aquí
+        await fetchComunicationsRepre(isFirst: true, search: true);
+      } finally {
+        // Ocultar indicador de carga
+        isSearchingRepre.value = false;
+      }
     });
   }
 
+  /// Limpia la búsqueda de representante y restaura la vista
   void clearSearch() {
     searchController.clear();
+    isSearchingRepre.value = false;
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
     fetchComunicationsRepre(isFirst: true);
   }
 
-  // void onPageChangedPerso(int index) {
-  //   pagePerso = index + 1;
-  //   fetchComunicationsPerso(isFirst: true);
-  // }
+  /// Maneja los cambios en el campo de búsqueda de personal
+  /// Incluye debounce y indicador de carga para mejorar UX
   void onSearchChangedPerso() {
+    // Mostrar indicador de carga inmediatamente
+    isSearchingPerso.value = true;
+
     if (_debouncePerso?.isActive ?? false) _debouncePerso!.cancel();
-    _debouncePerso = Timer(const Duration(milliseconds: 800), () {
-      // Hacer la petición de búsqueda aquí
-      fetchComunicationsPerso(isFirst: true, search: true);
+    _debouncePerso = Timer(const Duration(milliseconds: 800), () async {
+      try {
+        // Hacer la petición de búsqueda aquí
+        await fetchComunicationsPerso(isFirst: true, search: true);
+      } finally {
+        // Ocultar indicador de carga
+        isSearchingPerso.value = false;
+      }
     });
   }
 
+  /// Limpia la búsqueda de personal y restaura la vista
   void clearSearchPerso() {
     searchControllerPerso.clear();
+    isSearchingPerso.value = false;
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
@@ -411,4 +571,43 @@ class PersonalComunicationController extends GetxController {
     {"id": "1", "name": "Comunicaciones con archivos", "selected": false.obs},
     {"id": "2", "name": "Comunicaciones sin archivos", "selected": false.obs},
   ];
+
+  /// Obtiene todas las comunicaciones sin aplicar filtros actuales
+  /// Específicamente para chats activos que no deben verse afectados por filtros
+  Future<List<PersonalComunication>> fetchAllComunicationsForActiveChats({
+    bool isPersonal = false,
+  }) async {
+    try {
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        return [];
+      }
+
+      var response = await pc.getComunications(
+        idinstitucion: GlobalMemory.to.institution.idinstitucion,
+        idperiodo: GlobalMemory.to.periodSelected.idperiodo,
+        idpersona: GlobalMemory.to.institution.idpersona,
+        isPersonal: isPersonal ? 1 : 0,
+        // No aplicar filtros - usar valores por defecto para obtener todas las comunicaciones
+        categoria: 0, // Todas las categorías
+        tipo: 0, // Todos los tipos
+        prioridad: 0, // Todas las prioridades
+        archivo: 0, // Con y sin archivos
+        page: 1,
+        search: '', // Sin búsqueda específica
+        token: dashboardController.modules.token,
+      );
+
+      if (response.ok ?? false) {
+        return response.datos ?? [];
+      } else {
+        return [];
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error obteniendo comunicaciones para chats activos: $e');
+      }
+      return [];
+    }
+  }
 }

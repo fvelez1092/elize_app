@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
+import 'package:elize/app/data/global_memory.dart';
 
 PersonalComunicationResponseModel filterComunicationResponseModelFromJson(
         String str) =>
@@ -30,8 +31,9 @@ class PersonalComunicationResponseModel {
   });
 
   factory PersonalComunicationResponseModel.fromJson(
-          Map<String, dynamic> json) =>
-      PersonalComunicationResponseModel(
+      Map<String, dynamic> json) {
+    try {
+      return PersonalComunicationResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
         datos: json["datos"] == null
@@ -41,6 +43,22 @@ class PersonalComunicationResponseModel {
         verNotas: json["ver_notas"],
         exit: json["exit"],
       );
+    } catch (e, stackTrace) {
+      // Imprimir error de parsing para debugging
+      print('❌ Error al parsear PersonalComunicationResponseModel: $e');
+      print('📍 StackTrace: $stackTrace');
+      print('📄 JSON recibido: $json');
+
+      // Devolver un modelo con datos vacíos pero estructuralmente válido
+      return PersonalComunicationResponseModel(
+        ok: false,
+        observacion: 'Error al procesar respuesta del servidor',
+        datos: [],
+        verNotas: false,
+        exit: null,
+      );
+    }
+  }
 
   // Map<String, dynamic> toJson() => {
   //       "ok": ok,
@@ -94,7 +112,7 @@ class PersonalComunication {
   // String? clasificacion;
   Forma? forma;
   String? prioridad;
-  // String? emisor;
+  String? emisor;
   // String? rol;
   // CuandoComunicar? cuandoComunicar;
   bool? isPersonal;
@@ -107,6 +125,83 @@ class PersonalComunication {
 
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
+
+  // ═══════════════════════════════════════════════════════════════════════════════
+  // GETTERS Y MÉTODOS ÚTILES PARA PERSONAL/DOCENTES
+  // ═══════════════════════════════════════════════════════════════════════════════
+
+  /// Determina si esta comunicación fue enviada por el docente/personal actual
+  ///
+  ///
+  /// Lógica (en orden de prioridad):
+  /// 1. Usar campo 'categoria' del backend (ya corregido)
+  /// 2. Fallback: Comparar idemisor con ID del docente actual
+  /// 3. Último fallback: Usar isPersonal
+  bool get isEnviado {
+    // Prioridad 1: Usar el campo 'categoria' del backend (ya corregido)
+    if (categoria != null && categoria!.isNotEmpty) {
+      return categoria!.toLowerCase().contains('enviado');
+    }
+
+    // Fallback 1: Comparar idemisor con el ID del docente actual
+    final currentPersonalId = GlobalMemory.to.institution.idpersona;
+    if (idemisor != null) {
+      return idemisor == currentPersonalId;
+    }
+
+    // Fallback 2: Usar isPersonal como último recurso
+    return isPersonal == true;
+  }
+
+  /// Determina si esta comunicación fue recibida por el docente/personal
+  bool get isRecibido => !isEnviado;
+
+  /// Obtiene la categoría calculada basada en si es enviado o recibido
+  /// NOTA: Usa directamente el campo categoria del backend si está disponible
+  String get categoriaCalculada {
+    // Usar directamente el campo categoria del backend si está disponible
+    if (categoria != null && categoria!.isNotEmpty) {
+      return categoria!;
+    }
+    // Fallback al cálculo local
+    return isEnviado ? "Enviados" : "Recibidos";
+  }
+
+  /// Obtiene el ID de categoría calculado para compatibilidad
+  /// IMPORTANTE: Los valores específicos deben coincidir con la configuración del backend
+  int get categoriaIdCalculada {
+    // Si tenemos idcategoria del backend, usarla directamente
+    if (idcategoria != null) {
+      return idcategoria!;
+    }
+    // Fallback: calcular basado en isEnviado
+    // NOTA: Estos valores pueden necesitar ajuste según el backend
+    return isEnviado ? 2 : 1;
+  }
+
+  /// Obtiene el número total de respuestas en el hilo
+  int get totalRespuestas => respuestas?.length ?? 0;
+
+  /// Indica si esta comunicación tiene respuestas
+  bool get tieneRespuestas => totalRespuestas > 0;
+
+  /// Indica si la comunicación está marcada como vista
+  bool get estaVisto {
+    // Para comunicaciones de docentes, verificar si hay detalles de vista
+    if (comunicacionesDetalle?.isNotEmpty == true) {
+      return comunicacionesDetalle!.any((detalle) => detalle.visto == true);
+    }
+    // Fallback: usar totalVistos si está disponible
+    return totalVistos != null && totalVistos! > 0;
+  }
+
+  /// Indica si la comunicación tiene archivos adjuntos
+  bool get tieneArchivos {
+    // Verificar tanto el campo booleano como la lista de archivos detallados
+    return (archivos == true) || (archivosDetalle?.isNotEmpty == true);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════════
 
   PersonalComunication(
       {this.idEncabezado,
@@ -151,7 +246,7 @@ class PersonalComunication {
       // this.clasificacion,
       // this.forma,
       this.prioridad,
-      // this.emisor,
+      this.emisor,
       // this.rol,
       // this.cuandoComunicar,
       this.fechaProgramacion,
@@ -171,6 +266,7 @@ class PersonalComunication {
       idforma: communication?.idforma ?? idforma,
       idprioridad: communication?.idprioridad ?? idprioridad,
       idemisor: communication?.idemisor ?? idemisor,
+      emisor: communication?.emisor ?? emisor,
       asunto: communication?.asunto ?? asunto,
       detalle: communication?.detalle ?? detalle,
       archivos: communication?.archivos ?? archivos,
@@ -203,8 +299,9 @@ class PersonalComunication {
     );
   }
 
-  factory PersonalComunication.fromJson(Map<String, dynamic> json) =>
-      PersonalComunication(
+  factory PersonalComunication.fromJson(Map<String, dynamic> json) {
+    try {
+      return PersonalComunication(
         idEncabezado: json["idEncabezado"],
         // idperiodo: json["idperiodo"],
         idcategoria: json["idCategoria"],
@@ -260,9 +357,10 @@ class PersonalComunication {
         // clasificacion: json["clasificacion"],
         // forma: formaValues.map[json["forma"]]!,
         prioridad: json["prioridad"],
-        // emisor: json["emisor"]!,
+        emisor:
+            json["emisor"], // Removido el operador ! para manejar valores null
         // rol: json["rol"],
-        // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,
+        // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,,
         fechaProgramacion: json["fechaProgramacion"] != null
             ? DateTime.tryParse(json["fechaProgramacion"])
             : null,
@@ -277,6 +375,16 @@ class PersonalComunication {
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
       );
+    } catch (e, stackTrace) {
+      // Log detallado del error de parsing
+      print('❌ Error al parsear PersonalComunication: $e');
+      print('📍 StackTrace: $stackTrace');
+      print('📄 JSON individual: $json');
+
+      // Re-lanzar la excepción para que sea manejada por el nivel superior
+      rethrow;
+    }
+  }
 }
 
 class ComunicacionesDetalle {
@@ -284,7 +392,7 @@ class ComunicacionesDetalle {
   // int? idreceptor;
   String? receptor;
   FotoMatricula? fotoMatricula;
-  // int? idreceptor2;
+  int? idreceptor2; // Campo requerido por el backend para iniciar chats
   String? receptor2;
   // int? idcurso;
   // int? idcursoparalelo;
@@ -313,7 +421,7 @@ class ComunicacionesDetalle {
     // this.idreceptor,
     this.receptor,
     this.fotoMatricula,
-    // this.idreceptor2,
+    this.idreceptor2, // Campo requerido por backend
     this.receptor2,
     // this.idcurso,
     // this.idcursoparalelo,
@@ -346,7 +454,7 @@ class ComunicacionesDetalle {
         fotoMatricula: json["fotoMatricula"] == null
             ? null
             : FotoMatricula.fromJson(json["fotoMatricula"]),
-        // idreceptor2: json["idreceptor2"],
+        idreceptor2: json["idreceptor2"], // Campo requerido por backend
         receptor2: json["receptor2"],
         // idcurso: json["idcurso"],
         // idcursoparalelo: json["idcursoparalelo"],

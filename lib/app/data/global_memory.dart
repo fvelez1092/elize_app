@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -8,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+
+// import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
+// import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 
 /// Clase singleton para manejar la memoria global de la aplicación Elize
 ///
@@ -103,6 +107,9 @@ class GlobalMemory {
   /// Índice del rol seleccionado
   late int rolSelectedIndex;
 
+  /// Comunicación seleccionada del personal
+  // late PersonalComunication comunicacionPersonalSeleccionada;
+
   // ════════════════════════════════════════════════════════════════════════
   // MÓDULO ESTUDIANTE
   // ════════════════════════════════════════════════════════════════════════
@@ -123,6 +130,9 @@ class GlobalMemory {
 
   /// Lista de representados (estudiantes) asociados al representante
   List<Representative>? get representatives => accessType.representatives;
+
+  /// Comunicación seleccionada del representante
+  late Comunication comunicacionRepresentanteSeleccionada;
 
   // ════════════════════════════════════════════════════════════════════════
   // MÉTODOS DE GESTIÓN DE SESIÓN

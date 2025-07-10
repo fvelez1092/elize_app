@@ -40,21 +40,131 @@ class ComunicationChatController extends GetxController {
   void loadHistory() async {
     // si estoy montado
     // if (!mounted) return;
-    final history = respuestas.map((m) => ChatMessage(
-          isRespondable: false,
-          fn: fn,
-          // idMessage: m.id!,
-          // nombre: m.nombres ?? "desconocido",
-          // text: m.comentario ?? "no se encontro el mensaje",
-          r: m,
-          isMyMessage: m.respuestaDocente == true ? false : true,
-        ));
-    // setState(() {
-    // messagesWidget.insertAll(0, history);
-    for (var element in history) {
+
+    String? previousName;
+    DateTime? previousDateTime;
+    final history = <ChatMessage>[];
+
+    for (int i = 0; i < respuestas.length; i++) {
+      final m = respuestas[i];
+      final isMyMsg = m.respuestaDocente == true ? false : true;
+      final currentDateTime = m.fechaCreacion ?? DateTime.now();
+
+      // Determinar si necesitamos mostrar un separador de fecha/hora
+      bool shouldShowDateSeparator =
+          _shouldShowDateSeparator(currentDateTime, previousDateTime);
+      bool shouldShowTimeSeparator =
+          _shouldShowTimeSeparator(currentDateTime, previousDateTime, isMyMsg);
+
+      // Agregar separador de fecha si es necesario
+      if (shouldShowDateSeparator) {
+        history.add(_buildDateSeparator(currentDateTime));
+      }
+      // Agregar separador de hora si es necesario (solo si no hay separador de fecha)
+      else if (shouldShowTimeSeparator) {
+        history.add(_buildTimeSeparator(currentDateTime));
+      }
+
+      // Determinar el nombre a mostrar
+      String currentDisplayName = isMyMsg ? "Yo" : (m.nombres ?? "desconocido");
+
+      // Solo mostrar nombre si es diferente al anterior Y no hay separador de tiempo
+      // (los separadores "resetean" la necesidad de mostrar nombres)
+      String? nameToShow = previousName;
+      if (shouldShowDateSeparator || shouldShowTimeSeparator) {
+        nameToShow = null; // Resetear después de separador
+      }
+
+      final chatMessage = ChatMessage(
+        isRespondable: !isMyMsg,
+        fn: fn,
+        r: m,
+        isMyMessage: isMyMsg,
+        namePrev: nameToShow,
+      );
+
+      history.add(chatMessage);
+      previousName = currentDisplayName;
+      previousDateTime = currentDateTime;
+    }
+
+    // Insertar en orden inverso (más recientes primero)
+    for (var element in history.reversed) {
       messagesWidget.insert(0, element);
     }
-    // });
+  }
+
+  /// Determina si se debe mostrar un separador de fecha
+  /// Se muestra cuando cambia el día
+  bool _shouldShowDateSeparator(DateTime current, DateTime? previous) {
+    if (previous == null) return true;
+
+    return current.day != previous.day ||
+        current.month != previous.month ||
+        current.year != previous.year;
+  }
+
+  /// Determina si se debe mostrar un separador de hora
+  /// Se muestra cuando han pasado más de 5 minutos entre mensajes del mismo usuario
+  /// o cuando cambia el usuario que envía el mensaje
+  bool _shouldShowTimeSeparator(
+      DateTime current, DateTime? previous, bool isMyMessage) {
+    if (previous == null) return false;
+
+    // Si ya hay separador de fecha, no necesitamos separador de hora
+    if (_shouldShowDateSeparator(current, previous)) return false;
+
+    // Mostrar separador si han pasado más de 5 minutos
+    final difference = current.difference(previous).inMinutes;
+    return difference >= 5;
+  }
+
+  /// Construye un widget separador de fecha
+  ChatMessage _buildDateSeparator(DateTime date) {
+    String dateText;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final messageDate = DateTime(date.year, date.month, date.day);
+
+    if (messageDate == today) {
+      dateText = "Hoy";
+    } else if (messageDate == today.subtract(const Duration(days: 1))) {
+      dateText = "Ayer";
+    } else {
+      dateText = "${date.day}/${date.month}/${date.year}";
+    }
+
+    return ChatMessage(
+      isRespondable: false,
+      fn: fn,
+      r: Respuesta(
+        id: -1,
+        comentario: dateText,
+        fechaCreacion: date,
+        nombres: "SEPARATOR_DATE",
+      ),
+      isMyMessage: false,
+      namePrev: null,
+    );
+  }
+
+  /// Construye un widget separador de hora
+  ChatMessage _buildTimeSeparator(DateTime time) {
+    final timeText =
+        "${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}";
+
+    return ChatMessage(
+      isRespondable: false,
+      fn: fn,
+      r: Respuesta(
+        id: -2,
+        comentario: timeText,
+        fechaCreacion: time,
+        nombres: "SEPARATOR_TIME",
+      ),
+      isMyMessage: false,
+      namePrev: null,
+    );
   }
 
   Future<void> getDetail() async {
@@ -112,10 +222,22 @@ class ComunicationChatController extends GetxController {
                 .allComunications
                 .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationComunicationToUpdate != null) {
-          // Marcar como leída en lugar de eliminar
-          comunicationComunicationToUpdate.visto = true;
-          // Refrescar la lista para actualizar la UI
-          Get.find<ComunicationsController>().allComunications.refresh();
+          // Crear una nueva instancia marcada como vista usando copyWith
+          var updatedComunication =
+              comunicationComunicationToUpdate.copyWith(visto: true);
+
+          // Encontrar el índice del elemento original
+          int index = Get.find<ComunicationsController>()
+              .allComunications
+              .indexWhere((element) => element.id == comunication.id);
+
+          if (index != -1) {
+            // Reemplazar el elemento original con el actualizado
+            Get.find<ComunicationsController>().allComunications[index] =
+                updatedComunication;
+            // Refrescar la lista para actualizar la UI
+            Get.find<ComunicationsController>().allComunications.refresh();
+          }
         }
         // });
 
@@ -195,7 +317,6 @@ class ComunicationChatController extends GetxController {
         return false;
       }
     } catch (e, s) {
-      // responses.removeLast();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -211,19 +332,116 @@ class ComunicationChatController extends GetxController {
   }
 
   void encolarResponse(Respuesta respuesta) {
+    // Agregar la respuesta a la lista local
     respuestas.add(respuesta);
+
+    // Determinar el nombre del mensaje anterior (el que está en posición 0 de la lista visual)
+    String? previousName;
+    if (messagesWidget.isNotEmpty) {
+      final previousMessage = messagesWidget[0];
+      // Si el mensaje anterior era mío, usar "Yo", sino usar el nombre real
+      previousName =
+          previousMessage.isMyMessage ? "Yo" : previousMessage.r.nombres;
+    }
+
+    final isMyMsg = respuesta.respuestaDocente! ? false : true;
+
+    // Agregar el nuevo mensaje a la UI
     messagesWidget.insert(
       0,
       ChatMessage(
-        isRespondable: false,
+        isRespondable: !isMyMsg,
         fn: fn,
-        // idMessage: respuesta.id!,
-        // nombre: respuesta.nombres ?? "desconocido",
-        // text: respuesta.comentario ?? "no texto",
         r: respuesta,
-        isMyMessage: respuesta.respuestaDocente! ? false : true,
+        isMyMessage: isMyMsg,
+        namePrev: previousName,
       ),
     );
+
+    // ══════════════════════════════════════════════════════════════════════
+    // ACTUALIZAR COMUNICACIÓN EN CONTROLADOR PRINCIPAL
+    // ══════════════════════════════════════════════════════════════════════
+    // Actualizar la comunicación en el controlador principal para mantener sincronización
+    if (Get.isRegistered<ComunicationsController>()) {
+      var comunicationsController = Get.find<ComunicationsController>();
+      var comunicationIndex = comunicationsController.allComunications
+          .indexWhere((element) => element.id == comunication.id);
+
+      if (comunicationIndex != -1) {
+        var comunicationToUpdate =
+            comunicationsController.allComunications[comunicationIndex];
+
+        // Crear nueva lista de respuestas con la respuesta añadida
+        List<Respuesta> nuevasRespuestas =
+            List.from(comunicationToUpdate.respuestas ?? []);
+        nuevasRespuestas.add(respuesta);
+
+        // Crear nueva instancia con las respuestas actualizadas usando copyWith
+        var updatedComunication = comunicationToUpdate.copyWith(
+          respuestas: nuevasRespuestas,
+        );
+
+        // Reemplazar en la lista
+        comunicationsController.allComunications[comunicationIndex] =
+            updatedComunication;
+
+        // Actualizar la instancia local
+        comunication = updatedComunication;
+
+        // Refrescar la lista para actualizar la UI
+        comunicationsController.allComunications.refresh();
+
+        print(
+            '🔥 [CHAT SYNC] Comunicación actualizada en controlador principal');
+        print('   📧 ID: ${comunication.id}');
+        print(
+            '   💬 Total respuestas: ${comunication.respuestas?.length ?? 0}');
+      }
+    }
+  }
+
+  /// Refresca los mensajes del chat en tiempo real
+  /// Útil para actualizar la conversación cuando se reciben notificaciones
+  Future<void> refreshMessages() async {
+    try {
+      print('🔥 [CHAT REFRESH] Refrescando mensajes en tiempo real...');
+
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        print('❌ [CHAT REFRESH] Sin conexión a internet');
+        return;
+      }
+
+      var detail = await ccp.getChatComplete(
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          idemisor: comunication.idEmisor ?? 0,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.id!);
+
+      if (detail.ok) {
+        // Eliminar controllers de mensajes existentes
+        for (var element in messagesWidget) {
+          element.animationController?.dispose();
+        }
+        messagesWidget.clear();
+        respuestas.clear();
+
+        // Cargar nuevos datos
+        respuestas = detail.datos;
+        loadHistory();
+
+        print('✅ [CHAT REFRESH] Mensajes actualizados en tiempo real');
+        print('   💬 Total mensajes: ${respuestas.length}');
+      } else {
+        print(
+            '❌ [CHAT REFRESH] Error al obtener mensajes: ${detail.observacion}');
+      }
+    } catch (e) {
+      print('❌ [CHAT REFRESH] Excepción: $e');
+    }
   }
 
   @override

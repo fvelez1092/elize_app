@@ -3,8 +3,6 @@ import 'package:elize/app/modules/representative/comunications/widgets/represent
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
-// ignore: depend_on_referenced_packages
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -163,23 +161,14 @@ class ComunicationWidget extends StatelessWidget {
   }
 
   /// Determina si debe mostrar borde naranja
-  /// Regla: categoría = recibido && visto = false
+  /// Regla: comunicación recibida && visto = false
   bool _shouldShowOrangeBorder() {
-    // Debug: Imprimir valores para diagnosticar
+    // Comunication? comunicacion =
+    //     GlobalMemory.to.comunicacionRepresentanteSeleccionada;
 
-    // Lógica principal: comunicación recibida y no vista
-    bool isRecibido = (comunication.idcategoria == 1 ||
-        comunication.categoria?.toLowerCase() == 'recibido');
-    bool noVisto = (comunication.visto == false);
-
-    // FALLBACK: Si no hay campos de etiquetas, usar lógica básica
-    // Una comunicación no vista del representante probablemente es "recibida"
-    if (comunication.idcategoria == null && comunication.categoria == null) {
-      // Si no hay categoría definida, asumir que es recibida si no está vista
-      noVisto = (comunication.visto == false);
-      isRecibido = true; // Asumir recibida por defecto
-    }
-    return isRecibido && noVisto;
+    // return false;
+    // Usar los getters calculados del modelo refactorizado
+    return comunication.isRecibido && (comunication.visto == false);
   }
 
   /// Construye la información del emisor/receptor y estado de visto
@@ -196,84 +185,26 @@ class ComunicationWidget extends StatelessWidget {
                         : 12,
                 fontWeight: FontWeight.w400,
                 color: Get.theme.colorScheme.onSecondary)),
-        const SizedBox(width: 5),
-
-        // Estado de visto para enviadas
-        if (_shouldShowReadStatus()) ...[
-          Text(
-            (comunication.totalVistos ?? 0).toString(),
-            style: TextStyle(
-              fontSize: Get.height < 700
-                  ? 10
-                  : Get.height < 750
-                      ? 11
-                      : 12,
-              fontWeight: FontWeight.w600,
-              color: Get.theme.colorScheme.onPrimaryContainer,
-            ),
-          ),
-          const SizedBox(width: 2),
-          SvgPicture.asset(
-            "assets/svgs/icons/check.svg",
-            fit: BoxFit.contain,
-            height: 10,
-            width: 10,
-          ),
-        ] else if (_shouldShowSingleReadStatus()) ...[
-          // Doble check para enviadas a una persona que ya fue vista
-          SvgPicture.asset(
-            "assets/svgs/icons/check.svg",
-            fit: BoxFit.contain,
-            height: 10,
-            width: 10,
-          ),
-          const SizedBox(width: 2),
-          SvgPicture.asset(
-            "assets/svgs/icons/check.svg",
-            fit: BoxFit.contain,
-            height: 10,
-            width: 10,
-          ),
-        ],
       ],
     );
   }
 
   /// Obtiene el texto del emisor o receptor según el tipo de comunicación
   String _getSenderOrReceiverText() {
-    if (comunication.idcategoria == 1 ||
-        comunication.categoria?.toLowerCase() == 'recibido') {
+    if (comunication.isRecibido) {
       // Es recibida - mostrar emisor
       return "Recibido de ${comunication.emisor ?? 'Desconocido'}";
-    } else if (comunication.idcategoria == 2 ||
-        comunication.categoria?.toLowerCase() == 'enviado') {
-      // Es enviada
-      if (comunication.totalReceptores == 1) {
-        return "Enviado a ${comunication.nombreReceptor ?? 'Desconocido'}";
+    } else if (comunication.isEnviado) {
+      // Es enviada - usar nombreReceptor si está disponible
+      if (comunication.nombreReceptor != null) {
+        return "Enviado a ${comunication.nombreReceptor}";
       } else {
-        return "Enviado a varios (${comunication.totalReceptores ?? 0})";
+        return "Enviado"; // Fallback simple
       }
     }
 
     // Fallback: usar emisor como antes
     return comunication.emisor ?? "Desconocido";
-  }
-
-  /// Determina si debe mostrar el estado de visto para múltiples receptores
-  bool _shouldShowReadStatus() {
-    return (comunication.idcategoria == 2 ||
-            comunication.categoria?.toLowerCase() == 'enviado') &&
-        (comunication.totalReceptores != null &&
-            comunication.totalReceptores! > 1) &&
-        (comunication.totalVistos != null && comunication.totalVistos! > 0);
-  }
-
-  /// Determina si debe mostrar doble check para receptor único
-  bool _shouldShowSingleReadStatus() {
-    return (comunication.idcategoria == 2 ||
-            comunication.categoria?.toLowerCase() == 'enviado') &&
-        (comunication.totalReceptores == 1) &&
-        (comunication.totalVistos == 1);
   }
 
   /// Determina si debe mostrar el ícono de prioridad

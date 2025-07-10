@@ -51,7 +51,7 @@ class ListComunicationsWidget extends StatelessWidget {
             controller: searchcontroller,
             onSearchChanged: onSearchChanged,
             clearSearch: clearSearch,
-            isSearching: isLoading,
+            isSearching: Get.find<ComunicationsController>().isSearching,
           ),
           SizedBox(
             height: Get.height < 750 ? 7 : 10,

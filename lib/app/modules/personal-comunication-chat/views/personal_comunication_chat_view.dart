@@ -184,9 +184,7 @@ class PersonalComunicationChatView
                 () => EnableWidget(
                   // Deshabilita input cuando no hay mensaje seleccionado (para comunicaciones enviadas)
                   // o cuando se está enviando un mensaje
-                  absorber: (controller.idResponseSelected.value == -1 &&
-                          !controller.isRecibida) ||
-                      controller.isSending.value,
+                  absorber: controller.isSending.value,
                   child: InputBoxChatWidget(
                       focusNode: controller.fc,
                       handleSubmitted: (value) async {
@@ -203,29 +201,28 @@ class PersonalComunicationChatView
                         //             duration: const Duration(milliseconds: 300))
                         //           ..forward()));
 
-                        if (controller.isRecibida) {
-                          // aniadir la respuesta a la lista de respuestas
-                          controller.respuestas.add(
-                            Respuesta(
+                        // aniadir la respuesta a la lista de respuestas
+                        controller.respuestas.add(
+                          Respuesta(
+                            comentario: value,
+                          ),
+                        );
+                        controller.messagesWidget.insert(
+                          0,
+                          ChatMessage(
+                            isRespondable: false,
+                            subrespuestas: <Respuesta>[].obs,
+                            fn: controller.fc,
+                            idSelected: controller.idResponseSelected,
+                            r: Respuesta(
                               comentario: value,
                             ),
-                          );
-                          controller.messagesWidget.insert(
-                            0,
-                            ChatMessage(
-                              isRespondable: false,
-                              subrespuestas: <Respuesta>[].obs,
-                              fn: controller.fc,
-                              idSelected: controller.idResponseSelected,
-                              r: Respuesta(
-                                comentario: value,
-                              ),
-                              isMyMessage: true,
-                            ),
-                          );
-                          // Auto-scroll después de insertar mensaje
-                          controller.scrollToTop();
-                        }
+                            isMyMessage: true,
+                          ),
+                        );
+                        // Auto-scroll después de insertar mensaje
+                        controller.scrollToTop();
+
                         controller.fc.unfocus();
                         var respuesta = controller.messagesWidget
                             .firstWhereOrNull((element) =>

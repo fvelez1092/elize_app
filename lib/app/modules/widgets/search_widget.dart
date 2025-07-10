@@ -33,22 +33,36 @@ class SearchWidget extends StatelessWidget {
         },
         decoration: InputDecoration(
           hintText: "Buscar",
-          hintStyle: TextStyle(color: Colors.grey, fontSize: Get.height < 750 ? 12 : 14),
+          hintStyle: TextStyle(
+              color: Colors.grey, fontSize: Get.height < 750 ? 12 : 14),
           prefixIcon: Icon(Icons.search, size: Get.height < 750 ? 18 : 22),
           suffixIcon: Obx(
-            () => !isSearching.value && controller.text.isNotEmpty
-                ? IconButton(
-                    icon: Icon(Icons.close, size: Get.height < 750 ? 18 : 22),
-                    onPressed: () {
-                      if (isOffline) {
-                        isSearching.value = true;
-                      }
-                      clearSearch();
-                      if (isOffline) {
-                        isSearching.value = false;
-                      }
-                    })
-                : const SizedBox(),
+            () => isSearching.value && controller.text.isNotEmpty
+                ? Container(
+                    width: 20,
+                    height: 20,
+                    padding: const EdgeInsets.all(12),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Get.theme.colorScheme.primary.withOpacity(0.7),
+                      ),
+                    ),
+                  )
+                : !isSearching.value && controller.text.isNotEmpty
+                    ? IconButton(
+                        icon:
+                            Icon(Icons.close, size: Get.height < 750 ? 18 : 22),
+                        onPressed: () {
+                          if (isOffline) {
+                            isSearching.value = true;
+                          }
+                          clearSearch();
+                          if (isOffline) {
+                            isSearching.value = false;
+                          }
+                        })
+                    : const SizedBox(),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
@@ -56,7 +70,8 @@ class SearchWidget extends StatelessWidget {
           ),
           filled: true,
           // fillColor: LightTheme.colorGrey,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
         ),
       ),
     );

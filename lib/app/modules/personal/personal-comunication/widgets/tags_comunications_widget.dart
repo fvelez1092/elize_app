@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TagComunicationWidget extends StatelessWidget {
-  const TagComunicationWidget({super.key, required this.com, this.showPrioComplete = false});
+  const TagComunicationWidget(
+      {super.key, required this.com, this.showPrioComplete = false});
 
   final PersonalComunication? com;
   final bool showPrioComplete;
@@ -19,7 +20,8 @@ class TagComunicationWidget extends StatelessWidget {
         if (com?.idcategoria == 1 && com?.totalVistos == 0)
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -38,7 +40,8 @@ class TagComunicationWidget extends StatelessWidget {
         if (!(com?.programado == true || com?.borrador == true))
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -51,13 +54,16 @@ class TagComunicationWidget extends StatelessWidget {
                           ? 11
                           : 12,
                   fontWeight: FontWeight.w600,
-                  color: com?.idcategoria == 1 ? ColorsApp.success : Get.theme.colorScheme.onPrimaryContainer),
+                  color: com?.idcategoria == 1
+                      ? ColorsApp.success
+                      : Get.theme.colorScheme.onPrimaryContainer),
             ),
           ),
         if (com?.programado ?? false)
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -76,7 +82,8 @@ class TagComunicationWidget extends StatelessWidget {
         if (com?.borrador ?? false)
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -95,7 +102,8 @@ class TagComunicationWidget extends StatelessWidget {
         if (com?.favorito ?? false)
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -114,7 +122,8 @@ class TagComunicationWidget extends StatelessWidget {
         if (com?.importante ?? false)
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -133,7 +142,8 @@ class TagComunicationWidget extends StatelessWidget {
         if (com?.papelera ?? false)
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -166,7 +176,8 @@ class TagComunicationWidget extends StatelessWidget {
           // )
           Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(borderRadius)),
+              borderRadius:
+                  const BorderRadius.all(Radius.circular(borderRadius)),
               color: Get.theme.colorScheme.inverseSurface,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -179,7 +190,9 @@ class TagComunicationWidget extends StatelessWidget {
                         ? 11
                         : 12,
                 fontWeight: FontWeight.w600,
-                color: com?.idprioridad == 2 ? ColorsApp.warning : ColorsApp.danger,
+                color: com?.idprioridad == 2
+                    ? ColorsApp.warning
+                    : ColorsApp.danger,
               ),
             ),
           ),

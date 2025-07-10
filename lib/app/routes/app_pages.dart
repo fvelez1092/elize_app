@@ -11,16 +11,14 @@ import '../data/models/representative/comunication/representative_comunication_r
 import '../data/models/representative/justification_response_model.dart';
 import '../data/models/representative/made_payments_response_model.dart';
 import '../data/models/representative/resource_response_model.dart';
+import '../modules/active-chats/bindings/active_chats_binding.dart';
+import '../modules/active-chats/views/active_chats_view.dart';
 import '../modules/comunication-chat/bindings/comunication_chat_binding.dart';
 import '../modules/comunication-chat/views/comunication_chat_view.dart';
 import '../modules/global/acces-tipes/bindings/acces_tipes_binding.dart';
 import '../modules/global/acces-tipes/views/acces_tipes_view.dart';
 import '../modules/global/change-registers/bindings/change_registers_binding.dart';
 import '../modules/global/change-registers/views/change_registers_view.dart';
-import '../modules/global/chat-list/bindings/chat_list_binding.dart';
-import '../modules/global/chat-list/views/chat_list_view.dart';
-import '../modules/global/chat-recipient-selection/bindings/chat_recipient_selection_binding.dart';
-import '../modules/global/chat-recipient-selection/views/chat_recipient_selection_view.dart';
 import '../modules/global/dashboard/bindings/dashboard_binding.dart';
 import '../modules/global/dashboard/views/dashboard_view.dart';
 import '../modules/global/institutions/bindings/institutions_binding.dart';
@@ -436,14 +434,9 @@ class AppPages {
       binding: CreateComunicationBinding(),
     ),
     GetPage(
-      name: _Paths.chatList,
-      page: () => const ChatListView(),
-      binding: ChatListBinding(),
-    ),
-    GetPage(
-      name: _Paths.chatRecipientSelection,
-      page: () => const ChatRecipientSelectionView(),
-      binding: ChatRecipientSelectionBinding(),
+      name: _Paths.activeChats,
+      page: () => const ActiveChatsView(),
+      binding: ActiveChatsBinding(),
     ),
   ];
 }

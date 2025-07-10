@@ -52,11 +52,13 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
 
               Expanded(
                 child: Container(
-                  decoration:
-                      BoxDecoration(color: Get.theme.colorScheme.surface, borderRadius: BorderRadius.circular(15)),
+                  decoration: BoxDecoration(
+                      color: Get.theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(15)),
                   margin: GlobalMemory.to.padding,
                   padding: EdgeInsets.symmetric(
-                      horizontal: GlobalMemory.to.padding.left, vertical: GlobalMemory.to.padding.left),
+                      horizontal: GlobalMemory.to.padding.left,
+                      vertical: GlobalMemory.to.padding.left),
                   child: SingleChildScrollView(
                     child: Form(
                       key: controller.formKey,
@@ -79,7 +81,8 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                                 Obx(() => Text(
                                       "${controller.recepts.where((element) => element.selected.value == true).length} personal seleccionado",
                                       style: TextStyle(
-                                          color: Get.theme.colorScheme.onPrimary,
+                                          color:
+                                              Get.theme.colorScheme.onPrimary,
                                           fontSize: Get.height < 700
                                               ? 12
                                               : Get.height < 750
@@ -88,27 +91,29 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                                     )),
                                 TextButton(
                                   style: ButtonStyle(
-                                      foregroundColor:
-                                          WidgetStateProperty.all(Get.theme.colorScheme.onPrimaryContainer)),
-                                  child: Obx(() => controller.isLoadingReceptors.value
-                                      ? const CircularProgressIndicator()
-                                      : Row(
-                                          children: [
-                                            Text(
-                                              "Agregar",
-                                              style: TextStyle(
-                                                  fontSize: Get.height < 700
-                                                      ? 12
-                                                      : Get.height < 750
-                                                          ? 13
-                                                          : 14),
-                                            ),
-                                            const Icon(
-                                              Icons.add_outlined,
-                                              // size: 20,
-                                            )
-                                          ],
-                                        )),
+                                      foregroundColor: WidgetStateProperty.all(
+                                          Get.theme.colorScheme
+                                              .onPrimaryContainer)),
+                                  child: Obx(
+                                      () => controller.isLoadingReceptors.value
+                                          ? const CircularProgressIndicator()
+                                          : Row(
+                                              children: [
+                                                Text(
+                                                  "Agregar",
+                                                  style: TextStyle(
+                                                      fontSize: Get.height < 700
+                                                          ? 12
+                                                          : Get.height < 750
+                                                              ? 13
+                                                              : 14),
+                                                ),
+                                                const Icon(
+                                                  Icons.add_outlined,
+                                                  // size: 20,
+                                                )
+                                              ],
+                                            )),
                                   onPressed: () => controller.getReceptors(),
                                 )
                               ],
@@ -225,32 +230,45 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                               borderRadius: BorderRadius.circular(5),
                               child: ItemSplashWidget(
                                 decoration: BoxDecoration(
-                                  color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                                  color: Get.theme.colorScheme.primary
+                                      .withOpacity(0.07),
                                   borderRadius: BorderRadius.circular(5),
                                   // elevacion
                                 ),
                                 onTap: () async {
-                                  var resp = await Get.toNamed(Routes.htmlEditor,
-                                      arguments: controller.descripcionResource.value);
+                                  var resp = await Get.toNamed(
+                                      Routes.htmlEditor,
+                                      arguments:
+                                          controller.descripcionResource.value);
                                   controller.descripcionResource.value = resp;
                                 },
                                 child: Container(
                                   width: double.infinity,
                                   decoration: BoxDecoration(
-                                    color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                                    color: Get.theme.colorScheme.primary
+                                        .withOpacity(0.07),
                                     borderRadius: BorderRadius.circular(5),
                                     // elevacion
                                   ),
-                                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 15),
                                   child: Obx(() => HtmlWidget(
-                                        controller.descripcionResource.value.isEmpty
+                                        controller.descripcionResource.value
+                                                .isEmpty
                                             ? "Agrega las directrices para realizar la actividad"
-                                            : controller.descripcionResource.value,
-                                        textStyle: controller.descripcionResource.value.isEmpty
+                                            : controller
+                                                .descripcionResource.value,
+                                        textStyle: controller
+                                                .descripcionResource
+                                                .value
+                                                .isEmpty
                                             ? TextStyle(
-                                                color: Get.theme.colorScheme.onPrimary.withOpacity(0.8),
+                                                color: Get
+                                                    .theme.colorScheme.onPrimary
+                                                    .withOpacity(0.8),
                                                 fontWeight: FontWeight.normal,
-                                                fontSize: Get.height < 750 ? 11 : 12,
+                                                fontSize:
+                                                    Get.height < 750 ? 11 : 12,
                                               )
                                             : null,
                                       )),

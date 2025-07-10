@@ -6,6 +6,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
+import 'package:logger/logger.dart';
 
 /// Provider principal para gestionar comunicaciones del personal
 ///
@@ -18,6 +19,18 @@ import 'package:mime/mime.dart';
 /// Todas las operaciones están dirigidas al personal de la institución
 /// y manejan tanto comunicaciones recibidas como enviadas.
 class PersonalComunicationProvider extends GetConnect {
+  // Logger para debug de comunicaciones
+  final Logger _logger = Logger(
+    printer: PrettyPrinter(
+      methodCount: 0,
+      errorMethodCount: 3,
+      lineLength: 80,
+      colors: true,
+      printEmojis: true,
+      printTime: true,
+    ),
+  );
+
   /// Configuración inicial del cliente HTTP
   @override
   void onInit() {
@@ -27,8 +40,32 @@ class PersonalComunicationProvider extends GetConnect {
     };
 
     // Configurar URL base y timeout
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
+    _configureBaseUrl();
     httpClient.timeout = const Duration(seconds: timeout);
+
+    // Log de configuración inicial
+    _logger.i('🔧 PersonalComunicationProvider inicializado');
+    _logger.i('🌐 Base URL: ${httpClient.baseUrl}');
+    _logger.i('⏱️ Timeout: ${httpClient.timeout}');
+  }
+
+  /// Configura la URL base del cliente HTTP
+  void _configureBaseUrl() {
+    final apiUrl = GlobalMemory.to.apiUrl;
+    if (apiUrl.isEmpty) {
+      _logger.w(
+          '⚠️ GlobalMemory.apiUrl está vacío al configurar PersonalComunicationProvider');
+      // Usar URL por defecto como fallback
+      httpClient.baseUrl = 'https://api.elize.com.ec$comunicationPersonalUrl';
+    } else {
+      httpClient.baseUrl = apiUrl + comunicationPersonalUrl;
+    }
+  }
+
+  /// Reconfigura la URL base del cliente HTTP (útil si apiUrl cambia dinámicamente)
+  void reconfigureBaseUrl() {
+    _configureBaseUrl();
+    _logger.i('🔄 URL base reconfigurada: ${httpClient.baseUrl}');
   }
 
   /// Obtiene la lista de comunicaciones con filtros aplicados
@@ -62,12 +99,56 @@ class PersonalComunicationProvider extends GetConnect {
     int? fecha,
   }) async {
     try {
+      final endpoint =
+          '?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal&categoria=$categoria&tipo=$tipo&prioridad=$prioridad&archivo=$archivo&pagina=$page&dato=$search&fecha=${fecha ?? ""}';
+      final fullUrl =
+          '${GlobalMemory.to.apiUrl}$comunicationPersonalUrl$endpoint';
+
+      // 🐛 DEBUG: URL completa y parámetros de la petición HTTP
+      _logger.w('🌐 HTTP REQUEST COMUNICACIONES');
+      _logger.w('🔗 URL: $fullUrl');
+      _logger.w('🔑 TOKEN: $token');
+      _logger.w('📊 PARÁMETROS:');
+      _logger.w('   • idperiodo: $idperiodo');
+      _logger.w('   • idpersona: $idpersona');
+      _logger.w('   • idinstitucion: $idinstitucion');
+      _logger.w('   • isPersonal: $isPersonal');
+      _logger.w('   • categoria: $categoria');
+      _logger.w('   • tipo: $tipo');
+      _logger.w('   • prioridad: $prioridad');
+      _logger.w('   • archivo: $archivo');
+      _logger.w('   • pagina: $page');
+      _logger.w('   • dato: "$search"');
+      _logger.w('   • fecha: ${fecha ?? ""}');
+
       final response = await get(
-        '?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal&categoria=$categoria&tipo=$tipo&prioridad=$prioridad&archivo=$archivo&pagina=$page&dato=$search&fecha=${fecha ?? ""}',
+        endpoint,
         headers: {
           "x-access-token": token,
         },
       );
+
+      // 🐛 DEBUG: Respuesta HTTP del servidor
+      _logger.w('📨 HTTP RESPONSE');
+      _logger.w('🔢 Status: ${response.statusCode}');
+      _logger.w(
+          '📄 Body (primeros 500 chars): ${response.body.toString().substring(0, response.body.toString().length > 500 ? 500 : response.body.toString().length)}...');
+
+      // Validar código de estado HTTP
+      if (response.statusCode == null ||
+          response.statusCode! < 200 ||
+          response.statusCode! >= 300) {
+        _logger.e('❌ Error HTTP: Status ${response.statusCode}');
+        _logger.e('📄 Response body: ${response.body}');
+        throw Exception(
+            'Error HTTP ${response.statusCode}: ${response.statusText}');
+      }
+
+      // Validar que el response.body no sea null
+      if (response.body == null) {
+        _logger.e('❌ Response body es null');
+        throw Exception('Response body es null');
+      }
 
       return response.body;
     } catch (e) {
@@ -98,6 +179,23 @@ class PersonalComunicationProvider extends GetConnect {
           "x-access-token": token,
         },
       );
+
+      // Validar código de estado HTTP
+      if (response.statusCode == null ||
+          response.statusCode! < 200 ||
+          response.statusCode! >= 300) {
+        _logger.e(
+            '❌ Error HTTP en getDetailComunication: Status ${response.statusCode}');
+        _logger.e('📄 Response body: ${response.body}');
+        throw Exception(
+            'Error HTTP ${response.statusCode}: ${response.statusText}');
+      }
+
+      // Validar que el response.body no sea null
+      if (response.body == null) {
+        _logger.e('❌ Response body es null en getDetailComunication');
+        throw Exception('Response body es null');
+      }
 
       return response.body;
     } catch (e) {

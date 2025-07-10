@@ -1,7 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 /// Modelo temporal para chats activos
@@ -157,120 +155,29 @@ class ChatListController extends GetxController {
     }
   }
 
-  /// Inicia un nuevo chat navegando a la selección de destinatarios
+  /// Inicia un nuevo chat (FUNCIONALIDAD DESHABILITADA TEMPORALMENTE)
   void startNewChat() async {
-    try {
-      // TODO: En implementación real, cargar usuarios disponibles desde API
-      // Por ahora usamos datos mock para demostrar la funcionalidad
-      final mockUsers = _createMockUsers();
-
-      final selectedUsers = await Get.toNamed(
-        Routes.chatRecipientSelection,
-        arguments: {
-          'users': mockUsers,
-          'title': 'Nuevo Chat',
-          'searchMultiple': true,
-        },
-      );
-
-      if (selectedUsers != null && selectedUsers is List<Repector>) {
-        _createChatWithUsers(selectedUsers);
-      }
-    } catch (e) {
-      showSnackBar(
-        'Error al cargar destinatarios',
-        type: TypeSnackBar.error,
-      );
-    }
-  }
-
-  /// Crea usuarios mock para la demo (temporal)
-  RxList<Repector> _createMockUsers() {
-    if (GlobalMemory.to.isPersonal) {
-      // Personal puede chatear con estudiantes y representantes
-      return [
-        Repector(
-          nombre: 'María González',
-          cargo: 'Representante',
-          cursoParalelo: 'Juan González - 5to A',
-          idPersona: 201,
-          selected: false.obs,
-        ),
-        Repector(
-          nombre: 'Carlos Pérez',
-          cargo: 'Representante',
-          cursoParalelo: 'Ana Pérez - 3ro B',
-          idPersona: 202,
-          selected: false.obs,
-        ),
-        Repector(
-          nombre: 'Ana López',
-          cargo: 'Estudiante',
-          cursoParalelo: '6to A',
-          idPersona: 203,
-          selected: false.obs,
-        ),
-      ].obs;
-    } else {
-      // Representantes pueden chatear con personal
-      return [
-        Repector(
-          nombre: 'Prof. Luis Ramírez',
-          cargo: 'Docente de Matemáticas',
-          cursoParalelo: '5to A',
-          idPersona: 301,
-          selected: false.obs,
-        ),
-        Repector(
-          nombre: 'Prof. Elena Torres',
-          cargo: 'Docente de Lengua',
-          cursoParalelo: '5to A',
-          idPersona: 302,
-          selected: false.obs,
-        ),
-        Repector(
-          nombre: 'Dra. Carmen Silva',
-          cargo: 'Coordinadora Académica',
-          cursoParalelo: 'Primaria',
-          idPersona: 303,
-          selected: false.obs,
-        ),
-      ].obs;
-    }
-  }
-
-  /// Crea chats con los usuarios seleccionados
-  void _createChatWithUsers(List<Repector> users) {
-    for (final user in users) {
-      final newChat = ActiveChat(
-        id: DateTime.now().millisecondsSinceEpoch + user.idPersona!,
-        participantName: user.nombre ?? 'Usuario desconocido',
-        participantRole: user.cargo,
-        lastMessage: 'Chat iniciado',
-        lastMessageTime: DateTime.now(),
-        isUnread: false,
-        studentId: user.idPersona,
-      );
-
-      activeChats.insert(0, newChat);
-    }
-
+    // TODO: Implementar cuando se active el sistema de chat P2P
     showSnackBar(
-      'Chat${users.length > 1 ? 's' : ''} creado${users.length > 1 ? 's' : ''} exitosamente',
-      type: TypeSnackBar.success,
+      'Funcionalidad de chat P2P en desarrollo',
+      type: TypeSnackBar.info,
     );
   }
 
   /// Refresca la lista de chats
   Future<void> refreshChats() async {
-    await _loadActiveChats();
+    // TODO: Implementar cuando se active el sistema de chat P2P
+    showSnackBar(
+      'Funcionalidad de actualización en desarrollo',
+      type: TypeSnackBar.info,
+    );
   }
 
   /// Elimina un chat
   void deleteChat(ActiveChat chat) {
-    activeChats.removeWhere((c) => c.id == chat.id);
+    // TODO: Implementar cuando se active el sistema de chat P2P
     showSnackBar(
-      'Chat eliminado',
+      'Funcionalidad de eliminación en desarrollo',
       type: TypeSnackBar.info,
     );
   }

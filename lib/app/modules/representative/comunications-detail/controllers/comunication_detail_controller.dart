@@ -64,19 +64,52 @@ class ComunicationDetailController extends GetxController {
       //   maskType: EasyLoadingMaskType.black,
       // );
 
+      final idPeriodo = dashboardController.representativeSelected!.idperiodo;
+      final idPersonaEstudiante =
+          dashboardController.representativeSelected!.idpersonaEstudiante;
+      final idPersonaRepresentante = GlobalMemory.to.institution.idpersona;
+
+      print("───────────────────────────────────────────────────────────────");
+      print("🔍 OBTENER DETALLE COMUNICACIÓN - PARÁMETROS:");
+      print("   • idPeriodo: $idPeriodo");
+      print("   • idPersonaEstudiante: $idPersonaEstudiante");
+      print("   • idPersonaRepresentante: $idPersonaRepresentante");
+      print("   • idcomunicacion: " + comunication.id.toString());
+      print("   • idPersonaValidacion: " +
+          comunication.idPersonaValidacion.toString());
+      print("───────────────────────────────────────────────────────────────");
+
       var detail = await rComunicationProvider.getDetalle(
-          idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
-          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          idPeriodo: idPeriodo,
+          idPersonaEstudiante: idPersonaEstudiante,
+          idPersonaRepresentante: idPersonaRepresentante,
           // idemisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
-          idcomunicacion: comunication.id!);
+          idcomunicacion: comunication.id!,
+          idPersonaValidacion: comunication.idPersonaValidacion);
+      // Registrar la respuesta del detalle
+      print("───────────────────────────────────────────────────────────────");
+      print("📊 RESPUESTA DETALLE DE COMUNICACIÓN:");
+      print("   • ok: ${detail.ok}");
+      print("   • exit: ${detail.exit}");
+      print("   • observación: ${detail.observacion}");
+      if (detail.datos != null && detail.datos!.isNotEmpty) {
+        print(
+            "   • idPersonaValidacion en la respuesta: ${detail.datos![0].idPersonaValidacion}");
+      }
+      print("───────────────────────────────────────────────────────────────");
+
       if (detail.ok) {
-        comunication.emisor = detail.datos![0].emisor;
-        comunication.detalle = detail.datos![0].detalle;
+        // Crear una nueva instancia actualizada con los datos del detalle
+        comunication = comunication.copyWith(
+            // No actualizamos estos campos aquí ya que vienen del backend original
+            // y podrían sobrescribir datos más recientes
+            );
+
+        // Los archivos se manejan por separado
         files = detail.datos![0].archivos;
-        comunication.idEmisor = detail.datos![0].idEmisor;
+
+        // Comentado: Ya no necesitamos actualizar respuestas aquí
         // comunication.respuestas = detail.datos![0].respuestas;
         // comunication.respuesta = detail.datos![0].respuesta;
 
@@ -109,10 +142,25 @@ class ComunicationDetailController extends GetxController {
                 .allComunications
                 .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationComunicationToUpdate != null) {
-          // Marcar como leída en lugar de eliminar
-          comunicationComunicationToUpdate.visto = true;
-          // Refrescar la lista para actualizar la UI
-          Get.find<ComunicationsController>().allComunications.refresh();
+          // Crear una nueva instancia marcada como vista usando copyWith
+          var updatedComunication =
+              comunicationComunicationToUpdate.copyWith(visto: true);
+
+          // Encontrar el índice del elemento original
+          int index = Get.find<ComunicationsController>()
+              .allComunications
+              .indexWhere((element) => element.id == comunication.id);
+
+          if (index != -1) {
+            // Reemplazar el elemento original con el actualizado
+            Get.find<ComunicationsController>().allComunications[index] =
+                updatedComunication;
+            // Refrescar la lista para actualizar la UI
+            Get.find<ComunicationsController>().allComunications.refresh();
+
+            // Actualizar también nuestra instancia local
+            comunication = updatedComunication;
+          }
         }
 
         // Get.find<ComunicationsController>().comunicationsDontRead.refresh();

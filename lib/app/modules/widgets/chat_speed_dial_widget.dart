@@ -82,10 +82,10 @@ class ChatSpeedDialWidget extends StatelessWidget {
           onTap: () => _navigateToCreateCommunication(),
         ),
 
-        // Opción 2: Abrir Chats (nuevo) - estilo dashboard
+        // Opción 2: Chats Activos (migrado de chat P2P a comunicaciones activas)
         SpeedDialChild(
           child: Icon(
-            Icons.chat_outlined,
+            Icons.chat_bubble_outline,
             size: 25,
             color: ColorsApp.black,
           ),
@@ -93,12 +93,12 @@ class ChatSpeedDialWidget extends StatelessWidget {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           elevation: 0,
-          label: 'Abrir Chats',
+          label: 'Chats Activos',
           labelWidget: Container(
             margin: const EdgeInsets.only(right: 10),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
-              'Abrir Chats',
+              'Chats Activos',
               style: TextStyle(
                 color: Get.theme.colorScheme.onPrimary,
                 fontSize: Get.height < 750 ? 13 : 15,
@@ -108,7 +108,7 @@ class ChatSpeedDialWidget extends StatelessWidget {
             ),
           ),
           visible: true,
-          onTap: () => _navigateToChatList(),
+          onTap: () => _navigateToActiveChats(),
         ),
       ],
 
@@ -134,8 +134,8 @@ class ChatSpeedDialWidget extends StatelessWidget {
     }
   }
 
-  /// Navega a la vista de lista de chats (nueva funcionalidad)
-  void _navigateToChatList() {
-    Get.toNamed(Routes.chatList);
+  /// Navega a la vista de chats activos (comunicaciones activas)
+  void _navigateToActiveChats() {
+    Get.toNamed(Routes.activeChats);
   }
 }

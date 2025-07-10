@@ -68,25 +68,137 @@ class PersonalComunicationChatController extends GetxController {
   // }
 
   /// Convierte las respuestas del servidor en widgets de chat y los agrega a la lista
+  /// Con agrupación por fecha y hora para mejorar la experiencia de usuario
   void loadHistory() async {
-    final history = respuestas.map((m) => ChatMessage(
-          isRespondable: !isRecibida,
-          // etc: controller.controllerExpantioTile,
-          fn: fc,
-          subrespuestas: m.subRespuestas!.obs,
-          r: m,
-          // idMessage: m.id!,
-          // nombre: m.nombres ?? "desconocido",
-          // text: m.comentario ?? "no se encontro el mensaje",
-          idSelected: idResponseSelected,
-          isMyMessage: m.respuestaDocente == true ? true : false,
-        ));
-    // setState(() {
-    // messagesWidget.insertAll(0, history);
-    for (var element in history) {
+    String? previousName;
+    DateTime? previousDateTime;
+    final history = <ChatMessage>[];
+
+    for (int i = 0; i < respuestas.length; i++) {
+      final m = respuestas[i];
+      final isMyMsg = m.respuestaDocente == true ? true : false;
+      final currentDateTime = m.fechaCreacion ?? DateTime.now();
+
+      // Determinar si necesitamos mostrar un separador de fecha/hora
+      bool shouldShowDateSeparator =
+          _shouldShowDateSeparator(currentDateTime, previousDateTime);
+      bool shouldShowTimeSeparator =
+          _shouldShowTimeSeparator(currentDateTime, previousDateTime, isMyMsg);
+
+      // Agregar separador de fecha si es necesario
+      if (shouldShowDateSeparator) {
+        history.add(_buildDateSeparator(currentDateTime));
+      }
+      // Agregar separador de hora si es necesario (solo si no hay separador de fecha)
+      else if (shouldShowTimeSeparator) {
+        history.add(_buildTimeSeparator(currentDateTime));
+      }
+
+      // Determinar el nombre a mostrar
+      String currentDisplayName = isMyMsg ? "Yo" : (m.nombres ?? "desconocido");
+
+      // Solo mostrar nombre si es diferente al anterior Y no hay separador de tiempo
+      // (los separadores "resetean" la necesidad de mostrar nombres)
+      String? nameToShow = previousName;
+      if (shouldShowDateSeparator || shouldShowTimeSeparator) {
+        nameToShow = null; // Resetear después de separador
+      }
+
+      final chatMessage = ChatMessage(
+        isRespondable: !isRecibida,
+        fn: fc,
+        subrespuestas: m.subRespuestas!.obs,
+        r: m,
+        idSelected: idResponseSelected,
+        isMyMessage: isMyMsg,
+        namePrev: nameToShow,
+      );
+
+      history.add(chatMessage);
+      previousName = currentDisplayName;
+      previousDateTime = currentDateTime;
+    }
+
+    // Insertar en orden inverso (más recientes primero)
+    for (var element in history.reversed) {
       messagesWidget.insert(0, element);
     }
-    // });
+  }
+
+  /// Determina si se debe mostrar un separador de fecha
+  /// Se muestra cuando cambia el día
+  bool _shouldShowDateSeparator(DateTime current, DateTime? previous) {
+    if (previous == null) return true;
+
+    return current.day != previous.day ||
+        current.month != previous.month ||
+        current.year != previous.year;
+  }
+
+  /// Determina si se debe mostrar un separador de hora
+  /// Se muestra cuando han pasado más de 5 minutos entre mensajes
+  bool _shouldShowTimeSeparator(
+      DateTime current, DateTime? previous, bool isMyMessage) {
+    if (previous == null) return false;
+
+    // Si ya hay separador de fecha, no necesitamos separador de hora
+    if (_shouldShowDateSeparator(current, previous)) return false;
+
+    // Mostrar separador si han pasado más de 5 minutos
+    final difference = current.difference(previous).inMinutes;
+    return difference >= 5;
+  }
+
+  /// Construye un widget separador de fecha
+  ChatMessage _buildDateSeparator(DateTime date) {
+    String dateText;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final messageDate = DateTime(date.year, date.month, date.day);
+
+    if (messageDate == today) {
+      dateText = "Hoy";
+    } else if (messageDate == today.subtract(const Duration(days: 1))) {
+      dateText = "Ayer";
+    } else {
+      dateText = "${date.day}/${date.month}/${date.year}";
+    }
+
+    return ChatMessage(
+      isRespondable: false,
+      fn: fc,
+      subrespuestas: <Respuesta>[].obs,
+      r: Respuesta(
+        id: -1,
+        comentario: dateText,
+        fechaCreacion: date,
+        nombres: "SEPARATOR_DATE",
+        subRespuestas: [],
+      ),
+      isMyMessage: false,
+      namePrev: null,
+    );
+  }
+
+  /// Construye un widget separador de hora
+  ChatMessage _buildTimeSeparator(DateTime time) {
+    final timeText =
+        "${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}";
+
+    return ChatMessage(
+      isRespondable: false,
+      fn: fc,
+      subrespuestas: <Respuesta>[].obs,
+      r: Respuesta(
+        id: -2,
+        comentario: timeText,
+        fechaCreacion: time,
+        nombres: "SEPARATOR_TIME",
+        subRespuestas: [],
+      ),
+      isMyMessage: false,
+      namePrev: null,
+    );
   }
 
   /// Carga el historial de mensajes de la comunicación actual desde el servidor
@@ -145,11 +257,11 @@ class PersonalComunicationChatController extends GetxController {
   Future<List> sendComunication(String text) async {
     var idRespuestaAux = idResponseSelected.value;
     try {
-      if (idResponseSelected.value == -1 && !isRecibida) {
-        showSnackBar("debes seleccionar un mensaje para poder responder",
-            type: TypeSnackBar.warning);
-        return [false, -1];
-      }
+      // if (idResponseSelected.value == -1 && !isRecibida) {
+      //   showSnackBar("debes seleccionar un mensaje para poder responder",
+      //       type: TypeSnackBar.warning);
+      //   return [false, -1];
+      // }
       idResponseSelected.value = -1;
       if (text.isEmpty) {
         showSnackBar("escribe una respuesta", type: TypeSnackBar.warning);

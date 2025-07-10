@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helpers/error_management_helper.dart';
 import 'package:elize/app/helpers/api_constants.dart';
+import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
@@ -30,13 +31,15 @@ class ComunicationProvider extends GetConnect {
 
   @override
   void onInit() {
-    // Configurar URL base según el tipo de usuario (Estudiante vs Representante)
-    httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent
-            ? StudentEndpoints.communication
-            : RepresentativeEndpoints.communication);
+    // Configurar URL base específica para representantes
+    // Este provider SIEMPRE debe usar el endpoint de representantes
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationRepresentanteUrl;
     httpClient.timeout = Duration(seconds: ApiConfig.timeout);
     super.onInit();
+
+    // 🐛 DEBUG: Verificar configuración
+    print('🔧 ComunicationProvider (REPRESENTANTE) configurado');
+    print('🌐 Base URL: ${httpClient.baseUrl}');
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -56,12 +59,16 @@ class ComunicationProvider extends GetConnect {
     required String token,
   }) async {
     try {
+      String url =
+          '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante';
+
       final response = await get(
-        '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante',
+        url,
         headers: {"x-access-token": token},
       );
 
-      return ComunicationResponse.fromJson(response.body);
+      var parsedResponse = ComunicationResponse.fromJson(response.body);
+      return parsedResponse;
     } catch (e) {
       ErrorManagementHelper.error(
         "Error al obtener comunicaciones no leídas",
@@ -140,16 +147,43 @@ class ComunicationProvider extends GetConnect {
     required int idPersonaRepresentante,
     required int idcomunicacion,
     required String token,
+    int? idPersonaValidacion,
   }) async {
+    // Construir URL con parámetros consistentes
+    String url =
+        '/ver-detalle-comunicacion?idperiodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion';
+
+    // Añadir idPersonaValidacion si está disponible
+    if (idPersonaValidacion != null) {
+      url += '&idPersonaValidacion=$idPersonaValidacion';
+    }
+
+    // 🐛 DEBUG: Parámetros de obtención de detalle
+    print('🔍 OBTENER DETALLE COMUNICACIÓN - PARÁMETROS:');
+    print('   • idPeriodo: $idPeriodo');
+    print('   • idPersonaEstudiante: $idPersonaEstudiante');
+    print('   • idPersonaRepresentante: $idPersonaRepresentante');
+    print('   • idcomunicacion: $idcomunicacion');
+    print(
+        '   • idPersonaValidacion: ${idPersonaValidacion ?? "No proporcionado"}');
+    print('🌐 URL DETALLE: $url');
+
     final response = await get(
-      '/ver-detalle-comunicacion?periodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion',
+      url,
       headers: {"x-access-token": token},
     );
 
+    // 🐛 DEBUG: Respuesta del servidor
+    print('📨 DETALLE RESPONSE STATUS: ${response.statusCode}');
+    print(
+        '📄 DETALLE RESPONSE BODY: ${response.body.toString().substring(0, response.body.toString().length > 500 ? 500 : response.body.toString().length)}...');
+
     try {
       var parsedResponse = ComunicationResponse.fromJson(response.body);
+      print('✅ DETALLE PARSEADO CORRECTAMENTE - ok: ${parsedResponse.ok}');
       return parsedResponse;
     } catch (e) {
+      print('❌ ERROR PARSING DETALLE RESPONSE: $e');
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -222,6 +256,15 @@ class ComunicationProvider extends GetConnect {
     required int idPEriodo,
     required String token,
   }) async {
+    // 🐛 DEBUG: Parámetros de creación de comunicación
+    print('🏗️ CREAR COMUNICACIÓN - PARÁMETROS:');
+    print('   • idPersonaEstudiante: $idPersonaEstudiante');
+    print('   • idPersonaRepresentante: $idPersonaRepresentante');
+    print('   • idPEriodo: $idPEriodo');
+    print('   • asunto: $asunto');
+    print('   • personas count: ${personas.length}');
+    print('   • files count: ${files.length}');
+
     // Preparar datos JSON
     final data = jsonEncode({
       "personas": personas,
@@ -229,6 +272,9 @@ class ComunicationProvider extends GetConnect {
       "detalle": detalle,
       "idperiodo": idPEriodo
     });
+
+    // 🐛 DEBUG: Datos JSON
+    print('📦 DATA JSON: $data');
 
     // Procesar archivos adjuntos
     List<MultipartFile> multipartImageList = <MultipartFile>[];
@@ -251,15 +297,26 @@ class ComunicationProvider extends GetConnect {
       form.files.add(MapEntry("files", element));
     }
 
+    final endpoint =
+        "/registrar?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante";
+
+    // 🐛 DEBUG: URL completa del endpoint
+    print('🌐 ENDPOINT COMPLETO: $endpoint');
+
     var response = await post(
-      "/registrar?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante",
+      endpoint,
       form,
       headers: {"x-access-token": token},
     );
 
+    // 🐛 DEBUG: Respuesta del servidor
+    print('📨 RESPONSE STATUS: ${response.statusCode}');
+    print('📄 RESPONSE BODY: ${response.body}');
+
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
+      print('❌ ERROR PARSING RESPONSE: $e');
       return _createErrorResponse("Error parsing response: $e");
     }
   }

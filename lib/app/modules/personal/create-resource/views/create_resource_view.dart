@@ -164,7 +164,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             child: Obx(() => HtmlWidget(
                   controller.descripcionResource.value.isEmpty
-                      ? "Agrega las directrices para realizar la actividad"
+                      ? "Agrega los detalles del recurso"
                       : controller.descripcionResource.value,
                   textStyle: controller.descripcionResource.value.isEmpty
                       ? TextStyle(

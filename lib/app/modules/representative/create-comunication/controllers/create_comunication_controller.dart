@@ -81,6 +81,20 @@ class CreateComunicationController extends GetxController {
       //         timeEndRespone?.minute ?? dateEndResponse!.minute,
       //       )
       //     : null;
+
+      // 🐛 DEBUG: Valores antes de enviar la comunicación
+      print('🎯 CREAR COMUNICACIÓN - VALORES:');
+      print(
+          '   • representativeSelected: ${dashboardController.representativeSelected}');
+      print(
+          '   • idpersonaEstudiante: ${dashboardController.representativeSelected?.idpersonaEstudiante}');
+      print(
+          '   • idpersona representante: ${GlobalMemory.to.institution.idpersona}');
+      print(
+          '   • idperiodo: ${dashboardController.representativeSelected?.idperiodo}');
+      print('   • asunto: $asunto');
+      print('   • personas: $personasReady');
+
       var response = await cp.postComunication(
         personas: personasReady,
         idPersonaEstudiante:
