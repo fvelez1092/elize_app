@@ -18,8 +18,13 @@ class PersonalComunicationDetailView
       floatingActionButton: (controller.comunication.respuesta ?? false) &&
               (controller.comunication.enviarRespuesta ?? false)
           ? FloatingActionButton(
-              onPressed: () => Get.toNamed(Routes.personalComunicationChat,
-                  arguments: controller.comunication),
+              onPressed: () =>
+                  Get.toNamed(Routes.personalIndividualChats, arguments: {
+                'source': 'communication_detail',
+                'comunicacion':
+                    controller.comunication, // Pasar comunicación completa
+                'comunicacion_id': controller.comunication.idEncabezado,
+              }),
               backgroundColor: Get.theme.colorScheme.primary,
               child: Icon(
                 Icons.chat_outlined,
@@ -31,7 +36,7 @@ class PersonalComunicationDetailView
         child: Column(children: [
           MyAppBarWidget(
             onPressedBack: () => Get.back(),
-            text: "Comunicación detalle",
+            text: "Comunicación",
             showChangeRepresentative: false,
           ),
 

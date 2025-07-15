@@ -131,6 +131,50 @@ class ComunicationsController extends GetxController {
     return categoriaId == 1;
   }
 
+  /// Obtiene el nombre de la categoría desde el backend basado en su ID
+  ///
+  /// [categoriaId] ID de la categoría
+  /// Returns el nombre de la categoría o "Categoría no reconocida" si no se encuentra
+  static String getNombreCategoriaDinamica(int? categoriaId) {
+    if (categoriaId == null) return "Sin categoría";
+
+    try {
+      final controller = Get.find<ComunicationsController>();
+      final categoriasDisponibles = controller.categoriasData;
+
+      final categoria = categoriasDisponibles.firstWhereOrNull(
+          (item) => item.id == categoriaId);
+
+      if (categoria != null && categoria.nombre != null) {
+        return categoria.nombre!;
+      }
+
+      // Fallback: usar nombres conocidos como último recurso
+      switch (categoriaId) {
+        case 1:
+          return "Recibido";
+        case 2:
+          return "Negado"; // Ejemplo de otra categoría
+        case 3:
+          return "Enviado";
+        default:
+          return "Categoría no reconocida";
+      }
+    } catch (e) {
+      // Si no podemos acceder al controlador, usar fallback
+      switch (categoriaId) {
+        case 1:
+          return "Recibido";
+        case 2:
+          return "Negado";
+        case 3:
+          return "Enviado";
+        default:
+          return "Categoría no reconocida";
+      }
+    }
+  }
+
   @override
   void onInit() {
     scrollController = ScrollController();
@@ -524,8 +568,11 @@ class ComunicationsController extends GetxController {
   /// Específicamente para chats activos que no deben verse afectados por filtros
   Future<List<Comunication>> fetchAllComunicationsForActiveChats() async {
     try {
+      print('🌐 FETCHING COMUNICACIONES PARA ACTIVE CHATS...');
+      
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
+        print('❌ Sin conexión a internet');
         return [];
       }
 
@@ -535,7 +582,6 @@ class ComunicationsController extends GetxController {
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         page: 1,
         search: '', // Sin búsqueda específica
-        // No aplicar filtros - usar valores por defecto para obtener todas las comunicaciones
         categoria: null, // Todas las categorías
         tipo: null, // Todos los tipos
         prioridad: null, // Todas las prioridades
@@ -545,12 +591,42 @@ class ComunicationsController extends GetxController {
         token: dashboardController.modules.token,
       );
 
+      print('📡 RESPUESTA DEL ENDPOINT:');
+      print('   • ok: ${response.ok}');
+      print('   • Total comunicaciones recibidas: ${response.datos?.length ?? 0}');
+
       if (response.ok == true) {
+        final datos = response.datos;
+        
+        // 🐛 DEBUG: Mostrar detalles de las primeras 3 comunicaciones
+        if (datos != null && datos.isNotEmpty) {
+          print('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
+          for (int i = 0; i < datos.length && i < 3; i++) {
+            final comm = datos[i];
+            print('      📧 Comunicación $i:');
+            print('         • ID: ${comm.id}');
+            print('         • Asunto: "${comm.asunto}"');
+            print('         • puedeResponder (calculado): ${comm.puedeResponder}');
+            print('         • respuesta (raw): ${comm.respuesta}');
+            print('         • enviarRespuesta (raw): ${comm.enviarRespuesta}');
+            print('         • estaVencida: ${comm.estaVencida}');
+            print('         • fechaCaducidad: ${comm.fechaCaducidad}');
+            print('         • tipo: ${comm.tipo}');
+            print('         • emisor: ${comm.emisor}');
+            print('         🔍 CAMPOS BOOLEAN DIAGNOSIS:');
+            print('             respuesta == true: ${comm.respuesta == true}');
+            print('             enviarRespuesta == true: ${comm.enviarRespuesta == true}');
+            print('             puedeResponder = ${comm.respuesta == true} && ${comm.enviarRespuesta == true} = ${comm.puedeResponder}');
+          }
+        }
+        
         return response.datos ?? [];
       } else {
+        print('❌ Error en la respuesta: ${response.observacion}');
         return [];
       }
     } catch (e) {
+      print('❌ EXCEPCIÓN obteniendo comunicaciones para chats activos: $e');
       if (kDebugMode) {
         print('Error obteniendo comunicaciones para chats activos: $e');
       }

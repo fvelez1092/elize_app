@@ -14,8 +14,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:logger/logger.dart';
 
 class CreateComunicationController extends GetxController {
+  final logger = Logger();
   final isLoading = false.obs;
   final isLoadingReceptors = false.obs;
   final formKey = GlobalKey<FormState>();
@@ -44,6 +46,17 @@ class CreateComunicationController extends GetxController {
         }
         return;
       }
+
+      // ═══════════════════════════════════════════════════════════════════
+      // LIMITACIÓN REPRESENTANTE: SOLO UNA PERSONA A LA VEZ
+      // ═══════════════════════════════════════════════════════════════════
+      if (personas.length > 1) {
+        showSnackBar(
+            "Como representante, solo puedes enviar comunicaciones a una persona a la vez",
+            type: TypeSnackBar.warning);
+        return;
+      }
+
       if (maxWeight < totalWeight) {
         showModal(
             "Error",
@@ -83,18 +96,18 @@ class CreateComunicationController extends GetxController {
       //     : null;
 
       // 🐛 DEBUG: Valores antes de enviar la comunicación
-      print('🎯 CREAR COMUNICACIÓN - VALORES:');
-      print(
-          '   • representativeSelected: ${dashboardController.representativeSelected}');
-      print(
-          '   • idpersonaEstudiante: ${dashboardController.representativeSelected?.idpersonaEstudiante}');
-      print(
-          '   • idpersona representante: ${GlobalMemory.to.institution.idpersona}');
-      print(
-          '   • idperiodo: ${dashboardController.representativeSelected?.idperiodo}');
-      print('   • asunto: $asunto');
-      print('   • personas: $personasReady');
-
+      logger.w('''
+CREANDO COMUNICACIÓN REPRESENTANTE:
+ • Asunto: $asunto
+ • Detalle: $detalle
+ • Personas destinatarias: ${personasReady.map((p) => '${p['nombres']} ${p['apellidos']} (ID: ${p['idpersona']})').join(', ')}
+ • ID Persona Estudiante: ${dashboardController.representativeSelected!.idpersonaEstudiante}
+ • ID Representante: ${GlobalMemory.to.institution.idpersona}
+ • ID Periodo: ${dashboardController.representativeSelected!.idperiodo}
+ • Archivos adjuntos: ${files.length} archivo(s)
+ • Token: ${dashboardController.modules.token.substring(0, 20)}...
+      ''');
+      
       var response = await cp.postComunication(
         personas: personasReady,
         idPersonaEstudiante:
@@ -157,7 +170,11 @@ class CreateComunicationController extends GetxController {
     if (recepts.isNotEmpty) {
       return Get.toNamed(Routes.personalStudentPick,
           arguments: recepts,
-          parameters: {"title": "Seleccionar personal", "searchMultiple": "1"});
+          parameters: {
+            "title": "Seleccionar personal",
+            "searchMultiple": "0", // Representantes solo pueden seleccionar uno
+            "isRepresentative": "1" // Identificar que es un representante
+          });
     }
     try {
       isLoadingReceptors.value = true;
@@ -175,7 +192,9 @@ class CreateComunicationController extends GetxController {
             arguments: recepts,
             parameters: {
               "title": "Seleccionar personal",
-              "searchMultiple": "1"
+              "searchMultiple":
+                  "0", // Representantes solo pueden seleccionar uno
+              "isRepresentative": "1" // Identificar que es un representante
             });
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

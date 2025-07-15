@@ -98,7 +98,7 @@ class ChatSpeedDialWidget extends StatelessWidget {
             margin: const EdgeInsets.only(right: 10),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
-              'Chats Activos',
+              'Conversaciones Activas',
               style: TextStyle(
                 color: Get.theme.colorScheme.onPrimary,
                 fontSize: Get.height < 750 ? 13 : 15,
@@ -110,6 +110,10 @@ class ChatSpeedDialWidget extends StatelessWidget {
           visible: true,
           onTap: () => _navigateToActiveChats(),
         ),
+
+        // NOTA: Opción "Chats Individuales" removida para el personal
+        // El personal accede a chats individuales SOLO desde el detalle de comunicaciones específicas
+        // que incluyen el idEstudiante requerido, no desde el módulo general de comunicaciones
       ],
 
       // Ícono principal - usar + como en dashboard

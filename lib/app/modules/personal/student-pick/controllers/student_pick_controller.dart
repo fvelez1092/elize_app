@@ -7,6 +7,7 @@ class StudentPickController extends GetxController {
   final allStudents = false.obs;
 
   bool? searchMultiple;
+  bool? isRepresentative; // Nuevo campo para identificar si es representante
   late TextEditingController searchController;
 
   late RxList students;
@@ -22,21 +23,44 @@ class StudentPickController extends GetxController {
     title = Get.parameters["title"];
 
     String? sm = Get.parameters["searchMultiple"];
+    String? isRep = Get.parameters["isRepresentative"];
 
     if (sm != null && sm == "1") {
       searchMultiple = true;
       searchController = TextEditingController();
     }
+
+    // Identificar si es representante para limitar selección
+    isRepresentative = isRep != null && isRep == "1";
+
     super.onInit();
   }
 
   void onSelectAllStudents(bool value) {
+    // Si es representante, no permitir seleccionar todos
+    if (isRepresentative == true) return;
+
     allStudents.value = value;
 
     // seleccionar todos los estudiantes
     for (var element in studentsView) {
       element.selected.value = value;
     }
+  }
+
+  /// Maneja la selección de un elemento individual
+  /// Para representantes, solo permite una selección a la vez
+  void onItemSelected(dynamic item) {
+    if (isRepresentative == true) {
+      // Si es representante, deseleccionar todos los demás primero
+      for (var element in studentsView) {
+        if (element != item) {
+          element.selected.value = false;
+        }
+      }
+    }
+    // Alternar el estado del elemento seleccionado
+    item.selected.value = !item.selected.value;
   }
 
   void onSearchChanged() {
@@ -51,9 +75,15 @@ class StudentPickController extends GetxController {
       return;
     }
     studentsView.value = students.where((element) {
-      return element.nombre!.toLowerCase().contains(searchController.text.toLowerCase()) ||
-          (element.cursoParalelo ?? '').toLowerCase().contains(searchController.text.toLowerCase()) ||
-          (element.cargo ?? '').toLowerCase().contains(searchController.text.toLowerCase());
+      return element.nombre!
+              .toLowerCase()
+              .contains(searchController.text.toLowerCase()) ||
+          (element.cursoParalelo ?? '')
+              .toLowerCase()
+              .contains(searchController.text.toLowerCase()) ||
+          (element.cargo ?? '')
+              .toLowerCase()
+              .contains(searchController.text.toLowerCase());
     }).toList();
     isLoading.value = false;
     // });

@@ -125,6 +125,16 @@ class ChatMessage extends StatelessWidget {
   }
 
   Widget respondable(Widget child) {
+    // ═══════════════════════════════════════════════════════════════════
+    // LIMITACIÓN REPRESENTANTE: NO PERMITIR ARRASTRAR PARA RESPONDER
+    // ═══════════════════════════════════════════════════════════════════
+    // Los representantes no deben tener la funcionalidad de arrastrar para responder
+    // Solo el personal/docentes pueden usar esta funcionalidad
+    if (!GlobalMemory.to.isPersonal) {
+      // Si es representante, retornar el widget sin funcionalidad de arrastre
+      return child;
+    }
+
     return GestureDetector(
       onHorizontalDragUpdate: (details) {
         offset.value += details.primaryDelta!;
@@ -180,11 +190,10 @@ class ChatMessage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                // Solo mostrar "Yo" si es diferente al mensaje anterior
-                // Para mensajes propios, siempre usar "Yo" como identificador
-                if (namePrev == null || namePrev != "Yo")
+                // Mostrar nombre del backend (que puede ser "Yo" o el nombre real)
+                if (namePrev == null || namePrev != (r.nombres ?? "desconocido"))
                   Text(
-                    "Yo", // Siempre mostrar "Yo" para mensajes propios
+                    r.nombres ?? "desconocido", // Usar nombre del backend
                     style: TextStyle(
                         color: Get.theme.colorScheme.onSecondary,
                         fontWeight: FontWeight.bold,
@@ -227,7 +236,10 @@ class ChatMessage extends StatelessWidget {
             width: 5,
           ),
           PhotoWidget(
-            urlPhoto1: r.foto?.path,
+            // FIX: Para mensajes propios, usar la foto del usuario actual
+            // ANTES: urlPhoto1: r.foto?.path, (usaba la foto del remitente en lugar del usuario actual)
+            // AHORA: Intentar usar la foto del usuario actual si está disponible, sino usar la del mensaje
+            urlPhoto1: _getUserPhoto(),
           ),
         ],
       ),
@@ -356,5 +368,31 @@ class ChatMessage extends StatelessWidget {
     );
 
     return isRespondable ? respondable(child) : child;
+  }
+
+  /// Obtiene la foto correcta para mostrar en el mensaje
+  /// Para mensajes propios: intenta usar foto del usuario actual, sino usa la del mensaje
+  /// Para mensajes de otros: usa la foto del remitente
+  String? _getUserPhoto() {
+    if (isMyMessage) {
+      // Para mensajes propios, intentar obtener la foto del usuario actual
+      try {
+        // Usar Get.find para acceder al DashboardController de forma segura
+        final dashController = Get.find<dynamic>();
+        if (dashController != null && 
+            dashController.toString().contains('DashboardController')) {
+          return dashController.modules?.fotoPerfil?.path;
+        }
+      } catch (e) {
+        // Si no se puede acceder al dashboard controller, usar foto del mensaje
+        print('⚠️ No se pudo acceder a DashboardController para foto de usuario: $e');
+      }
+      
+      // Fallback: usar la foto del mensaje si no se puede obtener la del usuario
+      return r.foto?.path;
+    } else {
+      // Para mensajes de otros, usar la foto del remitente
+      return r.foto?.path;
+    }
   }
 }

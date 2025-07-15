@@ -7,17 +7,22 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class ComunicationWidget extends StatelessWidget {
+  /// Si es false, desactiva el borde naranja para comunicaciones no leídas
+  /// Mantiene la funcionalidad disponible para uso futuro
+  final bool showUnreadBorder;
+
   const ComunicationWidget({
     super.key,
     required this.comunication,
+    this.showUnreadBorder = false, // ✅ Por defecto DESACTIVADO
   });
 
   final Comunication comunication;
 
   @override
   Widget build(BuildContext context) {
-    // Determinar si la comunicación necesita borde naranja
-    bool shouldShowOrangeBorder = _shouldShowOrangeBorder();
+    // ✅ Determinar si la comunicación necesita borde naranja (solo si está habilitado)
+    bool shouldShowOrangeBorder = showUnreadBorder && _shouldShowOrangeBorder();
 
     return Container(
       padding: const EdgeInsets.all(15),
@@ -26,7 +31,7 @@ class ComunicationWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: Get.theme.colorScheme.surface,
-        // Borde naranja para comunicaciones recibidas no vistas
+        // ✅ Borde naranja controlable para comunicaciones recibidas no vistas
         border: shouldShowOrangeBorder
             ? Border.all(color: ColorsApp.warning, width: 2)
             : null,
@@ -190,21 +195,48 @@ class ComunicationWidget extends StatelessWidget {
   }
 
   /// Obtiene el texto del emisor o receptor según el tipo de comunicación
+  /// Usa las categorías dinámicas del backend en lugar de nombres hardcodeados
   String _getSenderOrReceiverText() {
+    // Obtener la categoría dinámica desde el backend
+    String categoria = comunication.categoriaCalculada;
+    
     if (comunication.isRecibido) {
-      // Es recibida - mostrar emisor
-      return "Recibido de ${comunication.emisor ?? 'Desconocido'}";
+      // Es recibida - mostrar emisor con categoría dinámica
+      return "$categoria de ${comunication.emisor ?? 'Desconocido'}";
     } else if (comunication.isEnviado) {
-      // Es enviada - usar nombreReceptor si está disponible
-      if (comunication.nombreReceptor != null) {
-        return "Enviado a ${comunication.nombreReceptor}";
+      // Es enviada - determinar receptor
+      String? receptor = _getReceptorName();
+      
+      if (receptor != null && receptor.isNotEmpty) {
+        return "$categoria a $receptor";
       } else {
-        return "Enviado"; // Fallback simple
+        // Para actividades o comunicaciones sin receptor específico
+        return categoria;
       }
     }
 
     // Fallback: usar emisor como antes
     return comunication.emisor ?? "Desconocido";
+  }
+
+  /// Obtiene el nombre del receptor, priorizando nombreReceptor y usando comunicacionesDetalle como fallback
+  String? _getReceptorName() {
+    // Prioridad 1: nombreReceptor si está disponible y no está vacío
+    if (comunication.nombreReceptor != null && comunication.nombreReceptor!.trim().isNotEmpty) {
+      return comunication.nombreReceptor;
+    }
+    
+    // Prioridad 2: usar el primer receptor de comunicacionesDetalle
+    if (comunication.comunicacionesDetalle != null && 
+        comunication.comunicacionesDetalle!.isNotEmpty) {
+      final detalle = comunication.comunicacionesDetalle!.first;
+      if (detalle.receptor != null && detalle.receptor!.trim().isNotEmpty) {
+        return detalle.receptor;
+      }
+    }
+    
+    // Sin receptor específico
+    return null;
   }
 
   /// Determina si debe mostrar el ícono de prioridad

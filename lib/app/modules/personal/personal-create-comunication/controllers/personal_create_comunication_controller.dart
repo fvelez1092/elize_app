@@ -21,9 +21,16 @@ class PersonalCreateComunicationController extends GetxController {
   final isLoading = false.obs;
   final isLoadingReceptors = false.obs;
   final isProgramated = false.obs;
-  final isDraft = false.obs;
-  // permitir respuesta
+  final isDraft = false.obs; // permitir respuesta
   final isResponse = false.obs;
+
+  // ═══════════════════════════════════════════════════════════════════════════════
+  // NUEVOS CAMPOS PARA MANEJAR TIPOS DE RESPUESTA
+  // ═══════════════════════════════════════════════════════════════════════════════
+
+  /// Sistema simplificado - solo respuestas individuales
+  /// Se elimina la selección de tipo de respuesta - todas son individuales por defecto
+
   final formKey = GlobalKey<FormState>();
 
   DateTime? dateEndResponse;
@@ -76,6 +83,8 @@ class PersonalCreateComunicationController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
+      // Validar que si permite respuestas, debe seleccionar el tipo
+      // NOTA: Ya no se requiere seleccionar tipo, todas las respuestas son individuales
 
       Get.focusScope!.unfocus();
       await EasyLoading.show(
@@ -112,7 +121,9 @@ class PersonalCreateComunicationController extends GetxController {
           fechaCaducidad: fechaCaducidad,
           files: files,
           token: dashboardController.modules.token,
-          isPersonal: isPersonal ? 1 : 0);
+          isPersonal: isPersonal
+              ? 1
+              : 0); // Tipo de respuesta eliminado - todas son individuales
 
       if (response.ok ?? false) {
         //  ToDo
@@ -127,8 +138,12 @@ class PersonalCreateComunicationController extends GetxController {
             cController.fetchComunicationsRepre(isFirst: true);
           }
         }
-        showSnackBar(response.observacion ?? "Comunicació creada correctamente",
+        showSnackBar(
+            response.observacion ?? "Comunicación creada correctamente",
             type: TypeSnackBar.success);
+
+        // Ya no navegar automáticamente - el docente accederá manualmente a los chats
+        // desde la vista de comunicaciones activas cuando sea necesario
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

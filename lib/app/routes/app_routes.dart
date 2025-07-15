@@ -44,6 +44,7 @@ abstract class Routes {
   static const personalCreateResource = _Paths.personalCreateResource;
   static const personalHome = _Paths.personalHome;
   static const personalComunication = _Paths.personalComunication;
+  static const personalIndividualChats = _Paths.personalIndividualChats;
   static const personalStudentPick = _Paths.personalStudentPick;
   static const personalClassRoom = _Paths.personalClassroom;
   static const personalSubjectDashboard = _Paths.personalSubjectDashboard;
@@ -104,6 +105,7 @@ abstract class _Paths {
   static const personalCreateResource = '/personal-create-resource';
   static const personalHome = '/personal-home';
   static const personalComunication = '/personal-comunication';
+  static const personalIndividualChats = '/personal-individual-chats';
   static const personalStudentPick = '/personal-student-pick';
   static const personalClassroom = '/personal-classroom';
   static const personalSubjectDashboard = '/personal-subject-dashboard';

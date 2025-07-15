@@ -47,11 +47,10 @@ const String apiUrlTest = 'https://test.api.elize.com.ec';
 // const String apiUrlTest = 'http://192.168.100.214:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = '192.168.68.107:3100';
-const String apiUrl =
-    'https://stories-infection-hawaiian-jessica.trycloudflare.com';
+const String apiUrl = 'https://probably-milwaukee-epa-waves.trycloudflare.com';
 
 /// URL base para archivos y recursos estáticos
-// const String apiUrl = '192.168.68.107:3100';
+// const String apiUrl = 'http://192.168.100.214:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
 /// Configuración de timeouts y límites

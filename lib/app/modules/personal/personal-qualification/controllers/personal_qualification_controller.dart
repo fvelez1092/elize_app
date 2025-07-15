@@ -7,6 +7,17 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+final Logger _logger = Logger(
+  printer: PrettyPrinter(
+    methodCount: 0,
+    errorMethodCount: 0,
+    lineLength: 120,
+    colors: true,
+    printEmojis: true,
+  ),
+);
 
 class PersonalQualificationController extends GetxController {
   final isLoading = true.obs;
@@ -120,6 +131,7 @@ class PersonalQualificationController extends GetxController {
         idactividad: idactividad,
         idcursoparalelo: idcursoparalelo,
       );
+      _logger.w("Response de calificaciones: ${response.datos?.toJson()}");
       if (response.ok == true) {
         data = response.datos;
         commentstotal.value = data!.estudiantes!

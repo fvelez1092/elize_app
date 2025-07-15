@@ -42,6 +42,11 @@ class ComunicationResponse {
       showButtonCreateComunication: json["show_button_create_comunication"],
     );
   }
+
+  String toString() {
+    return 'ComunicationResponse(ok: $ok, exit: $exit, observacion: $observacion, '
+        'datos: ${datos?.length ?? 0}, verNotas: $verNotas, showButtonCreateComunication: $showButtonCreateComunication)';
+  }
 }
 
 /// Modelo simplificado para comunicaciones del módulo representante
@@ -201,8 +206,31 @@ class Comunication {
   /// Determina si esta comunicación fue recibida por el representante
   bool get isRecibido => !isEnviado;
 
-  /// Obtiene la categoría calculada basada en si es enviado o recibido
-  String get categoriaCalculada => isEnviado ? "Enviado" : "Recibido";
+  /// Obtiene la categoría calculada basada en el ID de categoría del backend
+  /// Usa los nombres dinámicos desde el backend en lugar de hardcodear "Enviado"/"Recibido"
+  String get categoriaCalculada {
+    // Intentar obtener el nombre desde el backend primero
+    try {
+      // Importar dinámicamente para evitar dependencias circulares
+      return ComunicationsController.getNombreCategoriaDinamica(categoria);
+    } catch (e) {
+      // Fallback si no se puede acceder al controlador
+      if (categoria != null) {
+        switch (categoria) {
+          case 1:
+            return "Recibido";
+          case 2:
+            return "Negado";
+          case 3:
+            return "Enviado";
+          default:
+            return "Categoría no reconocida";
+        }
+      }
+      // Último fallback usando lógica heurística
+      return isEnviado ? "Enviado" : "Recibido";
+    }
+  }
 
   /// Obtiene el ID de categoría calculado
   /// Según análisis del backend:
@@ -234,7 +262,8 @@ class Comunication {
   }
 
   /// Indica si se puede responder a esta comunicación
-  bool get puedeResponder => respuesta == true && enviarRespuesta == true;
+  /// SIMPLIFICADO: Solo usar el campo 'respuesta' que siempre está presente
+  bool get puedeResponder => respuesta == true;
 
   /// Indica si la comunicación está vencida (pasó la fecha de caducidad)
   bool get estaVencida {
@@ -310,7 +339,27 @@ class Comunication {
 
   @override
   String toString() {
-    return 'Comunication(id: $id, asunto: $asunto, emisor: $emisor, visto: $visto, isEnviado: $isEnviado)';
+    return 'Comunication('
+        'id: $id, '
+        'idEmisor: $idEmisor, '
+        'asunto: "$asunto", '
+        'emisor: "$emisor", '
+        'tipo: "$tipo", '
+        'detalle: "${detalle?.replaceAll('\n', ' ')}", '
+        'fechaComunicacion: $fechaComunicacion, '
+        'fechaCaducidad: $fechaCaducidad, '
+        'prioridadTexto: "$prioridadTexto", '
+        'idprioridad: $idprioridad, '
+        'visto: $visto, '
+        'idPersonaValidacion: $idPersonaValidacion, '
+        'tieneArchivos: $tieneArchivos, '
+        'totalRespuestas: $totalRespuestas, '
+        'respuesta: $respuesta, '
+        'puedeResponder: $puedeResponder, '
+        'categoria (backend): $categoria, '
+        'categoriaCalculada: "$categoriaCalculada", '
+        'nombreReceptor: "$nombreReceptor"'
+        ')';
   }
 
   @override
@@ -354,8 +403,7 @@ class Comunication {
       // idprioridad se calcula desde prioridad_comunicacion ya que no viene del backend
       idprioridad: _calcularIdPrioridad(json["prioridad_comunicacion"]),
       visto: json["visto"],
-      idPersonaValidacion: json["idPersonaValidacion"] ??
-          json["id_persona_validacion"], // Backend usa 'idPersonaValidacion'
+      idPersonaValidacion: json["idPersonaValidacion"],
 
       // Archivos y respuestas
       archivos: json["archivos"],
@@ -364,8 +412,8 @@ class Comunication {
           ? List<Respuesta>.from(
               json["respuestas"].map((x) => Respuesta.fromJson(x)))
           : null,
-      enviarRespuesta: json["enviarRespuesta"] ??
-          json["enviar_respuesta"], // Backend usa 'enviarRespuesta'
+      // SIMPLIFICADO: Ya no mapeamos enviarRespuesta, solo usamos respuesta
+      enviarRespuesta: null,
 
       // Campos de receptor - NO VIENEN DEL BACKEND (valores por defecto)
       nombreReceptor:

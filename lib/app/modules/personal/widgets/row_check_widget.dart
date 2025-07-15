@@ -33,9 +33,12 @@ class RowCheckWidget extends StatelessWidget {
       child: InkWell(
         onTap: () {
           // if (enabled) {
-          value.value = !value.value;
           if (onTap != null) {
+            // Si hay callback personalizado, usarlo en lugar del comportamiento por defecto
             onTap!();
+          } else {
+            // Comportamiento por defecto: toggle del valor
+            value.value = !value.value;
           }
           // }
         },

@@ -49,10 +49,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.inverseSurface,
         floatingActionButton: () {
-          bool respuesta = controller.comunication.respuesta ?? false;
-          bool enviarRespuesta =
-              controller.comunication.enviarRespuesta ?? false;
-          bool shouldShow = respuesta && enviarRespuesta;
+          // ✅ LÓGICA CENTRALIZADA: Todo se maneja en el controlador
+          bool shouldShow = controller.shouldShowFloatingButton();
 
           return shouldShow
               ? FloatingActionButton(

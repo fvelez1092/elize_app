@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 
 import '../data/models/modules_response_model.dart';
 import '../data/models/personal/activity_response_model.dart';
-import '../data/models/personal/comunication/personal_comunication_response_model.dart';
 import '../data/models/representative/activitie_response_model.dart';
 import '../data/models/representative/class_room_response_model.dart';
 import '../data/models/representative/comunication/representative_comunication_response_model.dart';
@@ -67,6 +66,8 @@ import '../modules/personal/personal-subject-dashboard/bindings/personal_subject
 import '../modules/personal/personal-subject-dashboard/views/personal_subject_dashboard_view.dart';
 import '../modules/personal/student-pick/bindings/student_pick_binding.dart';
 import '../modules/personal/student-pick/views/student_pick_view.dart';
+import '../modules/personal/individual-chats/bindings/individual_chats_binding.dart';
+import '../modules/personal/individual-chats/views/individual_chats_view.dart';
 import '../modules/representative/activity-history/bindings/activity_history_binding.dart';
 import '../modules/representative/activity-history/views/activity_history_view.dart';
 import '../modules/representative/add-files/bindings/add_files_binding.dart';
@@ -347,6 +348,11 @@ class AppPages {
       binding: PersonalComunicationBinding(),
     ),
     GetPage(
+      name: _Paths.personalIndividualChats,
+      page: () => const IndividualChatsView(),
+      binding: IndividualChatsBinding(),
+    ),
+    GetPage(
       name: _Paths.personalStudentPick,
       page: () => const StudentPickView(),
       binding: StudentPickBinding(),
@@ -424,10 +430,11 @@ class AppPages {
       arguments: Comunication,
     ),
     GetPage(
-        name: _Paths.personalComunicationChat,
-        page: () => const PersonalComunicationChatView(),
-        binding: PersonalComunicationChatBinding(),
-        arguments: PersonalComunication),
+      name: _Paths.personalComunicationChat,
+      page: () => const PersonalComunicationChatView(),
+      binding: PersonalComunicationChatBinding(),
+      // ✅ FIX: Removido arguments - GetX maneja argumentos dinámicamente
+    ),
     GetPage(
       name: _Paths.createComunication,
       page: () => const CreateComunicationView(),

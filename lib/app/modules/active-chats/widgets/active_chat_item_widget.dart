@@ -7,7 +7,8 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class ActiveChatItemWidget extends StatelessWidget {
-  final dynamic comunicacion; // Acepta tanto Comunication como PersonalComunication
+  final dynamic
+      comunicacion; // Acepta tanto Comunication como PersonalComunication
   final VoidCallback onTap;
 
   const ActiveChatItemWidget({
@@ -89,11 +90,13 @@ class ActiveChatItemWidget extends StatelessWidget {
                           if (!_isVisto()) ...[
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
                                 color: ColorsApp.warning.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: ColorsApp.warning.withOpacity(0.3)),
+                                border: Border.all(
+                                    color: ColorsApp.warning.withOpacity(0.3)),
                               ),
                               child: Text(
                                 "Sin leer",
@@ -111,18 +114,18 @@ class ActiveChatItemWidget extends StatelessWidget {
                       const SizedBox(height: 4),
 
                       // Línea 3: Emisor
-                      Text(
-                        _getEmisorText(),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color:
-                              Get.theme.colorScheme.onSurface.withOpacity(0.6),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      // Text(
+                      //   _getEmisorText(),
+                      //   style: TextStyle(
+                      //     fontSize: 12,
+                      //     color:
+                      //         Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                      //   ),
+                      //   maxLines: 1,
+                      //   overflow: TextOverflow.ellipsis,
+                      // ),
 
-                      const SizedBox(height: 8),
+                      // const SizedBox(height: 8),
 
                       // Línea 4: Último mensaje
                       Row(
@@ -171,7 +174,8 @@ class ActiveChatItemWidget extends StatelessWidget {
     if (comunicacion is Comunication) {
       return (comunicacion as Comunication).tipo ?? "General";
     } else if (comunicacion is PersonalComunication) {
-      return (comunicacion as PersonalComunication).tipoComunicacion ?? "General";
+      return (comunicacion as PersonalComunication).tipoComunicacion ??
+          "General";
     }
     return "General";
   }
@@ -343,13 +347,10 @@ class ActiveChatItemWidget extends StatelessWidget {
               ),
 
             // Indicador de prioridad
-            if (_getIdPrioridad() != null &&
-                _getIdPrioridad()! > 1) ...[
+            if (_getIdPrioridad() != null && _getIdPrioridad()! > 1) ...[
               const SizedBox(width: 4),
               Icon(
-                _getIdPrioridad() == 3
-                    ? Icons.priority_high
-                    : Icons.warning,
+                _getIdPrioridad() == 3 ? Icons.priority_high : Icons.warning,
                 size: 14,
                 color: _getIdPrioridad() == 3
                     ? ColorsApp.danger

@@ -2,8 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/personal/comunication/chat_individual_response_model.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
+import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 import 'package:logger/logger.dart';
@@ -34,27 +37,47 @@ class PersonalComunicationProvider extends GetConnect {
   /// Configuración inicial del cliente HTTP
   @override
   void onInit() {
-    // Configurar decodificador por defecto
+    // 🛠️ FIX: Configurar decodificador con manejo robusto de tipos
     httpClient.defaultDecoder = (map) {
-      return PersonalComunicationResponseModel.fromJson(map);
+      try {
+        // Si es un Map, procesarlo normalmente
+        if (map is Map<String, dynamic>) {
+          return PersonalComunicationResponseModel.fromJson(map);
+        }
+        // Si es una List, devolver respuesta por defecto (esto no debería pasar para este provider)
+        else if (map is List) {
+          return PersonalComunicationResponseModel(
+            ok: false,
+            observacion: 'Respuesta en formato de lista no esperada',
+            datos: [],
+          );
+        }
+        // Para otros tipos, crear respuesta de error
+        else {
+          return PersonalComunicationResponseModel(
+            ok: false,
+            observacion: 'Formato de respuesta no reconocido',
+            datos: [],
+          );
+        }
+      } catch (e) {
+        return PersonalComunicationResponseModel(
+          ok: false,
+          observacion: 'Error decodificando respuesta: $e',
+          datos: [],
+        );
+      }
     };
 
     // Configurar URL base y timeout
     _configureBaseUrl();
     httpClient.timeout = const Duration(seconds: timeout);
-
-    // Log de configuración inicial
-    _logger.i('🔧 PersonalComunicationProvider inicializado');
-    _logger.i('🌐 Base URL: ${httpClient.baseUrl}');
-    _logger.i('⏱️ Timeout: ${httpClient.timeout}');
   }
 
   /// Configura la URL base del cliente HTTP
   void _configureBaseUrl() {
     final apiUrl = GlobalMemory.to.apiUrl;
     if (apiUrl.isEmpty) {
-      _logger.w(
-          '⚠️ GlobalMemory.apiUrl está vacío al configurar PersonalComunicationProvider');
       // Usar URL por defecto como fallback
       httpClient.baseUrl = 'https://api.elize.com.ec$comunicationPersonalUrl';
     } else {
@@ -65,7 +88,6 @@ class PersonalComunicationProvider extends GetConnect {
   /// Reconfigura la URL base del cliente HTTP (útil si apiUrl cambia dinámicamente)
   void reconfigureBaseUrl() {
     _configureBaseUrl();
-    _logger.i('🔄 URL base reconfigurada: ${httpClient.baseUrl}');
   }
 
   /// Obtiene la lista de comunicaciones con filtros aplicados
@@ -101,47 +123,19 @@ class PersonalComunicationProvider extends GetConnect {
     try {
       final endpoint =
           '?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal&categoria=$categoria&tipo=$tipo&prioridad=$prioridad&archivo=$archivo&pagina=$page&dato=$search&fecha=${fecha ?? ""}';
-      final fullUrl =
-          '${GlobalMemory.to.apiUrl}$comunicationPersonalUrl$endpoint';
 
-      // 🐛 DEBUG: URL completa y parámetros de la petición HTTP
-      _logger.w('🌐 HTTP REQUEST COMUNICACIONES');
-      _logger.w('🔗 URL: $fullUrl');
-      _logger.w('🔑 TOKEN: $token');
-      _logger.w('📊 PARÁMETROS:');
-      _logger.w('   • idperiodo: $idperiodo');
-      _logger.w('   • idpersona: $idpersona');
-      _logger.w('   • idinstitucion: $idinstitucion');
-      _logger.w('   • isPersonal: $isPersonal');
-      _logger.w('   • categoria: $categoria');
-      _logger.w('   • tipo: $tipo');
-      _logger.w('   • prioridad: $prioridad');
-      _logger.w('   • archivo: $archivo');
-      _logger.w('   • pagina: $page');
-      _logger.w('   • dato: "$search"');
-      _logger.w('   • fecha: ${fecha ?? ""}');
-
-      final response = await get(
-        endpoint,
-        headers: {
-          "x-access-token": token,
-        },
-      );
-
-      // 🐛 DEBUG: Respuesta HTTP del servidor
-      _logger.w('📨 HTTP RESPONSE');
-      _logger.w('🔢 Status: ${response.statusCode}');
-      _logger.w(
-          '📄 Body (primeros 500 chars): ${response.body.toString().substring(0, response.body.toString().length > 500 ? 500 : response.body.toString().length)}...');
+      final response = await get(endpoint, headers: {"x-access-token": token});
 
       // Validar código de estado HTTP
       if (response.statusCode == null ||
           response.statusCode! < 200 ||
           response.statusCode! >= 300) {
-        _logger.e('❌ Error HTTP: Status ${response.statusCode}');
+        final statusCode = response.statusCode ?? 0;
+        _logger.e('❌ Error HTTP: Status $statusCode');
         _logger.e('📄 Response body: ${response.body}');
         throw Exception(
-            'Error HTTP ${response.statusCode}: ${response.statusText}');
+          'Error HTTP $statusCode: ${response.statusText}',
+        );
       }
 
       // Validar que el response.body no sea null
@@ -175,9 +169,7 @@ class PersonalComunicationProvider extends GetConnect {
     try {
       final response = await get(
         '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor',
-        headers: {
-          "x-access-token": token,
-        },
+        headers: {"x-access-token": token},
       );
 
       // Validar código de estado HTTP
@@ -185,12 +177,13 @@ class PersonalComunicationProvider extends GetConnect {
           response.statusCode! < 200 ||
           response.statusCode! >= 300) {
         _logger.e(
-            '❌ Error HTTP en getDetailComunication: Status ${response.statusCode}');
-        _logger.e('📄 Response body: ${response.body}');
+          '❌ Error HTTP en getDetailComunication: Status ${response.statusCode}',
+        );
+        _logger.e('📄 Response body: ${response.bodyString}');
         throw Exception(
-            'Error HTTP ${response.statusCode}: ${response.statusText}');
+          'Error HTTP ${response.statusCode}: ${response.statusText}',
+        );
       }
-
       // Validar que el response.body no sea null
       if (response.body == null) {
         _logger.e('❌ Response body es null en getDetailComunication');
@@ -238,7 +231,8 @@ class PersonalComunicationProvider extends GetConnect {
         "detalle": detalle,
         "respuesta": respuesta,
         "isPersonal": isPersonal,
-        "fechaCaducidad": fechaCaducidad?.toIso8601String()
+        "fechaCaducidad": fechaCaducidad?.toIso8601String(),
+        // tipoRespuesta eliminado  todas las respuestas son individuales por defecto
       });
 
       // Procesar archivos adjuntos
@@ -262,13 +256,7 @@ class PersonalComunicationProvider extends GetConnect {
         form.files.add(MapEntry("files", element));
       }
 
-      var response = await post(
-        "",
-        form,
-        headers: {
-          "x-access-token": token,
-        },
-      );
+      var response = await post("", form, headers: {"x-access-token": token});
 
       return response.body;
     } catch (e) {
@@ -306,19 +294,178 @@ class PersonalComunicationProvider extends GetConnect {
         "idPersonaRepresentante": idPersonaRepresentante,
         "idperiodo": idPeriodo,
         "comentario": comentario,
-        "idrespuesta": idRespuesta
+        "idrespuesta": idRespuesta,
       };
 
       final response = await post(
-        '/respuesta',
+        '/respuestas',
         body,
-        headers: {
-          "x-access-token": token,
-        },
+        headers: {"x-access-token": token},
       );
 
       return response.body;
     } catch (e) {
+      rethrow;
+    }
+  }
+
+  /// Obtiene la lista de chats individuales para comunicaciones con respuestas individuales
+  ///
+  /// Este endpoint retorna las comunicaciones que tienen habilitadas las respuestas
+  /// individuales, donde cada representante tiene su propio chat privado con el personal.
+  ///
+  /// Parámetros:
+  /// * [idEmisor] ID de la persona que solicita los chats
+  /// * [idPeriodo] ID del período académico
+  /// * [token] Token de autenticación
+  /// * [idComunicacion] ID de una comunicación específica para obtener sus chats (OBLIGATORIO)
+  ///
+  /// Returns: Lista de comunicaciones individuales agrupadas por representante
+  Future<PersonalComunicationResponseModel> getIndividualChats({
+    required int idEmisor,
+    required int idPeriodo,
+    required String token,
+    required int idComunicacion,
+    required int idPersonaEstudiante,
+  }) async {
+    try {
+      var queryParams = {
+        "idEmisor": idEmisor.toString(),
+        "idperiodo": idPeriodo.toString(),
+        "idComunicacion": idComunicacion.toString(),
+        "idPersonaEstudiante": idPersonaEstudiante.toString(),
+      };
+
+      final response = await get(
+        '/chats-individuales',
+        query: queryParams,
+        headers: {"x-access-token": token},
+      );
+
+      return response.body;
+    } catch (e) {
+      _logger.e('❌ Error obteniendo chats individuales: $e');
+      rethrow;
+    }
+  }
+
+  /// Obtiene la lista de mensajes de un chat individual
+  ///
+  /// [idComunicacion] ID de la comunicación
+  /// [idPersonaEstudiante] ID del estudiante específico
+  /// [idEmisor] ID del emisor (docente/personal)
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Respuesta con los mensajes del chat individual
+  Future<ChatIndividualResponse> getChatIndividual({
+    required int idComunicacion,
+    required int idPersonaEstudiante,
+    required int idEmisor,
+    required String token,
+  }) async {
+    try {
+      var queryParams = {
+        "idComunicacion": idComunicacion.toString(),
+        "idPersonaEstudiante": idPersonaEstudiante.toString(),
+        "idEmisor": idEmisor.toString(),
+      };
+
+      final response = await get(
+        '/respuestas',
+        query: queryParams,
+        headers: {"x-access-token": token},
+      );
+
+      // Validar respuesta HTTP
+      if (response.statusCode != 200) {
+        _logger.e(
+            '❌ Error HTTP en getChatIndividual: Status ${response.statusCode}');
+        throw Exception(
+            'Error HTTP ${response.statusCode}: ${response.statusText}');
+      }
+
+      // Validar que el response.body no sea null
+      if (response.body == null) {
+        _logger.e('❌ Response body es null en getChatIndividual');
+        throw Exception('Response body está vacío');
+      }
+
+      try {
+        final rawJson = response.bodyString;
+        if (rawJson == null || rawJson.isEmpty) {
+          throw Exception('Response body está vacío');
+        }
+
+        final jsonMap = json.decode(rawJson) as Map<String, dynamic>;
+
+        final chatResponse = ChatIndividualResponse.fromJson(jsonMap);
+
+        return chatResponse;
+      } catch (parseError) {
+        _logger
+            .e('❌ Error parseando respuesta de chat individual: $parseError');
+        throw Exception(
+            'Error parseando respuesta de chat individual: $parseError');
+      }
+    } catch (e) {
+      _logger.e('❌ Error obteniendo chat individual: $e');
+      rethrow;
+    }
+  }
+
+  // Future<>
+
+  /// Obtiene la lista de chats individuales usando el modelo correcto
+  ///
+  /// NUEVA IMPLEMENTACIÓN que parsea correctamente la respuesta del backend
+  /// sin interferir con el decodificador automático de PersonalComunicationResponseModel
+  ///
+  /// [idPersonaEstudiante] ID del estudiante específico (opcional para ver todos)
+  ///
+  /// Returns: Lista de comunicaciones individuales parseadas correctamente
+  Future<IndividualChatResponseModel> getIndividualChatsNew({
+    required int idEmisor,
+    required int idPeriodo,
+    required String token,
+    required int idComunicacion,
+    int? idPersonaEstudiante, // Parámetro opcional para estudiante específico
+  }) async {
+    try {
+      var queryParams = {
+        "idEmisor": idEmisor.toString(),
+        "idperiodo": idPeriodo.toString(),
+        "idComunicacion": idComunicacion.toString(),
+      };
+
+      final response = await httpClient.get(
+        '/chats-individuales',
+        query: queryParams,
+        headers: {"x-access-token": token},
+      );
+
+      // Validar respuesta HTTP
+      if (response.statusCode != 200) {
+        throw Exception(
+            'Error HTTP ${response.statusCode}: ${response.statusText}');
+      }
+
+      try {
+        final rawJson = response.bodyString;
+        if (rawJson == null || rawJson.isEmpty) {
+          throw Exception('Response body está vacío');
+        }
+        final jsonMap = json.decode(rawJson) as Map<String, dynamic>;
+        final individualChatResponse =
+            IndividualChatResponseModel.fromJson(jsonMap);
+
+        return individualChatResponse;
+      } catch (parseError) {
+        _logger.e('❌ Error parseando con modelo específico: $parseError');
+        throw Exception(
+            'Error parseando respuesta de chats individuales: $parseError');
+      }
+    } catch (e) {
+      _logger.e('❌ Error obteniendo chats individuales: $e');
       rethrow;
     }
   }

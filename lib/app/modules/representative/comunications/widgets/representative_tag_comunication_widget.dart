@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,9 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
       runSpacing: 5,
       children: [
         // Etiqueta "Nuevo" para comunicaciones recibidas no vistas
-        if (com?.isRecibido == true && (com?.visto == false))
+        // ✅ FIX: Lógica mejorada - verificar que sea realmente recibida Y no vista
+        // Antes: (com?.isRecibido == true && com?.visto == false)
+        if (_shouldShowNewTag())
           Container(
             decoration: BoxDecoration(
               borderRadius:
@@ -91,5 +94,27 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  /// Determina si debe mostrar la etiqueta "Nuevo"
+  /// Lógica mejorada para verificar que sea realmente una comunicación recibida no vista
+  bool _shouldShowNewTag() {
+    if (com == null) return false;
+    
+    // Debe ser recibida (no enviada por el usuario)
+    bool isRecibida = com!.isRecibido;
+    
+    // No debe estar vista
+    bool noVista = com!.visto == false || com!.visto == null;
+    
+    // Verificación adicional: si tiene categoría del backend, validar que no sea "enviada"
+    if (com!.categoria != null) {
+      bool esEnviadaPorUsuario = ComunicationsController.isCategoriaDinamicaEnviados(com!.categoria);
+      if (esEnviadaPorUsuario) {
+        return false; // No mostrar "Nuevo" en comunicaciones enviadas por el usuario
+      }
+    }
+    
+    return isRecibida && noVista;
   }
 }

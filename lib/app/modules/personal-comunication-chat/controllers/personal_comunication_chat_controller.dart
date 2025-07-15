@@ -2,7 +2,9 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
-import 'package:elize/app/data/providers/personal/comunication/personal_comunication_chat_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
+import 'package:elize/app/modules/personal/individual-chats/controllers/individual_chats_controller.dart';
+import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -33,6 +35,24 @@ class PersonalComunicationChatController extends GetxController {
   /// Lista reactiva de widgets de mensajes para mostrar en el chat
   final messagesWidget = <ChatMessage>[].obs;
 
+  /// El id del estudiante actual - extraído de forma segura de los argumentos
+  late int idPersonaEstudiante;
+
+  /// Helper para verificar si idPersonaEstudiante ya fue inicializado
+  bool _isIdPersonaEstudianteInitialized = false;
+
+  /// Setter seguro para idPersonaEstudiante que previene múltiples inicializaciones
+  void _setIdPersonaEstudiante(int value) {
+    if (!_isIdPersonaEstudianteInitialized) {
+      idPersonaEstudiante = value;
+      _isIdPersonaEstudianteInitialized = true;
+      logger.i('✅ idPersonaEstudiante inicializado: $value');
+    } else {
+      logger.w(
+          '⚠️ Intento de re-inicializar idPersonaEstudiante ignorado. Valor actual: $idPersonaEstudiante, Valor intentado: $value');
+    }
+  }
+
   // Controllers de UI
   /// Controller para auto-scroll del ListView de mensajes
   final scrollController = ScrollController();
@@ -42,7 +62,7 @@ class PersonalComunicationChatController extends GetxController {
 
   // Dependencias y datos
   /// Provider para las operaciones de chat
-  late PersonalComunicationChatProvider pcp;
+  late PersonalComunicationProvider pcp;
 
   /// Comunicación actual en el chat
   late PersonalComunication comunication;
@@ -58,8 +78,185 @@ class PersonalComunicationChatController extends GetxController {
 
   @override
   void onInit() {
-    comunication = Get.arguments;
-    getDetail();
+    // ✅ MANEJO SEGURO: Detectar el tipo de argumento recibido
+    final arguments = Get.arguments;
+
+    logger.i(
+        '🔍 [PersonalComunicationChatController] Tipo de argumento recibido: ${arguments.runtimeType}');
+    logger.i('🔍 [PersonalComunicationChatController] Contenido: $arguments');
+
+    // ✅ DEBUGGING: Si es PersonalComunication directo, verificar todos los campos importantes
+    if (arguments is PersonalComunication) {
+      logger.i('''🔍 [DEBUGGING] PersonalComunication COMPLETO:
+         • idEncabezado: ${arguments.idEncabezado}
+         • asunto: "${arguments.asunto}"
+         • detalle: "${arguments.detalle}"
+         • idemisor: ${arguments.idemisor}
+         • isPersonal: ${arguments.isPersonal}
+         • comunicacionesDetalle length: ${arguments.comunicacionesDetalle?.length ?? 0}
+         • totalReceptores: ${arguments.totalReceptores}''');
+    }
+
+    if (arguments is ComunicationChatData) {
+      // ✅ Argumento correcto desde navegación normal
+      comunication = arguments.comunicacion;
+      _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
+      logger.i(
+          '📨 [PersonalComunicationChatController] Argumentos desde ComunicationChatData');
+    } else if (arguments is PersonalComunication) {
+      // ✅ Argumento desde notificación - necesitamos extraer idPersonaEstudiante
+      comunication = arguments;
+
+      logger.i(
+          '''🔍 [PersonalComunicationChatController] DEBUGGING PersonalComunication directo:
+         • idEncabezado: ${arguments.idEncabezado}
+         • asunto: ${arguments.asunto}
+         • idemisor: ${arguments.idemisor}
+         • comunicacionesDetalle: ${arguments.comunicacionesDetalle?.length ?? 0} elementos
+         • Primera detail idreceptor2: ${arguments.comunicacionesDetalle?.isNotEmpty == true ? arguments.comunicacionesDetalle![0].idreceptor2 : 'N/A'}''');
+
+      // Para notificaciones, buscamos el idreceptor2 del primer destinatario válido
+      final comunicacionesDetalle = arguments.comunicacionesDetalle ?? [];
+      ComunicacionesDetalle? validDestination;
+
+      // ✅ DEBUGGING: Mostrar todos los detalles para encontrar el problema
+      logger.i('🔍 [DEBUG] Analizando comunicacionesDetalle:');
+      for (int i = 0; i < comunicacionesDetalle.length; i++) {
+        final detalle = comunicacionesDetalle[i];
+        logger.i('''
+                  [$i] receptor: ${detalle.receptor}
+                  [$i] idreceptor2: ${detalle.idreceptor2}
+                  [$i] receptor2: ${detalle.receptor2}''');
+      }
+
+      // Buscar un destinatario con idreceptor2 válido de forma segura
+      if (comunicacionesDetalle.isNotEmpty) {
+        try {
+          validDestination = comunicacionesDetalle.firstWhere(
+            (detalle) =>
+                detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
+          );
+        } catch (e) {
+          // Si no hay ninguno válido, usar el primero disponible
+          validDestination = comunicacionesDetalle.first;
+          logger.w(
+              '⚠️ No hay destinatarios válidos, usando el primero: idreceptor2 = ${validDestination.idreceptor2}');
+        }
+      }
+
+      _setIdPersonaEstudiante(validDestination?.idreceptor2 ?? 0);
+      if (idPersonaEstudiante == 0) {
+        // En este caso, podemos usar el idemisor como fallback para chats personales
+        _setIdPersonaEstudiante(arguments.idemisor ?? 0);
+      }
+    } else if (arguments.runtimeType.toString() == 'ModulesResponse') {
+      // ✅ CASO ESPECIAL: ModulesResponse heredado del dashboard
+      logger.w(
+          '⚠️ [PersonalComunicationChatController] Detectado ModulesResponse - buscando datos de notificación');
+
+      // Buscar los datos de notificación en GlobalMemory
+      final notificationData = GlobalMemory.to.dataNotification;
+      if (notificationData != null &&
+          notificationData.datos is PersonalComunication) {
+        logger.i(
+            '🔧 [PersonalComunicationChatController] Usando datos de notificación encontrados');
+        comunication = notificationData.datos as PersonalComunication;
+
+        // Extraer idPersonaEstudiante de forma segura
+        final comunicacionesDetalle = comunication.comunicacionesDetalle ?? [];
+        ComunicacionesDetalle? validDestination;
+
+        if (comunicacionesDetalle.isNotEmpty) {
+          try {
+            validDestination = comunicacionesDetalle.firstWhere(
+              (detalle) =>
+                  detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
+            );
+          } catch (e) {
+            validDestination = comunicacionesDetalle.first;
+          }
+        }
+
+        _setIdPersonaEstudiante(
+            validDestination?.idreceptor2 ?? comunication.idemisor ?? 0);
+        logger.i(
+            '''📨 [PersonalComunicationChatController] Extraído desde notificación:
+           • idEncabezado: ${comunication.idEncabezado}
+           • idPersonaEstudiante: $idPersonaEstudiante''');
+      } else {
+        logger.e(
+            '❌ [PersonalComunicationChatController] No se encontraron datos de notificación válidos');
+        showSnackBar('Error: No se encontraron datos de comunicación',
+            type: TypeSnackBar.error);
+        Get.back();
+        return;
+      }
+    } else {
+      // ✅ Tipo no soportado - error controlado
+      logger.e(
+          '''❌ [PersonalComunicationChatController] Tipo de argumento no soportado: ${arguments.runtimeType}
+      ❌ [PersonalComunicationChatController] Contenido del argumento: $arguments''');
+
+      // Intentar extraer información útil si es un Map u otro tipo
+      if (arguments is Map) {
+        logger.e(
+            '❌ [PersonalComunicationChatController] Es un Map con keys: ${arguments.keys}');
+        // Si contiene una comunicación, extraerla
+        if (arguments.containsKey('comunicacion') &&
+            arguments['comunicacion'] is PersonalComunication) {
+          comunication = arguments['comunicacion'] as PersonalComunication;
+          _setIdPersonaEstudiante(
+              arguments['idPersonaEstudiante'] as int? ?? 0);
+          logger.i(
+              '🔧 [PersonalComunicationChatController] Extraído de Map - comunicación encontrada');
+
+          // Continuar con la inicialización
+          logger.i(
+              '📨 [PersonalComunicationChatController] Inicializado correctamente desde Map:');
+          logger.i('   • idEncabezado: ${comunication.idEncabezado}');
+          logger.i('   • idPersonaEstudiante: $idPersonaEstudiante');
+
+          // ✅ NUEVO: Determinar qué método usar basado en el contexto
+          if (idPersonaEstudiante > 0) {
+            // Es un chat individual - usar endpoint específico /respuestas
+            logger
+                .i('🎯 Chat individual detectado - usando loadChatMessages()');
+            loadChatMessages();
+          } else {
+            // Es una comunicación normal - usar endpoint /detalle
+            logger.i('📄 Comunicación normal detectada - usando getDetail()');
+            getDetail();
+          }
+
+          super.onInit();
+          return;
+        }
+      }
+
+      // Si llegamos aquí, realmente no podemos manejar el argumento
+      showSnackBar(
+          'Error: Datos de comunicación inválidos - Tipo: ${arguments.runtimeType}',
+          type: TypeSnackBar.error);
+      Get.back();
+      return;
+    }
+
+    logger.i(
+        '''📨 [PersonalComunicationChatController] Inicializado correctamente:
+       • idEncabezado: ${comunication.idEncabezado}
+       • idPersonaEstudiante: $idPersonaEstudiante''');
+
+    // ✅ NUEVO: Determinar qué método usar basado en el contexto
+    if (idPersonaEstudiante > 0) {
+      // Es un chat individual - usar endpoint específico /respuestas
+      logger.i('🎯 Chat individual detectado - usando loadChatMessages()');
+      loadChatMessages();
+    } else {
+      // Es una comunicación normal - usar endpoint /detalle
+      logger.i('📄 Comunicación normal detectada - usando getDetail()');
+      getDetail();
+    }
+
     super.onInit();
   }
 
@@ -201,27 +398,152 @@ class PersonalComunicationChatController extends GetxController {
     );
   }
 
+  /// Carga los mensajes del chat individual usando el endpoint correcto /respuestas
+  Future<void> loadChatMessages() async {
+    try {
+      isLoading.value = true;
+
+      // ✅ FIX: Obtener idEmisor de forma segura
+      final idEmisor =
+          comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
+
+      logger.i(
+          '''🔍 [PersonalComunicationChatController] Cargando mensajes del chat:
+         • idEncabezado: ${comunication.idEncabezado}
+         • idPersonaEstudiante: $idPersonaEstudiante
+         • idemisor: ${comunication.idemisor}
+         • idEmisor (calculado): $idEmisor''');
+
+      final chatResponse = await pcp.getChatIndividual(
+        idComunicacion: comunication.idEncabezado!,
+        idPersonaEstudiante: idPersonaEstudiante,
+        idEmisor: idEmisor,
+        token: dashboardController.modules.token,
+      );
+
+      if (chatResponse.ok == true) {
+        messagesWidget.clear();
+        respuestas.clear();
+
+        // ✅ NUEVO: Convertir ChatIndividual a Respuesta para compatibilidad
+        if (chatResponse.datos?.isNotEmpty == true) {
+          respuestas = chatResponse.datos!.map((chatItem) {
+            return Respuesta(
+              id: chatItem.id,
+              comentario: chatItem.comentario,
+              fechaCreacion: chatItem.fechaCreacion,
+              nombres: chatItem.respuestaDocente
+                  ? chatItem.nombresDocente
+                  : chatItem.nombres,
+              respuestaDocente: chatItem.respuestaDocente,
+              idPersonaRepresentante: chatItem.idPersonaRepresentante,
+              subRespuestas: chatItem.subRespuestas.map((subResp) {
+                return Respuesta(
+                  id: subResp.id,
+                  comentario: subResp.comentario,
+                  fechaCreacion: subResp.fechaCreacion,
+                  nombres: subResp.nombres,
+                  respuestaDocente: subResp.respuestaDocente,
+                  subRespuestas: [],
+                );
+              }).toList(),
+            );
+          }).toList();
+        }
+
+        logger.i('''📊 [PersonalComunicationChat] Mensajes del chat cargados:
+           • Total mensajes: ${respuestas.length}''');
+
+        loadHistory();
+      } else {
+        logger
+            .e('❌ Error en la respuesta del chat: ${chatResponse.observacion}');
+        showSnackBar(chatResponse.observacion ?? 'Error al cargar los mensajes',
+            type: TypeSnackBar.warning);
+      }
+    } catch (e, s) {
+      logger.e('❌ Error cargando mensajes del chat: $e');
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "loadChatMessages",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "loadChatMessages personal chat",
+          token: dashboardController.modules.token);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   /// Carga el historial de mensajes de la comunicación actual desde el servidor
+  ///
+  /// ⚠️ MÉTODO LEGACY: Solo se mantiene para compatibilidad.
+  /// El método preferido es loadChatMessages() que usa el endpoint /respuestas
   Future<void> getDetail() async {
     try {
       isLoading.value = true;
 
+      logger.i('''🔍 [PersonalComunicationChatController] Iniciando getDetail:
+         idEncabezado: ${comunication.idEncabezado}
+         isPersonal: ${(comunication.isPersonal ?? false) ? 1 : 0}
+         idPersonaEstudiante: $idPersonaEstudiante
+         idCategoria: ${comunication.idcategoria}
+         idemisor: ${comunication.idemisor}''');
+
       var response = await pcp.getDetailComunication(
         idEncabezado: comunication.idEncabezado!,
         isPersonal: (comunication.isPersonal ?? false) ? 1 : 0,
-        // isPersonal: 0,
         idCategoria: comunication.idcategoria ?? 0,
         idemisor: comunication.idemisor ?? 0,
         token: dashboardController.modules.token,
       );
-      if (response.ok) {
+      if (response.ok == true) {
         // for (var element in messagesWidget) {
         //   element.animationController?.dispose();
         // }
         messagesWidget.clear();
         respuestas.clear();
-        respuestas = response.datos;
+
+        // Extraer respuestas del primer objeto de la lista
+        if (response.datos?.isNotEmpty == true) {
+          respuestas = response.datos!.first.respuestas ?? [];
+        }
+
         isLoading.value = false;
+
+        // 📝 Imprimir cada elemento de los datos de forma legible
+        logger.i('''📊 [PersonalComunicationChat] Detalle de respuesta recibida:
+           • Total elementos en datos: ${response.datos?.length ?? 0}''');
+
+        if (response.datos?.isNotEmpty == true) {
+          for (int i = 0; i < response.datos!.length; i++) {
+            final comunicacion = response.datos![i];
+            logger.i('''
+                📋 Comunicación [$i]:
+                • idEncabezado: ${comunicacion.idEncabezado}
+                • asunto: ${comunicacion.asunto}
+                • idcategoria: ${comunicacion.idcategoria}
+                • Total respuestas: ${comunicacion.respuestas?.length ?? 0}''');
+
+            // Mostrar algunas respuestas si existen
+            if (comunicacion.respuestas?.isNotEmpty == true) {
+              logger.i('      🗨️ Primeras respuestas:');
+              final respuestasAMostrar = comunicacion.respuestas!.take(3);
+              for (int j = 0; j < respuestasAMostrar.length; j++) {
+                final resp = respuestasAMostrar.elementAt(j);
+                logger.i(
+                    '         [$j] ID: ${resp.id} | nombres: ${resp.nombres} | comentario: ${resp.comentario?.substring(0, resp.comentario!.length > 50 ? 50 : resp.comentario!.length)}${resp.comentario!.length > 50 ? '...' : ''}');
+              }
+              if (comunicacion.respuestas!.length > 3) {
+                logger.i(
+                    '         ... y ${comunicacion.respuestas!.length - 3} respuestas más');
+              }
+            }
+          }
+        }
 
         loadHistory();
       } else {
@@ -280,17 +602,21 @@ class PersonalComunicationChatController extends GetxController {
       var resStudenOrRepre = respuestas
           .firstWhereOrNull((element) => element.id == idRespuestaAux);
 
+      // ✅ FIX: Obtener idEmisor de forma segura
+      final idEmisor =
+          comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
+
       var response = await pcp.sendResponseComunication(
-          idEmisor: comunication.idemisor!,
+          idEmisor: idEmisor,
           idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
-          idPersonaEstudiante: resStudenOrRepre?.idPersonaEstudiante ?? 0,
+          idPersonaEstudiante: idPersonaEstudiante,
           idPersonaRepresentante: resStudenOrRepre?.idPersonaRepresentante ?? 0,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.idEncabezado!,
           comentario: text,
           idRespuesta: idRespuestaAux);
 
-      if (response.ok) {
+      if (response.ok == true) {
         // Auto-scroll después de enviar exitosamente
         scrollToTop();
         return [true];
@@ -303,6 +629,7 @@ class PersonalComunicationChatController extends GetxController {
         return [false, idRespuestaAux];
       }
     } catch (e, s) {
+      logger.e('❌ [sendComunication] Excepción: $e');
       if (kDebugMode) {
         print(e);
       }

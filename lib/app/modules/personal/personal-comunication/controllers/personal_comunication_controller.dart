@@ -260,14 +260,20 @@ class PersonalComunicationController extends GetxController {
       // await 1.delay();
 
       // 🐛 DEBUG: Parametros enviados al API para REPRESENTANTE
-      _logger.d('📤 FETCH COMUNICACIONES REPRESENTANTE');
-      _logger.d('🔹 isPersonal: 0 (comunicaciones de representantes)');
-      _logger.d(
-          '🔹 categoria: ${categorySelectedRepre.value} (0=todas, 1=recibidas, 2=enviadas)');
-      _logger.d('🔹 idpersona: ${GlobalMemory.to.institution.idpersona}');
-      _logger.d('🔹 search: "${searchController.text}"');
-      _logger.d('🔹 page: $page');
-      _logger.d('🔹 token: ${dashboardController.modules.token}');
+      _logger.w('''
+📤 FETCH COMUNICACIONES REPRESENTANTE:
+ • isPersonal: 0 (comunicaciones de representantes)
+ • categoria: ${categorySelectedRepre.value} (0=todas, 1=recibidas, 2=enviadas)  
+ • tipo: ${typeSelectedRepre.value}
+ • prioridad: ${prioritySelectedRepre.value}
+ • archivo: ${fileSelectedRepre.value}
+ • idinstitucion: ${GlobalMemory.to.institution.idinstitucion}
+ • idperiodo: ${GlobalMemory.to.periodSelected.idperiodo}
+ • idpersona: ${GlobalMemory.to.institution.idpersona}
+ • search: "${searchController.text}"
+ • page: $page
+ • token: ${dashboardController.modules.token.substring(0, 20)}...
+      ''');
 
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
@@ -285,9 +291,13 @@ class PersonalComunicationController extends GetxController {
       );
       if (response.ok ?? false) {
         // 🐛 DEBUG: Respuesta del API para REPRESENTANTE
-        _logger.d('📥 RESPUESTA COMUNICACIONES REPRESENTANTE');
-        _logger.d('🔹 ok: ${response.ok}');
-        _logger.d('🔹 total comunicaciones: ${response.datos?.length ?? 0}');
+        _logger.w('''
+📥 RESPUESTA COMUNICACIONES REPRESENTANTE:
+ • Status: ${(response.ok ?? false) ? "✅ OK" : "❌ ERROR"}
+ • Total comunicaciones recibidas: ${response.datos?.length ?? 0}
+ • Observación: ${response.observacion ?? "Sin observación"}
+ • Página actual: $page
+        ''');
 
         if (response.datos?.isNotEmpty == true) {
           // Debug de las primeras 3 comunicaciones para verificar clasificación
@@ -333,6 +343,14 @@ class PersonalComunicationController extends GetxController {
           noMoreData = true;
         }
       } else {
+        _logger.w('''
+❌ RESPUESTA FALLIDA COMUNICACIONES REPRESENTANTE:
+ • Status: ❌ ERROR
+ • Exit: ${response.exit}
+ • Observación: ${response.observacion ?? "Sin observación específica"}
+ • Página intentada: $page
+        ''');
+        
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -340,6 +358,14 @@ class PersonalComunicationController extends GetxController {
         }
       }
     } catch (e, s) {
+      _logger.e('''
+💥 ERROR EXCEPCIÓN COMUNICACIONES REPRESENTANTE:
+ • Error: $e
+ • Tipo: ${e.runtimeType}
+ • Página intentada: $page
+ • StackTrace: ${s.toString().substring(0, 200)}...
+      ''');
+      
       if (kDebugMode) {
         print('❌ Error en fetchComunicationsRepre: $e');
         print('📍 StackTrace: $s');
@@ -386,14 +412,20 @@ class PersonalComunicationController extends GetxController {
       isLoadingPerso.value = true;
 
       // 🐛 DEBUG: Parametros enviados al API para PERSONAL
-      _logger.d('📤 FETCH COMUNICACIONES PERSONAL');
-      _logger.d('🔹 isPersonal: 1 (comunicaciones del docente)');
-      _logger.d(
-          '🔹 categoria: ${categorySelectedPerso.value} (0=todas, 1=recibidas, 2=enviadas)');
-      _logger.d('🔹 idpersona: ${GlobalMemory.to.institution.idpersona}');
-      _logger.d('🔹 search: "${searchControllerPerso.text}"');
-      _logger.d('🔹 page: $pagePerso');
-      _logger.d('🔹 token: ${dashboardController.modules.token}');
+      _logger.w('''
+📤 FETCH COMUNICACIONES PERSONAL:
+ • isPersonal: 1 (comunicaciones del docente)
+ • categoria: ${categorySelectedPerso.value} (0=todas, 1=recibidas, 2=enviadas)
+ • tipo: ${typeSelectedPerso.value}
+ • prioridad: ${prioritySelectedPerso.value}
+ • archivo: ${fileSelectedPerso.value}
+ • idinstitucion: ${GlobalMemory.to.institution.idinstitucion}
+ • idperiodo: ${GlobalMemory.to.periodSelected.idperiodo}
+ • idpersona: ${GlobalMemory.to.institution.idpersona}
+ • search: "${searchControllerPerso.text}"
+ • page: $pagePerso
+ • token: ${dashboardController.modules.token.substring(0, 20)}...
+      ''');
 
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
@@ -411,9 +443,13 @@ class PersonalComunicationController extends GetxController {
       );
       if (response.ok ?? false) {
         // 🐛 DEBUG: Respuesta del API para PERSONAL
-        _logger.d('📥 RESPUESTA COMUNICACIONES PERSONAL');
-        _logger.d('🔹 ok: ${response.ok}');
-        _logger.d('🔹 total comunicaciones: ${response.datos?.length ?? 0}');
+        _logger.w('''
+📥 RESPUESTA COMUNICACIONES PERSONAL:
+ • Status: ${(response.ok ?? false) ? "✅ OK" : "❌ ERROR"}
+ • Total comunicaciones recibidas: ${response.datos?.length ?? 0}
+ • Observación: ${response.observacion ?? "Sin observación"}
+ • Página actual: $pagePerso
+        ''');
 
         if (response.datos?.isNotEmpty == true) {
           // Debug de las primeras 3 comunicaciones para verificar clasificación
@@ -458,6 +494,14 @@ class PersonalComunicationController extends GetxController {
           noMoreDataPerso = true;
         }
       } else {
+        _logger.w('''
+❌ RESPUESTA FALLIDA COMUNICACIONES PERSONAL:
+ • Status: ❌ ERROR
+ • Exit: ${response.exit}
+ • Observación: ${response.observacion ?? "Sin observación específica"}
+ • Página intentada: $pagePerso
+        ''');
+        
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -465,6 +509,14 @@ class PersonalComunicationController extends GetxController {
         }
       }
     } catch (e, s) {
+      _logger.e('''
+💥 ERROR EXCEPCIÓN COMUNICACIONES PERSONAL:
+ • Error: $e
+ • Tipo: ${e.runtimeType}
+ • Página intentada: $pagePerso
+ • StackTrace: ${s.toString().substring(0, 200)}...
+      ''');
+      
       if (kDebugMode) {
         print('❌ Error en fetchComunicationsPerso: $e');
         print('📍 StackTrace: $s');

@@ -65,8 +65,8 @@ class ComunicationChatController extends GetxController {
         history.add(_buildTimeSeparator(currentDateTime));
       }
 
-      // Determinar el nombre a mostrar
-      String currentDisplayName = isMyMsg ? "Yo" : (m.nombres ?? "desconocido");
+      // Determinar el nombre a mostrar (usar siempre el nombre del backend)
+      String currentDisplayName = m.nombres ?? "desconocido";
 
       // Solo mostrar nombre si es diferente al anterior Y no hay separador de tiempo
       // (los separadores "resetean" la necesidad de mostrar nombres)
@@ -88,9 +88,11 @@ class ComunicationChatController extends GetxController {
       previousDateTime = currentDateTime;
     }
 
-    // Insertar en orden inverso (más recientes primero)
-    for (var element in history.reversed) {
-      messagesWidget.insert(0, element);
+    // Insertar en orden normal (separadores en la posición correcta)
+    // Los mensajes más antiguos van al final de la lista visual
+    // antes history.reversed y messagesWidgent.insert(0, history.reversed);
+    for (var element in history) {
+      messagesWidget.add(element);
     }
   }
 
@@ -335,20 +337,18 @@ class ComunicationChatController extends GetxController {
     // Agregar la respuesta a la lista local
     respuestas.add(respuesta);
 
-    // Determinar el nombre del mensaje anterior (el que está en posición 0 de la lista visual)
+    // Determinar el nombre del mensaje anterior (el último en la lista visual)
     String? previousName;
     if (messagesWidget.isNotEmpty) {
-      final previousMessage = messagesWidget[0];
-      // Si el mensaje anterior era mío, usar "Yo", sino usar el nombre real
-      previousName =
-          previousMessage.isMyMessage ? "Yo" : previousMessage.r.nombres;
+      final previousMessage = messagesWidget.last;
+      // Usar el nombre real del mensaje anterior
+      previousName = previousMessage.r.nombres;
     }
 
     final isMyMsg = respuesta.respuestaDocente! ? false : true;
 
-    // Agregar el nuevo mensaje a la UI
-    messagesWidget.insert(
-      0,
+    // Agregar el nuevo mensaje al final de la UI (orden cronológico)
+    messagesWidget.add(
       ChatMessage(
         isRespondable: !isMyMsg,
         fn: fn,

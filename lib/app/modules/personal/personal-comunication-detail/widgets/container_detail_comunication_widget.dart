@@ -157,43 +157,39 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-                    if (pc.getComunication.totalReceptores != 1) ...[
-                      const SizedBox(width: 5),
-                      // icon button por view students
-                      SizedBox(
-                        width: 150,
-                        height: 35,
-                        child: TextButton(
-                          style: ButtonStyle(
-
-                              // padding: MaterialStateProperty.all(const EdgeInsets.all(20)),
-                              backgroundColor: WidgetStateProperty.all(
-                                  Get.theme.colorScheme.onPrimaryContainer),
-                              foregroundColor: WidgetStateProperty.all(
-                                  Get.theme.colorScheme.surface)),
-                          // backgroundColor: Get.theme.colorScheme.onPrimaryContainer,
-                          onPressed: () => modalBottomViewStudents(context,
-                              students:
-                                  pc.getComunication.comunicacionesDetalle!,
-                              info: InfoPeopleComunicationWidget(
-                                  read: pc.getComunication.totalVistos ?? 0,
-                                  movil: pc.getComunication.totalMovil ?? 0,
-                                  web: pc.getComunication.totalWeb ?? 0,
-                                  dontRead:
-                                      pc.getComunication.totalNoVistos ?? 0)),
-                          child: Text(pc.getComunication.isPersonal == null
-                              ? Get.find<PersonalComunicationController>()
-                                      .isPersonal
-                                  ? "ver personal"
-                                  : "ver estudiantes"
-                              : pc.getComunication.isPersonal!
-                                  ? "ver personal"
-                                  : "ver estudiantes"),
-                          // text: "ver personas",
-                          // fontSize: 12,
-                        ),
-                      )
-                    ]
+                    // Mostrar estadísticas siempre (tanto para individuales como grupales)
+                    const SizedBox(width: 5),
+                    // Botón para ver estadísticas detalladas
+                    SizedBox(
+                      width: 150,
+                      height: 35,
+                      child: TextButton(
+                        style: ButtonStyle(
+                            backgroundColor: WidgetStateProperty.all(
+                                Get.theme.colorScheme.onPrimaryContainer),
+                            foregroundColor: WidgetStateProperty.all(
+                                Get.theme.colorScheme.surface)),
+                        onPressed: () => modalBottomViewStudents(context,
+                            students:
+                                pc.getComunication.comunicacionesDetalle ?? [],
+                            info: InfoPeopleComunicationWidget(
+                                read: pc.getComunication.totalVistos ?? 0,
+                                movil: pc.getComunication.totalMovil ?? 0,
+                                web: pc.getComunication.totalWeb ?? 0,
+                                dontRead:
+                                    pc.getComunication.totalNoVistos ?? 0)),
+                        child: Text(pc.getComunication.totalReceptores == 1
+                            ? "ver estado"
+                            : pc.getComunication.isPersonal == null
+                                ? Get.find<PersonalComunicationController>()
+                                        .isPersonal
+                                    ? "ver personal"
+                                    : "ver estudiantes"
+                                : pc.getComunication.isPersonal!
+                                    ? "ver personal"
+                                    : "ver estudiantes"),
+                      ),
+                    )
                   ],
                 ),
               ),

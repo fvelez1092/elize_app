@@ -24,19 +24,22 @@ class QualificationResponseModel {
     this.verNotas,
   });
 
-  factory QualificationResponseModel.fromJson(Map<String, dynamic> json) => QualificationResponseModel(
+  factory QualificationResponseModel.fromJson(Map<String, dynamic> json) =>
+      QualificationResponseModel(
         ok: json["ok"],
         observacion: json["observacion"],
-        datos: json["datos"] == null ? null : QualificationData.fromJson(json["datos"]),
+        datos: json["datos"] == null
+            ? null
+            : QualificationData.fromJson(json["datos"]),
         verNotas: json["ver_notas"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //       "ok": ok,
-  //       "observacion": observacion,
-  //       "datos": datos?.toJson(),
-  //       "ver_notas": verNotas,
-  //     };
+  Map<String, dynamic> toJson() => {
+        "ok": ok,
+        "observacion": observacion,
+        "datos": datos?.toJson(),
+        "ver_notas": verNotas,
+      };
 }
 
 class QualificationData {
@@ -54,22 +57,27 @@ class QualificationData {
     this.decimals,
   });
 
-  factory QualificationData.fromJson(Map<String, dynamic> json) => QualificationData(
+  factory QualificationData.fromJson(Map<String, dynamic> json) =>
+      QualificationData(
         estudiantes: json["estudiantes"] == null
             ? []
-            : List<Estudiante>.from(json["estudiantes"]!.map((x) => Estudiante.fromJson(x))),
+            : List<Estudiante>.from(
+                json["estudiantes"]!.map((x) => Estudiante.fromJson(x))),
         notaMinima: json["notaMinima"],
         notaMaxima: json["notaMaxima"],
-        totales: json["totales"] == null ? null : Totales.fromJson(json["totales"]),
+        totales:
+            json["totales"] == null ? null : Totales.fromJson(json["totales"]),
         decimals: json["decimales"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //       "estudiantes": estudiantes == null ? [] : List<dynamic>.from(estudiantes!.map((x) => x.toJson())),
-  //       "notaMinima": notaMinima,
-  //       "notaMaxima": notaMaxima,
-  //       "totales": totales?.toJson(),
-  //     };
+  Map<String, dynamic> toJson() => {
+        "estudiantes": estudiantes == null
+            ? []
+            : List<dynamic>.from(estudiantes!.map((x) => x.toJson())),
+        "notaMinima": notaMinima,
+        "notaMaxima": notaMaxima,
+        "totales": totales?.toJson(),
+      };
 }
 
 class Estudiante {
@@ -104,22 +112,45 @@ class Estudiante {
     this.entrego = false,
   });
 
+  Map<String, dynamic> toJson() => {
+        "idMatricula": idmatricula,
+        "estudiante": estudiante,
+        "comentarioIcono": comentarioIcono,
+        "comentario": comentario,
+        "archivoIcono": archivoIcono,
+        "archivo": archivos == null
+            ? []
+            : List<dynamic>.from(archivos!.map((x) => x.toJson())),
+        "calificacion": calificacion,
+        "observacion": observacion,
+        "foto": image?.toJson(),
+        "habilitarDeber": habilitarDeber,
+        "habilitarPlazo": habilitarPlazoExtendido,
+        "fechaExtendida": fechaDeberExtendido?.toIso8601String(),
+        "entregado": entrego,
+      };
+
   factory Estudiante.fromJson(Map<String, dynamic> jsonn) => Estudiante(
         idmatricula: jsonn["idMatricula"],
         estudiante: jsonn["estudiante"],
-        image: jsonn["foto"] != null && jsonn["foto"]["nombre"] != null ? MyFiles.fromJson(jsonn["foto"]) : null,
+        image: jsonn["foto"] != null && jsonn["foto"]["nombre"] != null
+            ? MyFiles.fromJson(jsonn["foto"])
+            : null,
         comentarioIcono: jsonn["comentarioIcono"],
         comentario: jsonn["comentario"],
         archivoIcono: jsonn["archivoIcono"],
         archivos: jsonn["archivo"] == null
             ? []
-            : List<MyFiles>.from(json.decode(jsonn["archivo"]).map((x) => MyFiles.fromJson(x))),
+            : List<MyFiles>.from(
+                json.decode(jsonn["archivo"]).map((x) => MyFiles.fromJson(x))),
         calificacion: jsonn["calificacion"],
         // calificacion: "7.50",
         observacion: jsonn["observacion"],
         habilitarDeber: jsonn["habilitarDeber"],
         habilitarPlazoExtendido: jsonn["habilitarPlazo"],
-        fechaDeberExtendido: jsonn["fechaExtendida"] == null ? null : DateTime.parse(jsonn["fechaExtendida"]),
+        fechaDeberExtendido: jsonn["fechaExtendida"] == null
+            ? null
+            : DateTime.parse(jsonn["fechaExtendida"]),
         entrego: jsonn["entregado"] ?? false,
       );
 
@@ -161,9 +192,9 @@ class Totales {
         calificado: json["calificado"],
       );
 
-  // Map<String, dynamic> toJson() => {
-  //       "promedio": promedio,
-  //       "entregado": entregado,
-  //       "calificado": calificado,
-  //     };
+  Map<String, dynamic> toJson() => {
+        "promedio": promedio,
+        "entregado": entregado,
+        "calificado": calificado,
+      };
 }

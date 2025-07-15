@@ -1,4 +1,4 @@
-import 'package:elize/app/data/providers/personal/comunication/personal_comunication_chat_provider.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:get/get.dart';
 
@@ -7,7 +7,7 @@ class PersonalComunicationChatBinding extends Bindings {
   void dependencies() {
     Get.put<PersonalComunicationChatController>(
       PersonalComunicationChatController(
-        pcp: Get.put(PersonalComunicationChatProvider()),
+        pcp: Get.put(PersonalComunicationProvider()),
       ),
     );
   }

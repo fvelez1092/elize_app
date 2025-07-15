@@ -35,18 +35,12 @@ class FilterComunicationProvider extends GetConnect {
     // Configurar URL base y timeout
     _configureBaseUrl();
     httpClient.timeout = const Duration(seconds: timeout);
-
-    // Log de configuración inicial
-    _logger.i('🔧 FilterComunicationProvider inicializado');
-    _logger.i('🌐 Base URL: ${httpClient.baseUrl}');
   }
 
   /// Configura la URL base del cliente HTTP
   void _configureBaseUrl() {
     final apiUrl = GlobalMemory.to.apiUrl;
     if (apiUrl.isEmpty) {
-      _logger.w(
-          '⚠️ GlobalMemory.apiUrl está vacío al configurar FilterComunicationProvider');
       // Usar URL por defecto como fallback
       httpClient.baseUrl = 'https://api.elize.com.ec$comunicationPersonalUrl';
     } else {
@@ -65,8 +59,6 @@ class FilterComunicationProvider extends GetConnect {
     required int idinstitucion,
   }) async {
     try {
-      _logger.d('🔍 Obteniendo filtros para institución: $idinstitucion');
-
       final response = await get(
         '/filtros?idinstitucion=$idinstitucion',
         headers: {
@@ -89,8 +81,6 @@ class FilterComunicationProvider extends GetConnect {
         _logger.e('❌ Response body es null en getFiltros');
         throw Exception('Response body es null');
       }
-
-      _logger.d('✅ Filtros obtenidos exitosamente');
       return response.body;
     } catch (e) {
       _logger.e('❌ Error al obtener filtros: $e');

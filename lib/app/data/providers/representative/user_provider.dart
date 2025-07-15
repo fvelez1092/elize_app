@@ -8,10 +8,32 @@ class UserProvider extends GetConnect {
   @override
   void onInit() {
     httpClient.defaultDecoder = (map) {
-      // print(map);
-      return LoginResponse.fromJson(map);
-
-      // return User.fromJson(map);
+      // 🛠️ FIX: Manejar tanto objetos como arrays del servidor
+      try {
+        // Si es un Map, procesarlo normalmente
+        if (map is Map<String, dynamic>) {
+          return LoginResponse.fromJson(map);
+        }
+        // Si es una List, devolver el primer elemento si existe
+        else if (map is List && map.isNotEmpty && map.first is Map<String, dynamic>) {
+          return LoginResponse.fromJson(map.first as Map<String, dynamic>);
+        }
+        // Si es una List vacía o de otro tipo, crear respuesta vacía
+        else {
+          return LoginResponse(
+            ok: false, 
+            observacion: 'Respuesta inesperada del servidor',
+            instituciones: [],
+          );
+        }
+      } catch (e) {
+        // En caso de error, crear respuesta de error
+        return LoginResponse(
+          ok: false, 
+          observacion: 'Error procesando respuesta: $e',
+          instituciones: [],
+        );
+      }
     };
     httpClient.timeout = const Duration(seconds: timeout);
   }

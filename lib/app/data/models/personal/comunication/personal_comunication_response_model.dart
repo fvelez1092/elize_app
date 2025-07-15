@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
@@ -299,16 +300,24 @@ class PersonalComunication {
     );
   }
 
+  factory PersonalComunication.fromIndividualChatItem(
+      IndividualChatItem individualChatItem) {
+    return PersonalComunication(
+      idEncabezado: individualChatItem.idComunicacion,
+      idemisor: individualChatItem.idEmisor,
+    );
+  }
+
   factory PersonalComunication.fromJson(Map<String, dynamic> json) {
     try {
       return PersonalComunication(
-        idEncabezado: json["idEncabezado"],
+        idEncabezado: json["idEncabezado"] ?? json["idencabezado"],
         // idperiodo: json["idperiodo"],
-        idcategoria: json["idCategoria"],
+        idcategoria: json["idCategoria"] ?? json["idcategoria"],
         // idtipoComunicacion: json["idtipo_comunicacion"],
-        tipoComunicacion: json["tipoComunicacion"],
-        idforma: json["idForma"],
-        idprioridad: json["idPrioridad"],
+        tipoComunicacion: json["tipoComunicacion"] ?? json["tipo_comunicacion"],
+        idforma: json["idForma"] ?? json["idforma"],
+        idprioridad: json["idPrioridad"] ?? json["idprioridad"],
         // idcuandoComunicar: json["idcuando_comunicar"],
         idemisor: json["idemisor"],
         // idrol: json["idrol"],

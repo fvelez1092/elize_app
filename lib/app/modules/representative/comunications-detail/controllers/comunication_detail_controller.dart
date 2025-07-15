@@ -9,6 +9,9 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+var logger = Logger();
 
 class ComunicationDetailController extends GetxController {
   late Comunication comunication;
@@ -68,16 +71,19 @@ class ComunicationDetailController extends GetxController {
       final idPersonaEstudiante =
           dashboardController.representativeSelected!.idpersonaEstudiante;
       final idPersonaRepresentante = GlobalMemory.to.institution.idpersona;
+      final idComunicacion = comunication.id.toString();
+      final idPersonaValidacion = comunication.idPersonaValidacion;
 
-      print("───────────────────────────────────────────────────────────────");
-      print("🔍 OBTENER DETALLE COMUNICACIÓN - PARÁMETROS:");
-      print("   • idPeriodo: $idPeriodo");
-      print("   • idPersonaEstudiante: $idPersonaEstudiante");
-      print("   • idPersonaRepresentante: $idPersonaRepresentante");
-      print("   • idcomunicacion: " + comunication.id.toString());
-      print("   • idPersonaValidacion: " +
-          comunication.idPersonaValidacion.toString());
-      print("───────────────────────────────────────────────────────────────");
+      logger.i('''
+      ───────────────────────────────────────────────────────────────
+      🔍 OBTENER DETALLE COMUNICACIÓN - PARÁMETROS (representante):
+        • idPeriodo: $idPeriodo
+        • idPersonaEstudiante: $idPersonaEstudiante
+        • idPersonaRepresentante: $idPersonaRepresentante
+        • idComunicacion: $idComunicacion
+        • idPersonaValidacion: $idPersonaValidacion
+      ───────────────────────────────────────────────────────────────
+      ''');
 
       var detail = await rComunicationProvider.getDetalle(
           idPeriodo: idPeriodo,
@@ -87,17 +93,18 @@ class ComunicationDetailController extends GetxController {
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!,
           idPersonaValidacion: comunication.idPersonaValidacion);
+
+      // logger.w("Detalle de comunicación obtenido: ${detail.datos}");
+
       // Registrar la respuesta del detalle
-      print("───────────────────────────────────────────────────────────────");
-      print("📊 RESPUESTA DETALLE DE COMUNICACIÓN:");
-      print("   • ok: ${detail.ok}");
-      print("   • exit: ${detail.exit}");
-      print("   • observación: ${detail.observacion}");
-      if (detail.datos != null && detail.datos!.isNotEmpty) {
-        print(
-            "   • idPersonaValidacion en la respuesta: ${detail.datos![0].idPersonaValidacion}");
-      }
-      print("───────────────────────────────────────────────────────────────");
+      logger.i('''
+          ───────────────────────────────────────────────────────────────
+          📊 RESPUESTA DETALLE DE COMUNICACIÓN (representante):
+            • ok: ${detail.ok}
+            • exit: ${detail.exit}
+            • observación: ${detail.observacion}
+          ───────────────────────────────────────────────────────────────
+          ''');
 
       if (detail.ok) {
         // Crear una nueva instancia actualizada con los datos del detalle
@@ -186,5 +193,37 @@ class ComunicationDetailController extends GetxController {
       isLoading.value = false;
       // await EasyLoading.dismiss();
     }
+  }
+
+  /// ✅ FUNCIÓN CENTRALIZADA: Maneja toda la lógica del botón flotante
+  bool shouldShowFloatingButton() {
+    // Lógica simplificada: para representantes, usar directamente puedeResponder
+    bool canRespond = comunication.puedeResponder;
+    bool hasExpiry = comunication.fechaCaducidad != null;
+    bool isExpired = hasExpiry ? comunication.estaVencida : false;
+
+    // Lógica final: mostrar si puede responder Y (no tiene fecha de caducidad O no está vencida)
+    bool shouldShow = canRespond && (!hasExpiry || !isExpired);
+
+    logger.i('''
+🔍 FLOATING BUTTON DEBUG (REPRESENTANTE) - CENTRALIZADO:
+   📊 DATOS DEL BACKEND:
+      • puedeResponder: $canRespond
+      • fechaCaducidad: ${comunication.fechaCaducidad}
+      • estaVencida: $isExpired
+   
+   🧮 LÓGICA CALCULADA:
+      • hasExpiry: $hasExpiry
+      • canRespond: $canRespond
+      • shouldShow: $shouldShow
+   
+   💡 DIAGNÓSTICO:
+      ${canRespond ? '✅ Backend permite responder' : '❌ Backend NO permite responder'}
+      ${hasExpiry ? '⏰ Tiene fecha de caducidad' : '♾️ Sin fecha de caducidad (siempre activa)'}
+      ${isExpired ? '🔒 EXPIRADA - no se puede responder' : '🔓 Activa - se puede responder'}
+      ${shouldShow ? '🟢 BOTÓN SE MOSTRARÁ' : '🔴 BOTÓN NO SE MOSTRARÁ'}
+    ''');
+
+    return shouldShow;
   }
 }

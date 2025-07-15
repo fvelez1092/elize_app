@@ -4,6 +4,7 @@ import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/modules/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
+import 'package:elize/app/modules/personal/individual-chats/controllers/individual_chats_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/const_personal.dart';
@@ -276,28 +277,97 @@ class DashboardController extends GetxController {
         if (Get.focusScope != null) {
           Get.focusScope!.unfocus();
         }
+        
         if (!gotoChat) {
-          // quiere decir que es una comunicacion que me envio un representante porque solo pueden caer dos tipos de comunicaciones
-          // la comunicacion cuando me respondio alguien en el chat, o
-          // la comunicacion que me envio un representante
-          // entonces aqui estoy cuando un repre me envio una comunicacion
-        } else {
-          PersonalComunication comunication = c as PersonalComunication;
-          if (Get.isRegistered<PersonalComunicationChatController>()) {
-            // Get.back();
-            // // // eliminar de memory a el controller PersonalComunicationChatController
-            // // await Get.delete<PersonalComunicationChatController>();
-            // // // eliminar el provedor de ese controlador
-            // // await Get.delete<PersonalComunicationChatProvider>();
-
-            // await 1.delay(); // Espera un momento para asegurar la eliminación
-
-            PersonalComunicationChatController controller = Get.find();
-            controller.comunication = comunication;
-            controller.getDetail();
+          // 📧 COMUNICACIÓN REGULAR - Navegar al detalle de la comunicación
+          if (c is PersonalComunication) {
+            // Comunicación regular del personal - ir al detalle
+            Get.toNamed(Routes.personalComunicationDetail, arguments: {
+              "comunication": c,
+              "isPersonal": true // Asumiendo que es personal cuando llega aquí
+            });
           } else {
-            Get.toNamed(Routes.personalComunicationChat,
-                arguments: comunication);
+            // Si por alguna razón llega otro tipo, mostrar error
+            showSnackBar("Tipo de comunicación no reconocido", 
+                type: TypeSnackBar.error);
+          }
+        } else {
+          // 💬 CHAT BIDIRECCIONAL - Navegar al chat activo
+          if (c is PersonalComunication) {
+            PersonalComunication comunicacion = c;
+            
+            if (kDebugMode) {
+              print('''
+🔍 [DASHBOARD] NAVEGACIÓN DESDE NOTIFICACIÓN (PERSONAL):
+   📊 DATOS RECIBIDOS:
+      • idRepresentative: $idRepresentative
+      • idpersona: $idpersona
+      • idRol: $idRol
+      • comunicacion.idEncabezado: ${comunicacion.idEncabezado}
+      • comunicacion.asunto: "${comunicacion.asunto}"
+              ''');
+            }
+            
+            // ✅ FIX: Extraer idPersonaEstudiante de la notificación de forma segura
+            int? idPersonaEstudiante = idRepresentative;
+            
+            // Si no viene en idRepresentative, extraer del primer destinatario válido
+            if (idPersonaEstudiante == null || idPersonaEstudiante == 0) {
+              final comunicacionesDetalle = comunicacion.comunicacionesDetalle ?? [];
+              if (comunicacionesDetalle.isNotEmpty) {
+                // Buscar un destinatario con idreceptor2 válido
+                try {
+                  final validDestination = comunicacionesDetalle.firstWhere(
+                    (detalle) => detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
+                  );
+                  idPersonaEstudiante = validDestination.idreceptor2;
+                } catch (e) {
+                  // Si no hay ninguno válido, usar el primero disponible
+                  idPersonaEstudiante = comunicacionesDetalle.first.idreceptor2 ?? 0;
+                }
+              }
+            }
+            
+            if (kDebugMode) {
+              print('''
+   🔧 EXTRACCIÓN DE ID ESTUDIANTE:
+      • idPersonaEstudiante extraído: $idPersonaEstudiante
+      • comunicacionesDetalle.length: ${comunicacion.comunicacionesDetalle?.length ?? 0}
+              ''');
+            }
+            
+            // ✅ NUEVA LÓGICA: Usar ComunicationChatData para navegación segura
+            if (idPersonaEstudiante != null && idPersonaEstudiante > 0) {
+              // Crear el wrapper con ambos datos necesarios
+              final chatData = ComunicationChatData(
+                comunicacion: comunicacion,
+                idPersonaEstudiante: idPersonaEstudiante,
+              );
+              
+              if (kDebugMode) {
+                print('✅ [DASHBOARD] Navegando a chat con ComunicationChatData - idPersonaEstudiante: $idPersonaEstudiante');
+              }
+              
+              if (Get.isRegistered<PersonalComunicationChatController>()) {
+                // Si ya existe el controlador del chat, cerrar y reabrir con datos correctos
+                Get.back();
+                Get.toNamed(Routes.personalComunicationChat, arguments: chatData);
+              } else {
+                // Navegar a la vista de chat con los datos completos
+                Get.toNamed(Routes.personalComunicationChat, arguments: chatData);
+              }
+            } else {
+              // Error: no se pudo extraer idPersonaEstudiante
+              if (kDebugMode) {
+                print('❌ [DASHBOARD] No se pudo extraer idPersonaEstudiante válido');
+              }
+              showSnackBar("Error: No se pudo identificar al estudiante de la comunicación", 
+                  type: TypeSnackBar.error);
+            }
+          } else {
+            // Error: intentando acceder a chat con tipo incorrecto
+            showSnackBar("Error al acceder al chat - tipo de comunicación incorrecto", 
+                type: TypeSnackBar.error);
           }
         }
 

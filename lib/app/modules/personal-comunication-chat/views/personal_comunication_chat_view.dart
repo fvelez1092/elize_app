@@ -61,7 +61,7 @@ class PersonalComunicationChatView
                 borderRadius: BorderRadius.circular(50),
               ),
               onTap: () {
-                controller.getDetail();
+                controller.loadChatMessages();
               },
               child: SizedBox(
                 // padding: const EdgeInsets.all(7),

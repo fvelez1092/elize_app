@@ -68,51 +68,53 @@ class StudentPickView extends GetView<StudentPickController> {
                 () => Column(
                   children: [
                     if (controller.searchMultiple ?? false)
-                      Row(
-                        children: [
-                          Obx(() => Checkbox(
-                              value: controller.allStudents.value,
-                              onChanged: (value) =>
-                                  controller.onSelectAllStudents(value!))),
-                          // const SizedBox(width: 5),
-                          Container(
-                              decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onInverseSurface,
-                                borderRadius: BorderRadius.circular(100),
+                      // Solo mostrar "Seleccionar todos" si NO es representante
+                      if (!(controller.isRepresentative ?? false))
+                        Row(
+                          children: [
+                            Obx(() => Checkbox(
+                                value: controller.allStudents.value,
+                                onChanged: (value) =>
+                                    controller.onSelectAllStudents(value!))),
+                            // const SizedBox(width: 5),
+                            Container(
+                                decoration: BoxDecoration(
+                                  color: Get.theme.colorScheme.onInverseSurface,
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                width: Get.height < 700
+                                    ? 40
+                                    : Get.height < 750
+                                        ? 44
+                                        : 48,
+                                height: Get.height < 700
+                                    ? 40
+                                    : Get.height < 750
+                                        ? 44
+                                        : 48,
+                                child: Icon(
+                                  Icons.groups_outlined,
+                                  color: Get.theme.colorScheme.onPrimary,
+                                )),
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  TextSkeletonAnimatedWidet(
+                                      isLoading: false,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15),
+                                      value: controller.title!.split(" ")[1] ==
+                                              "personal"
+                                          ? "Todo el personal"
+                                          : "Todos los estudiantes"),
+                                ],
                               ),
-                              width: Get.height < 700
-                                  ? 40
-                                  : Get.height < 750
-                                      ? 44
-                                      : 48,
-                              height: Get.height < 700
-                                  ? 40
-                                  : Get.height < 750
-                                      ? 44
-                                      : 48,
-                              child: Icon(
-                                Icons.groups_outlined,
-                                color: Get.theme.colorScheme.onPrimary,
-                              )),
-                          const SizedBox(width: 5),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextSkeletonAnimatedWidet(
-                                    isLoading: false,
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 15),
-                                    value: controller.title!.split(" ")[1] ==
-                                            "personal"
-                                        ? "Todo el personal"
-                                        : "Todos los estudiantes"),
-                              ],
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
                     const SizedBox(height: 4),
                     SizedBox(
                       width: double.infinity,
@@ -143,6 +145,11 @@ class StudentPickView extends GetView<StudentPickController> {
                                   : null,
                               initialName:
                                   controller.studentsView[index].nombre[0],
+                              // Usar método personalizado para representantes
+                              onTap: () => controller.isRepresentative == true
+                                  ? controller.onItemSelected(
+                                      controller.studentsView[index])
+                                  : null,
                               // height: 100,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,

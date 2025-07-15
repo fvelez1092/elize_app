@@ -431,8 +431,68 @@ modalBottomViewStudents(
                         const SizedBox(
                           height: 10,
                         ),
-                        ...students.map(
-                            (e) => ItemStudentComunicationWidget(student: e))
+                        // Mostrar estudiantes si hay datos, o mensaje informativo
+                        if (students.isNotEmpty)
+                          ...students.map(
+                              (e) => ItemStudentComunicationWidget(student: e))
+                        else
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(20),
+                            margin: const EdgeInsets.symmetric(vertical: 10),
+                            decoration: BoxDecoration(
+                              color: Get.theme.colorScheme.secondaryContainer,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Get.theme.colorScheme.outline
+                                    .withOpacity(0.2),
+                                width: 1,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  Icons.info_outline,
+                                  size: 48,
+                                  color: Get
+                                      .theme.colorScheme.onSecondaryContainer,
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  'Sin detalles de estadísticas',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Get
+                                        .theme.colorScheme.onSecondaryContainer,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  'No se pudieron cargar los detalles de quién ha visto este mensaje. Es posible que el backend no esté enviando esta información.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Get
+                                        .theme.colorScheme.onSecondaryContainer
+                                        .withOpacity(0.8),
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  '💡 Verifica la conexión o contacta al administrador del sistema.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontStyle: FontStyle.italic,
+                                    color: Get
+                                        .theme.colorScheme.onSecondaryContainer
+                                        .withOpacity(0.7),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                       ],
                     )),
               ],

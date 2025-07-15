@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 /// Widget reutilizable para mostrar una tarjeta de chat activo
 ///
 /// Características:
-/// - Borde naranja delgado cuando hay mensajes no leídos
+/// - Borde naranja delgado cuando hay mensajes no leídos (configurable)
 /// - Avatar con iniciales o imagen
 /// - Información del participante (nombre, rol)
 /// - Último mensaje con timestamp
@@ -16,10 +16,15 @@ class ChatItemWidget extends StatelessWidget {
   final ActiveChat chat;
   final VoidCallback onTap;
 
+  /// Si es false, desactiva el borde naranja para mensajes no leídos
+  /// Mantiene la funcionalidad disponible para uso futuro
+  final bool showUnreadBorder;
+
   const ChatItemWidget({
     super.key,
     required this.chat,
     required this.onTap,
+    this.showUnreadBorder = false, // ✅ Por defecto DESACTIVADO
   });
 
   @override
@@ -36,8 +41,8 @@ class ChatItemWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: Get.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
-          // Borde naranja delgado para mensajes no leídos
-          border: chat.isUnread
+          // ✅ Borde naranja controlable - solo cuando showUnreadBorder es true
+          border: (chat.isUnread && showUnreadBorder)
               ? Border.all(
                   color: Colors.orange,
                   width: 1.5,
@@ -81,7 +86,8 @@ class ChatItemWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.primary.withOpacity(0.1),
         shape: BoxShape.circle,
-        border: chat.isUnread
+        // ✅ Borde del avatar controlable - solo cuando showUnreadBorder es true
+        border: (chat.isUnread && showUnreadBorder)
             ? Border.all(
                 color: Colors.orange,
                 width: 2,
@@ -114,7 +120,10 @@ class ChatItemWidget extends StatelessWidget {
       child: Text(
         initials.toUpperCase(),
         style: TextStyle(
-          color: chat.isUnread ? Colors.orange : Get.theme.colorScheme.primary,
+          // ✅ Color del texto controlable - solo naranja cuando showUnreadBorder es true
+          color: (chat.isUnread && showUnreadBorder)
+              ? Colors.orange
+              : Get.theme.colorScheme.primary,
           fontSize: Get.height < 700 ? 16 : 18,
           fontWeight: FontWeight.bold,
         ),

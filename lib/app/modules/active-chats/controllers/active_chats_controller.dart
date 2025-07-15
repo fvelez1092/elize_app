@@ -6,8 +6,12 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 class ActiveChatsController extends GetxController {
+  // Logger para debugging
+  final Logger _logger = Logger();
+
   /// Lista reactiva de comunicaciones que califican como chats activos
   /// Funciona tanto para representantes/estudiantes como para docentes
   final RxList<dynamic> activeChats = <dynamic>[].obs;
@@ -60,9 +64,14 @@ class ActiveChatsController extends GetxController {
       personalComunicationController =
           Get.find<PersonalComunicationController>();
 
-      // TODO: Implementar listener para cambios en comunicaciones de personal
-      // Nota: PersonalComunicationController no tiene una lista reactiva similar a allComunications
-      // Se necesitaría modificar ese controller para agregar reactividad
+      _logger
+          .i('✅ PersonalComunicationController configurado para chats activos');
+
+      // Nota: Las listas en PersonalComunicationController no son RxList
+      // Por ahora, los chats activos se actualizarán manualmente con refreshActiveChats()
+      // TODO: Considerar convertir las listas a RxList para reactividad automática
+    } else {
+      _logger.w('⚠️ PersonalComunicationController no está registrado');
     }
   }
 
@@ -127,18 +136,7 @@ class ActiveChatsController extends GetxController {
   void _updateActiveChats() {
     List<dynamic> comunicaciones = allComunicationsForChats.toList();
 
-    if (isPersonalUser) {
-      print(
-          '🔥 [CHATS ACTIVOS - DOCENTE] FILTRADO DE COMUNICACIONES (SIN FILTROS):');
-    } else {
-      print(
-          '🔥 [CHATS ACTIVOS - REPRESENTANTE] FILTRADO DE COMUNICACIONES (SIN FILTROS):');
-    }
-
-    print('   📊 Total comunicaciones disponibles: ${comunicaciones.length}');
-
     if (comunicaciones.isNotEmpty) {
-      print('   📋 ANÁLISIS DE COMUNICACIONES:');
       Map<String, int> estadisticasFiltro = {
         'puedeResponder': 0,
         'noPuedeResponder': 0,
@@ -149,31 +147,26 @@ class ActiveChatsController extends GetxController {
         'cumpleCondiciones': 0,
       };
 
-      List<String> muestras = [];
-
       for (int i = 0; i < comunicaciones.length; i++) {
         var comm = comunicaciones[i];
 
         bool puedeResponder, tieneVencimiento, noVencida;
-        String? asunto;
+        // Extraer campos según el tipo de comunicación
         DateTime? fechaCaducidad;
 
-        // Extraer campos según el tipo de comunicación
         if (comm is Comunication) {
           // Para representantes/estudiantes
           puedeResponder = comm.puedeResponder;
           tieneVencimiento = comm.fechaCaducidad != null;
-          noVencida = !comm.estaVencida;
-          asunto = comm.asunto;
           fechaCaducidad = comm.fechaCaducidad;
+          noVencida = !comm.estaVencida;
         } else if (comm is PersonalComunication) {
           // Para docentes
           puedeResponder = comm.enviarRespuesta ?? false;
           tieneVencimiento = comm.fechaCaducidad != null;
           // Calcular si está vencida
-          noVencida = comm.fechaCaducidad?.isAfter(DateTime.now()) ?? false;
-          asunto = comm.asunto;
           fechaCaducidad = comm.fechaCaducidad;
+          noVencida = fechaCaducidad?.isAfter(DateTime.now()) ?? false;
         } else {
           continue; // Tipo desconocido, saltar
         }
@@ -198,27 +191,6 @@ class ActiveChatsController extends GetxController {
           estadisticasFiltro['cumpleCondiciones'] =
               estadisticasFiltro['cumpleCondiciones']! + 1;
         }
-
-        // Muestras (primeras 3 comunicaciones)
-        if (i < 3) {
-          String tipoUsuario = comm is Comunication ? 'REP' : 'DOC';
-          muestras.add(
-              '      📌 ${i + 1}. [$tipoUsuario] "${asunto ?? 'Sin asunto'}"'
-              '\n         ✅ Puede responder: $puedeResponder'
-              '\n         📅 Tiene vencimiento: $tieneVencimiento ($fechaCaducidad)'
-              '\n         ⏰ No vencida: $noVencida'
-              '\n         🎯 VÁLIDO PARA CHAT: $cumpleCondiciones');
-        }
-      }
-
-      print('   📊 ESTADÍSTICAS DE FILTRADO:');
-      estadisticasFiltro.forEach((key, value) {
-        print('      - $key: $value');
-      });
-
-      print('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
-      for (String muestra in muestras) {
-        print(muestra);
       }
     }
 
@@ -226,9 +198,6 @@ class ActiveChatsController extends GetxController {
     final chatsValidos = comunicaciones
         .where((comunicacion) => _esActiveChat(comunicacion))
         .toList();
-
-    print('   🎯 RESULTADO FINAL:');
-    print('      ✅ Chats activos válidos: ${chatsValidos.length}');
 
     if (chatsValidos.isNotEmpty) {
       List<String> ids = chatsValidos.map((c) {
@@ -238,10 +207,23 @@ class ActiveChatsController extends GetxController {
         }
         return 'Unknown';
       }).toList();
-      print('      📋 IDs de chats activos: ${ids.join(', ')}');
+    } else {
+      _logger.w('''❌ NINGUNA comunicación califica como chat activo
+            💡 Revisar criterios de filtrado en _esActiveChat()''');
+
+      for (int i = 0; i < comunicaciones.length && i < 5; i++) {
+        var comm = comunicaciones[i];
+        if (comm is Comunication) {
+          _logger.w('''
+          ❌ CHAT RECHAZADO - Comunicación ${comm.id}:
+          • puedeResponder: ${comm.puedeResponder} (debe ser true)
+          • respuesta: ${comm.respuesta}
+          • enviarRespuesta: ${comm.enviarRespuesta}
+          • estaVencida: ${comm.estaVencida} (debe ser false)
+          • fechaCaducidad: ${comm.fechaCaducidad}''');
+        }
+      }
     }
-    print(
-        '═══════════════════════════════════════════════════════════════════');
 
     // Ordenar por fecha de comunicación (más recientes primero)
     chatsValidos.sort((a, b) {
@@ -273,23 +255,23 @@ class ActiveChatsController extends GetxController {
       // Para representantes/estudiantes
       // 1. Debe poder responder
       if (!comunicacion.puedeResponder) return false;
-      // 2. No debe estar vencida
+      // 2. No debe estar vencida (si tiene fecha de caducidad)
       if (comunicacion.estaVencida) return false;
-      // 3. Debe tener fecha de caducidad
-      if (comunicacion.fechaCaducidad == null) return false;
+      // ✅ FIX: Permitir chats sin fecha de caducidad si pueden responder
+      // Una comunicación con respuesta habilitada puede ser chat activo sin vencimiento
 
       return true;
     } else if (comunicacion is PersonalComunication) {
       // Para docentes
       // 1. Debe poder enviar respuesta
       if (!(comunicacion.enviarRespuesta ?? false)) return false;
-      // 2. No debe estar vencida
+      // 2. No debe estar vencida (si tiene fecha de caducidad)
       if (comunicacion.fechaCaducidad != null &&
           comunicacion.fechaCaducidad!.isBefore(DateTime.now())) {
         return false;
       }
-      // 3. Debe tener fecha de caducidad
-      if (comunicacion.fechaCaducidad == null) return false;
+      // ✅ FIX: Permitir chats sin fecha de caducidad si pueden responder
+      // Una comunicación con respuesta habilitada puede ser chat activo sin vencimiento
 
       return true;
     }
@@ -299,13 +281,27 @@ class ActiveChatsController extends GetxController {
 
   /// Abre un chat específico usando la navegación existente
   /// Funciona tanto para Comunication como PersonalComunication
+  ///
+  /// LÓGICA CONDICIONAL PARA COMUNICACIONES ACTIVAS:
+  /// - Si la comunicación es para un solo estudiante: abre directamente su chat
+  /// - Si hay múltiples receptores: va a la vista con instancias individuales de cada estudiante
   void openChat(dynamic comunicacion) {
-    if (comunicacion is Comunication) {
-      // Para representantes/estudiantes - navegar al chat de comunicaciones
-      Get.toNamed(Routes.comunicationChat, arguments: comunicacion);
-    } else if (comunicacion is PersonalComunication) {
-      // Para docentes - navegar al chat de comunicaciones personales
-      Get.toNamed(Routes.personalComunicationChat, arguments: comunicacion);
+    try {
+      if (comunicacion is Comunication) {
+        // Para representantes/estudiantes - navegar al chat de comunicaciones
+        Get.toNamed(Routes.comunicationChat, arguments: comunicacion);
+      } else if (comunicacion is PersonalComunication) {
+        Get.toNamed(Routes.personalIndividualChats, arguments: {
+          'source': 'active-chats',
+          'comunicacion': comunicacion,
+        });
+      } else {
+        _logger.e(
+            '''❌ Tipo de comunicación no reconocido para openChat: ${comunicacion.runtimeType}''');
+      }
+    } catch (e, stackTrace) {
+      _logger.e('''❌ Error al abrir chat: $e
+      Stack trace: $stackTrace''');
     }
   }
 
@@ -350,7 +346,7 @@ class ActiveChatsController extends GetxController {
     if (comunicacion is Comunication) {
       // Para representantes/estudiantes
       if (!comunicacion.tieneRespuestas || comunicacion.respuestas == null) {
-        return comunicacion.detalle ?? "Sin contenido";
+        return comunicacion.detalle ?? "Sin último mensaje";
       }
 
       final ultimaRespuesta = comunicacion.respuestas!.last;
@@ -364,7 +360,7 @@ class ActiveChatsController extends GetxController {
     } else if (comunicacion is PersonalComunication) {
       // Para docentes
       if (comunicacion.respuestas == null || comunicacion.respuestas!.isEmpty) {
-        return comunicacion.detalle ?? "Sin contenido";
+        return comunicacion.detalle ?? "Sin último mensaje";
       }
 
       final ultimaRespuesta = comunicacion.respuestas!.last;

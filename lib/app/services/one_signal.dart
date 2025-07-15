@@ -18,6 +18,9 @@ import 'package:encrypt/encrypt.dart' as aes;
 import 'package:flutter/foundation.dart' show kReleaseMode, kDebugMode;
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:logger/logger.dart';
+
+final logger = Logger();
 
 Future<void> inicializeOneSignal(String apiKey) async {
   if (!kReleaseMode) {
@@ -85,7 +88,7 @@ void _setupNotificationClickListener() {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       saveError(
         action: "notifiction",
@@ -112,7 +115,12 @@ void _setupForegroundNotificationListener() {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e('''
+ERROR EN NOTIFICACIÓN FOREGROUND:
+ • Error: $e
+ • Stack: $s
+ • Tipo error: ${e.runtimeType}
+        ''');
       }
       saveError(
         action: "notifiction",
@@ -156,21 +164,19 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
 
     // Solo procesar si los datos son del tipo Comunication (representantes)
     if (notification.datos is Comunication) {
-      Comunication comunication = notification.datos as Comunication;
+      Comunication comunication = notification.datos;
 
       if (cc.comunication.id == notification.datos.id) {
-        print(
-            '🔥 [CHAT EN TIEMPO REAL - REPRESENTANTE] Mensaje recibido en chat activo:');
-        print('   📧 Comunicación ID: ${cc.comunication.id}');
-        print(
-            '   👤 Emisor: ${comunication.respuestas?[0].nombres ?? "Desconocido"}');
-        print(
-            '   💬 Mensaje: ${comunication.respuestas?[0].comentario ?? "Sin contenido"}');
+        logger.i('''
+        🔥 [CHAT EN TIEMPO REAL - REPRESENTANTE] Mensaje recibido en chat activo:'
+        📧 Comunicación ID: ${cc.comunication.id}
+        👤 Emisor: ${comunication.respuestas?[0].nombres ?? "Desconocido"}
+        💬 Mensaje: ${comunication.respuestas?[0].comentario ?? "Sin contenido"}''');
 
         var respuesta = comunication.respuestas![0];
         cc.encolarResponse(respuesta);
 
-        print('   ✅ Mensaje agregado al chat de representante en tiempo real');
+        logger.i('✅ Mensaje agregado al chat de representante en tiempo real');
       }
     }
   }
@@ -181,8 +187,7 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
 
     // Solo procesar si los datos son del tipo PersonalComunication (docentes)
     if (notification.datos is PersonalComunication) {
-      PersonalComunication personalComunication =
-          notification.datos as PersonalComunication;
+      PersonalComunication personalComunication = notification.datos;
 
       if (pccc.comunication.idEncabezado == personalComunication.idEncabezado) {
         print(
@@ -244,20 +249,42 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
     if (Get.isRegistered<PersonalComunicationChatController>()) {
       var pccc = Get.find<PersonalComunicationChatController>();
 
-      // Verificar que los datos sean del tipo correcto y coincidan con el chat activo
-      if (notification.datos is PersonalComunication &&
-          pccc.comunication.idEncabezado == notification.datos.idEncabezado) {
-        PersonalComunication personalComunication =
-            notification.datos as PersonalComunication;
-        print('🔥 [NOTIFICACIÓN PERSONAL - CHAT] Mensaje recibido:');
-        print('   📧 Encabezado ID: ${pccc.comunication.idEncabezado}');
-        print(
-            '   💬 Mensaje: ${personalComunication.respuestas?[0].comentario ?? "Sin contenido"}');
+      // ✅ VERIFICACIÓN DELICADA: Validar que coincidan tanto comunicación como estudiante
+      bool isSameCommunication = notification.datos is PersonalComunication &&
+          pccc.comunication.idEncabezado == notification.datos.idEncabezado;
+
+      // ⚡ NUEVA VERIFICACIÓN: Validar idPersonaEstudiante para evitar mensajes cruzados
+      bool isSameStudent =
+          true; // Por defecto true para no romper funcionamiento existente
+      if (notification.idpersonaEstudiante != null &&
+          pccc.idPersonaEstudiante > 0) {
+        // FIX: Convertir a int de forma segura para evitar error de tipo
+        int? notificationStudentId;
+        if (notification.idpersonaEstudiante is String) {
+          notificationStudentId = int.tryParse(notification.idpersonaEstudiante.toString());
+        } else if (notification.idpersonaEstudiante is int) {
+          notificationStudentId = notification.idpersonaEstudiante as int;
+        }
+        
+        if (notificationStudentId != null) {
+          isSameStudent = pccc.idPersonaEstudiante == notificationStudentId;
+        }
+      }
+
+      if (isSameCommunication && isSameStudent) {
+        PersonalComunication personalComunication = notification.datos;
+        logger.w('''🔥 [NOTIFICACIÓN PERSONAL - CHAT] Mensaje válido recibido:
+          📧 Encabezado ID: ${pccc.comunication.idEncabezado}
+          👤 Estudiante ID: ${notification.idpersonaEstudiante ?? "Sin especificar"}
+          💬 Mensaje: ${personalComunication.respuestas?[0].comentario ?? "Sin contenido"}''');
 
         var respuesta = personalComunication.respuestas![0];
         pccc.encolarResponse(respuesta);
-
-        print('   ✅ Mensaje agregado al chat personal en tiempo real');
+      } else {
+        logger.e('''⚠️ [NOTIFICACIÓN PERSONAL - CHAT] Mensaje ignorado:
+           📧 Comunicación coincide: $isSameCommunication
+           👤 Estudiante coincide: $isSameStudent
+           🚫 No se procesó el mensaje para evitar duplicados''');
       }
     }
   } else {
