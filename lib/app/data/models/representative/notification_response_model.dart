@@ -39,10 +39,11 @@ class NotificationResponseModel {
       NotificationResponseModel(
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
-        idpersonaEstudiante: json["idPersonaEstudiante"],
-        idpersona: json["idpersona"],
-        idRol: json["idrol"],
-        idAccessType: json["idTipoAcceso"],
+        // FIX: Conversión segura de String a int
+        idpersonaEstudiante: NotificationResponseModel._parseToInt(json["idPersonaEstudiante"]),
+        idpersona: NotificationResponseModel._parseToInt(json["idpersona"]),
+        idRol: NotificationResponseModel._parseToInt(json["idrol"]),
+        idAccessType: NotificationResponseModel._parseToInt(json["idTipoAcceso"]) ?? 0, // Requerido, usar 0 como default
         comunicacionBidireccional: json["comunicacionBidireccional"] ?? false,
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
             ? json["idPersonaEstudiante"] != null
@@ -50,6 +51,20 @@ class NotificationResponseModel {
                 : PersonalComunication.fromJson(json["datos"])
             : Datos.fromJson(json["datos"]),
       );
+
+  /// Convierte de forma segura un valor dinámico a int
+  /// 
+  /// [value] El valor a convertir (puede ser String, int, o null)
+  /// 
+  /// Returns: int? - El valor convertido o null si no se puede convertir
+  static int? _parseToInt(dynamic value) {
+    if (value == null) return null;
+    if (value is int) return value;
+    if (value is String) {
+      return int.tryParse(value);
+    }
+    return null;
+  }
 
   // Map<String, dynamic> toJson() => {
   //       "ok": ok,

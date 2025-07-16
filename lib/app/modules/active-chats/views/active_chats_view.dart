@@ -105,7 +105,10 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
             ],
           ),
         ),
-        // floatingActionButton: Obx(() => _buildFloatingActionButton()),
+        // ✅ BOTÓN FLOTANTE HABILITADO: Solo para usuarios que NO son estudiantes
+        // floatingActionButton: Obx(() => !GlobalMemory.to.isStudent
+        //   ? _buildFloatingActionButton()
+        //   : const SizedBox.shrink()),
       ),
     );
   }

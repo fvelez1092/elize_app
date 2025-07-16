@@ -303,24 +303,20 @@ class PersonalComunicationController extends GetxController {
           // Debug de las primeras 3 comunicaciones para verificar clasificación
           for (int i = 0; i < response.datos!.length && i < 3; i++) {
             final comm = response.datos![i];
-            _logger.d('🔸 Comunicación $i:');
-            _logger.d('   • idEncabezado: ${comm.idEncabezado}');
-            _logger.d('   • idcategoria: ${comm.idcategoria}');
-            _logger.d('   • idemisor: ${comm.idemisor}');
-            _logger.d('   • isPersonal: ${comm.isPersonal}');
-            _logger.d('   • asunto: "${comm.asunto}"');
-            _logger.d('   • tipoComunicacion: "${comm.tipoComunicacion}"');
-            _logger.d('   • categoria (backend): "${comm.categoria}"');
-            _logger
-                .d('   • 🔧 LÓGICA FINAL - BACKEND CORREGIDO (REPRESENTANTE):');
-            _logger
-                .d('     - categoriaCalculada: "${comm.categoriaCalculada}"');
-            _logger.d('     - isEnviado: ${comm.isEnviado}');
-            _logger.d('     - isRecibido: ${comm.isRecibido}');
-            _logger.d(
-                '     - ✅ USA campo categoria backend: ${comm.categoria != null}');
-            _logger.d(
-                '     - Fallback idemisor: ${comm.idemisor} vs ${GlobalMemory.to.institution.idpersona}');
+            _logger.d('''🔸 Comunicación $i:');
+               • idEncabezado: ${comm.idEncabezado}
+               • idcategoria: ${comm.idcategoria}
+               • idemisor: ${comm.idemisor}
+               • isPersonal: ${comm.isPersonal}
+               • asunto: "${comm.asunto}"
+               • tipoComunicacion: "${comm.tipoComunicacion}"
+               • categoria (backend): "${comm.categoria}"
+               • 🔧 LÓGICA FINAL - BACKEND CORREGIDO (REPRESENTANTE):
+                 - categoriaCalculada: "${comm.categoriaCalculada}"
+                 - isEnviado: ${comm.isEnviado}
+                 - isRecibido: ${comm.isRecibido}
+                 - ✅ USA campo categoria backend: ${comm.categoria != null}
+                 - Fallback idemisor: ${comm.idemisor} vs ${GlobalMemory.to.institution.idpersona}''');
           }
         }
 

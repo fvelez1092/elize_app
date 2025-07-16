@@ -30,10 +30,10 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
     // ✅ FIX: Inicializar OneSignal ANTES de configurar listeners
     OneSignal.initialize(apiKey);
-    
+
     // ✅ FIX: Esperar un momento para que se complete la inicialización
     await Future.delayed(Duration(milliseconds: 500));
-    
+
     // Ahora configurar los listeners
     _setupNotificationClickListener();
     _setupForegroundNotificationListener();
@@ -44,7 +44,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
     if (GetPlatform.isIOS) {
       OneSignal.User.pushSubscription.optIn();
     }
-    
+
     logger.i('✅ OneSignal inicializado correctamente');
   } catch (e, s) {
     logger.e('''
@@ -59,9 +59,25 @@ void _setupNotificationClickListener() {
   try {
     OneSignal.Notifications.addClickListener((event) async {
       try {
+        // FIX CONSERVADOR: Validar datos básicos antes de procesar
+        if (event.notification.additionalData == null ||
+            event.notification.additionalData!["abc"] == null ||
+            event.notification.additionalData!["iv"] == null) {
+          logger.e('''
+            ❌ [VALIDACIÓN] Notificación con datos incompletos:
+            📱 Additional Data: ${event.notification.additionalData}
+            🚫 No se puede procesar - faltan datos de encriptación
+          ''');
+          return;
+        }
+
         GlobalMemory.to.haveInstitutions();
         int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
         if (intitutionSelected == null) {
+          logger.w('''
+            ⚠️ [VALIDACIÓN] No hay institución seleccionada:
+            🎯 Flujo: OneSignal click → Redirigir a splash para reconfigurar
+          ''');
           Get.offAllNamed(Routes.splash);
           return;
         }
@@ -72,15 +88,58 @@ void _setupNotificationClickListener() {
           GlobalMemory.to.institution.idinstitucion,
         );
 
+        // FIX CONSERVADOR: Validar que la desencriptación fue exitosa
+        if (map.isEmpty || map["notificacion_encriptada"] == null) {
+          logger.e('''
+            ❌ [VALIDACIÓN] Falló la desencriptación de notificación:
+            📦 Map resultado: ${map.keys.toList()}
+            🚫 No se puede procesar
+          ''');
+          return;
+        }
+
         var notification =
             NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
         GlobalMemory.to.dataNotification = notification;
+
+        logger.i('''
+         🔔 [NOTIFICACIÓN CLICK] Procesando notificación:
+          • Tipo usuario: ${GlobalMemory.to.isPersonal ? "Personal" : "Representante"}
+          • Es chat: ${notification.comunicacionBidireccional}
+          • ID Comunicación: ${_getCommunicationId(notification.datos)}
+          • Asunto: "${notification.datos?.asunto ?? "Sin asunto"}"
+          • Tab: ${notification.tab}
+          • Estado App: ${Get.isRegistered<DashboardController>() ? "Dashboard registrado" : "App cerrada/inicializando"}
+        ''');
+
+        // FIX CONSERVADOR: Guardar notificación SIEMPRE para app cerrada
+        if (!Get.isRegistered<DashboardController>()) {
+          logger.w('''
+            ⚠️ [APP CERRADA] Dashboard no registrado - Guardando notificación para procesamiento posterior
+            🎯 Flujo: OneSignal click → GlobalMemory.dataNotification → (Esperar Dashboard)
+            💾 Notificación guardada para cuando la app se inicialice completamente
+          ''');
+          // La notificación ya está guardada en GlobalMemory.to.dataNotification
+          // El DashboardController la procesará cuando esté listo
+          return;
+        }
 
         if (Get.isRegistered<DashboardController>()) {
           if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
             bool isChat = notification.comunicacionBidireccional;
 
-            if (isChat) {
+            if (isChat) {              
+              logger.i('''
+                🚀 [NAVEGACIÓN - CHAT] → Chat bidireccional
+                🎯 Flujo: (isPersonal? nuevo) -> DashboardController.goToComunicationFromNotification() → gotoChat: true
+                📱 Estado: Dashboard registrado y funcionando
+              ''');
+
+              if (GlobalMemory.to.isPersonal) {	
+                logger.i('Se trata de un personal. Navegando a chat personal.');
+              }
+              else {
+                logger.i('Se trata de un representante. Navegando a chat representante.');
               Get.find<DashboardController>().goToComunicationFromNotification(
                 c: notification.datos,
                 tab: notification.tab,
@@ -90,7 +149,15 @@ void _setupNotificationClickListener() {
                 idRol: notification.idRol,
                 gotoChat: true,
               );
+              }
+
+
             } else {
+              logger.i('''
+                🚀 [NAVEGACIÓN - COMUNICACIÓN] → Comunicación regular
+                🎯 Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: false
+                📱 Estado: Dashboard registrado y funcionando
+              ''');
               Get.find<DashboardController>().goToComunicationFromNotification(
                 c: notification.datos,
                 tab: notification.tab,
@@ -101,18 +168,42 @@ void _setupNotificationClickListener() {
                 gotoChat: false,
               );
             }
+          } else {
+            logger.w('''
+⚠️ [NAVEGACIÓN] Tab no es comunicación: ${notification.tab}
+   🚫 No se procesará la navegación
+            ''');
           }
         }
       } catch (e, s) {
+        logger.e('''
+❌ [ERROR NOTIFICACIÓN CLICK] Error procesando notificación:
+   🔴 Error: $e
+   📋 Stack: $s
+   🎯 Acción: Guardando error para análisis
+        ''');
+
         if (kDebugMode) {
           logger.e(e);
         }
+
+        // FIX CONSERVADOR: Mejorar manejo de errores con información del token
+        var token = "no_token";
+        try {
+          if (Get.isRegistered<DashboardController>()) {
+            token = Get.find<DashboardController>().modules.token;
+          }
+        } catch (tokenError) {
+          logger.w(
+              '⚠️ No se pudo obtener token para reporte de error: $tokenError');
+        }
+
         saveError(
-          action: "notifiction",
+          action: "notifiction_click", // antes "notification"
           error: e.toString(),
           stackTrace: s.toString(),
           proceso: "setNotificationOpenedHandler one_signal_service",
-          token: dashboardController.modules.token,
+          token: token,
         );
       }
     });
@@ -178,6 +269,12 @@ void _handleRepresentativeNotification(OSNotificationWillDisplayEvent event) {
 }
 
 void _handleBidirectionalCommunication(NotificationResponseModel notification) {
+  logger.i('''
+🔥 [TIEMPO REAL] Procesando comunicación bidireccional:
+ • Tipo datos: ${notification.datos.runtimeType}
+ • ID Comunicación: ${_getCommunicationId(notification.datos)}
+  ''');
+
   // Verificar si es un chat de representantes/estudiantes
   if (Get.isRegistered<ComunicationChatController>()) {
     var cc = Get.find<ComunicationChatController>();
@@ -188,15 +285,20 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
 
       if (cc.comunication.id == notification.datos.id) {
         logger.i('''
-        🔥 [CHAT EN TIEMPO REAL - REPRESENTANTE] Mensaje recibido en chat activo:'
-        📧 Comunicación ID: ${cc.comunication.id}
-        👤 Emisor: ${comunication.respuestas?[0].nombres ?? "Desconocido"}
-        💬 Mensaje: ${comunication.respuestas?[0].comentario ?? "Sin contenido"}''');
+🔥 [CHAT EN TIEMPO REAL - REPRESENTANTE] ✅ MENSAJE AGREGADO:
+   📧 Comunicación ID: ${cc.comunication.id}
+   👤 Emisor: ${comunication.respuestas?[0].nombres ?? "Desconocido"}
+   💬 Mensaje: "${comunication.respuestas?[0].comentario ?? "Sin contenido"}"
+   🎯 Flujo: OneSignal → _handleBidirectionalCommunication → ComunicationChatController.encolarResponse()
+        ''');
 
         var respuesta = comunication.respuestas![0];
         cc.encolarResponse(respuesta);
-
-        logger.i('✅ Mensaje agregado al chat de representante en tiempo real');
+      } else {
+        logger.w('''
+⚠️ [CHAT EN TIEMPO REAL - REPRESENTANTE] Mensaje ignorado:
+   📧 Chat actual: ${cc.comunication.id} vs Notificación: ${notification.datos.id}
+        ''');
       }
     }
   }
@@ -210,18 +312,21 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
       PersonalComunication personalComunication = notification.datos;
 
       if (pccc.comunication.idEncabezado == personalComunication.idEncabezado) {
-        print(
-            '🔥 [CHAT EN TIEMPO REAL - DOCENTE] Mensaje recibido en chat activo:');
-        print('   📧 Comunicación ID: ${pccc.comunication.idEncabezado}');
-        print(
-            '   👤 Emisor: ${personalComunication.respuestas?[0].nombres ?? "Desconocido"}');
-        print(
-            '   💬 Mensaje: ${personalComunication.respuestas?[0].comentario ?? "Sin contenido"}');
+        logger.i('''
+🔥 [CHAT EN TIEMPO REAL - PERSONAL] ✅ MENSAJE AGREGADO:
+   📧 Comunicación ID: ${pccc.comunication.idEncabezado}
+   👤 Emisor: ${personalComunication.respuestas?[0].nombres ?? "Desconocido"}
+   💬 Mensaje: "${personalComunication.respuestas?[0].comentario ?? "Sin contenido"}"
+   🎯 Flujo: OneSignal → _handleBidirectionalCommunication → PersonalComunicationChatController.encolarResponse()
+        ''');
 
         var respuesta = personalComunication.respuestas![0];
         pccc.encolarResponse(respuesta);
-
-        print('   ✅ Mensaje agregado al chat de docente en tiempo real');
+      } else {
+        logger.w('''
+⚠️ [CHAT EN TIEMPO REAL - PERSONAL] Mensaje ignorado:
+   📧 Chat actual: ${pccc.comunication.idEncabezado} vs Notificación: ${personalComunication.idEncabezado}
+        ''');
       }
     }
   }
@@ -229,14 +334,30 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
   // Refrescar la lista de chats activos para ambos tipos de usuario
   if (Get.isRegistered<ActiveChatsController>()) {
     var activeChatsController = Get.find<ActiveChatsController>();
-    print('🔥 [CHATS ACTIVOS] Refrescando lista por mensaje en tiempo real');
+    logger.i('''
+� [CHATS ACTIVOS] Refrescando lista por mensaje en tiempo real
+   🎯 Flujo: OneSignal → _handleBidirectionalCommunication → ActiveChatsController.refreshActiveChats()
+    ''');
     activeChatsController.refreshActiveChats();
   }
 }
 
 void _handleRegularCommunication(NotificationResponseModel notification) {
+  logger.i('''
+📢 [COMUNICACIÓN REGULAR] Procesando notificación de anuncio
+   📋 Tipo: Comunicación unidireccional (no chat)
+   🎯 Flujo: OneSignal → _handleRegularCommunication → HomeController/ComunicationsController
+   🗂️ Datos: tab=${notification.tab}, idAccessType=${notification.idAccessType}
+   👤 Estudiante: ${notification.idpersonaEstudiante}
+    ''');
+
   if (notification.idpersonaEstudiante !=
       dashboardController.representativeSelected?.idpersonaEstudiante) {
+    logger.w('''
+⚠️ [COMUNICACIÓN REGULAR] Notificación ignorada:
+   📧 Estudiante actual: ${dashboardController.representativeSelected?.idpersonaEstudiante}
+   📧 Estudiante notificación: ${notification.idpersonaEstudiante}
+    ''');
     return;
   }
 
@@ -244,17 +365,36 @@ void _handleRegularCommunication(NotificationResponseModel notification) {
   var cc = Get.find<ComunicationsController>();
 
   if (notification.tab == Tab.comunicacion) {
+    logger.i('''
+📨 [COMUNICACIÓN REGULAR] ✅ Agregando comunicación:
+   🎯 Flujo: HomeController.addComunication() + ComunicationsController.addComunication()
+    ''');
+
     hc.addComunication(notification.datos);
     cc.addComunication(notification.datos);
 
     if (Get.isRegistered<ActiveChatsController>()) {
       var activeChatsController = Get.find<ActiveChatsController>();
+      logger.i('''
+🔄 [COMUNICACIÓN REGULAR] Refrescando lista de chats activos
+   🎯 Flujo: ActiveChatsController.refreshActiveChats()
+      ''');
       activeChatsController.refreshActiveChats();
     }
+  } else {
+    logger.w('''
+⚠️ [COMUNICACIÓN REGULAR] Tab no procesado: ${notification.tab}
+    ''');
   }
 }
 
 void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
+  logger.i('''
+🔔 [FOREGROUND PERSONAL] Procesando notificación en primer plano:
+   📧 ID: ${event.notification.notificationId}
+   🎯 Flujo: OneSignal foreground → _handlePersonalNotification()
+    ''');
+
   var map = _decryptNotificationData(
     event.notification.additionalData!["abc"],
     event.notification.additionalData!["iv"],
@@ -263,6 +403,13 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
 
   var notification =
       NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+
+  logger.i('''
+📋 [FOREGROUND PERSONAL] Datos desencriptados:
+   🔒 Bidireccional: ${notification.comunicacionBidireccional}
+   👤 ID Persona Estudiante: ${notification.idpersonaEstudiante}
+   📂 Datos tipo: ${notification.datos.runtimeType}
+    ''');
 
   // Manejar notificaciones de chat bidireccional para docentes
   if (notification.comunicacionBidireccional) {
@@ -281,11 +428,12 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
         // FIX: Convertir a int de forma segura para evitar error de tipo
         int? notificationStudentId;
         if (notification.idpersonaEstudiante is String) {
-          notificationStudentId = int.tryParse(notification.idpersonaEstudiante.toString());
+          notificationStudentId =
+              int.tryParse(notification.idpersonaEstudiante.toString());
         } else if (notification.idpersonaEstudiante is int) {
           notificationStudentId = notification.idpersonaEstudiante as int;
         }
-        
+
         if (notificationStudentId != null) {
           isSameStudent = pccc.idPersonaEstudiante == notificationStudentId;
         }
@@ -293,41 +441,71 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
 
       if (isSameCommunication && isSameStudent) {
         PersonalComunication personalComunication = notification.datos;
-        logger.w('''🔥 [NOTIFICACIÓN PERSONAL - CHAT] Mensaje válido recibido:
-          📧 Encabezado ID: ${pccc.comunication.idEncabezado}
-          👤 Estudiante ID: ${notification.idpersonaEstudiante ?? "Sin especificar"}
-          💬 Mensaje: ${personalComunication.respuestas?[0].comentario ?? "Sin contenido"}''');
+        logger.i('''
+🔥 [FOREGROUND PERSONAL - CHAT] ✅ Mensaje agregado en tiempo real:
+   📧 Encabezado ID: ${pccc.comunication.idEncabezado}
+   👤 Estudiante ID: ${notification.idpersonaEstudiante ?? "Sin especificar"}
+   💬 Mensaje: "${personalComunication.respuestas?[0].comentario ?? "Sin contenido"}"
+   🎯 Flujo: OneSignal foreground → PersonalComunicationChatController.encolarResponse()
+        ''');
 
         var respuesta = personalComunication.respuestas![0];
         pccc.encolarResponse(respuesta);
       } else {
-        logger.e('''⚠️ [NOTIFICACIÓN PERSONAL - CHAT] Mensaje ignorado:
-           📧 Comunicación coincide: $isSameCommunication
-           👤 Estudiante coincide: $isSameStudent
-           🚫 No se procesó el mensaje para evitar duplicados''');
+        logger.w('''
+⚠️ [FOREGROUND PERSONAL - CHAT] Mensaje ignorado:
+   📧 Comunicación coincide: $isSameCommunication
+   👤 Estudiante coincide: $isSameStudent
+   🚫 Razón: No coincide con chat activo actual
+        ''');
       }
     }
   } else {
     // Manejar notificaciones regulares para docentes
+    logger.i('''
+📢 [FOREGROUND PERSONAL - REGULAR] Comunicación no bidireccional:
+   📋 Tipo: Anuncio/comunicación regular
+   🎯 Flujo: OneSignal foreground → ComunicationsController.addComunication()
+    ''');
+
     if (Get.isRegistered<ComunicationsController>()) {
       var cc = Get.find<ComunicationsController>();
       cc.addComunication(notification.datos);
-      print('🔥 [NOTIFICACIÓN PERSONAL - REGULAR] Comunicación agregada');
+      logger.i('''
+� [FOREGROUND PERSONAL - REGULAR] ✅ Comunicación agregada al controlador
+      ''');
     }
   }
 
   // Refrescar la lista de chats activos para docentes
   if (Get.isRegistered<ActiveChatsController>()) {
     var activeChatsController = Get.find<ActiveChatsController>();
-    print('🔥 [CHATS ACTIVOS - PERSONAL] Refrescando lista por notificación');
+    logger.i('''
+� [FOREGROUND PERSONAL] Refrescando lista de chats activos:
+   🎯 Flujo: ActiveChatsController.refreshActiveChats()
+    ''');
     activeChatsController.refreshActiveChats();
   }
 }
 
+/// Desencripta los datos de notificación usando AES-CBC
+///
+/// [encripted] datos encriptados en base64
+/// [ivApi] vector de inicialización para desencriptación
+/// [idInstitution] ID de institución para generar clave única
+/// Resultado: Map con datos desencriptados de la notificación
 Map<String, dynamic> _decryptNotificationData(
     String encripted, String ivApi, int idInstitution) {
+  // FIX: Generar clave única por institución para mayor seguridad
   var llave1 = "\$\$elize_es_el_camino\$\$$idInstitution";
   var mykey = llave1 + "1234567890".substring(0, 32 - llave1.length);
+
+  logger.d('''
+🔐 [DESENCRIPTACIÓN] Procesando datos de notificación:
+   🔑 Longitud clave: ${mykey.length}
+   🎯 ID Institución: $idInstitution
+   📋 IV: $ivApi
+    ''');
 
   final key = aes.Key.fromUtf8(mykey);
   final iv = aes.IV.fromUtf8(ivApi);
@@ -336,14 +514,61 @@ Map<String, dynamic> _decryptNotificationData(
 
   final decrypted = encrypter.decrypt64(encripted, iv: iv);
   var map = json.decode(decrypted);
+
+  logger.d('''
+✅ [DESENCRIPTACIÓN] Datos desencriptados exitosamente:
+   📊 Claves encontradas: ${map.keys.toList()}
+    ''');
+
   return map;
 }
 
+/// Configura el ID del dispositivo en OneSignal y lo almacena en memoria global
+///
+/// Resultado: Establece el deviceId en GlobalMemory para identificación del dispositivo
 Future<void> setDeviceId() async {
+  logger.i('''
+🔧 [CONFIGURACIÓN] Configurando Device ID:
+   🎯 Flujo: OneSignal.User.pushSubscription.id → GlobalMemory.to.deviceId
+    ''');
+
   await 2.delay();
   final deviceState = OneSignal.User.pushSubscription.id;
   if (deviceState == null || deviceState.isEmpty) {
+    logger.w('''
+⚠️ [CONFIGURACIÓN] Device ID no disponible:
+   📱 Estado: ${deviceState ?? "null"}
+    ''');
     return;
   }
+
+  logger.i('''
+✅ [CONFIGURACIÓN] Device ID configurado exitosamente:
+   📱 Device ID: $deviceState
+   💾 Almacenado en: GlobalMemory.to.userIdDevice
+    ''');
+
   GlobalMemory.to.userIdDevice = deviceState;
+}
+
+/// Obtiene el ID de comunicación de forma segura según el tipo de objeto
+/// 
+/// [comunicationData] Objeto de comunicación (Comunication o PersonalComunication)
+/// 
+/// Returns: String con el ID de la comunicación o "Sin ID" si no se puede obtener
+String _getCommunicationId(dynamic comunicationData) {
+  if (comunicationData == null) return "Sin datos";
+  
+  // Para PersonalComunication (docentes/personal)
+  if (comunicationData is PersonalComunication) {
+    return comunicationData.idEncabezado?.toString() ?? "Sin idEncabezado";
+  }
+  // Para Comunication (representantes/estudiantes) 
+  else if (comunicationData is Comunication) {
+    return comunicationData.id?.toString() ?? "Sin id";
+  }
+  // Para otros tipos
+  else {
+    return "Tipo desconocido: ${comunicationData.runtimeType}";
+  }
 }

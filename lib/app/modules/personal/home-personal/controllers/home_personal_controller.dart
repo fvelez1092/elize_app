@@ -258,18 +258,15 @@ class HomePersonalController extends GetxController {
       bool esLeida = false;
       
       // Verificar si tiene respuestas (indica que fue leída e interactuada)
-      if (comunicacion.respuestas != null && comunicacion.respuestas.isNotEmpty) {
+      if (comunicacion.respuestas != null && comunicacion.respuestas!.isNotEmpty) {
         esLeida = true;
       }
-      // Verificar si tiene fecha de lectura específica (si el campo existe)
-      else if (comunicacion.fechaLectura != null) {
-        esLeida = true;
-      }
+      // FIX: PersonalComunication NO tiene fechaLectura, usar otras estrategias
       // Para comunicaciones tipo anuncio/circular, considerar como leída
       // si no requiere respuesta y han pasado más de 24h desde creación
       else if (comunicacion.fechaCreacion != null && 
                comunicacion.idcategoria != 1) { // 1 = categoria que requiere respuesta
-        final horasTranscurridas = DateTime.now().difference(comunicacion.fechaCreacion).inHours;
+        final horasTranscurridas = DateTime.now().difference(comunicacion.fechaCreacion!).inHours;
         if (horasTranscurridas > 24) {
           esLeida = true; // Asumir como leída después de 24h para comunicaciones informativas
         }
