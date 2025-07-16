@@ -396,6 +396,7 @@ class ComunicationsController extends GetxController {
         archivo: fileSelected.value != 0 ? fileSelected.value : null,
         estado: stateSelected.value != 0 ? stateSelected.value : null,
         idPeriodo: dashboardController.representativeSelected!.idperiodo,
+        idPersonaValidacion: GlobalMemory.to.institution.idpersona, // ✅ NUEVO: Enviar idPersonaValidacion
         token: dashboardController.modules.token);
   }
 

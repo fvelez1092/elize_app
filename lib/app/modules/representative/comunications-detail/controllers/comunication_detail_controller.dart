@@ -197,6 +197,16 @@ class ComunicationDetailController extends GetxController {
 
   /// ✅ FUNCIÓN CENTRALIZADA: Maneja toda la lógica del botón flotante
   bool shouldShowFloatingButton() {
+    // ✅ NUEVA CONDICIÓN: Los estudiantes no pueden ver el botón flotante de chat
+    if (GlobalMemory.to.isStudent) {
+      logger.i('''
+🔍 FLOATING BUTTON DEBUG (REPRESENTANTE) - ESTUDIANTE DETECTADO:
+   🚫 El usuario actual es estudiante - botón flotante oculto
+   💡 Solo representantes y docentes pueden acceder a chats
+      ''');
+      return false;
+    }
+
     // Lógica simplificada: para representantes, usar directamente puedeResponder
     bool canRespond = comunication.puedeResponder;
     bool hasExpiry = comunication.fechaCaducidad != null;

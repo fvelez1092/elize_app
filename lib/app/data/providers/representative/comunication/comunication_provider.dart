@@ -109,6 +109,7 @@ class ComunicationProvider extends GetConnect {
     int? archivo,
     int? estado,
     int? idPeriodo,
+    int? idPersonaValidacion, // ✅ NUEVO: Parámetro para enviar al backend
     required String token,
   }) async {
     // Construir URL con parámetros base
@@ -121,6 +122,11 @@ class ComunicationProvider extends GetConnect {
     url = _addOptionalFilter(url, 'prioridad', prioridad);
     url = _addOptionalFilter(url, 'archivo', archivo);
     url = _addOptionalFilter(url, 'estado', estado);
+
+    // ✅ NUEVO: Agregar idPersonaValidacion si está presente
+    if (idPersonaValidacion != null) {
+      url += '&idPersonaValidacion=$idPersonaValidacion';
+    }
 
     if (search.isNotEmpty) {
       url += '&dato=$search';
@@ -166,12 +172,13 @@ class ComunicationProvider extends GetConnect {
       url,
       headers: {"x-access-token": token},
     );
+    _logger.w("$url  y token: $token");
     try {
       var parsedResponse = ComunicationResponse.fromJson(response.body);
-      var datos = parsedResponse.datos;
+
       return parsedResponse;
     } catch (e) {
-      logger.e("Error parsing response: $e");
+      logger.e("Error parsing response: $e, con el valor ${response.body}");
       return _createErrorResponse("Error parsing response: $e");
     }
   }

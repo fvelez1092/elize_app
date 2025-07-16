@@ -23,82 +23,102 @@ import 'package:logger/logger.dart';
 final logger = Logger();
 
 Future<void> inicializeOneSignal(String apiKey) async {
-  if (!kReleaseMode) {
-    OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
-  }
+  try {
+    if (!kReleaseMode) {
+      OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+    }
 
-  _setupNotificationClickListener();
-  _setupForegroundNotificationListener();
-  _setupInAppMessageListener();
+    // ✅ FIX: Inicializar OneSignal ANTES de configurar listeners
+    OneSignal.initialize(apiKey);
+    
+    // ✅ FIX: Esperar un momento para que se complete la inicialización
+    await Future.delayed(Duration(milliseconds: 500));
+    
+    // Ahora configurar los listeners
+    _setupNotificationClickListener();
+    _setupForegroundNotificationListener();
+    _setupInAppMessageListener();
 
-  OneSignal.initialize(apiKey);
-  await OneSignal.Notifications.requestPermission(true);
+    await OneSignal.Notifications.requestPermission(true);
 
-  if (GetPlatform.isIOS) {
-    OneSignal.User.pushSubscription.optIn();
+    if (GetPlatform.isIOS) {
+      OneSignal.User.pushSubscription.optIn();
+    }
+    
+    logger.i('✅ OneSignal inicializado correctamente');
+  } catch (e, s) {
+    logger.e('''
+❌ ERROR INICIALIZANDO ONESIGNAL:
+ • Error: $e
+ • Stack: $s
+    ''');
   }
 }
 
 void _setupNotificationClickListener() {
-  OneSignal.Notifications.addClickListener((event) async {
-    try {
-      GlobalMemory.to.haveInstitutions();
-      int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
-      if (intitutionSelected == null) {
-        Get.offAllNamed(Routes.splash);
-        return;
-      }
+  try {
+    OneSignal.Notifications.addClickListener((event) async {
+      try {
+        GlobalMemory.to.haveInstitutions();
+        int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
+        if (intitutionSelected == null) {
+          Get.offAllNamed(Routes.splash);
+          return;
+        }
 
-      var map = _decryptNotificationData(
-        event.notification.additionalData!["abc"],
-        event.notification.additionalData!["iv"],
-        GlobalMemory.to.institution.idinstitucion,
-      );
+        var map = _decryptNotificationData(
+          event.notification.additionalData!["abc"],
+          event.notification.additionalData!["iv"],
+          GlobalMemory.to.institution.idinstitucion,
+        );
 
-      var notification =
-          NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
-      GlobalMemory.to.dataNotification = notification;
+        var notification =
+            NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        GlobalMemory.to.dataNotification = notification;
 
-      if (Get.isRegistered<DashboardController>()) {
-        if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
-          bool isChat = notification.comunicacionBidireccional;
+        if (Get.isRegistered<DashboardController>()) {
+          if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
+            bool isChat = notification.comunicacionBidireccional;
 
-          if (isChat) {
-            Get.find<DashboardController>().goToComunicationFromNotification(
-              c: notification.datos,
-              tab: notification.tab,
-              idAccessType: notification.idAccessType,
-              idRepresentative: notification.idpersonaEstudiante,
-              idpersona: notification.idpersona,
-              idRol: notification.idRol,
-              gotoChat: true,
-            );
-          } else {
-            Get.find<DashboardController>().goToComunicationFromNotification(
-              c: notification.datos,
-              tab: notification.tab,
-              idAccessType: notification.idAccessType,
-              idRepresentative: notification.idpersonaEstudiante,
-              idpersona: notification.idpersona,
-              idRol: notification.idRol,
-              gotoChat: false,
-            );
+            if (isChat) {
+              Get.find<DashboardController>().goToComunicationFromNotification(
+                c: notification.datos,
+                tab: notification.tab,
+                idAccessType: notification.idAccessType,
+                idRepresentative: notification.idpersonaEstudiante,
+                idpersona: notification.idpersona,
+                idRol: notification.idRol,
+                gotoChat: true,
+              );
+            } else {
+              Get.find<DashboardController>().goToComunicationFromNotification(
+                c: notification.datos,
+                tab: notification.tab,
+                idAccessType: notification.idAccessType,
+                idRepresentative: notification.idpersonaEstudiante,
+                idpersona: notification.idpersona,
+                idRol: notification.idRol,
+                gotoChat: false,
+              );
+            }
           }
         }
+      } catch (e, s) {
+        if (kDebugMode) {
+          logger.e(e);
+        }
+        saveError(
+          action: "notifiction",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "setNotificationOpenedHandler one_signal_service",
+          token: dashboardController.modules.token,
+        );
       }
-    } catch (e, s) {
-      if (kDebugMode) {
-        logger.e(e);
-      }
-      saveError(
-        action: "notifiction",
-        error: e.toString(),
-        stackTrace: s.toString(),
-        proceso: "setNotificationOpenedHandler one_signal_service",
-        token: dashboardController.modules.token,
-      );
-    }
-  });
+    });
+  } catch (e) {
+    logger.w('⚠️ Error configurando click listener: $e');
+  }
 }
 
 void _setupForegroundNotificationListener() {

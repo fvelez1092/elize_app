@@ -1,4 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/active-chats/controllers/active_chats_controller.dart';
 import 'package:elize/app/modules/active-chats/widgets/active_chat_item_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
@@ -103,6 +105,7 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
             ],
           ),
         ),
+        // floatingActionButton: Obx(() => _buildFloatingActionButton()),
       ),
     );
   }
@@ -188,6 +191,56 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
           ),
         ),
       ],
+    );
+  }
+
+  /// Construye el FloatingActionButton condicional
+  /// Solo se muestra cuando hay comunicaciones que permiten respuesta y envío
+  Widget _buildFloatingActionButton() {
+    // Verificar si hay al menos una comunicación que cumple las condiciones del botón flotante
+    bool shouldShowButton = controller.activeChats.any((comunicacion) {
+      if (comunicacion is PersonalComunication) {
+        // Para comunicaciones de personal: respuesta AND enviarRespuesta deben ser true
+        return (comunicacion.respuesta ?? false) &&
+            (comunicacion.enviarRespuesta ?? false);
+      } else if (comunicacion is Comunication) {
+        // Para comunicaciones de representantes: respuesta AND enviarRespuesta deben ser true
+        return (comunicacion.respuesta ?? false) &&
+            (comunicacion.enviarRespuesta ?? false);
+      }
+      return false;
+    });
+
+    if (!shouldShowButton) {
+      return const SizedBox
+          .shrink(); // No mostrar botón si no hay comunicaciones válidas
+    }
+
+    return FloatingActionButton.extended(
+      onPressed: () {
+        // Encontrar la primera comunicación que cumple las condiciones
+        final validComunication = controller.activeChats.firstWhere(
+          (comunicacion) {
+            if (comunicacion is PersonalComunication) {
+              return (comunicacion.respuesta ?? false) &&
+                  (comunicacion.enviarRespuesta ?? false);
+            } else if (comunicacion is Comunication) {
+              return (comunicacion.respuesta ?? false) &&
+                  (comunicacion.enviarRespuesta ?? false);
+            }
+            return false;
+          },
+          orElse: () => null,
+        );
+
+        if (validComunication != null) {
+          controller.openChat(validComunication);
+        }
+      },
+      icon: const Icon(Icons.chat_bubble_outline),
+      label: const Text('Nueva Respuesta'),
+      backgroundColor: Get.theme.colorScheme.primary,
+      foregroundColor: Get.theme.colorScheme.onPrimary,
     );
   }
 }

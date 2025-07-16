@@ -11,6 +11,9 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+Logger _logger = Logger();
 
 class ComunicationChatController extends GetxController {
   final isLoading = true.obs;
@@ -193,7 +196,11 @@ class ComunicationChatController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
+          idPersonaValidacion: comunication.idPersonaValidacion,
           idcomunicacion: comunication.id!);
+
+      _logger.w(
+          "El idPersonaValidacion: ${comunication.idPersonaValidacion} pero al obtener el chat completo!");
       if (detail.ok) {
         // eliminar los animations contrller de meesagewidget
         for (var element in messagesWidget) {
@@ -297,7 +304,10 @@ class ComunicationChatController extends GetxController {
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!,
+          idPersonaValidacion: comunication.idPersonaValidacion,
           comentario: text);
+
+      _logger.w("El idPersonaValidacion: ${comunication.idPersonaValidacion}");
       if (response.ok) {
         // myResponse = Respuesta(
         //   id: response.datos!.id,

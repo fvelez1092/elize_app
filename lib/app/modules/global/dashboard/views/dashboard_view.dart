@@ -184,7 +184,8 @@ class DashboardView extends StatelessWidget {
               : Obx(
                   () => isCommunicationRepresentative &&
                           moduleSelected.modulosDetalle!.first.actividades.first
-                              .privilegios.first.registrar
+                              .privilegios.first.registrar &&
+                          !GlobalMemory.to.isStudent // ✅ NUEVA CONDICIÓN: Los estudiantes no pueden ver el botón flotante
                       ? ChatSpeedDialWidget(
                           isPersonal: false,
                         )

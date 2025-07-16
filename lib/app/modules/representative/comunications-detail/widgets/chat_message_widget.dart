@@ -190,10 +190,15 @@ class ChatMessage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                // Mostrar nombre del backend (que puede ser "Yo" o el nombre real)
-                if (namePrev == null || namePrev != (r.nombres ?? "desconocido"))
+                // ✅ FIX: NO mostrar nombre para mensajes propios
+                // Solo mostrar nombre si no es mi mensaje Y es diferente al anterior
+                if (!isMyMessage &&
+                    (namePrev == null ||
+                        namePrev != (r.nombres ?? "desconocido")))
                   Text(
-                    r.nombres ?? "desconocido", // Usar nombre del backend
+                    // antes: (namePrev == null || namePrev != (r.nombres ?? "desconocido"))
+
+                    r.nombres ?? "desconocido",
                     style: TextStyle(
                         color: Get.theme.colorScheme.onSecondary,
                         fontWeight: FontWeight.bold,
@@ -379,15 +384,16 @@ class ChatMessage extends StatelessWidget {
       try {
         // Usar Get.find para acceder al DashboardController de forma segura
         final dashController = Get.find<dynamic>();
-        if (dashController != null && 
+        if (dashController != null &&
             dashController.toString().contains('DashboardController')) {
           return dashController.modules?.fotoPerfil?.path;
         }
       } catch (e) {
         // Si no se puede acceder al dashboard controller, usar foto del mensaje
-        print('⚠️ No se pudo acceder a DashboardController para foto de usuario: $e');
+        print(
+            '⚠️ No se pudo acceder a DashboardController para foto de usuario: $e');
       }
-      
+
       // Fallback: usar la foto del mensaje si no se puede obtener la del usuario
       return r.foto?.path;
     } else {

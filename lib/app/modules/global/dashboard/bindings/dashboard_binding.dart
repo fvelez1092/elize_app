@@ -35,16 +35,20 @@ class DashboardBinding extends Bindings {
       () => DashboardController(),
     );
     if (GlobalMemory.to.isPersonal) {
+      // ✅ FIX: Crear una sola instancia del PersonalComunicationProvider
+      final personalComunicationProvider = Get.put(PersonalComunicationProvider());
+      
       Get.put<HomePersonalController>(
         HomePersonalController(
           hpp: Get.put(HomePersonalProvider()),
           pcp: Get.put(PartialCurseProvider()),
+          personalComunicationProvider: personalComunicationProvider,
         ),
       );
       Get.lazyPut<PersonalComunicationController>(
         () => PersonalComunicationController(
           fp: Get.put(FilterComunicationProvider()),
-          pc: Get.put(PersonalComunicationProvider()),
+          pc: personalComunicationProvider, // Reusar la misma instancia
         ),
       );
       Get.put<PersonalClassRoomController>(

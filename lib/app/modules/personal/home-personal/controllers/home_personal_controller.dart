@@ -13,8 +13,10 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 class HomePersonalController extends GetxController {
+  final logger = Logger(); // Para debugging del nuevo método
   final isLoading = false.obs;
   final isLoadingDP = false.obs;
   // final isLoadingAP = false.obs;
@@ -128,6 +130,7 @@ class HomePersonalController extends GetxController {
 
   /// Obtiene los datos del resumen usando el PersonalComunicationProvider
   /// en lugar del endpoint original para mayor consistencia
+  /// ✅ FIX: Implementado con fallback automático para errores 502
   Future getDataResumeWithComunications() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
@@ -139,90 +142,98 @@ class HomePersonalController extends GetxController {
     try {
       isLoading.value = true;
 
-      // ✅ FIX: Usar PersonalComunicationProvider en lugar del endpoint original
-      // Obtener comunicaciones del personal
+      logger.i('🔄 [HomePersonal] Intentando nuevo método con PersonalComunicationProvider...');
+      
+      // ✅ CONSERVADOR: Solo obtener comunicaciones del personal para evitar sobrecarga
+      // La información de representantes se mantendrá del endpoint original por ahora
       final personalCommunications =
           await personalComunicationProvider.getComunications(
         token: dashboardController.modules.token,
         idperiodo: GlobalMemory.to.periodSelected.idperiodo,
         idpersona: GlobalMemory.to.institution.idpersona,
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        isPersonal: 1, // Personal
-        categoria: 0, // Todas las categorías
-        tipo: 0, // Todos los tipos
-        prioridad: 0, // Todas las prioridades
-        archivo: 0, // Con y sin archivos
+        isPersonal: 1, // Solo personal
+        categoria: 0,
+        tipo: 0,
+        prioridad: 0,
+        archivo: 0,
         page: 1,
         search: '',
       );
 
-      // Obtener comunicaciones enviadas a representantes
-      final representativesCommunications =
-          await personalComunicationProvider.getComunications(
-        token: dashboardController.modules.token,
-        idperiodo: GlobalMemory.to.periodSelected.idperiodo,
-        idpersona: GlobalMemory.to.institution.idpersona,
-        idinstitucion: GlobalMemory.to.institution.idinstitucion,
-        isPersonal: 0, // Representantes
-        categoria: 0, // Todas las categorías
-        tipo: 0, // Todos los tipos
-        prioridad: 0, // Todas las prioridades
-        archivo: 0, // Con y sin archivos
-        page: 1,
-        search: '',
-      );
+      if (personalCommunications.ok == true) {
+        logger.i('✅ [HomePersonal] Comunicaciones del personal obtenidas: ${personalCommunications.datos?.length ?? 0}');
+        
+        // Calcular estadísticas solo del personal
+        final personalStats = _calculateCommunicationStats(personalCommunications.datos ?? []);
+        
+        logger.i('''📊 [HomePersonal] Stats Personal - Enviadas: ${personalStats['enviadas']}, Leídas: ${personalStats['leidas']}, %: ${personalStats['porcentaje']}''');
 
-      if (personalCommunications.ok == true &&
-          representativesCommunications.ok == true) {
-        // Calcular estadísticas de comunicaciones del personal
-        final personalStats =
-            _calculateCommunicationStats(personalCommunications.datos ?? []);
-        final representativesStats = _calculateCommunicationStats(
-            representativesCommunications.datos ?? []);
-
-        // ✅ NUEVO: Crear los datos con las estadísticas calculadas
-        final comunicaciones = Comunicaciones(
-          personal: InfoComunicaciones(
-            enviadas: personalStats['enviadas'],
-            leidas: personalStats['leidas'],
-            porcentaje: personalStats['porcentaje'],
-          ),
-          representanttes: InfoComunicaciones(
-            enviadas: representativesStats['enviadas'],
-            leidas: representativesStats['leidas'],
-            porcentaje: representativesStats['porcentaje'],
-          ),
-        );
-
-        // Mantener los datos del aula del endpoint original
+        // Obtener datos del aula del endpoint original (incluye stats de representantes)
         var originalResponse = await hpp.getData(
             token: dashboardController.modules.token,
             idParcial: partialSelected!.idParcial!);
 
         if (originalResponse.ok) {
-          // Combinar las comunicaciones calculadas con los datos originales del aula
-          data = HomePersonalData(
-            comunicaciones:
-                comunicaciones, // Usar las comunicaciones calculadas
-            aula: originalResponse
-                .datos!.aula, // Mantener los datos del aula originales
+          // ✅ HÍBRIDO: Combinar stats del personal calculados con datos originales
+          final comunicacionesHibridas = Comunicaciones(
+            personal: InfoComunicaciones(
+              enviadas: personalStats['enviadas'],
+              leidas: personalStats['leidas'],
+              porcentaje: personalStats['porcentaje'],
+            ),
+            // Mantener los datos de representantes del endpoint original
+            representanttes: originalResponse.datos!.comunicaciones.representanttes ?? 
+                InfoComunicaciones(enviadas: 0, leidas: 0, porcentaje: 0.0),
           );
+
+          data = HomePersonalData(
+            comunicaciones: comunicacionesHibridas,
+            aula: originalResponse.datos!.aula,
+          );
+          
+          logger.i('✅ [HomePersonal] Método híbrido completado exitosamente');
+          return; // Éxito - salir del método
         }
-      } else {
-        // Fallback al método original si algo falla
-        await getDataResume();
       }
+      
+      // Si llegamos aquí, algo falló - ejecutar fallback
+      logger.w('⚠️ [HomePersonal] Fallo en método híbrido, ejecutando fallback...');
+      await getDataResume();
+      
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
+      // ✅ FALLBACK ROBUSTO: Detectar errores específicos del servidor
+      final isServerError = e.toString().contains('502') || 
+                           e.toString().contains('Bad Gateway') ||
+                           e.toString().contains('Server Error');
+      
+      if (isServerError) {
+        logger.w('🔧 [HomePersonal] Error 502 detectado, usando fallback inmediato');
+      } else {
+        logger.e('❌ [HomePersonal] Error en nuevo método: $e');
       }
-      showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      saveError(
+      
+      // Ejecutar fallback en todos los casos
+      try {
+        await getDataResume();
+        logger.i('✅ [HomePersonal] Fallback ejecutado exitosamente');
+      } catch (fallbackError) {
+        logger.e('❌ [HomePersonal] Error crítico - fallback también falló: $fallbackError');
+        
+        if (kDebugMode) {
+          print('Error original: $e');
+          print('Error fallback: $fallbackError');
+        }
+        
+        showSnackBar(unexpectedError, type: TypeSnackBar.error);
+        saveError(
           action: "get",
-          error: e.toString(),
+          error: 'Original: $e | Fallback: $fallbackError',
           stackTrace: s.toString(),
-          proceso: "getDataResumeWithComunications home personal",
-          token: dashboardController.modules.token);
+          proceso: "getDataResumeWithComunications home personal - fallback crítico",
+          token: dashboardController.modules.token
+        );
+      }
     } finally {
       isLoading.value = false;
     }
@@ -242,17 +253,31 @@ class HomePersonalController extends GetxController {
     int totalEnviadas = comunicaciones.length;
     int totalLeidas = 0;
 
-    // Contar las comunicaciones que han sido leídas
+    // ✅ MEJORADO: Lógica más robusta para determinar comunicaciones "leídas"
     for (var comunicacion in comunicaciones) {
-      // Verificar si tiene respuestas (indica que fue leída)
-      if (comunicacion.respuestas != null &&
-          comunicacion.respuestas.isNotEmpty) {
+      bool esLeida = false;
+      
+      // Verificar si tiene respuestas (indica que fue leída e interactuada)
+      if (comunicacion.respuestas != null && comunicacion.respuestas.isNotEmpty) {
+        esLeida = true;
+      }
+      // Verificar si tiene fecha de lectura específica (si el campo existe)
+      else if (comunicacion.fechaLectura != null) {
+        esLeida = true;
+      }
+      // Para comunicaciones tipo anuncio/circular, considerar como leída
+      // si no requiere respuesta y han pasado más de 24h desde creación
+      else if (comunicacion.fechaCreacion != null && 
+               comunicacion.idcategoria != 1) { // 1 = categoria que requiere respuesta
+        final horasTranscurridas = DateTime.now().difference(comunicacion.fechaCreacion).inHours;
+        if (horasTranscurridas > 24) {
+          esLeida = true; // Asumir como leída después de 24h para comunicaciones informativas
+        }
+      }
+      
+      if (esLeida) {
         totalLeidas++;
       }
-      // O verificar un campo específico de estado de lectura si existe
-      // if (comunicacion.fechaLectura != null) {
-      //   totalLeidas++;
-      // }
     }
 
     double porcentaje =

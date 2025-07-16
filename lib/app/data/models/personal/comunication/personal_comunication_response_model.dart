@@ -70,6 +70,7 @@ class PersonalComunicationResponseModel {
 }
 
 class PersonalComunication {
+  int? idPersonaValidacion;
   int? idEncabezado;
   // int? idperiodo;
   int? idcategoria;
@@ -393,6 +394,22 @@ class PersonalComunication {
       // Re-lanzar la excepción para que sea manejada por el nivel superior
       rethrow;
     }
+  }
+
+  /// ✅ VERSIÓN SIMPLIFICADA: Solo interpretar backend
+  String get categoriaBackendOnly {
+    // Solo usar lo que envía el backend, sin fallbacks
+    return categoria ?? 'Sin categoría';
+  }
+
+  bool get isEnviadoBackendOnly {
+    // Solo interpretar el campo del backend
+    return categoria?.toLowerCase().contains('enviado') ?? false;
+  }
+
+  bool get isRecibidoBackendOnly {
+    // Solo interpretar el campo del backend
+    return categoria?.toLowerCase().contains('recibido') ?? false;
   }
 }
 

@@ -60,10 +60,11 @@ class ComunicationChatProvider extends GetConnect {
     required int idPersonaEstudiante,
     required int idPersonaRepresentante,
     required int idcomunicacion,
+    int? idPersonaValidacion,
     required String token,
   }) async {
     final url =
-        '?periodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion&idemisor=$idemisor';
+        '?periodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_validacion=${idPersonaValidacion ?? 0}&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion&idemisor=$idemisor';
 
     try {
       final response = await get(url, headers: {"x-access-token": token});
@@ -98,6 +99,7 @@ class ComunicationChatProvider extends GetConnect {
     required int idPersonaRepresentante,
     required int idcomunicacion,
     required int idEmisor,
+    required int? idPersonaValidacion,
     required String comentario,
     required String token,
   }) async {
@@ -107,7 +109,8 @@ class ComunicationChatProvider extends GetConnect {
       "idcomunicacion": idcomunicacion,
       "idemisor": idEmisor,
       "idperiodo": idPeriodo,
-      "comentario": comentario
+      "comentario": comentario,
+      "idPersonaValidacion": idPersonaValidacion,
     };
 
     try {
