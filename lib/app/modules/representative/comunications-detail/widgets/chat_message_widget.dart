@@ -1,9 +1,13 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
+import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+final _logger = Logger();
 
 class ChatMessage extends StatelessWidget {
   // final String uid;
@@ -383,14 +387,14 @@ class ChatMessage extends StatelessWidget {
       // Para mensajes propios, intentar obtener la foto del usuario actual
       try {
         // Usar Get.find para acceder al DashboardController de forma segura
-        final dashController = Get.find<dynamic>();
+        final dashController = Get.find<DashboardController>();
         if (dashController != null &&
             dashController.toString().contains('DashboardController')) {
           return dashController.modules?.fotoPerfil?.path;
         }
       } catch (e) {
         // Si no se puede acceder al dashboard controller, usar foto del mensaje
-        print(
+        _logger.e(
             '⚠️ No se pudo acceder a DashboardController para foto de usuario: $e');
       }
 

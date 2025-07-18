@@ -27,10 +27,8 @@ class ActiveChatItemWidget extends StatelessWidget {
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: !_isVisto()
-              ? ColorsApp.warning.withOpacity(0.3)
-              : Get.theme.colorScheme.outline.withOpacity(0.1),
-          width: !_isVisto() ? 2 : 1,
+          color: Get.theme.colorScheme.outline.withOpacity(0.1),
+          width: 1
         ),
         boxShadow: [
           BoxShadow(

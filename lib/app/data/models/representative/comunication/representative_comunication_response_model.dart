@@ -8,6 +8,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
@@ -470,6 +471,7 @@ class Comunication {
     };
   }
 }
+
 
 class DetalleComunicacion {
   DetalleComunicacion(

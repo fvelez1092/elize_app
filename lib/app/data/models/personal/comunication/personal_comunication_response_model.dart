@@ -7,8 +7,12 @@ import 'dart:convert';
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/data/global_memory.dart';
+import 'package:logger/logger.dart';
+
+final _logger = Logger();
 
 PersonalComunicationResponseModel filterComunicationResponseModelFromJson(
         String str) =>
@@ -309,6 +313,47 @@ class PersonalComunication {
     );
   }
 
+  //factory PersonalComunication.fromComunication(Comunication comunication) {
+    //return PersonalComunication(
+      //idcategoria: comunication.categoria ?? 0,
+      //idEncabezado: comunication.id ?? 0,
+      //tipoComunicacion: comunication.tipo ?? "",
+      //idforma: comunication. ?? idforma,
+      //idprioridad: comunication.idprioridad ?? 0,
+      //idemisor: comunication.idEmisor ?? 0,
+      //emisor: comunication.emisor ?? "",
+      //asunto: comunication.asunto ?? "",
+      //detalle: comunication.detalle ?? "",
+      //archivos: comunication.archivos,
+      //archivosDetalle: communication?.archivosDetalle ?? archivosDetalle,
+      //fechaCreacion: comunication.fechaComunicacion ?? DateTime.now(),
+      //fechaActualizacionEncabezado: comunication.fe ?? DateTime.now(),
+      // estadoEncabezado: comunication.estadoEncabezado ?? true,
+      //comunicacionesDetalle: [ComunicacionesDetalle(
+      //    receptor: comunication.nombreReceptor,
+      //    fotoMatricula: null,
+      //    idreceptor2: comunication.idPersonaValidacion, // Esto quizá cause probelmas. Tener en cuenta
+      //    receptor2: comunication.nombreReceptor,
+      //     cursoParalelo: comunication.,
+      //     visto: comunication.visto,
+      //    fechaVisto: null,
+      //  )],
+      //nombreReceptor: comunication.nombreReceptor ?? "",
+      // totalReceptores: comunication.totalReceptores ?? 0,
+      // totalVistos: comunication.totalVistos ?? 0,
+      // totalNoVistos: communication?.totalNoVistos ?? totalNoVistos,
+      // totalMovil: communication?.totalMovil ?? totalMovil,
+      // totalWeb: communication?.totalWeb ?? totalWeb,
+      // categoria: communication?.categoria ?? categoria,
+      // prioridad: communication?.prioridad ?? prioridad,
+      // fechaProgramacion: communication?.fechaProgramacion ?? fechaProgramacion,
+      // respuesta: communication?.respuesta ?? respuesta,
+      // respuestas: communication?.respuestas ?? respuestas,
+      // enviarRespuesta: communication?.enviarRespuesta ?? enviarRespuesta,
+      // fechaCaducidad: communication?.fechaCaducidad ?? fechaCaducidad,
+    //);
+  //}
+
   factory PersonalComunication.fromJson(Map<String, dynamic> json) {
     try {
       return PersonalComunication(
@@ -387,9 +432,9 @@ class PersonalComunication {
       );
     } catch (e, stackTrace) {
       // Log detallado del error de parsing
-      print('❌ Error al parsear PersonalComunication: $e');
-      print('📍 StackTrace: $stackTrace');
-      print('📄 JSON individual: $json');
+      _logger.w('''❌ Error al parsear PersonalComunication: $e
+      📍 StackTrace: $stackTrace
+      📄 JSON individual: $json''');
 
       // Re-lanzar la excepción para que sea manejada por el nivel superior
       rethrow;

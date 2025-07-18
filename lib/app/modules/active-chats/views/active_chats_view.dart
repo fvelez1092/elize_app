@@ -95,7 +95,7 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
                         final comunicacion = controller.activeChats[index];
                         return ActiveChatItemWidget(
                           comunicacion: comunicacion,
-                          onTap: () => controller.openChat(comunicacion),
+                          onTap: () => controller.openChat(comunicacion, 27786), // HARDCODEADO
                         );
                       },
                     ),
@@ -139,14 +139,14 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
             ),
 
             // Chats sin leer
-            Expanded(
-              child: _buildStatItem(
-                icon: Icons.mark_chat_unread,
-                label: "Sin leer",
-                value: "${stats['sinLeer']}",
-                color: ColorsApp.warning,
-              ),
-            ),
+            // Expanded(
+            //   child: _buildStatItem(
+            //     icon: Icons.mark_chat_unread,
+            //     label: "Sin leer",
+            //     value: "${stats['sinLeer']}",
+            //     color: ColorsApp.warning,
+            //   ),
+            // ),
 
             // Chats con mensajes
             Expanded(
@@ -197,53 +197,4 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
     );
   }
 
-  /// Construye el FloatingActionButton condicional
-  /// Solo se muestra cuando hay comunicaciones que permiten respuesta y envío
-  Widget _buildFloatingActionButton() {
-    // Verificar si hay al menos una comunicación que cumple las condiciones del botón flotante
-    bool shouldShowButton = controller.activeChats.any((comunicacion) {
-      if (comunicacion is PersonalComunication) {
-        // Para comunicaciones de personal: respuesta AND enviarRespuesta deben ser true
-        return (comunicacion.respuesta ?? false) &&
-            (comunicacion.enviarRespuesta ?? false);
-      } else if (comunicacion is Comunication) {
-        // Para comunicaciones de representantes: respuesta AND enviarRespuesta deben ser true
-        return (comunicacion.respuesta ?? false) &&
-            (comunicacion.enviarRespuesta ?? false);
-      }
-      return false;
-    });
-
-    if (!shouldShowButton) {
-      return const SizedBox
-          .shrink(); // No mostrar botón si no hay comunicaciones válidas
-    }
-
-    return FloatingActionButton.extended(
-      onPressed: () {
-        // Encontrar la primera comunicación que cumple las condiciones
-        final validComunication = controller.activeChats.firstWhere(
-          (comunicacion) {
-            if (comunicacion is PersonalComunication) {
-              return (comunicacion.respuesta ?? false) &&
-                  (comunicacion.enviarRespuesta ?? false);
-            } else if (comunicacion is Comunication) {
-              return (comunicacion.respuesta ?? false) &&
-                  (comunicacion.enviarRespuesta ?? false);
-            }
-            return false;
-          },
-          orElse: () => null,
-        );
-
-        if (validComunication != null) {
-          controller.openChat(validComunication);
-        }
-      },
-      icon: const Icon(Icons.chat_bubble_outline),
-      label: const Text('Nueva Respuesta'),
-      backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Get.theme.colorScheme.onPrimary,
-    );
-  }
 }

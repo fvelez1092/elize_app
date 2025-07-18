@@ -200,29 +200,29 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                       const SizedBox(height: 8),
 
                       // Último mensaje
-                      Text(
-                        chat.ultimoMensaje?.comentario == ""
-                            ? "Aún no hay mensajes"
-                            : chat.ultimoMensaje?.comentario ?? "",
-                        style: TextStyle(
-                          color:
-                              Get.theme.colorScheme.onSurface.withOpacity(0.8),
-                          fontSize: 13,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      //Text(
+                      //  chat.ultimoMensaje?.comentario == ""
+                      //      ? "Aún no hay mensajes"
+                      //      : chat.ultimoMensaje?.comentario ?? "",
+                      //  style: TextStyle(
+                      //    color:
+                      //        Get.theme.colorScheme.onSurface.withOpacity(0.8),
+                      //    fontSize: 13,
+                      //  ),
+                      //  maxLines: 2,
+                      //  overflow: TextOverflow.ellipsis,
+                      //),
                       const SizedBox(height: 4),
-                      Text(
-                        fechaCreacion != null
-                            ? _formatFecha(fechaCreacion)
-                            : "Sin fecha",
-                        style: TextStyle(
-                          color:
-                              Get.theme.colorScheme.onSurface.withOpacity(0.5),
-                          fontSize: 11,
-                        ),
-                      ),
+                      // Text(
+                      //   fechaCreacion != null
+                      //       ? _formatFecha(fechaCreacion)
+                      //       : "Sin fecha",
+                      //   style: TextStyle(
+                      //     color:
+                      //         Get.theme.colorScheme.onSurface.withOpacity(0.5),
+                      //     fontSize: 11,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),

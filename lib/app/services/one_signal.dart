@@ -48,9 +48,9 @@ Future<void> inicializeOneSignal(String apiKey) async {
     logger.i('✅ OneSignal inicializado correctamente');
   } catch (e, s) {
     logger.e('''
-❌ ERROR INICIALIZANDO ONESIGNAL:
- • Error: $e
- • Stack: $s
+      ❌ ERROR INICIALIZANDO ONESIGNAL:
+      • Error: $e
+      • Stack: $s
     ''');
   }
 }
@@ -70,9 +70,12 @@ void _setupNotificationClickListener() {
           ''');
           return;
         }
-
+        // Se asegura que las instituciones esten cargadas
         GlobalMemory.to.haveInstitutions();
+
+        // Se asegura que una institución esté seleccionada
         int? intitutionSelected = GlobalMemory.to.haveInstitutionSelected();
+
         if (intitutionSelected == null) {
           logger.w('''
             ⚠️ [VALIDACIÓN] No hay institución seleccionada:
@@ -82,13 +85,19 @@ void _setupNotificationClickListener() {
           return;
         }
 
+        // Se desencriptan los datos de la notificación
         var map = _decryptNotificationData(
           event.notification.additionalData!["abc"],
           event.notification.additionalData!["iv"],
           GlobalMemory.to.institution.idinstitucion,
         );
 
-        // FIX CONSERVADOR: Validar que la desencriptación fue exitosa
+        logger.w('''
+          🔍 [VALIDACIÓN (nada malo)] Datos desencriptados de la notificación:
+          📦 Map resultado: ${map.keys.toList()}
+        ''');
+
+        // Validar que la desencriptación fue exitosa
         if (map.isEmpty || map["notificacion_encriptada"] == null) {
           logger.e('''
             ❌ [VALIDACIÓN] Falló la desencriptación de notificación:
@@ -112,7 +121,7 @@ void _setupNotificationClickListener() {
           • Estado App: ${Get.isRegistered<DashboardController>() ? "Dashboard registrado" : "App cerrada/inicializando"}
         ''');
 
-        // FIX CONSERVADOR: Guardar notificación SIEMPRE para app cerrada
+        // Guardar notificación SIEMPRE para app cerrada
         if (!Get.isRegistered<DashboardController>()) {
           logger.w('''
             ⚠️ [APP CERRADA] Dashboard no registrado - Guardando notificación para procesamiento posterior
@@ -127,61 +136,48 @@ void _setupNotificationClickListener() {
         if (Get.isRegistered<DashboardController>()) {
           if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
             bool isChat = notification.comunicacionBidireccional;
+            bool isPersonal = GlobalMemory.to.isPersonal;
 
-            if (isChat) {              
               logger.i('''
-                🚀 [NAVEGACIÓN - CHAT] → Chat bidireccional
-                🎯 Flujo: (isPersonal? nuevo) -> DashboardController.goToComunicationFromNotification() → gotoChat: true
+                🚀 [NAVEGACIÓN A ${isChat ? "CHAT" : "COMUNICACION"}] → ${isChat ? "Chat bidireccional" : "Comunicación regular"} 
+                🎯 Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: ${isChat ? "true" : "false"}
                 📱 Estado: Dashboard registrado y funcionando
+                👤 Tipo usuario: ${isPersonal ? "Personal" : "Representante"}
+
+                Los datos de la notificación son: 
+                idAccessType: ${notification.idAccessType},
+                idRepresentante: ${notification.idRepresentante} ,
+                idPersonaEstudiante: ${notification.idpersonaEstudiante},
+                idpersona: ${notification.idpersona},
+                idRol: ${notification.idRol},
+                gotoChat: $isChat,
               ''');
 
-              if (GlobalMemory.to.isPersonal) {	
-                logger.i('Se trata de un personal. Navegando a chat personal.');
-              }
-              else {
-                logger.i('Se trata de un representante. Navegando a chat representante.');
-              Get.find<DashboardController>().goToComunicationFromNotification(
-                c: notification.datos,
-                tab: notification.tab,
-                idAccessType: notification.idAccessType,
-                idRepresentative: notification.idpersonaEstudiante,
-                idpersona: notification.idpersona,
-                idRol: notification.idRol,
-                gotoChat: true,
-              );
-              }
+            Get.find<DashboardController>().goToComunicationFromNotification(
+              c: notification.datos,
+              tab: notification.tab,
+              idAccessType: notification.idAccessType,
+              idRepresentante: notification.idRepresentante,
+              idPersonaEstudiante: notification.idpersonaEstudiante,
+              idpersona: notification.idpersona,
+              idRol: notification.idRol,
+              gotoChat: isChat,
+            );
 
-
-            } else {
-              logger.i('''
-                🚀 [NAVEGACIÓN - COMUNICACIÓN] → Comunicación regular
-                🎯 Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: false
-                📱 Estado: Dashboard registrado y funcionando
-              ''');
-              Get.find<DashboardController>().goToComunicationFromNotification(
-                c: notification.datos,
-                tab: notification.tab,
-                idAccessType: notification.idAccessType,
-                idRepresentative: notification.idpersonaEstudiante,
-                idpersona: notification.idpersona,
-                idRol: notification.idRol,
-                gotoChat: false,
-              );
-            }
           } else {
             logger.w('''
-⚠️ [NAVEGACIÓN] Tab no es comunicación: ${notification.tab}
-   🚫 No se procesará la navegación
+            ⚠️ [NAVEGACIÓN] Tab no es comunicación: ${notification.tab}
+            🚫 No se procesará la navegación
             ''');
           }
         }
       } catch (e, s) {
         logger.e('''
-❌ [ERROR NOTIFICACIÓN CLICK] Error procesando notificación:
-   🔴 Error: $e
-   📋 Stack: $s
-   🎯 Acción: Guardando error para análisis
-        ''');
+          ❌ [ERROR NOTIFICACIÓN CLICK] Error procesando notificación:
+            🔴 Error: $e
+            📋 Stack: $s
+            🎯 Acción: Guardando error para análisis
+                  ''');
 
         if (kDebugMode) {
           logger.e(e);
@@ -269,11 +265,11 @@ void _handleRepresentativeNotification(OSNotificationWillDisplayEvent event) {
 }
 
 void _handleBidirectionalCommunication(NotificationResponseModel notification) {
-  logger.i('''
-🔥 [TIEMPO REAL] Procesando comunicación bidireccional:
- • Tipo datos: ${notification.datos.runtimeType}
- • ID Comunicación: ${_getCommunicationId(notification.datos)}
-  ''');
+    logger.i('''
+  🔥 [TIEMPO REAL] Procesando comunicación bidireccional:
+  • Tipo datos: ${notification.datos.runtimeType}
+  • ID Comunicación: ${_getCommunicationId(notification.datos)}
+    ''');
 
   // Verificar si es un chat de representantes/estudiantes
   if (Get.isRegistered<ComunicationChatController>()) {

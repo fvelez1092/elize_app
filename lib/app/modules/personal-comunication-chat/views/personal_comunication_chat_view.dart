@@ -51,7 +51,7 @@ class PersonalComunicationChatView
         MyAppBarWidget(
           withPadding: false,
           onPressedBack: () => Get.back(),
-          text: "Chat de la comunicación",
+          text: "",
           showChangeRepresentative: false,
           color: Get.theme.colorScheme.surface,
           actions: [

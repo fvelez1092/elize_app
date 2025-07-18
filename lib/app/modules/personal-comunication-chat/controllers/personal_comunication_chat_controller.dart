@@ -4,7 +4,6 @@ import 'package:elize/app/data/models/personal/comunication/personal_comunicatio
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
 import 'package:elize/app/modules/personal/individual-chats/controllers/individual_chats_controller.dart';
-import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -12,6 +11,9 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+Logger logger = Logger(); 
 
 /// Controller para la gestión del chat de comunicaciones personales.
 /// Maneja el intercambio de mensajes entre docentes/administrativos y estudiantes/representantes.
@@ -81,8 +83,7 @@ class PersonalComunicationChatController extends GetxController {
     // ✅ MANEJO SEGURO: Detectar el tipo de argumento recibido
     final arguments = Get.arguments;
 
-    logger.i(
-        '🔍 [PersonalComunicationChatController] Tipo de argumento recibido: ${arguments.runtimeType}');
+    logger.i('🔍 [PersonalComunicationChatController] Tipo de argumento recibido: ${arguments.runtimeType}');
     logger.i('🔍 [PersonalComunicationChatController] Contenido: $arguments');
 
     // ✅ DEBUGGING: Si es PersonalComunication directo, verificar todos los campos importantes
@@ -101,8 +102,7 @@ class PersonalComunicationChatController extends GetxController {
       // ✅ Argumento correcto desde navegación normal
       comunication = arguments.comunicacion;
       _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
-      logger.i(
-          '📨 [PersonalComunicationChatController] Argumentos desde ComunicationChatData');
+      logger.i('📨 [PersonalComunicationChatController] Argumentos desde ComunicationChatData');
     } else if (arguments is PersonalComunication) {
       // ✅ Argumento desde notificación - necesitamos extraer idPersonaEstudiante
       comunication = arguments;
@@ -111,6 +111,7 @@ class PersonalComunicationChatController extends GetxController {
           '''🔍 [PersonalComunicationChatController] DEBUGGING PersonalComunication directo:
          • idEncabezado: ${arguments.idEncabezado}
          • asunto: ${arguments.asunto}
+         • detalle: ${arguments.detalle}
          • idemisor: ${arguments.idemisor}
          • comunicacionesDetalle: ${arguments.comunicacionesDetalle?.length ?? 0} elementos
          • Primera detail idreceptor2: ${arguments.comunicacionesDetalle?.isNotEmpty == true ? arguments.comunicacionesDetalle![0].idreceptor2 : 'N/A'}''');
@@ -404,19 +405,18 @@ class PersonalComunicationChatController extends GetxController {
       isLoading.value = true;
 
       // ✅ FIX: Obtener idEmisor de forma segura
-      final idEmisor =
-          comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
+      final idEmisor = GlobalMemory.to.institution.idpersona;
 
       logger.i(
           '''🔍 [PersonalComunicationChatController] Cargando mensajes del chat:
          • idEncabezado: ${comunication.idEncabezado}
-         • idPersonaEstudiante: $idPersonaEstudiante
-         • idemisor: ${comunication.idemisor}
-         • idEmisor (calculado): $idEmisor''');
+         • idPersonaEstudiante: $idPersonaEstudiante 
+         • idemisor: ${comunication.idemisor} 
+         • idEmisor (id del personal): $idEmisor''');
 
       final chatResponse = await pcp.getChatIndividual(
         idComunicacion: comunication.idEncabezado!,
-        idPersonaEstudiante: idPersonaEstudiante,
+        idPersonaEstudiante: 27786,//idPersonaEstudiante,
         idEmisor: idEmisor,
         token: dashboardController.modules.token,
       );
@@ -606,11 +606,21 @@ class PersonalComunicationChatController extends GetxController {
       final idEmisor =
           comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
 
+      logger.w('''Aquí se está enviando el memnsaje, en teoría, no?.. 
+      Mensaje: $text
+      idEmisor: $idEmisor
+      idPersonaEstudiante: $idPersonaEstudiante
+      idPersonaRepresentante: ${resStudenOrRepre?.idPersonaRepresentante ?? 0}
+      idPersonaRepresentatne nuevo: ${comunication.idemisor ?? 0}
+      idComunicacion: ${comunication.idEncabezado}
+      idRespuesta: $idRespuestaAux
+      ''');
+
       var response = await pcp.sendResponseComunication(
           idEmisor: idEmisor,
           idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
           idPersonaEstudiante: idPersonaEstudiante,
-          idPersonaRepresentante: resStudenOrRepre?.idPersonaRepresentante ?? 0,
+          idPersonaRepresentante: comunication.idemisor ?? 0,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.idEncabezado!,
           comentario: text,

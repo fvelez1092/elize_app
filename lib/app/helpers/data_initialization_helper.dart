@@ -5,6 +5,10 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:logger/logger.dart';
+
+final _logger = Logger();
+
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // DATA INITIALIZATION HELPER - Gestión de datos iniciales y módulos
@@ -192,14 +196,15 @@ class DataInitializationHelper {
   /// Configura el token y las notificaciones push
   static Future<void> _configureTokenAndNotifications(String token) async {
     try {
-      // Registrar el dispositivo en OneSignal
       await OneSignal.login(token);
 
-      // Guardar token en almacenamiento local
       GlobalMemory.to.box.write("token", token);
+
+      _logger.i('''Configurando token y notificaciones (${token.length}): 
+      $token''');
+
     } catch (e) {
-      // Log del error pero no fallar la inicialización
-      print('Error configurando notificaciones: $e');
+      _logger.e('Error configurando notificaciones: $e');
     }
   }
 

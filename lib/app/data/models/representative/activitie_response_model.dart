@@ -181,6 +181,8 @@ class DetalleEntrega {
         habilitarDeber: json["habilitar_deber"],
         habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
       );
+
+  
 }
 
 class DetalleMesaTrabajo {
@@ -211,6 +213,8 @@ class DetalleMesaTrabajo {
     required this.comentario,
     required this.archivo,
   });
+
+
 
   factory DetalleMesaTrabajo.fromJson(Map<String, dynamic> json) =>
       DetalleMesaTrabajo(

@@ -342,6 +342,8 @@ class PersonalComunicationProvider extends GetConnect {
         headers: {"x-access-token": token},
       );
 
+      logger.i('🔍 [PersonalComunicationProvider] response.body: ${response.body}');
+
       return response.body;
     } catch (e) {
       _logger.e('❌ Error obteniendo chats individuales: $e');
@@ -352,7 +354,7 @@ class PersonalComunicationProvider extends GetConnect {
   /// Obtiene la lista de mensajes de un chat individual
   ///
   /// [idComunicacion] ID de la comunicación
-  /// [idPersonaEstudiante] ID del estudiante específico
+  /// [idPersonaEstudiante] ID del estudiante específico (puede ser idRepresentative)
   /// [idEmisor] ID del emisor (docente/personal)
   /// [token] Token de autenticación
   ///

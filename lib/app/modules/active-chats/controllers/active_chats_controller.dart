@@ -285,7 +285,7 @@ class ActiveChatsController extends GetxController {
   /// LÓGICA CONDICIONAL PARA COMUNICACIONES ACTIVAS:
   /// - Si la comunicación es para un solo estudiante: abre directamente su chat
   /// - Si hay múltiples receptores: va a la vista con instancias individuales de cada estudiante
-  void openChat(dynamic comunicacion) {
+  void openChat(dynamic comunicacion, int? idPersonaEstudiante) {
     try {
       if (comunicacion is Comunication) {
         // Para representantes/estudiantes - navegar al chat de comunicaciones

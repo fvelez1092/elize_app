@@ -63,12 +63,9 @@ class ComunicationCardWidget extends StatelessWidget {
             Text(
                 com == null
                     ? "Grupal (15)"
-                    // : com?.idforma == 2
-                    //     ? com!.nombreReceptor ?? "Receptor desconocido"
-                    // : com!.totalReceptores == 1
-                    // ?
-                    : com!.nombreReceptor ?? "Receptor desconocido",
-                // : 'Grupal (${com!.totalReceptores ?? 0})',
+                    :(com?.categoria == 'Recibidos'
+                        ? (com?.emisor ?? 'Emisor desconocido')
+                        : (com?.nombreReceptor ?? 'Receptor desconocido')),
                 style: TextStyle(
                     fontSize: Get.height < 700
                         ? 10
@@ -96,15 +93,6 @@ class ComunicationCardWidget extends StatelessWidget {
                     ),
                     const SizedBox(width: 2),
                   ],
-                  // Icon(
-                  //   Icons.checklist_rtl_outlined,
-                  //   color: Get.theme.colorScheme.onPrimaryContainer,
-                  //   size: Get.height < 700
-                  //       ? 10
-                  //       : Get.height < 750
-                  //           ? 13
-                  //           : 15,
-                  // ),
                   SvgPicture.asset(
                     "assets/svgs/icons/check.svg",
                     fit: BoxFit.contain,

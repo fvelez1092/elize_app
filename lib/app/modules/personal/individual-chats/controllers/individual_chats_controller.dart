@@ -347,25 +347,47 @@ class IndividualChatsController extends GetxController {
 
   /// Métodos de utilidad para la vista con datos reales del backend
   String getNombreRepresentante(IndividualChatItem chat) {
-    return chat.representante?.nombres ?? 'Sin representante';
+    String? nombres = chat.representante?.nombres;
+    if (nombres == null) {
+      _logger.e('❌ Nombres del representante: $nombres / Vista Chats individuales');
+      return 'Sin representante';
+    }
+    return nombres;
   }
 
   String getNombreEstudiante(IndividualChatItem chat) {
-    return chat.estudiante?.nombres ?? 'Sin nombre';
+      String? nombres = chat.estudiante?.nombres;
+      if (nombres == null) {
+      _logger.e('❌ Nombres del estudiante: $nombres / Vista Chats individuales');
+      return 'Sin estudiante';
+    }
+    return nombres;
   }
 
   String getCursoParalelo(IndividualChatItem chat) {
-    return chat.estudiante?.curso ?? 'Sin curso';
+    String? curso = chat.estudiante?.curso;
+    if (curso == null) {
+      _logger.e('❌ Curso del estudiante: $curso / Vista Chats individuales');
+      return 'Sin curso';
+    }
+    return curso;
   }
 
   String getUltimoMensaje(IndividualChatItem chat) {
+    String? ultimoMensaje = chat.ultimoMensaje?.comentario;
+    if (ultimoMensaje == null) {
+      _logger.e('❌ Último mensaje: $ultimoMensaje');
+    }
     return chat.ultimoMensaje?.comentario ?? 'Sin mensajes';
   }
 
   DateTime? getFechaUltimoMensaje(IndividualChatItem chat) {
-    final fecha = chat.ultimoMensaje?.fechaCreacion;
-    if (fecha is DateTime) return fecha;
-    return null;
+    DateTime? fecha = chat.ultimoMensaje?.fechaCreacion;
+    if (fecha == null) {
+      _logger.e('❌ Fecha del último mensaje: $fecha / Vista Chats individuales');
+      return null;
+    }
+    return fecha;
   }
 
   // bool isVisto(IndividualChatItem chat) {

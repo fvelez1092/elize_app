@@ -31,8 +31,11 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:logger/logger.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:path_provider/path_provider.dart';
+
+Logger logger = Logger();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // CONFIGURACIÓN DE API Y URLS
@@ -47,9 +50,9 @@ const String apiUrlTest = 'https://test.api.elize.com.ec';
 // const String apiUrlTest = 'http://192.168.100.214:3100';
 // const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = '192.168.68.107:3100';
-const String apiUrl = 'https://pole-moving-victim-ports.trycloudflare.com';
 
 /// URL base para archivos y recursos estáticos
+const String apiUrl = 'https://volume-distance-imagination-trustee.trycloudflare.com';
 // const String apiUrl = 'http://192.168.100.214:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
@@ -282,9 +285,9 @@ Future<ModulesResponse> fetchInitialData({
   required int idpersona,
   required int idperiodo,
   required int? idpersonaEstudiante,
+  required String serie,
   int? indexRol,
   int? indexPeriod,
-  required String serie,
   bool showLoading = true,
   bool ifFirst = false,
   bool changeToRepresentative = false,
@@ -316,6 +319,7 @@ Future<ModulesResponse> fetchInitialData({
 
   // Configurar token y notificaciones si la respuesta es exitosa
   if (respuesta.ok) {
+    logger.w('Configurando token y notificaciones: ${respuesta.token}');
     await OneSignal.login(respuesta.token);
     GlobalMemory.to.box.write("token", respuesta.token);
   }

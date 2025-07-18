@@ -15,7 +15,7 @@ var logger = Logger();
 
 class ComunicationDetailController extends GetxController {
   late Comunication comunication;
-  List files = [];
+  List<dynamic> files = [];
   late ComunicationProvider rComunicationProvider;
   final isLoading = true.obs;
 

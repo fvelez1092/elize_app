@@ -15,6 +15,9 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+final _logger = Logger();
 
 class ComunicationsController extends GetxController {
   late ScrollController scrollController;
@@ -213,7 +216,7 @@ class ComunicationsController extends GetxController {
   /// Espera a que se registre el controlador de detalle de comunicación
   /// y que no esté cargando.
   Future _esperarNotificaciones() async {
-    while (!Get.isRegistered<ComunicationDetailController>()) {
+    while (!Get.isRegistered<ComunicationDetailController>()) { 
       // Si estoy cargando, aguantarme hasta que termine de cargar
       await Future.delayed(const Duration(milliseconds: 200));
     }
@@ -235,7 +238,8 @@ class ComunicationsController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
-      _esperarNotificaciones();
+
+      _esperarNotificaciones(); //ciclo while infinito?
 
       if (isFirst) {
         page = 1;

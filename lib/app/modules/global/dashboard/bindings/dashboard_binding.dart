@@ -24,9 +24,14 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/representative/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/representative/task/controllers/task_controller.dart';
+import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
 
 import '../controllers/dashboard_controller.dart';
+
+final _logger = Logger();
 
 class DashboardBinding extends Bindings {
   @override
@@ -55,53 +60,59 @@ class DashboardBinding extends Bindings {
         PersonalClassRoomController(),
       );
     } else {
-      // Registrar providers independientemente ANTES de usarlos
-      Get.put<ComunicationProvider>(ComunicationProvider());
-      Get.put<RepresentativeFilterComunicationProvider>(
-          RepresentativeFilterComunicationProvider());
 
-      Get.put<HomeController>(HomeController(
-        app: Get.put(ActivitiePendingProvider()),
-        cp: Get.find<ComunicationProvider>(),
-        totalHomeProvider: Get.put(TotalHomeProvider()),
-      ));
+      try {
+              // Registrar providers independientemente ANTES de usarlos
+        Get.put<ComunicationProvider>(ComunicationProvider());
+        Get.put<RepresentativeFilterComunicationProvider>(
+            RepresentativeFilterComunicationProvider());
 
-      Get.lazyPut<RoomClassController>(
-        () => RoomClassController(cp: Get.put(ClassRoomProvider())),
-      );
+        Get.put<HomeController>(HomeController(
+          app: Get.put(ActivitiePendingProvider()),
+          cp: Get.find<ComunicationProvider>(),
+          totalHomeProvider: Get.put(TotalHomeProvider()),
+        ));
 
-      Get.put<QualificationController>(QualificationController(
-          pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
+        Get.lazyPut<RoomClassController>(
+          () => RoomClassController(cp: Get.put(ClassRoomProvider())),
+        );
 
-      Get.lazyPut<ComunicationsController>(
-        () => ComunicationsController(
-            comunicationProvider: Get.find(),
-            filterComunicationProvider: Get.find()),
-      );
+        Get.put<QualificationController>(QualificationController(
+            pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
-      Get.lazyPut<CalendarController>(
-          () => CalendarController(cp: Get.put(CalendarProvider())));
+        Get.lazyPut<ComunicationsController>(
+          () => ComunicationsController(
+              comunicationProvider: Get.find(),
+              filterComunicationProvider: Get.find()),
+        );        
 
-      // Get.lazyPut<CollectingController>(() => CollectingController(
-      //       cp: Get.put(CollectingProvider()),
-      //       ewp: Get.put(ExpiredWalletProvider()),
-      //       mpp: Get.put(MadePaymentsProvider()),
-      //     ));
+        Get.lazyPut<CalendarController>(
+            () => CalendarController(cp: Get.put(CalendarProvider())));
 
-      Get.lazyPut<TaskController>(
-        () => TaskController(
-          ap: Get.put(TaskProvider()),
-        ),
-      );
+        // Get.lazyPut<CollectingController>(() => CollectingController(
+        //       cp: Get.put(CollectingProvider()),
+        //       ewp: Get.put(ExpiredWalletProvider()),
+        //       mpp: Get.put(MadePaymentsProvider()),
+        //     ));
 
-      Get.put<ClassScheduleController>(
-        ClassScheduleController(csp: Get.put(ClassScheduleProvider())),
-      );
+        Get.lazyPut<TaskController>(
+          () => TaskController(
+            ap: Get.put(TaskProvider()),
+          ),
+        );
 
-      Get.lazyPut<ActivitieProvider>(
-        () => ActivitieProvider(),
-        fenix: true,
-      );
+        Get.put<ClassScheduleController>(
+          ClassScheduleController(csp: Get.put(ClassScheduleProvider())),
+        );
+
+        Get.lazyPut<ActivitieProvider>(
+          () => ActivitieProvider(),
+          fenix: true,
+        );
+      } catch (e) {
+        _logger.e('Error al registrar providers: $e');
+      }
+
     }
   }
 }

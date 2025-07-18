@@ -191,8 +191,7 @@ class ComunicationChatController extends GetxController {
 
       var detail = await ccp.getChatComplete(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
@@ -358,7 +357,8 @@ class ComunicationChatController extends GetxController {
     final isMyMsg = respuesta.respuestaDocente! ? false : true;
 
     // Agregar el nuevo mensaje al final de la UI (orden cronológico)
-    messagesWidget.add(
+    messagesWidget.insert(
+      0,
       ChatMessage(
         isRespondable: !isMyMsg,
         fn: fn,
@@ -401,11 +401,11 @@ class ComunicationChatController extends GetxController {
         // Refrescar la lista para actualizar la UI
         comunicationsController.allComunications.refresh();
 
-        print(
-            '🔥 [CHAT SYNC] Comunicación actualizada en controlador principal');
-        print('   📧 ID: ${comunication.id}');
-        print(
-            '   💬 Total respuestas: ${comunication.respuestas?.length ?? 0}');
+        _logger.i('''
+          🔥 [CHAT SYNC] Comunicación actualizada en controlador principal
+          📧 ID: ${comunication.id}
+          💬 Total respuestas: ${comunication.respuestas?.length ?? 0}
+        ''');
       }
     }
   }
@@ -414,7 +414,7 @@ class ComunicationChatController extends GetxController {
   /// Útil para actualizar la conversación cuando se reciben notificaciones
   Future<void> refreshMessages() async {
     try {
-      print('🔥 [CHAT REFRESH] Refrescando mensajes en tiempo real...');
+      _logger.i('🔥 [CHAT REFRESH] Refrescando mensajes en tiempo real...');
 
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {

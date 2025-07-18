@@ -19,6 +19,7 @@ class NotificationResponseModel {
     required this.ok,
     required this.tab,
     this.idpersonaEstudiante,
+    this.idRepresentante,
     this.idpersona,
     this.idRol,
     required this.idAccessType,
@@ -29,6 +30,7 @@ class NotificationResponseModel {
   bool ok;
   Tab tab;
   int? idpersonaEstudiante;
+  int? idRepresentante;
   int? idpersona;
   int? idRol;
   int idAccessType;
@@ -40,15 +42,18 @@ class NotificationResponseModel {
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
         // FIX: Conversión segura de String a int
-        idpersonaEstudiante: NotificationResponseModel._parseToInt(json["idPersonaEstudiante"]),
+        idpersonaEstudiante: NotificationResponseModel._parseToInt(json["idPersonaEstudiante"]) 
+                          ?? NotificationResponseModel._parseToInt(json["idpersona_estudiante"]),
+        idRepresentante: NotificationResponseModel._parseToInt(json["idpersona_representante"]) 
+                          ?? NotificationResponseModel._parseToInt(json["idPersonaRepresentante"]),
         idpersona: NotificationResponseModel._parseToInt(json["idpersona"]),
         idRol: NotificationResponseModel._parseToInt(json["idrol"]),
         idAccessType: NotificationResponseModel._parseToInt(json["idTipoAcceso"]) ?? 0, // Requerido, usar 0 como default
         comunicacionBidireccional: json["comunicacionBidireccional"] ?? false,
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
             ? json["idPersonaEstudiante"] != null
-                ? Comunication.fromJson(json["datos"])
-                : PersonalComunication.fromJson(json["datos"])
+                ? PersonalComunication.fromJson(json["datos"])
+                : Comunication.fromJson(json["datos"]) // Aquí hice un cambio
             : Datos.fromJson(json["datos"]),
       );
 

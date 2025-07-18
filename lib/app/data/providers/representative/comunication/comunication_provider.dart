@@ -6,7 +6,6 @@ import 'package:elize/app/data/global_memory.dart';
 // import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
-import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:mime/mime.dart';
@@ -40,10 +39,6 @@ class ComunicationProvider extends GetConnect {
     httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationRepresentanteUrl;
     httpClient.timeout = Duration(seconds: ApiConfig.timeout);
     super.onInit();
-
-    // 🐛 DEBUG: Verificar configuración
-    print('🔧 ComunicationProvider (REPRESENTANTE) configurado');
-    print('🌐 Base URL: ${httpClient.baseUrl}');
   }
 
   // ════════════════════════════════════════════════════════════════════════
@@ -178,7 +173,7 @@ class ComunicationProvider extends GetConnect {
 
       return parsedResponse;
     } catch (e) {
-      logger.e("Error parsing response: $e, con el valor ${response.body}");
+      _logger.e("Error parsing response: $e, con el valor ${response.body}");
       return _createErrorResponse("Error parsing response: $e");
     }
   }

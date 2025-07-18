@@ -105,16 +105,17 @@ class HomeController extends GetxController {
           while (!Get.isRegistered<ComunicationDetailController>()) {
             await Future.delayed(const Duration(milliseconds: 200));
             // si estoy cargando aguantarme hasta que termine de cargar
-            if (Get.isRegistered<ComunicationDetailController>()) {
+
               while (Get.find<ComunicationDetailController>().isLoading.value) {
                 await Future.delayed(const Duration(milliseconds: 200));
               }
-            }
+            // si no estoy cargando, salir del while
+            break;
           }
         }
       } catch (e, s) {
         showSnackBar(
-            "eror al esperar a que termine de cargar detalle de comunicacion",
+            "Error al esperar a que termine de cargar detalle de comunicacion",
             type: TypeSnackBar.warning);
         saveError(
             action: "app logic noti",
