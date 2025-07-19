@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/global/chat-list/controllers/chat_list_controller.dart';
-import 'package:elize/app/modules/widgets/chat_item_widget.dart';
+import 'package:elize/app/modules/widgets/chat_widgets/chat_item_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:flutter/material.dart';

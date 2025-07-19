@@ -6,9 +6,9 @@ import 'package:elize/app/data/models/representative/comunication/representative
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/modules/active-chats/controllers/active_chats_controller.dart';
-import 'package:elize/app/modules/comunication-chat/controllers/comunication_chat_controller.dart';
+import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize/app/modules/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';

@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
-import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
+import 'package:elize/app/modules/widgets/chat_widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
@@ -51,7 +51,9 @@ class PersonalComunicationChatView
         MyAppBarWidget(
           withPadding: false,
           onPressedBack: () => Get.back(),
-          text: "",
+          text: controller.comunication.isEnviado == true
+              ? controller.comunication.nombreReceptor ?? "Comunicación"
+              : controller.comunication.emisor ?? "Comunicación",
           showChangeRepresentative: false,
           color: Get.theme.colorScheme.surface,
           actions: [

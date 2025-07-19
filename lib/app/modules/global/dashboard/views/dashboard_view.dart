@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/widgets/chat_speed_dial_widget.dart';
+import 'package:elize/app/modules/widgets/chat_widgets/chat_speed_dial_widget.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/global/dashboard/widgets/speed_dial_personal_widget.dart';

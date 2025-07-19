@@ -9,7 +9,6 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 // ignore: depend_on_referenced_packages
 import 'package:intl/intl.dart';
 

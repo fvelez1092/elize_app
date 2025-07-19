@@ -71,7 +71,7 @@ class IndividualChatsController extends GetxController {
           return;
         }
 
-        // Flujo desde active-chats -> lista estudiantes (NUEVO)
+        // Flujo desde active-chats -> lista estudiantes 
         if (arguments.containsKey('source') &&
             arguments['source'] == 'active-chats') {
           accessFlow.value = 'active-chats';

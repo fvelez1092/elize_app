@@ -63,16 +63,18 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    controller.mensajeAdicional.value != ""
-                        ? controller.mensajeAdicional.value
-                        : "No hay mensaje adicional",
+                  Obx(() {
+                    return Text(
+                    controller.isLoading.value == true
+                        ? "Cargando..."
+                        : controller.mensajeAdicional.value,
                     style: TextStyle(
                       color: Get.theme.colorScheme.onSurface
                           .withAlpha((0.7 * 255).round()),
                       fontSize: 12,
                     ),
-                  ),
+                  );
+                }),
                 ],
               ),
             ),
@@ -188,6 +190,20 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                       // Nombre del estudiante (representado)
                       Text(
                         chat.representante?.nombres ?? "Sin nombre",
+                        style: TextStyle(
+                          color:
+                              Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                          fontSize: 12,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+
+                      const SizedBox(height: 2),
+
+                      // Nombre del estudiante (representado)
+                      Text(
+                        chat.estudiante?.curso ?? "Sin curso",
                         style: TextStyle(
                           color:
                               Get.theme.colorScheme.onSurface.withOpacity(0.6),

@@ -23,8 +23,7 @@ class PersonalComunicationDetailView
 
   @override
   Widget build(BuildContext context) {
-    _logger.w(
-        "Pues, estas son las variables: ${controller.comunication.respuesta} y ${controller.comunication.enviarRespuesta}");
+
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.inverseSurface,
       floatingActionButton: (controller.comunication.respuesta ?? false) &&

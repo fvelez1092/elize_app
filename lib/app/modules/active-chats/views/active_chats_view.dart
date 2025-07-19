@@ -1,6 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/active-chats/controllers/active_chats_controller.dart';
 import 'package:elize/app/modules/active-chats/widgets/active_chat_item_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';

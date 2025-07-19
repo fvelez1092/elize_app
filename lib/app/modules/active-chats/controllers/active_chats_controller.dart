@@ -199,32 +199,6 @@ class ActiveChatsController extends GetxController {
         .where((comunicacion) => _esActiveChat(comunicacion))
         .toList();
 
-    if (chatsValidos.isNotEmpty) {
-      List<String> ids = chatsValidos.map((c) {
-        if (c is Comunication) return c.id?.toString() ?? 'N/A';
-        if (c is PersonalComunication) {
-          return c.idEncabezado?.toString() ?? 'N/A';
-        }
-        return 'Unknown';
-      }).toList();
-    } else {
-      _logger.w('''❌ NINGUNA comunicación califica como chat activo
-            💡 Revisar criterios de filtrado en _esActiveChat()''');
-
-      for (int i = 0; i < comunicaciones.length && i < 5; i++) {
-        var comm = comunicaciones[i];
-        if (comm is Comunication) {
-          _logger.w('''
-          ❌ CHAT RECHAZADO - Comunicación ${comm.id}:
-          • puedeResponder: ${comm.puedeResponder} (debe ser true)
-          • respuesta: ${comm.respuesta}
-          • enviarRespuesta: ${comm.enviarRespuesta}
-          • estaVencida: ${comm.estaVencida} (debe ser false)
-          • fechaCaducidad: ${comm.fechaCaducidad}''');
-        }
-      }
-    }
-
     // Ordenar por fecha de comunicación (más recientes primero)
     chatsValidos.sort((a, b) {
       DateTime fechaA, fechaB;

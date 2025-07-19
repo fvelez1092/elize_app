@@ -17,8 +17,6 @@ class PersonalComunicationDetailController extends GetxController {
 
   PersonalComunication get getComunication => comunication;
 
-  // final responses = <Respuesta>[].obs;
-
   ExpansibleController controllerExpantioTile = ExpansibleController();
 
   PersonalComunicationDetailController({

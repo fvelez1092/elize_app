@@ -1,7 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
-import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,32 +8,27 @@ import 'package:logger/logger.dart';
 
 final _logger = Logger();
 
+/// Widget simplificado para mostrar mensajes de chat
+/// 
+/// Usa directamente los datos del modelo Respuesta sin lógica extra
+/// de nombres anteriores o adivinanza de fotos
 class ChatMessage extends StatelessWidget {
-  // final String uid;
   final Respuesta r;
-  // final String text;
-  // final String nombre;
-  // final int idMessage;
   final bool isRespondable;
   final bool isMyMessage;
   final RxList<Respuesta>? subrespuestas;
   final AnimationController? animationController;
   final RxInt? idSelected;
   final FocusNode? fn;
-  final String? namePrev;
 
   ChatMessage({
     super.key,
-    // required this.text,
     required this.r,
     this.animationController,
     required this.isMyMessage,
-    // required this.nombre,
-    // required this.idMessage,
     this.idSelected,
     this.subrespuestas,
     required this.fn,
-    this.namePrev,
     required this.isRespondable,
   });
 
@@ -47,7 +41,7 @@ class ChatMessage extends StatelessWidget {
       return _buildSeparator();
     }
 
-    // final authService= Provider.of<AuthService>(context, listen: false);
+    // FIX: Simplificado - solo tres variantes básicas sin lógica extra
     return isMyMessage
         ? _myMessage()
         : GlobalMemory.to.isPersonal
@@ -129,13 +123,8 @@ class ChatMessage extends StatelessWidget {
   }
 
   Widget respondable(Widget child) {
-    // ═══════════════════════════════════════════════════════════════════
-    // LIMITACIÓN REPRESENTANTE: NO PERMITIR ARRASTRAR PARA RESPONDER
-    // ═══════════════════════════════════════════════════════════════════
-    // Los representantes no deben tener la funcionalidad de arrastrar para responder
-    // Solo el personal/docentes pueden usar esta funcionalidad
+    // FIX: Simplificado - solo para personal, sin lógica extra
     if (!GlobalMemory.to.isPersonal) {
-      // Si es representante, retornar el widget sin funcionalidad de arrastre
       return child;
     }
 
@@ -151,13 +140,10 @@ class ChatMessage extends StatelessWidget {
       },
       onHorizontalDragEnd: (details) {
         if (offset.value == MediaQuery.of(Get.context!).size.width / 5) {
-          // ScaffoldMessenger.of(Get.context!).showSnackBar(
-          //   SnackBar(content: Text('Respondido: ${text}')),
-          // );
           idSelected!.value = r.id!;
           fn?.requestFocus();
         }
-        offset.value = 0.0; // Reinicia el desplazamiento
+        offset.value = 0.0;
       },
       child: Obx(
         () => Transform.translate(
@@ -168,47 +154,21 @@ class ChatMessage extends StatelessWidget {
     );
   }
 
-  Widget wrapObx({required Widget child}) {
-    if (GlobalMemory.to.isPersonal) {
-      return Obx(() => child);
-    } else {
-      return child;
-    }
-  }
-
+  /// FIX: Mensajes propios simplificados - solo datos del modelo
   Widget _myMessage() {
     return Container(
-      // width: 200,
       margin: const EdgeInsets.only(
-        // right: 5,
         bottom: 5,
         left: 50,
       ),
-      // color: Colors.red,
       child: Row(
-        // mainAxisSize: MainAxisSize.min,
-        // crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                // ✅ FIX: NO mostrar nombre para mensajes propios
-                // Solo mostrar nombre si no es mi mensaje Y es diferente al anterior
-                if (!isMyMessage &&
-                    (namePrev == null ||
-                        namePrev != (r.nombres ?? "desconocido")))
-                  Text(
-                    // antes: (namePrev == null || namePrev != (r.nombres ?? "desconocido"))
-
-                    r.nombres ?? "desconocido",
-                    style: TextStyle(
-                        color: Get.theme.colorScheme.onSecondary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12),
-                  ),
-                // Etiqueta de tiempo ARRIBA del mensaje
+                // FIX: Mostrar tiempo si está disponible
                 if (r.fechaCreacion != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
@@ -232,7 +192,7 @@ class ChatMessage extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    r.comentario ?? "no hay texto",
+                    r.comentario ?? "Sin contenido",
                     style: TextStyle(
                         color: Get.theme.colorScheme.surface, fontSize: 14),
                     textAlign: TextAlign.start,
@@ -241,39 +201,33 @@ class ChatMessage extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(
-            width: 5,
-          ),
+          const SizedBox(width: 5),
+
           PhotoWidget(
-            // FIX: Para mensajes propios, usar la foto del usuario actual
-            // ANTES: urlPhoto1: r.foto?.path, (usaba la foto del remitente en lugar del usuario actual)
-            // AHORA: Intentar usar la foto del usuario actual si está disponible, sino usar la del mensaje
-            urlPhoto1: _getUserPhoto(),
+            urlPhoto1: r.foto?.path,
           ),
         ],
       ),
     );
   }
 
+  /// FIX: Mensajes recibidos simplificados - solo datos del modelo
   Widget _notMyMessage() {
     return Container(
-      margin: const EdgeInsets.only(right: 50, bottom: 5, top: 15
-          // left: 5,
-          ),
+      margin: const EdgeInsets.only(right: 50, bottom: 5, top: 15),
       child: Row(
         children: [
+          // FIX: Usar directamente la foto del modelo
           PhotoWidget(
             urlPhoto1: r.foto?.path,
           ),
-          const SizedBox(
-            width: 5,
-          ),
+          const SizedBox(width: 5),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  r.nombres ?? "desconocido",
+                  r.nombres ?? "Usuario",
                   style: TextStyle(
                       color: Get.theme.colorScheme.onSecondary,
                       fontWeight: FontWeight.bold,
@@ -295,7 +249,7 @@ class ChatMessage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Etiqueta de tiempo ARRIBA del mensaje
+                      // Mostrar tiempo si está disponible
                       if (r.fechaCreacion != null)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 4),
@@ -307,13 +261,8 @@ class ChatMessage extends StatelessWidget {
                                 fontSize: 12),
                           ),
                         ),
-                      // Text(
-                      //   r.nombres ?? "desconocido",
-                      //   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-                      //   textAlign: TextAlign.start,
-                      // ),
                       Text(
-                        r.comentario ?? "no hay texto",
+                        r.comentario ?? "Sin contenido",
                         style: TextStyle(
                             color: Get.theme.colorScheme.onPrimary,
                             fontSize: 14),
@@ -330,23 +279,20 @@ class ChatMessage extends StatelessWidget {
     );
   }
 
+  /// FIX: Mensajes para personal simplificados
   Widget _notMyMessagePersonal() {
     var child = Align(
       alignment: Alignment.centerLeft,
-      child:
-          // Obx(
-          // () =>
-          Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Obx(() => _notMyMessage()),
+          // FIX: Sub-respuestas simplificadas
           Obx(() => subrespuestas != null && subrespuestas!.isNotEmpty
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: subrespuestas!.map((e) {
                     return Container(
-                      // alignment: Alignment.centerLeft,
-                      // width: double.minPositive,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 8),
                       margin: const EdgeInsets.only(
@@ -362,7 +308,7 @@ class ChatMessage extends StatelessWidget {
                             bottomRight: Radius.circular(10),
                           )),
                       child: Text(
-                        e.comentario ?? "",
+                        e.comentario ?? "Sin contenido",
                         style: TextStyle(
                             color: Get.theme.colorScheme.surface, fontSize: 14),
                         textAlign: TextAlign.start,
@@ -372,37 +318,8 @@ class ChatMessage extends StatelessWidget {
               : const SizedBox.shrink())
         ],
       ),
-
-      // ),
     );
 
     return isRespondable ? respondable(child) : child;
-  }
-
-  /// Obtiene la foto correcta para mostrar en el mensaje
-  /// Para mensajes propios: intenta usar foto del usuario actual, sino usa la del mensaje
-  /// Para mensajes de otros: usa la foto del remitente
-  String? _getUserPhoto() {
-    if (isMyMessage) {
-      // Para mensajes propios, intentar obtener la foto del usuario actual
-      try {
-        // Usar Get.find para acceder al DashboardController de forma segura
-        final dashController = Get.find<DashboardController>();
-        if (dashController != null &&
-            dashController.toString().contains('DashboardController')) {
-          return dashController.modules?.fotoPerfil?.path;
-        }
-      } catch (e) {
-        // Si no se puede acceder al dashboard controller, usar foto del mensaje
-        _logger.e(
-            '⚠️ No se pudo acceder a DashboardController para foto de usuario: $e');
-      }
-
-      // Fallback: usar la foto del mensaje si no se puede obtener la del usuario
-      return r.foto?.path;
-    } else {
-      // Para mensajes de otros, usar la foto del remitente
-      return r.foto?.path;
-    }
   }
 }

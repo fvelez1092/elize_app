@@ -1,0 +1,411 @@
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/helper.dart';
+import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
+import 'package:elize/app/data/providers/personal/comunication/personal_comunication_provider.dart';
+import 'package:elize/app/modules/personal/individual-chats-list/controllers/individual_chats_controller.dart';
+import 'package:elize/app/modules/widgets/chat_widgets/chat_message_widget.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
+import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+Logger logger = Logger(); 
+
+/// Controlador simplificado para chat de comunicaciones personales
+/// 
+/// FIX: Eliminada toda lógica extra de nombres anteriores, separadores y manejo complejo
+/// Maneja intercambio de mensajes entre docentes/administrativos y estudiantes/representantes
+class PersonalComunicationChatController extends GetxController {
+  // Estados reactivos
+  final isLoading = true.obs;
+  final isSending = false.obs;
+  final idResponseSelected = (-1).obs;
+  final messagesWidget = <ChatMessage>[].obs;
+
+  /// ID del estudiante actual
+  late int idPersonaEstudiante;
+  bool _isIdPersonaEstudianteInitialized = false;
+
+  /// FIX: Setter simplificado para idPersonaEstudiante
+  void _setIdPersonaEstudiante(int value) {
+    if (!_isIdPersonaEstudianteInitialized) {
+      idPersonaEstudiante = value;
+      _isIdPersonaEstudianteInitialized = true;
+      logger.i('✅ idPersonaEstudiante inicializado: $value');
+    }
+  }
+
+  // Controllers de UI
+  final scrollController = ScrollController();
+  FocusNode fc = FocusNode();
+
+  // Dependencias y datos
+  late PersonalComunicationProvider pcp;
+  late PersonalComunication comunication;
+  List<Respuesta> respuestas = [];
+
+  PersonalComunicationChatController({required this.pcp});
+
+  /// Determina si la comunicación es de tipo "recibida" (categoría 1)
+  get isRecibida => comunication.idcategoria == 1;
+
+  @override
+  void onInit() {
+    // FIX: Manejo simplificado de argumentos
+    final arguments = Get.arguments;
+
+    logger.i('''
+    🔍 [PersonalComunicationChatController] Inicializando:
+     • Tipo argumento: ${arguments.runtimeType}
+    ''');
+
+    if (arguments is ComunicationChatData) {
+      comunication = arguments.comunicacion;
+      _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
+    } else if (arguments is PersonalComunication) {
+      comunication = arguments;
+      // FIX: Extraer idPersonaEstudiante de forma simplificada
+      final comunicacionesDetalle = arguments.comunicacionesDetalle ?? [];
+      ComunicacionesDetalle? validDestination;
+
+      if (comunicacionesDetalle.isNotEmpty) {
+        try {
+          validDestination = comunicacionesDetalle.firstWhere(
+            (detalle) => detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
+          );
+        } catch (e) {
+          validDestination = comunicacionesDetalle.first;
+        }
+      }
+
+      _setIdPersonaEstudiante(validDestination?.idreceptor2 ?? arguments.idemisor ?? 0);
+    } else if (arguments is Map && arguments.containsKey('comunicacion')) {
+      comunication = arguments['comunicacion'] as PersonalComunication;
+      _setIdPersonaEstudiante(arguments['idPersonaEstudiante'] as int? ?? 0);
+    } else {
+      logger.e('❌ Tipo de argumento no soportado: ${arguments.runtimeType}');
+      showSnackBar('Error: Datos de comunicación inválidos', type: TypeSnackBar.error);
+      Get.back();
+      return;
+    }
+
+    logger.i('''
+    📨 [PersonalComunicationChatController] Inicializado:
+     • idEncabezado: ${comunication.idEncabezado}
+     • idPersonaEstudiante: $idPersonaEstudiante
+    ''');
+
+    // FIX: Determinar método de carga simplificado
+    if (idPersonaEstudiante > 0) {
+      logger.i('🎯 Chat individual - usando loadChatMessages()');
+      loadChatMessages();
+    } else {
+      logger.i('📄 Comunicación normal - usando getDetail()');
+      getDetail();
+    }
+    super.onInit();
+  }
+
+  /// Historial simplificado - solo conversión directa de respuestas a widgets
+  /// Eliminada toda lógica de nombres anteriores, separadores y manejo complejo
+  void loadHistory() async {
+    logger.i('''
+    🔄 [PersonalComunicationChatController] Cargando historial simplificado:
+     • Total respuestas: ${respuestas.length}
+    ''');
+
+    final history = <ChatMessage>[];
+
+    // FIX: Conversión directa sin lógica extra
+    for (int i = 0; i < respuestas.length; i++) {
+      final respuesta = respuestas[i];
+      final isMyMsg = respuesta.respuestaDocente == true ? true : false;
+
+      final chatMessage = ChatMessage(
+        isRespondable: !isRecibida,
+        fn: fc,
+        subrespuestas: respuesta.subRespuestas!.obs,
+        r: respuesta,
+        idSelected: idResponseSelected,
+        isMyMessage: isMyMsg,
+      );
+
+      history.add(chatMessage);
+    }
+
+    // Insertar en orden inverso (más recientes primero)
+    messagesWidget.clear();
+    for (var element in history.reversed) {
+      messagesWidget.insert(0, element);
+    }
+
+    logger.i('''
+    ✅ [PersonalComunicationChatController] Historial cargado:
+     • Widgets creados: ${messagesWidget.length}
+    ''');
+  }
+
+  /// Carga los mensajes del chat individual usando el endpoint /respuestas
+  Future<void> loadChatMessages() async {
+    try {
+      isLoading.value = true;
+      final idEmisor = GlobalMemory.to.institution.idpersona;
+
+      logger.i('''
+      🔍 [PersonalComunicationChatController] Cargando mensajes del chat:
+       • idEncabezado: ${comunication.idEncabezado}
+       • idPersonaEstudiante: $idPersonaEstudiante 
+       • idEmisor: $idEmisor
+      ''');
+
+      final chatResponse = await pcp.getChatIndividual(
+        idComunicacion: comunication.idEncabezado!,
+        idPersonaEstudiante: idPersonaEstudiante,
+        idEmisor: idEmisor,
+        token: dashboardController.modules.token,
+      );
+
+      if (chatResponse.ok == true) {
+        messagesWidget.clear();
+        respuestas.clear();
+
+        // FIX: Conversión simplificada de ChatIndividual a Respuesta
+        if (chatResponse.datos?.isNotEmpty == true) {
+          respuestas = chatResponse.datos!.map((chatItem) {
+            return Respuesta(
+              id: chatItem.id,
+              comentario: chatItem.comentario,
+              fechaCreacion: chatItem.fechaCreacion,
+              nombres: chatItem.respuestaDocente
+                  ? chatItem.nombresDocente
+                  : chatItem.nombres,
+              respuestaDocente: chatItem.respuestaDocente,
+              idPersonaRepresentante: chatItem.idPersonaRepresentante,
+              subRespuestas: chatItem.subRespuestas.map((subResp) {
+                return Respuesta(
+                  id: subResp.id,
+                  comentario: subResp.comentario,
+                  fechaCreacion: subResp.fechaCreacion,
+                  nombres: subResp.nombres,
+                  respuestaDocente: subResp.respuestaDocente,
+                  subRespuestas: [],
+                );
+              }).toList(),
+            );
+          }).toList();
+        }
+
+        logger.i('''
+        📊 [PersonalComunicationChat] Mensajes cargados:
+         • Total mensajes: ${respuestas.length}
+        ''');
+
+        loadHistory();
+      } else {
+        logger.e('❌ Error en la respuesta del chat: ${chatResponse.observacion}');
+        showSnackBar(chatResponse.observacion ?? 'Error al cargar los mensajes',
+            type: TypeSnackBar.warning);
+      }
+    } catch (e, s) {
+      logger.e('''
+      ❌ [PersonalComunicationChatController] Error cargando mensajes:
+       • Error: $e
+       • Stack: $s
+      ''');
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "loadChatMessages",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "loadChatMessages personal chat",
+          token: dashboardController.modules.token);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// FIX: Método legacy simplificado - usa endpoint /detalle
+  Future<void> getDetail() async {
+    try {
+      isLoading.value = true;
+
+      logger.i('''
+      🔍 [PersonalComunicationChatController] Iniciando getDetail:
+       • idEncabezado: ${comunication.idEncabezado}
+       • isPersonal: ${(comunication.isPersonal ?? false) ? 1 : 0}
+       • idCategoria: ${comunication.idcategoria}
+      ''');
+
+      var response = await pcp.getDetailComunication(
+        idEncabezado: comunication.idEncabezado!,
+        isPersonal: (comunication.isPersonal ?? false) ? 1 : 0,
+        idCategoria: comunication.idcategoria ?? 0,
+        idemisor: comunication.idemisor ?? 0,
+        token: dashboardController.modules.token,
+      );
+      
+      if (response.ok == true) {
+        messagesWidget.clear();
+        respuestas.clear();
+
+        // Extracción simplificada de respuestas
+        if (response.datos?.isNotEmpty == true) {
+          respuestas = response.datos!.first.respuestas ?? [];
+        }
+
+        logger.i('''
+        📊 [PersonalComunicationChat] Detalle cargado:
+         • Total elementos: ${response.datos?.length ?? 0}
+         • Total respuestas: ${respuestas.length}
+        ''');
+
+        loadHistory();
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e, s) {
+      logger.e('''
+      ❌ [PersonalComunicationChatController] Error en getDetail:
+       • Error: $e
+       • Stack: $s
+      ''');
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "get",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "fetchDetail comunication_detail personal",
+          token: dashboardController.modules.token);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// FIX: Envío de respuesta simplificado
+  Future<List> sendComunication(String text) async {
+    var idRespuestaAux = idResponseSelected.value;
+    try {
+      idResponseSelected.value = -1;
+      
+      if (text.isEmpty) {
+        showSnackBar("escribe una respuesta", type: TypeSnackBar.warning);
+        return [false];
+      }
+      
+      final conecction = ConnectionSubscriptionController.to.status.value;
+      if (conecction == ConnecctionStatus.offline) {
+        showSnackBar('¡No tienes conexión a internet!',
+            type: TypeSnackBar.warning);
+        return [false];
+      }
+
+      isSending.value = true;
+
+      // Obtener datos simplificado
+      var resStudenOrRepre = respuestas.firstWhereOrNull((element) => element.id == idRespuestaAux);
+      final idEmisor = comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
+
+      logger.i('''
+      📤 [PersonalComunicationChatController] Enviando mensaje:
+       • Mensaje: $text
+       • idEmisor: $idEmisor
+       • idPersonaEstudiante: $idPersonaEstudiante
+       • idComunicacion: ${comunication.idEncabezado}
+       • idRespuesta: $idRespuestaAux
+      ''');
+
+      var response = await pcp.sendResponseComunication(
+          idEmisor: idEmisor,
+          idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
+          idPersonaEstudiante: idPersonaEstudiante,
+          idPersonaRepresentante: comunication.idemisor ?? 0,
+          token: dashboardController.modules.token,
+          idcomunicacion: comunication.idEncabezado!,
+          comentario: text,
+          idRespuesta: idRespuestaAux);
+
+      if (response.ok == true) {
+        scrollToTop();
+        return [true];
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+        return [false, idRespuestaAux];
+      }
+    } catch (e, s) {
+      logger.e('''
+      ❌ [PersonalComunicationChatController] Error enviando mensaje:
+       • Error: $e
+       • Stack: $s
+      ''');
+      if (kDebugMode) {
+        print(e);
+      }
+      showSnackBar(unexpectedError, type: TypeSnackBar.error);
+      saveError(
+          action: "send",
+          error: e.toString(),
+          stackTrace: s.toString(),
+          proceso: "sendResponse comunication chat personal",
+          token: dashboardController.modules.token);
+      return [false, idRespuestaAux];
+    } finally {
+      isSending.value = false;
+    }
+  }
+
+  /// Agrega una nueva respuesta recibida en tiempo real al chat
+  /// Utilizado para notificaciones push o actualizaciones automáticas
+  ///
+  /// [respuesta] Nueva respuesta a mostrar en el chat
+  void encolarResponse(Respuesta respuesta) {
+    respuestas.add(respuesta);
+    messagesWidget.insert(
+      0,
+      ChatMessage(
+        isRespondable: !isRecibida,
+        subrespuestas: respuesta.subRespuestas!.obs,
+        fn: fc,
+        idSelected: idResponseSelected,
+        r: respuesta,
+        isMyMessage: false,
+      ),
+    );
+    scrollToTop();
+  }
+
+  /// Auto-scroll hacia el mensaje más reciente
+  void scrollToTop() {
+    if (scrollController.hasClients) {
+      scrollController.animateTo(
+        0.0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    fc.dispose();
+    super.onClose();
+  }
+}

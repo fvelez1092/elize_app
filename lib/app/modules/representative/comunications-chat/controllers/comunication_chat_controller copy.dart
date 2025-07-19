@@ -3,7 +3,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/data/providers/representative/comunication/comunication_chat_provider.dart';
-import 'package:elize/app/modules/representative/comunications-detail/widgets/chat_message_widget.dart';
+import 'package:elize/app/modules/widgets/chat_widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -54,36 +54,35 @@ class ComunicationChatController extends GetxController {
       final currentDateTime = m.fechaCreacion ?? DateTime.now();
 
       // Determinar si necesitamos mostrar un separador de fecha/hora
-      bool shouldShowDateSeparator =
-          _shouldShowDateSeparator(currentDateTime, previousDateTime);
-      bool shouldShowTimeSeparator =
-          _shouldShowTimeSeparator(currentDateTime, previousDateTime, isMyMsg);
+      //bool shouldShowDateSeparator =
+      //    _shouldShowDateSeparator(currentDateTime, previousDateTime);
+      //bool shouldShowTimeSeparator =
+      //    _shouldShowTimeSeparator(currentDateTime, previousDateTime, isMyMsg);
 
       // Agregar separador de fecha si es necesario
-      if (shouldShowDateSeparator) {
-        history.add(_buildDateSeparator(currentDateTime));
-      }
+      //if (shouldShowDateSeparator) {
+      //  history.add(_buildDateSeparator(currentDateTime));
+      //}
       // Agregar separador de hora si es necesario (solo si no hay separador de fecha)
-      else if (shouldShowTimeSeparator) {
-        history.add(_buildTimeSeparator(currentDateTime));
-      }
+      //else if (shouldShowTimeSeparator) {
+      //  history.add(_buildTimeSeparator(currentDateTime));
+      //}
 
       // Determinar el nombre a mostrar (usar siempre el nombre del backend)
       String currentDisplayName = m.nombres ?? "desconocido";
 
       // Solo mostrar nombre si es diferente al anterior Y no hay separador de tiempo
       // (los separadores "resetean" la necesidad de mostrar nombres)
-      String? nameToShow = previousName;
-      if (shouldShowDateSeparator || shouldShowTimeSeparator) {
-        nameToShow = null; // Resetear después de separador
-      }
+      
+      //if (shouldShowDateSeparator || shouldShowTimeSeparator) {
+      //  nameToShow = null; // Resetear después de separador
+      //}
 
       final chatMessage = ChatMessage(
         isRespondable: !isMyMsg,
         fn: fn,
         r: m,
         isMyMessage: isMyMsg,
-        namePrev: nameToShow,
       );
 
       history.add(chatMessage);
@@ -149,7 +148,6 @@ class ComunicationChatController extends GetxController {
         nombres: "SEPARATOR_DATE",
       ),
       isMyMessage: false,
-      namePrev: null,
     );
   }
 
@@ -168,7 +166,6 @@ class ComunicationChatController extends GetxController {
         nombres: "SEPARATOR_TIME",
       ),
       isMyMessage: false,
-      namePrev: null,
     );
   }
 
@@ -271,6 +268,7 @@ class ComunicationChatController extends GetxController {
     }
   }
 
+  // Enviar un texto en el chat
   Future<bool> sendComunication(String text) async {
     try {
       if (text.isEmpty) {
@@ -283,17 +281,6 @@ class ComunicationChatController extends GetxController {
             type: TypeSnackBar.warning);
         return false;
       }
-      // isLoading.value = true;
-      // await EasyLoading.show(
-      //   dismissOnTap: false,
-      //   status: 'Cargando...',
-      //   maskType: EasyLoadingMaskType.black,
-      // );
-
-      // var myResponse = Respuesta(comentario: text, subRespuestas: []);
-      // responses.insert(0, myResponse);
-      // textResponseController.clear();
-      // showTextArea.value = false;
 
       var response = await ccp.sendResponseComunication(
           idEmisor: comunication.idEmisor!,
@@ -306,19 +293,11 @@ class ComunicationChatController extends GetxController {
           idPersonaValidacion: comunication.idPersonaValidacion,
           comentario: text);
 
-      _logger.w("El idPersonaValidacion: ${comunication.idPersonaValidacion}");
-      if (response.ok) {
-        // myResponse = Respuesta(
-        //   id: response.datos!.id,
-        //   comentario: textResponseController.text,
-        // );
+      _logger.w("El idPersonaValidacion: ${comunication.idPersonaValidacion} | en sendComunication del representante.");
 
-        // showSnackBar(
-        //     response.observacion ?? "Respuesta registrada correctamente",
-        //     type: TypeSnackBar.success);
+      if(response.ok) {
         return true;
-      } else {
-        // responses.removeLast();
+      } else{
 
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -342,17 +321,13 @@ class ComunicationChatController extends GetxController {
     }
   }
 
+  /// Función usada por OneSignal para encolar una respuesta
+  /// y que se muestre en el chat
   void encolarResponse(Respuesta respuesta) {
     // Agregar la respuesta a la lista local
     respuestas.add(respuesta);
 
     // Determinar el nombre del mensaje anterior (el último en la lista visual)
-    String? previousName;
-    if (messagesWidget.isNotEmpty) {
-      final previousMessage = messagesWidget.last;
-      // Usar el nombre real del mensaje anterior
-      previousName = previousMessage.r.nombres;
-    }
 
     final isMyMsg = respuesta.respuestaDocente! ? false : true;
 
@@ -364,7 +339,6 @@ class ComunicationChatController extends GetxController {
         fn: fn,
         r: respuesta,
         isMyMessage: isMyMsg,
-        namePrev: previousName,
       ),
     );
 
@@ -418,7 +392,7 @@ class ComunicationChatController extends GetxController {
 
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        print('❌ [CHAT REFRESH] Sin conexión a internet');
+        _logger.e('❌ [CHAT REFRESH] Sin conexión a internet');
         return;
       }
 

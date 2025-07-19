@@ -6,7 +6,7 @@ import 'package:elize/app/data/models/representative/comunication/representative
 import 'package:elize/app/data/models/representative/comunication/representative_filter_comunication_response_model.dart';
 import 'package:elize/app/data/providers/representative/comunication/representative_filter_comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
-import 'package:elize/app/modules/comunication-chat/controllers/comunication_chat_controller.dart';
+import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -274,7 +274,7 @@ class ComunicationsController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        _logger.e(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
@@ -315,7 +315,7 @@ class ComunicationsController extends GetxController {
       await fetchComunications(isFirst: true);
     } catch (e) {
       if (kDebugMode) {
-        print(e);
+        _logger.e(e);
       }
       showSnackBar('Error aplicando filtros', type: TypeSnackBar.error);
     }
@@ -374,7 +374,7 @@ class ComunicationsController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        _logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
@@ -573,11 +573,11 @@ class ComunicationsController extends GetxController {
   /// Específicamente para chats activos que no deben verse afectados por filtros
   Future<List<Comunication>> fetchAllComunicationsForActiveChats() async {
     try {
-      print('🌐 FETCHING COMUNICACIONES PARA ACTIVE CHATS...');
+      _logger.i('🌐 FETCHING COMUNICACIONES PARA ACTIVE CHATS...');
       
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        print('❌ Sin conexión a internet');
+        _logger.i('❌ Sin conexión a internet');
         return [];
       }
 
@@ -596,45 +596,42 @@ class ComunicationsController extends GetxController {
         token: dashboardController.modules.token,
       );
 
-      print('📡 RESPUESTA DEL ENDPOINT:');
-      print('   • ok: ${response.ok}');
-      print('   • Total comunicaciones recibidas: ${response.datos?.length ?? 0}');
+      _logger.i('''📡 RESPUESTA DEL ENDPOINT:
+         • ok: ${response.ok}
+         • Total comunicaciones recibidas: ${response.datos?.length ?? 0}''');
 
       if (response.ok == true) {
         final datos = response.datos;
         
         // 🐛 DEBUG: Mostrar detalles de las primeras 3 comunicaciones
         if (datos != null && datos.isNotEmpty) {
-          print('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
+          _logger.i('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
           for (int i = 0; i < datos.length && i < 3; i++) {
             final comm = datos[i];
-            print('      📧 Comunicación $i:');
-            print('         • ID: ${comm.id}');
-            print('         • Asunto: "${comm.asunto}"');
-            print('         • puedeResponder (calculado): ${comm.puedeResponder}');
-            print('         • respuesta (raw): ${comm.respuesta}');
-            print('         • enviarRespuesta (raw): ${comm.enviarRespuesta}');
-            print('         • estaVencida: ${comm.estaVencida}');
-            print('         • fechaCaducidad: ${comm.fechaCaducidad}');
-            print('         • tipo: ${comm.tipo}');
-            print('         • emisor: ${comm.emisor}');
-            print('         🔍 CAMPOS BOOLEAN DIAGNOSIS:');
-            print('             respuesta == true: ${comm.respuesta == true}');
-            print('             enviarRespuesta == true: ${comm.enviarRespuesta == true}');
-            print('             puedeResponder = ${comm.respuesta == true} && ${comm.enviarRespuesta == true} = ${comm.puedeResponder}');
+            _logger.i('''    📧 Comunicación $i:
+                     • ID: ${comm.id}
+                     • Asunto: "${comm.asunto}
+                     • puedeResponder (calculado): ${comm.puedeResponder}
+                     • respuesta (raw): ${comm.respuesta}
+                     • enviarRespuesta (raw): ${comm.enviarRespuesta}
+                     • estaVencida: ${comm.estaVencida}
+                     • fechaCaducidad: ${comm.fechaCaducidad}
+                     • tipo: ${comm.tipo}
+                     • emisor: ${comm.emisor}
+                     🔍 CAMPOS BOOLEAN DIAGNOSIS:
+                         respuesta == true: ${comm.respuesta == true}
+                         enviarRespuesta == true: ${comm.enviarRespuesta == true}
+                         puedeResponder = ${comm.respuesta == true} && ${comm.enviarRespuesta == true} = ${comm.puedeResponder}''');
           }
         }
         
         return response.datos ?? [];
       } else {
-        print('❌ Error en la respuesta: ${response.observacion}');
+        _logger.e('❌ Error en la respuesta: ${response.observacion}');
         return [];
       }
     } catch (e) {
-      print('❌ EXCEPCIÓN obteniendo comunicaciones para chats activos: $e');
-      if (kDebugMode) {
-        print('Error obteniendo comunicaciones para chats activos: $e');
-      }
+      _logger.i('❌ EXCEPCIÓN obteniendo comunicaciones para chats activos: $e');
       return [];
     }
   }
