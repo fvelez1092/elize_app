@@ -122,7 +122,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
   /// Widget para construir cada tarjeta de chat individual
   Widget _buildChatIndividualCard(IndividualChatItem chat) {
     String path_foto = chat.estudiante?.foto?.path ?? "";
-    DateTime? fechaCreacion = chat.ultimoMensaje?.fechaCreacion;
+    //DateTime? fechaCreacion = chat.ultimoMensaje?.fechaCreacion;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -154,7 +154,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                     color: Get.theme.colorScheme.primary.withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: path_foto != null
+                  child: path_foto != ""
                       ? Image.network(
                           "$filesUrl/$path_foto",
                           fit: BoxFit.contain,
@@ -282,22 +282,22 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
   }
 
   /// Formatea la fecha para mostrar en la tarjeta
-  String _formatFecha(DateTime? fecha) {
-    if (fecha == null) return "";
+  //String _formatFecha(DateTime? fecha) {
+  //  if (fecha == null) return "";
 
-    final now = DateTime.now();
-    final difference = now.difference(fecha);
+  //  final now = DateTime.now();
+  //  final difference = now.difference(fecha);
 
-    if (difference.inMinutes < 1) {
-      return "Ahora";
-    } else if (difference.inHours < 1) {
-      return "${difference.inMinutes}m";
-    } else if (difference.inDays < 1) {
-      return DateFormat('HH:mm').format(fecha);
-    } else if (difference.inDays < 7) {
-      return "${difference.inDays}d";
-    } else {
-      return DateFormat('dd/MM').format(fecha);
-    }
-  }
+  //  if (difference.inMinutes < 1) {
+  //    return "Ahora";
+  //  } else if (difference.inHours < 1) {
+  //    return "${difference.inMinutes}m";
+  //  } else if (difference.inDays < 1) {
+  //    return DateFormat('HH:mm').format(fecha);
+  //  } else if (difference.inDays < 7) {
+  //    return "${difference.inDays}d";
+  //  } else {
+  //    return DateFormat('dd/MM').format(fecha);
+  //  }
+  //}
 }

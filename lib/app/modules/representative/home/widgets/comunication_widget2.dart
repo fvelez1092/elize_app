@@ -1,5 +1,4 @@
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
-import 'package:elize/app/modules/representative/comunications/widgets/representative_tag_comunication_widget.dart'; // ✅ Import para etiquetas
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';

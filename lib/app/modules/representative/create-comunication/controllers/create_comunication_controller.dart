@@ -6,7 +6,6 @@ import 'package:elize/app/data/models/global/receptors_comunication_response_mod
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
 import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
-import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';

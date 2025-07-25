@@ -139,7 +139,7 @@ class ChatSpeedDialWidget extends StatelessWidget {
   }
 
   /// Navega a la vista de chats activos (comunicaciones activas)
-  void _navigateToActiveChats() {
-    Get.toNamed(Routes.activeChats);
-  }
+  //void _navigateToActiveChats() {
+  //  Get.toNamed(Routes.activeChats);
+  //}
 }

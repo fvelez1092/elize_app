@@ -148,16 +148,16 @@ class ActiveChatItemWidget extends StatelessWidget {
     return "General";
   }
 
-  bool _isVisto() {
-    if (comunicacion is Comunication) {
-      return (comunicacion as Comunication).visto == true;
-    } else if (comunicacion is PersonalComunication) {
-      // Para PersonalComunication, necesitamos verificar si está visto
-      // Por defecto, las comunicaciones de personal se consideran vistas si no se especifica lo contrario
-      return true; // Ajustar según la lógica de negocio
-    }
-    return true;
-  }
+  //bool _isVisto() {
+  //  if (comunicacion is Comunication) {
+  //    return (comunicacion as Comunication).visto == true;
+  //  } else if (comunicacion is PersonalComunication) {
+  //    // Para PersonalComunication, necesitamos verificar si está visto
+  //    // Por defecto, las comunicaciones de personal se consideran vistas si no se especifica lo contrario
+  //    return true; // Ajustar según la lógica de negocio
+  //  }
+  //  return true;
+  //}
 
   bool _tieneRespuestas() {
     if (comunicacion is Comunication) {
@@ -207,36 +207,36 @@ class ActiveChatItemWidget extends StatelessWidget {
     return null;
   }
 
-  bool _isRecibido() {
-    if (comunicacion is Comunication) {
-      return (comunicacion as Comunication).isRecibido;
-    } else if (comunicacion is PersonalComunication) {
-      // Para PersonalComunication, verificar si es recibida por categoría
-      final personal = comunicacion as PersonalComunication;
-      return personal.idcategoria == 1; // 1 = recibida, 2 = enviada
-    }
-    return false;
-  }
+  //bool _isRecibido() {
+  //  if (comunicacion is Comunication) {
+  //    return (comunicacion as Comunication).isRecibido;
+  //  } else if (comunicacion is PersonalComunication) {
+  //    // Para PersonalComunication, verificar si es recibida por categoría
+  //    final personal = comunicacion as PersonalComunication;
+  //    return personal.idcategoria == 1; // 1 = recibida, 2 = enviada
+  //  }
+  //  return false;
+  //}
 
-  String? _getEmisor() {
-    if (comunicacion is Comunication) {
-      return (comunicacion as Comunication).emisor;
-    } else if (comunicacion is PersonalComunication) {
-      // Para PersonalComunication, el emisor puede estar en otro campo
-      // Necesitamos revisar la estructura del modelo
-      return "Sistema"; // Placeholder - revisar estructura real
-    }
-    return null;
-  }
+  //String? _getEmisor() {
+  //  if (comunicacion is Comunication) {
+  //    return (comunicacion as Comunication).emisor;
+  //  } else if (comunicacion is PersonalComunication) {
+  //    // Para PersonalComunication, el emisor puede estar en otro campo
+  //    // Necesitamos revisar la estructura del modelo
+  //    return "Sistema"; // Placeholder - revisar estructura real
+  //  }
+  //  return null;
+  //}
 
-  String? _getNombreReceptor() {
-    if (comunicacion is Comunication) {
-      return (comunicacion as Comunication).nombreReceptor;
-    } else if (comunicacion is PersonalComunication) {
-      return (comunicacion as PersonalComunication).nombreReceptor;
-    }
-    return null;
-  }
+  //String? _getNombreReceptor() {
+  //  if (comunicacion is Comunication) {
+  //    return (comunicacion as Comunication).nombreReceptor;
+  //  } else if (comunicacion is PersonalComunication) {
+  //    return (comunicacion as PersonalComunication).nombreReceptor;
+  //  }
+  //  return null;
+  //}
 
   Widget _buildTimeRemaining(ActiveChatsController controller) {
     final tiempoRestante = controller.getTiempoRestante(comunicacion);

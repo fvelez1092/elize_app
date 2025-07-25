@@ -4,9 +4,6 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
-
-Logger _logger = Logger();
 
 class PhotoWidget extends StatelessWidget {
   PhotoWidget({super.key, this.urlPhoto1, this.height, this.width});

@@ -7,7 +7,6 @@ import 'dart:convert';
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
-import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:logger/logger.dart';
@@ -50,9 +49,9 @@ class PersonalComunicationResponseModel {
       );
     } catch (e, stackTrace) {
       // Imprimir error de parsing para debugging
-      print('❌ Error al parsear PersonalComunicationResponseModel: $e');
-      print('📍 StackTrace: $stackTrace');
-      print('📄 JSON recibido: $json');
+      _logger.e('''❌ Error al parsear PersonalComunicationResponseModel: $e
+      📍 StackTrace: $stackTrace
+      📄 JSON recibido: $json''');
 
       // Devolver un modelo con datos vacíos pero estructuralmente válido
       return PersonalComunicationResponseModel(

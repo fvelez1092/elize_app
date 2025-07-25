@@ -4,9 +4,6 @@ import 'package:elize/app/data/models/representative/comunication/representative
 import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
-
-final _logger = Logger();
 
 /// Widget simplificado para mostrar mensajes de chat
 /// 
