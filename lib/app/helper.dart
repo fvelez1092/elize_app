@@ -53,7 +53,7 @@ const String apiUrlTest = 'https://test.api.elize.com.ec';
 
 /// URL base para archivos y recursos estáticos
 
-const String apiUrl = 'https://ld-trials-bodies-cannon.trycloudflare.com';
+const String apiUrl = 'https://success-internal-neck-from.trycloudflare.com';
 // const String apiUrl = 'http://192.168.100.214:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
