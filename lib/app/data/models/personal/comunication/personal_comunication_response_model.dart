@@ -101,6 +101,7 @@ class PersonalComunication {
   bool? papelera;
   bool? favorito;
   bool? importante;
+  int? vieneDePersonal;
   DateTime? fechaCreacion;
   DateTime? fechaActualizacionEncabezado;
   // String? creadoEncabezado;
@@ -260,6 +261,7 @@ class PersonalComunication {
       this.respuesta,
       this.respuestas,
       this.enviarRespuesta,
+      this.vieneDePersonal,
       this.fechaCaducidad});
 
   PersonalComunication copyWith({
@@ -302,7 +304,38 @@ class PersonalComunication {
       respuestas: communication?.respuestas ?? respuestas,
       enviarRespuesta: communication?.enviarRespuesta ?? enviarRespuesta,
       fechaCaducidad: communication?.fechaCaducidad ?? fechaCaducidad,
+      vieneDePersonal: communication?.vieneDePersonal ?? vieneDePersonal,
     );
+  }
+
+  static int getNumberFromString(dynamic value) {
+    if(value is String) {
+      return int.parse(value);
+    } else if(value is int) {
+      return value;
+    } else {
+      return 0;
+    }
+  }
+
+  static String getStringFromDynamic(dynamic value) {
+    if(value is String) {
+      return value;
+    } else if(value is int) {
+      return value.toString();
+    } else {
+      return "";
+    }
+  }
+
+  static bool getBooleanFromString(dynamic value) {
+    if(value is String) {
+      return value == "1";
+    } else if(value is int && value == 1 || value == 0) {
+      return value == 1;
+    } else {
+      return false;
+    }
   }
 
   factory PersonalComunication.fromIndividualChatItem(
@@ -358,35 +391,25 @@ class PersonalComunication {
     try {
       return PersonalComunication(
         idEncabezado: json["idEncabezado"] ?? json["idencabezado"],
-        // idperiodo: json["idperiodo"],
         idcategoria: json["idCategoria"] ?? json["idcategoria"],
-        // idtipoComunicacion: json["idtipo_comunicacion"],
-        tipoComunicacion: json["tipoComunicacion"] ?? json["tipo_comunicacion"],
+        tipoComunicacion: PersonalComunication.getStringFromDynamic(json["tipoComunicacion"] ?? json["tipo_comunicacion"]),
         idforma: json["idForma"] ?? json["idforma"],
         idprioridad: json["idPrioridad"] ?? json["idprioridad"],
         // idcuandoComunicar: json["idcuando_comunicar"],
         idemisor: json["idemisor"],
         // idrol: json["idrol"],
-        asunto: json["asunto"],
+        asunto: PersonalComunication.getStringFromDynamic(json["asunto"]),
         archivosDetalle: json["archivosDetalle"] == null
             ? null
             : List<MyFiles>.from(
                 json["archivosDetalle"].map((x) => MyFiles.fromJson(x))),
-        detalle: json["detalle"],
-        // favoritoEncabezado: json["favorito_encabezado"],
-        // importanteEncabezado: json["importante_encabezado"],
-        // fechaComunicacion: json["fechaComunicacion"] == null ? null : DateTime.parse(json["fechaComunicacion"]),
-        // fechaComunicado: json["fecha_comunicado"],
-        // archivos:
-        //     json["archivos"] == null ? null : List<MyFiles>.from(json["archivos"]!.map((x) => MyFiles.fromJson(x))),
+        detalle: PersonalComunication.getStringFromDynamic(json["detalle"]),
         archivos: json["archivos"],
-        // filtros: json["filtros"],
-        // filtrosEmail: json["filtros_email"],
         borrador: json["borrador"],
         programado: json["programado"],
         papelera: json["papelera"],
         favorito: json["favorito"],
-        importante: json["importante"],
+        importante: PersonalComunication.getBooleanFromString(json["importante"]),
         fechaCreacion: json["fechaCreacionEncabezado"] == null
             ? null
             : DateTime.tryParse(json["fechaCreacionEncabezado"]),
@@ -394,26 +417,23 @@ class PersonalComunication {
             json["fecha_actualizacion_encabezado"] == null
                 ? null
                 : DateTime.tryParse(json["fecha_actualizacion_encabezado"]),
-        // creadoEncabezado: json["creado_encabezado"],
-        // modificadoEncabezado: json["modificado_encabezado"],
         estadoEncabezado: json["estado_encabezado"],
         comunicacionesDetalle: json["comunicaciones_detalle"] == null
             ? []
             : List<ComunicacionesDetalle>.from(json["comunicaciones_detalle"]!
                 .map((x) => ComunicacionesDetalle.fromJson(x))),
-        nombreReceptor: json["nombreReceptor"],
+        nombreReceptor: PersonalComunication.getStringFromDynamic(json["nombreReceptor"]),
         totalReceptores: json["totalReceptores"],
         totalVistos: json["totalVistos"],
         totalNoVistos: json["totalNoVistos"],
         totalMovil: json["totalMovil"],
         totalWeb: json["totalWeb"],
-        categoria: json["categoria"],
+        categoria: PersonalComunication.getStringFromDynamic(json["categoria"]),
         // idclasificacion: json["idclasificacion"],
         // clasificacion: json["clasificacion"],
         // forma: formaValues.map[json["forma"]]!,
-        prioridad: json["prioridad"],
-        emisor:
-            json["emisor"], // Removido el operador ! para manejar valores null
+        prioridad: PersonalComunication.getStringFromDynamic(json["prioridad"]),
+        emisor: PersonalComunication.getStringFromDynamic(json["emisor"]),
         // rol: json["rol"],
         // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,,
         fechaProgramacion: json["fechaProgramacion"] != null
@@ -429,6 +449,7 @@ class PersonalComunication {
         fechaCaducidad: json["fechaCaducidad"] != null
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
+        vieneDePersonal: PersonalComunication.getNumberFromString(json["vieneDePersonal"]),
       );
     } catch (e, stackTrace) {
       // Log detallado del error de parsing
@@ -521,16 +542,16 @@ class ComunicacionesDetalle {
       ComunicacionesDetalle(
         // tipoComunicacion: json["tipo_comunicacion"],
         // idreceptor: json["idreceptor"],
-        receptor: json["receptor"],
+        receptor: PersonalComunication.getStringFromDynamic(json["receptor"]),
         fotoMatricula: json["fotoMatricula"] == null
             ? null
             : FotoMatricula.fromJson(json["fotoMatricula"]),
         idreceptor2: json["idreceptor2"], // Campo requerido por backend
-        receptor2: json["receptor2"],
+        receptor2: PersonalComunication.getStringFromDynamic(json["receptor2"]),
         // idcurso: json["idcurso"],
         // idcursoparalelo: json["idcursoparalelo"],
         // curso: json["curso"],
-        cursoParalelo: json["cursoParalelo"],
+        cursoParalelo: PersonalComunication.getStringFromDynamic(json["cursoParalelo"]),
         // paralelo: json["paralelo"],
         // seccion: json["seccion"],
         // especialidad: json["especialidad"],
@@ -541,7 +562,7 @@ class ComunicacionesDetalle {
         fechaVisto: json["fechaVisto"] == null
             ? null
             : DateTime.tryParse(json["fechaVisto"]),
-        vistoPlataforma: json["vistoPlataforma"],
+        vistoPlataforma: PersonalComunication.getStringFromDynamic(json["vistoPlataforma"]),
         // favoritoDetalle: json["favorito_detalle"],
         // importanteDetalle: json["importante_detalle"],
         // papeleraDetalle: json["papelera_detalle"],
@@ -597,10 +618,10 @@ class FotoMatricula {
   });
 
   factory FotoMatricula.fromJson(Map<String, dynamic> json) => FotoMatricula(
-        nombre: json["nombre"],
-        nuevoNombre: json["nuevo_nombre"],
-        thumbnail: json["thumbnail"],
-        path: json["path"],
+        nombre: PersonalComunication.getStringFromDynamic(json["nombre"]),
+        nuevoNombre: PersonalComunication.getStringFromDynamic(json["nuevo_nombre"]),
+        thumbnail: PersonalComunication.getStringFromDynamic(json["thumbnail"]),
+        path: PersonalComunication.getStringFromDynamic(json["path"]),
       );
 
   Map<String, dynamic> toJson() => {

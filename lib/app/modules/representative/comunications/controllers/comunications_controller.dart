@@ -76,7 +76,7 @@ class ComunicationsController extends GetxController {
 
       final categoriaEnviados = categoriasDisponibles.firstWhereOrNull(
           (item) => item.nombre?.toLowerCase().contains('enviado') == true);
-
+          
       return categoriaEnviados?.id;
     } catch (e) {
       return null;
@@ -239,7 +239,7 @@ class ComunicationsController extends GetxController {
         return;
       }
 
-      _esperarNotificaciones(); //ciclo while infinito?
+      _esperarNotificaciones(); 
 
       if (isFirst) {
         page = 1;
@@ -440,11 +440,8 @@ class ComunicationsController extends GetxController {
   /// mediante notificaciones push. La comunicación se inserta al inicio
   /// para mantener el orden cronológico.
   void addComunication(Comunication comunication) {
-    // only push home becose is rigth now
+    // only push home because is rigth now
     allComunications.insert(0, comunication);
-    // delete last element
-// para analizar
-    // allComunications.removeLast();
   }
 
   void onTapComunication(
@@ -459,29 +456,36 @@ class ComunicationsController extends GetxController {
     var updatedComunication = comunication.copyWith(visto: true);
 
     // Encontrar el índice del elemento original en la lista
-    int index =
-        allComunications.indexWhere((element) => element.id == comunication.id);
+    int index = allComunications.indexWhere((element) => element.id == comunication.id);
+
     if (index != -1) {
-      // Reemplazar el elemento original con el actualizado
-      allComunications[index] = updatedComunication;
+
+      if (!goTochat) {
+        // Reemplazar el elemento original con el nuevo
+        allComunications[index] = updatedComunication;
+
+      } else {
+        // Reemplazar el elemento nuevo con el original
+        updatedComunication = allComunications[index];
+      }
+
       // Refrescar la lista para actualizar la UI
       allComunications.refresh();
 
       // Usar la instancia actualizada para el resto del método
       comunication = updatedComunication;
-    }
+    } 
 
     // dontReadComunications.refresh();
     // si ya existe la pagina de comunication detail borrala y crea una nueva
 
     if (goTochat) {
       if (Get.isRegistered<ComunicationChatController>()) {
-        // Get.back();
 
-        // await 1.delay(); // Espera un momento para asegurar la eliminación
         ComunicationChatController controller = Get.find();
         controller.comunication = comunication;
         controller.getDetail();
+        
       } else {
         Get.toNamed(Routes.comunicationChat, arguments: comunication);
       }

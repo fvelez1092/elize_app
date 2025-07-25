@@ -25,11 +25,14 @@ class StudentPickController extends GetxController {
     String? sm = Get.parameters["searchMultiple"];
     String? isRep = Get.parameters["isRepresentative"];
 
-    if (sm != null && sm == "1") {
+    // Habilitar búsqueda siempre para representantes, y según parámetro para personal
+    if (isRep != null && isRep == "1") {
+      searchMultiple = true; // Representantes siempre tienen buscador habilitado
+    } else if (sm != null && sm == "1") {
       searchMultiple = true;
-      searchController = TextEditingController();
     }
 
+    searchController = TextEditingController();
     // Identificar si es representante para limitar selección
     isRepresentative = isRep != null && isRep == "1";
 
@@ -48,19 +51,21 @@ class StudentPickController extends GetxController {
     }
   }
 
-  /// Maneja la selección de un elemento individual
-  /// Para representantes, solo permite una selección a la vez
-  void onItemSelected(dynamic item) {
+  /// Método simple para manejar cambios en checkbox - SOLUCIÓN ELEGANTE
+  void onCheckboxChanged(dynamic item, bool? newValue) {
+    if (newValue == null) return;
+    
     if (isRepresentative == true) {
-      // Si es representante, deseleccionar todos los demás primero
+      // Si es representante: deseleccionar todos los demás primero
       for (var element in studentsView) {
         if (element != item) {
           element.selected.value = false;
         }
       }
     }
-    // Alternar el estado del elemento seleccionado
-    item.selected.value = !item.selected.value;
+    
+    // Establecer el nuevo valor
+    item.selected.value = newValue;
   }
 
   void onSearchChanged() {

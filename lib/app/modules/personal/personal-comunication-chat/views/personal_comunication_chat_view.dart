@@ -13,6 +13,11 @@ import 'package:get/get.dart';
 
 import '../controllers/personal_comunication_chat_controller.dart';
 
+/// Extension para verificar si un String es null o vacío
+extension StringExtensions on String? {
+  bool get isNotNullOrEmpty => this != null && this!.isNotEmpty;
+}
+
 /// Vista principal del chat de comunicaciones personales.
 ///
 /// Presenta una interfaz de chat con:
@@ -51,9 +56,13 @@ class PersonalComunicationChatView
         MyAppBarWidget(
           withPadding: false,
           onPressedBack: () => Get.back(),
-          text: controller.comunication.isEnviado == true
-              ? controller.comunication.nombreReceptor ?? "Comunicación"
-              : controller.comunication.emisor ?? "Comunicación",
+          text: controller.partnerName.value.isNotNullOrEmpty
+              ? controller.partnerName.value
+              : controller.comunication.isEnviado == true
+                  ? controller.comunication.nombreReceptor ?? "Comunicación"
+                  : controller.comunication.emisor.isNotNullOrEmpty
+                      ? controller.comunication.emisor!
+                      : "Comunicación",
           showChangeRepresentative: false,
           color: Get.theme.colorScheme.surface,
           actions: [
@@ -102,72 +111,72 @@ class PersonalComunicationChatView
         ),
 
         // Indicadores de ayuda y respuesta seleccionada
-        Obx(() =>
-            controller.idResponseSelected.value == -1 && !controller.isRecibida
-                ? Container(
-                    padding: const EdgeInsets.symmetric(vertical: 7),
-                    child: Text(
-                      "Desliza el mensaje hacia la derecha para responder.",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: Get.height < 750 ? 11 : 12,
-                        color: ColorsApp.titles2,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  )
-                : const SizedBox.shrink()),
-
-        // Indicador visual del mensaje seleccionado para responder
-        Obx(
-          () => controller.idResponseSelected.value != -1
-              ? Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Respondiendo a:',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black54,
-                              ),
-                            ),
-                            Text(
-                              controller.respuestas
-                                      .firstWhere((element) =>
-                                          element.id ==
-                                          controller.idResponseSelected.value)
-                                      .nombres ??
-                                  "desconocido",
-                              style: const TextStyle(color: Colors.black87),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.close, color: Colors.red),
-                        onPressed: () {
-                          controller.idResponseSelected.value = -1;
-                          controller.fc.unfocus();
-                        },
-                      ),
-                    ],
-                  ),
-                )
-              : const SizedBox.shrink(),
-        ),
+        // Obx(() =>
+        //     controller.idResponseSelected.value == -1 && !controller.isRecibida
+        //         ? Container(
+        //             padding: const EdgeInsets.symmetric(vertical: 7),
+        //             child: Text(
+        //               "Desliza el mensaje hacia la derecha para responder.",
+        //               style: TextStyle(
+        //                 fontWeight: FontWeight.w600,
+        //                 fontSize: Get.height < 750 ? 11 : 12,
+        //                 color: ColorsApp.titles2,
+        //               ),
+        //               textAlign: TextAlign.center,
+        //             ),
+        //           )
+        //         : const SizedBox.shrink()),
+// 
+        // // Indicador visual del mensaje seleccionado para responder
+        // Obx(
+        //   () => controller.idResponseSelected.value != -1
+        //       ? Container(
+        //           margin:
+        //               const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        //           padding: const EdgeInsets.all(12),
+        //           decoration: BoxDecoration(
+        //             color: Colors.grey[200],
+        //             borderRadius: BorderRadius.circular(8),
+        //           ),
+        //           child: Row(
+        //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //             children: [
+        //               Expanded(
+        //                 child: Column(
+        //                   crossAxisAlignment: CrossAxisAlignment.start,
+        //                   children: [
+        //                     const Text(
+        //                       'Respondiendo a:',
+        //                       style: TextStyle(
+        //                         fontWeight: FontWeight.bold,
+        //                         color: Colors.black54,
+        //                       ),
+        //                     ),
+        //                     Text(
+        //                       controller.respuestas
+        //                               .firstWhere((element) =>
+        //                                   element.id ==
+        //                                   controller.idResponseSelected.value)
+        //                               .nombres ??
+        //                           "desconocido",
+        //                       style: const TextStyle(color: Colors.black87),
+        //                       overflow: TextOverflow.ellipsis,
+        //                     ),
+        //                   ],
+        //                 ),
+        //               ),
+        //               IconButton(
+        //                 icon: const Icon(Icons.close, color: Colors.red),
+        //                 onPressed: () {
+        //                   controller.idResponseSelected.value = -1;
+        //                   controller.fc.unfocus();
+        //                 },
+        //               ),
+        //             ],
+        //           ),
+        //         )
+        //       : const SizedBox.shrink(),
+        // ),
 
         // Área de input o indicador de conversación finalizada
         !(controller.comunication.enviarRespuesta ?? true)

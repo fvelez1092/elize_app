@@ -75,14 +75,9 @@ class ComunicationChatController extends GetxController {
     for (var element in history) {
       messagesWidget.add(element);
     }
-
-    _logger.i('''
-    ✅ [ComunicationChatController] Historial cargado:
-     • Widgets creados: ${messagesWidget.length}
-    ''');
   }
 
-  /// Obtiene el detalle completo de la comunicación desde el servidor
+  /// Obtiene el detalle completo del chat desde el servidor
   Future<void> getDetail() async {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -189,12 +184,13 @@ class ComunicationChatController extends GetxController {
         return false;
       }
 
+      _logger.w("El idemisor es: ${comunication.idEmisor}");
+
       var response = await ccp.sendResponseComunication(
-          idEmisor: comunication.idEmisor!,
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          idEmisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!,
           idPersonaValidacion: comunication.idPersonaValidacion,
@@ -288,7 +284,6 @@ class ComunicationChatController extends GetxController {
   /// Refresca los mensajes del chat en tiempo real
   Future<void> refreshMessages() async {
     try {
-      _logger.i('🔥 [CHAT REFRESH] Refrescando mensajes...');
 
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -298,15 +293,15 @@ class ComunicationChatController extends GetxController {
 
       var detail = await ccp.getChatComplete(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
+          idPersonaValidacion: comunication.idPersonaValidacion,
           idcomunicacion: comunication.id!);
 
       if (detail.ok) {
-        // FIX: Limpieza simplificada
+
         for (var element in messagesWidget) {
           element.animationController?.dispose();
         }
@@ -316,10 +311,6 @@ class ComunicationChatController extends GetxController {
         respuestas = detail.datos;
         loadHistory();
 
-        _logger.i('''
-        ✅ [CHAT REFRESH] Mensajes actualizados:
-         💬 Total mensajes: ${respuestas.length}
-        ''');
       } else {
         _logger.e('❌ [CHAT REFRESH] Error: ${detail.observacion}');
       }

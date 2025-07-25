@@ -58,8 +58,7 @@ class HomeView extends GetView<HomeController> {
             : Get.height < 750
                 ? 140
                 : 155,
-        child: Obx(
-          () => controller.pendingActivity.isEmpty && !controller.loadingActivities.value
+        child: controller.pendingActivity.isEmpty && !controller.loadingActivities.value
               ? DontDataWidget(
                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                   textTitle: "No hay actividades",
@@ -92,12 +91,11 @@ class HomeView extends GetView<HomeController> {
                   },
                 ),
         ),
-      ),
       SizedBox(
         height: Get.height < 750 ? 7 : 10,
       ),
       RowSeeMoreWidget(
-        title: "Comunicaciones no leídas",
+        title: "Comunicaciones recientes",
         onPressed: () {
           // ir a comunicaciones 20
           dashboardController.onItemTappedDrawer(dashboardController.modules.modulos.firstWhere((element) =>
@@ -111,7 +109,7 @@ class HomeView extends GetView<HomeController> {
       SizedBox(
         height: Get.height < 750 ? 130 : 150,
         child: Obx(
-          () => controller.dontReadComunications.isEmpty && !controller.loadingADrComunications.value
+          () => controller.comunicationsToShowInHome.isEmpty && !controller.loadingADrComunications.value
               ? DontDataWidget(
                   svgDir: 'assets/svgs/si-comunication.svg',
                   textTitle: "No hay comunicaciones no leídas",
@@ -120,14 +118,15 @@ class HomeView extends GetView<HomeController> {
                   width: Get.height < 750 ? 70 : 80,
                 )
               : ListView.builder(
+                  controller: controller.scrollControllerComunications, // Agregar ScrollController para scroll infinito
                   scrollDirection: Axis.horizontal,
-                  itemCount: controller.loadingADrComunications.value ? 5 : controller.dontReadComunications.length,
+                  itemCount: controller.loadingADrComunications.value ? 5 : controller.comunicationsToShowInHome.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
                         if (controller.loadingADrComunications.value) return;
                         Get.find<ComunicationsController>().onTapComunication(
-                          comunication:controller.dontReadComunications[index],
+                          comunication:controller.comunicationsToShowInHome[index],
                         );
                       },
                       child: Container(
@@ -137,8 +136,8 @@ class HomeView extends GetView<HomeController> {
                           child: NewComunicationWidget(
                             comunication: controller.loadingADrComunications.value
                                 ? null
-                                : controller.dontReadComunications[index],
-                            loafing: controller.loadingADrComunications.value,
+                                : controller.comunicationsToShowInHome[index],
+                            loading: controller.loadingADrComunications.value,
                           ),
                         ),
                       ),

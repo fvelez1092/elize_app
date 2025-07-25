@@ -50,6 +50,7 @@ class Respuesta {
   List<Respuesta>? subRespuestas;
   int? idPersonaEstudiante;
   int? idPersonaRepresentante;
+  bool? visto;
 
   Respuesta({
     this.id,
@@ -62,6 +63,7 @@ class Respuesta {
     this.subRespuestas,
     this.idPersonaEstudiante,
     this.idPersonaRepresentante,
+    this.visto,
   });
 
   factory Respuesta.fromJson(Map<String, dynamic> json) => Respuesta(
@@ -80,5 +82,6 @@ class Respuesta {
             : [],
         idPersonaEstudiante: json["idPersonaEstudiante"],
         idPersonaRepresentante: json["idPersonaRepresentante"],
+        visto: json["visto"] ?? false,
       );
 }

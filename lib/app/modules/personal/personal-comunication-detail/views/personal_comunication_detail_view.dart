@@ -32,8 +32,7 @@ class PersonalComunicationDetailView
               onPressed: () =>
                   Get.toNamed(Routes.personalIndividualChats, arguments: {
                 'source': 'communication_detail',
-                'comunicacion':
-                    controller.comunication, // Pasar comunicación completa
+                'comunicacion': controller.comunication,
                 'comunicacion_id': controller.comunication.idEncabezado,
               }),
               backgroundColor: Get.theme.colorScheme.primary,

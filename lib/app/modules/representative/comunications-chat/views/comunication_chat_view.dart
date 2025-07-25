@@ -27,7 +27,7 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
             children: [
               MyAppBarWidget(
                 onPressedBack: () => Get.back(),
-                text: controller.comunication.isEnviado == true
+                text: controller.comunication.isEnviado
                     ? controller.comunication.nombreReceptor ?? "Comunicación"
                     : controller.comunication.emisor ?? "Comunicación",
                 showChangeRepresentative: false,
@@ -91,8 +91,7 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                           fn: controller.fn,
                           r: Respuesta(
                               comentario: value,
-                              nombres:
-                                  dashboardController.modules.nombresUsuario),
+                              nombres: dashboardController.modules.nombresUsuario),
                           isMyMessage: true,
                         ));
                     var valid = await controller.sendComunication(value);

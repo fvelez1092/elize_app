@@ -32,11 +32,13 @@ class PersonalComunicationController extends GetxController {
 
   int page = 1;
   bool noMoreData = false;
-  final isLoading = true.obs;
 
   int pagePerso = 1;
   bool noMoreDataPerso = false;
   final isLoadingPerso = false.obs;
+  final isLoadingRepre = false.obs;
+  final isLoadingFilters = false.obs;
+  final isLoadingFilterChange = false.obs;
 
   final isPerso = 0.obs;
   ScrollController scrollController1 = ScrollController();
@@ -45,8 +47,8 @@ class PersonalComunicationController extends GetxController {
   FilterComunicationProvider fp;
   PersonalComunicationProvider pc;
   FilterComunication? filterComunication;
-  List<PersonalComunication> comunicationsRepre = [];
-  List<PersonalComunication> comunicationsPerso = [];
+  RxList<PersonalComunication> comunicationsRepre = <PersonalComunication>[].obs;
+  RxList<PersonalComunication> comunicationsPerso = <PersonalComunication>[].obs;
   final categorySelectedRepre = 0.obs;
   final categorySelectedPerso = 0.obs;
   final typeSelectedRepre = 0.obs;
@@ -73,15 +75,15 @@ class PersonalComunicationController extends GetxController {
 
   // List<ModulosDetalle> get subModules =>
   //     dashboardController.modulesMain.firstWhere((element) => element.id == 7).modulosDetalle!;
-  List<String> aux = dashboardController.modulesMain
+  RxList<String> aux = dashboardController.modulesMain
       .firstWhere((element) => element.id == 7)
       .modulosDetalle!
       .map((e) => e.tipo?.capitalizeFirst! ?? "desconocido")
-      .toList();
-  bool get isPersonal => aux.length == 1
-      ? aux[0].toLowerCase() == "personal"
-          ? true
-          : false
+      .toList().obs;
+
+  bool get isPersonal =>
+    aux.length == 1
+      ? aux[0].toLowerCase() == 'personal'
       : isPerso.value == 1;
 
   @override
@@ -94,7 +96,7 @@ class PersonalComunicationController extends GetxController {
       if (scrollController1.position.pixels ==
           scrollController1.position.maxScrollExtent) {
         // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
-        if (isLoading.value || noMoreData) {
+        if (isLoadingRepre.value || noMoreData) {
           return;
         }
         fetchComunicationsRepre();
@@ -124,7 +126,7 @@ class PersonalComunicationController extends GetxController {
           }
         } else {
           // Cambió a pestaña "Representante"
-          if (comunicationsRepre.isEmpty && !isLoading.value) {
+          if (comunicationsRepre.isEmpty && !isLoadingRepre.value) {
             fetchComunicationsRepre(isFirst: true);
           }
         }
@@ -145,21 +147,25 @@ class PersonalComunicationController extends GetxController {
   /// - Maneja ambos modos: personal y representante
   Future<void> fetchOnchangeFilters() async {
     try {
+      isLoadingFilterChange.value = true;
+      
       if (isPersonal) {
         if (scrollController2.hasClients) {
           scrollController2.jumpTo(0);
         }
-        fetchComunicationsPerso(isFirst: true);
+        await fetchComunicationsPerso(isFirst: true);
       } else {
         if (scrollController1.hasClients) {
           scrollController1.jumpTo(0);
         }
-        fetchComunicationsRepre(isFirst: true);
+        await fetchComunicationsRepre(isFirst: true);
       }
     } catch (e) {
       if (kDebugMode) {
         print(e);
       }
+    } finally {
+      isLoadingFilterChange.value = false;
     }
   }
 
@@ -175,11 +181,13 @@ class PersonalComunicationController extends GetxController {
   /// después de la carga exitosa.
   Future<void> fetchFilters() async {
     try {
-      // if (isFirst) {
+      isLoadingFilters.value = true;
+      
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
+        isLoadingFilters.value = false;
         return;
       }
       var response = await fp.getFiltros(
@@ -195,7 +203,9 @@ class PersonalComunicationController extends GetxController {
             filterComunication!.tiposRepresentante![0].id!;
         typeSelectedPerso.value = filterComunication!.tiposPersonal![0].id!;
         prioritySelectedRepre.value = filterComunication!.prioridad![0].id!;
+        prioritySelectedPerso.value = filterComunication!.prioridad![0].id!;
         fileSelectedRepre.value = filterComunication!.archivos![0].id!;
+        fileSelectedPerso.value = filterComunication!.archivos![0].id!;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -214,20 +224,79 @@ class PersonalComunicationController extends GetxController {
           stackTrace: s.toString(),
           proceso: "getFilters comunication personal",
           token: dashboardController.modules.token);
+    } finally {
+      isLoadingFilters.value = false;
     }
   }
 
-  /// Añade una nueva comunicación a la lista (método placeholder)
+   
+ 
+   /// Añade una nueva comunicación a la lista en tiempo real
   ///
   /// [com] La comunicación a añadir
   ///
-  /// NOTA: Actualmente comentado. En futuras versiones podría usarse
-  /// para agregar comunicaciones en tiempo real.
+  /// Agrega automáticamente la comunicación a la lista correspondiente
+  /// (comunicationsPerso o comunicationsRepre) y actualiza
+  /// la UI sin necesidad de recargar desde el servidor
   void addComunication(PersonalComunication com) {
-    // isLoading.value = true;
-    // com.tipoComunicacion = com.tipoComunicacion!.toLowerCase();
-    // comunicationsPerso.insert(0, com);
-    // isLoading.value = false;
+    try {
+      _logger.i('''
+        📨 [ADD COMUNICATION] Procesando nueva comunicación:
+        📧 ID: ${com.idEncabezado}
+        🔍 isPersonal: ${com.isPersonal}
+        👤 Contexto controlador: PersonalComunicationController
+        📂 Asunto: "${com.asunto ?? "Sin asunto"}"
+        🎯 Estrategia: Agregar según contexto y filtros activos
+      ''');
+      
+      // En el contexto del PersonalComunicationController, la lógica debería ser:
+      // - Si estamos en la pestaña personal -> agregar a comunicationsPerso
+      // - Si estamos en la pestaña representante -> agregar a comunicationsRepre
+      // - El valor com.isPersonal puede no ser confiable desde notificaciones
+      
+      bool agregadoAPersonal = false;
+      bool agregadoARepresentante = false;
+      
+      // Verificar si se debe agregar a comunicaciones del personal
+      if (com.vieneDePersonal == 1) {
+         bool exists = comunicationsPerso.any((c) => c.idEncabezado == com.idEncabezado);
+         
+         if (!exists) {
+           
+           comunicationsPerso.insert(0, com);
+           comunicationsPerso.refresh();
+           agregadoAPersonal = true;
+
+         } 
+       }
+      
+       // Verificar si se debe agregar a comunicaciones del representante
+       if (com.vieneDePersonal == 0) {
+         bool exists = comunicationsRepre.any((c) => c.idEncabezado == com.idEncabezado);
+         
+         if (!exists) {
+           // ✅ No existe - agregar nueva comunicación
+           comunicationsRepre.insert(0, com);
+           comunicationsRepre.refresh();
+           agregadoARepresentante = true;
+         } 
+       }
+      
+      if (agregadoAPersonal || agregadoARepresentante) {
+         // Solo usar las actualizaciones necesarias
+         _logger.i('''
+           🎉 [ADD COMUNICATION] Comunicación procesada exitosamente:
+           📊 Agregado a personal: $agregadoAPersonal
+           📊 Agregado a representante: $agregadoARepresentante
+           🚀 UI se actualizará automáticamente con Obx()
+         ''');
+       } else {
+         _logger.w('⚠️ [ADD COMUNICATION] Comunicación no agregada a ninguna lista');
+       }
+
+    } catch (e) {
+      _logger.e('❌ Error agregando comunicación: $e');
+    }
   }
 
   Future<void> fetchComunicationsRepre({
@@ -235,20 +304,20 @@ class PersonalComunicationController extends GetxController {
     bool search = false,
   }) async {
     try {
-      // if (isFirst) {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
             type: TypeSnackBar.warning);
         return;
       }
-      // }
 
-      isLoading.value = true;
+      isLoadingRepre.value = true;
+
       if (isFirst) {
         page = 1;
         noMoreData = false;
         comunicationsRepre.clear();
+
       } else {
         page++;
         // poner el scroll un poquito mas abajo
@@ -257,23 +326,6 @@ class PersonalComunicationController extends GetxController {
         scrollController1.animateTo(scrollController1.position.pixels + 200,
             duration: const Duration(milliseconds: 500), curve: Curves.ease);
       }
-      // await 1.delay();
-
-      // 🐛 DEBUG: Parametros enviados al API para REPRESENTANTE
-      _logger.w('''
-📤 FETCH COMUNICACIONES REPRESENTANTE:
- • isPersonal: 0 (comunicaciones de representantes)
- • categoria: ${categorySelectedRepre.value} (0=todas, 1=recibidas, 2=enviadas)  
- • tipo: ${typeSelectedRepre.value}
- • prioridad: ${prioritySelectedRepre.value}
- • archivo: ${fileSelectedRepre.value}
- • idinstitucion: ${GlobalMemory.to.institution.idinstitucion}
- • idperiodo: ${GlobalMemory.to.periodSelected.idperiodo}
- • idpersona: ${GlobalMemory.to.institution.idpersona}
- • search: "${searchController.text}"
- • page: $page
- • token: ${dashboardController.modules.token.substring(0, 20)}...
-      ''');
 
       var response = await pc.getComunications(
         idinstitucion: GlobalMemory.to.institution.idinstitucion,
@@ -290,35 +342,6 @@ class PersonalComunicationController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
-        // 🐛 DEBUG: Respuesta del API para REPRESENTANTE
-        _logger.w('''
-📥 RESPUESTA COMUNICACIONES REPRESENTANTE:
- • Status: ${(response.ok ?? false) ? "✅ OK" : "❌ ERROR"}
- • Total comunicaciones recibidas: ${response.datos?.length ?? 0}
- • Observación: ${response.observacion ?? "Sin observación"}
- • Página actual: $page
-        ''');
-
-        if (response.datos?.isNotEmpty == true) {
-          // Debug de las primeras 3 comunicaciones para verificar clasificación
-          for (int i = 0; i < response.datos!.length && i < 3; i++) {
-            final comm = response.datos![i];
-            _logger.d('''🔸 Comunicación $i:');
-               • idEncabezado: ${comm.idEncabezado}
-               • idcategoria: ${comm.idcategoria}
-               • idemisor: ${comm.idemisor}
-               • isPersonal: ${comm.isPersonal}
-               • asunto: "${comm.asunto}"
-               • tipoComunicacion: "${comm.tipoComunicacion}"
-               • categoria (backend): "${comm.categoria}"
-               • 🔧 LÓGICA FINAL - BACKEND CORREGIDO (REPRESENTANTE):
-                 - categoriaCalculada: "${comm.categoriaCalculada}"
-                 - isEnviado: ${comm.isEnviado}
-                 - isRecibido: ${comm.isRecibido}
-                 - ✅ USA campo categoria backend: ${comm.categoria != null}
-                 - Fallback idemisor: ${comm.idemisor} vs ${GlobalMemory.to.institution.idpersona}''');
-          }
-        }
 
         if (response.datos!.isNotEmpty) {
           if (page == 1) {
@@ -339,14 +362,7 @@ class PersonalComunicationController extends GetxController {
           noMoreData = true;
         }
       } else {
-        _logger.w('''
-❌ RESPUESTA FALLIDA COMUNICACIONES REPRESENTANTE:
- • Status: ❌ ERROR
- • Exit: ${response.exit}
- • Observación: ${response.observacion ?? "Sin observación específica"}
- • Página intentada: $page
-        ''');
-        
+
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -355,11 +371,11 @@ class PersonalComunicationController extends GetxController {
       }
     } catch (e, s) {
       _logger.e('''
-💥 ERROR EXCEPCIÓN COMUNICACIONES REPRESENTANTE:
- • Error: $e
- • Tipo: ${e.runtimeType}
- • Página intentada: $page
- • StackTrace: ${s.toString().substring(0, 200)}...
+        💥 ERROR EXCEPCIÓN COMUNICACIONES REPRESENTANTE:
+        • Error: $e
+        • Tipo: ${e.runtimeType}
+        • Página intentada: $page
+        • StackTrace: ${s.toString().substring(0, 200)}...
       ''');
       
       if (kDebugMode) {
@@ -376,9 +392,9 @@ class PersonalComunicationController extends GetxController {
           stackTrace: s.toString(),
           proceso: "fetchComunicationsRepre personal",
           token: dashboardController.modules.token);
+    } finally {
+      isLoadingRepre.value = false;
     }
-    isLoading.value = false;
-    // page++;
   }
 
   Future<void> fetchComunicationsPerso({
@@ -409,18 +425,18 @@ class PersonalComunicationController extends GetxController {
 
       // 🐛 DEBUG: Parametros enviados al API para PERSONAL
       _logger.w('''
-📤 FETCH COMUNICACIONES PERSONAL:
- • isPersonal: 1 (comunicaciones del docente)
- • categoria: ${categorySelectedPerso.value} (0=todas, 1=recibidas, 2=enviadas)
- • tipo: ${typeSelectedPerso.value}
- • prioridad: ${prioritySelectedPerso.value}
- • archivo: ${fileSelectedPerso.value}
- • idinstitucion: ${GlobalMemory.to.institution.idinstitucion}
- • idperiodo: ${GlobalMemory.to.periodSelected.idperiodo}
- • idpersona: ${GlobalMemory.to.institution.idpersona}
- • search: "${searchControllerPerso.text}"
- • page: $pagePerso
- • token: ${dashboardController.modules.token.substring(0, 20)}...
+        📤 FETCH COMUNICACIONES PERSONAL:
+         • isPersonal: 1 (comunicaciones del docente)
+         • categoria: ${categorySelectedPerso.value} (0=todas, 1=recibidas, 2=enviadas)
+         • tipo: ${typeSelectedPerso.value}
+         • prioridad: ${prioritySelectedPerso.value}
+         • archivo: ${fileSelectedPerso.value}
+         • idinstitucion: ${GlobalMemory.to.institution.idinstitucion}
+         • idperiodo: ${GlobalMemory.to.periodSelected.idperiodo}
+         • idpersona: ${GlobalMemory.to.institution.idpersona}
+         • search: "${searchControllerPerso.text}"
+         • page: $pagePerso
+         • token: ${dashboardController.modules.token.substring(0, 20)}...
       ''');
 
       var response = await pc.getComunications(
@@ -527,9 +543,9 @@ class PersonalComunicationController extends GetxController {
           stackTrace: s.toString(),
           proceso: "fetchComunicationsPerso personal",
           token: dashboardController.modules.token);
+    } finally {
+      isLoadingPerso.value = false;
     }
-    isLoadingPerso.value = false;
-    // pagePerso++;
   }
 
   // void onPageChanged(int index) {

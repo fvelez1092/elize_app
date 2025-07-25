@@ -92,26 +92,26 @@ class DetalleActividad {
   factory DetalleActividad.fromJson(Map<String, dynamic> json) =>
       DetalleActividad(
         idactividad: json["idactividad"],
-        nombre: json["nombre"],
+        nombre: MyFiles.getStringFromDynamic(json["nombre"]),
         idclase: json["idclase"],
-        clase: json["clase"],
-        docente: json["docente"],
-        cursoParalelo: json["curso_paralelo"],
-        parametroCalificacion: json["parametro_calificacion"],
-        color: json["color"],
-        alias: json["alias"],
+        clase: MyFiles.getStringFromDynamic(json["clase"]),
+        docente: MyFiles.getStringFromDynamic(json["docente"]),
+        cursoParalelo: MyFiles.getStringFromDynamic(json["curso_paralelo"]),
+        parametroCalificacion: MyFiles.getStringFromDynamic(json["parametro_calificacion"]),
+        color: MyFiles.getStringFromDynamic(json["color"]),
+        alias: MyFiles.getStringFromDynamic(json["alias"]),
         idparcial: json["idparcial"],
-        parcial: json["parcial"],
+        parcial: MyFiles.getStringFromDynamic(json["parcial"]),
         comentarios: json["comentarios"],
         archivos: json["archivos"],
-        instrucciones: json["instrucciones"],
+        instrucciones: MyFiles.getStringFromDynamic(json["instrucciones"]),
         instruccionesArchivo: json["instrucciones_archivo"] == null ||
                 json["instrucciones_archivo"] == ""
             ? null
             : List<MyFiles>.from(
                 json["instrucciones_archivo"].map((x) => MyFiles.fromJson(x)),
               ),
-        observacion: json["observacion"],
+        observacion: MyFiles.getStringFromDynamic(json["observacion"]),
         fechaCreacion: json["fecha_creacion"] != null
             ? DateTime.parse(json["fecha_creacion"])
             : null,
@@ -139,7 +139,7 @@ class DetalleCalificacion {
         calificado: json["calificado"],
         mostrarCalificacion: json["mostrar_calificacion"],
         calificacion: json["calificacion"],
-        modoCalificacion: json["modo_calificacion"],
+        modoCalificacion: MyFiles.getStringFromDynamic(json["modo_calificacion"]),
       );
 }
 
@@ -230,7 +230,7 @@ class DetalleMesaTrabajo {
         archivoEntregado: json["archivo_entregado"],
         correccion: json["correccion"],
         fechaArchivoCorreccion: json["fecha_archivo_correccion"],
-        comentario: json["comentario"],
+        comentario: MyFiles.getStringFromDynamic(json["comentario"]),
         archivo: json["archivo"] != null && json["archivo"].isNotEmpty
             ? List<MyFiles>.from(
                 json["archivo"].map((x) => MyFiles.fromJson(x)))
@@ -260,13 +260,24 @@ class MyFiles {
   int size;
 
   factory MyFiles.fromJson(Map<String, dynamic> json) => MyFiles(
-        nombre: json["nombre"] ?? "",
-        nuevoNombre: json["nuevo_nombre"] ?? "",
-        path: json["path"] ?? "",
+        nombre: MyFiles.getStringFromDynamic(json["nombre"]),
+        nuevoNombre: MyFiles.getStringFromDynamic(json["nuevo_nombre"]),
+        path: MyFiles.getStringFromDynamic(json["path"]),
         correccion: json["correccion"],
-        comentario: json["comentario"],
+        comentario: MyFiles.getStringFromDynamic(json["comentario"]),
         size: json["size"] ?? json["tamano"] ?? 0,
       );
+
+  static String getStringFromDynamic(dynamic value) {
+    if (value == null) return "";
+    if (value is String) {
+      return value;
+    } else if (value is int) {
+      return value.toString();
+    } else {
+      return "";
+    }
+  }
 // IMPORTANTE PARA QUE HAGA EL POST
   Map<String, dynamic> toJson() => {
         "nombre": nombre,

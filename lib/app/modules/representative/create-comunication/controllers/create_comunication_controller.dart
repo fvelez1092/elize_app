@@ -5,6 +5,8 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
 import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -36,7 +38,7 @@ class CreateComunicationController extends GetxController {
 
   Future<void> createComunication() async {
     try {
-      var personas = recepts.where((p0) => p0.selected.value);
+      var personas = recepts.where((receptor) => receptor.selected.value);
       if (!formKey.currentState!.validate() || personas.isEmpty) {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
@@ -97,15 +99,15 @@ class CreateComunicationController extends GetxController {
 
       // 🐛 DEBUG: Valores antes de enviar la comunicación
       logger.w('''
-CREANDO COMUNICACIÓN REPRESENTANTE:
- • Asunto: $asunto
- • Detalle: $detalle
- • Personas destinatarias: ${personasReady.map((p) => '${p['nombres']} ${p['apellidos']} (ID: ${p['idpersona']})').join(', ')}
- • ID Persona Estudiante: ${dashboardController.representativeSelected!.idpersonaEstudiante}
- • ID Representante: ${GlobalMemory.to.institution.idpersona}
- • ID Periodo: ${dashboardController.representativeSelected!.idperiodo}
- • Archivos adjuntos: ${files.length} archivo(s)
- • Token: ${dashboardController.modules.token.substring(0, 20)}...
+        CREANDO COMUNICACIÓN REPRESENTANTE:
+         • Asunto: $asunto
+         • Detalle: $detalle
+         • Personas destinatarias: ${personasReady.map((p) => '${p['nombres']} ${p['apellidos']} (ID: ${p['idpersona']})').join(', ')}
+         • ID Persona Estudiante: ${dashboardController.representativeSelected!.idpersonaEstudiante}
+         • ID Representante: ${GlobalMemory.to.institution.idpersona}
+         • ID Periodo: ${dashboardController.representativeSelected!.idperiodo}
+         • Archivos adjuntos: ${files.length} archivo(s)
+         • Token: ${dashboardController.modules.token.substring(0, 20)}...
       ''');
       
       var response = await cp.postComunication(
@@ -121,9 +123,15 @@ CREANDO COMUNICACIÓN REPRESENTANTE:
       );
 
       if (response.ok) {
-        //  ToDo
-        // print(response);
-
+        if(Get.isRegistered<ComunicationsController>()) {
+          try{
+            var cc = Get.find<ComunicationsController>();
+            cc.fetchComunications(isFirst: true);
+          } catch(e){
+            logger.e(e);
+          }
+        }
+        
         Get.back();
         // if (Get.isRegistered<PersonalComunicationController>()) {
         //   var cController = Get.find<PersonalComunicationController>();
@@ -192,8 +200,7 @@ CREANDO COMUNICACIÓN REPRESENTANTE:
             arguments: recepts,
             parameters: {
               "title": "Seleccionar personal",
-              "searchMultiple":
-                  "0", // Representantes solo pueden seleccionar uno
+              "searchMultiple": "0", // Representantes solo pueden seleccionar uno
               "isRepresentative": "1" // Identificar que es un representante
             });
       } else {

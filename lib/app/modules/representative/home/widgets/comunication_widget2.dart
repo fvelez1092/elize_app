@@ -1,4 +1,5 @@
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/modules/representative/comunications/widgets/representative_tag_comunication_widget.dart'; // ✅ Import para etiquetas
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -7,25 +8,30 @@ import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 // import 'package:skeletons/skeletons.dart';
 
+
+
 class NewComunicationWidget extends StatelessWidget {
   const NewComunicationWidget(
-      {super.key, required this.comunication, this.loafing = true});
+      {super.key, required this.comunication, this.loading = true});
   final Comunication? comunication;
-  final bool loafing;
+  final bool loading;
+
+
 
   @override
   Widget build(BuildContext context) {
     DateTime date = comunication?.fechaComunicacion! ?? DateTime.now();
+    
     // ?? comunication.comunicado2!;
     return Skeletonizer(
-      enabled: loafing,
+      enabled: loading,
       // skeleton: skeleton(),
       child:
 
           // comunication == null
           //     ? const SizedBox.shrink()
           //     :
-          loafing
+          loading
               ? skeleton()
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,11 +62,22 @@ class NewComunicationWidget extends StatelessWidget {
                             : Get.height < 750
                                 ? 7
                                 : 10),
+                    
+                    // Agregar etiquetas de leído/no leído
+                    // RepresentativeTagComunicationWidget(com: comunication),
+                    
+                    SizedBox(
+                        height: Get.height < 700
+                            ? 4
+                            : Get.height < 750
+                                ? 7
+                                : 10),
+                    
                     // if (comunication!.aulaVirtual.habilitarPlazoExtendido)
 
                     Row(
                       children: [
-                        if (comunication!.archivos.isNotEmpty)
+                        if (comunication!.archivos is bool ? comunication!.archivos : comunication!.archivos.isNotEmpty)
 
                           // rotate 90 degree
                           Transform.rotate(
@@ -73,6 +90,7 @@ class NewComunicationWidget extends StatelessWidget {
                               // fontWeight: FontWeight.bold,
                             ),
                           ),
+
                         if (comunication!.prioridadComunicacion !=
                             PrioridadComunicacion.normal)
                           // const SizedBox(width: 5),
@@ -207,4 +225,8 @@ class NewComunicationWidget extends StatelessWidget {
       overflow: TextOverflow.clip,
     );
   }
+
+
+
 }
+

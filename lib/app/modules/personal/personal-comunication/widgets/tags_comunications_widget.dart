@@ -3,6 +3,9 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+Logger _logger = Logger();
 
 class TagComunicationWidget extends StatelessWidget {
   const TagComunicationWidget(
@@ -17,26 +20,27 @@ class TagComunicationWidget extends StatelessWidget {
       spacing: 5,
       runSpacing: 5,
       children: [
-        if (com?.idcategoria == 1 && com?.totalVistos == 0)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(borderRadius)),
-              color: Get.theme.colorScheme.inverseSurface,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(
-              "Nuevo",
-              style: TextStyle(
-                  fontSize: Get.height < 700
-                      ? 10
-                      : Get.height < 750
-                          ? 11
-                          : 12,
-                  fontWeight: FontWeight.w600,
-                  color: Get.theme.colorScheme.onPrimaryContainer),
-            ),
-          ),
+        // Etiqueta "Nuevo" removida según solicitud del usuario
+        // if (com?.categoria?.toLowerCase() == "recibidos" && com?.estaVisto != true) 
+        //   Container(
+        //     decoration: BoxDecoration(
+        //       borderRadius:
+        //           const BorderRadius.all(Radius.circular(borderRadius)),
+        //       color: Get.theme.colorScheme.inverseSurface,
+        //     ),
+        //     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        //     child: Text(
+        //       "Nuevo",
+        //       style: TextStyle(
+        //           fontSize: Get.height < 700
+        //               ? 10
+        //               : Get.height < 750
+        //                   ? 11
+        //                   : 12,
+        //           fontWeight: FontWeight.w600,
+        //           color: Get.theme.colorScheme.onPrimaryContainer),
+        //     ),
+        //   ),
         if (!(com?.programado == true || com?.borrador == true))
           Container(
             decoration: BoxDecoration(
@@ -159,7 +163,7 @@ class TagComunicationWidget extends StatelessWidget {
                   color: Get.theme.colorScheme.onSurface),
             ),
           ),
-        if (com?.idprioridad != 1 && showPrioComplete)
+        if (showPrioComplete && com?.idprioridad != null && [2, 3].contains(com?.idprioridad))
           // Icon(
           //   // comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error :
           //   com?.idprioridad == 2 ? Icons.warning : Icons.error,

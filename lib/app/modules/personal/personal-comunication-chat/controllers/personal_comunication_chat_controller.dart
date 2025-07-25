@@ -25,17 +25,37 @@ class PersonalComunicationChatController extends GetxController {
   final isSending = false.obs;
   final idResponseSelected = (-1).obs;
   final messagesWidget = <ChatMessage>[].obs;
+  final partnerName = "".obs;
 
   /// ID del estudiante actual
   late int idPersonaEstudiante;
+
+  /// ID del representante actual
+  late int idPersonaRepresentante;
+
   bool _isIdPersonaEstudianteInitialized = false;
+  bool _isIdPersonaRepresentanteInitialized = false;
+  bool _isPartnerNameInitialized = false;
 
   /// FIX: Setter simplificado para idPersonaEstudiante
   void _setIdPersonaEstudiante(int value) {
     if (!_isIdPersonaEstudianteInitialized) {
       idPersonaEstudiante = value;
       _isIdPersonaEstudianteInitialized = true;
-      logger.i('✅ idPersonaEstudiante inicializado: $value');
+    }
+  }
+
+  void _setIdPersonaRepresentante(int value) {
+    if (!_isIdPersonaRepresentanteInitialized) {
+      idPersonaRepresentante = value;
+      _isIdPersonaRepresentanteInitialized = true;
+    }
+  }
+
+  void _setPartnerName(String value) {
+    if(!_isPartnerNameInitialized) {
+      partnerName.value = value;
+      _isPartnerNameInitialized = true;
     }
   }
 
@@ -46,6 +66,7 @@ class PersonalComunicationChatController extends GetxController {
   // Dependencias y datos
   late PersonalComunicationProvider pcp;
   late PersonalComunication comunication;
+  
   List<Respuesta> respuestas = [];
 
   PersonalComunicationChatController({required this.pcp});
@@ -66,9 +87,11 @@ class PersonalComunicationChatController extends GetxController {
     if (arguments is ComunicationChatData) {
       comunication = arguments.comunicacion;
       _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
+      _setIdPersonaRepresentante(arguments.idPersonaRepresentante);
+      _setPartnerName(arguments.nombreChatPartner ?? "");
     } else if (arguments is PersonalComunication) {
       comunication = arguments;
-      // FIX: Extraer idPersonaEstudiante de forma simplificada
+      // Extraer idPersonaEstudiante de forma simplificada
       final comunicacionesDetalle = arguments.comunicacionesDetalle ?? [];
       ComunicacionesDetalle? validDestination;
 
@@ -81,11 +104,13 @@ class PersonalComunicationChatController extends GetxController {
           validDestination = comunicacionesDetalle.first;
         }
       }
-
       _setIdPersonaEstudiante(validDestination?.idreceptor2 ?? arguments.idemisor ?? 0);
+
     } else if (arguments is Map && arguments.containsKey('comunicacion')) {
       comunication = arguments['comunicacion'] as PersonalComunication;
-      _setIdPersonaEstudiante(arguments['idPersonaEstudiante'] as int? ?? 0);
+      _setIdPersonaEstudiante(arguments['idpersonaEstudiante'] as int? ?? 0);
+      _setIdPersonaRepresentante(arguments['idpersonaEstudiante'] as int? ?? 0);
+      _setPartnerName(arguments['nombreChatPartner'] as String? ?? ""	);
     } else {
       logger.e('❌ Tipo de argumento no soportado: ${arguments.runtimeType}');
       showSnackBar('Error: Datos de comunicación inválidos', type: TypeSnackBar.error);
@@ -97,14 +122,16 @@ class PersonalComunicationChatController extends GetxController {
     📨 [PersonalComunicationChatController] Inicializado:
      • idEncabezado: ${comunication.idEncabezado}
      • idPersonaEstudiante: $idPersonaEstudiante
+     • idPersonaRepresentante: $idPersonaRepresentante
+     • partnerName: $partnerName
     ''');
 
-    // FIX: Determinar método de carga simplificado
+    // Determinar método de carga simplificado
     if (idPersonaEstudiante > 0) {
-      logger.i('🎯 Chat individual - usando loadChatMessages()');
+      logger.i(' Chat individual - usando loadChatMessages()');
       loadChatMessages();
     } else {
-      logger.i('📄 Comunicación normal - usando getDetail()');
+      logger.i('• Comunicación normal - usando getDetail()');
       getDetail();
     }
     super.onInit();
@@ -159,12 +186,15 @@ class PersonalComunicationChatController extends GetxController {
       🔍 [PersonalComunicationChatController] Cargando mensajes del chat:
        • idEncabezado: ${comunication.idEncabezado}
        • idPersonaEstudiante: $idPersonaEstudiante 
+       • idPersonaRepresentante: $idPersonaRepresentante
        • idEmisor: $idEmisor
       ''');
 
       final chatResponse = await pcp.getChatIndividual(
         idComunicacion: comunication.idEncabezado!,
         idPersonaEstudiante: idPersonaEstudiante,
+        idPersonaValidacion: comunication.idPersonaValidacion ?? 0,
+        idPersonaRepresentante: idPersonaRepresentante,
         idEmisor: idEmisor,
         token: dashboardController.modules.token,
       );
@@ -178,6 +208,7 @@ class PersonalComunicationChatController extends GetxController {
           respuestas = chatResponse.datos!.map((chatItem) {
             return Respuesta(
               id: chatItem.id,
+              foto: chatItem.foto,
               comentario: chatItem.comentario,
               fechaCreacion: chatItem.fechaCreacion,
               nombres: chatItem.respuestaDocente
@@ -231,7 +262,7 @@ class PersonalComunicationChatController extends GetxController {
     }
   }
 
-  /// FIX: Método legacy simplificado - usa endpoint /detalle
+  /// Método legacy - usa endpoint /detalle
   Future<void> getDetail() async {
     try {
       isLoading.value = true;
@@ -295,7 +326,7 @@ class PersonalComunicationChatController extends GetxController {
     }
   }
 
-  /// FIX: Envío de respuesta simplificado
+  /// Envío de respuesta simplificado
   Future<List> sendComunication(String text) async {
     var idRespuestaAux = idResponseSelected.value;
     try {
@@ -315,14 +346,15 @@ class PersonalComunicationChatController extends GetxController {
 
       isSending.value = true;
 
-      // Obtener datos simplificado
-      var resStudenOrRepre = respuestas.firstWhereOrNull((element) => element.id == idRespuestaAux);
+      
       final idEmisor = comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
 
       logger.i('''
       📤 [PersonalComunicationChatController] Enviando mensaje:
        • Mensaje: $text
        • idEmisor: $idEmisor
+       
+       • idPersonaRepresentante: ${comunication.idemisor ?? 0}
        • idPersonaEstudiante: $idPersonaEstudiante
        • idComunicacion: ${comunication.idEncabezado}
        • idRespuesta: $idRespuestaAux
@@ -332,7 +364,7 @@ class PersonalComunicationChatController extends GetxController {
           idEmisor: idEmisor,
           idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
           idPersonaEstudiante: idPersonaEstudiante,
-          idPersonaRepresentante: comunication.idemisor ?? 0,
+          idPersonaRepresentante: idPersonaRepresentante,
           token: dashboardController.modules.token,
           idcomunicacion: comunication.idEncabezado!,
           comentario: text,
@@ -385,7 +417,7 @@ class PersonalComunicationChatController extends GetxController {
         fn: fc,
         idSelected: idResponseSelected,
         r: respuesta,
-        isMyMessage: false,
+        isMyMessage: false, // 
       ),
     );
     scrollToTop();

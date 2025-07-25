@@ -1,8 +1,10 @@
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+
 class ChatIndividualResponse {
   final bool? ok;
   final String? observacion;
-  final List<ChatIndividual>? datos; // ✅ CORREGIDO: usar "datos" no "dato"
-  final bool? verNotas; // ✅ NUEVO: campo adicional de la respuesta
+  final List<ChatIndividual>? datos; 
+  final bool? verNotas;
 
   ChatIndividualResponse({
     this.ok,
@@ -36,7 +38,7 @@ class ChatIndividual {
   final int idPersonaRepresentante;
   final String nombres;
   final String nombresDocente;
-  final Map<String, dynamic>? foto; // ✅ CORREGIDO: foto es un objeto, no string
+  final MyFiles foto; // ✅ CORREGIDO: foto es un objeto, no string
   final String curso;
   final String comentario;
   final DateTime fechaCreacion;
@@ -49,7 +51,7 @@ class ChatIndividual {
     required this.idPersonaRepresentante,
     required this.nombres,
     required this.nombresDocente,
-    this.foto,
+    required this.foto,
     required this.curso,
     required this.comentario,
     required this.fechaCreacion,
@@ -64,7 +66,7 @@ class ChatIndividual {
       idPersonaRepresentante: json['idPersonaRepresentante'] as int? ?? 0,
       nombres: json['nombres'] as String? ?? '',
       nombresDocente: json['nombresDocente'] as String? ?? '',
-      foto: json['foto'] as Map<String, dynamic>?,
+      foto: json['foto'] != null ? MyFiles.fromJson(json['foto']): MyFiles(nombre: "", nuevoNombre: "", path: "", size: 0),
       curso: json['curso'] as String? ?? '',
       comentario: json['comentario'] as String? ?? '',
       fechaCreacion: json['fechaCreacion'] != null 
@@ -101,6 +103,7 @@ class SubRespuesta {
   final String comentario;
   final DateTime fechaCreacion;
   final bool respuestaDocente;
+  
 
   SubRespuesta({
     required this.id,

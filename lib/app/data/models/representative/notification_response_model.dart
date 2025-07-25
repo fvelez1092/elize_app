@@ -19,9 +19,11 @@ class NotificationResponseModel {
     required this.ok,
     required this.tab,
     this.idpersonaEstudiante,
-    this.idRepresentante,
+    this.idpersonaRepresentante,
     this.idpersona,
+    this.idEmisor,
     this.idRol,
+    this.idPersonaValidacion,
     required this.idAccessType,
     required this.comunicacionBidireccional,
     required this.datos,
@@ -30,9 +32,11 @@ class NotificationResponseModel {
   bool ok;
   Tab tab;
   int? idpersonaEstudiante;
-  int? idRepresentante;
+  int? idpersonaRepresentante;
   int? idpersona;
   int? idRol;
+  int? idPersonaValidacion;
+  int? idEmisor;
   int idAccessType;
   bool comunicacionBidireccional;
   dynamic datos;
@@ -44,9 +48,11 @@ class NotificationResponseModel {
         // FIX: Conversión segura de String a int
         idpersonaEstudiante: NotificationResponseModel._parseToInt(json["idPersonaEstudiante"]) 
                           ?? NotificationResponseModel._parseToInt(json["idpersona_estudiante"]),
-        idRepresentante: NotificationResponseModel._parseToInt(json["idpersona_representante"]) 
+        idpersonaRepresentante: NotificationResponseModel._parseToInt(json["idpersona_representante"]) 
                           ?? NotificationResponseModel._parseToInt(json["idPersonaRepresentante"]),
         idpersona: NotificationResponseModel._parseToInt(json["idpersona"]),
+        idEmisor: NotificationResponseModel._parseToInt(json["idEmisor"]),
+        idPersonaValidacion: NotificationResponseModel._parseToInt(json["idPersonaValidacion"]),
         idRol: NotificationResponseModel._parseToInt(json["idrol"]),
         idAccessType: NotificationResponseModel._parseToInt(json["idTipoAcceso"]) ?? 0, // Requerido, usar 0 como default
         comunicacionBidireccional: json["comunicacionBidireccional"] ?? false,
@@ -78,6 +84,77 @@ class NotificationResponseModel {
   //       "id_tipo_acceso": idAccessType,
   //       "datos": datos.toJson(),
   //     };
+
+  /// Método toString personalizado para mostrar todos los campos de manera legible
+  /// 
+  /// Permite hacer print("$notificationResponse") y ver toda la información
+  @override
+  String toString() {
+    return '''
+╔══════════════════════════════════════════════════════════════════════════════
+║ 🔔 NOTIFICATION RESPONSE MODEL
+╠══════════════════════════════════════════════════════════════════════════════
+║ ✅ OK: $ok
+║ 📋 TAB: ${tab.toString().split('.').last} (${tab.toString()})
+║ 👤 ID Persona Estudiante: ${idpersonaEstudiante ?? 'N/A'}
+║ 🏠 ID Representante: ${idpersonaRepresentante ?? 'N/A'}
+║ 👥 ID Persona: ${idpersona ?? 'N/A'}
+║ 🔑 ID Rol: ${idRol ?? 'N/A'}
+║ 🔑 ID Persona Validación: ${idPersonaValidacion ?? 'N/A'}
+║ 📧 ID Emisor: ${idEmisor ?? 'N/A'}
+║ 🚪 ID Access Type: $idAccessType
+║ 💬 Comunicación Bidireccional: ${comunicacionBidireccional ? 'SÍ' : 'NO'}
+║ 📊 Tipo de Datos: ${datos.runtimeType}
+╠══════════════════════════════════════════════════════════════════════════════
+║ 📄 DATOS CONTENIDOS:
+╚══════════════════════════════════════════════════════════════════════════════
+${_formatDatos()}
+''';
+  }
+
+  /// Formatea los datos contenidos según su tipo
+  String _formatDatos() {
+    if (datos == null) {
+      return '   ❌ No hay datos disponibles';
+    }
+    
+    // Si es PersonalComunication
+    if (datos is PersonalComunication) {
+      final personal = datos as PersonalComunication;
+      return '''   💼 COMUNICACIÓN PERSONAL:
+   • ID Encabezado: ${personal.idEncabezado ?? 'N/A'}
+   • Asunto: "${personal.asunto ?? 'Sin asunto'}"
+   • Emisor: ${personal.emisor ?? 'N/A'}
+   • Tipo: ${personal.tipoComunicacion ?? 'N/A'}
+   • ¿Es Personal?: ${personal.isPersonal == true ? 'SÍ' : 'NO'}
+   • Total Respuestas: ${personal.respuestas?.length ?? 0}
+   • Fecha Creación: ${personal.fechaCreacion?.toString() ?? 'N/A'}''';
+    }
+    
+    // Si es Comunication (representantes)
+    if (datos is Comunication) {
+      final comunication = datos as Comunication;
+      return '''   🏢 COMUNICACIÓN REPRESENTANTE:
+   • ID: ${comunication.id ?? 'N/A'}
+   • Asunto: "${comunication.asunto ?? 'Sin asunto'}"
+   • Emisor: ${comunication.emisor ?? 'N/A'}
+   • ID Emisor: ${comunication.idEmisor ?? 'N/A'}
+   • ID Persona Validación: ${comunication.idPersonaValidacion ?? 'N/A'}
+   • Tipo: ${comunication.tipo ?? 'N/A'}
+   • ¿Visto?: ${comunication.visto == true ? 'SÍ' : 'NO'}
+   • Total Respuestas: ${comunication.respuestas?.length ?? 0}
+   • Fecha Comunicación: ${comunication.fechaComunicacion?.toString() ?? 'N/A'}''';
+    }
+    
+    // Si es Datos (otros tipos)
+    if (datos is Datos) {
+      return datos.toString();
+    }
+    
+    // Fallback para otros tipos
+    return '''   ❓ TIPO DESCONOCIDO: ${datos.runtimeType}
+   • Contenido: ${datos.toString()}''';
+  }
 }
 
 class Datos {
@@ -122,8 +199,30 @@ class Datos {
         //     ? filesFromJson(json["archivosUrl"])
         //     : [],
       );
+
+  /// Método toString personalizado para la clase Datos
+  @override
+  String toString() {
+    return '''   📊 DATOS GENERALES:
+   • ID: $id
+   • Asunto: "$asunto"
+   • Contenido: "$contenido"
+   • Tipo Comunicación: $tipoComunicacion
+   • Prioridad: ${prioridadComunicacion.toString().split('.').last}
+   • Comunicado: "$comunicado"
+   • Fecha: ${fechaComunicacion.toString()}
+   • Tab: ${tab.toString().split('.').last}
+   • Archivos: ${archivos.length} archivo(s)''';
+  }
 }
 
+/// Enum para los tipos de notificaciones
+/// 
+/// Puede ser:
+/// - colecturia: Ver colecturia
+/// - comunicacion: Ver comunicacion
+/// - actividad: Ver actividad
+/// - calendario: Ver calendario
 enum Tab { colecturia, comunicacion, actividad, calendario }
 
 final tapValues = EnumValues({

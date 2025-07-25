@@ -44,7 +44,14 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                 // ],
                 items: controller.aux),
             SizedBox(height: GlobalMemory.to.padding.left),
-            FilterWidget(items: itemsFilter(), isReactive: true),
+            Obx(() => controller.isLoadingFilters.value
+                ? const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: CircularProgressIndicator(),
+                    ),
+                  )
+                : FilterWidget(items: itemsFilter(), isReactive: true)),
             SizedBox(height: GlobalMemory.to.padding.left),
             controller.aux.length == 1
                 ? SearchWidget(
@@ -71,20 +78,49 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                   ),
             SizedBox(height: GlobalMemory.to.padding.left),
             Expanded(
-              child: Obx(
-                () => ListComunicationPersonal(
-                  sc: !controller.isPersonal
-                      ? controller.scrollController1
-                      : controller.scrollController2,
-                  isPerso: controller.isPersonal,
-                  loading: !controller.isPersonal
-                      ? controller.isLoading.value
-                      : controller.isLoadingPerso.value,
-                  comunications: !controller.isPersonal
-                      ? controller.comunicationsRepre
-                      : controller.comunicationsPerso,
-                ),
-              ),
+              child: Obx(() => Stack(
+                children: [
+                   ListComunicationPersonal(
+                     sc: !controller.isPersonal
+                         ? controller.scrollController1
+                         : controller.scrollController2,
+                     isPerso: controller.isPersonal,
+                     loading: !controller.isPersonal
+                         ? controller.isLoadingRepre.value
+                         : controller.isLoadingPerso.value,
+                     comunications: !controller.isPersonal
+                         ? controller.comunicationsRepre
+                         : controller.comunicationsPerso,
+                     isLoading: !controller.isPersonal
+                         ? controller.isLoadingRepre
+                         : controller.isLoadingPerso,
+                     onRefresh: !controller.isPersonal
+                         ? controller.fetchComunicationsRepre
+                         : controller.fetchComunicationsPerso,
+                   ),
+                  // Overlay de loading para cambios de filtro
+                  if (controller.isLoadingFilterChange.value)
+                    Container(
+                      color: Colors.black.withOpacity(0.3),
+                      child: const Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircularProgressIndicator(color: Colors.white),
+                            SizedBox(height: 16),
+                            Text(
+                              'Aplicando filtros...',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              )),
             ),
           ],
         ),

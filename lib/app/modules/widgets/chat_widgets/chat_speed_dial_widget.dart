@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 /// Replicado del diseño de SpeedDialPersonalWidget del dashboard con:
 /// - Mismo estilo visual y comportamiento
 /// - Sub-botones con bordes rectangulares redondeados
-/// - Ícono de menú/close (no calendario/X como se sugirió originalmente)
+/// - Ícono de menú/close
 /// - Colores y espaciado consistentes
 class ChatSpeedDialWidget extends StatelessWidget {
   final bool isPersonal;
@@ -83,33 +83,33 @@ class ChatSpeedDialWidget extends StatelessWidget {
         ),
 
         // Opción 2: Chats Activos (migrado de chat P2P a comunicaciones activas)
-        SpeedDialChild(
-          child: Icon(
-            Icons.chat_bubble_outline,
-            size: 25,
-            color: ColorsApp.black,
-          ),
-          backgroundColor: ColorsApp.speelchildColor,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          elevation: 0,
-          label: 'Chats Activos',
-          labelWidget: Container(
-            margin: const EdgeInsets.only(right: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Text(
-              'Conversaciones Activas',
-              style: TextStyle(
-                color: Get.theme.colorScheme.onPrimary,
-                fontSize: Get.height < 750 ? 13 : 15,
-                fontWeight: FontWeight.w700,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          visible: true,
-          onTap: () => _navigateToActiveChats(),
-        ),
+        // SpeedDialChild(
+        //   child: Icon(
+        //     Icons.chat_bubble_outline,
+        //     size: 25,
+        //     color: ColorsApp.black,
+        //   ),
+        //   backgroundColor: ColorsApp.speelchildColor,
+        //   shape:
+        //       RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        //   elevation: 0,
+        //   label: 'Chats Activos',
+        //   labelWidget: Container(
+        //     margin: const EdgeInsets.only(right: 10),
+        //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        //     child: Text(
+        //       'Conversaciones Activas',
+        //       style: TextStyle(
+        //         color: Get.theme.colorScheme.onPrimary,
+        //         fontSize: Get.height < 750 ? 13 : 15,
+        //         fontWeight: FontWeight.w700,
+        //       ),
+        //       textAlign: TextAlign.center,
+        //     ),
+        //   ),
+        //   visible: true,
+        //   onTap: () => _navigateToActiveChats(),
+        // ),
 
         // NOTA: Opción "Chats Individuales" removida para el personal
         // El personal accede a chats individuales SOLO desde el detalle de comunicaciones específicas

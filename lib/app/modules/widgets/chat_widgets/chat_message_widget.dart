@@ -219,20 +219,20 @@ class ChatMessage extends StatelessWidget {
         children: [
           // FIX: Usar directamente la foto del modelo
           PhotoWidget(
-            urlPhoto1: r.foto?.path,
+            urlPhoto1: r.foto?.path, 
           ),
           const SizedBox(width: 5),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  r.nombres ?? "Usuario",
-                  style: TextStyle(
-                      color: Get.theme.colorScheme.onSecondary,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12),
-                ),
+                //Text(
+                //  r.nombres ?? "Usuario",
+                //  style: TextStyle(
+                //      color: Get.theme.colorScheme.onSecondary,
+                //      fontWeight: FontWeight.bold,
+                //      fontSize: 12),
+                //),
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

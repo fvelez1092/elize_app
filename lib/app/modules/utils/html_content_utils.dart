@@ -66,7 +66,6 @@ class HtmlContentUtils {
       },
     );
   }
-
   /// Procesa el contenido del editor para almacenamiento
   /// Decodifica escapes Unicode y limpia caracteres problemáticos
   static String prepareForStorage(String editorContent) {
@@ -75,8 +74,13 @@ class HtmlContentUtils {
     String cleanContent = editorContent.trim();
 
     // Decodificar escapes Unicode (\u003C -> <, etc.)
-    cleanContent = _decodeUnicodeEscapes(
-        cleanContent); // Limpiar escapes de caracteres específicos que son problemáticos en HTML
+    cleanContent = _decodeUnicodeEscapes(cleanContent);
+
+    // PRIMERO: Corregir backslashes que reemplazaron comillas
+    // Esto debe hacerse ANTES de normalizar backslashes duplicados
+    cleanContent = _fixReplacedQuotes(cleanContent);
+
+    // Limpiar escapes de caracteres específicos que son problemáticos en HTML
     // Solo limpiar escapes que definitivamente son problemáticos
     cleanContent = cleanContent.replaceAll(r'\#', '#'); // \# -> #
     cleanContent = cleanContent.replaceAll(r'\"', '"'); // \" -> "
@@ -86,10 +90,6 @@ class HtmlContentUtils {
     // Normalizar backslashes duplicados que pueden ser creados por el editor
     // Esta es la clave para evitar la duplicación de backslashes
     cleanContent = cleanContent.replaceAll(r'\\', r'\'); // \\ -> \
-
-    // Corregir el problema específico: backslashes que reemplazaron comillas
-    // Detectar patrones donde es probable que un backslash haya reemplazado una comilla
-    cleanContent = _fixReplacedQuotes(cleanContent);
 
     // Solo limpiar backslashes al final de línea que claramente son errores
     // Ser más específico: solo si está al final absoluto después de > o al final de string
@@ -108,7 +108,6 @@ class HtmlContentUtils {
       },
     );
   }
-
   /// Formatea el contenido HTML para mostrar en previsualización
   /// Simplemente asegura que el HTML sea válido para mostrar
   static String formatForDisplay(String htmlContent) {
@@ -139,30 +138,44 @@ class HtmlContentUtils {
     }
 
     return content;
-  }
-
+  }  
   /// Corrige backslashes que podrían haber reemplazado comillas
+  /// Usa patrones contextuales en lugar de palabras específicas
   static String _fixReplacedQuotes(String input) {
     String result = input;
-
-    // Patrón 1: \palabra\ (backslash-palabra-backslash) → "palabra"
+    
+    // Enfoque basado en PATRONES CONTEXTUALES en lugar de palabras específicas:
+    
+    // 1. Patrón: \palabra\ donde la palabra está rodeada por espacios o signos de puntuación
+    //    PERO solo si NO parece ser una ruta de archivo
     result = result.replaceAllMapped(
-      RegExp(r'\\([a-zA-ZáéíóúÁÉÍÓÚñÑ][a-zA-ZáéíóúÁÉÍÓÚñÑ\s]*?)\\'),
-      (match) => '"${match.group(1)}"',
+      RegExp(r'(\s|>)\\([a-zA-ZáéíóúÁÉÍÓÚñÑ]+(?:\s+[a-zA-ZáéíóúÁÉÍÓÚñÑ]+)*)\\(\s|<|$)'),
+      (match) {
+        String before = match.group(1)!;
+        String content = match.group(2)!;
+        String after = match.group(3)!;
+        
+        // NO convertir si parece ser una ruta de archivo
+        if (content.contains('Program Files') || 
+            content.contains('Windows') ||
+            content.contains('Users') ||
+            content.contains('AppData') ||
+            RegExp(r'^[A-Z]:\\').hasMatch(before + content)) {
+          return match.group(0)!; // Devolver sin cambios
+        }
+        
+        // Convertir solo si parece ser texto entre comillas
+        return '$before"$content"$after';
+      },
     );
-
-    // Patrón 2: espacio + backslash + palabra (al inicio de "frase")
+    
+    // 2. Casos especiales para backslashes duplicados que NO son comillas
+    //    Por ejemplo: \\varios\\ → \varios (mantener como backslash literal)
     result = result.replaceAllMapped(
-      RegExp(r'(\s)\\([a-zA-ZáéíóúÁÉÍÓÚñÑ])'),
-      (match) => '${match.group(1)}"${match.group(2)}',
+      RegExp(r'\\\\([a-zA-ZáéíóúÁÉÍÓÚñÑ]+)\\\\'),
+      (match) => '\\${match.group(1)}',
     );
-
-    // Patrón 3: palabra + backslash + espacio (al final de "frase")
-    result = result.replaceAllMapped(
-      RegExp(r'([a-zA-ZáéíóúÁÉÍÓÚñÑ])\\(\s)'),
-      (match) => '${match.group(1)}"${match.group(2)}',
-    );
-
+    
     return result;
   }
 }

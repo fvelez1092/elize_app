@@ -66,15 +66,6 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                           // isContainer: true,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            // MyDropDownFilledWidget(
-                            //   selected: controller.typeComSelected,
-                            //   list: controller.typeComs,
-                            //   haveMargin: false,
-                            //   // color: Get.theme.colorScheme.surface,
-                            // ),
-                            // SizedBox(
-                            //   height: GlobalMemory.to.padding.left / 2,
-                            // ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [

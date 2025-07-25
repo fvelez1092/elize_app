@@ -9,23 +9,34 @@ import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+Logger _logger = Logger();
+
 class ListComunicationPersonal extends StatelessWidget {
-  const ListComunicationPersonal(
-      {super.key,
-      required this.sc,
-      required this.isPerso,
-      required this.loading,
-      required this.comunications});
+  final RxList<PersonalComunication> comunications;
   final ScrollController sc;
+  final RxBool isLoading; // añadida recien
   final bool isPerso;
   final bool loading;
-  final List<PersonalComunication> comunications;
+  final Function({bool isFirst}) onRefresh;
   bool get notDatta => !loading && comunications.isEmpty;
+
+  const ListComunicationPersonal({
+    super.key,
+    required this.sc,
+    required this.isPerso,
+    required this.loading,
+    required this.comunications,
+    required this.isLoading,
+    required this.onRefresh,
+  });
+
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
+
+    return Obx(() => ListView.builder(
       controller: sc,
       key: PageStorageKey<String>(isPerso ? 'key1' : 'key2'),
       physics: const AlwaysScrollableScrollPhysics(),
@@ -73,6 +84,8 @@ class ListComunicationPersonal extends StatelessWidget {
                               //   return;
                               // }
                               // modalBottomActionsComunication(context, comunication: haveCom!, isPersonal: isPerso);
+                              
+                              _logger.w("isPerso: $isPerso");
                               Get.toNamed(Routes.personalComunicationDetail,
                                   arguments: {
                                     "comunication": haveCom!,
@@ -95,7 +108,7 @@ class ListComunicationPersonal extends StatelessWidget {
                 ),
               );
       },
-    );
+    ));
   }
 
   Widget wratWithDate(

@@ -30,6 +30,7 @@ class ActiveChatsController extends GetxController {
 
   /// Determina si el usuario actual es personal docente
   bool get isPersonalUser => GlobalMemory.to.isPersonal;
+  // bool get isStudent => GlobalMemory.to.isStudent;
 
   @override
   void onInit() {
@@ -259,7 +260,7 @@ class ActiveChatsController extends GetxController {
   /// LÓGICA CONDICIONAL PARA COMUNICACIONES ACTIVAS:
   /// - Si la comunicación es para un solo estudiante: abre directamente su chat
   /// - Si hay múltiples receptores: va a la vista con instancias individuales de cada estudiante
-  void openChat(dynamic comunicacion, int? idPersonaEstudiante) {
+  void openChat(dynamic comunicacion) {
     try {
       if (comunicacion is Comunication) {
         // Para representantes/estudiantes - navegar al chat de comunicaciones

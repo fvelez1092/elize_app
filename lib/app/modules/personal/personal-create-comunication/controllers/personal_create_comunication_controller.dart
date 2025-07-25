@@ -214,6 +214,13 @@ class PersonalCreateComunicationController extends GetxController {
           isPersonal: isPersonal ? 1 : 0);
       if (response.ok ?? false) {
         recepts.value = response.datos!;
+        
+        // Si es personal (docente), filtrar su propio nombre de la lista
+        if (isPersonal) {
+          final currentUserId = GlobalMemory.to.institution.idpersona;
+          recepts.removeWhere((receptor) => receptor.idPersona == currentUserId);
+        }
+        
         Get.toNamed(Routes.personalStudentPick,
             arguments: recepts,
             parameters: {

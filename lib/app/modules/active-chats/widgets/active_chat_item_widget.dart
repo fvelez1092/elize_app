@@ -1,6 +1,9 @@
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/active-chats/controllers/active_chats_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication/widgets/tags_comunications_widget.dart';
+import 'package:elize/app/modules/representative/comunications/widgets/representative_tag_comunication_widget.dart';
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -85,54 +88,21 @@ class ActiveChatItemWidget extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          if (!_isVisto()) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: ColorsApp.warning.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                    color: ColorsApp.warning.withOpacity(0.3)),
-                              ),
-                              child: Text(
-                                "Sin leer",
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  color: ColorsApp.warning,
-                                ),
-                              ),
-                            ),
-                          ],
                         ],
                       ),
 
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 8),
 
-                      // Línea 3: Emisor
-                      // Text(
-                      //   _getEmisorText(),
-                      //   style: TextStyle(
-                      //     fontSize: 12,
-                      //     color:
-                      //         Get.theme.colorScheme.onSurface.withOpacity(0.6),
-                      //   ),
-                      //   maxLines: 1,
-                      //   overflow: TextOverflow.ellipsis,
-                      // ),
-
-                      // const SizedBox(height: 8),
-
-                      // Línea 4: Último mensaje
+                      // Etiquetas de comunicación (Personal vs Representante)
+                      _buildTags(),
+                      
                       Row(
                         children: [
                           Expanded(
                             child: Text(
                               controller.getUltimoMensaje(comunicacion),
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 12,
                                 color: Get.theme.colorScheme.onSurface
                                     .withOpacity(0.8),
                                 fontStyle: _tieneRespuestas()
@@ -361,11 +331,28 @@ class ActiveChatItemWidget extends StatelessWidget {
     );
   }
 
-  String _getEmisorText() {
-    if (_isRecibido()) {
-      return "De: ${_getEmisor() ?? 'Desconocido'}";
+  /// Construye las etiquetas según el tipo de usuario (Personal vs Representante)
+  Widget _buildTags() {
+    // Verificar si el usuario actual es personal/docente
+    if (GlobalMemory.to.isPersonal) {
+      // Mostrar etiquetas para personal usando PersonalComunication
+      if (comunicacion is PersonalComunication) {
+        return TagComunicationWidget(
+          com: comunicacion as PersonalComunication,
+          showPrioComplete: true,
+        );
+      }
     } else {
-      return "Para: ${_getNombreReceptor() ?? 'Múltiples destinatarios'}";
+      // Mostrar etiquetas para representante usando Comunication
+      if (comunicacion is Comunication) {
+        return RepresentativeTagComunicationWidget(
+          com: comunicacion as Comunication,
+          showPrioComplete: true,
+        );
+      }
     }
+    
+    // Fallback: mostrar container vacío si no coincide con ningún tipo
+    return const SizedBox.shrink();
   }
 }

@@ -10,6 +10,17 @@ import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ListComunicationsWidget extends StatelessWidget {
+  final RxList<Comunication> list;
+  final ScrollController? scrollController;
+  final RxBool isLoading;
+  final Function({bool isFirst}) onRefresh;
+  final VoidCallback onSearchChanged;
+  final VoidCallback clearSearch;
+  final TextEditingController searchcontroller;
+  final String urlSvgDontData;
+  final String titledontData;
+  final String subtitleDontData;
+
   const ListComunicationsWidget({
     super.key,
     required this.list,
@@ -24,16 +35,7 @@ class ListComunicationsWidget extends StatelessWidget {
     required this.subtitleDontData,
   });
 
-  final RxList<Comunication> list;
-  final RxBool isLoading;
-  final Function({bool isFirst}) onRefresh;
-  final VoidCallback onSearchChanged;
-  final VoidCallback clearSearch;
-  final TextEditingController searchcontroller;
-  final ScrollController? scrollController;
-  final String urlSvgDontData;
-  final String titledontData;
-  final String subtitleDontData;
+
 
   @override
   Widget build(BuildContext context) {

@@ -7,14 +7,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:logger/logger.dart';
+
+Logger _logger = Logger();
+
+
 
 class ComunicationCardWidget extends StatelessWidget {
   const ComunicationCardWidget({super.key, required this.com});
   // final Comunication comunication;
   final PersonalComunication? com;
 
+
+
   @override
   Widget build(BuildContext context) {
+    _logger.w("Emisor: ${com?.emisor} Receptor: ${com?.nombreReceptor}");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

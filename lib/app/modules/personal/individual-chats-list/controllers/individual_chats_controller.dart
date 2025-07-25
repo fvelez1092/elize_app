@@ -25,10 +25,14 @@ final Logger _logger = Logger(
 class ComunicationChatData {
   final PersonalComunication comunicacion;
   final int idPersonaEstudiante;
+  final int idPersonaRepresentante;
+  final String? nombreChatPartner;
 
   ComunicationChatData({
     required this.comunicacion,
     required this.idPersonaEstudiante,
+    required this.idPersonaRepresentante,
+    this.nombreChatPartner,
   });
 }
 
@@ -102,7 +106,7 @@ class IndividualChatsController extends GetxController {
             arguments['source'] == 'communication_detail') {
           accessFlow.value = 'communication_detail';
 
-          // ✅ USAR COMUNICACIÓN COMPLETA si está disponible
+          // USAR COMUNICACIÓN COMPLETA si está disponible
           if (arguments.containsKey('comunicacion')) {
             comunicacionBase.value = arguments['comunicacion'];
             currentComunicacionId.value =
@@ -148,7 +152,7 @@ class IndividualChatsController extends GetxController {
 
   /// Carga la lista de chats individuales para una comunicación específica
   ///
-  /// 🎯 DIFERENCIACIÓN INTELIGENTE DEL PARÁMETRO idPersonaEstudiante:
+  /// DIFERENCIACIÓN DEL PARÁMETRO idPersonaEstudiante:
   /// - accessFlow 'notification': Envía idPersonaEstudiante específico (filtrar un solo chat)
   /// - accessFlow 'active-chats' o 'communication_detail': NO envía idPersonaEstudiante (mostrar todos los chats)
   Future<void> loadIndividualChats({required int comunicacionId}) async {
@@ -162,10 +166,10 @@ class IndividualChatsController extends GetxController {
             'ID de comunicación no válido: $targetComunicacionId. Debe especificar una comunicación específica.');
       }
 
-      // ✅ ASEGURAR que tenemos la comunicación base antes de continuar
+      // ASEGURAR que tenemos la comunicación base antes de continuar
       await _loadComunicacionBaseFromId(targetComunicacionId);
 
-      // 🎯 DIFERENCIACIÓN INTELIGENTE: Determinar si enviar idPersonaEstudiante
+      // Determinar si enviar idPersonaEstudiante
       int? idPersonaEstudianteParam;
       if (accessFlow.value == 'notification') {
         // Para notificaciones: enviar ID específico para mostrar solo ese chat
@@ -179,7 +183,7 @@ class IndividualChatsController extends GetxController {
             '📋 [${accessFlow.value.toUpperCase()}] Mostrando todos los estudiantes (sin filtro)');
       }
 
-      // ✅ IMPLEMENTADO: Llamadas al provider usando nuevo método con diferenciación inteligente
+      // Llamadas al provider usando nuevo método con diferenciación inteligente
       final chatResponse = await _provider.getIndividualChatsNew(
         idEmisor: GlobalMemory.to.institution.idpersona,
         idPeriodo: GlobalMemory.to.periodSelected.idperiodo,
@@ -199,7 +203,7 @@ class IndividualChatsController extends GetxController {
       mensajeAdicional.value = chatResponse.mensajeAdicional ?? '';
       chats.value = chatResponse.datos ?? [];
 
-      _logger.w('''✅ Datos asignados correctamente:
+      _logger.w(''' Datos asignados correctamente:
          • Mensaje adicional final: "${mensajeAdicional.value}
          • Total chats cargados: ${chats.length}''');
     } catch (e, stackTrace) {
@@ -220,9 +224,10 @@ class IndividualChatsController extends GetxController {
       isLoading.value = true;
       _logger.i('💬 Loading direct chat: $chatId');
 
-      // ✅ FIX: Obtener idPersonaEstudiante de los argumentos para notificaciones
+      // Obtener idPersonaEstudiante de los argumentos para notificaciones
       final arguments = Get.arguments as Map<String, dynamic>;
       final idPersonaEstudiante = arguments['idPersonaEstudiante'] ?? 0;
+      final idPersonaRepresentante = arguments['idPersonaRepresentante'] ?? 0;
       final comunicacionId = arguments['comunicacion_id'] ?? 0;
 
       if (idPersonaEstudiante == 0 || comunicacionId == 0) {
@@ -247,9 +252,11 @@ class IndividualChatsController extends GetxController {
           arguments: ComunicationChatData(
             comunicacion: comunicacionTemp,
             idPersonaEstudiante: idPersonaEstudiante,
+            idPersonaRepresentante: idPersonaRepresentante,
+            nombreChatPartner: "",
           ));
 
-      _logger.i('✅ Direct chat loaded successfully');
+      _logger.i(' Direct chat loaded successfully');
     } catch (e, stackTrace) {
       _logger.e('❌ Error loading direct chat: $e');
       _logError('_loadDirectChat', e, stackTrace);
@@ -294,7 +301,7 @@ class IndividualChatsController extends GetxController {
           // Crear comunicación mínima para evitar errores
           comunicacionBase.value = PersonalComunication(
             idEncabezado: comunicacionId,
-            asunto: 'Comunicación ID: $comunicacionId',
+            asunto: 'La comunicación no se receptó adecuadamente',
             detalle: 'Comunicación cargada desde ID',
             enviarRespuesta: true,
           );
@@ -401,7 +408,7 @@ class IndividualChatsController extends GetxController {
   /// Abre un chat individual específico
   void navigateToIndividualChat(IndividualChatItem chat) {
     try {
-      // ✅ VALIDACIÓN: Verificar que tenemos todos los datos necesarios
+      // VALIDACIÓN: Verificar que tenemos todos los datos necesarios
       if (comunicacionBase.value == null) {
         _logger.e(
             '❌ comunicacionBase.value es null - no se puede navegar al chat');
@@ -421,13 +428,27 @@ class IndividualChatsController extends GetxController {
         return;
       }
 
-      final comunicacion = comunicacionBase.value!;
+
+      if (chat.representante?.idPersonaRepresentante == null) {
+        _logger.e('❌ ID del representante es null - no se puede navegar al chat');
+        showSnackBar(
+          'Error: Información del representante no disponible',
+          type: TypeSnackBar.error,
+        );
+        return;
+      }
+
+      final comunicacion = comunicacionBase.value!; 
       final idPersonaEstudiante = chat.estudiante!.idPersonaEstudiante!;
+      final idPersonaRepresentante = chat.representante!.idPersonaRepresentante!;
 
       Get.toNamed(Routes.personalComunicationChat,
           arguments: ComunicationChatData(
               comunicacion: comunicacion,
-              idPersonaEstudiante: idPersonaEstudiante));
+              idPersonaEstudiante: idPersonaEstudiante,
+              idPersonaRepresentante: idPersonaRepresentante,
+              nombreChatPartner: chat.estudiante?.nombres ?? "Nombre desconocido",
+              ));
     } catch (e, stackTrace) {
       _logger.e('❌ Error navegando a chat individual: $e');
       _logError('navigateToIndividualChat', e, stackTrace);

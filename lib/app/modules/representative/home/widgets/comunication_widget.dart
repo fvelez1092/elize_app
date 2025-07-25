@@ -155,7 +155,20 @@ class ComunicationWidget extends StatelessWidget {
                           : Get.height < 750
                               ? 15
                               : 18,
-                    )
+                    ),
+                  if (comunication.mensajesSinLeer != null &&
+                      comunication.mensajesSinLeer! > 0)
+                    Text(
+                      comunication.mensajesSinLeer.toString(),
+                      style: TextStyle(
+                        color: ColorsApp.warning,
+                        fontSize: Get.height < 700
+                            ? 13
+                            : Get.height < 750
+                                ? 15
+                                : 18,
+                      ),
+                    ),
                 ],
               )
             ],
@@ -198,7 +211,12 @@ class ComunicationWidget extends StatelessWidget {
   /// Usa las categorías dinámicas del backend en lugar de nombres hardcodeados
   String _getSenderOrReceiverText() {
     // Obtener la categoría dinámica desde el backend
-    String categoria = comunication.categoriaCalculada;
+    String categoriaEnPlural = comunication.categoriaCalculada.trim();
+
+    // Retirar la S de la categoría si es que existe
+    String categoria = (categoriaEnPlural.endsWith('s') && categoriaEnPlural.length > 1)
+        ? categoriaEnPlural.substring(0, categoriaEnPlural.length - 1)
+        : categoriaEnPlural;
     
     if (comunication.isRecibido) {
       // Es recibida - mostrar emisor con categoría dinámica

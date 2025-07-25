@@ -3,6 +3,7 @@ import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:fl_html_editor/fl_html_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 import '../controllers/html_editor_controller.dart';
 
@@ -14,6 +15,7 @@ class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
 
   @override
   Widget build(BuildContext context) {
+    Logger _logger = Logger();
     return SafeArea(
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.inverseSurface,
@@ -42,7 +44,7 @@ class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
                   height: 300,
                   toolbarSettings: ToolbarSettings(),
                   onChanged: (content) {
-                    print('Content changed: $content');
+                    _logger.i('Content changed: $content');
                   },
                 ),
               ],

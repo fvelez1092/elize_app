@@ -80,7 +80,7 @@ class DashboardController extends GetxController {
           c: GlobalMemory.to.dataNotification!.datos,
           tab: GlobalMemory.to.dataNotification!.tab,
           idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
-          idRepresentante: GlobalMemory.to.dataNotification!.idRepresentante,
+          idPersonaRepresentante: GlobalMemory.to.dataNotification!.idpersonaRepresentante,
           idPersonaEstudiante: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
           idpersona: GlobalMemory.to.dataNotification!.idpersona,
           idRol: GlobalMemory.to.dataNotification!.idRol,
@@ -128,7 +128,7 @@ class DashboardController extends GetxController {
   goToComunicationFromNotification({
     required dynamic c, // comunicacion que puede ser personal o representante
     required Tab tab,
-    required int? idRepresentante,
+    required int? idPersonaRepresentante,
     required int? idPersonaEstudiante,
     required int? idpersona,
     required int? idRol,
@@ -140,17 +140,11 @@ class DashboardController extends GetxController {
 
       int? idEstudianteRepresentadoActualmente = GlobalMemory.to.haveIdRepresentative(); 
 
-      if(idEstudianteRepresentadoActualmente == null || idEstudianteRepresentadoActualmente == 0) {
-        logger.e('idRepresentativeActual es: $idPersonaEstudiante');
-      }
-
-      logger.w('idPersonaEstudiante $idPersonaEstudiante vs idRepresentativeActual $idEstudianteRepresentadoActualmente ??');  
-
       if (idPersonaEstudiante != idEstudianteRepresentadoActualmente) {
         logger.w('idPersonaEstudiante $idPersonaEstudiante != idRepresentativeActual $idEstudianteRepresentadoActualmente ??');
         logger.w('''idEstudianteRepresentadoActualmente: Se esperaba: 27786, Se tiene: $idEstudianteRepresentadoActualmente
         idPersonaEstudiante: Se esperaba: 27786, Se tiene: $idPersonaEstudiante''');
-        // Si el estudiante representado actualmente es diferente al estudiante de la notificación, se debe cambiar el representante
+        // Si el estudiante representado actualmente es diferente al estudiante de la notificación, se debe cambiar el representado
 
         var estudianteRepresentado = GlobalMemory.to.representatives!.firstWhere(
           (element) => element.idpersonaEstudiante == idPersonaEstudiante);
@@ -228,7 +222,7 @@ class DashboardController extends GetxController {
             // Comunicación regular del personal - ir al detalle
             Get.toNamed(Routes.personalComunicationDetail, arguments: {
               "comunication": c,
-              "isPersonal": true // Asumiendo que es personal cuando llega aquí
+              "isPersonal": c.isPersonal // Antes era True. Yo lo cambié por diferencias con el detalle de comunicación usual
             });
           } else {
             // Si por alguna razón llega otro tipo, mostrar error
@@ -243,12 +237,11 @@ class DashboardController extends GetxController {
             🔍 [DASHBOARD] NAVEGACIÓN DESDE NOTIFICACIÓN (PERSONAL):
               📊 DATOS RECIBIDOS:
                   • idPersonaEstudiante: $idPersonaEstudiante
+                  • idPersonaRepresentante: $idPersonaRepresentante
                   • idpersona: $idpersona
                   • idRol: $idRol
                   • comunicacion.asunto: "${comunicacion.asunto}"
                 ''');
-            
-
 
             // Si no viene en idPersonaEstudiante, extraer del primer destinatario válido
             if (idPersonaEstudiante == null || idPersonaEstudiante == 0) {
@@ -269,6 +262,16 @@ class DashboardController extends GetxController {
               }
             }
 
+            // Si no viene el idPersonaRepresentante, tirar error.
+            if (idPersonaRepresentante == null || idPersonaRepresentante == 0) {
+              logger.e('❌ [DASHBOARD] No se pudo extraer idPersonaRepresentante válido');
+              showSnackBar(
+                  "Error: No se pudo identificar al representante de la comunicación",
+                  type: TypeSnackBar.error);
+
+              return;
+            }
+
               logger.e('''
                 🔧 EXTRACCIÓN DE ID ESTUDIANTE:
                  • idPersonaEstudiante extraído: $idPersonaEstudiante
@@ -281,6 +284,8 @@ class DashboardController extends GetxController {
               final chatData = ComunicationChatData(
                 comunicacion: comunicacion,
                 idPersonaEstudiante: idPersonaEstudiante,
+                idPersonaRepresentante: idPersonaRepresentante,
+                
               );
 
                 logger.i(

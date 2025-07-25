@@ -7,6 +7,9 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+Logger _logger = Logger();
 
 class PersonalComunicationDetailController extends GetxController {
   final isLoading = true.obs;
@@ -27,20 +30,9 @@ class PersonalComunicationDetailController extends GetxController {
   void onInit() {
     comunication = Get.arguments["comunication"];
     isPersonal = Get.arguments["isPersonal"];
-    // var gotoChat = Get.arguments["gotoChat"];
+
     getDetail();
     super.onInit();
-  }
-
-  @override
-  onReady() {
-    // var gotoChat = Get.arguments["gotoChat"];
-    // if (gotoChat ?? false) {
-    //   Get.toNamed(
-    //     Routes.PERSONAL_COMUNICATION_CHAT,
-    //   );
-    // }
-    super.onReady();
   }
 
   Future<void> getDetail({Function? callback}) async {
@@ -52,13 +44,14 @@ class PersonalComunicationDetailController extends GetxController {
       }
       var response = await pp.getDetailComunication(
         idEncabezado: comunication.idEncabezado!,
-        isPersonal: isPersonal ? 1 : 0,
+        isPersonal: isPersonal ? 1 : 0, 
         idCategoria: comunication.idcategoria ?? 0,
         idemisor: comunication.idemisor ?? 0,
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
         comunication = comunication.copyWith(communication: response.datos![0]);
+        
         if (comunication.respuesta ?? false) {
           // for (var r in comunication.respuestas!) {
           //   responses.insert(0, r);

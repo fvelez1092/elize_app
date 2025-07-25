@@ -148,7 +148,7 @@ class ComunicationProvider extends GetConnect {
   ///
   /// Returns: Detalle completo de la comunicación con archivos y respuestas
   ///
-  /// ✅ NOTA: Este endpoint ahora devuelve "puedeResponder" directamente desde el backend.
+  /// Este endpoint ahora devuelve "puedeResponder" directamente desde el backend.
   /// El modelo ya fue actualizado para mapear este campo correctamente.
   Future<ComunicationResponse> getDetalle({
     required int idPeriodo,

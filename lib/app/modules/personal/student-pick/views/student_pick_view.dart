@@ -115,6 +115,14 @@ class StudentPickView extends GetView<StudentPickController> {
                             ),
                           ],
                         ),
+
+                    if (controller.isRepresentative ?? false)
+                      Text(
+                        "Selecciona un receptor",
+                        style: TextStyle(
+                            fontSize: 18, color: Get.theme.colorScheme.onPrimary),
+                      ),
+
                     const SizedBox(height: 4),
                     SizedBox(
                       width: double.infinity,
@@ -135,50 +143,58 @@ class StudentPickView extends GetView<StudentPickController> {
                         itemBuilder: (BuildContext context, int index) {
                           return Container(
                             margin: const EdgeInsets.symmetric(vertical: 3.0),
-                            child: RowCheckWidget(
-                              withoutHeight: true,
-                              value: controller.studentsView[index].selected,
-                              urlImage: controller
-                                          .studentsView[index].runtimeType ==
-                                      Repector
-                                  ? controller.studentsView[index].foto?.path
-                                  : null,
-                              initialName:
-                                  controller.studentsView[index].nombre[0],
-                              // Usar método personalizado para representantes
-                              onTap: () => controller.isRepresentative == true
-                                  ? controller.onItemSelected(
-                                      controller.studentsView[index])
-                                  : null,
-                              // height: 100,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    controller.studentsView[index].nombre,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                  if (controller.studentsView[index]
+                            child: GestureDetector(
+                              onTap: () => controller.onCheckboxChanged(
+                                  controller.studentsView[index],
+                                  !controller
+                                      .studentsView[index].selected.value),
+                              child: AbsorbPointer(
+                                // Absorber eventos internos del RowCheckWidget
+                                child: RowCheckWidget(
+                                  withoutHeight: true,
+                                  value:
+                                      controller.studentsView[index].selected,
+                                  urlImage: controller.studentsView[index]
                                               .runtimeType ==
-                                          Repector &&
-                                      controller.studentsView[index]
-                                              .cursoParalelo !=
-                                          null)
-                                    Text(
-                                      controller
-                                          .studentsView[index].cursoParalelo,
-                                      style: TextStyle(
-                                          color:
-                                              Get.theme.colorScheme.onPrimary,
-                                          fontSize: 11),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                ],
+                                          Repector
+                                      ? controller
+                                          .studentsView[index].foto?.path
+                                      : null,
+                                  initialName:
+                                      controller.studentsView[index].nombre[0],
+                                  onTap: null, // No usar el onTap interno
+                                  // height: 100,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        controller.studentsView[index].nombre,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                      if (controller.studentsView[index]
+                                                  .runtimeType ==
+                                              Repector &&
+                                          controller.studentsView[index]
+                                                  .cursoParalelo !=
+                                              null)
+                                        Text(
+                                          controller.studentsView[index]
+                                              .cursoParalelo,
+                                          style: TextStyle(
+                                              color: Get
+                                                  .theme.colorScheme.onPrimary,
+                                              fontSize: 11),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
                           );

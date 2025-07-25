@@ -8,12 +8,11 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
 
-class ComunicationResponse {
+class  ComunicationResponse {
   ComunicationResponse({
     required this.ok,
     required this.exit,
@@ -81,6 +80,7 @@ class Comunication {
     this.respuesta,
     this.respuestas,
     this.enviarRespuesta,
+    this.mensajesSinLeer,
 
     // Campos de destinatarios (pueden llegar como null)
     this.nombreReceptor,
@@ -147,6 +147,9 @@ class Comunication {
 
   /// Indica si se puede enviar respuesta (campo de control)
   final bool? enviarRespuesta;
+
+  /// Indica el número de mensajes sin leer en la comunicación
+  final int? mensajesSinLeer;
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // INFORMACIÓN DE DESTINATARIOS
@@ -381,7 +384,7 @@ class Comunication {
     return Comunication(
       // Campos básicos de identificación - AJUSTADOS A LA RESPUESTA REAL DEL BACKEND
       id: json["id"],
-      idEmisor: json["idEmisor"] ?? json["id_emisor"], // Backend usa 'idEmisor'
+      idEmisor: json["idEmisor"] ?? json["id_emisor"] ?? json["idemisor"], // Backend usa 'idEmisor'
       asunto: json["asunto"],
       emisor: json["emisor"],
       tipo: json["tipo_comunicacion"] ??

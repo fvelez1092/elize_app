@@ -6,7 +6,6 @@ import 'package:elize/app/data/models/personal/comunication/chat_individual_resp
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 import 'package:logger/logger.dart';
@@ -167,8 +166,10 @@ class PersonalComunicationProvider extends GetConnect {
     required String token,
   }) async {
     try {
+      final url = '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor';
+      _logger.w("La url que se envía: $url");
       final response = await get(
-        '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor',
+        url,
         headers: {"x-access-token": token},
       );
 
@@ -189,6 +190,8 @@ class PersonalComunicationProvider extends GetConnect {
         _logger.e('❌ Response body es null en getDetailComunication');
         throw Exception('Response body es null');
       }
+
+      _logger.w("Todo bien, mensaje: ${response.body}");
 
       return response.body;
     } catch (e) {
@@ -362,13 +365,17 @@ class PersonalComunicationProvider extends GetConnect {
   Future<ChatIndividualResponse> getChatIndividual({
     required int idComunicacion,
     required int idPersonaEstudiante,
+    required int? idPersonaRepresentante,
     required int idEmisor,
+    required int idPersonaValidacion,
     required String token,
   }) async {
     try {
       var queryParams = {
         "idComunicacion": idComunicacion.toString(),
         "idPersonaEstudiante": idPersonaEstudiante.toString(),
+        "idPersonaValidacion": idPersonaValidacion.toString(),
+        "idPersonaRepresentante": idPersonaRepresentante?.toString() ?? '',
         "idEmisor": idEmisor.toString(),
       };
 

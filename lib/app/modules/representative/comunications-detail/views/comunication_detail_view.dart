@@ -232,7 +232,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           height: Get.height < 750 ? 5 : 7,
         ),
         Text(
-          "REMITENTE: ",
+          controller.comunication.idEmisor == dashboardController.modules.idpersonaEstudiante ? "DESTINATARIO: " : "REMITENTE: ",
           style: TextStyle(
             fontSize: Get.height < 750 ? 11 : 13,
             color: Get.theme.colorScheme.primaryContainer,
@@ -245,6 +245,8 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           () => !controller.isLoading.value &&
                   controller.comunication.emisor != null
               ? Text(
+                  controller.comunication.idEmisor == dashboardController.modules.idpersonaEstudiante ? 
+                  controller.comunication.nombreReceptor ?? '' : 
                   controller.comunication.emisor ?? '',
                   style: TextStyle(
                     fontSize: Get.height < 750 ? 11 : 13,

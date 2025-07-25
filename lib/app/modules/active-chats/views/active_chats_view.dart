@@ -58,9 +58,9 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
               ),
 
               // Estadísticas rápidas
-              _buildStatsBar(),
+              // _buildStatsBar(),
 
-              const SizedBox(height: 16),
+              // const SizedBox(height: 16),
 
               // Lista de chats activos
               Expanded(
@@ -93,7 +93,7 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
                         final comunicacion = controller.activeChats[index];
                         return ActiveChatItemWidget(
                           comunicacion: comunicacion,
-                          onTap: () => controller.openChat(comunicacion, 27786), // HARDCODEADO
+                          onTap: () => controller.openChat(comunicacion), 
                         );
                       },
                     ),

@@ -11,8 +11,12 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+import 'package:flutter/material.dart';
 
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+final _logger = Logger();
 
 class HomeController extends GetxController {
   // ModulesProvider modulesProvider;
@@ -22,6 +26,7 @@ class HomeController extends GetxController {
   // final refreshController = RefreshController(initialRefresh: false);
   final pendingActivity = <Activitie>[].obs;
   final dontReadComunications = <Comunication>[].obs;
+  final comunicationsToShowInHome = <Comunication>[].obs;
   final totalDeuda = 0.0.obs;
   final totalTareas = 0.obs;
   bool more5 = false;
@@ -29,17 +34,38 @@ class HomeController extends GetxController {
   final loadingADrComunications = false.obs;
   final loadingTotal = false.obs;
 
+  // Variables para scroll infinito de comunicaciones
+  late ScrollController scrollControllerComunications;
+  int comunicationsPage = 1; // Página actual de comunicaciones
+  bool noMoreComunications = false; // Indica si no hay más comunicaciones
+
   HomeController({
     // required this.modulesProvider,
     required this.app,
     required this.cp,
     required this.totalHomeProvider,
-  });
+  }) {
+    // ✅ Inicializar ScrollController en el constructor para evitar LateInitializationError
+    scrollControllerComunications = ScrollController();
+  }
 
   @override
   void onReady() async {
     super.onReady();
     onRefreshData();
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    
+  }
+
+  @override
+  void onClose() {
+    // Limpiar recursos del ScrollController
+    scrollControllerComunications.dispose();
+    super.onClose();
   }
 
   Future<void> onRefreshData() async {
@@ -125,23 +151,50 @@ class HomeController extends GetxController {
                 "wait 200 miliseconds to mounted comunication detail when from notification",
             token: dashboardController.modules.token);
       }
+      
+      // ✅ Resetear variables de paginación al refrescar
+      comunicationsPage = 1;
+      noMoreComunications = false;
+      
       loadingADrComunications.value = true;
-      var response = await cp.getDontReadComunication(
-          idPersonaEstudiante:
-              dashboardController.representativeSelected!.idpersonaEstudiante,
+
+      _logger.i("idPeriodo: ${dashboardController.representativeSelected!.idperiodo}");
+
+      // get comunications to show in home
+      var comunicationsToShowInHomeResponse = await cp.getComunications(
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          token: dashboardController.modules.token,
+          idPeriodo: dashboardController.representativeSelected!.idperiodo,
+          page: 1);
+      if (comunicationsToShowInHomeResponse.ok) {
+        comunicationsToShowInHome.value = comunicationsToShowInHomeResponse.datos!;
+      } else {
+        if (comunicationsToShowInHomeResponse.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: comunicationsToShowInHomeResponse.observacion);
+        } else {
+          showSnackBar(comunicationsToShowInHomeResponse.observacion, type: TypeSnackBar.warning);
+        }
+      }
+
+      // get comunications to show in home
+      var dontReadComunicationsResponse = await cp.getDontReadComunication(
+          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+          //idPeriodo: dashboardController.representativeSelected!.idperiodo,
+          //page: 1,
           token: dashboardController.modules.token);
-      if (response.ok) {
-        dontReadComunications.value = response.datos!;
+      if (dontReadComunicationsResponse.ok) {
+        dontReadComunications.value = dontReadComunicationsResponse.datos!;
 
         // sort by date desc
         dontReadComunications.sort(
             (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!));
       } else {
-        if (response.exit == true && GlobalMemory.to.isLogout == false) {
-          logout(text: response.observacion);
+        if (dontReadComunicationsResponse.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: dontReadComunicationsResponse.observacion);
         } else {
-          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+          showSnackBar(dontReadComunicationsResponse.observacion, type: TypeSnackBar.warning);
         }
       }
       // limit 5
@@ -197,6 +250,7 @@ class HomeController extends GetxController {
   }
 
   void addComunication(Comunication comunication) {
-    dontReadComunications.insert(0, comunication);
+    comunicationsToShowInHome.insert(0, comunication);
   }
+
 }
