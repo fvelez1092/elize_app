@@ -48,12 +48,12 @@ Logger logger = Logger();
 /// - Producción: Para el ambiente live
 const String apiUrlTest = 'https://test.api.elize.com.ec';
 // const String apiUrlTest = 'http://192.168.100.214:3100';
-// const String apiUrl = 'https://api.elize.com.ec';
+const String apiUrl = 'https://api.elize.com.ec';
 // const String apiUrl = '192.168.68.107:3100';
 
 /// URL base para archivos y recursos estáticos
 
-const String apiUrl = 'https://success-internal-neck-from.trycloudflare.com';
+// const String apiUrl = 'https://success-internal-neck-from.trycloudflare.com';
 // const String apiUrl = 'http://192.168.100.214:3100';
 const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
