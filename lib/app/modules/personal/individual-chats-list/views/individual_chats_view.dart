@@ -121,7 +121,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
 
   /// Widget para construir cada tarjeta de chat individual
   Widget _buildChatIndividualCard(IndividualChatItem chat) {
-    String path_foto = chat.estudiante?.foto?.path ?? "";
+    String pathFoto = chat.estudiante?.foto?.path ?? "";
     //DateTime? fechaCreacion = chat.ultimoMensaje?.fechaCreacion;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -154,9 +154,9 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                     color: Get.theme.colorScheme.primary.withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: path_foto != ""
+                  child: pathFoto != ""
                       ? Image.network(
-                          "$filesUrl/$path_foto",
+                          "$filesUrl/$pathFoto",
                           fit: BoxFit.contain,
                         )
                       : Icon(

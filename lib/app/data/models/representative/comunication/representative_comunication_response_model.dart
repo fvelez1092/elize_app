@@ -43,6 +43,7 @@ class  ComunicationResponse {
     );
   }
 
+  @override
   String toString() {
     return 'ComunicationResponse(ok: $ok, exit: $exit, observacion: $observacion, '
         'datos: ${datos?.length ?? 0}, verNotas: $verNotas, showButtonCreateComunication: $showButtonCreateComunication)';

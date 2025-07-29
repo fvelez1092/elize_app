@@ -2,12 +2,10 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
 import 'package:elize/app/modules/widgets/chat_widgets/chat_message_widget.dart';
-import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -56,10 +54,8 @@ class PersonalComunicationChatView
         MyAppBarWidget(
           withPadding: false,
           onPressedBack: () => Get.back(),
-          text: controller.partnerName.value.isNotNullOrEmpty
-              ? controller.partnerName.value
-              : controller.comunication.isEnviado == true
-                  ? controller.comunication.nombreReceptor ?? "Comunicación"
+          text: controller.comunication.isEnviado?
+                  controller.comunication.receptor ?? "Comunicación"
                   : controller.comunication.emisor.isNotNullOrEmpty
                       ? controller.comunication.emisor!
                       : "Comunicación",
@@ -110,7 +106,7 @@ class PersonalComunicationChatView
                     )),
         ),
 
-        // Indicadores de ayuda y respuesta seleccionada
+        // // Indicadores de ayuda y respuesta seleccionada
         // Obx(() =>
         //     controller.idResponseSelected.value == -1 && !controller.isRecibida
         //         ? Container(
@@ -126,7 +122,7 @@ class PersonalComunicationChatView
         //             ),
         //           )
         //         : const SizedBox.shrink()),
-// 
+
         // // Indicador visual del mensaje seleccionado para responder
         // Obx(
         //   () => controller.idResponseSelected.value != -1
@@ -179,86 +175,57 @@ class PersonalComunicationChatView
         // ),
 
         // Área de input o indicador de conversación finalizada
-        !(controller.comunication.enviarRespuesta ?? true)
-            ? ContainerTag(
-                borderRadius: BorderRadius.circular(15),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                color: Get.theme.colorScheme.onInverseSurface,
-                child: const Text(
-                  "Esta conversación ha finalizado, por lo tanto ya no podrás enviar respuestas.",
-                  style: TextStyle(
-                      color: ColorsApp.success, fontStyle: FontStyle.italic),
-                ),
-              )
-            : Obx(
-                () => EnableWidget(
-                  // Deshabilita input cuando no hay mensaje seleccionado (para comunicaciones enviadas)
-                  // o cuando se está enviando un mensaje
-                  absorber: controller.isSending.value,
-                  child: InputBoxChatWidget(
-                      focusNode: controller.fc,
-                      handleSubmitted: (value) async {
-                        // messagesWidget.insert(
-                        //     0,
-                        //     ChatMessage(
-                        //         idSelected: controller.idResponseSelected,
-                        //         idMessage: 0,
-                        //         nombre: dashboardController.modules.nombresUsuario,
-                        //         isMyMessage: true,
-                        //         text: value,
-                        //         animationController: AnimationController(
-                        //             vsync: this,
-                        //             duration: const Duration(milliseconds: 300))
-                        //           ..forward()));
+        Obx(
+          () => EnableWidget(
+            absorber: controller.isSending.value,
+            child: InputBoxChatWidget(
+                isDisabled: !(controller.comunication.enviarRespuesta ?? true),
+                disabledPlaceholder: "Esta conversación ya expiró.",
+                focusNode: controller.fc,
+                onHeightChanged: controller.handleInputHeightChanged,
+                handleSubmitted: (value) async {
+                  // aniadir la respuesta a la lista de respuestas
+                  controller.respuestas.add(
+                    Respuesta(
+                      comentario: value,
+                    ),
+                  );
+                  controller.messagesWidget.insert(
+                    0,
+                    ChatMessage(
+                      r: Respuesta(
+                        comentario: value,
+                      ),
+                      isMyMessage: true,
+                      subrespuestas: <Respuesta>[].obs,
+                    ),
+                  );
+                  // Auto-scroll después de insertar mensaje
+                  controller.scrollToTop();
 
-                        // aniadir la respuesta a la lista de respuestas
-                        controller.respuestas.add(
-                          Respuesta(
-                            comentario: value,
-                          ),
-                        );
-                        controller.messagesWidget.insert(
-                          0,
-                          ChatMessage(
-                            isRespondable: false,
-                            subrespuestas: <Respuesta>[].obs,
-                            fn: controller.fc,
-                            idSelected: controller.idResponseSelected,
-                            r: Respuesta(
-                              comentario: value,
-                            ),
-                            isMyMessage: true,
-                          ),
-                        );
-                        // Auto-scroll después de insertar mensaje
-                        controller.scrollToTop();
+                  controller.fc.unfocus();
+                  var respuesta = controller.messagesWidget.firstWhereOrNull(
+                      (element) =>
+                          element.r.id == controller.idResponseSelected.value);
 
-                        controller.fc.unfocus();
-                        var respuesta = controller.messagesWidget
-                            .firstWhereOrNull((element) =>
-                                element.r.id ==
-                                controller.idResponseSelected.value);
+                  respuesta?.subrespuestas!.add(
+                    Respuesta(
+                      comentario: value,
+                    ),
+                  );
 
-                        respuesta?.subrespuestas!.add(
-                          Respuesta(
-                            comentario: value,
-                          ),
-                        );
+                  var valid = await controller.sendComunication(value);
 
-                        var valid = await controller.sendComunication(value);
-
-                        if (!valid[0]) {
-                          // remover el mensaje de la subrespuesta
-                          var respuesta = controller.messagesWidget
-                              .firstWhereOrNull(
-                                  (element) => element.r.id == valid[1]);
-                          // remover la ultima subrespuesta
-                          respuesta?.subrespuestas!.removeLast();
-                        }
-                      }),
-                ),
-              ),
+                  if (!valid[0]) {
+                    // remover el mensaje de la subrespuesta
+                    var respuesta = controller.messagesWidget.firstWhereOrNull(
+                        (element) => element.r.id == valid[1]);
+                    // remover la ultima subrespuesta
+                    respuesta?.subrespuestas!.removeLast();
+                  }
+                }),
+          ),
+        ),
         const SizedBox(
           height: 10,
         )

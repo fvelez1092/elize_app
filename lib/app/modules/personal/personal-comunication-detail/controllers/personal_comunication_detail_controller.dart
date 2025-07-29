@@ -53,24 +53,11 @@ class PersonalComunicationDetailController extends GetxController {
         comunication = comunication.copyWith(communication: response.datos![0]);
         
         if (comunication.respuesta ?? false) {
-          // for (var r in comunication.respuestas!) {
-          //   responses.insert(0, r);
-          // }
-          // responses.refresh();
-          // llamar al callback
-          // if (comunication.respuestas?.isNotEmpty ?? false) {
-          //   controllerExpantioTile.collapse();
-          // }
           if (callback != null) {
             callback();
           }
         }
-        // for (var r in comunication.respuestas) {
-        //   responses.insert(0, r);
-        // }
-        // responses.refresh();
-        // llamar al callback
-        // callback();
+
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

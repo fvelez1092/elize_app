@@ -180,15 +180,26 @@ class ComunicationsController extends GetxController {
 
   @override
   void onInit() {
+    
     scrollController = ScrollController();
 
     scrollController.addListener(() async {
-      if (scrollController.position.pixels ==
-          scrollController.position.maxScrollExtent) {
-        if (isLoading.value || noMoreData) {
+      try {
+        // Verificar que el controlador aún esté registrado
+        if (!Get.isRegistered<ComunicationsController>()) {
           return;
         }
-        await fetchComunications();
+        
+        if (scrollController.hasClients && 
+            scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+          if (isLoading.value || noMoreData) {
+            return;
+          }
+          await fetchComunications();
+        }
+      } catch (e) {
+        // ScrollController destruido o error en listener, ignorar
+        _logger.w('Error en listener de ScrollController: $e');
       }
     });
 
@@ -205,6 +216,7 @@ class ComunicationsController extends GetxController {
       // Continuar con el resto aunque falle fetchFilters
       fetchComunications(isFirst: true);
     });
+    
   }
 
   @override
@@ -250,14 +262,18 @@ class ComunicationsController extends GetxController {
       var response = await getComunications();
 
       if (response.ok) {
+
         if (response.datos!.isNotEmpty) {
+
           if (page == 1) {
             allComunications.clear();
           }
           if (response.datos!.length < 10) {
             noMoreData = true;
           }
+
           allComunications.addAll(response.datos!);
+
         } else {
           // Si no hay datos y es la primera página, limpiar la lista
           if (page == 1) {
@@ -301,14 +317,24 @@ class ComunicationsController extends GetxController {
   /// Es el método central para aplicar cambios de filtrado en tiempo real.
   Future<void> fetchOnchangeFilters() async {
     try {
+      // FIX: Verificar que el controlador no esté destruido
+      if (!Get.isRegistered<ComunicationsController>()) {
+        return;
+      }
+      
       // Reiniciar paginación y datos
       page = 1;
       noMoreData = false;
 
-      // Limpiar la lista y hacer scroll al inicio
+      // Limpiar la lista y hacer scroll al inicio - con verificación adicional
       allComunications.clear();
-      if (scrollController.hasClients) {
-        scrollController.jumpTo(0);
+      try {
+        if (scrollController.hasClients) {
+          scrollController.jumpTo(0);
+        }
+      } catch (e) {
+        // ScrollController ya fue destruido, ignorar el error
+        _logger.w('ScrollController ya destruido durante fetchOnchangeFilters: $e');
       }
 
       // Hacer fetch con los filtros aplicados
@@ -480,20 +506,21 @@ class ComunicationsController extends GetxController {
     // si ya existe la pagina de comunication detail borrala y crea una nueva
 
     if (goTochat) {
+      // FIX: No reusar controllers que pueden estar destruidos
+      // Siempre crear una nueva instancia del chat
       if (Get.isRegistered<ComunicationChatController>()) {
-
-        ComunicationChatController controller = Get.find();
-        controller.comunication = comunication;
-        controller.getDetail();
-        
-      } else {
-        Get.toNamed(Routes.comunicationChat, arguments: comunication);
+        // Eliminar el controlador anterior si existe para evitar conflictos
+        Get.delete<ComunicationChatController>();
       }
+      
+      // Navegar siempre creando un nuevo controlador
+      Get.toNamed(Routes.comunicationChat, arguments: comunication);
     } else {
+      // FIX: Aplicar la misma lógica para evitar controllers destruidos
       if (Get.isRegistered<ComunicationDetailController>()) {
-        Get.back();
-        await 1.delay();
+        Get.delete<ComunicationDetailController>();
       }
+      
       Get.toNamed(Routes.comunicationDetail, arguments: comunication);
     }
     GlobalMemory.to.dataNotification = null;

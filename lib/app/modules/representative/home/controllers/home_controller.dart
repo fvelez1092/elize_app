@@ -55,11 +55,6 @@ class HomeController extends GetxController {
     onRefreshData();
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-    
-  }
 
   @override
   void onClose() {

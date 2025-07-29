@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 
+final _logger = Logger();
+
 class PersonalComunicationController extends GetxController {
   final searchController = TextEditingController();
   final searchControllerPerso = TextEditingController();
@@ -93,25 +95,44 @@ class PersonalComunicationController extends GetxController {
     await fetchComunicationsRepre(isFirst: true);
 
     scrollController1.addListener(() {
-      if (scrollController1.position.pixels ==
-          scrollController1.position.maxScrollExtent) {
-        // creo que si le le pongo el async await no tiene sentido, poner esto pero por si acaso
-        if (isLoadingRepre.value || noMoreData) {
+      try {
+        // Verificar que el controlador aún esté registrado
+        if (!Get.isRegistered<PersonalComunicationController>()) {
           return;
         }
-        fetchComunicationsRepre();
+        
+        if (scrollController1.hasClients &&
+            scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
+          if (isLoadingRepre.value || noMoreData) {
+            return;
+          }
+          fetchComunicationsRepre();
+        }
+      } catch (e) {
+        // ScrollController destruido, ignorar
+        print('Error en listener scrollController1: $e');
       }
     });
 
     if (aux.contains("personal")) {
       await fetchComunicationsPerso(isFirst: true);
       scrollController2.addListener(() {
-        if (scrollController2.position.pixels ==
-            scrollController2.position.maxScrollExtent) {
-          if (isLoadingPerso.value || noMoreDataPerso) {
+        try {
+          // Verificar que el controlador aún esté registrado
+          if (!Get.isRegistered<PersonalComunicationController>()) {
             return;
           }
-          fetchComunicationsPerso();
+          
+          if (scrollController2.hasClients &&
+              scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+            if (isLoadingPerso.value || noMoreDataPerso) {
+              return;
+            }
+            fetchComunicationsPerso();
+          }
+        } catch (e) {
+          // ScrollController destruido, ignorar
+          _logger.e('Error en listener scrollController2: $e');
         }
       });
     }
@@ -147,23 +168,38 @@ class PersonalComunicationController extends GetxController {
   /// - Maneja ambos modos: personal y representante
   Future<void> fetchOnchangeFilters() async {
     try {
+      // FIX: Verificar que el controlador no esté destruido
+      if (!Get.isRegistered<PersonalComunicationController>()) {
+        return;
+      }
+      
       isLoadingFilterChange.value = true;
       
       if (isPersonal) {
-        if (scrollController2.hasClients) {
-          scrollController2.jumpTo(0);
+        try {
+          if (scrollController2.hasClients) {
+            scrollController2.jumpTo(0);
+          }
+        } catch (e) {
+          // ScrollController destruido, ignorar
+          _logger.e('Error en scrollController2.jumpTo: $e');
         }
         await fetchComunicationsPerso(isFirst: true);
       } else {
-        if (scrollController1.hasClients) {
-          scrollController1.jumpTo(0);
+        try {
+          if (scrollController1.hasClients) {
+            scrollController1.jumpTo(0);
+          }
+        } catch (e) {
+          // ScrollController destruido, ignorar
+          _logger.e('Error en scrollController1.jumpTo: $e');
         }
         await fetchComunicationsRepre(isFirst: true);
       }
     } catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
+
+        _logger.e(e);
+      
     } finally {
       isLoadingFilterChange.value = false;
     }

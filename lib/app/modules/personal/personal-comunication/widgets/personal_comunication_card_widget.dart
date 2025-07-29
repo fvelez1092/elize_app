@@ -22,7 +22,12 @@ class ComunicationCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    _logger.w("Emisor: ${com?.emisor} Receptor: ${com?.nombreReceptor}");
+    _logger.w('''
+Emisor: ${com?.emisor}
+Receptor: ${com?.nombreReceptor}
+Categoria: ${com?.categoria} id: ${com?.idcategoria}
+Asunto: ${com?.asunto}
+    ''');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

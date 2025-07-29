@@ -62,6 +62,7 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
                       : controller.messagesWidget.isNotEmpty
                           ? ListView.builder(
                               physics: const BouncingScrollPhysics(),
+                              controller: controller.scrollController,
                               itemCount: controller.messagesWidget.length,
                               reverse: true,
                               itemBuilder: (_, i) =>
@@ -82,16 +83,18 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
               ),
               InputBoxChatWidget(
                   focusNode: controller.fn,
+                  isDisabled: !controller.comunication.puedeResponder,
+                  disabledPlaceholder: "Esta conversación ya expiró.",
+                  onHeightChanged: controller.handleInputHeightChanged,
                   handleSubmitted: (value) async {
                     // controller.fn.unfocus();
                     controller.messagesWidget.insert(
                         0,
                         ChatMessage(
-                          isRespondable: false,
-                          fn: controller.fn,
                           r: Respuesta(
                               comentario: value,
-                              nombres: dashboardController.modules.nombresUsuario),
+                              nombres:
+                                  dashboardController.modules.nombresUsuario),
                           isMyMessage: true,
                         ));
                     var valid = await controller.sendComunication(value);

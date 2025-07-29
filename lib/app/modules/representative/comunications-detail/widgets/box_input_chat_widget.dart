@@ -1,37 +1,96 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+
 class InputBoxChatWidget extends StatelessWidget {
-  InputBoxChatWidget({super.key, required this.handleSubmitted, required this.focusNode, this.onTap});
+  InputBoxChatWidget({
+    super.key, 
+    required this.handleSubmitted, 
+    required this.focusNode,
+    required this.onHeightChanged,
+    this.onTap,
+    this.isDisabled = false,
+    this.disabledPlaceholder = 'Escribe un mensaje',
+  });
   final TextEditingController textController = TextEditingController();
   final FocusNode focusNode;
   final Function(String) handleSubmitted;
+  final Function(double) onHeightChanged;
   final Function? onTap;
+  final bool isDisabled;
+  final String disabledPlaceholder;
   final _isWriting = false.obs;
+  final _characterCount = 0.obs; // Contador de caracteres para la barra de progreso
+  final _currentHeight = 55.0.obs;
+  static const int _maxCharacters = 180; // Límite máximo de caracteres
+
+  /// Obtiene el color de la barra de progreso según el número de caracteres
+  Color _getProgressBarColor() {
+    final count = _characterCount.value;
+    if (count <= 120) return Colors.green; // Verde hasta 120 caracteres
+    if (count <= 150) return Colors.orange; // Naranja de 121 a 150
+    return Colors.red; // Rojo de 151 a 180
+  }
+
+  /// Calcula el progreso como porcentaje (0.0 a 1.0)
+  double _getProgress() => (_characterCount.value / _maxCharacters).clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Column(
+      children: [
+        // Barra de progreso de caracteres
+        Obx(() => _characterCount.value > 0 
+          ? Container(
+              height: 2,
+              margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(1), // antes 1
+                color: Colors.grey.withOpacity(0.3),
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
+                  widthFactor: _getProgress(),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(1),
+                      color: _getProgressBarColor(),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : const SizedBox.shrink()),
+        // Input de chat
+        Container(
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.primaryContainer.withOpacity(0.2),
-        // border: Border(
-        // top: BorderSide(color: Colors.black, width: 1),
-        // ),
-        borderRadius: const BorderRadius.all(Radius.circular(100)),
+        borderRadius: BorderRadius.all(Radius.circular(25)),
       ),
-      height: 55,
-      padding: const EdgeInsets.only(left: 18),
+      constraints: const BoxConstraints(
+        minHeight: 55,
+        maxHeight: 120, // Altura máxima para 4 líneas aproximadamente
+      ),
+      padding: const EdgeInsets.only(left: 25, top: 3, bottom: 4),
       child: Row(
+       // crossAxisAlignment: CrossAxisAlignment.end, // Alinear al fondo para el botón de enviar
         children: [
           Flexible(
             child: TextField(
-              onTap: onTap as void Function()?,
+              enabled: !isDisabled,
+              onTap: isDisabled ? null : (onTap as void Function()?),
               cursorHeight: 20,
-              style: const TextStyle(color: Colors.black87, fontSize: 14),
+              style: TextStyle(
+                color: isDisabled ? Colors.grey : Colors.black87, 
+                fontSize: 14
+              ),
               controller: textController,
               keyboardType: TextInputType.multiline,
-              maxLines: null,
-              onSubmitted: (_) {
+              maxLines: 4, // Máximo 4 líneas
+              minLines: 1, // Mínimo 1 línea
+              textAlignVertical: TextAlignVertical.center,
+              onSubmitted: isDisabled ? null : (_) {
                 _handleSubmitted(textController.text);
 
                 // sacar el foco del teclado y el cursor
@@ -39,17 +98,29 @@ class InputBoxChatWidget extends StatelessWidget {
                 // focusNode.unfocus();
                 // focusNode.requestFocus();
               },
-              onChanged: (value) {
-                // if (value.trim().isNotEmpty && !_isWriting) {
-
-                // } else if (value.trim().isEmpty && _isWriting) {
-                //   _handleWritting();
-                // }
-                // setState(() {
-                //   var writtingOld = _isWriting;
-                //   _isWriting = value.trim().isNotEmpty;
-                //   _handleWritting(writtingOld);
-                // });
+              onChanged: isDisabled ? null : (value) {
+                // Limitar caracteres a 180 y actualizar contador
+                if (value.length > _maxCharacters) {
+                  textController.text = value.substring(0, _maxCharacters);
+                  textController.selection = TextSelection.fromPosition(
+                    TextPosition(offset: _maxCharacters),
+                  );
+                  return;
+                }
+                
+                _characterCount.value = value.length;
+                
+                // Calcular altura basada en el número de líneas
+                final numLines = '\n'.allMatches(value).length + 1;
+                final newHeight = numLines <= 1 ? 55.0 : 
+                                numLines >= 4 ? 120.0 : 
+                                55.0 + ((numLines - 1) * 22.0);
+                
+                if (newHeight != _currentHeight.value) {
+                  _currentHeight.value = newHeight;
+                  onHeightChanged(newHeight);
+                }
+                
                 if (value.trim().isNotEmpty && !_isWriting.value) {
                   _isWriting.value = true;
                 } else if (value.trim().isEmpty && _isWriting.value) {
@@ -57,9 +128,12 @@ class InputBoxChatWidget extends StatelessWidget {
                 }
               },
               focusNode: focusNode,
-              decoration: const InputDecoration.collapsed(
-                hintText: 'Escribe un mensaje',
-                hintStyle: TextStyle(fontSize: 16),
+              decoration: InputDecoration.collapsed(
+                hintText: isDisabled ? disabledPlaceholder : 'Escribe un mensaje',
+                hintStyle: TextStyle(
+                  fontSize: 16,
+                  color: isDisabled ? Colors.grey : null,
+                ),
               ),
             ),
           ),
@@ -75,32 +149,30 @@ class InputBoxChatWidget extends StatelessWidget {
                       offset: const Offset(0, -2),
                       child: Transform.rotate(
                         angle: -3.1415 / 4.0,
-                        child: const Icon(
+                        child: Icon(
                           Icons.send,
+                          color: _characterCount.value >= _maxCharacters ? Colors.grey : null,
                         ),
                       ),
                     ),
-                    onPressed:
-
-                        //  _isWriting
-                        //     ? () => _handleSubmitted(_textController.text.trim())
-                        //     : null,
-
-                        _isWriting.value ? () => _handleSubmitted(textController.text) : null),
+                    onPressed: (_isWriting.value && _characterCount.value <= _maxCharacters) 
+                        ? () => _handleSubmitted(textController.text) 
+                        : null),
               ),
             ),
           ),
         ],
       ),
+    ),
+      ],
     );
   }
 
   _handleSubmitted(String text) {
     if (text.isEmpty) return;
     _isWriting.value = false;
-    // print(text);
+    _characterCount.value = 0; // Limpiar contador al enviar mensaje
     textController.clear();
-    // focusNode.requestFocus();
     handleSubmitted(text);
   }
 }

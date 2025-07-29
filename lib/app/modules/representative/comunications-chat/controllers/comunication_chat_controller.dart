@@ -26,6 +26,8 @@ class ComunicationChatController extends GetxController {
   final messagesWidget = <ChatMessage>[].obs;
   late TickerProvider tp;
   ComunicationChatProvider ccp;
+  final ScrollController scrollController = ScrollController();
+  final _inputHeight = 55.0.obs;
 
   late Comunication comunication;
   List<Respuesta> respuestas = [];
@@ -45,6 +47,51 @@ class ComunicationChatController extends GetxController {
     this.tp = tp;
   }
 
+  /// Maneja cambios en la altura del input y ajusta el scroll
+  void handleInputHeightChanged(double height) {
+    if (height != _inputHeight.value) {
+      _inputHeight.value = height;
+      // Dar tiempo para que el layout se actualice
+      Future.delayed(const Duration(milliseconds: 50), () {
+        try {
+          if (scrollController.hasClients) {
+            scrollController.animateTo(
+              scrollController.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+            );
+          }
+        } catch (e) {
+          // ScrollController destruido, ignorar
+          _logger.w('ScrollController destruido en handleInputHeightChanged: $e');
+        }
+      });
+    }
+  }
+
+  /// Asegura que el scroll esté en la posición correcta después de cargar mensajes
+  void _scrollToBottom() {
+    try {
+      if (scrollController.hasClients) {
+        Future.delayed(const Duration(milliseconds: 100), () {
+          try {
+            scrollController.animateTo(
+              scrollController.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          } catch (e) {
+            // ScrollController destruido durante el delay, ignorar
+            _logger.w('ScrollController destruido en _scrollToBottom delayed: $e');
+          }
+        });
+      }
+    } catch (e) {
+      // ScrollController destruido, ignorar
+      _logger.w('ScrollController destruido en _scrollToBottom: $e');
+    }
+  }
+
   /// FIX: Historial simplificado - solo conversión directa de respuestas a widgets
   /// Eliminada toda lógica de nombres anteriores, separadores y manejo complejo
   void loadHistory() async {
@@ -61,8 +108,6 @@ class ComunicationChatController extends GetxController {
       final isMyMsg = respuesta.respuestaDocente == true ? false : true;
 
       final chatMessage = ChatMessage(
-        isRespondable: !isMyMsg,
-        fn: fn,
         r: respuesta,
         isMyMessage: isMyMsg,
       );
@@ -70,11 +115,8 @@ class ComunicationChatController extends GetxController {
       history.add(chatMessage);
     }
 
-    // FIX: Insertar mensajes en orden directo
-    messagesWidget.clear();
-    for (var element in history) {
-      messagesWidget.add(element);
-    }
+    messagesWidget.value = history;
+    _scrollToBottom(); // Asegurar que el scroll esté en la posición correcta
   }
 
   /// Obtiene el detalle completo del chat desde el servidor
@@ -236,8 +278,6 @@ class ComunicationChatController extends GetxController {
     messagesWidget.insert(
       0,
       ChatMessage(
-        isRespondable: !isMyMsg,
-        fn: fn,
         r: respuesta,
         isMyMessage: isMyMsg,
       ),
@@ -320,5 +360,10 @@ class ComunicationChatController extends GetxController {
   }
 
   @override
-  void onClose() {}
+  void onClose() {
+    // Limpiar recursos
+    scrollController.dispose();
+    fn.dispose();
+    super.onClose();
+  }
 }

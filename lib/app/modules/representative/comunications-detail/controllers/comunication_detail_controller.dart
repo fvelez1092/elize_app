@@ -195,9 +195,9 @@ class ComunicationDetailController extends GetxController {
     }
   }
 
-  /// ✅ FUNCIÓN CENTRALIZADA: Maneja toda la lógica del botón flotante
+  /// FUNCIÓN CENTRALIZADA: Maneja toda la lógica del botón flotante
   bool shouldShowFloatingButton() {
-    // ✅ NUEVA CONDICIÓN: Los estudiantes no pueden ver el botón flotante de chat
+    // NUEVA CONDICIÓN: Los estudiantes no pueden ver el botón flotante de chat
     if (GlobalMemory.to.isStudent) {
       logger.i('''
 🔍 FLOATING BUTTON DEBUG (REPRESENTANTE) - ESTUDIANTE DETECTADO:
@@ -207,33 +207,9 @@ class ComunicationDetailController extends GetxController {
       return false;
     }
 
-    // Lógica simplificada: para representantes, usar directamente puedeResponder
+    // Lógica simplificada: solo verificar puedeResponder
     bool canRespond = comunication.puedeResponder;
-    bool hasExpiry = comunication.fechaCaducidad != null;
-    bool isExpired = hasExpiry ? comunication.estaVencida : false;
 
-    // Lógica final: mostrar si puede responder Y (no tiene fecha de caducidad O no está vencida)
-    bool shouldShow = canRespond && (!hasExpiry || !isExpired);
-
-    logger.i('''
-🔍 FLOATING BUTTON DEBUG (REPRESENTANTE) - CENTRALIZADO:
-   📊 DATOS DEL BACKEND:
-      • puedeResponder: $canRespond
-      • fechaCaducidad: ${comunication.fechaCaducidad}
-      • estaVencida: $isExpired
-   
-   🧮 LÓGICA CALCULADA:
-      • hasExpiry: $hasExpiry
-      • canRespond: $canRespond
-      • shouldShow: $shouldShow
-   
-   💡 DIAGNÓSTICO:
-      ${canRespond ? '✅ Backend permite responder' : '❌ Backend NO permite responder'}
-      ${hasExpiry ? '⏰ Tiene fecha de caducidad' : '♾️ Sin fecha de caducidad (siempre activa)'}
-      ${isExpired ? '🔒 EXPIRADA - no se puede responder' : '🔓 Activa - se puede responder'}
-      ${shouldShow ? '🟢 BOTÓN SE MOSTRARÁ' : '🔴 BOTÓN NO SE MOSTRARÁ'}
-    ''');
-
-    return shouldShow;
+    return canRespond;
   }
 }

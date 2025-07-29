@@ -70,6 +70,7 @@ void _setupNotificationClickListener() {
 
           return;
         }
+        
         // Se asegura que las instituciones esten cargadas
         GlobalMemory.to.haveInstitutions();
 
@@ -122,7 +123,7 @@ void _setupNotificationClickListener() {
 
               logger.i('''
                 🚀 [NAVEGACIÓN A ${isChat ? "CHAT" : "COMUNICACION"}] → ${isChat ? "Chat bidireccional" : "Comunicación regular"} 
-                🎯 Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: ${isChat ? "true" : "false"}
+                Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: ${isChat ? "true" : "false"}
                 📱 Estado: Dashboard registrado y funcionando
                 👤 Tipo usuario: ${isPersonalAccount ? "Personal" : "Representante"} 
                 👤 Tipo de Comunicación: ${notification.datos is PersonalComunication ? "Personal" : "Representante"}
@@ -145,6 +146,7 @@ void _setupNotificationClickListener() {
               idpersona: notification.idpersona,  
               idRol: notification.idRol,
               gotoChat: isChat,
+              nombreChatPartner: notification.nombreChatPartner ?? "",
             );
 
           } else {

@@ -11,25 +11,23 @@ import 'package:get/get.dart';
 /// de nombres anteriores o adivinanza de fotos
 class ChatMessage extends StatelessWidget {
   final Respuesta r;
-  final bool isRespondable;
+  // final bool isRespondable; // Deshabilitado - ya no se usa respuesta a mensajes
   final bool isMyMessage;
   final RxList<Respuesta>? subrespuestas;
   final AnimationController? animationController;
-  final RxInt? idSelected;
-  final FocusNode? fn;
+  // final RxInt? idSelected; // Deshabilitado - ya no se usa respuesta a mensajes
+  // final FocusNode? fn; // Deshabilitado - ya no se usa respuesta a mensajes
 
   ChatMessage({
     super.key,
     required this.r,
     this.animationController,
     required this.isMyMessage,
-    this.idSelected,
     this.subrespuestas,
-    required this.fn,
-    required this.isRespondable,
   });
 
-  final offset = 0.0.obs;
+  // Variable para offset de deslizamiento deshabilitada
+  // final offset = 0.0.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -119,37 +117,41 @@ class ChatMessage extends StatelessWidget {
     }
   }
 
-  Widget respondable(Widget child) {
+  //Widget respondable(Widget child) {
+    // Funcionalidad de respuesta a mensajes deshabilitada
     // FIX: Simplificado - solo para personal, sin lógica extra
-    if (!GlobalMemory.to.isPersonal) {
-      return child;
-    }
+    // if (!GlobalMemory.to.isPersonal) {
+    //   return child;
+    // }
 
-    return GestureDetector(
-      onHorizontalDragUpdate: (details) {
-        offset.value += details.primaryDelta!;
-        if (offset.value > MediaQuery.of(Get.context!).size.width / 5) {
-          offset.value = MediaQuery.of(Get.context!).size.width / 5;
-        }
-        if (offset.value < 0) {
-          offset.value = 0;
-        }
-      },
-      onHorizontalDragEnd: (details) {
-        if (offset.value == MediaQuery.of(Get.context!).size.width / 5) {
-          idSelected!.value = r.id!;
-          fn?.requestFocus();
-        }
-        offset.value = 0.0;
-      },
-      child: Obx(
-        () => Transform.translate(
-          offset: Offset(offset.value, 0),
-          child: child,
-        ),
-      ),
-    );
-  }
+    // return GestureDetector(
+    //   onHorizontalDragUpdate: (details) {
+    //     offset.value += details.primaryDelta!;
+    //     if (offset.value > MediaQuery.of(Get.context!).size.width / 5) {
+    //       offset.value = MediaQuery.of(Get.context!).size.width / 5;
+    //     }
+    //     if (offset.value < 0) {
+    //       offset.value = 0;
+    //     }
+    //   },
+    //   onHorizontalDragEnd: (details) {
+    //     if (offset.value == MediaQuery.of(Get.context!).size.width / 5) {
+    //       idSelected!.value = r.id!;
+    //       fn?.requestFocus();
+    //     }
+    //     offset.value = 0.0;
+    //   },
+    //   child: Obx(
+    //     () => Transform.translate(
+    //       offset: Offset(offset.value, 0),
+    //       child: child,
+    //     ),
+    //   ),
+    // );
+    
+    // Retornar el widget sin funcionalidad de respuesta
+    //return child;
+  //}
 
   /// FIX: Mensajes propios simplificados - solo datos del modelo
   Widget _myMessage() {
@@ -240,9 +242,11 @@ class ChatMessage extends StatelessWidget {
                         bottomLeft: Radius.circular(10),
                         bottomRight: Radius.circular(10),
                       ),
-                      border: idSelected?.value == r.id!
-                          ? Border.all(width: 4, color: Colors.black)
-                          : null),
+                      // Borde de selección deshabilitado
+                      // border: idSelected?.value == r.id!
+                      //     ? Border.all(width: 4, color: Colors.black)
+                      //     : null
+                      ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -283,8 +287,8 @@ class ChatMessage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Obx(() => _notMyMessage()),
-          // FIX: Sub-respuestas simplificadas
+           _notMyMessage(),
+          
           Obx(() => subrespuestas != null && subrespuestas!.isNotEmpty
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -317,6 +321,8 @@ class ChatMessage extends StatelessWidget {
       ),
     );
 
-    return isRespondable ? respondable(child) : child;
+    // Funcionalidad de respuesta deshabilitada
+    // return isRespondable ? respondable(child) : child;
+    return child;
   }
 }

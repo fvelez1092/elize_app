@@ -4,18 +4,8 @@ import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
 
 import '../controllers/personal_comunication_detail_controller.dart';
-
-Logger _logger = Logger(
-  printer: PrettyPrinter(
-    methodCount: 0, // No mostrar el número de métodos
-    errorMethodCount: 0, // No mostrar el número de métodos de error
-    colors: true, // Colores en la consola
-    printEmojis: true, // Mostrar emojis
-  ),
-);
 
 class PersonalComunicationDetailView
     extends GetView<PersonalComunicationDetailController> {
@@ -26,8 +16,7 @@ class PersonalComunicationDetailView
 
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.inverseSurface,
-      floatingActionButton: (controller.comunication.respuesta ?? false) &&
-              (controller.comunication.enviarRespuesta ?? false)
+      floatingActionButton: (controller.comunication.respuesta ?? false)
           ? FloatingActionButton(
               onPressed: () =>
                   Get.toNamed(Routes.personalIndividualChats, arguments: {

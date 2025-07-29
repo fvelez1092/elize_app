@@ -74,8 +74,9 @@ class TaskController extends GetxController {
 
   @override
   void onClose() {
-    // scrollController.dispose();
-    // scrollController2.dispose();
+    // Liberar recursos de ScrollControllers
+    scrollController.dispose();
+    scrollController2.dispose();
     super.onClose();
   }
 

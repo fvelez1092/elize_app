@@ -71,13 +71,6 @@ class RoomClassTaskController extends GetxController {
     super.onReady();
   }
 
-  @override
-  void onClose() {
-    scrollController.dispose();
-    scrollController2.dispose();
-    super.onClose();
-  }
-
   Future<void> fetchActiveTask({
     bool isFirst = false,
     bool search = false,
@@ -249,5 +242,13 @@ class RoomClassTaskController extends GetxController {
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
     fetchFinishTask(isFirst: true);
+  }
+
+  @override
+  void onClose() {
+    // Liberar recursos de ScrollControllers
+    scrollController.dispose();
+    scrollController2.dispose();
+    super.onClose();
   }
 }

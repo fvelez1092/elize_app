@@ -108,6 +108,7 @@ class PersonalComunication {
   bool? estadoEncabezado;
   List<ComunicacionesDetalle>? comunicacionesDetalle;
   String? nombreReceptor;
+  String? receptor;
   int? totalReceptores;
   int? totalVistos;
   int? totalNoVistos;
@@ -241,7 +242,8 @@ class PersonalComunication {
       // this.modificadoEncabezado,
       this.estadoEncabezado,
       this.comunicacionesDetalle,
-      this.nombreReceptor,
+      this.nombreReceptor, // Puede ser "Grupal (#)"
+      this.receptor,
       this.totalReceptores,
       this.totalVistos,
       this.totalNoVistos,
@@ -291,6 +293,7 @@ class PersonalComunication {
       comunicacionesDetalle:
           communication?.comunicacionesDetalle ?? comunicacionesDetalle,
       nombreReceptor: communication?.nombreReceptor ?? nombreReceptor,
+      receptor: communication?.receptor ?? receptor,
       totalReceptores: communication?.totalReceptores ?? totalReceptores,
       totalVistos: communication?.totalVistos ?? totalVistos,
       totalNoVistos: communication?.totalNoVistos ?? totalNoVistos,
@@ -422,6 +425,7 @@ class PersonalComunication {
             : List<ComunicacionesDetalle>.from(json["comunicaciones_detalle"]!
                 .map((x) => ComunicacionesDetalle.fromJson(x))),
         nombreReceptor: PersonalComunication.getStringFromDynamic(json["nombreReceptor"]),
+        receptor: PersonalComunication.getStringFromDynamic(json["receptor"]),
         totalReceptores: json["totalReceptores"],
         totalVistos: json["totalVistos"],
         totalNoVistos: json["totalNoVistos"],

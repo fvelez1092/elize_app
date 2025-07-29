@@ -36,7 +36,7 @@ class ComunicationChatData {
   });
 }
 
-/// Controlador para manejar chats individuales organizados por comunicación
+/// Controlador para manejar chats individuales organizados por comunicación 
 class IndividualChatsController extends GetxController {
   late final PersonalComunicationProvider _provider;
   late final DashboardController _dashboardController;
@@ -71,7 +71,7 @@ class IndividualChatsController extends GetxController {
           accessFlow.value = 'notification';
           currentComunicacionId.value = arguments['comunicacion_id'] ?? 0;
 
-          _loadDirectChat(arguments['notification_chat_id']);
+          _loadDirectChat(arguments['notification_chat_id'], arguments['nombreChatPartner'] ?? "");
           return;
         }
 
@@ -219,7 +219,7 @@ class IndividualChatsController extends GetxController {
   }
 
   /// Carga un chat directo específico (flujo desde notificación)
-  Future<void> _loadDirectChat(int chatId) async {
+  Future<void> _loadDirectChat(int chatId, String? nombreChatPartner) async {
     try {
       isLoading.value = true;
       _logger.i('💬 Loading direct chat: $chatId');
@@ -229,6 +229,7 @@ class IndividualChatsController extends GetxController {
       final idPersonaEstudiante = arguments['idPersonaEstudiante'] ?? 0;
       final idPersonaRepresentante = arguments['idPersonaRepresentante'] ?? 0;
       final comunicacionId = arguments['comunicacion_id'] ?? 0;
+      // Nc  
 
       if (idPersonaEstudiante == 0 || comunicacionId == 0) {
         _logger
@@ -253,7 +254,7 @@ class IndividualChatsController extends GetxController {
             comunicacion: comunicacionTemp,
             idPersonaEstudiante: idPersonaEstudiante,
             idPersonaRepresentante: idPersonaRepresentante,
-            nombreChatPartner: "",
+            nombreChatPartner: nombreChatPartner ??"",
           ));
 
       _logger.i(' Direct chat loaded successfully');
@@ -339,8 +340,7 @@ class IndividualChatsController extends GetxController {
   /// Getters para facilitar el acceso a datos
   bool get hasChats => chats.isNotEmpty;
   bool get isFromNotification => accessFlow.value == 'notification';
-  bool get isFromCommunicationDetail =>
-      accessFlow.value == 'communication_detail';
+  bool get isFromCommunicationDetail => accessFlow.value == 'communication_detail';
   bool get isFromActiveChats => accessFlow.value == 'active_chats';
 
   // Getters para compatibilidad con la vista
@@ -441,13 +441,14 @@ class IndividualChatsController extends GetxController {
       final comunicacion = comunicacionBase.value!; 
       final idPersonaEstudiante = chat.estudiante!.idPersonaEstudiante!;
       final idPersonaRepresentante = chat.representante!.idPersonaRepresentante!;
+      final nombreChatPartner = chat.estudiante?.nombres ?? "Nombre desconocido";
 
       Get.toNamed(Routes.personalComunicationChat,
           arguments: ComunicationChatData(
               comunicacion: comunicacion,
               idPersonaEstudiante: idPersonaEstudiante,
               idPersonaRepresentante: idPersonaRepresentante,
-              nombreChatPartner: chat.estudiante?.nombres ?? "Nombre desconocido",
+              nombreChatPartner: nombreChatPartner,
               ));
     } catch (e, stackTrace) {
       _logger.e('❌ Error navegando a chat individual: $e');

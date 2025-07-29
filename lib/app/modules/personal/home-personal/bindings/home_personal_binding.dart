@@ -14,7 +14,7 @@ class HomePersonalBinding extends Bindings {
       () => HomePersonalController(
         hpp: Get.find(),
         pcp: Get.find(),
-        personalComunicationProvider: Get.find(),
+        //personalComunicationProvider: Get.find(),
       ),
     );
   }

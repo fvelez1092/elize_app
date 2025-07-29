@@ -74,13 +74,6 @@ class ClassActivitiesController extends GetxController {
     // fetchResourses(isFirst: true);
   }
 
-  @override
-  void onClose() {
-    scrollController.dispose();
-    scrollController2.dispose();
-    super.onClose();
-  }
-
   Future<void> fetchActiveTask({
     bool isFirst = false,
     bool search = false,
@@ -254,5 +247,13 @@ class ClassActivitiesController extends GetxController {
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
     fetchFinishTask(isFirst: true);
+  }
+
+  @override
+  void onClose() {
+    // Liberar recursos de ScrollControllers
+    scrollController.dispose();
+    scrollController2.dispose();
+    super.onClose();
   }
 }

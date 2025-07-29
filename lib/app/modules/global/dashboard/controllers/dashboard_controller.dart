@@ -13,13 +13,13 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
 Logger logger = Logger();
 
 class DashboardController extends GetxController {
-  
   final selectedIndex = 0.obs;
   late ModulesResponse modules;
   late List<Module> modulesMain;
@@ -49,7 +49,8 @@ class DashboardController extends GetxController {
     } else {
       // personal = GlobalMemory.to.periodSelected;
     }
-    modulesMain = modules.modulos.where((element) => element.menuMovil).toList();
+    modulesMain =
+        modules.modulos.where((element) => element.menuMovil).toList();
     idModuleSelected.value = modulesMain.first.id;
     super.onInit();
   }
@@ -59,7 +60,7 @@ class DashboardController extends GetxController {
     // GlobalMemory.to.streamController.sink.add(true);
     // 2.5.delay(() => checkNotification());
 
-    // FIX CONSERVADOR: Procesar notificación pendiente cuando dashboard esté listo
+    // FIX: Procesar notificación pendiente cuando dashboard esté listo
     if (GlobalMemory.to.dataNotification != null) {
       logger.i('''
         🔔 [DASHBOARD LISTO] Procesando notificación pendiente de app cerrada:
@@ -80,11 +81,15 @@ class DashboardController extends GetxController {
           c: GlobalMemory.to.dataNotification!.datos,
           tab: GlobalMemory.to.dataNotification!.tab,
           idAccessType: GlobalMemory.to.dataNotification!.idAccessType,
-          idPersonaRepresentante: GlobalMemory.to.dataNotification!.idpersonaRepresentante,
-          idPersonaEstudiante: GlobalMemory.to.dataNotification!.idpersonaEstudiante,
+          idPersonaRepresentante:
+              GlobalMemory.to.dataNotification!.idpersonaRepresentante,
+          idPersonaEstudiante:
+              GlobalMemory.to.dataNotification!.idpersonaEstudiante,
           idpersona: GlobalMemory.to.dataNotification!.idpersona,
           idRol: GlobalMemory.to.dataNotification!.idRol,
-          gotoChat: GlobalMemory.to.dataNotification!.comunicacionBidireccional
+          gotoChat: GlobalMemory.to.dataNotification!.comunicacionBidireccional,
+          nombreChatPartner:
+              GlobalMemory.to.dataNotification!.nombreChatPartner ?? "",
         );
 
         // remove notification
@@ -114,17 +119,16 @@ class DashboardController extends GetxController {
   //   }
   // }
 
-
   /// Abre una comunicación desde una notificación
-  /// 
+  ///
   /// [tab] El tab de la notificación (comunicacion o chat)
   /// [idRepresentante] El id del representante (antes era idRepresentative)
-  /// [idPersonaEstudiante] El id del estudiante 
+  /// [idPersonaEstudiante] El id del estudiante
   /// [idpersona] El id de la persona
   /// [idRol] El id del rol
   /// [idAccessType] El id del tipo de acceso
   /// [gotoChat] Indica si se debe navegar al chat
-  /// 
+  ///
   goToComunicationFromNotification({
     required dynamic c, // comunicacion que puede ser personal o representante
     required Tab tab,
@@ -133,21 +137,23 @@ class DashboardController extends GetxController {
     required int? idpersona,
     required int? idRol,
     required int idAccessType,
+    required String? nombreChatPartner,
     bool gotoChat = false,
   }) async {
     // si soy representante
     if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
+      int? idEstudianteRepresentadoActualmente =
+          GlobalMemory.to.haveIdRepresentative();
 
-      int? idEstudianteRepresentadoActualmente = GlobalMemory.to.haveIdRepresentative(); 
-
+      // si el estudiante de la notificacion es diferente al estudiante representado actualmente, se debe cambiar el representado
       if (idPersonaEstudiante != idEstudianteRepresentadoActualmente) {
-        logger.w('idPersonaEstudiante $idPersonaEstudiante != idRepresentativeActual $idEstudianteRepresentadoActualmente ??');
-        logger.w('''idEstudianteRepresentadoActualmente: Se esperaba: 27786, Se tiene: $idEstudianteRepresentadoActualmente
-        idPersonaEstudiante: Se esperaba: 27786, Se tiene: $idPersonaEstudiante''');
+        logger.w(
+            'idPersonaEstudiante $idPersonaEstudiante != idRepresentativeActual $idEstudianteRepresentadoActualmente ??');
         // Si el estudiante representado actualmente es diferente al estudiante de la notificación, se debe cambiar el representado
 
-        var estudianteRepresentado = GlobalMemory.to.representatives!.firstWhere(
-          (element) => element.idpersonaEstudiante == idPersonaEstudiante);
+        var estudianteRepresentado = GlobalMemory.to.representatives!
+            .firstWhere((element) =>
+                element.idpersonaEstudiante == idPersonaEstudiante);
 
         try {
           var response = await fetchInitialData(
@@ -165,14 +171,42 @@ class DashboardController extends GetxController {
             if (response.recuperacion) {
               return Get.offAndToNamed(Routes.confirmPassword);
             }
-            return Get.offAllNamed(Routes.dashboard, arguments: response);
 
+            // Navegar al dashboard con el nuevo representado
+            // La notificación se procesará automáticamente en onReady() del nuevo dashboard
+            logger.i('''
+            ✅ [CAMBIO REPRESENTADO] Navegando al dashboard con nuevo representado:
+            📧 Estudiante anterior: $idEstudianteRepresentadoActualmente
+            📧 Estudiante nuevo: $idPersonaEstudiante
+            🎯 La notificación se procesará automáticamente en el nuevo dashboard
+            ''');
+
+            // Guardar temporalmente los datos de navegación
+            final tempComunication = c;
+            final tempGotoChat = gotoChat;
+            
+            // Navegar al dashboard y diferir la navegación a la comunicación
+            Get.offAllNamed(Routes.dashboard, arguments: response)!.then((_) {
+              // Usar SchedulerBinding para ejecutar después del próximo frame
+              SchedulerBinding.instance.addPostFrameCallback((_) {
+                try {
+                  Get.find<ComunicationsController>().onTapComunication(
+                    comunication: tempComunication,
+                    goTochat: tempGotoChat,
+                  );
+                } catch (e) {
+                  logger.e('Error al navegar a comunicación después del cambio de representado: $e');
+                  showSnackBar('Error al abrir la comunicación', type: TypeSnackBar.error);
+                }
+              });
+            });
           } else {
             if (response.exit == true && GlobalMemory.to.isLogout == false) {
               logout(text: response.observacion);
             } else {
               showSnackBar(response.observacion, type: TypeSnackBar.warning);
             }
+            return; // Salir si hay error al cambiar representado
           }
         } catch (e, s) {
           logger.e('''Error al cargar los módulos: $e
@@ -186,9 +220,19 @@ class DashboardController extends GetxController {
                   "goToComunicationFromNotification getModules change representante dashboard",
               token: modules.token);
         }
+        return; // Salir si hubo error al cambiar representado
+      } else {
+        // El estudiante ya es el correcto, procesar comunicación normalmente
+        logger.i('''
+        ✅ [REPRESENTADO CORRECTO] No es necesario cambiar representado:
+        📧 Estudiante actual: $idEstudianteRepresentadoActualmente
+        📧 Estudiante notificación: $idPersonaEstudiante
+        🎯 Procesando comunicación directamente
+        ''');
       }
 
-      Get.find<ComunicationsController>().onTapComunication(comunication: c, goTochat: gotoChat);
+      Get.find<ComunicationsController>()
+          .onTapComunication(comunication: c, goTochat: gotoChat);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
@@ -203,9 +247,7 @@ class DashboardController extends GetxController {
         // Cambiaba el tipo de acceso del personal al tipo requerido por la notificación
         // Recargaba los módulos con el nuevo tipo de acceso
         // Navegaba a la comunicación después de recargar
-      }
-
-      else {
+      } else {
         // Esta sección estaba comentada, pretendía manejar el caso cuando un personal/docente
         // recibía una notificación pero necesitaba cambiar su rol para procesarla correctamente:
         // Verificaba si el rol actual era diferente al requerido por la notificación
@@ -222,18 +264,20 @@ class DashboardController extends GetxController {
             // Comunicación regular del personal - ir al detalle
             Get.toNamed(Routes.personalComunicationDetail, arguments: {
               "comunication": c,
-              "isPersonal": c.isPersonal // Antes era True. Yo lo cambié por diferencias con el detalle de comunicación usual
+              "isPersonal": c.isPersonal 
+              // Antes era True. Yo lo cambié por diferencias con el detalle de comunicación usual
             });
           } else {
             // Si por alguna razón llega otro tipo, mostrar error
-            showSnackBar("Tipo de comunicación no reconocido", type: TypeSnackBar.error);
+            showSnackBar("Tipo de comunicación no reconocido",
+                type: TypeSnackBar.error);
           }
         } else {
           // 💬 CHAT BIDIRECCIONAL - Navegar al chat activo
           if (c is PersonalComunication) {
             PersonalComunication comunicacion = c;
 
-              logger.i('''
+            logger.i('''
             🔍 [DASHBOARD] NAVEGACIÓN DESDE NOTIFICACIÓN (PERSONAL):
               📊 DATOS RECIBIDOS:
                   • idPersonaEstudiante: $idPersonaEstudiante
@@ -245,7 +289,8 @@ class DashboardController extends GetxController {
 
             // Si no viene en idPersonaEstudiante, extraer del primer destinatario válido
             if (idPersonaEstudiante == null || idPersonaEstudiante == 0) {
-              final comunicacionesDetalle = comunicacion.comunicacionesDetalle ?? [];
+              final comunicacionesDetalle =
+                  comunicacion.comunicacionesDetalle ?? [];
               if (comunicacionesDetalle.isNotEmpty) {
                 // Buscar un destinatario con idreceptor2 válido
                 try {
@@ -264,7 +309,8 @@ class DashboardController extends GetxController {
 
             // Si no viene el idPersonaRepresentante, tirar error.
             if (idPersonaRepresentante == null || idPersonaRepresentante == 0) {
-              logger.e('❌ [DASHBOARD] No se pudo extraer idPersonaRepresentante válido');
+              logger.e(
+                  '❌ [DASHBOARD] No se pudo extraer idPersonaRepresentante válido');
               showSnackBar(
                   "Error: No se pudo identificar al representante de la comunicación",
                   type: TypeSnackBar.error);
@@ -272,12 +318,12 @@ class DashboardController extends GetxController {
               return;
             }
 
-              logger.e('''
-                🔧 EXTRACCIÓN DE ID ESTUDIANTE:
-                 • idPersonaEstudiante extraído: $idPersonaEstudiante
-                 • comunicacionesDetalle.length: ${comunicacion.comunicacionesDetalle?.length ?? 0}
-              ''');
-          
+            logger.e('''
+              🔧 EXTRACCIÓN DE ID ESTUDIANTE:
+               • idPersonaEstudiante extraído: $idPersonaEstudiante
+               • comunicacionesDetalle.length: ${comunicacion.comunicacionesDetalle?.length ?? 0}
+            ''');
+
             // ✅ NUEVA LÓGICA: Usar ComunicationChatData para navegación segura
             if (idPersonaEstudiante != null && idPersonaEstudiante > 0) {
               // Crear el wrapper con ambos datos necesarios
@@ -285,12 +331,11 @@ class DashboardController extends GetxController {
                 comunicacion: comunicacion,
                 idPersonaEstudiante: idPersonaEstudiante,
                 idPersonaRepresentante: idPersonaRepresentante,
-                
+                nombreChatPartner: nombreChatPartner,
               );
 
-                logger.i(
-                    '✅ [DASHBOARD] Navegando a chat con ComunicationChatData - idPersonaEstudiante: $idPersonaEstudiante');
-            
+              logger.i(
+                  '✅ [DASHBOARD] Navegando a chat con ComunicationChatData - idPersonaEstudiante: $idPersonaEstudiante');
 
               if (Get.isRegistered<PersonalComunicationChatController>()) {
                 // Si ya existe el controlador del chat, cerrar y reabrir con datos correctos
@@ -304,8 +349,9 @@ class DashboardController extends GetxController {
               }
             } else {
               // Error: no se pudo extraer idPersonaEstudiante
-                logger.e('❌ [DASHBOARD] No se pudo extraer idPersonaEstudiante válido');
-            
+              logger.e(
+                  '❌ [DASHBOARD] No se pudo extraer idPersonaEstudiante válido');
+
               showSnackBar(
                   "Error: No se pudo identificar al estudiante de la comunicación",
                   type: TypeSnackBar.error);
@@ -314,7 +360,7 @@ class DashboardController extends GetxController {
             // Error: intentando acceder a chat con tipo incorrecto
             logger.e('''
               ❌ [DASHBOARD] Error al acceder al chat:
-                • Tipo recibido: [33m${c.runtimeType}[0m
+                • Tipo recibido:  [33m${c.runtimeType} [0m
                 • Esperado: PersonalComunication
                 • Datos: $c
               ''');
@@ -331,7 +377,8 @@ class DashboardController extends GetxController {
       }
     } else {
       // si soy estudiante
-      Get.find<ComunicationsController>().onTapComunication(comunication: c, goTochat: gotoChat);
+      Get.find<ComunicationsController>()
+          .onTapComunication(comunication: c, goTochat: gotoChat);
       GlobalMemory.to.dataNotification = null;
     }
   }

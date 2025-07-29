@@ -62,6 +62,52 @@ class PersonalComunicationChatController extends GetxController {
   // Controllers de UI
   final scrollController = ScrollController();
   FocusNode fc = FocusNode();
+  final _inputHeight = 55.0.obs;
+
+  /// Maneja cambios en la altura del input y ajusta el scroll
+  void handleInputHeightChanged(double height) {
+    if (height != _inputHeight.value) {
+      _inputHeight.value = height;
+      // Dar tiempo para que el layout se actualice
+      Future.delayed(const Duration(milliseconds: 50), () {
+        try {
+          if (scrollController.hasClients) {
+            scrollController.animateTo(
+              scrollController.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+            );
+          }
+        } catch (e) {
+          // ScrollController destruido, ignorar
+          logger.w('ScrollController destruido en handleInputHeightChanged: $e');
+        }
+      });
+    }
+  }
+
+  /// Asegura que el scroll esté en la posición correcta después de cargar mensajes
+  void _scrollToBottom() {
+    try {
+      if (scrollController.hasClients) {
+        Future.delayed(const Duration(milliseconds: 100), () {
+          try {
+            scrollController.animateTo(
+              scrollController.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          } catch (e) {
+            // ScrollController destruido durante el delay, ignorar
+            logger.w('ScrollController destruido en _scrollToBottom delayed: $e');
+          }
+        });
+      }
+    } catch (e) {
+      // ScrollController destruido, ignorar
+      logger.w('ScrollController destruido en _scrollToBottom: $e');
+    }
+  }
 
   // Dependencias y datos
   late PersonalComunicationProvider pcp;
@@ -153,27 +199,16 @@ class PersonalComunicationChatController extends GetxController {
       final isMyMsg = respuesta.respuestaDocente == true ? true : false;
 
       final chatMessage = ChatMessage(
-        isRespondable: !isRecibida,
-        fn: fc,
         subrespuestas: respuesta.subRespuestas!.obs,
         r: respuesta,
-        idSelected: idResponseSelected,
         isMyMessage: isMyMsg,
       );
 
       history.add(chatMessage);
     }
 
-    // Insertar en orden inverso (más recientes primero)
-    messagesWidget.clear();
-    for (var element in history.reversed) {
-      messagesWidget.insert(0, element);
-    }
-
-    logger.i('''
-    ✅ [PersonalComunicationChatController] Historial cargado:
-     • Widgets creados: ${messagesWidget.length}
-    ''');
+    messagesWidget.value = history;
+    _scrollToBottom(); // Asegurar que el scroll esté en la posición correcta
   }
 
   /// Carga los mensajes del chat individual usando el endpoint /respuestas
@@ -345,7 +380,6 @@ class PersonalComunicationChatController extends GetxController {
       }
 
       isSending.value = true;
-
       
       final idEmisor = comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
 
@@ -412,10 +446,7 @@ class PersonalComunicationChatController extends GetxController {
     messagesWidget.insert(
       0,
       ChatMessage(
-        isRespondable: !isRecibida,
         subrespuestas: respuesta.subRespuestas!.obs,
-        fn: fc,
-        idSelected: idResponseSelected,
         r: respuesta,
         isMyMessage: false, // 
       ),
@@ -425,12 +456,17 @@ class PersonalComunicationChatController extends GetxController {
 
   /// Auto-scroll hacia el mensaje más reciente
   void scrollToTop() {
-    if (scrollController.hasClients) {
-      scrollController.animateTo(
-        0.0,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
+    try {
+      if (scrollController.hasClients) {
+        scrollController.animateTo(
+          0.0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    } catch (e) {
+      // ScrollController destruido, ignorar
+      logger.w('ScrollController destruido en scrollToTop: $e');
     }
   }
 

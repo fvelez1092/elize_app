@@ -138,4 +138,11 @@ class RoomClassResourceController extends GetxController {
     Get.focusScope!.unfocus();
     fetchFinishTask(isFirst: true);
   }
+
+  @override
+  void onClose() {
+    // Liberar recursos de ScrollController
+    scrollController2.dispose();
+    super.onClose();
+  }
 }

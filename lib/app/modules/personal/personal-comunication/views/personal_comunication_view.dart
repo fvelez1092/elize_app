@@ -99,26 +99,6 @@ class PersonalComunicationView extends GetView<PersonalComunicationController> {
                          : controller.fetchComunicationsPerso,
                    ),
                   // Overlay de loading para cambios de filtro
-                  if (controller.isLoadingFilterChange.value)
-                    Container(
-                      color: Colors.black.withOpacity(0.3),
-                      child: const Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CircularProgressIndicator(color: Colors.white),
-                            SizedBox(height: 16),
-                            Text(
-                              'Aplicando filtros...',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                 ],
               )),
             ),

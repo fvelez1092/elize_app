@@ -24,6 +24,7 @@ class NotificationResponseModel {
     this.idEmisor,
     this.idRol,
     this.idPersonaValidacion,
+    this.nombreChatPartner,
     required this.idAccessType,
     required this.comunicacionBidireccional,
     required this.datos,
@@ -34,10 +35,11 @@ class NotificationResponseModel {
   int? idpersonaEstudiante;
   int? idpersonaRepresentante;
   int? idpersona;
-  int? idRol;
   int? idPersonaValidacion;
+  int? idRol;
   int? idEmisor;
   int idAccessType;
+  String? nombreChatPartner;
   bool comunicacionBidireccional;
   dynamic datos;
 
@@ -61,6 +63,7 @@ class NotificationResponseModel {
                 ? PersonalComunication.fromJson(json["datos"])
                 : Comunication.fromJson(json["datos"]) // Aquí hice un cambio
             : Datos.fromJson(json["datos"]),
+        nombreChatPartner: json["nombreChatPartner"] ?? "",
       );
 
   /// Convierte de forma segura un valor dinámico a int
@@ -105,6 +108,7 @@ class NotificationResponseModel {
 ║ 🚪 ID Access Type: $idAccessType
 ║ 💬 Comunicación Bidireccional: ${comunicacionBidireccional ? 'SÍ' : 'NO'}
 ║ 📊 Tipo de Datos: ${datos.runtimeType}
+║ 💬 Nombre del Chat Partner: $nombreChatPartner ?? "N/A"
 ╠══════════════════════════════════════════════════════════════════════════════
 ║ 📄 DATOS CONTENIDOS:
 ╚══════════════════════════════════════════════════════════════════════════════
