@@ -8,6 +8,7 @@ import 'package:elize/app/modules/personal/personal-comunication-chat/controller
 import 'package:elize/app/modules/personal/individual-chats-list/controllers/individual_chats_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -185,10 +186,17 @@ class DashboardController extends GetxController {
               // Usar SchedulerBinding para ejecutar después del próximo frame
               SchedulerBinding.instance.addPostFrameCallback((_) {
                 try {
+                  // Refrescar HomeController después del cambio de representado
+                  // Esto asegura que las actividades pendientes se actualicen correctamente
+                  if (Get.isRegistered<HomeController>()) {
+                    Get.find<HomeController>().onRefreshData();
+                  }
+                  
                   Get.find<ComunicationsController>().onTapComunication(
                     comunication: tempComunication,
                     goTochat: tempGotoChat,
                   );
+                  
                 } catch (e) {
                   logger.e('Error al navegar a comunicación después del cambio de representado: $e');
                   showSnackBar('Error al abrir la comunicación', type: TypeSnackBar.error);
@@ -453,7 +461,14 @@ class DashboardController extends GetxController {
         // eliminar la data de partialCurse del box
         var box = GlobalMemory.to.box;
         box.remove('partialCurse');
-        Get.offAllNamed(Routes.dashboard, arguments: response);
+        Get.offAllNamed(Routes.dashboard, arguments: response)!.then((_) {
+          // Refrescar HomeController después del cambio de representado para actualizar actividades pendientes
+          SchedulerBinding.instance.addPostFrameCallback((_) {
+            if (Get.isRegistered<HomeController>()) {
+              Get.find<HomeController>().onRefreshData();
+            }
+          });
+        });
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

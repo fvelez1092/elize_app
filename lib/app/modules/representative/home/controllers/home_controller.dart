@@ -6,6 +6,7 @@ import 'package:elize/app/data/providers/representative/activitie_pending_provid
 import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
+import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -44,22 +45,42 @@ class HomeController extends GetxController {
     onRefreshData();
   }
 
+  @override
+  void onInit() {
+    super.onInit();
+    
+    // Agregar listener para refrescar cuando cambie el índice seleccionado
+    // Esto puede indicar un cambio de representado o módulo
+    ever(dashboardController.selectedIndex, (_) {
+      // Solo refrescar si estamos en el módulo home (índice 0) y no es personal
+      if (dashboardController.selectedIndex.value == 0 && !GlobalMemory.to.isPersonal) {
+        _logger.d('Detectado cambio en dashboard (índice: ${dashboardController.selectedIndex.value}), refrescando datos del home');
+        // Pequeño delay para asegurar que el dashboard esté completamente inicializado
+        Future.delayed(const Duration(milliseconds: 300), () {
+          onRefreshData();
+        });
+      }
+    });
+  }
+
   Future<void> onRefreshData() async {
     final conecction = ConnectionSubscriptionController.to.status.value;
     if (conecction == ConnecctionStatus.offline) {
       showSnackBar('¡No tienes conexión a internet!',
           type: TypeSnackBar.warning);
-      // refreshController.refreshCompleted();
       return;
     }
-    // if (!GlobalMemory.to.isPersonal) {
-    // await Future.wait([
-    await fetchTotales();
-    await fetchActivitiesPending();
-    await fetchDontReadComunications();
-    // ]);
-    // }
-    // refreshController.refreshCompleted();
+    
+    _logger.d('Refrescando datos del home para representante');
+    
+    // Ejecutar todas las cargas en paralelo para mejor rendimiento
+    await Future.wait([
+      fetchTotales(),
+      fetchActivitiesPending(),
+      fetchDontReadComunications(),
+    ]);
+    
+    _logger.d('Refresh completado - Actividades: ${pendingActivity.length}, Comunicaciones: ${comunicationsToShowInHome.length}');
   }
 
   Future<void> fetchTotales() async {
@@ -186,8 +207,17 @@ class HomeController extends GetxController {
   }
 
   Future<void> fetchActivitiesPending() async {
+    // Verificar que tenemos datos válidos del representado seleccionado
+    if (dashboardController.representativeSelected == null) {
+      _logger.w('No hay representativo seleccionado para cargar actividades pendientes');
+      loadingActivities.value = false;
+      return;
+    }
+
     loadingActivities.value = true;
     try {
+      _logger.d('Cargando actividades pendientes para estudiante: ${dashboardController.representativeSelected!.idpersonaEstudiante}');
+      
       var response = await app.getActivitiesPending(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
           idestudiante:
@@ -197,7 +227,8 @@ class HomeController extends GetxController {
           idMatricula: dashboardController.representativeSelected!.idmatricula,
           token: dashboardController.modules.token);
       if (response.ok == true) {
-        pendingActivity.value = response.datos!;
+        pendingActivity.value = response.datos ?? [];
+        _logger.d('Actividades pendientes cargadas: ${pendingActivity.length} actividades');
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -224,5 +255,8 @@ class HomeController extends GetxController {
   void addComunication(Comunication comunication) {
     comunicationsToShowInHome.insert(0, comunication);
   }
+
+  // Getter para obtener el DashboardController de forma segura
+  DashboardController get dashboardController => Get.find<DashboardController>();
 
 }

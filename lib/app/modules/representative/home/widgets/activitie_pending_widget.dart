@@ -23,7 +23,8 @@ class ActivitiePendingWidget extends StatelessWidget {
           // activity == null
           //     ? const SizedBox.shrink()
           //     :
-          loading
+          // Mostrar skeleton si está cargando O si activity es null
+          loading || activity == null
               ? skeleton()
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
