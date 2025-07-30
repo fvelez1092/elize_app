@@ -118,7 +118,6 @@ class HomeView extends GetView<HomeController> {
                   width: Get.height < 750 ? 70 : 80,
                 )
               : ListView.builder(
-                  controller: controller.scrollControllerComunications, // Agregar ScrollController para scroll infinito
                   scrollDirection: Axis.horizontal,
                   itemCount: controller.loadingADrComunications.value ? 5 : controller.comunicationsToShowInHome.length,
                   itemBuilder: (context, index) {

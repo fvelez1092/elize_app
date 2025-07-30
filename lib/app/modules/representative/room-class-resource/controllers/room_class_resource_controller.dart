@@ -141,8 +141,9 @@ class RoomClassResourceController extends GetxController {
 
   @override
   void onClose() {
-    // Liberar recursos de ScrollController
-    scrollController2.dispose();
+    // Temporalmente comentar dispose para prevenir referencias obsoletas
+    // durante recreación de controladores en cambio de representado
+    // scrollController2.dispose();
     super.onClose();
   }
 }

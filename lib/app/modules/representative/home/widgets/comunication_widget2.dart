@@ -24,12 +24,7 @@ class NewComunicationWidget extends StatelessWidget {
     // ?? comunication.comunicado2!;
     return Skeletonizer(
       enabled: loading,
-      // skeleton: skeleton(),
       child:
-
-          // comunication == null
-          //     ? const SizedBox.shrink()
-          //     :
           loading
               ? skeleton()
               : Column(

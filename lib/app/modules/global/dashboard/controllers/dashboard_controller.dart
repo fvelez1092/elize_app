@@ -140,46 +140,41 @@ class DashboardController extends GetxController {
     required String? nombreChatPartner,
     bool gotoChat = false,
   }) async {
-    // si soy representante
-    if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) {
-      int? idEstudianteRepresentadoActualmente =
-          GlobalMemory.to.haveIdRepresentative();
 
-      // si el estudiante de la notificacion es diferente al estudiante representado actualmente, se debe cambiar el representado
-      if (idPersonaEstudiante != idEstudianteRepresentadoActualmente) {
-        logger.w(
-            'idPersonaEstudiante $idPersonaEstudiante != idRepresentativeActual $idEstudianteRepresentadoActualmente ??');
-        // Si el estudiante representado actualmente es diferente al estudiante de la notificación, se debe cambiar el representado
+    final bool esRepresentante = !GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent;
+    final bool esPersonal = GlobalMemory.to.isPersonal;
 
-        var estudianteRepresentado = GlobalMemory.to.representatives!
-            .firstWhere((element) =>
-                element.idpersonaEstudiante == idPersonaEstudiante);
+    if (esRepresentante) {
+      
+      int? idEstudianteSeleccionado = GlobalMemory.to.haveIdRepresentative();
+      int? idEstudianteNotificacion = idPersonaEstudiante;
+
+      // si el estudiante de la notificacion es diferente al estudiante 
+      // representado actualmente, se debe cambiar el representado
+      if (idEstudianteNotificacion != idEstudianteSeleccionado) {
+
+        final listaDeEstudiantes = GlobalMemory.to.representatives!;
+
+        var estudianteObjetivo = listaDeEstudiantes.firstWhere(
+          (estudiante) => estudiante.idpersonaEstudiante == idEstudianteNotificacion
+        );
 
         try {
           var response = await fetchInitialData(
+            idpersonaEstudiante: estudianteObjetivo.idpersonaEstudiante,
+            idperiodo: estudianteObjetivo.idperiodo,
             idinstitucion: GlobalMemory.to.institution.idinstitucion,
-            idperiodo: estudianteRepresentado.idperiodo,
             idpersona: GlobalMemory.to.institution.idpersona,
-            idpersonaEstudiante: estudianteRepresentado.idpersonaEstudiante,
-            indexRol: null,
             idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
             tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
             serie: GlobalMemory.to.userIdDevice ?? "",
+            indexRol: null,
           );
 
           if (response.ok) {
             if (response.recuperacion) {
               return Get.offAndToNamed(Routes.confirmPassword);
             }
-
-            // Navegar al dashboard con el nuevo representado
-            // La notificación se procesará automáticamente en onReady() del nuevo dashboard
-            logger.i('''
-            ✅ [CAMBIO REPRESENTADO] Navegando al dashboard con nuevo representado:
-            📧 Estudiante anterior: $idEstudianteRepresentadoActualmente
-            📧 Estudiante nuevo: $idPersonaEstudiante
-            🎯 La notificación se procesará automáticamente en el nuevo dashboard
-            ''');
 
             // Guardar temporalmente los datos de navegación
             final tempComunication = c;
@@ -222,24 +217,22 @@ class DashboardController extends GetxController {
         }
         return; // Salir si hubo error al cambiar representado
       } else {
-        // El estudiante ya es el correcto, procesar comunicación normalmente
+        // El estudiante ya es el correcto, procesar comunicación normalmente1
         logger.i('''
         ✅ [REPRESENTADO CORRECTO] No es necesario cambiar representado:
-        📧 Estudiante actual: $idEstudianteRepresentadoActualmente
+        📧 Estudiante actual: $idEstudianteSeleccionado
         📧 Estudiante notificación: $idPersonaEstudiante
         🎯 Procesando comunicación directamente
         ''');
       }
 
-      Get.find<ComunicationsController>()
-          .onTapComunication(comunication: c, goTochat: gotoChat);
+      Get.find<ComunicationsController>().onTapComunication(comunication: c, goTochat: gotoChat);
 
       // remove notification
       GlobalMemory.to.dataNotification = null;
     }
 
-    // si soy personal
-    else if (GlobalMemory.to.isPersonal) {
+    else if (esPersonal) {
       // primero tengo que validar si estoy en este mismo tipo de acceso, ya que actulmente solo me llegan notificacion para el repre o el student
       if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
         // Esta sección estaba comentada, pretendía manejar el caso cuando un personal/docente
@@ -375,10 +368,13 @@ class DashboardController extends GetxController {
 
         GlobalMemory.to.dataNotification = null;
       }
-    } else {
+    } 
+    
+    else {
       // si soy estudiante
-      Get.find<ComunicationsController>()
-          .onTapComunication(comunication: c, goTochat: gotoChat);
+      if(!gotoChat){
+        Get.find<ComunicationsController>().onTapComunication(comunication: c, goTochat: gotoChat);
+      }
       GlobalMemory.to.dataNotification = null;
     }
   }
@@ -403,7 +399,7 @@ class DashboardController extends GetxController {
 
   void onTapCardChangeRepresentativeRole(
       {required int index, int? indexPeriod}) async {
-    // si me enviand el index del periodo quiere decir que estoy mostrando los roles osea estoy en personal
+    // si me envian el index del periodo quiere decir que estoy mostrando los roles osea estoy en personal
     // GlobalMemory.to.representativeSelected = index;
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
@@ -435,6 +431,7 @@ class DashboardController extends GetxController {
         // plataforma: "MÓVIL",
         serie: GlobalMemory.to.userIdDevice ?? "",
       );
+
       // matar todos los controladores de scrroll del la pagina de tareas y comunicaciones
       // Get.find<ComunicationsController>().scrollController.dispose();
       // Get.find<ComunicationsController>().scrollController2.dispose();

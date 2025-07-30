@@ -66,11 +66,21 @@ class ComunicationsController extends GetxController {
   // MÉTODOS ESTÁTICOS PARA CLASIFICACIÓN DINÁMICA
   // ═══════════════════════════════════════════════════════════════════════════════
 
+  static String _getFallbackCategoryName(int categoriaId) {
+    return "  ";
+  }
+
   /// Obtiene el ID de la categoría "Enviados" desde los filtros del backend
+  /// Modificado para evitar referencias a controladores eliminados
   ///
   /// Returns el ID de la categoría "Enviados" o null si no se encuentra
   static int? getIdCategoriaEnviados() {
     try {
+      // Verificar que el controlador esté registrado antes de acceder
+      if (!Get.isRegistered<ComunicationsController>()) {
+        return null; // Retornar null si el controlador no está disponible
+      }
+      
       final controller = Get.find<ComunicationsController>();
       final categoriasDisponibles = controller.categoriasData;
 
@@ -84,10 +94,16 @@ class ComunicationsController extends GetxController {
   }
 
   /// Obtiene el ID de la categoría "Recibidos" desde los filtros del backend
+  /// Modificado para evitar referencias a controladores eliminados
   ///
   /// Returns el ID de la categoría "Recibidos" o null si no se encuentra
   static int? getIdCategoriaRecibidos() {
     try {
+      // Verificar que el controlador esté registrado antes de acceder
+      if (!Get.isRegistered<ComunicationsController>()) {
+        return null; // Retornar null si el controlador no está disponible
+      }
+      
       final controller = Get.find<ComunicationsController>();
       final categoriasDisponibles = controller.categoriasData;
 
@@ -135,6 +151,7 @@ class ComunicationsController extends GetxController {
   }
 
   /// Obtiene el nombre de la categoría desde el backend basado en su ID
+  /// Modificado para evitar referencias a controladores eliminados
   ///
   /// [categoriaId] ID de la categoría
   /// Returns el nombre de la categoría o "Categoría no reconocida" si no se encuentra
@@ -142,6 +159,12 @@ class ComunicationsController extends GetxController {
     if (categoriaId == null) return "Sin categoría";
 
     try {
+      // Verificar que el controlador esté registrado antes de acceder
+      if (!Get.isRegistered<ComunicationsController>()) {
+        // Si el controlador no está disponible, usar fallback inmediatamente
+        return _getFallbackCategoryName(categoriaId);
+      }
+      
       final controller = Get.find<ComunicationsController>();
       final categoriasDisponibles = controller.categoriasData;
 
@@ -153,28 +176,10 @@ class ComunicationsController extends GetxController {
       }
 
       // Fallback: usar nombres conocidos como último recurso
-      switch (categoriaId) {
-        case 1:
-          return "Recibido";
-        case 2:
-          return "Negado"; // Ejemplo de otra categoría
-        case 3:
-          return "Enviado";
-        default:
-          return "Categoría no reconocida";
-      }
+      return _getFallbackCategoryName(categoriaId);
     } catch (e) {
       // Si no podemos acceder al controlador, usar fallback
-      switch (categoriaId) {
-        case 1:
-          return "Recibido";
-        case 2:
-          return "Negado";
-        case 3:
-          return "Enviado";
-        default:
-          return "Categoría no reconocida";
-      }
+      return _getFallbackCategoryName(categoriaId);
     }
   }
 
@@ -221,7 +226,9 @@ class ComunicationsController extends GetxController {
 
   @override
   void onClose() {
-    scrollController.dispose();
+    // Temporalmente comentar dispose para prevenir referencias obsoletas
+    // durante recreación de controladores en cambio de representado
+    // scrollController.dispose();
     super.onClose();
   }
 
@@ -234,7 +241,9 @@ class ComunicationsController extends GetxController {
     }
 
     // Verificar si el controlador está cargando
-    while (Get.find<ComunicationDetailController>().isLoading.value) {
+    // Agregar verificación de registro para evitar errores si el controlador es eliminado
+    while (Get.isRegistered<ComunicationDetailController>() && 
+           Get.find<ComunicationDetailController>().isLoading.value) {
       await Future.delayed(const Duration(milliseconds: 200));
     }
   }

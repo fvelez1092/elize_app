@@ -24,9 +24,26 @@ class ActiveChatsController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isRefreshing = false.obs;
 
-  // Controllers de comunicaciones (pueden ser nulos según el tipo de usuario)
-  ComunicationsController? comunicationsController;
-  PersonalComunicationController? personalComunicationController;
+  // Controllers de comunicaciones - usar getters dinámicos para evitar referencias obsoletas
+  // Eliminar campos de referencia directa para prevenir punteros a controladores eliminados
+  
+  // Getter dinámico que siempre obtiene la instancia actual del PersonalComunicationController
+  // Esto previene el problema de referenciar controladores obsoletos después de cambios de contexto
+  PersonalComunicationController? get personalComunicationController {	
+    if (Get.isRegistered<PersonalComunicationController>()) {
+      return Get.find<PersonalComunicationController>();
+    }
+    return null;
+  }
+  
+  // Getter dinámico que siempre obtiene la instancia actual del ComunicationsController
+  // Esto previene el problema de referenciar controladores obsoletos después de cambios de estudiante
+  ComunicationsController? get comunicationsController {
+    if (Get.isRegistered<ComunicationsController>()) {
+      return Get.find<ComunicationsController>();
+    }
+    return null;
+  }
 
   /// Determina si el usuario actual es personal docente
   bool get isPersonalUser => GlobalMemory.to.isPersonal;
@@ -48,31 +65,35 @@ class ActiveChatsController extends GetxController {
   }
 
   /// Configura el controller para usuarios representantes/estudiantes
+  /// Modificado para evitar referencias obsoletas a controladores eliminados
   void _setupRepresentativeUser() {
-    if (Get.isRegistered<ComunicationsController>()) {
-      comunicationsController = Get.find<ComunicationsController>();
-
-      // Escuchar cambios en las comunicaciones
-      ever(comunicationsController!.allComunications, (_) {
-        _updateActiveChats();
-      });
-    }
+    // No asignar referencia directa para prevenir punteros a controladores obsoletos
+    // El getter dinámico comunicationsController siempre devolverá la instancia actual
+    
+    // Ejecutar actualización inicial
+    _updateActiveChats();
+    
+    // Nota: Se eliminó el listener automático para evitar referencias obsoletas
+    // Las actualizaciones ahora se manejan explícitamente cuando sea necesario
+    // mediante llamadas a refreshActiveChats() desde otros controladores
   }
 
   /// Configura el controller para usuarios docentes
+  /// Modificado para evitar referencias obsoletas a controladores eliminados
   void _setupPersonalUser() {
+    // No asignar referencia directa para prevenir punteros a controladores obsoletos
+    // El getter dinámico personalComunicationController siempre devolverá la instancia actual
+    
     if (Get.isRegistered<PersonalComunicationController>()) {
-      personalComunicationController =
-          Get.find<PersonalComunicationController>();
 
-      _logger
-          .i('✅ PersonalComunicationController configurado para chats activos');
+      // Ejecutar actualización inicial
+      _updateActiveChats();
 
       // Nota: Las listas en PersonalComunicationController no son RxList
-      // Por ahora, los chats activos se actualizarán manualmente con refreshActiveChats()
-      // TODO: Considerar convertir las listas a RxList para reactividad automática
+      // Las actualizaciones se manejan explícitamente mediante llamadas a refreshActiveChats()
+      // cuando sea necesario desde otros controladores
     } else {
-      _logger.w('⚠️ PersonalComunicationController no está registrado');
+      _logger.w('PersonalComunicationController no está registrado');
     }
   }
 
@@ -91,8 +112,10 @@ class ActiveChatsController extends GetxController {
         }
       } else {
         // Para representantes/estudiantes - usar método independiente de filtros
-        if (comunicationsController != null) {
-          final comunications = await comunicationsController!
+        // Usar getter dinámico para obtener siempre la instancia actual del controlador
+        final currentController = comunicationsController;
+        if (currentController != null) {
+          final comunications = await currentController
               .fetchAllComunicationsForActiveChats();
           allComunicationsForChats.value = comunications;
         }
@@ -119,8 +142,10 @@ class ActiveChatsController extends GetxController {
         }
       } else {
         // Para representantes/estudiantes - usar método independiente de filtros
-        if (comunicationsController != null) {
-          final comunications = await comunicationsController!
+        // Usar getter dinámico para obtener siempre la instancia actual del controlador
+        final currentController = comunicationsController;
+        if (currentController != null) {
+          final comunications = await currentController
               .fetchAllComunicationsForActiveChats();
           allComunicationsForChats.value = comunications;
         }

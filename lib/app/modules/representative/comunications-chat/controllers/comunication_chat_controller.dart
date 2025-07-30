@@ -361,8 +361,9 @@ class ComunicationChatController extends GetxController {
 
   @override
   void onClose() {
-    // Limpiar recursos
-    scrollController.dispose();
+    // Temporalmente comentar dispose de scrollController para prevenir referencias obsoletas
+    // durante recreación de controladores en cambio de representado
+    // scrollController.dispose();
     fn.dispose();
     super.onClose();
   }

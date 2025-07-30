@@ -19,7 +19,11 @@ class ComunicationsWidget extends StatelessWidget {
 
   final String title;
   final bool all;
-  final ComunicationsController cc = Get.find<ComunicationsController>();
+  
+  // Cambiar de referencia directa a getter dinámico para evitar controladores obsoletos
+  // Esto previene que el widget mantenga punteros a controladores eliminados
+  // después de cambios de estudiante representado
+  ComunicationsController get cc => Get.find<ComunicationsController>();
   final HomeController hc = Get.find<HomeController>();
 
   final dc = Get.find<DashboardController>();

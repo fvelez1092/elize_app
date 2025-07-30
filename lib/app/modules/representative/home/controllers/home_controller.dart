@@ -12,9 +12,6 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
-import 'package:flutter/material.dart';
-
-// import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 final _logger = Logger();
 
@@ -34,33 +31,17 @@ class HomeController extends GetxController {
   final loadingADrComunications = false.obs;
   final loadingTotal = false.obs;
 
-  // Variables para scroll infinito de comunicaciones
-  late ScrollController scrollControllerComunications;
-  int comunicationsPage = 1; // Página actual de comunicaciones
-  bool noMoreComunications = false; // Indica si no hay más comunicaciones
-
   HomeController({
     // required this.modulesProvider,
     required this.app,
     required this.cp,
     required this.totalHomeProvider,
-  }) {
-    // ✅ Inicializar ScrollController en el constructor para evitar LateInitializationError
-    scrollControllerComunications = ScrollController();
-  }
+  }); 
 
   @override
   void onReady() async {
     super.onReady();
     onRefreshData();
-  }
-
-
-  @override
-  void onClose() {
-    // Limpiar recursos del ScrollController
-    scrollControllerComunications.dispose();
-    super.onClose();
   }
 
   Future<void> onRefreshData() async {
@@ -146,10 +127,6 @@ class HomeController extends GetxController {
                 "wait 200 miliseconds to mounted comunication detail when from notification",
             token: dashboardController.modules.token);
       }
-      
-      // ✅ Resetear variables de paginación al refrescar
-      comunicationsPage = 1;
-      noMoreComunications = false;
       
       loadingADrComunications.value = true;
 
