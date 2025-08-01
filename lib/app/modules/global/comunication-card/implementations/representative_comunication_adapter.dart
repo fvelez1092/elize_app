@@ -150,39 +150,3 @@ class RepresentativeComunicationAdapter implements ComunicationInterface {
         .toList();
   }
 }
-
-/*
-VENTAJAS DE ESTE ADAPTADOR:
-
-=== CUMPLE CON LA INTERFACE COMÚN ===
-✅ Implementa todas las propiedades requeridas por ComunicationInterface
-✅ Permite usar el widget comunication_card_widget sin modificaciones
-✅ Mantiene compatibilidad con widgets reutilizables
-
-=== PRESERVA FUNCIONALIDAD ESPECÍFICA ===
-✅ Expone propiedades específicas del representante (emisor, visto, fechaComunicacion)
-✅ Mantiene acceso al modelo original para casos especiales
-✅ Agrega métodos auxiliares específicos del contexto
-
-=== FACILITA MIGRACIÓN ===
-✅ No requiere cambios en modelos existentes
-✅ Permite migración gradual a widgets comunes
-✅ Mantiene compatibilidad hacia atrás
-
-=== EJEMPLO DE USO ===
-```dart
-// En el controlador:
-final adapter = RepresentativeComunicationAdapter(comunication);
-
-// En el widget:
-ComunicationCardWidget(
-  comunication: adapter, // Usa la interface común
-  onTap: () => navigateToDetail(adapter.originalModel),
-)
-
-// Para funcionalidad específica:
-if (adapter.esUrgente) {
-  // Lógica específica para urgentes
-}
-```
-*/

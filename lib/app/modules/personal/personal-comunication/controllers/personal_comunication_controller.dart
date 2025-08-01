@@ -28,7 +28,6 @@ class PersonalComunicationController extends GetxController {
       lineLength: 80,
       colors: true,
       printEmojis: true,
-      printTime: true,
     ),
   );
 
@@ -110,7 +109,7 @@ class PersonalComunicationController extends GetxController {
         }
       } catch (e) {
         // ScrollController destruido, ignorar
-        print('Error en listener scrollController1: $e');
+        _logger.e('Error en listener scrollController1: $e');
       }
     });
 
@@ -250,9 +249,7 @@ class PersonalComunicationController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      _logger.e('Error en fetchFilters: $e. $s');
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -383,6 +380,9 @@ class PersonalComunicationController extends GetxController {
           if (page == 1) {
             comunicationsRepre.clear();
           }
+          for(var com in response.datos!){
+            _logger.w("La comunicación ${com.idEncabezado} tiene visto: ${com.visto} Asunto: ${com.asunto}");
+          }
           comunicationsRepre.addAll(response.datos!);
           if (response.datos!.length < 10) {
             noMoreData = true;
@@ -509,9 +509,9 @@ class PersonalComunicationController extends GetxController {
             _logger.d('   • idemisor: ${comm.idemisor}');
             _logger.d('   • isPersonal: ${comm.isPersonal}');
             _logger.d('   • asunto: "${comm.asunto}"');
+            _logger.d('   • visto: ${comm.visto}');
             _logger.d('   • tipoComunicacion: "${comm.tipoComunicacion}"');
             _logger.d('   • categoria (backend): "${comm.categoria}"');
-            _logger.d('   • 🔧 LÓGICA FINAL - BACKEND CORREGIDO (PERSONAL):');
             _logger
                 .d('     - categoriaCalculada: "${comm.categoriaCalculada}"');
             _logger.d('     - isEnviado: ${comm.isEnviado}');

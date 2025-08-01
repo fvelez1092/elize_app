@@ -132,6 +132,9 @@ class PersonalComunication {
 
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
+  
+  // Campo visto a nivel principal (como en representante)
+  bool? visto;
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // GETTERS Y MÉTODOS ÚTILES PARA PERSONAL/DOCENTES
@@ -191,16 +194,6 @@ class PersonalComunication {
 
   /// Indica si esta comunicación tiene respuestas
   bool get tieneRespuestas => totalRespuestas > 0;
-
-  /// Indica si la comunicación está marcada como vista
-  bool get estaVisto {
-    // Para comunicaciones de docentes, verificar si hay detalles de vista
-    if (comunicacionesDetalle?.isNotEmpty == true) {
-      return comunicacionesDetalle!.any((detalle) => detalle.visto == true);
-    }
-    // Fallback: usar totalVistos si está disponible
-    return totalVistos != null && totalVistos! > 0;
-  }
 
   /// Indica si la comunicación tiene archivos adjuntos
   bool get tieneArchivos {
@@ -263,7 +256,9 @@ class PersonalComunication {
       this.respuestas,
       this.enviarRespuesta,
       this.vieneDePersonal,
-      this.fechaCaducidad});
+      this.fechaCaducidad,
+      this.visto
+      });
 
   PersonalComunication copyWith({
     PersonalComunication? communication,
@@ -307,6 +302,7 @@ class PersonalComunication {
       enviarRespuesta: communication?.enviarRespuesta ?? enviarRespuesta,
       fechaCaducidad: communication?.fechaCaducidad ?? fechaCaducidad,
       vieneDePersonal: communication?.vieneDePersonal ?? vieneDePersonal,
+      visto: communication?.visto ?? visto,
     );
   }
 
@@ -453,6 +449,7 @@ class PersonalComunication {
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
         vieneDePersonal: PersonalComunication.getNumberFromString(json["vieneDePersonal"]),
+        visto: json["visto"],
       );
     } catch (e, stackTrace) {
       // Log detallado del error de parsing

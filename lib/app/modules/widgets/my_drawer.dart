@@ -351,22 +351,35 @@ class MyDrawer extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(50),
               child: Obx(
-                () => ConnectionSubscriptionController.to.status.value ==
-                            ConnecctionStatus.online &&
-                        dashboardController.modules.fotoPerfil != null
-                    ? Image.network(
-                        "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
-                        width: 30,
-                        height: 30,
-                        fit: BoxFit.cover,
-                      )
-                    : Image.asset(
-                        "assets/images/app_logo2.png",
-                        width: 30,
-                        height: 30,
-                        fit: BoxFit.contain,
-                        // color: Get.theme.colorScheme.onSurface,
-                      ),
+                () {
+                  // Verificar si hay foto de perfil válida
+                  final fotoPerfil = dashboardController.modules.fotoPerfil;
+                  final bool hasFoto = fotoPerfil?.path != null && fotoPerfil!.path.isNotEmpty;
+                  
+                  return ConnectionSubscriptionController.to.status.value ==
+                              ConnecctionStatus.online && hasFoto
+                      ? Image.network(
+                          "$filesUrl/${fotoPerfil.path}",
+                          width: 30,
+                          height: 30,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            // Si falla al cargar la imagen, mostrar logo de Elize
+                            return Image.asset(
+                              "assets/images/icon-elize-sinfondo.png",
+                              width: 30,
+                              height: 30,
+                              fit: BoxFit.contain,
+                            );
+                          },
+                        )
+                      : Image.asset(
+                          "assets/images/icon-elize-sinfondo.png",
+                          width: 30,
+                          height: 30,
+                          fit: BoxFit.contain,
+                        );
+                }
               ),
             ),
             const SizedBox(width: 5),

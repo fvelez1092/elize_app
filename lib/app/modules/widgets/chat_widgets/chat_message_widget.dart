@@ -3,6 +3,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/widgets/photo_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:get/get.dart';
 
 /// Widget simplificado para mostrar mensajes de chat
@@ -155,6 +156,15 @@ class ChatMessage extends StatelessWidget {
 
   /// FIX: Mensajes propios simplificados - solo datos del modelo
   Widget _myMessage() {
+
+    String? miFoto = "";
+
+    if(GlobalMemory.to.isPersonal){
+      miFoto = dashboardController.modules.fotoPerfil?.path ?? "";
+    }else{
+      miFoto = dashboardController.representativeSelected?.rutaFoto ?? "";
+    }
+    
     return Container(
       margin: const EdgeInsets.only(
         bottom: 5,
@@ -203,7 +213,7 @@ class ChatMessage extends StatelessWidget {
           const SizedBox(width: 5),
 
           PhotoWidget(
-            urlPhoto1: r.foto?.path,
+            urlPhoto1: miFoto,
           ),
         ],
       ),

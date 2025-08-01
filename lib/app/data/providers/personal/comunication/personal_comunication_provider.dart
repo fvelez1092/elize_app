@@ -191,8 +191,6 @@ class PersonalComunicationProvider extends GetConnect {
         throw Exception('Response body es null');
       }
 
-      _logger.w("Todo bien, mensaje: ${response.body}");
-
       return response.body;
     } catch (e) {
       rethrow;

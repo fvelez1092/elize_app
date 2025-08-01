@@ -37,27 +37,35 @@ class ProfileView extends GetView<ProfileController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(100),
                           child: Obx(
-                            // ignore: unrelated_type_equality_checks
-                            () => ConnectionSubscriptionController
-                                            .to.status.value ==
-                                        ConnecctionStatus.online &&
-                                    (dashboardController.modules.fotoPerfil !=
-                                        null)
-                                ? Image.network(
-                                    "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
-
-                                    width: Get.height < 750 ? 70 : 75,
-                                    height: Get.height < 750 ? 70 : 75,
-                                    fit: BoxFit.cover,
-                                    // color: Get.theme.colorScheme.onSurface,
-                                  )
-                                : Image.asset(
-                                    "assets/images/app_logo2.png",
-                                    width: 80,
-                                    height: 80,
-                                    fit: BoxFit.contain,
-                                    // color: Get.theme.colorScheme.onSurface,
-                                  ),
+                            () {
+                              // Verificar si hay foto de perfil válida
+                              final fotoPerfil = dashboardController.modules.fotoPerfil;
+                              final bool hasFoto = fotoPerfil?.path != null && fotoPerfil!.path.isNotEmpty;
+                              
+                              return ConnectionSubscriptionController.to.status.value ==
+                                          ConnecctionStatus.online && hasFoto
+                                  ? Image.network(
+                                      "$filesUrl/${fotoPerfil.path}",
+                                      width: Get.height < 750 ? 70 : 75,
+                                      height: Get.height < 750 ? 70 : 75,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        // Si falla al cargar la imagen, mostrar logo de Elize
+                                        return Image.asset(
+                                          "assets/images/icon-elize-sinfondo.png",
+                                          width: Get.height < 750 ? 70 : 75,
+                                          height: Get.height < 750 ? 70 : 75,
+                                          fit: BoxFit.contain,
+                                        );
+                                      },
+                                    )
+                                  : Image.asset(
+                                      "assets/images/icon-elize-sinfondo.png",
+                                      width: Get.height < 750 ? 70 : 75,
+                                      height: Get.height < 750 ? 70 : 75,
+                                      fit: BoxFit.contain,
+                                    );
+                            }
                           ),
                         ),
                       ),

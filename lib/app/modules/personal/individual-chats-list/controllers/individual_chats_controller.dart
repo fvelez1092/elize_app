@@ -451,7 +451,7 @@ class IndividualChatsController extends GetxController {
               idPersonaEstudiante: idPersonaEstudiante,
               idPersonaRepresentante: idPersonaRepresentante,
               nombreChatPartner: nombreChatPartner,
-              ));
+      ));
     } catch (e, stackTrace) {
       _logger.e('❌ Error navegando a chat individual: $e');
       _logError('navigateToIndividualChat', e, stackTrace);

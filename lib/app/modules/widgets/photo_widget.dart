@@ -17,20 +17,18 @@ class PhotoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     
-    // bool online = ;
+    final fotoDefault = "assets/images/icon-elize-sinfondo.png";
+    // Obtener la foto elegida
     final fotoElegida = (urlPhoto1 != null && urlPhoto1 != "")
     ? urlPhoto1
-    : isPersonal ? fotoDePerfil : fotoDeEstudiante;
+    : fotoDefault;
 
     final fotoUrl = "$filesUrl/$fotoElegida";
     
     return ClipRRect(
       borderRadius: BorderRadius.circular(100),
       child: Container(
-          decoration: const BoxDecoration(
-              // borderRadius: BorderRadius.circular(10),
-              // color: Get.theme.colorScheme.onSurface,
-              ),
+          decoration: const BoxDecoration(),
           width: width ?? (Get.height < 750 ? 28 : 33),
           height: height ?? (Get.height < 750 ? 28 : 33),
           child: AnimatedSwitcher(
@@ -39,13 +37,17 @@ class PhotoWidget extends StatelessWidget {
                 ? Image.network(
                     fotoUrl,
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      // Si falla al cargar la imagen, mostrar logo de Elize
+                      return Image.asset(
+                        fotoDefault,
+                        fit: BoxFit.contain,
+                      );
+                    },
                   )
                 : Image.asset(
-                    "assets/images/app_logo2.png",
-                    // width: 30,
-                    // height: 30,
+                    fotoDefault,
                     fit: BoxFit.contain,
-                    // color: Get.theme.colorScheme.onSurface,
                   )),
           )
           // imagen from url

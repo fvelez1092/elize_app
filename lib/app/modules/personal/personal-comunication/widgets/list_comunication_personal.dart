@@ -79,11 +79,7 @@ class ListComunicationPersonal extends StatelessWidget {
                                 fontWeight: FontWeight.w700))
                         : ItemSplashWidget(
                             onTap: () {
-                              // if (!isPerso && !((haveCom!.programado ?? false) || (haveCom.borrador ?? false))) {
-                              //   Get.toNamed(Routes.PERSONAL_COMUNICATION_DETAIL, arguments: haveCom);
-                              //   return;
-                              // }
-                              // modalBottomActionsComunication(context, comunication: haveCom!, isPersonal: isPerso);
+
                               
                               _logger.w("isPerso: $isPerso");
                               Get.toNamed(Routes.personalComunicationDetail,

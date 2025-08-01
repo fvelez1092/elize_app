@@ -27,6 +27,14 @@ class PersonalComunicationChatController extends GetxController {
   final messagesWidget = <ChatMessage>[].obs;
   final partnerName = "".obs;
 
+  List<Respuesta> respuestas = [];
+
+  // Dependencias y datos
+  late PersonalComunicationProvider pcp;
+
+  /// Comunicación actual
+  late PersonalComunication comunication;
+
   /// ID del estudiante actual
   late int idPersonaEstudiante;
 
@@ -36,6 +44,16 @@ class PersonalComunicationChatController extends GetxController {
   bool _isIdPersonaEstudianteInitialized = false;
   bool _isIdPersonaRepresentanteInitialized = false;
   bool _isPartnerNameInitialized = false;
+  bool _isComunicationInitialized = false;
+
+  PersonalComunicationChatController({required this.pcp});
+
+  void _setComunication(PersonalComunication comunication) {
+    if (!_isComunicationInitialized) {
+    this.comunication = comunication;
+    _isComunicationInitialized = true;
+    }
+  }
 
   /// FIX: Setter simplificado para idPersonaEstudiante
   void _setIdPersonaEstudiante(int value) {
@@ -109,14 +127,6 @@ class PersonalComunicationChatController extends GetxController {
     }
   }
 
-  // Dependencias y datos
-  late PersonalComunicationProvider pcp;
-  late PersonalComunication comunication;
-  
-  List<Respuesta> respuestas = [];
-
-  PersonalComunicationChatController({required this.pcp});
-
   /// Determina si la comunicación es de tipo "recibida" (categoría 1)
   get isRecibida => comunication.idcategoria == 1;
 
@@ -131,14 +141,15 @@ class PersonalComunicationChatController extends GetxController {
     ''');
 
     if (arguments is ComunicationChatData) {
-      comunication = arguments.comunicacion;
+      _setComunication(arguments.comunicacion);
       _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
       _setIdPersonaRepresentante(arguments.idPersonaRepresentante);
       _setPartnerName(arguments.nombreChatPartner ?? "");
+
     } else if (arguments is PersonalComunication) {
-      comunication = arguments;
+      _setComunication(arguments);
       // Extraer idPersonaEstudiante de forma simplificada
-      final comunicacionesDetalle = arguments.comunicacionesDetalle ?? [];
+      final comunicacionesDetalle = comunication.comunicacionesDetalle ?? [];
       ComunicacionesDetalle? validDestination;
 
       if (comunicacionesDetalle.isNotEmpty) {
@@ -150,10 +161,10 @@ class PersonalComunicationChatController extends GetxController {
           validDestination = comunicacionesDetalle.first;
         }
       }
-      _setIdPersonaEstudiante(validDestination?.idreceptor2 ?? arguments.idemisor ?? 0);
+      _setIdPersonaEstudiante(validDestination?.idreceptor2 ?? comunication.idemisor ?? 0);
 
     } else if (arguments is Map && arguments.containsKey('comunicacion')) {
-      comunication = arguments['comunicacion'] as PersonalComunication;
+      _setComunication(arguments['comunicacion'] as PersonalComunication);
       _setIdPersonaEstudiante(arguments['idpersonaEstudiante'] as int? ?? 0);
       _setIdPersonaRepresentante(arguments['idpersonaEstudiante'] as int? ?? 0);
       _setPartnerName(arguments['nombreChatPartner'] as String? ?? ""	);

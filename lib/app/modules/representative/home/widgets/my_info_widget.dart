@@ -31,30 +31,33 @@ class MyInfoWidget extends StatelessWidget {
                 backgroundColor: Colors.transparent,
                 radius: Get.height < 750 ? 25 : 27,
                 child: Obx(
-                  () => ConnectionSubscriptionController.to.status.value ==
-                              ConnecctionStatus.online &&
-                          dashboardController.modules.fotoPerfil != null
-                      ? FadeInImage.assetNetwork(
-                          fadeInCurve: Curves.easeIn,
-                          placeholder: "assets/images/app_logo2.png",
-                          fit: BoxFit.cover,
-                          image:
-                              // Image.network(
-                              "$filesUrl/${dashboardController.representativeSelected!.rutaFoto}",
-                          height: Get.height < 750 ? 50 : 54,
-                          width: Get.height < 750 ? 50 : 54,
-                          // width: 40,
-                          // height: 40,
-                          //   fit: BoxFit.contain,
-                          // ),
-                        )
-                      : Image.asset(
-                          "assets/images/app_logo2.png",
-                          // width: 80,
-                          // height: 80,
-                          fit: BoxFit.contain,
-                          // color: Get.theme.colorScheme.onSurface,
-                        ),
+                  () {
+                    // Verificar si hay foto del representante seleccionado
+                    final rutaFoto = dashboardController.representativeSelected?.rutaFoto;
+                    final bool hasFoto = rutaFoto != null && rutaFoto.isNotEmpty;
+                    
+                    return ConnectionSubscriptionController.to.status.value ==
+                                ConnecctionStatus.online && hasFoto
+                        ? FadeInImage.assetNetwork(
+                            fadeInCurve: Curves.easeIn,
+                            placeholder: "assets/images/icon-elize-sinfondo.png",
+                            fit: BoxFit.cover,
+                            image: "$filesUrl/$rutaFoto",
+                            height: Get.height < 750 ? 50 : 54,
+                            width: Get.height < 750 ? 50 : 54,
+                            imageErrorBuilder: (context, error, stackTrace) {
+                              // Si falla al cargar la imagen, mostrar logo de Elize
+                              return Image.asset(
+                                "assets/images/icon-elize-sinfondo.png",
+                                fit: BoxFit.contain,
+                              );
+                            },
+                          )
+                        : Image.asset(
+                            "assets/images/icon-elize-sinfondo.png",
+                            fit: BoxFit.contain,
+                          );
+                  }
                 )),
           ),
           const SizedBox(

@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
-import 'package:elize/app/modules/representative/comunications-detail/widgets/box_input_chat_widget.dart';
+import 'package:elize/app/modules/widgets/chat_widgets/chat_box_input_widget.dart';
 import 'package:elize/app/modules/widgets/chat_widgets/chat_message_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
@@ -16,6 +16,8 @@ extension StringExtensions on String? {
   bool get isNotNullOrEmpty => this != null && this!.isNotEmpty;
 }
 
+
+
 /// Vista principal del chat de comunicaciones personales.
 ///
 /// Presenta una interfaz de chat con:
@@ -28,7 +30,7 @@ extension StringExtensions on String? {
 /// La vista es completamente reactiva y se actualiza automáticamente
 /// cuando cambian los estados en el controller.
 class PersonalComunicationChatView
-    extends GetView<PersonalComunicationChatController> {
+  extends GetView<PersonalComunicationChatController> {
   const PersonalComunicationChatView({super.key});
 
   @override
@@ -49,16 +51,28 @@ class PersonalComunicationChatView
   /// Construye la estructura principal del chat
   /// Utiliza un Scaffold con Column que contiene AppBar, Lista de mensajes e Input
   Column base() {
+    // controller.comunication.isEnviado?
+    //               controller.comunication.receptor ?? "Comunicación"
+    //               : controller.comunication.emisor.isNotNullOrEmpty
+    //                   ? controller.comunication.emisor!
+    //                   : controller.partnerName.value,
+
+    String getNombreDelChat(PersonalComunicationChatController controller) {
+      if (controller.comunication.isEnviado) {
+        if(controller.partnerName.value.isNotNullOrEmpty) {
+          return controller.partnerName.value;
+        }
+        return controller.comunication.nombreReceptor ?? "Comunicación";
+      } else {
+        return controller.comunication.emisor ?? "Comunicación";
+      }
+    } 
     return Column(
       children: [
         MyAppBarWidget(
           withPadding: false,
           onPressedBack: () => Get.back(),
-          text: controller.comunication.isEnviado?
-                  controller.comunication.receptor ?? "Comunicación"
-                  : controller.comunication.emisor.isNotNullOrEmpty
-                      ? controller.comunication.emisor!
-                      : "Comunicación",
+          text: getNombreDelChat(controller),
           showChangeRepresentative: false,
           color: Get.theme.colorScheme.surface,
           actions: [

@@ -103,7 +103,7 @@ class RowCheckWidget extends StatelessWidget {
                                     ? FadeInImage.assetNetwork(
                                         fadeInCurve: Curves.easeIn,
                                         placeholder:
-                                            "assets/images/app_logo2.png",
+                                            "assets/images/icon-elize-sinfondo.png",
                                         fit: BoxFit.cover,
                                         image:
                                             // Image.network(
@@ -112,10 +112,10 @@ class RowCheckWidget extends StatelessWidget {
                                         // width: Get.height < 750 ? 50 : 54,
                                         imageErrorBuilder: (_, e, a) =>
                                             Image.asset(
-                                          "assets/images/app_logo2.png",
+                                          "assets/images/icon-elize-sinfondo.png",
                                           // width: 80,
                                           // height: 80,
-                                          fit: BoxFit.cover,
+                                          fit: BoxFit.contain,
                                           // color: Get.theme.colorScheme.onSurface,
                                         ),
                                         // placeholderErrorBuilder: (_, e, a) => const Icon(Icons.access_alarm),
@@ -125,7 +125,7 @@ class RowCheckWidget extends StatelessWidget {
                                         // ),
                                       )
                                     : Image.asset(
-                                        "assets/images/app_logo2.png",
+                                        "assets/images/icon-elize-sinfondo.png",
                                         // width: 80,
                                         // height: 80,
                                         fit: BoxFit.contain,

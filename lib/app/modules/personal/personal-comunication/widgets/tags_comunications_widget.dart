@@ -3,6 +3,9 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+
+Logger _logger = Logger();
 
 
 class TagComunicationWidget extends StatelessWidget {
@@ -11,15 +14,14 @@ class TagComunicationWidget extends StatelessWidget {
 
   final PersonalComunication? com;
   final bool showPrioComplete;
-
+  
   @override
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 5,
       runSpacing: 5,
       children: [
-        // Etiqueta "Nuevo" removida 
-        if (com?.categoria?.toLowerCase() == "recibidos" && com?.estaVisto != true)
+        if (com?.categoria?.toLowerCase() == "recibidos" && com?.visto != null && com?.visto != true)
           Container(
             decoration: BoxDecoration(
               borderRadius:

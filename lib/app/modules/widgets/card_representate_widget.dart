@@ -68,13 +68,21 @@ class CardRepresentateWidget extends StatelessWidget {
                                         fit: BoxFit.cover,
                                         height: 44,
                                         width: 44,
+                                        errorBuilder: (context, error, stackTrace) {
+                                          // Si falla al cargar la imagen, mostrar logo de Elize
+                                          return Image.asset(
+                                            "assets/images/icon-elize-sinfondo.png",
+                                            width: 44,
+                                            height: 44,
+                                            fit: BoxFit.contain,
+                                          );
+                                        },
                                       )
                                     : Image.asset(
-                                        "assets/images/app_logo2.png",
+                                        "assets/images/icon-elize-sinfondo.png",
                                         width: 44,
                                         height: 44,
-                                        fit: BoxFit.cover,
-                                        // color: Get.theme.colorScheme.onSurface,
+                                        fit: BoxFit.contain,
                                       ),
                               )
                             : Text(alias!,
