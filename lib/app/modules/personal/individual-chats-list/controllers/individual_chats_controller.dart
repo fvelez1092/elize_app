@@ -443,6 +443,8 @@ class IndividualChatsController extends GetxController {
       final idPersonaRepresentante = chat.representante!.idPersonaRepresentante!;
       final nombreChatPartner = chat.estudiante?.nombres ?? "Nombre desconocido";
 
+      logger.w("Los nombres del estudiante $nombreChatPartner");
+
       Get.toNamed(Routes.personalComunicationChat,
           arguments: ComunicationChatData(
               comunicacion: comunicacion,

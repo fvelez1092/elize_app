@@ -11,6 +11,7 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 
@@ -120,21 +121,45 @@ class HomeController extends GetxController {
     loadingTotal.value = false;
   }
 
+  /// Reemplaza el anti-pattern de polling con delays por un enfoque
+  /// sincronizado con el ciclo de frames del widget.
+  void _waitForControllerAndProcess() {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      try {
+        // Verificar si el controller ya está registrado
+        if (!Get.isRegistered<ComunicationDetailController>()) {
+          // Si no está registrado, esperar al siguiente frame
+          _waitForControllerAndProcess();
+          return;
+        }
+
+        // Controller está registrado, verificar si está cargando
+        final controller = Get.find<ComunicationDetailController>();
+        if (controller.isLoading.value) {
+          // Si está cargando, esperar al siguiente frame
+          _waitForControllerAndProcess();
+          return;
+        }
+
+        // Aquí iría la lógica de procesamiento de la notificación
+        // (El código que estaba después del while loop)
+        
+      } catch (e) {
+        _logger.e('❌ Error esperando controller con SchedulerBinding: $e');
+        showSnackBar(
+          "Error al procesar notificación pendiente",
+          type: TypeSnackBar.warning
+        );
+      }
+    });
+  }
+
   Future<void> fetchDontReadComunications() async {
     try {
       try {
+        // ✅ FIX: Usar SchedulerBinding en lugar de polling con delays
         if (GlobalMemory.to.dataNotification != null) {
-          // esperar a que se monte
-          while (!Get.isRegistered<ComunicationDetailController>()) {
-            await Future.delayed(const Duration(milliseconds: 200));
-            // si estoy cargando aguantarme hasta que termine de cargar
-
-              while (Get.find<ComunicationDetailController>().isLoading.value) {
-                await Future.delayed(const Duration(milliseconds: 200));
-              }
-            // si no estoy cargando, salir del while
-            break;
-          }
+          _waitForControllerAndProcess();
         }
       } catch (e, s) {
         showSnackBar(

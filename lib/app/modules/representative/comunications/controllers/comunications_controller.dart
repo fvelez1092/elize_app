@@ -8,6 +8,7 @@ import 'package:elize/app/data/providers/representative/comunication/representat
 import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
 import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -232,20 +233,47 @@ class ComunicationsController extends GetxController {
     super.onClose();
   }
 
-  /// Espera a que se registre el controlador de detalle de comunicación
-  /// y que no esté cargando.
-  Future _esperarNotificaciones() async {
-    while (!Get.isRegistered<ComunicationDetailController>()) { 
-      // Si estoy cargando, aguantarme hasta que termine de cargar
-      await Future.delayed(const Duration(milliseconds: 200));
-    }
+  /// Reemplaza el anti-pattern de polling con delays por un enfoque
+  /// sincronizado con el ciclo de frames del widget.
+  Future<void> _esperarNotificaciones() async {
+    final completer = Completer<void>();
+    
+    void _checkController() {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        try {
+          // Verificar si el controller está registrado
+          if (!Get.isRegistered<ComunicationDetailController>()) {
+            // Si no está registrado, esperar al siguiente frame
+            _checkController();
+            return;
+          }
 
-    // Verificar si el controlador está cargando
-    // Agregar verificación de registro para evitar errores si el controlador es eliminado
-    while (Get.isRegistered<ComunicationDetailController>() && 
-           Get.find<ComunicationDetailController>().isLoading.value) {
-      await Future.delayed(const Duration(milliseconds: 200));
+          // Controller está registrado, verificar si está cargando
+          final controller = Get.find<ComunicationDetailController>();
+          if (controller.isLoading.value) {
+            // Si está cargando, esperar al siguiente frame
+            _checkController();
+            return;
+          }
+
+          // Controller listo
+          if (!completer.isCompleted) {
+            completer.complete();
+          }
+          
+        } catch (e) {
+          if (!completer.isCompleted) {
+            completer.completeError(e);
+          }
+        }
+      });
     }
+    
+    // Iniciar la verificación
+    _checkController();
+    
+    // Retornar el future que se completará cuando el controller esté listo
+    return completer.future;
   }
 
   Future<void> fetchComunications({
@@ -481,6 +509,7 @@ class ComunicationsController extends GetxController {
 
   void onTapComunication(
       {required Comunication comunication, bool goTochat = false}) async {
+
     if (Get.focusScope != null) {
       Get.focusScope!.unfocus();
     }
@@ -496,6 +525,7 @@ class ComunicationsController extends GetxController {
     if (index != -1) {
 
       if (!goTochat) {
+
         // Reemplazar el elemento original con el nuevo
         allComunications[index] = updatedComunication;
 
@@ -517,21 +547,31 @@ class ComunicationsController extends GetxController {
     if (goTochat) {
       // FIX: No reusar controllers que pueden estar destruidos
       // Siempre crear una nueva instancia del chat
-      if (Get.isRegistered<ComunicationChatController>()) {
-        // Eliminar el controlador anterior si existe para evitar conflictos
-        Get.delete<ComunicationChatController>();
-      }
-      
-      // Navegar siempre creando un nuevo controlador
-      Get.toNamed(Routes.comunicationChat, arguments: comunication);
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+
+        if (Get.isRegistered<ComunicationChatController>()) {
+          // Eliminar el controlador anterior si existe para evitar conflictos
+          Get.delete<ComunicationChatController>();
+        }
+
+        // Navegar siempre creando un nuevo controlador
+        Get.toNamed(Routes.comunicationChat, arguments: comunication);
+      });
+
     } else {
+
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+
       // FIX: Aplicar la misma lógica para evitar controllers destruidos
       if (Get.isRegistered<ComunicationDetailController>()) {
         Get.delete<ComunicationDetailController>();
       }
       
-      Get.toNamed(Routes.comunicationDetail, arguments: comunication);
+        Get.toNamed(Routes.comunicationDetail, arguments: comunication);
+      });
+
     }
+
     GlobalMemory.to.dataNotification = null;
   }
 
