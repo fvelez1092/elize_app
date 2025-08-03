@@ -175,7 +175,7 @@ Visto: ${com?.visto}
                   ),
                 // if (comunication.prioridadComunicacion != PrioridadComunicacion.normal)
                 // const SizedBox(width: 5),
-                if (com?.idprioridad != 1)
+                if (com?.idprioridad == 2 || com?.idprioridad == 3)
                   Icon(
                     // comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error :
                     com?.idprioridad == 2 ? Icons.warning : Icons.error,

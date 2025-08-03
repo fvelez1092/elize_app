@@ -62,6 +62,12 @@ class PersonalCreateComunicationController extends GetxController {
   Future<void> createComunication() async {
     try {
       var personas = recepts.where((p0) => p0.selected.value);
+      
+      // Validar contenido no vacío
+      bool isContentEmpty = descripcionResource.value.trim().isEmpty || 
+                           descripcionResource.value.trim() == "<p></p>" ||
+                           descripcionResource.value.trim() == "<p><br></p>";
+      
       if (!formKey.currentState!.validate() || personas.isEmpty) {
         // poner el focus en el primer campo con error
         // obtener los controladores del formulario
@@ -69,6 +75,11 @@ class PersonalCreateComunicationController extends GetxController {
           showSnackBar("Agrega al menos a una persona",
               type: TypeSnackBar.warning);
         }
+        return;
+      }
+      if (isContentEmpty) {
+        showSnackBar("El contenido de la comunicación es obligatorio",
+            type: TypeSnackBar.warning);
         return;
       }
       if (maxWeight < totalWeight) {
@@ -83,6 +94,7 @@ class PersonalCreateComunicationController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
+      
       // Validar que si permite respuestas, debe seleccionar el tipo
       // NOTA: Ya no se requiere seleccionar tipo, todas las respuestas son individuales
 

@@ -17,6 +17,7 @@ import 'package:elize/app/data/providers/representative/total_home_provider.dart
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/calendar/controllers/calendar_controller.dart';
 import 'package:elize/app/modules/representative/class-schedule/controllers/class_schedule_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
@@ -24,9 +25,10 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/representative/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/representative/task/controllers/task_controller.dart';
+import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
 
+import 'package:logger/logger.dart';
 
 import '../controllers/dashboard_controller.dart';
 
@@ -40,8 +42,9 @@ class DashboardBinding extends Bindings {
     );
     if (GlobalMemory.to.isPersonal) {
       // ✅ FIX: Crear una sola instancia del PersonalComunicationProvider
-      final personalComunicationProvider = Get.put(PersonalComunicationProvider());
-      
+      final personalComunicationProvider =
+          Get.put(PersonalComunicationProvider());
+
       Get.put<HomePersonalController>(
         HomePersonalController(
           hpp: Get.put(HomePersonalProvider()),
@@ -58,10 +61,15 @@ class DashboardBinding extends Bindings {
       Get.put<PersonalClassRoomController>(
         PersonalClassRoomController(),
       );
-    } else {
 
+      Get.lazyPut<PersonalComunicationChatController>(
+        () => PersonalComunicationChatController(
+          pcp: Get.put(PersonalComunicationProvider()),
+        ),
+      );
+    } else {
       try {
-              // Registrar providers independientemente ANTES de usarlos
+        // Registrar providers independientemente ANTES de usarlos
         Get.put<ComunicationProvider>(ComunicationProvider());
         Get.put<RepresentativeFilterComunicationProvider>(
             RepresentativeFilterComunicationProvider());
@@ -83,7 +91,11 @@ class DashboardBinding extends Bindings {
           () => ComunicationsController(
               comunicationProvider: Get.find(),
               filterComunicationProvider: Get.find()),
-        );        
+        );
+
+        Get.lazyPut<ComunicationDetailController>(
+          () => ComunicationDetailController(),
+        );
 
         Get.lazyPut<CalendarController>(
             () => CalendarController(cp: Get.put(CalendarProvider())));
@@ -111,7 +123,6 @@ class DashboardBinding extends Bindings {
       } catch (e) {
         _logger.e('Error al registrar providers: $e');
       }
-
     }
   }
 }

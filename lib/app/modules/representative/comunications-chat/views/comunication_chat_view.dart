@@ -89,7 +89,8 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
               ),
               InputBoxChatWidget(
                   focusNode: controller.fn,
-                  isDisabled: !controller.comunication.puedeResponder,
+                  isDisabled:
+                      !(controller.comunication.enviarRespuesta ?? false),
                   disabledPlaceholder: "Esta conversación ya expiró.",
                   onHeightChanged: controller.handleInputHeightChanged,
                   handleSubmitted: (value) async {

@@ -12,7 +12,7 @@ import 'package:elize/app/modules/representative/comunications/controllers/comun
 ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
     ComunicationResponse.fromJson(json.decode(str));
 
-class  ComunicationResponse {
+class ComunicationResponse {
   ComunicationResponse({
     required this.ok,
     required this.exit,
@@ -318,6 +318,7 @@ class Comunication {
     String? detalle,
     int? idEmisor,
     List<Respuesta>? respuestas,
+    bool? enviarRespuesta,
   }) {
     return Comunication(
       id: id,
@@ -385,7 +386,9 @@ class Comunication {
     return Comunication(
       // Campos básicos de identificación - AJUSTADOS A LA RESPUESTA REAL DEL BACKEND
       id: json["id"],
-      idEmisor: json["idEmisor"] ?? json["id_emisor"] ?? json["idemisor"], // Backend usa 'idEmisor'
+      idEmisor: json["idEmisor"] ??
+          json["id_emisor"] ??
+          json["idemisor"], // Backend usa 'idEmisor'
       asunto: json["asunto"],
       emisor: json["emisor"],
       tipo: json["tipo_comunicacion"] ??
@@ -417,8 +420,8 @@ class Comunication {
           ? List<Respuesta>.from(
               json["respuestas"].map((x) => Respuesta.fromJson(x)))
           : null,
-      // SIMPLIFICADO: Ya no mapeamos enviarRespuesta, solo usamos respuesta
-      enviarRespuesta: null,
+
+      enviarRespuesta: json["enviarRespuesta"],
 
       // Campos de receptor - NO VIENEN DEL BACKEND (valores por defecto)
       nombreReceptor:
@@ -475,7 +478,6 @@ class Comunication {
     };
   }
 }
-
 
 class DetalleComunicacion {
   DetalleComunicacion(

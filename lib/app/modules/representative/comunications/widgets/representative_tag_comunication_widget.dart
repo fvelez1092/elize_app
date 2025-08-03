@@ -21,7 +21,7 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
       runSpacing: 5,
       children: [
         // Etiqueta "Nuevo" para comunicaciones recibidas no vistas
-        // ✅ FIX: Lógica mejorada - verificar que sea realmente recibida Y no vista
+        // FIX: Lógica mejorada - verificar que sea realmente recibida Y no vista
         // Antes: (com?.isRecibido == true && com?.visto == false)
         if (_shouldShowNewTag())
           Container(
@@ -68,7 +68,8 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
         ),
 
         // Etiqueta de prioridad (si no es normal y se quiere mostrar completa)
-        if ((com?.idprioridad != null && com?.idprioridad != 1) &&
+        if ((com?.idprioridad != null && com?.idprioridad == 2 ||
+                com?.idprioridad == 3) &&
             showPrioComplete)
           Container(
             decoration: BoxDecoration(
@@ -100,21 +101,22 @@ class RepresentativeTagComunicationWidget extends StatelessWidget {
   /// Lógica mejorada para verificar que sea realmente una comunicación recibida no vista
   bool _shouldShowNewTag() {
     if (com == null) return false;
-    
+
     // Debe ser recibida (no enviada por el usuario)
     bool isRecibida = com!.isRecibido;
-    
+
     // No debe estar vista
     bool noVista = com!.visto == false || com!.visto == null;
-    
+
     // Verificación adicional: si tiene categoría del backend, validar que no sea "enviada"
     if (com!.categoria != null) {
-      bool esEnviadaPorUsuario = ComunicationsController.isCategoriaDinamicaEnviados(com!.categoria);
+      bool esEnviadaPorUsuario =
+          ComunicationsController.isCategoriaDinamicaEnviados(com!.categoria);
       if (esEnviadaPorUsuario) {
         return false; // No mostrar "Nuevo" en comunicaciones enviadas por el usuario
       }
     }
-    
+
     return isRecibida && noVista;
   }
 }

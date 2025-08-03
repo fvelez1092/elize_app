@@ -36,10 +36,6 @@ class InputBoxChatWidget extends StatelessWidget {
   /// Calcula el progreso como porcentaje (0.0 a 1.0)
   double _getProgress() => (_characterCount.value / _maxCharacters).clamp(0.0, 1.0);
 
-  bool haveToBeDisabled() {
-    return isDisabled ?? false;
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -83,11 +79,11 @@ class InputBoxChatWidget extends StatelessWidget {
         children: [
           Flexible(
             child: TextField(
-              enabled: !haveToBeDisabled(),
-              onTap: haveToBeDisabled() ? null : (onTap as void Function()?),
+              enabled: !(isDisabled ?? false),
+              onTap: (isDisabled ?? false) ? null : (onTap as void Function()?),
               cursorHeight: 20,
               style: TextStyle(
-                color: haveToBeDisabled() ? Colors.grey : Colors.black87, 
+                color: (isDisabled ?? false) ? Colors.grey : Colors.black87, 
                 fontSize: 14
               ),
               controller: textController,
@@ -95,7 +91,7 @@ class InputBoxChatWidget extends StatelessWidget {
               maxLines: 4, // Máximo 4 líneas
               minLines: 1, // Mínimo 1 línea
               textAlignVertical: TextAlignVertical.center,
-              onSubmitted: haveToBeDisabled() ? null : (_) {
+              onSubmitted: (isDisabled ?? false) ? null : (_) {
                 _handleSubmitted(textController.text);
 
                 // sacar el foco del teclado y el cursor
@@ -103,7 +99,7 @@ class InputBoxChatWidget extends StatelessWidget {
                 // focusNode.unfocus();
                 // focusNode.requestFocus();
               },
-              onChanged: haveToBeDisabled() ? null : (value) {
+              onChanged: (isDisabled ?? false) ? null : (value) {
                 // Limitar caracteres a 180 y actualizar contador
                 if (value.length > _maxCharacters) {
                   textController.text = value.substring(0, _maxCharacters);
@@ -134,10 +130,10 @@ class InputBoxChatWidget extends StatelessWidget {
               },
               focusNode: focusNode,
               decoration: InputDecoration.collapsed(
-                hintText: haveToBeDisabled() ? disabledPlaceholder : 'Escribe un mensaje',
+                hintText: (isDisabled ?? false) ? disabledPlaceholder : 'Escribe un mensaje',
                 hintStyle: TextStyle(
                   fontSize: 16,
-                  color: haveToBeDisabled() ? Colors.grey : null,
+                  color: (isDisabled ?? false) ? Colors.grey : null,
                 ),
               ),
             ),
@@ -146,25 +142,27 @@ class InputBoxChatWidget extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 4),
             child: IconTheme(
               data: const IconThemeData(color: Colors.blue),
-              child: Obx(
-                () => IconButton(
-                    highlightColor: Colors.transparent,
-                    splashColor: Get.theme.colorScheme.primary,
-                    icon: Transform.translate(
-                      offset: const Offset(0, -2),
-                      child: Transform.rotate(
-                        angle: -3.1415 / 4.0,
-                        child: Icon(
-                          Icons.send,
-                          color: (haveToBeDisabled() || !_isWriting.value || _characterCount.value >= _maxCharacters) 
-                              ? Colors.grey 
-                              : null,
-                        ),
-                      ),
+              child: IconButton(
+                highlightColor: Colors.transparent,
+                splashColor: Get.theme.colorScheme.primary,
+                icon: Transform.translate(
+                  offset: const Offset(0, -2),
+                  child: Transform.rotate(
+                    angle: -3.1415 / 4.0,
+                    child: Icon(
+                      Icons.send,
+                      color: (isDisabled ?? false) ? Colors.grey : null,
                     ),
-                    onPressed: (!haveToBeDisabled() && _isWriting.value && _characterCount.value <= _maxCharacters) 
-                        ? () => _handleSubmitted(textController.text) 
-                        : null),
+                  ),
+                ),
+                onPressed: (isDisabled ?? false) 
+                    ? null 
+                    : () {
+                        if (textController.text.trim().isNotEmpty && 
+                            textController.text.length <= _maxCharacters) {
+                          _handleSubmitted(textController.text);
+                        }
+                      },
               ),
             ),
           ),

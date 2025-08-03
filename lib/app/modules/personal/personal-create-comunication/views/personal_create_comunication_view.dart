@@ -429,17 +429,6 @@ class PersonalCreateComunicationView
                             SizedBox(
                               height: GlobalMemory.to.padding.left,
                             ),
-                            // InputWidget(
-                            //   hintText: "Escribe el contenido de la comunicación",
-                            //   controller: controller.detalleController,
-                            //   next: false,
-                            //   maxLines: 5,
-                            //   // newLine: true,
-                            //   // validator: (value) {
-                            //   //   if (value!.isEmpty) return "Este campo es obligatorio";
-                            //   //   return null;
-                            //   // },
-                            // ),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(5),
                               child: ItemSplashWidget(

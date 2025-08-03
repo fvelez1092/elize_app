@@ -13,10 +13,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 
-Logger logger = Logger(); 
+Logger logger = Logger();
 
 /// Controlador simplificado para chat de comunicaciones personales
-/// 
+///
 /// FIX: Eliminada toda lógica extra de nombres anteriores, separadores y manejo complejo
 /// Maneja intercambio de mensajes entre docentes/administrativos y estudiantes/representantes
 class PersonalComunicationChatController extends GetxController {
@@ -50,8 +50,8 @@ class PersonalComunicationChatController extends GetxController {
 
   void _setComunication(PersonalComunication comunication) {
     if (!_isComunicationInitialized) {
-    this.comunication = comunication;
-    _isComunicationInitialized = true;
+      this.comunication = comunication;
+      _isComunicationInitialized = true;
     }
   }
 
@@ -71,7 +71,7 @@ class PersonalComunicationChatController extends GetxController {
   }
 
   void _setPartnerName(String value) {
-    if(!_isPartnerNameInitialized) {
+    if (!_isPartnerNameInitialized) {
       partnerName.value = value;
       _isPartnerNameInitialized = true;
     }
@@ -98,7 +98,8 @@ class PersonalComunicationChatController extends GetxController {
           }
         } catch (e) {
           // ScrollController destruido, ignorar
-          logger.w('ScrollController destruido en handleInputHeightChanged: $e');
+          logger
+              .w('ScrollController destruido en handleInputHeightChanged: $e');
         }
       });
     }
@@ -117,7 +118,8 @@ class PersonalComunicationChatController extends GetxController {
             );
           } catch (e) {
             // ScrollController destruido durante el delay, ignorar
-            logger.w('ScrollController destruido en _scrollToBottom delayed: $e');
+            logger
+                .w('ScrollController destruido en _scrollToBottom delayed: $e');
           }
         });
       }
@@ -145,7 +147,6 @@ class PersonalComunicationChatController extends GetxController {
       _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
       _setIdPersonaRepresentante(arguments.idPersonaRepresentante);
       _setPartnerName(arguments.nombreChatPartner ?? "");
-
     } else if (arguments is PersonalComunication) {
       _setComunication(arguments);
       // Extraer idPersonaEstudiante de forma simplificada
@@ -155,22 +156,24 @@ class PersonalComunicationChatController extends GetxController {
       if (comunicacionesDetalle.isNotEmpty) {
         try {
           validDestination = comunicacionesDetalle.firstWhere(
-            (detalle) => detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
+            (detalle) =>
+                detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
           );
         } catch (e) {
           validDestination = comunicacionesDetalle.first;
         }
       }
-      _setIdPersonaEstudiante(validDestination?.idreceptor2 ?? comunication.idemisor ?? 0);
-
+      _setIdPersonaEstudiante(
+          validDestination?.idreceptor2 ?? comunication.idemisor ?? 0);
     } else if (arguments is Map && arguments.containsKey('comunicacion')) {
       _setComunication(arguments['comunicacion'] as PersonalComunication);
       _setIdPersonaEstudiante(arguments['idpersonaEstudiante'] as int? ?? 0);
       _setIdPersonaRepresentante(arguments['idpersonaEstudiante'] as int? ?? 0);
-      _setPartnerName(arguments['nombreChatPartner'] as String? ?? ""	);
+      _setPartnerName(arguments['nombreChatPartner'] as String? ?? "");
     } else {
       logger.e('❌ Tipo de argumento no soportado: ${arguments.runtimeType}');
-      showSnackBar('Error: Datos de comunicación inválidos', type: TypeSnackBar.error);
+      showSnackBar('Error: Datos de comunicación inválidos',
+          type: TypeSnackBar.error);
       Get.back();
       return;
     }
@@ -283,7 +286,8 @@ class PersonalComunicationChatController extends GetxController {
 
         loadHistory();
       } else {
-        logger.e('❌ Error en la respuesta del chat: ${chatResponse.observacion}');
+        logger
+            .e('❌ Error en la respuesta del chat: ${chatResponse.observacion}');
         showSnackBar(chatResponse.observacion ?? 'Error al cargar los mensajes',
             type: TypeSnackBar.warning);
       }
@@ -327,7 +331,7 @@ class PersonalComunicationChatController extends GetxController {
         idemisor: comunication.idemisor ?? 0,
         token: dashboardController.modules.token,
       );
-      
+
       if (response.ok == true) {
         messagesWidget.clear();
         respuestas.clear();
@@ -377,12 +381,12 @@ class PersonalComunicationChatController extends GetxController {
     var idRespuestaAux = idResponseSelected.value;
     try {
       idResponseSelected.value = -1;
-      
+
       if (text.isEmpty) {
         showSnackBar("escribe una respuesta", type: TypeSnackBar.warning);
         return [false];
       }
-      
+
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
@@ -391,8 +395,9 @@ class PersonalComunicationChatController extends GetxController {
       }
 
       isSending.value = true;
-      
-      final idEmisor = comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
+
+      final idEmisor =
+          comunication.idemisor ?? GlobalMemory.to.institution.idpersona;
 
       logger.i('''
       📤 [PersonalComunicationChatController] Enviando mensaje:
@@ -459,7 +464,7 @@ class PersonalComunicationChatController extends GetxController {
       ChatMessage(
         subrespuestas: respuesta.subRespuestas!.obs,
         r: respuesta,
-        isMyMessage: false, // 
+        isMyMessage: false, //
       ),
     );
     scrollToTop();

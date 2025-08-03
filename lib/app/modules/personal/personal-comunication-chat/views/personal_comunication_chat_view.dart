@@ -16,8 +16,6 @@ extension StringExtensions on String? {
   bool get isNotNullOrEmpty => this != null && this!.isNotEmpty;
 }
 
-
-
 /// Vista principal del chat de comunicaciones personales.
 ///
 /// Presenta una interfaz de chat con:
@@ -62,7 +60,7 @@ class PersonalComunicationChatView
         if(controller.partnerName.value.isNotNullOrEmpty) {
           return controller.partnerName.value;
         }
-        return controller.comunication.nombreReceptor ?? "Comunicación";
+        return controller.comunication.receptor ?? "Comunicación";
       } else {
         return controller.comunication.emisor ?? "Comunicación";
       }

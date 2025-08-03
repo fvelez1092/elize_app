@@ -217,6 +217,9 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
   }
 
   ContainerSectionWidget widgetDetail() {
+    bool soyEmisor = controller.comunication.idEmisor ==
+        dashboardController.modules.idpersonaEstudiante;
+
     return ContainerSectionWidget(
       children: [
         Text(
@@ -232,7 +235,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           height: Get.height < 750 ? 5 : 7,
         ),
         Text(
-          controller.comunication.idEmisor == dashboardController.modules.idpersonaEstudiante ? "DESTINATARIO: " : "REMITENTE: ",
+          soyEmisor ? "DESTINATARIO: " : "REMITENTE: ",
           style: TextStyle(
             fontSize: Get.height < 750 ? 11 : 13,
             color: Get.theme.colorScheme.primaryContainer,
@@ -240,14 +243,14 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
             // letterSpacing: 1,
           ),
         ),
-
         Obx(
           () => !controller.isLoading.value &&
                   controller.comunication.emisor != null
               ? Text(
-                  controller.comunication.idEmisor == dashboardController.modules.idpersonaEstudiante ? 
-                  controller.comunication.nombreReceptor ?? '' : 
-                  controller.comunication.emisor ?? '',
+                  controller.comunication.idEmisor ==
+                          dashboardController.modules.idpersonaEstudiante
+                      ? controller.comunication.nombreReceptor ?? ''
+                      : controller.comunication.emisor ?? '',
                   style: TextStyle(
                     fontSize: Get.height < 750 ? 11 : 13,
                     // letterSpacing: 1,
@@ -260,10 +263,36 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         SizedBox(
           height: Get.height < 750 ? 5 : 7,
         ),
+        // if (!soyEmisor) ...[
+        //   Text(
+        //     "DESTINATARIO: ",
+        //     style: TextStyle(
+        //       fontSize: Get.height < 750 ? 11 : 13,
+        //       color: Get.theme.colorScheme.primaryContainer,
+        //       fontWeight: FontWeight.bold,
+        //       // letterSpacing: 1,
+        //     ),
+        //   ),
+        //   Obx(
+        //     () => !controller.isLoading.value &&
+        //             controller.comunication.emisor != null
+        //         ? Text(
+        //             controller.comunication.nombreReceptor!,
+        //             style: TextStyle(
+        //               fontSize: Get.height < 750 ? 11 : 13,
+        //               // letterSpacing: 1,
+        //               color: ColorsApp.titleDrawer,
+        //               // fontWeight: FontWeight.w600,
+        //             ),
+        //           )
+        //         : const SizedBox.shrink(),
+        //   ),
+        //   SizedBox(
+        //     height: Get.height < 750 ? 5 : 7,
+        //   ),
+        // ],
 
         Text(
-          // "${mapDays[controller.comunication.comunicado2?.weekday ?? controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.comunicado2?.day ?? controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.comunicado2?.month ?? controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.comunicado2?.year ?? controller.comunication.fechaComunicacion!.year}, ${DateFormat("hh:mm a").format(controller.comunication.comunicado2 ?? controller.comunication.fechaComunicacion!)}",
-
           "${mapDays[controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.fechaComunicacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.comunication.fechaComunicacion!)}",
           style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
@@ -415,13 +444,6 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           ),
           HtmlWidget(
             controller.comunication.detalle ?? "",
-            // "<a href:'https://www.google.com'>google</a><h1>hola</h1>",
-            // textStyle: TextStyle(
-            //   fontSize: Get.height < 750 ? 12 : 14,
-            //   // letterSpacing: 1,
-            //   color: ColorsApp.titleDrawer,
-            //   // fontWeight: FontWeight.w600,
-            // ),
           ),
         ],
       ],

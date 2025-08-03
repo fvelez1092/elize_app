@@ -4,7 +4,6 @@ import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../helper.dart';
 import '../controllers/individual_chats_controller.dart';
@@ -65,16 +64,16 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                   const SizedBox(height: 4),
                   Obx(() {
                     return Text(
-                    controller.isLoading.value == true
-                        ? "Cargando..."
-                        : controller.mensajeAdicional.value,
-                    style: TextStyle(
-                      color: Get.theme.colorScheme.onSurface
-                          .withAlpha((0.7 * 255).round()),
-                      fontSize: 12,
-                    ),
-                  );
-                }),
+                      controller.isLoading.value == true
+                          ? "Cargando..."
+                          : controller.mensajeAdicional.value,
+                      style: TextStyle(
+                        color: Get.theme.colorScheme.onSurface
+                            .withAlpha((0.7 * 255).round()),
+                        fontSize: 12,
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),
