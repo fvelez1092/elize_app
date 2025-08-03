@@ -61,12 +61,6 @@ class ComunicationDetailController extends GetxController {
       }
       isLoading.value = true;
 
-      // await EasyLoading.show(
-      //   dismissOnTap: false,
-      //   status: 'Cargando...',
-      //   maskType: EasyLoadingMaskType.black,
-      // );
-
       final idPeriodo = dashboardController.representativeSelected!.idperiodo;
       final idPersonaEstudiante =
           dashboardController.representativeSelected!.idpersonaEstudiante;
@@ -93,18 +87,6 @@ class ComunicationDetailController extends GetxController {
           token: dashboardController.modules.token,
           idcomunicacion: comunication.id!,
           idPersonaValidacion: comunication.idPersonaValidacion);
-
-      // logger.w("Detalle de comunicación obtenido: ${detail.datos}");
-
-      // Registrar la respuesta del detalle
-      logger.i('''
-          ───────────────────────────────────────────────────────────────
-          📊 RESPUESTA DETALLE DE COMUNICACIÓN (representante):
-            • ok: ${detail.ok}
-            • exit: ${detail.exit}
-            • observación: ${detail.observacion}
-          ───────────────────────────────────────────────────────────────
-          ''');
 
       if (detail.ok) {
         // Crear una nueva instancia actualizada con los datos del detalle

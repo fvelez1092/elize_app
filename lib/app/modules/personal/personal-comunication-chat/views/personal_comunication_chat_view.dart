@@ -28,8 +28,45 @@ extension StringExtensions on String? {
 /// La vista es completamente reactiva y se actualiza automáticamente
 /// cuando cambian los estados en el controller.
 class PersonalComunicationChatView
-  extends GetView<PersonalComunicationChatController> {
+    extends GetView<PersonalComunicationChatController> {
   const PersonalComunicationChatView({super.key});
+
+  /// Determina si el usuario puede responder según las reglas del backend
+  ///
+  /// Reglas:
+  /// 1. Si enviarRespuesta es true -> puede responder
+  /// 2. Si enviarRespuesta es false -> NO puede responder
+  /// 3. Si enviarRespuesta es null -> verificar fechaCaducidad:
+  ///    - Si fechaCaducidad es null -> SIEMPRE puede responder (comunicaciones de representantes)
+  ///    - Si fechaCaducidad existe -> comparar con fecha actual
+  bool _canUserRespond(PersonalComunicationChatController controller) {
+    final enviarRespuesta = controller.comunication.enviarRespuesta;
+    final fechaCaducidad = controller.comunication.fechaCaducidad;
+
+    // Regla 1: Backend dice explícitamente que SÍ puede responder
+    if (enviarRespuesta == true) {
+      return true;
+    }
+
+    // Regla 2: Backend dice explícitamente que NO puede responder
+    if (enviarRespuesta == false) {
+      return false;
+    }
+
+    // Regla 3: enviarRespuesta es null - verificar fechaCaducidad
+    if (enviarRespuesta == null) {
+      // Si no hay fecha de caducidad, la comunicación nunca expira (representantes)
+      if (fechaCaducidad == null) {
+        return true;
+      }
+
+      // Si hay fecha de caducidad, verificar si aún está vigente
+      return fechaCaducidad.isAfter(DateTime.now());
+    }
+
+    // Fallback - no debería llegar aquí
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,14 +94,15 @@ class PersonalComunicationChatView
 
     String getNombreDelChat(PersonalComunicationChatController controller) {
       if (controller.comunication.isEnviado) {
-        if(controller.partnerName.value.isNotNullOrEmpty) {
+        if (controller.partnerName.value.isNotNullOrEmpty) {
           return controller.partnerName.value;
         }
         return controller.comunication.receptor ?? "Comunicación";
       } else {
         return controller.comunication.emisor ?? "Comunicación";
       }
-    } 
+    }
+
     return Column(
       children: [
         MyAppBarWidget(
@@ -191,7 +229,7 @@ class PersonalComunicationChatView
           () => EnableWidget(
             absorber: controller.isSending.value,
             child: InputBoxChatWidget(
-                isDisabled: !(controller.comunication.enviarRespuesta ?? true),
+                isDisabled: !_canUserRespond(controller),
                 disabledPlaceholder: "Esta conversación ya expiró.",
                 focusNode: controller.fc,
                 onHeightChanged: controller.handleInputHeightChanged,

@@ -69,8 +69,8 @@ class DashboardBinding extends Bindings {
       );
     } else {
       try {
-        // Registrar providers independientemente ANTES de usarlos
         Get.put<ComunicationProvider>(ComunicationProvider());
+
         Get.put<RepresentativeFilterComunicationProvider>(
             RepresentativeFilterComunicationProvider());
 
@@ -99,12 +99,6 @@ class DashboardBinding extends Bindings {
 
         Get.lazyPut<CalendarController>(
             () => CalendarController(cp: Get.put(CalendarProvider())));
-
-        // Get.lazyPut<CollectingController>(() => CollectingController(
-        //       cp: Get.put(CollectingProvider()),
-        //       ewp: Get.put(ExpiredWalletProvider()),
-        //       mpp: Get.put(MadePaymentsProvider()),
-        //     ));
 
         Get.lazyPut<TaskController>(
           () => TaskController(

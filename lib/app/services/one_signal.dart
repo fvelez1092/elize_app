@@ -58,7 +58,7 @@ Future<void> inicializeOneSignal(String apiKey) async {
 
 /// Se ejecuta cuando se hace click en una notificacion
 /// Desencripta los datos de la notificación y los guarda en GlobalMemory.to.dataNotification
-/// Determina si debe abrir un chat o comunicación, y navega 
+/// Determina si debe abrir un chat o comunicación, y navega
 void _setupNotificationClickListener() {
   try {
     OneSignal.Notifications.addClickListener((event) async {
@@ -67,10 +67,9 @@ void _setupNotificationClickListener() {
         if (event.notification.additionalData == null ||
             event.notification.additionalData!["abc"] == null ||
             event.notification.additionalData!["iv"] == null) {
-
           return;
         }
-        
+
         // Se asegura que las instituciones esten cargadas
         GlobalMemory.to.haveInstitutions();
 
@@ -99,7 +98,8 @@ void _setupNotificationClickListener() {
           return;
         }
 
-        var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        var notification =
+            NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
         GlobalMemory.to.dataNotification = notification;
 
         logger.w("La notificacion desencriptada: ${notification.toString()}");
@@ -121,7 +121,7 @@ void _setupNotificationClickListener() {
             bool isChat = notification.comunicacionBidireccional;
             bool isPersonalAccount = GlobalMemory.to.isPersonal;
 
-              logger.i('''
+            logger.i('''
                 🚀 [NAVEGACIÓN A ${isChat ? "CHAT" : "COMUNICACION"}] → ${isChat ? "Chat bidireccional" : "Comunicación regular"} 
                 Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: ${isChat ? "true" : "false"}
                 📱 Estado: Dashboard registrado y funcionando
@@ -143,12 +143,11 @@ void _setupNotificationClickListener() {
               idAccessType: notification.idAccessType,
               idPersonaRepresentante: notification.idpersonaRepresentante,
               idPersonaEstudiante: notification.idpersonaEstudiante,
-              idpersona: notification.idpersona,  
+              idpersona: notification.idpersona,
               idRol: notification.idRol,
               gotoChat: isChat,
               nombreChatPartner: notification.nombreChatPartner ?? "",
             );
-
           } else {
             logger.w('''
             ⚠️ [NAVEGACIÓN] Tab no es comunicación: ${notification.tab}
@@ -175,7 +174,8 @@ void _setupNotificationClickListener() {
             token = Get.find<DashboardController>().modules.token;
           }
         } catch (tokenError) {
-          logger.w('⚠️ No se pudo obtener token para reporte de error: $tokenError');
+          logger.w(
+              '⚠️ No se pudo obtener token para reporte de error: $tokenError');
         }
 
         saveError(
@@ -194,8 +194,8 @@ void _setupNotificationClickListener() {
 
 /// Se ejecuta cuando la app está en primer plano (visible)
 /// Actualiza la interfaz en tiempo real
-/// Agrega nuevos mensajes en chats 
-/// Refresca listas de comunicaciones 
+/// Agrega nuevos mensajes en chats
+/// Refresca listas de comunicaciones
 /// Previene duplicación de mensajes
 void _setupForegroundNotificationListener() {
   OneSignal.Notifications.addForegroundWillDisplayListener((event) {
@@ -239,8 +239,7 @@ void _setupInAppMessageListener() {
 }
 
 void _handleRepresentativeNotification(OSNotificationWillDisplayEvent event) {
-
-  if(GlobalMemory.to.isPersonal == true) {
+  if (GlobalMemory.to.isPersonal == true) {
     return;
   }
 
@@ -250,7 +249,8 @@ void _handleRepresentativeNotification(OSNotificationWillDisplayEvent event) {
     GlobalMemory.to.institution.idinstitucion,
   );
 
-  var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+  var notification =
+      NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
 
   if (notification.comunicacionBidireccional) {
     _handleBidirectionalCommunication(notification);
@@ -260,7 +260,7 @@ void _handleRepresentativeNotification(OSNotificationWillDisplayEvent event) {
 }
 
 void _handleBidirectionalCommunication(NotificationResponseModel notification) {
-    logger.i('''
+  logger.i('''
       🔥 [TIEMPO REAL - REPRESENTANTE ONLY] Procesando comunicación bidireccional:
       • Tipo datos: ${notification.datos.runtimeType}
       • ID Comunicación: ${_getCommunicationId(notification.datos)}
@@ -280,15 +280,16 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
         // ✅ PROTECCIÓN ANTI-DUPLICACIÓN PARA REPRESENTANTES: Verificar que el mensaje no esté ya presente
         final mensajeId = comunication.respuestas?[0].id;
         final mensajeComentario = comunication.respuestas?[0].comentario;
-        
-        final mensajeExistente = cc.respuestas.any((r) => 
-          r.id == mensajeId && r.comentario == mensajeComentario
-        );
+
+        final mensajeExistente = cc.respuestas
+            .any((r) => r.id == mensajeId && r.comentario == mensajeComentario);
 
         // ✅ PROTECCIÓN ADICIONAL: No procesar mensajes enviados por el propio usuario
-        final respuestaDocenteValue = comunication.respuestas?[0].respuestaDocente;
-        final esmiMensaje = respuestaDocenteValue == false; // false = mensaje del representante
-        
+        final respuestaDocenteValue =
+            comunication.respuestas?[0].respuestaDocente;
+        final esmiMensaje =
+            respuestaDocenteValue == false; // false = mensaje del representante
+
         if (!mensajeExistente && !esmiMensaje) {
           logger.i('''
             🔥 [CHAT EN TIEMPO REAL - REPRESENTANTE] ✅ MENSAJE AGREGADO:
@@ -330,7 +331,7 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
   // FIX ANTI-DUPLICACIÓN: REMOVIDO procesamiento del personal de aquí
   // El personal se procesa EXCLUSIVAMENTE en _handlePersonalNotification
   // Esto elimina la duplicación de mensajes del personal
-  
+
   if (notification.datos is PersonalComunication) {
     logger.i('''
 📋 [ANTI-DUPLICACIÓN] Notificación del personal detectada:
@@ -342,7 +343,8 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
 
   // ✅ FIX: Controlar refresh de chats activos para evitar múltiples procesamiento
   // REDUCIR la frecuencia de refresh para evitar sobrecarga del sistema
-  if (Get.isRegistered<ActiveChatsController>() && notification.datos is Comunication) {
+  if (Get.isRegistered<ActiveChatsController>() &&
+      notification.datos is Comunication) {
     var activeChatsController = Get.find<ActiveChatsController>();
     logger.i('''
 🔄 [CHATS ACTIVOS - REPRESENTANTE] Refrescando lista por mensaje en tiempo real
@@ -354,7 +356,6 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
 }
 
 void _handleRegularCommunication(NotificationResponseModel notification) {
-
   logger.i('''
     📢 [COMUNICACIÓN REGULAR] Procesando notificación de notificación
     📋 Tipo: Comunicación unidireccional (no chat)
@@ -381,12 +382,12 @@ void _handleRegularCommunication(NotificationResponseModel notification) {
       [COMUNICACIÓN REGULAR] ✅ Agregando comunicación:
       Flujo: HomeController.addComunication() + ComunicationsController.addComunication()
     ''');
-    
-    if(Get.isRegistered<HomeController>()) {
+
+    if (Get.isRegistered<HomeController>()) {
       hc.addComunication(notification.datos as Comunication);
     }
 
-    if(Get.isRegistered<ComunicationsController>()) {
+    if (Get.isRegistered<ComunicationsController>()) {
       cc.fetchComunications(isFirst: true);
       // cc.addComunication(notification.datos as Comunication);
     }
@@ -395,7 +396,6 @@ void _handleRegularCommunication(NotificationResponseModel notification) {
       var activeChatsController = Get.find<ActiveChatsController>();
       activeChatsController.refreshActiveChats();
     }
-
   } else {
     logger.w('''
 ⚠️ [COMUNICACIÓN REGULAR] Tab no procesado: ${notification.tab}
@@ -404,7 +404,6 @@ void _handleRegularCommunication(NotificationResponseModel notification) {
 }
 
 void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
-
   logger.i('''
       🔔 [FOREGROUND PERSONAL] Procesando notificación en primer plano:
       📧 ID: ${event.notification.notificationId}
@@ -417,9 +416,10 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
     GlobalMemory.to.institution.idinstitucion,
   );
 
-  var notification = NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
-  
-      logger.i('''
+  var notification =
+      NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+
+  logger.i('''
       📋 [FOREGROUND PERSONAL] Datos desencriptados:
       🔒 Bidireccional: ${notification.comunicacionBidireccional}
       👤 ID Persona Estudiante: ${notification.idpersonaEstudiante}
@@ -429,7 +429,8 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
   // Solo procesar notificaciones del personal aquí
   if (notification.comunicacionBidireccional) {
     bool notificacionEsPersonal = notification.datos is PersonalComunication;
-    bool controladorDeChatCargado = Get.isRegistered<PersonalComunicationChatController>();
+    bool controladorDeChatCargado =
+        Get.isRegistered<PersonalComunicationChatController>();
 
     // Solo procesar si es una PersonalComunication (no Comunication de representantes)
     if (notificacionEsPersonal && controladorDeChatCargado) {
@@ -437,16 +438,19 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
       PersonalComunication personalComunication = notification.datos;
 
       // Validar que coincidan tanto comunicación como estudiante
-      bool isSameCommunication = pccc.comunication.idEncabezado == personalComunication.idEncabezado;
+      bool isSameCommunication =
+          pccc.comunication.idEncabezado == personalComunication.idEncabezado;
 
       // Validar idPersonaEstudiante para evitar mensajes cruzados
-      bool isSameStudent = true; // Por defecto true para no romper funcionamiento existente
-      if (notification.idpersonaEstudiante != null && pccc.idPersonaEstudiante > 0) {
-
+      bool isSameStudent =
+          true; // Por defecto true para no romper funcionamiento existente
+      if (notification.idpersonaEstudiante != null &&
+          pccc.idPersonaEstudiante > 0) {
         // Convertir a int de forma segura para evitar error de tipo
         int? notificationStudentId;
         if (notification.idpersonaEstudiante is String) {
-          notificationStudentId = int.tryParse(notification.idpersonaEstudiante.toString());
+          notificationStudentId =
+              int.tryParse(notification.idpersonaEstudiante.toString());
         } else if (notification.idpersonaEstudiante is int) {
           notificationStudentId = notification.idpersonaEstudiante as int;
         }
@@ -459,16 +463,18 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
       if (isSameCommunication && isSameStudent) {
         // PROTECCIÓN ANTI-DUPLICACIÓN: Verificar que el mensaje no esté ya presente
         final mensajeId = personalComunication.respuestas?[0].id;
-        final mensajeComentario = personalComunication.respuestas?[0].comentario;
-        
-        final mensajeExistente = pccc.respuestas.any((r) => 
-          r.id == mensajeId && r.comentario == mensajeComentario
-        );
+        final mensajeComentario =
+            personalComunication.respuestas?[0].comentario;
+
+        final mensajeExistente = pccc.respuestas
+            .any((r) => r.id == mensajeId && r.comentario == mensajeComentario);
 
         // ✅ PROTECCIÓN ADICIONAL PERSONAL: No procesar mensajes enviados por el propio docente
-        final respuestaDocentePersonalValue = personalComunication.respuestas?[0].respuestaDocente;
-        final esMiMensajePersonal = respuestaDocentePersonalValue == true; // true = mensaje del docente
-        
+        final respuestaDocentePersonalValue =
+            personalComunication.respuestas?[0].respuestaDocente;
+        final esMiMensajePersonal =
+            respuestaDocentePersonalValue == true; // true = mensaje del docente
+
         if (!mensajeExistente && !esMiMensajePersonal) {
           logger.i('''
           🔥 [FOREGROUND PERSONAL - CHAT] ✅ Mensaje agregado en tiempo real:
@@ -511,7 +517,7 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
     // FIX: Validar que realmente sea una notificación del personal
     bool esNotificacionPersonal = notification.datos is PersonalComunication;
     bool usuarioEsPersonal = GlobalMemory.to.isPersonal == true;
-    
+
     logger.i('''
       📢 [FOREGROUND PERSONAL - REGULAR] Validando comunicación no bidireccional:
       📋 Tipo datos: ${notification.datos.runtimeType}
@@ -521,12 +527,13 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
     ''');
 
     // ✅ SOLO procesar si cumple AMBAS condiciones
-    if (esNotificacionPersonal && usuarioEsPersonal && Get.isRegistered<PersonalComunicationController>()) {
+    if (esNotificacionPersonal &&
+        usuarioEsPersonal &&
+        Get.isRegistered<PersonalComunicationController>()) {
       var pcc = Get.find<PersonalComunicationController>();
       PersonalComunication com = notification.datos;
 
-        pcc.addComunication(com);
-
+      pcc.addComunication(com);
     } else {
       logger.w('''
         🚫 [FOREGROUND PERSONAL - REGULAR] Notificación ignorada:
@@ -538,7 +545,7 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
       ''');
     }
 
-      // Refrescar la lista de chats activos para docentes
+    // Refrescar la lista de chats activos para docentes
     if (Get.isRegistered<ActiveChatsController>()) {
       var activeChatsController = Get.find<ActiveChatsController>();
       logger.i('''
@@ -547,10 +554,7 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
       ''');
       activeChatsController.refreshActiveChats();
     }
-
   }
-
-
 }
 
 /// Desencripta los datos de notificación usando AES-CBC
@@ -617,18 +621,18 @@ Future<void> setDeviceId() async {
 }
 
 /// Obtiene el ID de comunicación de forma segura según el tipo de objeto
-/// 
+///
 /// [comunicationData] Objeto de comunicación (Comunication o PersonalComunication)
-/// 
+///
 /// Returns: String con el ID de la comunicación o "Sin ID" si no se puede obtener
 String _getCommunicationId(dynamic comunicationData) {
   if (comunicationData == null) return "Sin datos";
-  
+
   // Para PersonalComunication (docentes/personal)
   if (comunicationData is PersonalComunication) {
     return comunicationData.idEncabezado?.toString() ?? "Sin idEncabezado";
   }
-  // Para Comunication (representantes/estudiantes) 
+  // Para Comunication (representantes/estudiantes)
   else if (comunicationData is Comunication) {
     return comunicationData.id?.toString() ?? "Sin id";
   }
