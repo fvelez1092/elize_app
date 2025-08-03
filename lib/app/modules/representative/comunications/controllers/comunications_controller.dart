@@ -81,13 +81,13 @@ class ComunicationsController extends GetxController {
       if (!Get.isRegistered<ComunicationsController>()) {
         return null; // Retornar null si el controlador no está disponible
       }
-      
+
       final controller = Get.find<ComunicationsController>();
       final categoriasDisponibles = controller.categoriasData;
 
       final categoriaEnviados = categoriasDisponibles.firstWhereOrNull(
           (item) => item.nombre?.toLowerCase().contains('enviado') == true);
-          
+
       return categoriaEnviados?.id;
     } catch (e) {
       return null;
@@ -104,7 +104,7 @@ class ComunicationsController extends GetxController {
       if (!Get.isRegistered<ComunicationsController>()) {
         return null; // Retornar null si el controlador no está disponible
       }
-      
+
       final controller = Get.find<ComunicationsController>();
       final categoriasDisponibles = controller.categoriasData;
 
@@ -165,12 +165,12 @@ class ComunicationsController extends GetxController {
         // Si el controlador no está disponible, usar fallback inmediatamente
         return _getFallbackCategoryName(categoriaId);
       }
-      
+
       final controller = Get.find<ComunicationsController>();
       final categoriasDisponibles = controller.categoriasData;
 
-      final categoria = categoriasDisponibles.firstWhereOrNull(
-          (item) => item.id == categoriaId);
+      final categoria = categoriasDisponibles
+          .firstWhereOrNull((item) => item.id == categoriaId);
 
       if (categoria != null && categoria.nombre != null) {
         return categoria.nombre!;
@@ -186,7 +186,6 @@ class ComunicationsController extends GetxController {
 
   @override
   void onInit() {
-    
     scrollController = ScrollController();
 
     scrollController.addListener(() async {
@@ -195,9 +194,10 @@ class ComunicationsController extends GetxController {
         if (!Get.isRegistered<ComunicationsController>()) {
           return;
         }
-        
-        if (scrollController.hasClients && 
-            scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+
+        if (scrollController.hasClients &&
+            scrollController.position.pixels ==
+                scrollController.position.maxScrollExtent) {
           if (isLoading.value || noMoreData) {
             return;
           }
@@ -222,7 +222,6 @@ class ComunicationsController extends GetxController {
       // Continuar con el resto aunque falle fetchFilters
       fetchComunications(isFirst: true);
     });
-    
   }
 
   @override
@@ -237,7 +236,7 @@ class ComunicationsController extends GetxController {
   /// sincronizado con el ciclo de frames del widget.
   Future<void> _esperarNotificaciones() async {
     final completer = Completer<void>();
-    
+
     void _checkController() {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         try {
@@ -260,7 +259,6 @@ class ComunicationsController extends GetxController {
           if (!completer.isCompleted) {
             completer.complete();
           }
-          
         } catch (e) {
           if (!completer.isCompleted) {
             completer.completeError(e);
@@ -268,10 +266,10 @@ class ComunicationsController extends GetxController {
         }
       });
     }
-    
+
     // Iniciar la verificación
     _checkController();
-    
+
     // Retornar el future que se completará cuando el controller esté listo
     return completer.future;
   }
@@ -288,7 +286,7 @@ class ComunicationsController extends GetxController {
         return;
       }
 
-      _esperarNotificaciones(); 
+      _esperarNotificaciones();
 
       if (isFirst) {
         page = 1;
@@ -299,9 +297,7 @@ class ComunicationsController extends GetxController {
       var response = await getComunications();
 
       if (response.ok) {
-
         if (response.datos!.isNotEmpty) {
-
           if (page == 1) {
             allComunications.clear();
           }
@@ -310,7 +306,6 @@ class ComunicationsController extends GetxController {
           }
 
           allComunications.addAll(response.datos!);
-
         } else {
           // Si no hay datos y es la primera página, limpiar la lista
           if (page == 1) {
@@ -358,7 +353,7 @@ class ComunicationsController extends GetxController {
       if (!Get.isRegistered<ComunicationsController>()) {
         return;
       }
-      
+
       // Reiniciar paginación y datos
       page = 1;
       noMoreData = false;
@@ -371,7 +366,8 @@ class ComunicationsController extends GetxController {
         }
       } catch (e) {
         // ScrollController ya fue destruido, ignorar el error
-        _logger.w('ScrollController ya destruido durante fetchOnchangeFilters: $e');
+        _logger.w(
+            'ScrollController ya destruido durante fetchOnchangeFilters: $e');
       }
 
       // Hacer fetch con los filtros aplicados
@@ -463,7 +459,7 @@ class ComunicationsController extends GetxController {
         archivo: fileSelected.value != 0 ? fileSelected.value : null,
         estado: stateSelected.value != 0 ? stateSelected.value : null,
         idPeriodo: dashboardController.representativeSelected!.idperiodo,
-        idPersonaValidacion: GlobalMemory.to.institution.idpersona, // ✅ NUEVO: Enviar idPersonaValidacion
+        idPersonaValidacion: GlobalMemory.to.institution.idpersona,
         token: dashboardController.modules.token);
   }
 
@@ -509,7 +505,6 @@ class ComunicationsController extends GetxController {
 
   void onTapComunication(
       {required Comunication comunication, bool goTochat = false}) async {
-
     if (Get.focusScope != null) {
       Get.focusScope!.unfocus();
     }
@@ -520,15 +515,13 @@ class ComunicationsController extends GetxController {
     var updatedComunication = comunication.copyWith(visto: true);
 
     // Encontrar el índice del elemento original en la lista
-    int index = allComunications.indexWhere((element) => element.id == comunication.id);
+    int index =
+        allComunications.indexWhere((element) => element.id == comunication.id);
 
     if (index != -1) {
-
       if (!goTochat) {
-
         // Reemplazar el elemento original con el nuevo
         allComunications[index] = updatedComunication;
-
       } else {
         // Reemplazar el elemento nuevo con el original
         updatedComunication = allComunications[index];
@@ -539,7 +532,7 @@ class ComunicationsController extends GetxController {
 
       // Usar la instancia actualizada para el resto del método
       comunication = updatedComunication;
-    } 
+    }
 
     // dontReadComunications.refresh();
     // si ya existe la pagina de comunication detail borrala y crea una nueva
@@ -547,29 +540,24 @@ class ComunicationsController extends GetxController {
     if (goTochat) {
       // FIX: No reusar controllers que pueden estar destruidos
       // Siempre crear una nueva instancia del chat
+      if (Get.isRegistered<ComunicationChatController>()) {
+        // Eliminar el controlador anterior si existe para evitar conflictos
+        await Get.delete<ComunicationChatController>();
+      }
+
       SchedulerBinding.instance.addPostFrameCallback((_) {
-
-        if (Get.isRegistered<ComunicationChatController>()) {
-          // Eliminar el controlador anterior si existe para evitar conflictos
-          Get.delete<ComunicationChatController>();
-        }
-
         // Navegar siempre creando un nuevo controlador
         Get.toNamed(Routes.comunicationChat, arguments: comunication);
       });
-
     } else {
-
       SchedulerBinding.instance.addPostFrameCallback((_) {
+        // FIX: Aplicar la misma lógica para evitar controllers destruidos
+        if (Get.isRegistered<ComunicationDetailController>()) {
+          Get.delete<ComunicationDetailController>();
+        }
 
-      // FIX: Aplicar la misma lógica para evitar controllers destruidos
-      if (Get.isRegistered<ComunicationDetailController>()) {
-        Get.delete<ComunicationDetailController>();
-      }
-      
         Get.toNamed(Routes.comunicationDetail, arguments: comunication);
       });
-
     }
 
     GlobalMemory.to.dataNotification = null;
@@ -654,7 +642,7 @@ class ComunicationsController extends GetxController {
   Future<List<Comunication>> fetchAllComunicationsForActiveChats() async {
     try {
       _logger.i('🌐 FETCHING COMUNICACIONES PARA ACTIVE CHATS...');
-      
+
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         _logger.i('❌ Sin conexión a internet');
@@ -682,7 +670,7 @@ class ComunicationsController extends GetxController {
 
       if (response.ok == true) {
         final datos = response.datos;
-        
+
         // 🐛 DEBUG: Mostrar detalles de las primeras 3 comunicaciones
         if (datos != null && datos.isNotEmpty) {
           _logger.i('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
@@ -704,7 +692,7 @@ class ComunicationsController extends GetxController {
                          puedeResponder = ${comm.respuesta == true} && ${comm.enviarRespuesta == true} = ${comm.puedeResponder}''');
           }
         }
-        
+
         return response.datos ?? [];
       } else {
         _logger.e('❌ Error en la respuesta: ${response.observacion}');

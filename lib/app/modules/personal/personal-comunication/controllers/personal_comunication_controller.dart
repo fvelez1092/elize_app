@@ -14,8 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 
-final _logger = Logger();
-
 class PersonalComunicationController extends GetxController {
   final searchController = TextEditingController();
   final searchControllerPerso = TextEditingController();
@@ -48,8 +46,10 @@ class PersonalComunicationController extends GetxController {
   FilterComunicationProvider fp;
   PersonalComunicationProvider pc;
   FilterComunication? filterComunication;
-  RxList<PersonalComunication> comunicationsRepre = <PersonalComunication>[].obs;
-  RxList<PersonalComunication> comunicationsPerso = <PersonalComunication>[].obs;
+  RxList<PersonalComunication> comunicationsRepre =
+      <PersonalComunication>[].obs;
+  RxList<PersonalComunication> comunicationsPerso =
+      <PersonalComunication>[].obs;
   final categorySelectedRepre = 0.obs;
   final categorySelectedPerso = 0.obs;
   final typeSelectedRepre = 0.obs;
@@ -80,12 +80,11 @@ class PersonalComunicationController extends GetxController {
       .firstWhere((element) => element.id == 7)
       .modulosDetalle!
       .map((e) => e.tipo?.capitalizeFirst! ?? "desconocido")
-      .toList().obs;
+      .toList()
+      .obs;
 
   bool get isPersonal =>
-    aux.length == 1
-      ? aux[0].toLowerCase() == 'personal'
-      : isPerso.value == 1;
+      aux.length == 1 ? aux[0].toLowerCase() == 'personal' : isPerso.value == 1;
 
   @override
   void onInit() async {
@@ -99,9 +98,10 @@ class PersonalComunicationController extends GetxController {
         if (!Get.isRegistered<PersonalComunicationController>()) {
           return;
         }
-        
+
         if (scrollController1.hasClients &&
-            scrollController1.position.pixels == scrollController1.position.maxScrollExtent) {
+            scrollController1.position.pixels ==
+                scrollController1.position.maxScrollExtent) {
           if (isLoadingRepre.value || noMoreData) {
             return;
           }
@@ -121,9 +121,10 @@ class PersonalComunicationController extends GetxController {
           if (!Get.isRegistered<PersonalComunicationController>()) {
             return;
           }
-          
+
           if (scrollController2.hasClients &&
-              scrollController2.position.pixels == scrollController2.position.maxScrollExtent) {
+              scrollController2.position.pixels ==
+                  scrollController2.position.maxScrollExtent) {
             if (isLoadingPerso.value || noMoreDataPerso) {
               return;
             }
@@ -171,9 +172,9 @@ class PersonalComunicationController extends GetxController {
       if (!Get.isRegistered<PersonalComunicationController>()) {
         return;
       }
-      
+
       isLoadingFilterChange.value = true;
-      
+
       if (isPersonal) {
         try {
           if (scrollController2.hasClients) {
@@ -196,9 +197,7 @@ class PersonalComunicationController extends GetxController {
         await fetchComunicationsRepre(isFirst: true);
       }
     } catch (e) {
-
-        _logger.e(e);
-      
+      _logger.e(e);
     } finally {
       isLoadingFilterChange.value = false;
     }
@@ -217,7 +216,7 @@ class PersonalComunicationController extends GetxController {
   Future<void> fetchFilters() async {
     try {
       isLoadingFilters.value = true;
-      
+
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         showSnackBar('¡No tienes conexión a internet!',
@@ -262,9 +261,7 @@ class PersonalComunicationController extends GetxController {
     }
   }
 
-   
- 
-   /// Añade una nueva comunicación a la lista en tiempo real
+  /// Añade una nueva comunicación a la lista en tiempo real
   ///
   /// [com] La comunicación a añadir
   ///
@@ -279,54 +276,55 @@ class PersonalComunicationController extends GetxController {
         🔍 isPersonal: ${com.isPersonal}
         👤 Contexto controlador: PersonalComunicationController
         📂 Asunto: "${com.asunto ?? "Sin asunto"}"
-        🎯 Estrategia: Agregar según contexto y filtros activos
+        🎯 Estrategia: Agregar según contexto y filtros
+        Nuevo?: ${com.isRecibido ? "Sí" : "No"}
       ''');
-      
+
       // En el contexto del PersonalComunicationController, la lógica debería ser:
       // - Si estamos en la pestaña personal -> agregar a comunicationsPerso
       // - Si estamos en la pestaña representante -> agregar a comunicationsRepre
       // - El valor com.isPersonal puede no ser confiable desde notificaciones
-      
+
       bool agregadoAPersonal = false;
       bool agregadoARepresentante = false;
-      
+
       // Verificar si se debe agregar a comunicaciones del personal
       if (com.vieneDePersonal == 1) {
-         bool exists = comunicationsPerso.any((c) => c.idEncabezado == com.idEncabezado);
-         
-         if (!exists) {
-           
-           comunicationsPerso.insert(0, com);
-           comunicationsPerso.refresh();
-           agregadoAPersonal = true;
+        bool exists =
+            comunicationsPerso.any((c) => c.idEncabezado == com.idEncabezado);
 
-         } 
-       }
-      
-       // Verificar si se debe agregar a comunicaciones del representante
-       if (com.vieneDePersonal == 0) {
-         bool exists = comunicationsRepre.any((c) => c.idEncabezado == com.idEncabezado);
-         
-         if (!exists) {
-           // ✅ No existe - agregar nueva comunicación
-           comunicationsRepre.insert(0, com);
-           comunicationsRepre.refresh();
-           agregadoARepresentante = true;
-         } 
-       }
-      
+        if (!exists) {
+          comunicationsPerso.insert(0, com);
+          comunicationsPerso.refresh();
+          agregadoAPersonal = true;
+        }
+      }
+
+      // Verificar si se debe agregar a comunicaciones del representante
+      if (com.vieneDePersonal == 0) {
+        bool exists =
+            comunicationsRepre.any((c) => c.idEncabezado == com.idEncabezado);
+
+        if (!exists) {
+          // ✅ No existe - agregar nueva comunicación
+          comunicationsRepre.insert(0, com);
+          comunicationsRepre.refresh();
+          agregadoARepresentante = true;
+        }
+      }
+
       if (agregadoAPersonal || agregadoARepresentante) {
-         // Solo usar las actualizaciones necesarias
-         _logger.i('''
+        // Solo usar las actualizaciones necesarias
+        _logger.i('''
            🎉 [ADD COMUNICATION] Comunicación procesada exitosamente:
            📊 Agregado a personal: $agregadoAPersonal
            📊 Agregado a representante: $agregadoARepresentante
            🚀 UI se actualizará automáticamente con Obx()
          ''');
-       } else {
-         _logger.w('⚠️ [ADD COMUNICATION] Comunicación no agregada a ninguna lista');
-       }
-
+      } else {
+        _logger.w(
+            '⚠️ [ADD COMUNICATION] Comunicación no agregada a ninguna lista');
+      }
     } catch (e) {
       _logger.e('❌ Error agregando comunicación: $e');
     }
@@ -350,7 +348,6 @@ class PersonalComunicationController extends GetxController {
         page = 1;
         noMoreData = false;
         comunicationsRepre.clear();
-
       } else {
         page++;
         // poner el scroll un poquito mas abajo
@@ -375,13 +372,13 @@ class PersonalComunicationController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
-
         if (response.datos!.isNotEmpty) {
           if (page == 1) {
             comunicationsRepre.clear();
           }
-          for(var com in response.datos!){
-            _logger.w("La comunicación ${com.idEncabezado} tiene visto: ${com.visto} Asunto: ${com.asunto}");
+          for (var com in response.datos!) {
+            _logger.w(
+                "La comunicación ${com.idEncabezado} tiene visto: ${com.visto} Asunto: ${com.asunto}");
           }
           comunicationsRepre.addAll(response.datos!);
           if (response.datos!.length < 10) {
@@ -398,7 +395,6 @@ class PersonalComunicationController extends GetxController {
           noMoreData = true;
         }
       } else {
-
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -413,10 +409,10 @@ class PersonalComunicationController extends GetxController {
         • Página intentada: $page
         • StackTrace: ${s.toString().substring(0, 200)}...
       ''');
-      
+
       if (kDebugMode) {
-        print('❌ Error en fetchComunicationsRepre: $e');
-        print('📍 StackTrace: $s');
+        _logger.e('''❌ Error en fetchComunicationsRepre: $e'
+        📍 StackTrace: $s''');
       }
       if (!isFirst) {
         page--;
@@ -549,7 +545,7 @@ class PersonalComunicationController extends GetxController {
  • Observación: ${response.observacion ?? "Sin observación específica"}
  • Página intentada: $pagePerso
         ''');
-        
+
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -564,11 +560,7 @@ class PersonalComunicationController extends GetxController {
  • Página intentada: $pagePerso
  • StackTrace: ${s.toString().substring(0, 200)}...
       ''');
-      
-      if (kDebugMode) {
-        print('❌ Error en fetchComunicationsPerso: $e');
-        print('📍 StackTrace: $s');
-      }
+
       if (!isFirst) {
         pagePerso--;
       }
@@ -704,9 +696,7 @@ class PersonalComunicationController extends GetxController {
         return [];
       }
     } catch (e) {
-      if (kDebugMode) {
-        print('Error obteniendo comunicaciones para chats activos: $e');
-      }
+      _logger.e('Error obteniendo comunicaciones para chats activos: $e');
       return [];
     }
   }

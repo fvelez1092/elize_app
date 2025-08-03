@@ -3,10 +3,6 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
-
-Logger _logger = Logger();
-
 
 class TagComunicationWidget extends StatelessWidget {
   const TagComunicationWidget(
@@ -14,14 +10,16 @@ class TagComunicationWidget extends StatelessWidget {
 
   final PersonalComunication? com;
   final bool showPrioComplete;
-  
+
   @override
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 5,
       runSpacing: 5,
       children: [
-        if (com?.categoria?.toLowerCase() == "recibidos" && com?.visto != null && com?.visto != true)
+        if (com?.categoria?.toLowerCase() == "recibidos" &&
+            com?.visto != null &&
+            com?.visto != true)
           Container(
             decoration: BoxDecoration(
               borderRadius:
@@ -163,7 +161,9 @@ class TagComunicationWidget extends StatelessWidget {
                   color: Get.theme.colorScheme.onSurface),
             ),
           ),
-        if (showPrioComplete && com?.idprioridad != null && [2, 3].contains(com?.idprioridad))
+        if (showPrioComplete &&
+            com?.idprioridad != null &&
+            [2, 3].contains(com?.idprioridad))
           // Icon(
           //   // comunication.prioridadComunicacion == PrioridadComunicacion.urgente ? Icons.error :
           //   com?.idprioridad == 2 ? Icons.warning : Icons.error,

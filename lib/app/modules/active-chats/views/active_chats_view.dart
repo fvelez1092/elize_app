@@ -4,7 +4,7 @@ import 'package:elize/app/modules/active-chats/widgets/active_chat_item_widget.d
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
+//import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -93,7 +93,7 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
                         final comunicacion = controller.activeChats[index];
                         return ActiveChatItemWidget(
                           comunicacion: comunicacion,
-                          onTap: () => controller.openChat(comunicacion), 
+                          onTap: () => controller.openChat(comunicacion),
                         );
                       },
                     ),
@@ -111,88 +111,87 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
     );
   }
 
-  Widget _buildStatsBar() {
-    return Obx(() {
-      final stats = controller.estadisticas;
+  // Widget _buildStatsBar() {
+  //   return Obx(() {
+  //     final stats = controller.estadisticas;
 
-      return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Get.theme.colorScheme.primaryContainer.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: Get.theme.colorScheme.outline.withOpacity(0.1),
-          ),
-        ),
-        child: Row(
-          children: [
-            // Total de chats
-            Expanded(
-              child: _buildStatItem(
-                icon: Icons.chat_bubble_outline,
-                label: "Total",
-                value: "${stats['total']}",
-                color: Get.theme.colorScheme.primary,
-              ),
-            ),
+  //     return Container(
+  //       padding: const EdgeInsets.all(16),
+  //       decoration: BoxDecoration(
+  //         color: Get.theme.colorScheme.primaryContainer.withOpacity(0.1),
+  //         borderRadius: BorderRadius.circular(12),
+  //         border: Border.all(
+  //           color: Get.theme.colorScheme.outline.withOpacity(0.1),
+  //         ),
+  //       ),
+  //       child: Row(
+  //         children: [
+  //           // Total de chats
+  //           Expanded(
+  //             child: _buildStatItem(
+  //               icon: Icons.chat_bubble_outline,
+  //               label: "Total",
+  //               value: "${stats['total']}",
+  //               color: Get.theme.colorScheme.primary,
+  //             ),
+  //           ),
 
-            // Chats sin leer
-            // Expanded(
-            //   child: _buildStatItem(
-            //     icon: Icons.mark_chat_unread,
-            //     label: "Sin leer",
-            //     value: "${stats['sinLeer']}",
-            //     color: ColorsApp.warning,
-            //   ),
-            // ),
+  //           // Chats sin leer
+  //           // Expanded(
+  //           //   child: _buildStatItem(
+  //           //     icon: Icons.mark_chat_unread,
+  //           //     label: "Sin leer",
+  //           //     value: "${stats['sinLeer']}",
+  //           //     color: ColorsApp.warning,
+  //           //   ),
+  //           // ),
 
-            // Chats con mensajes
-            Expanded(
-              child: _buildStatItem(
-                icon: Icons.forum,
-                label: "Con mensajes",
-                value: "${stats['conMensajes']}",
-                color: ColorsApp.success,
-              ),
-            ),
-          ],
-        ),
-      );
-    });
-  }
+  //           // Chats con mensajes
+  //           Expanded(
+  //             child: _buildStatItem(
+  //               icon: Icons.forum,
+  //               label: "Con mensajes",
+  //               value: "${stats['conMensajes']}",
+  //               color: ColorsApp.success,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     );
+  //   });
+  // }
 
-  Widget _buildStatItem({
-    required IconData icon,
-    required String label,
-    required String value,
-    required Color color,
-  }) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          color: color,
-          size: 20,
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 11,
-            color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
-          ),
-        ),
-      ],
-    );
-  }
-
+  //Widget _buildStatItem({
+  //  required IconData icon,
+  //  required String label,
+  //  required String value,
+  //  required Color color,
+  //}) {
+  //  return Column(
+  //    mainAxisSize: MainAxisSize.min,
+  //    children: [
+  //      Icon(
+  //        icon,
+  //        color: color,
+  //        size: 20,
+  //      ),
+  //      const SizedBox(height: 4),
+  //      Text(
+  //        value,
+  //        style: TextStyle(
+  //          fontSize: 16,
+  //          fontWeight: FontWeight.bold,
+  //          color: color,
+  //        ),
+  //      ),
+  //      Text(
+  //        label,
+  //        style: TextStyle(
+  //          fontSize: 11,
+  //          color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+  //        ),
+  //      ),
+  //    ],
+  //  );
+  //}
 }

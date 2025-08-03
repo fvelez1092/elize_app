@@ -3,6 +3,10 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
+import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
+import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
+import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:logger/logger.dart';
 import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/personal/individual-chats-list/controllers/individual_chats_controller.dart';
@@ -112,7 +116,7 @@ class DashboardController extends GetxController {
     super.onReady();
   }
 
-  /// Abre una comunicación desde una notificación
+  /// Abre una comunicación desde una notificación - REFACTORIZADA
   ///
   /// [tab] El tab de la notificación (comunicacion o chat)
   /// [idRepresentante] El id del representante (antes era idRepresentative)
@@ -134,255 +138,333 @@ class DashboardController extends GetxController {
   }) async {
     GlobalMemory memoriaGlobal = GlobalMemory.to;
 
-    bool esRepresentante = 
-    !memoriaGlobal.isPersonal && !GlobalMemory.to.isStudent;
     bool esPersonal = memoriaGlobal.isPersonal;
+    bool esEstudiante = memoriaGlobal.isStudent;
+    bool esRepresentante = !esPersonal && !esEstudiante;
 
+    // 👥 ES REPRESENTANTE?
     if (esRepresentante) {
-      int? idEstudianteSeleccionado = memoriaGlobal.haveIdRepresentative();
-      int? idEstudianteNotificacion = idPersonaEstudiante;
+      await _handleRepresentativeNotification(
+        c: c,
+        gotoChat: gotoChat,
+        idPersonaEstudiante: idPersonaEstudiante,
+        memoriaGlobal: memoriaGlobal,
+      );
+    }
+    // 👨‍🏫 ES PERSONAL?
+    else if (esPersonal) {
+      await _handlePersonalNotification(
+        c: c,
+        gotoChat: gotoChat,
+        idAccessType: idAccessType,
+        idPersonaEstudiante: idPersonaEstudiante,
+        idPersonaRepresentante: idPersonaRepresentante,
+        nombreChatPartner: nombreChatPartner,
+      );
+    }
+    // 🎓 ES ESTUDIANTE?
+    else if (esEstudiante) {
+      _handleStudentNotification(c: c, gotoChat: gotoChat);
+    }
 
-      logger.w('''
-           [DASHBOARD] Cambio de representado:
-           Estudiante actual: $idEstudianteSeleccionado
-           Estudiante notificación: $idEstudianteNotificacion
-           ${idEstudianteNotificacion != idEstudianteSeleccionado? "Procesando cambio de representado" : "No es necesario cambiar representado"}
-        ''');
+    // Limpiar notificación procesada
+    GlobalMemory.to.dataNotification = null;
+  }
 
-      // si el estudiante de la notificacion es diferente al estudiante
-      // representado actualmente, se debe cambiar el representado
-      if (idEstudianteNotificacion != idEstudianteSeleccionado) {
+  /// Maneja notificaciones para representantes
+  Future<void> _handleRepresentativeNotification({
+    required dynamic c,
+    required bool gotoChat,
+    required int? idPersonaEstudiante,
+    required GlobalMemory memoriaGlobal,
+  }) async {
+    int? idEstudianteSeleccionado = memoriaGlobal.haveIdRepresentative();
+    int? idEstudianteNotificacion = idPersonaEstudiante;
 
-        final listaDeEstudiantes = memoriaGlobal.representatives!;
+    // Es un estudiante diferente al seleccionado?
+    if (idEstudianteNotificacion != idEstudianteSeleccionado) {
+      await _changeRepresentativeStudent(
+          c, gotoChat, idEstudianteNotificacion!, memoriaGlobal);
+      return; // Salir después del cambio
+    }
 
-        var estudianteObjetivo = listaDeEstudiantes.firstWhere((estudiante) =>
-            estudiante.idpersonaEstudiante == idEstudianteNotificacion);
+    // mismo estudiante, continuar...
+    if (gotoChat) {
+      // ESTÁ ABIERTO EL CHAT? (controlador activo)
+      final chatAbierto = Get.isRegistered<ComunicationChatController>();
 
-        try {
-          var response = await fetchInitialData(
-            idpersonaEstudiante: estudianteObjetivo.idpersonaEstudiante,
-            idperiodo: estudianteObjetivo.idperiodo,
-            idinstitucion: memoriaGlobal.institution.idinstitucion,
-            idpersona: memoriaGlobal.institution.idpersona,
-            idtipoAcceso: memoriaGlobal.accessType.idtipoAcceso,
-            tipoAcceso: memoriaGlobal.accessType.tipoAcceso,
-            serie: memoriaGlobal.userIdDevice ?? "",
-            indexRol: null,
-          );
+      if (chatAbierto) {
+        final chatController = Get.find<ComunicationChatController>();
+        final mismoChat = chatController.comunication.id == c.id;
 
-          if (response.ok) {
-            if (response.recuperacion) {
-              return Get.offAndToNamed(Routes.confirmPassword);
-            }
-
-            // Guardar temporalmente los datos de navegación
-            final tempComunication = c;
-            final tempGotoChat = gotoChat;
-
-            // Navegar al dashboard y diferir la navegación a la comunicación
-            Get.offAllNamed(Routes.dashboard, arguments: response)!.then((_) {
-              // Usar SchedulerBinding para ejecutar después del próximo frame
-              SchedulerBinding.instance.addPostFrameCallback((_) {
-                try {
-                  // Refrescar HomeController después del cambio de representado
-                  // Esto asegura que las actividades pendientes se actualicen correctamente
-                  if (Get.isRegistered<HomeController>()) {
-                    Get.find<HomeController>().onRefreshData();
-                  }
-                  
-                    Get.find<ComunicationsController>().onTapComunication(
-                      comunication: tempComunication,
-                      goTochat: tempGotoChat,
-                    );
-                  
-                } catch (e) {
-                  logger.e(
-                      'Error al navegar a comunicación después del cambio de representado: $e');
-                  showSnackBar('Error al abrir la comunicación',
-                      type: TypeSnackBar.error);
-                }
-              });
-            });
-          } else {
-            if (response.exit == true && GlobalMemory.to.isLogout == false) {
-              logout(text: response.observacion);
-            } else {
-              showSnackBar(response.observacion, type: TypeSnackBar.warning);
-            }
-            return; // Salir si hay error al cambiar representado
-          }
-        } catch (e, s) {
-          logger.e('''Error al cargar los módulos: $e
-          Stack trace -> $s''');
-          showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
-          saveError(
-              action: "get",
-              error: e.toString(),
-              stackTrace: s.toString(),
-              proceso:
-                  "goToComunicationFromNotification getModules change representante dashboard",
-              token: modules.token);
-        }
-        return; // Salir si hubo error al cambiar representado
-      } else {
-        // El estudiante ya es el correcto, procesar comunicación normalmente1
-        logger.i('''
-        ✅ [REPRESENTADO CORRECTO] No es necesario cambiar representado:
-        📧 Estudiante actual: $idEstudianteSeleccionado
-        📧 Estudiante notificación: $idPersonaEstudiante
-        🎯 Procesando comunicación directamente
-        ''');
-      }
-
-      Get.find<ComunicationsController>()
-          .onTapComunication(comunication: c, goTochat: gotoChat);
-
-      // remove notification
-      GlobalMemory.to.dataNotification = null;
-    } else if (esPersonal) {
-      // primero tengo que validar si estoy en este mismo tipo de acceso, ya que actulmente solo me llegan notificacion para el repre o el student
-      if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
-        // Esta sección estaba comentada, pretendía manejar el caso cuando un personal/docente
-        // recibía una notificación pero necesitaba cambiar su tipo de acceso para procesarla correctamente. Específicamente:
-        // Cambiaba el tipo de acceso del personal al tipo requerido por la notificación
-        // Recargaba los módulos con el nuevo tipo de acceso
-        // Navegaba a la comunicación después de recargar
-      } else {
-        // Esta sección estaba comentada, pretendía manejar el caso cuando un personal/docente
-        // recibía una notificación pero necesitaba cambiar su rol para procesarla correctamente:
-        // Verificaba si el rol actual era diferente al requerido por la notificación
-        // Recargaba los módulos con el nuevo rol
-        // Navegaba a la comunicación después de recargar
-
-        if (Get.focusScope != null) {
-          Get.focusScope!.unfocus();
-        }
-
-        if (!gotoChat) {
-          // 📧 COMUNICACIÓN REGULAR - Navegar al detalle de la comunicación
-          if (c is PersonalComunication) {
-            // Comunicación regular del personal - ir al detalle
-            Get.toNamed(Routes.personalComunicationDetail, arguments: {
-              "comunication": c,
-              "isPersonal": c.isPersonal
-              // Antes era True. Yo lo cambié por diferencias con el detalle de comunicación usual
-            });
-          } else {
-            // Si por alguna razón llega otro tipo, mostrar error
-            showSnackBar("Tipo de comunicación no reconocido",
-                type: TypeSnackBar.error);
-          }
+        if (mismoChat) {
+          // es el mismo chat abierto
+          logger.i('[DASHBOARD] Chat ya abierto para la misma comunicación');
+          return;
         } else {
-          // 💬 CHAT BIDIRECCIONAL - Navegar al chat activo
-          if (c is PersonalComunication) {
-            PersonalComunication comunicacion = c;
-
-            logger.i('''
-            🔍 [DASHBOARD] NAVEGACIÓN DESDE NOTIFICACIÓN (PERSONAL):
-              📊 DATOS RECIBIDOS:
-                  • idPersonaEstudiante: $idPersonaEstudiante
-                  • idPersonaRepresentante: $idPersonaRepresentante
-                  • idpersona: $idpersona
-                  • idRol: $idRol
-                  • comunicacion.asunto: "${comunicacion.asunto}"
-                ''');
-
-            // Si no viene en idPersonaEstudiante, extraer del primer destinatario válido
-            if (idPersonaEstudiante == null || idPersonaEstudiante == 0) {
-              final comunicacionesDetalle =
-                  comunicacion.comunicacionesDetalle ?? [];
-              if (comunicacionesDetalle.isNotEmpty) {
-                // Buscar un destinatario con idreceptor2 válido
-                try {
-                  final validDestination = comunicacionesDetalle.firstWhere(
-                    (detalle) =>
-                        detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
-                  );
-                  idPersonaEstudiante = validDestination.idreceptor2;
-                } catch (e) {
-                  // Si no hay ninguno válido, usar el primero disponible
-                  idPersonaEstudiante =
-                      comunicacionesDetalle.first.idreceptor2 ?? 0;
-                }
-              }
-            }
-
-            // Si no viene el idPersonaRepresentante, tirar error.
-            if (idPersonaRepresentante == null || idPersonaRepresentante == 0) {
-              logger.e(
-                  '❌ [DASHBOARD] No se pudo extraer idPersonaRepresentante válido');
-              showSnackBar(
-                  "Error: No se pudo identificar al representante de la comunicación",
-                  type: TypeSnackBar.error);
-
-              return;
-            }
-
-            logger.e('''
-              🔧 EXTRACCIÓN DE ID ESTUDIANTE:
-               • idPersonaEstudiante extraído: $idPersonaEstudiante
-               • comunicacionesDetalle.length: ${comunicacion.comunicacionesDetalle?.length ?? 0}
-            ''');
-
-            // ✅ NUEVA LÓGICA: Usar ComunicationChatData para navegación segura
-            if (idPersonaEstudiante != null && idPersonaEstudiante > 0) {
-              // Crear el wrapper con ambos datos necesarios
-              final chatData = ComunicationChatData(
-                comunicacion: comunicacion,
-                idPersonaEstudiante: idPersonaEstudiante,
-                idPersonaRepresentante: idPersonaRepresentante,
-                nombreChatPartner: nombreChatPartner,
-              );
-
-              logger.i(
-                  '✅ [DASHBOARD] Navegando a chat con ComunicationChatData - idPersonaEstudiante: $idPersonaEstudiante');
-
-              if (Get.isRegistered<PersonalComunicationChatController>()) {
-                // Si ya existe el controlador del chat, cerrar y reabrir con datos correctos
-                Get.back();
-                Get.toNamed(Routes.personalComunicationChat,
-                    arguments: chatData);
-              } else {
-                // Navegar a la vista de chat con los datos completos
-                Get.toNamed(Routes.personalComunicationChat,
-                    arguments: chatData);
-              }
-            } else {
-              // Error: no se pudo extraer idPersonaEstudiante
-              logger.e(
-                  '❌ [DASHBOARD] No se pudo extraer idPersonaEstudiante válido');
-
-              showSnackBar(
-                  "Error: No se pudo identificar al estudiante de la comunicación",
-                  type: TypeSnackBar.error);
-            }
-          } else {
-            // Error: intentando acceder a chat con tipo incorrecto
-            logger.e('''
-              ❌ [DASHBOARD] Error al acceder al chat:
-                • Tipo recibido:  [33m${c.runtimeType} [0m
-                • Esperado: PersonalComunication
-                • Datos: $c
-              ''');
-            showSnackBar(
-              "Error al acceder al chat - tipo de comunicación incorrecto\nTipo recibido: ${c.runtimeType}",
-              type: TypeSnackBar.error,
-            );
-          }
+          // sino, reemplaza la vista actual por la nueva
+          logger.i('[DASHBOARD] Cerrando chat actual para abrir nuevo chat');
+          Get.back();
+          await Future.delayed(const Duration(milliseconds: 500));
         }
-
-        // que se monte otra poagina luego de esta
-
-        GlobalMemory.to.dataNotification = null;
       }
     } else {
-      // si soy estudiante
-      if (!gotoChat) {
-        Get.find<ComunicationsController>()
-            .onTapComunication(comunication: c, goTochat: gotoChat);
+      final comuAbierta = Get.isRegistered<ComunicationDetailController>();
+
+      if (comuAbierta) {
+        final detailController = Get.find<ComunicationDetailController>();
+        final mismaComunicacion = detailController.comunication.id == c.id;
+
+        if (mismaComunicacion) {
+          logger.i('[DASHBOARD] Comunicación ya abierta. No hacer nada.');
+          return;
+        } else {
+          logger.i('[DASHBOARD] Cerrando comunicación actual para abrir nueva');
+          Get.back();
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
       }
-      GlobalMemory.to.dataNotification = null;
+
+      // EJECUTAR onTapComunication con variables necesarias
+      Get.find<ComunicationsController>()
+          .onTapComunication(comunication: c, goTochat: gotoChat);
     }
+  }
+
+  /// Maneja notificaciones para personal/docentes
+  Future<void> _handlePersonalNotification({
+    required dynamic c,
+    required bool gotoChat,
+    required int idAccessType,
+    required int? idPersonaEstudiante,
+    required int? idPersonaRepresentante,
+    required String? nombreChatPartner,
+  }) async {
+    // ES EL MISMO TIPO DE ACCESO?
+    if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
+      // TODO: Implementar cambio de tipo de acceso si es necesario
+      logger.w(' [DASHBOARD] Tipo de acceso diferente');
+      return;
+    }
+
+    if (Get.focusScope != null) {
+      Get.focusScope!.unfocus();
+    }
+
+    // ES UN CHAT?
+    if (gotoChat) {
+      // Se está recibiendo un tipo de datos desconocido
+      if (c is! PersonalComunication) {
+        logger.e(
+            '❌ [DASHBOARD] Tipo de comunicación incorrecto para chat personal');
+        showSnackBar(
+            "Error al acceder al chat - tipo de comunicación incorrecto",
+            type: TypeSnackBar.error);
+        return;
+      }
+
+      // ESTÁ ABIERTO EL CHAT? (controlador activo)
+      if (Get.isRegistered<PersonalComunicationChatController>()) {
+        final chatController = Get.find<PersonalComunicationChatController>();
+        final mismoChat =
+            chatController.comunication.idEncabezado == c.idEncabezado;
+
+        // ES EL MISMO CHAT ABIERTO?
+        if (mismoChat) {
+          logger.i(
+              '[DASHBOARD] Chat ya está abierto para la misma comunicación - no hacer nada');
+          return; // No hacer nada
+        } else {
+          // 🔄 REEMPLAZAR VISTA ACTUAL POR LA NUEVA
+          logger.i('[DASHBOARD] Cerrando chat actual para abrir nuevo chat');
+          Get.back(); // Cerrar chat actual
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
+      }
+      // ABRIR EL CHAT NORMALMENTE
+      await _openPersonalChat(
+          c, idPersonaEstudiante, idPersonaRepresentante, nombreChatPartner);
+    } else {
+      if (c is! PersonalComunication) {
+        logger.e(
+            '❌ [DASHBOARD] Tipo de comunicación incorrecto para detalle de comunicación');
+        showSnackBar(
+            "Error al acceder al detalle de comunicación - tipo incorrecto",
+            type: TypeSnackBar.error);
+        return;
+      }
+
+      final comuAbierta =
+          Get.isRegistered<PersonalComunicationDetailController>();
+
+      if (comuAbierta) {
+        final detailController =
+            Get.find<PersonalComunicationDetailController>();
+        final mismaComunicacion =
+            detailController.comunication.idEncabezado == c.idEncabezado;
+
+        if (mismaComunicacion) {
+          logger.i('[DASHBOARD] Comunicación ya abierta. No hacer nada.');
+          return;
+        } else {
+          logger.i('[DASHBOARD] Cerrando comunicación actual para abrir nueva');
+          Get.back();
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
+      }
+
+      // EJECUTAR onTapComunication con variables necesarias
+      Get.toNamed(Routes.personalComunicationDetail,
+          arguments: {"comunication": c, "isPersonal": c.isPersonal});
+    }
+  }
+
+  /// Maneja notificaciones para estudiantes
+  void _handleStudentNotification({
+    required dynamic c,
+    required bool gotoChat,
+  }) {
+    // 💬 ES UN CHAT? (bidireccional?)
+    if (gotoChat) {
+      // 🚫 NO HACER NADA (estudiantes no pueden abrir chats)
+      logger.i(
+          '🎓 [DASHBOARD] Los estudiantes no pueden abrir chats desde notificaciones');
+      showSnackBar("Los estudiantes no pueden acceder a chats bidireccionales",
+          type: TypeSnackBar.info);
+      return;
+    }
+
+    // 🚀 EJECUTAR onTapComunication con variables necesarias
+    Get.find<ComunicationsController>()
+        .onTapComunication(comunication: c, goTochat: gotoChat);
+  }
+
+  /// Cambia el estudiante representado y navega a la comunicación
+  Future<void> _changeRepresentativeStudent(
+    dynamic c,
+    bool gotoChat,
+    int idEstudianteNotificacion,
+    GlobalMemory memoriaGlobal,
+  ) async {
+    final listaDeEstudiantes = memoriaGlobal.representatives!;
+
+    var estudianteObjetivo = listaDeEstudiantes.firstWhere((estudiante) =>
+        estudiante.idpersonaEstudiante == idEstudianteNotificacion);
+
+    try {
+      var response = await fetchInitialData(
+        idpersonaEstudiante: estudianteObjetivo.idpersonaEstudiante,
+        idperiodo: estudianteObjetivo.idperiodo,
+        idinstitucion: memoriaGlobal.institution.idinstitucion,
+        idpersona: memoriaGlobal.institution.idpersona,
+        idtipoAcceso: memoriaGlobal.accessType.idtipoAcceso,
+        tipoAcceso: memoriaGlobal.accessType.tipoAcceso,
+        serie: memoriaGlobal.userIdDevice ?? "",
+        indexRol: null,
+      );
+
+      if (response.ok) {
+        if (response.recuperacion) {
+          return Get.offAndToNamed(Routes.confirmPassword);
+        }
+
+        // Guardar datos temporalmente
+        final tempComunication = c;
+        final tempGotoChat = gotoChat;
+
+        // 🔄 REALIZAR EL CAMBIO DE ESTUDIANTE SELECCIONADO
+        Get.offAllNamed(Routes.dashboard, arguments: response)!.then((_) async {
+          SchedulerBinding.instance.addPostFrameCallback((_) {
+            try {
+              // Refrescar HomeController
+              if (Get.isRegistered<HomeController>()) {
+                Get.find<HomeController>().onRefreshData();
+              }
+
+              final comunicationsController =
+                  Get.find<ComunicationsController>();
+
+              // 📋 ACTUALIZAR LA LISTA DE COMUNICACIONES
+              comunicationsController.fetchComunications().then((_) {
+                // 🚀 onTapComunication() con las variables necesarias
+                comunicationsController.onTapComunication(
+                  comunication: tempComunication,
+                  goTochat: tempGotoChat,
+                );
+              });
+            } catch (e) {
+              logger
+                  .e('Error al navegar después del cambio de representado: $e');
+              showSnackBar('Error al abrir la comunicación',
+                  type: TypeSnackBar.error);
+            }
+          });
+        });
+      } else {
+        if (response.exit == true && GlobalMemory.to.isLogout == false) {
+          logout(text: response.observacion);
+        } else {
+          showSnackBar(response.observacion, type: TypeSnackBar.warning);
+        }
+      }
+    } catch (e, s) {
+      logger.e('Error al cargar los módulos: $e\nStack trace -> $s');
+      showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
+      saveError(
+        action: "get",
+        error: e.toString(),
+        stackTrace: s.toString(),
+        proceso:
+            "goToComunicationFromNotification getModules change representante dashboard",
+        token: modules.token,
+      );
+    }
+  }
+
+  /// Abre un chat personal con validaciones
+  Future<void> _openPersonalChat(
+    PersonalComunication c,
+    int? idPersonaEstudiante,
+    int? idPersonaRepresentante,
+    String? nombreChatPartner,
+  ) async {
+    final controller = Get.find<PersonalComunicationController>();
+
+    PersonalComunication comunicacion = controller.comunicationsRepre
+        .firstWhere(
+            (comunication) => comunication.idEncabezado == c.idEncabezado);
+
+    // Validaciones
+    if (idPersonaEstudiante == null || idPersonaEstudiante == 0) {
+      logger.e('❌ [DASHBOARD] No se pudo extraer idPersonaEstudiante válido');
+      showSnackBar("Ocurrió un error redirigiendo al chat.",
+          type: TypeSnackBar.error);
+      return;
+    }
+
+    if (idPersonaRepresentante == null || idPersonaRepresentante == 0) {
+      logger
+          .e('❌ [DASHBOARD] No se pudo extraer idPersonaRepresentante válido');
+      showSnackBar("Ocurrió un error redirigiendo al chat.",
+          type: TypeSnackBar.error);
+      return;
+    }
+
+    // Crear datos para el chat
+    final chatData = ComunicationChatData(
+      comunicacion: comunicacion,
+      idPersonaEstudiante: idPersonaEstudiante,
+      idPersonaRepresentante: idPersonaRepresentante,
+      nombreChatPartner: nombreChatPartner,
+    );
+
+    logger.i(
+        '✅ [DASHBOARD] Navegando a chat personal - idPersonaEstudiante: $idPersonaEstudiante');
+
+    // Navegar al chat
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      Get.toNamed(Routes.personalComunicationChat, arguments: chatData);
+    });
   }
 
   // void onItemTapped(Module m) {

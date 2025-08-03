@@ -16,7 +16,7 @@ import 'package:logger/logger.dart';
 Logger _logger = Logger();
 
 /// Controlador simplificado para chat de comunicaciones de representantes
-/// 
+///
 /// FIX: Eliminada toda lógica extra de nombres anteriores y separadores
 /// Usa directamente los datos del modelo Respuesta
 class ComunicationChatController extends GetxController {
@@ -63,7 +63,8 @@ class ComunicationChatController extends GetxController {
           }
         } catch (e) {
           // ScrollController destruido, ignorar
-          _logger.w('ScrollController destruido en handleInputHeightChanged: $e');
+          _logger
+              .w('ScrollController destruido en handleInputHeightChanged: $e');
         }
       });
     }
@@ -82,7 +83,8 @@ class ComunicationChatController extends GetxController {
             );
           } catch (e) {
             // ScrollController destruido durante el delay, ignorar
-            _logger.w('ScrollController destruido en _scrollToBottom delayed: $e');
+            _logger
+                .w('ScrollController destruido en _scrollToBottom delayed: $e');
           }
         });
       }
@@ -132,7 +134,8 @@ class ComunicationChatController extends GetxController {
 
       var detail = await ccp.getChatComplete(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
@@ -141,7 +144,7 @@ class ComunicationChatController extends GetxController {
 
       _logger.w(
           "El idPersonaValidacion: ${comunication.idPersonaValidacion} pero al obtener el chat completo!");
-      
+
       if (detail.ok) {
         // FIX: Limpieza simplificada
         for (var element in messagesWidget) {
@@ -192,10 +195,9 @@ class ComunicationChatController extends GetxController {
           .remove(comunicationToRemove);
     }
 
-    var comunicationComunicationToUpdate =
-        Get.find<ComunicationsController>()
-            .allComunications
-            .firstWhereOrNull((element) => element.id == comunication.id);
+    var comunicationComunicationToUpdate = Get.find<ComunicationsController>()
+        .allComunications
+        .firstWhereOrNull((element) => element.id == comunication.id);
     if (comunicationComunicationToUpdate != null) {
       var updatedComunication =
           comunicationComunicationToUpdate.copyWith(visto: true);
@@ -230,7 +232,8 @@ class ComunicationChatController extends GetxController {
 
       var response = await ccp.sendResponseComunication(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante:dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idEmisor: comunication.idEmisor!,
           token: dashboardController.modules.token,
@@ -238,11 +241,12 @@ class ComunicationChatController extends GetxController {
           idPersonaValidacion: comunication.idPersonaValidacion,
           comentario: text);
 
-      _logger.w("El idPersonaValidacion: ${comunication.idPersonaValidacion} | en sendComunication del representante.");
+      _logger.w(
+          "El idPersonaValidacion: ${comunication.idPersonaValidacion} | en sendComunication del representante.");
 
-      if(response.ok) {
+      if (response.ok) {
         return true;
-      } else{
+      } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
         } else {
@@ -324,7 +328,6 @@ class ComunicationChatController extends GetxController {
   /// Refresca los mensajes del chat en tiempo real
   Future<void> refreshMessages() async {
     try {
-
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
         _logger.e('❌ [CHAT REFRESH] Sin conexión a internet');
@@ -333,7 +336,8 @@ class ComunicationChatController extends GetxController {
 
       var detail = await ccp.getChatComplete(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
-          idPersonaEstudiante: dashboardController.representativeSelected!.idpersonaEstudiante,
+          idPersonaEstudiante:
+              dashboardController.representativeSelected!.idpersonaEstudiante,
           idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
           idemisor: comunication.idEmisor ?? 0,
           token: dashboardController.modules.token,
@@ -341,7 +345,6 @@ class ComunicationChatController extends GetxController {
           idcomunicacion: comunication.id!);
 
       if (detail.ok) {
-
         for (var element in messagesWidget) {
           element.animationController?.dispose();
         }
@@ -350,7 +353,6 @@ class ComunicationChatController extends GetxController {
 
         respuestas = detail.datos;
         loadHistory();
-
       } else {
         _logger.e('❌ [CHAT REFRESH] Error: ${detail.observacion}');
       }

@@ -17,7 +17,6 @@ import 'package:elize/app/data/providers/representative/total_home_provider.dart
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
-import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/calendar/controllers/calendar_controller.dart';
 import 'package:elize/app/modules/representative/class-schedule/controllers/class_schedule_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
@@ -62,11 +61,11 @@ class DashboardBinding extends Bindings {
         PersonalClassRoomController(),
       );
 
-      Get.lazyPut<PersonalComunicationChatController>(
-        () => PersonalComunicationChatController(
-          pcp: Get.put(PersonalComunicationProvider()),
-        ),
-      );
+      // Get.lazyPut<PersonalComunicationChatController>(
+      //   () => PersonalComunicationChatController(
+      //     pcp: Get.put(PersonalComunicationProvider()),
+      //   ),
+      // );
     } else {
       try {
         Get.put<ComunicationProvider>(ComunicationProvider());
@@ -96,6 +95,12 @@ class DashboardBinding extends Bindings {
         Get.lazyPut<ComunicationDetailController>(
           () => ComunicationDetailController(),
         );
+
+        // Get.lazyPut<ComunicationChatController>(
+        //   () => ComunicationChatController(
+        //       ccp: Get.put<ComunicationChatProvider>(
+        //           ComunicationChatProvider())),
+        // );
 
         Get.lazyPut<CalendarController>(
             () => CalendarController(cp: Get.put(CalendarProvider())));

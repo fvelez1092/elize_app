@@ -100,21 +100,10 @@ void _setupNotificationClickListener() {
 
         var notification =
             NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+        // Guardar notificación SIEMPRE para app cerrada
         GlobalMemory.to.dataNotification = notification;
 
         logger.w("La notificacion desencriptada: ${notification.toString()}");
-
-        // Guardar notificación SIEMPRE para app cerrada
-        if (!Get.isRegistered<DashboardController>()) {
-          logger.w('''
-            ⚠️ [APP CERRADA] Dashboard no registrado - Guardando notificación para procesamiento posterior
-            🎯 Flujo: OneSignal click → GlobalMemory.dataNotification → (Esperar Dashboard)
-            💾 Notificación guardada para cuando la app se inicialice completamente
-          ''');
-          // La notificación ya está guardada en GlobalMemory.to.dataNotification
-          // El DashboardController la procesará cuando esté listo
-          return;
-        }
 
         if (Get.isRegistered<DashboardController>()) {
           if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
@@ -290,7 +279,14 @@ void _handleBidirectionalCommunication(NotificationResponseModel notification) {
         final esmiMensaje =
             respuestaDocenteValue == false; // false = mensaje del representante
 
-        if (!mensajeExistente && !esmiMensaje) {
+        final idEstudianteNotificacion = notification.idpersonaEstudiante;
+        final idEstudianteSeleccionado =
+            dashboardController.representativeSelected?.idpersonaEstudiante;
+
+        final esElMismoEstudiante =
+            idEstudianteNotificacion == idEstudianteSeleccionado;
+
+        if (!mensajeExistente && !esmiMensaje && esElMismoEstudiante) {
           logger.i('''
             🔥 [CHAT EN TIEMPO REAL - REPRESENTANTE] ✅ MENSAJE AGREGADO:
             📧 Comunicación ID: ${cc.comunication.id}
@@ -428,55 +424,63 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
 
   // Solo procesar notificaciones del personal aquí
   if (notification.comunicacionBidireccional) {
-    bool notificacionEsPersonal = notification.datos is PersonalComunication;
-    bool controladorDeChatCargado =
-        Get.isRegistered<PersonalComunicationChatController>();
+    _handlePersonalBidirectionalCommunication(notification);
+  } else {
+    _handlePersonalRegularCommunication(notification);
+  }
+}
 
-    // Solo procesar si es una PersonalComunication (no Comunication de representantes)
-    if (notificacionEsPersonal && controladorDeChatCargado) {
-      var pccc = Get.find<PersonalComunicationChatController>();
-      PersonalComunication personalComunication = notification.datos;
+void _handlePersonalBidirectionalCommunication(
+    NotificationResponseModel notification) {
+  bool esPersonalComunication = notification.datos is PersonalComunication;
+  bool controladorDeChatCargado =
+      Get.isRegistered<PersonalComunicationChatController>();
 
-      // Validar que coincidan tanto comunicación como estudiante
-      bool isSameCommunication =
-          pccc.comunication.idEncabezado == personalComunication.idEncabezado;
+  // Solo procesar si es una PersonalComunication (no Comunication de representantes)
+  if (esPersonalComunication && controladorDeChatCargado) {
+    var pccc = Get.find<PersonalComunicationChatController>();
+    PersonalComunication personalComunication = notification.datos;
 
-      // Validar idPersonaEstudiante para evitar mensajes cruzados
-      bool isSameStudent =
-          true; // Por defecto true para no romper funcionamiento existente
-      if (notification.idpersonaEstudiante != null &&
-          pccc.idPersonaEstudiante > 0) {
-        // Convertir a int de forma segura para evitar error de tipo
-        int? notificationStudentId;
-        if (notification.idpersonaEstudiante is String) {
-          notificationStudentId =
-              int.tryParse(notification.idpersonaEstudiante.toString());
-        } else if (notification.idpersonaEstudiante is int) {
-          notificationStudentId = notification.idpersonaEstudiante as int;
-        }
+    // Validar que coincidan tanto comunicación como estudiante
+    bool isSameCommunication =
+        pccc.comunication.idEncabezado == personalComunication.idEncabezado;
 
-        if (notificationStudentId != null) {
-          isSameStudent = pccc.idPersonaEstudiante == notificationStudentId;
-        }
+    // Validar idPersonaEstudiante para evitar mensajes cruzados
+    bool isSameStudent = true;
+    // Por defecto true para no romper funcionamiento existente
+
+    if (notification.idpersonaEstudiante != null &&
+        pccc.idPersonaEstudiante > 0) {
+      // Convertir a int de forma segura para evitar error de tipo
+      int? notificationStudentId;
+      if (notification.idpersonaEstudiante is String) {
+        notificationStudentId =
+            int.tryParse(notification.idpersonaEstudiante.toString());
+      } else if (notification.idpersonaEstudiante is int) {
+        notificationStudentId = notification.idpersonaEstudiante as int;
       }
 
-      if (isSameCommunication && isSameStudent) {
-        // PROTECCIÓN ANTI-DUPLICACIÓN: Verificar que el mensaje no esté ya presente
-        final mensajeId = personalComunication.respuestas?[0].id;
-        final mensajeComentario =
-            personalComunication.respuestas?[0].comentario;
+      if (notificationStudentId != null) {
+        isSameStudent = pccc.idPersonaEstudiante == notificationStudentId;
+      }
+    }
 
-        final mensajeExistente = pccc.respuestas
-            .any((r) => r.id == mensajeId && r.comentario == mensajeComentario);
+    if (isSameCommunication && isSameStudent) {
+      // PROTECCIÓN ANTI-DUPLICACIÓN: Verificar que el mensaje no esté ya presente
+      final mensajeId = personalComunication.respuestas?[0].id;
+      final mensajeComentario = personalComunication.respuestas?[0].comentario;
 
-        // ✅ PROTECCIÓN ADICIONAL PERSONAL: No procesar mensajes enviados por el propio docente
-        final respuestaDocentePersonalValue =
-            personalComunication.respuestas?[0].respuestaDocente;
-        final esMiMensajePersonal =
-            respuestaDocentePersonalValue == true; // true = mensaje del docente
+      final mensajeExistente = pccc.respuestas
+          .any((r) => r.id == mensajeId && r.comentario == mensajeComentario);
 
-        if (!mensajeExistente && !esMiMensajePersonal) {
-          logger.i('''
+      // ✅ PROTECCIÓN ADICIONAL PERSONAL: No procesar mensajes enviados por el propio docente
+      final respuestaDocentePersonalValue =
+          personalComunication.respuestas?[0].respuestaDocente;
+      final esMiMensajePersonal =
+          respuestaDocentePersonalValue == true; // true = mensaje del docente
+
+      if (!mensajeExistente && !esMiMensajePersonal) {
+        logger.i('''
           🔥 [FOREGROUND PERSONAL - CHAT] ✅ Mensaje agregado en tiempo real:
           📧 Encabezado ID: ${pccc.comunication.idEncabezado}
           👤 Estudiante ID: ${notification.idpersonaEstudiante ?? "Sin especificar"}
@@ -487,38 +491,41 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
           🛡️ Protección: Verificado que no es duplicado Y no es mensaje propio
           ''');
 
-          var respuesta = personalComunication.respuestas![0];
-          pccc.encolarResponse(respuesta);
-        } else if (esMiMensajePersonal) {
-          logger.w('''
+        var respuesta = personalComunication.respuestas![0];
+        pccc.encolarResponse(respuesta);
+      } else if (esMiMensajePersonal) {
+        logger.w('''
           ⚠️ [FOREGROUND PERSONAL - CHAT] ✅ Mensaje IGNORADO (mensaje propio):
           📧 Mensaje enviado por el propio docente
           💬 Contenido: "$mensajeComentario"
           🛡️ Protección: No procesar mensajes propios - DUPLICACIÓN DE VISTA EVITADA
           ''');
-        } else {
-          logger.w('''
+      } else {
+        logger.w('''
           ⚠️ [FOREGROUND PERSONAL - CHAT] ✅ Mensaje IGNORADO por duplicación:
           📧 Mensaje ID: $mensajeId ya existe en el chat
           💬 Contenido: "$mensajeComentario"
           🛡️ Protección: Anti-duplicación activada - PROBLEMA RESUELTO
           ''');
-        }
-      } else {
-        logger.w('''
+      }
+    } else {
+      logger.w('''
         ⚠️ [FOREGROUND PERSONAL - CHAT] Mensaje ignorado:
         📧 Comunicación coincide: $isSameCommunication
         👤 Estudiante coincide: $isSameStudent
         🚫 Razón: No coincide con chat activo actual
         ''');
-      }
     }
-  } else {
-    // FIX: Validar que realmente sea una notificación del personal
-    bool esNotificacionPersonal = notification.datos is PersonalComunication;
-    bool usuarioEsPersonal = GlobalMemory.to.isPersonal == true;
+  }
+}
 
-    logger.i('''
+void _handlePersonalRegularCommunication(
+    NotificationResponseModel notification) {
+  // FIX: Validar que realmente sea una notificación del personal
+  bool esNotificacionPersonal = notification.datos is PersonalComunication;
+  bool usuarioEsPersonal = GlobalMemory.to.isPersonal == true;
+
+  logger.i('''
       📢 [FOREGROUND PERSONAL - REGULAR] Validando comunicación no bidireccional:
       📋 Tipo datos: ${notification.datos.runtimeType}
       👤 Es notificación personal: $esNotificacionPersonal
@@ -526,16 +533,16 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
       🎯 Debe procesar: ${esNotificacionPersonal && usuarioEsPersonal}
     ''');
 
-    // ✅ SOLO procesar si cumple AMBAS condiciones
-    if (esNotificacionPersonal &&
-        usuarioEsPersonal &&
-        Get.isRegistered<PersonalComunicationController>()) {
-      var pcc = Get.find<PersonalComunicationController>();
-      PersonalComunication com = notification.datos;
+  // ✅ SOLO procesar si cumple AMBAS condiciones
+  if (esNotificacionPersonal &&
+      usuarioEsPersonal &&
+      Get.isRegistered<PersonalComunicationController>()) {
+    var pcc = Get.find<PersonalComunicationController>();
+    PersonalComunication com = notification.datos;
 
-      pcc.addComunication(com);
-    } else {
-      logger.w('''
+    pcc.addComunication(com);
+  } else {
+    logger.w('''
         🚫 [FOREGROUND PERSONAL - REGULAR] Notificación ignorada:
         📋 Razón: No cumple criterios para procesamiento del personal
         🔍 Es notificación personal: $esNotificacionPersonal
@@ -543,17 +550,16 @@ void _handlePersonalNotification(OSNotificationWillDisplayEvent event) {
         🎯 Controlador registrado: ${Get.isRegistered<PersonalComunicationController>()}
         ✅ PROTECCIÓN: Evitado procesamiento incorrecto de notificación de representante
       ''');
-    }
+  }
 
-    // Refrescar la lista de chats activos para docentes
-    if (Get.isRegistered<ActiveChatsController>()) {
-      var activeChatsController = Get.find<ActiveChatsController>();
-      logger.i('''
+  // Refrescar la lista de chats activos para docentes
+  if (Get.isRegistered<ActiveChatsController>()) {
+    var activeChatsController = Get.find<ActiveChatsController>();
+    logger.i('''
         🔄  [FOREGROUND PERSONAL] Refrescando lista de chats activos:
         🎯 Flujo: ActiveChatsController.refreshActiveChats()
       ''');
-      activeChatsController.refreshActiveChats();
-    }
+    activeChatsController.refreshActiveChats();
   }
 }
 
