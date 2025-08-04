@@ -21,20 +21,22 @@ Logger _logger = Logger();
 /// Usa directamente los datos del modelo Respuesta
 class ComunicationChatController extends GetxController {
   final isLoading = true.obs;
-
-  FocusNode fn = FocusNode();
   final messagesWidget = <ChatMessage>[].obs;
-  late TickerProvider tp;
   ComunicationChatProvider ccp;
-  final ScrollController scrollController = ScrollController();
-  final _inputHeight = 55.0.obs;
 
   late Comunication comunication;
   List<Respuesta> respuestas = [];
 
-  ComunicationChatController({required this.ccp});
-
+  // honestamente no sé por qué se usan estas, pero las dejo por si acaso
   final count = 0.obs;
+  late TickerProvider tp;
+
+  // Controllers de UI
+  final _inputHeight = 55.0.obs;
+  final scrollController = ScrollController();
+  FocusNode fn = FocusNode();
+
+  ComunicationChatController({required this.ccp});
 
   @override
   void onInit() {
@@ -146,10 +148,10 @@ class ComunicationChatController extends GetxController {
           "El idPersonaValidacion: ${comunication.idPersonaValidacion} pero al obtener el chat completo!");
 
       if (detail.ok) {
-        // FIX: Limpieza simplificada
         for (var element in messagesWidget) {
           element.animationController?.dispose();
         }
+
         messagesWidget.clear();
         respuestas.clear();
         respuestas = detail.datos;
@@ -157,7 +159,6 @@ class ComunicationChatController extends GetxController {
         isLoading.value = false;
         loadHistory();
 
-        // FIX: Actualización de estado de comunicación simplificada
         _updateCommunicationStatus();
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {
@@ -184,7 +185,64 @@ class ComunicationChatController extends GetxController {
     }
   }
 
+  /// Actualiza la comunicación del chat actual con una nueva comunicación
+  ///
+  /// Permite reutilizar el controlador existente sin crear uno nuevo,
+  /// evitando conflictos de navegación y mejorando la experiencia del usuario.
+  ///
+  /// [newComunication] - La nueva comunicación a cargar
+  Future<void> updateComunication(Comunication newComunication) async {
+    try {
+      _logger.i('''
+      🔄 [CHAT UPDATE] Actualizando comunicación:
+       • Anterior ID: ${comunication.id}
+       • Nueva ID: ${newComunication.id}
+       • Anterior Emisor: ${comunication.idEmisor}
+       • Nuevo Emisor: ${newComunication.idEmisor}
+      ''');
+
+      // Limpiar estado actual
+      isLoading.value = true;
+
+      // Limpiar mensajes y animaciones existentes
+      for (var element in messagesWidget) {
+        element.animationController?.dispose();
+      }
+      messagesWidget.clear();
+      respuestas.clear();
+
+      // Actualizar con la nueva comunicación
+      comunication = newComunication;
+
+      // Recargar datos del chat
+      await getDetail();
+
+      _logger.i('✅ [CHAT UPDATE] Comunicación actualizada exitosamente');
+    } catch (e, s) {
+      _logger.e('''
+      ❌ [CHAT UPDATE] Error actualizando comunicación:
+       • Error: $e
+       • Stack: $s
+      ''');
+
+      // En caso de error, intentar recargar la comunicación original
+      showSnackBar('Error actualizando el chat', type: TypeSnackBar.error);
+      saveError(
+        action: "update",
+        error: e.toString(),
+        stackTrace: s.toString(),
+        proceso: "updateComunication representante",
+        token: dashboardController.modules.token,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   /// FIX: Actualización simplificada del estado de comunicación
+  /// Elimina una comunicación específica de la lista de "no leídas" (dontReadComunications).
+  /// Marca esa misma comunicación como vista (visto: true) en la lista
+  ///  general de comunicaciones (allComunications).
   void _updateCommunicationStatus() {
     var comunicationToRemove = Get.find<HomeController>()
         .dontReadComunications

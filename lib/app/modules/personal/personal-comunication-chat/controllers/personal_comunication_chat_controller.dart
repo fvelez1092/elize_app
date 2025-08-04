@@ -46,6 +46,11 @@ class PersonalComunicationChatController extends GetxController {
   bool _isPartnerNameInitialized = false;
   bool _isComunicationInitialized = false;
 
+  // Controllers de UI
+  final _inputHeight = 55.0.obs;
+  final scrollController = ScrollController();
+  FocusNode fc = FocusNode();
+
   PersonalComunicationChatController({required this.pcp});
 
   void _setComunication(PersonalComunication comunication) {
@@ -55,7 +60,6 @@ class PersonalComunicationChatController extends GetxController {
     }
   }
 
-  /// FIX: Setter simplificado para idPersonaEstudiante
   void _setIdPersonaEstudiante(int value) {
     if (!_isIdPersonaEstudianteInitialized) {
       idPersonaEstudiante = value;
@@ -76,11 +80,6 @@ class PersonalComunicationChatController extends GetxController {
       _isPartnerNameInitialized = true;
     }
   }
-
-  // Controllers de UI
-  final scrollController = ScrollController();
-  FocusNode fc = FocusNode();
-  final _inputHeight = 55.0.obs;
 
   /// Maneja cambios en la altura del input y ajusta el scroll
   void handleInputHeightChanged(double height) {
@@ -195,6 +194,25 @@ class PersonalComunicationChatController extends GetxController {
       getDetail();
     }
     super.onInit();
+  }
+
+  Future<void> updateComunication(ComunicationChatData arguments) async {
+    // Actualizar datos
+    _isIdPersonaEstudianteInitialized = false;
+    _isIdPersonaRepresentanteInitialized = false;
+    _isPartnerNameInitialized = false;
+    _isComunicationInitialized = false;
+
+    _setComunication(arguments.comunicacion);
+    _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
+    _setIdPersonaRepresentante(arguments.idPersonaRepresentante);
+    _setPartnerName(arguments.nombreChatPartner ?? "");
+
+    // Recargar datos del chat
+    await loadChatMessages();
+
+    // Actualizar UI
+    update();
   }
 
   /// Historial simplificado - solo conversión directa de respuestas a widgets

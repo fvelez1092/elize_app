@@ -280,11 +280,6 @@ class PersonalComunicationController extends GetxController {
         Nuevo?: ${com.isRecibido ? "Sí" : "No"}
       ''');
 
-      // En el contexto del PersonalComunicationController, la lógica debería ser:
-      // - Si estamos en la pestaña personal -> agregar a comunicationsPerso
-      // - Si estamos en la pestaña representante -> agregar a comunicationsRepre
-      // - El valor com.isPersonal puede no ser confiable desde notificaciones
-
       bool agregadoAPersonal = false;
       bool agregadoARepresentante = false;
 

@@ -8,7 +8,6 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 

@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
@@ -198,16 +199,22 @@ class DashboardController extends GetxController {
 
       if (chatAbierto) {
         final chatController = Get.find<ComunicationChatController>();
-        final mismoChat = chatController.comunication.id == c.id;
+        final mismoChat =
+            chatController.comunication.id == (c as Comunication).id;
 
         if (mismoChat) {
           // es el mismo chat abierto
           logger.i('[DASHBOARD] Chat ya abierto para la misma comunicación');
           return;
         } else {
-          // sino, reemplaza la vista actual por la nueva
-          logger.i('[DASHBOARD] Cerrando chat actual para abrir nuevo chat');
-          Get.back();
+          try {
+            await chatController.updateComunication(c);
+            return;
+          } catch (e) {
+            logger.e('❌ [DASHBOARD] Error actualizando chat: $e');
+            logger.w('[DASHBOARD] Fallback: cerrando chat para abrir nuevo');
+            Get.back();
+          }
           await Future.delayed(const Duration(milliseconds: 500));
         }
       }
@@ -250,8 +257,8 @@ class DashboardController extends GetxController {
       logger.e(
           '❌ [DASHBOARD] Tipo de comunicación incorrecto para detalle de comunicación');
       showSnackBar(
-          "Error al acceder al detalle de comunicación - tipo incorrecto",
-          type: TypeSnackBar.error);
+          "Aún no está habilitado el cambio de usuario a representante.. ¡Espéralo!",
+          type: TypeSnackBar.info);
       return;
     }
 
@@ -259,6 +266,9 @@ class DashboardController extends GetxController {
     if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
       // TODO: Implementar cambio de tipo de acceso si es necesario
       logger.w(' [DASHBOARD] Tipo de acceso diferente');
+      showSnackBar(
+          "Aún no está habilitado el cambio automático de tipo de acceso del personal.. ¡Espéralo!",
+          type: TypeSnackBar.info);
       return;
     }
 
@@ -267,67 +277,116 @@ class DashboardController extends GetxController {
     }
 
     final pcc = Get.find<PersonalComunicationController>();
-    final vieneDePersonal = c.vieneDePersonal == 1;
-    int index = -1;
     PersonalComunication updatedComunication = c;
-
-    if (vieneDePersonal) {
-      index = pcc.comunicationsPerso.indexWhere((comunication) =>
-          comunication.idEncabezado == comunication.idEncabezado);
-      updatedComunication = pcc.comunicationsPerso[index];
-    } else {
-      index = pcc.comunicationsRepre.indexWhere((comunication) =>
-          comunication.idEncabezado == comunication.idEncabezado);
-      updatedComunication = pcc.comunicationsRepre[index];
-    }
+    int index = -1;
 
     // ES UN CHAT?
     if (gotoChat) {
+      // Solo puede estar entre las comunicaciones del representante.
+      index = pcc.comunicationsRepre.indexWhere((comunication) =>
+          comunication.idEncabezado == updatedComunication.idEncabezado);
+      // Busca entre las comunicaciones y lo actualiza con el índice
+      updatedComunication = pcc.comunicationsRepre[index];
+
       // ESTÁ ABIERTO EL CHAT? (controlador activo)
       if (Get.isRegistered<PersonalComunicationChatController>()) {
         final chatController = Get.find<PersonalComunicationChatController>();
-        final mismoChat = chatController.comunication.idEncabezado ==
+
+        final comunicacionDelChat = chatController.comunication;
+
+        final esLaMismaComunicacion = comunicacionDelChat.idEncabezado ==
             updatedComunication.idEncabezado;
 
-        // ES EL MISMO CHAT ABIERTO?
+        // comparar el id del estudiante del chat abierto con el de la notificación
+        final esElMismoEstudiante =
+            chatController.idPersonaEstudiante == idPersonaEstudiante;
+
+        // Es el mismo chat, porque: es la misma comunicación y el mismo estudiante
+        final mismoChat = esLaMismaComunicacion && esElMismoEstudiante;
+
+        // Es el mismo chat abierto?
         if (mismoChat) {
           logger.i(
               '[DASHBOARD] Chat ya está abierto para la misma comunicación - no hacer nada');
           return; // No hacer nada
-        } else {
-          // 🔄 REEMPLAZAR VISTA ACTUAL POR LA NUEVA
-          logger.i('[DASHBOARD] Cerrando chat actual para abrir nuevo chat');
-          Get.back(); // Cerrar chat actual
-          await Future.delayed(const Duration(milliseconds: 500));
         }
+
+        // 🔄 REEMPLAZAR VISTA ACTUAL POR LA NUEVA
+        logger.i('[DASHBOARD] Actualizando chat actual para abrir nuevo chat');
+
+        chatController.updateComunication(ComunicationChatData(
+          comunicacion: c,
+          idPersonaEstudiante: idPersonaEstudiante ?? 0,
+          idPersonaRepresentante: idPersonaRepresentante ?? 0,
+          nombreChatPartner: nombreChatPartner ?? "",
+        ));
+        return;
       }
+
       // ABRIR EL CHAT NORMALMENTE
-      await _openPersonalChat(updatedComunication, idPersonaEstudiante,
-          idPersonaRepresentante, nombreChatPartner);
+      _openPersonalChat(c, idPersonaEstudiante, idPersonaRepresentante, null);
     } else {
-      final hayComunicacionAbierta =
+      final vieneDePersonal = c.vieneDePersonal == 1;
+
+      if (vieneDePersonal) {
+        index = pcc.comunicationsPerso.indexWhere(
+            (comunicacion) => comunicacion.idEncabezado == c.idEncabezado);
+        updatedComunication = pcc.comunicationsPerso[index];
+      } else {
+        index = pcc.comunicationsRepre.indexWhere(
+            (comunicacion) => comunicacion.idEncabezado == c.idEncabezado);
+        updatedComunication = pcc.comunicationsRepre[index];
+      }
+
+      final controladorDeDetalleAbierto =
           Get.isRegistered<PersonalComunicationDetailController>();
+
+      final vistaDeChatsIndividualesAbierta =
+          Get.isRegistered<IndividualChatsController>();
+
+      final hayComunicacionAbierta =
+          controladorDeDetalleAbierto && !vistaDeChatsIndividualesAbierta;
 
       if (hayComunicacionAbierta) {
         final detailController =
             Get.find<PersonalComunicationDetailController>();
-        final mismaComunicacion = detailController.comunication.idEncabezado ==
-            updatedComunication.idEncabezado;
+        final mismaComunicacion =
+            detailController.comunication.idEncabezado == c.idEncabezado;
 
+        // Si es la misma comunicación
         if (mismaComunicacion) {
           logger.i('[DASHBOARD] Comunicación ya abierta. No hacer nada.');
           return;
         } else {
-          logger.i('[DASHBOARD] Cerrando comunicación actual para abrir nueva');
-          Get.back();
-          await Future.delayed(const Duration(milliseconds: 500));
+          // 🔄 ACTUALIZAR DETALLE EN LUGAR DE CERRAR + REABRIR
+          logger.i('[DASHBOARD] Actualizando detalle con nueva comunicación');
+
+          try {
+            // Usar la comunicación de la notificación directamente
+            await detailController.updateComunication(
+              c, // Usar siempre la comunicación de la notificación
+              newIsPersonal: vieneDePersonal,
+            );
+
+            logger.i('✅ [DASHBOARD] Detalle actualizado exitosamente');
+            return; // ✅ Actualización exitosa - no navegar
+          } catch (e) {
+            logger.e('❌ [DASHBOARD] Error actualizando detalle: $e');
+
+            // Fallback: usar navegación tradicional si falla la actualización
+            logger.w('[DASHBOARD] Fallback: cerrando detalle para abrir nuevo');
+            Get.back();
+            await Future.delayed(const Duration(milliseconds: 500));
+          }
         }
       }
 
+// La navegación normal continúa solo si no se pudo actualizar
       SchedulerBinding.instance.addPostFrameCallback((_) {
         // Navegar al detalle de comunicación
         Get.toNamed(Routes.personalComunicationDetail, arguments: {
-          "comunication": updatedComunication,
+          "comunication":
+              c, // ✅ Usar siempre la comunicación de la notificación
           "isPersonal": vieneDePersonal,
         });
       });
@@ -344,7 +403,7 @@ class DashboardController extends GetxController {
       // 🚫 NO HACER NADA (estudiantes no pueden abrir chats)
       logger.i(
           '🎓 [DASHBOARD] Los estudiantes no pueden abrir chats desde notificaciones');
-      showSnackBar("Los estudiantes no pueden acceder a chats bidireccionales",
+      showSnackBar("Los estudiantes aún no pueden acceder a chats",
           type: TypeSnackBar.info);
       return;
     }
@@ -440,18 +499,11 @@ class DashboardController extends GetxController {
 
   /// Abre un chat personal con validaciones
   Future<void> _openPersonalChat(
-    PersonalComunication c,
+    PersonalComunication comunicacion,
     int? idPersonaEstudiante,
     int? idPersonaRepresentante,
     String? nombreChatPartner,
   ) async {
-    final controller = Get.find<PersonalComunicationController>();
-
-    PersonalComunication comunicacion = controller.comunicationsRepre
-        .firstWhere(
-            (comunication) => comunication.idEncabezado == c.idEncabezado);
-
-    // Validaciones
     if (idPersonaEstudiante == null || idPersonaEstudiante == 0) {
       logger.e('❌ [DASHBOARD] No se pudo extraer idPersonaEstudiante válido');
       showSnackBar("Ocurrió un error redirigiendo al chat.",
@@ -467,6 +519,12 @@ class DashboardController extends GetxController {
       return;
     }
 
+    // if (esEnviada) {
+    //   nombreChatPartner = comunicacion.receptor ?? "Comunicación";
+    // } else {
+    //   nombreChatPartner = comunicacion.emisor ?? "Comunicación";
+    // }
+
     // Crear datos para el chat
     final chatData = ComunicationChatData(
       comunicacion: comunicacion,
@@ -477,7 +535,6 @@ class DashboardController extends GetxController {
 
     logger.i(
         '✅ [DASHBOARD] Navegando a chat personal - idPersonaEstudiante: $idPersonaEstudiante');
-
     // Navegar al chat
     SchedulerBinding.instance.addPostFrameCallback((_) {
       Get.toNamed(Routes.personalComunicationChat, arguments: chatData);
@@ -513,6 +570,7 @@ class DashboardController extends GetxController {
             type: TypeSnackBar.warning);
         return;
       }
+
       if (GlobalMemory.to.isPersonal) {
         // if (GlobalMemory.to.periodSelected.roles[index].rol != "DOCENTE") {
         //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
