@@ -24,7 +24,6 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/representative/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/representative/task/controllers/task_controller.dart';
-import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:get/get.dart';
 
 import 'package:logger/logger.dart';
@@ -90,10 +89,6 @@ class DashboardBinding extends Bindings {
           () => ComunicationsController(
               comunicationProvider: Get.find(),
               filterComunicationProvider: Get.find()),
-        );
-
-        Get.lazyPut<ComunicationDetailController>(
-          () => ComunicationDetailController(),
         );
 
         // Get.lazyPut<ComunicationChatController>(

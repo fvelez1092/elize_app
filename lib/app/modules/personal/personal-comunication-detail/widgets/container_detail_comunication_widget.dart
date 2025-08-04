@@ -47,6 +47,8 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
     // var tiempo = pc.getComunication.fechaCreacion != null
     //     ? getTiempo(pc.getComunication.fechaCreacion!, now)
     //     : {"time": 0, "strTime": "", "type": MyTime.days};
+
+    final esEnviado = pc.getComunication.categoria?.toLowerCase() == "enviados";
     return InteractiveViewer(
       boundaryMargin: const EdgeInsets.all(5.0),
       minScale: 0.5,
@@ -114,82 +116,85 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             if (pc.getComunication.totalReceptores == 1)
               SizedBox(height: Get.height < 750 ? 3 : 5),
 
-              Obx(
-                () => Skeletonizer(
-                  enabled: loading.value,
-                  child: Column(
-                    children: [
-                      Text(
-                          pc.getComunication.nombreReceptor ??
-                              "Receptor desconocido",
-                          style: style),
-                      //const SizedBox(width: 5),
-                      if (pc.getComunication.totalVistos != null &&
-                          pc.getComunication.totalVistos != 0 &&
-                          !pc.getComunication.isRecibido)
-                          Row(
-                          children: [
-                            if (pc.getComunication.totalReceptores != 1) ...[
-                              Text(
-                                pc.getComunication.totalVistos?.toString() ?? "5",
-                                style: style2.copyWith(
-                                    color:
-                                        Get.theme.colorScheme.onPrimaryContainer),
-                              ),
-                              const SizedBox(width: 2),
-                            ],
-                            SvgPicture.asset(
-                              "assets/svgs/icons/check.svg",
-                              fit: BoxFit.contain,
-                              height: 10,
-                              width: 10,
-                              // color: Get.theme.colorScheme.primary,
-                              // color: ColorsApp.red,
+            Obx(
+              () => Skeletonizer(
+                enabled: loading.value,
+                child: Column(
+                  children: [
+                    Text(
+                        pc.getComunication.nombreReceptor ??
+                            "Receptor desconocido",
+                        style: style),
+                    //const SizedBox(width: 5),
+                    if (pc.getComunication.totalVistos != null &&
+                        pc.getComunication.totalVistos != 0 &&
+                        !pc.getComunication.isRecibido)
+                      Row(
+                        children: [
+                          if (pc.getComunication.totalReceptores != 1) ...[
+                            Text(
+                              pc.getComunication.totalVistos?.toString() ?? "5",
+                              style: style2.copyWith(
+                                  color:
+                                      Get.theme.colorScheme.onPrimaryContainer),
                             ),
+                            const SizedBox(width: 2),
                           ],
-                        ),
-                      // Mostrar estadísticas siempre (tanto para individuales como grupales)
-                      const SizedBox(width: 5),
-                      // Botón para ver estadísticas detalladas
-                      pc.getComunication.isRecibido ?
-                      SizedBox(
-                        width: 150,
-                        height: 35,
-                        child: TextButton(
-                          style: ButtonStyle(
-                              backgroundColor: WidgetStateProperty.all(
-                                  Get.theme.colorScheme.onPrimaryContainer),
-                              foregroundColor: WidgetStateProperty.all(
-                                  Get.theme.colorScheme.surface)),
-                          onPressed: () => modalBottomViewStudents(context,
-                              students:
-                                  pc.getComunication.comunicacionesDetalle ?? [],
-                              info: InfoPeopleComunicationWidget(
-                                  read: pc.getComunication.totalVistos ?? 0,
-                                  movil: pc.getComunication.totalMovil ?? 0,
-                                  web: pc.getComunication.totalWeb ?? 0,
-                                  dontRead:
-                                      pc.getComunication.totalNoVistos ?? 0)),
-                          child: Text(pc.getComunication.totalReceptores == 1
-                              ? "ver estado"
-                              : pc.getComunication.isPersonal == null
-                                  ? Get.find<PersonalComunicationController>()
-                                          .isPersonal
-                                      ? "ver personal"
-                                      : "ver estudiantes"
-                                  : pc.getComunication.isPersonal!
-                                      ? "ver personal"
-                                      : "ver estudiantes"),
-                        ),
-                      ) : const SizedBox.shrink(),  
-                    ],
-                  ),
+                          SvgPicture.asset(
+                            "assets/svgs/icons/check.svg",
+                            fit: BoxFit.contain,
+                            height: 10,
+                            width: 10,
+                            // color: Get.theme.colorScheme.primary,
+                            // color: ColorsApp.red,
+                          ),
+                        ],
+                      ),
+                    // Mostrar estadísticas siempre (tanto para individuales como grupales)
+                    const SizedBox(width: 5),
+                    // Botón para ver estadísticas detalladas
+                    esEnviado
+                        ? SizedBox(
+                            width: 150,
+                            height: 35,
+                            child: TextButton(
+                              style: ButtonStyle(
+                                  backgroundColor: WidgetStateProperty.all(
+                                      Get.theme.colorScheme.onPrimaryContainer),
+                                  foregroundColor: WidgetStateProperty.all(
+                                      Get.theme.colorScheme.surface)),
+                              onPressed: () => modalBottomViewStudents(context,
+                                  students: pc.getComunication
+                                          .comunicacionesDetalle ??
+                                      [],
+                                  info: InfoPeopleComunicationWidget(
+                                      read: pc.getComunication.totalVistos ?? 0,
+                                      movil: pc.getComunication.totalMovil ?? 0,
+                                      web: pc.getComunication.totalWeb ?? 0,
+                                      dontRead:
+                                          pc.getComunication.totalNoVistos ??
+                                              0)),
+                              child: Text(pc.getComunication.totalReceptores ==
+                                      1
+                                  ? "ver estado"
+                                  : pc.getComunication.isPersonal == null
+                                      ? Get.find<PersonalComunicationController>()
+                                              .isPersonal
+                                          ? "ver personal"
+                                          : "ver estudiantes"
+                                      : pc.getComunication.isPersonal!
+                                          ? "ver personal"
+                                          : "ver estudiantes"),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ],
                 ),
               ),
-              ...itemValue(
-                  title: "Asunto:",
-                  value: pc.getComunication.asunto ?? "sin asunto"),
- 
+            ),
+            ...itemValue(
+                title: "Asunto:",
+                value: pc.getComunication.asunto ?? "sin asunto"),
 
             SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Detalle:", style: style2),

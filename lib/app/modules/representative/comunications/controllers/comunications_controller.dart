@@ -521,8 +521,8 @@ class ComunicationsController extends GetxController {
     if (index != -1) {
       if (!goTochat) {
         // Reemplazar el elemento original con el nuevo
-        allComunications[index] = updatedComunication;
-      } else {
+        //allComunications[index] = updatedComunication;
+        //} else {
         // Reemplazar el elemento nuevo con el original
         updatedComunication = allComunications[index];
       }
@@ -552,9 +552,9 @@ class ComunicationsController extends GetxController {
     } else {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         // FIX: Aplicar la misma lógica para evitar controllers destruidos
-        if (Get.isRegistered<ComunicationDetailController>()) {
-          Get.delete<ComunicationDetailController>();
-        }
+        // if (Get.isRegistered<ComunicationDetailController>()) {
+        // Get.delete<ComunicationDetailController>();
+        // }
 
         Get.toNamed(Routes.comunicationDetail, arguments: comunication);
       });

@@ -151,6 +151,7 @@ class DashboardController extends GetxController {
         memoriaGlobal: memoriaGlobal,
       );
     }
+
     // 👨‍🏫 ES PERSONAL?
     else if (esPersonal) {
       await _handlePersonalNotification(
@@ -182,11 +183,13 @@ class DashboardController extends GetxController {
     int? idEstudianteNotificacion = idPersonaEstudiante;
 
     // Es un estudiante diferente al seleccionado?
-    if (idEstudianteNotificacion != idEstudianteSeleccionado) {
-      await _changeRepresentativeStudent(
-          c, gotoChat, idEstudianteNotificacion!, memoriaGlobal);
-      return; // Salir después del cambio
-    }
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      if (idEstudianteNotificacion != idEstudianteSeleccionado) {
+        await _changeRepresentativeStudent(
+            c, gotoChat, idEstudianteNotificacion!, memoriaGlobal);
+        return; // Salir después del cambio
+      }
+    });
 
     // mismo estudiante, continuar...
     if (gotoChat) {
@@ -208,6 +211,9 @@ class DashboardController extends GetxController {
           await Future.delayed(const Duration(milliseconds: 500));
         }
       }
+
+      Get.find<ComunicationsController>()
+          .onTapComunication(comunication: c, goTochat: gotoChat);
     } else {
       final comuAbierta = Get.isRegistered<ComunicationDetailController>();
 
@@ -240,6 +246,15 @@ class DashboardController extends GetxController {
     required int? idPersonaRepresentante,
     required String? nombreChatPartner,
   }) async {
+    if (c is! PersonalComunication) {
+      logger.e(
+          '❌ [DASHBOARD] Tipo de comunicación incorrecto para detalle de comunicación');
+      showSnackBar(
+          "Error al acceder al detalle de comunicación - tipo incorrecto",
+          type: TypeSnackBar.error);
+      return;
+    }
+
     // ES EL MISMO TIPO DE ACCESO?
     if (GlobalMemory.to.accessType.idtipoAcceso != idAccessType) {
       // TODO: Implementar cambio de tipo de acceso si es necesario
@@ -251,23 +266,28 @@ class DashboardController extends GetxController {
       Get.focusScope!.unfocus();
     }
 
+    final pcc = Get.find<PersonalComunicationController>();
+    final vieneDePersonal = c.vieneDePersonal == 1;
+    int index = -1;
+    PersonalComunication updatedComunication = c;
+
+    if (vieneDePersonal) {
+      index = pcc.comunicationsPerso.indexWhere((comunication) =>
+          comunication.idEncabezado == comunication.idEncabezado);
+      updatedComunication = pcc.comunicationsPerso[index];
+    } else {
+      index = pcc.comunicationsRepre.indexWhere((comunication) =>
+          comunication.idEncabezado == comunication.idEncabezado);
+      updatedComunication = pcc.comunicationsRepre[index];
+    }
+
     // ES UN CHAT?
     if (gotoChat) {
-      // Se está recibiendo un tipo de datos desconocido
-      if (c is! PersonalComunication) {
-        logger.e(
-            '❌ [DASHBOARD] Tipo de comunicación incorrecto para chat personal');
-        showSnackBar(
-            "Error al acceder al chat - tipo de comunicación incorrecto",
-            type: TypeSnackBar.error);
-        return;
-      }
-
       // ESTÁ ABIERTO EL CHAT? (controlador activo)
       if (Get.isRegistered<PersonalComunicationChatController>()) {
         final chatController = Get.find<PersonalComunicationChatController>();
-        final mismoChat =
-            chatController.comunication.idEncabezado == c.idEncabezado;
+        final mismoChat = chatController.comunication.idEncabezado ==
+            updatedComunication.idEncabezado;
 
         // ES EL MISMO CHAT ABIERTO?
         if (mismoChat) {
@@ -282,26 +302,17 @@ class DashboardController extends GetxController {
         }
       }
       // ABRIR EL CHAT NORMALMENTE
-      await _openPersonalChat(
-          c, idPersonaEstudiante, idPersonaRepresentante, nombreChatPartner);
+      await _openPersonalChat(updatedComunication, idPersonaEstudiante,
+          idPersonaRepresentante, nombreChatPartner);
     } else {
-      if (c is! PersonalComunication) {
-        logger.e(
-            '❌ [DASHBOARD] Tipo de comunicación incorrecto para detalle de comunicación');
-        showSnackBar(
-            "Error al acceder al detalle de comunicación - tipo incorrecto",
-            type: TypeSnackBar.error);
-        return;
-      }
-
-      final comuAbierta =
+      final hayComunicacionAbierta =
           Get.isRegistered<PersonalComunicationDetailController>();
 
-      if (comuAbierta) {
+      if (hayComunicacionAbierta) {
         final detailController =
             Get.find<PersonalComunicationDetailController>();
-        final mismaComunicacion =
-            detailController.comunication.idEncabezado == c.idEncabezado;
+        final mismaComunicacion = detailController.comunication.idEncabezado ==
+            updatedComunication.idEncabezado;
 
         if (mismaComunicacion) {
           logger.i('[DASHBOARD] Comunicación ya abierta. No hacer nada.');
@@ -313,9 +324,13 @@ class DashboardController extends GetxController {
         }
       }
 
-      // EJECUTAR onTapComunication con variables necesarias
-      Get.toNamed(Routes.personalComunicationDetail,
-          arguments: {"comunication": c, "isPersonal": c.isPersonal});
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        // Navegar al detalle de comunicación
+        Get.toNamed(Routes.personalComunicationDetail, arguments: {
+          "comunication": updatedComunication,
+          "isPersonal": vieneDePersonal,
+        });
+      });
     }
   }
 
@@ -372,33 +387,35 @@ class DashboardController extends GetxController {
         final tempComunication = c;
         final tempGotoChat = gotoChat;
 
-        // 🔄 REALIZAR EL CAMBIO DE ESTUDIANTE SELECCIONADO
-        Get.offAllNamed(Routes.dashboard, arguments: response)!.then((_) async {
-          SchedulerBinding.instance.addPostFrameCallback((_) {
-            try {
-              // Refrescar HomeController
-              if (Get.isRegistered<HomeController>()) {
-                Get.find<HomeController>().onRefreshData();
-              }
+        SchedulerBinding.instance.addPostFrameCallback((_) async {
+          try {
+            // 🔄 REALIZAR EL CAMBIO DE ESTUDIANTE SELECCIONADO
+            Get.offAllNamed(Routes.dashboard, arguments: response);
 
-              final comunicationsController =
-                  Get.find<ComunicationsController>();
-
-              // 📋 ACTUALIZAR LA LISTA DE COMUNICACIONES
-              comunicationsController.fetchComunications().then((_) {
-                // 🚀 onTapComunication() con las variables necesarias
-                comunicationsController.onTapComunication(
-                  comunication: tempComunication,
-                  goTochat: tempGotoChat,
-                );
-              });
-            } catch (e) {
-              logger
-                  .e('Error al navegar después del cambio de representado: $e');
-              showSnackBar('Error al abrir la comunicación',
-                  type: TypeSnackBar.error);
+            // Refrescar HomeController
+            if (Get.isRegistered<HomeController>()) {
+              await Get.find<HomeController>().onRefreshData();
             }
-          });
+
+            final comunicationsController = Get.find<ComunicationsController>();
+
+            // 📋 ACTUALIZAR LA LISTA DE COMUNICACIONES
+            await comunicationsController.fetchComunications();
+
+            SchedulerBinding.instance.addPostFrameCallback((_) {
+              // Navegar a la comunicación con los datos actualizados
+              comunicationsController.onTapComunication(
+                comunication: tempComunication,
+                goTochat: tempGotoChat,
+              );
+            });
+
+            return;
+          } catch (e) {
+            logger.e('Error al navegar después del cambio de representado: $e');
+            showSnackBar('Error al abrir la comunicación',
+                type: TypeSnackBar.error);
+          }
         });
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {

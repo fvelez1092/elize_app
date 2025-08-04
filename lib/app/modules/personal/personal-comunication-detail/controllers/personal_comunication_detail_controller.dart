@@ -6,7 +6,10 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:get/get.dart';
+
+final _logger = Logger();
 
 class PersonalComunicationDetailController extends GetxController {
   final isLoading = true.obs;
@@ -63,7 +66,8 @@ class PersonalComunicationDetailController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        _logger.e(e);
+        _logger.e(s);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(

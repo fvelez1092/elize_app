@@ -9,6 +9,7 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 // ignore: depend_on_referenced_packages
 import 'package:intl/intl.dart';
 
@@ -48,22 +49,25 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.inverseSurface,
-        floatingActionButton: () {
-          // ✅ LÓGICA CENTRALIZADA: Todo se maneja en el controlador
+        floatingActionButton: Obx(() {
+          // Todo se maneja en el controlador
           bool shouldShow = controller.shouldShowFloatingButton();
+          bool isLoadingState = controller.isLoading.value;
 
-          return shouldShow
-              ? FloatingActionButton(
-                  onPressed: () => Get.toNamed(Routes.comunicationChat,
-                      arguments: controller.comunication),
-                  backgroundColor: Get.theme.colorScheme.primary,
-                  child: Icon(
-                    Icons.chat_outlined,
-                    color: Get.theme.colorScheme.surface,
-                  ),
-                )
-              : null;
-        }(),
+          if (!shouldShow) return const SizedBox.shrink();
+
+          return FloatingActionButton(
+            onPressed: isLoadingState
+                ? null
+                : () => Get.toNamed(Routes.comunicationChat,
+                    arguments: controller.comunication),
+            backgroundColor: Get.theme.colorScheme.primary,
+            child: Icon(
+              Icons.chat_outlined,
+              color: Get.theme.colorScheme.surface,
+            ),
+          );
+        }),
         body: SafeArea(
           child: Column(children: [
             MyAppBarWidget(
@@ -258,7 +262,16 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                     // fontWeight: FontWeight.w600,
                   ),
                 )
-              : const SizedBox.shrink(),
+              : Skeletonizer(
+                  enabled: true,
+                  child: Text(
+                    'Cargando nombre...',
+                    style: TextStyle(
+                      fontSize: Get.height < 750 ? 11 : 13,
+                      color: ColorsApp.titleDrawer,
+                    ),
+                  ),
+                ),
         ),
         SizedBox(
           height: Get.height < 750 ? 5 : 7,
@@ -360,6 +373,21 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
               // fontWeight: FontWeight.w600,
             ),
           ),
+          SizedBox(
+            height: Get.height < 750 ? 12 : 15,
+          ),
+          Text(
+            "Detalle:",
+            style: TextStyle(
+              fontSize: Get.height < 750 ? 12 : 14,
+              // letterSpacing: 1,
+              color: Get.theme.colorScheme.primaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(
+            height: Get.height < 750 ? 3 : 5,
+          ),
           Obx(
             () => controller.isLoading.value
                 ? const SizedBox.shrink()
@@ -427,23 +455,36 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       children: [
         if (controller.comunication.detalle != null &&
             controller.comunication.detalle!.isNotEmpty) ...[
-          SizedBox(
-            height: Get.height < 750 ? 12 : 15,
-          ),
-          Text(
-            "Detalle:",
-            style: TextStyle(
-              fontSize: Get.height < 750 ? 12 : 14,
-              // letterSpacing: 1,
-              color: Get.theme.colorScheme.primaryContainer,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          SizedBox(
-            height: Get.height < 750 ? 3 : 5,
-          ),
-          HtmlWidget(
-            controller.comunication.detalle ?? "",
+          Obx(
+            () => controller.isLoading.value
+                ? Skeletonizer(
+                    enabled: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 16,
+                          width: double.infinity,
+                          color: Colors.grey,
+                        ),
+                        const SizedBox(height: 8),
+                        Container(
+                          height: 16,
+                          width: Get.width * 0.8,
+                          color: Colors.grey,
+                        ),
+                        const SizedBox(height: 8),
+                        Container(
+                          height: 16,
+                          width: Get.width * 0.6,
+                          color: Colors.grey,
+                        ),
+                      ],
+                    ),
+                  )
+                : HtmlWidget(
+                    controller.comunication.detalle ?? "",
+                  ),
           ),
         ],
       ],
