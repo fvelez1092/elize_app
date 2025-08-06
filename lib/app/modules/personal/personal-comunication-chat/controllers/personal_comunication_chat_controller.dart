@@ -145,30 +145,20 @@ class PersonalComunicationChatController extends GetxController {
       _setComunication(arguments.comunicacion);
       _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
       _setIdPersonaRepresentante(arguments.idPersonaRepresentante);
-      _setPartnerName(arguments.nombreChatPartner ?? "");
-    } else if (arguments is PersonalComunication) {
-      _setComunication(arguments);
-      // Extraer idPersonaEstudiante de forma simplificada
-      final comunicacionesDetalle = comunication.comunicacionesDetalle ?? [];
-      ComunicacionesDetalle? validDestination;
 
-      if (comunicacionesDetalle.isNotEmpty) {
-        try {
-          validDestination = comunicacionesDetalle.firstWhere(
-            (detalle) =>
-                detalle.idreceptor2 != null && detalle.idreceptor2! > 0,
-          );
-        } catch (e) {
-          validDestination = comunicacionesDetalle.first;
-        }
-      }
-      _setIdPersonaEstudiante(
-          validDestination?.idreceptor2 ?? comunication.idemisor ?? 0);
+      _setPartnerName(
+        arguments.nombreChatPartner ??
+            arguments.comunicacion.nombreChatPartner ??
+            "Comunicación",
+      );
     } else if (arguments is Map && arguments.containsKey('comunicacion')) {
       _setComunication(arguments['comunicacion'] as PersonalComunication);
       _setIdPersonaEstudiante(arguments['idpersonaEstudiante'] as int? ?? 0);
-      _setIdPersonaRepresentante(arguments['idpersonaEstudiante'] as int? ?? 0);
-      _setPartnerName(arguments['nombreChatPartner'] as String? ?? "");
+      _setIdPersonaRepresentante(
+          arguments['idpersonaRepresentante'] as int? ?? 0);
+      _setPartnerName(
+          arguments['comunicacion']['nombreChatPartner'] as String? ??
+              "Comunicación");
     } else {
       logger.e('❌ Tipo de argumento no soportado: ${arguments.runtimeType}');
       showSnackBar('Error: Datos de comunicación inválidos',
@@ -206,7 +196,7 @@ class PersonalComunicationChatController extends GetxController {
     _setComunication(arguments.comunicacion);
     _setIdPersonaEstudiante(arguments.idPersonaEstudiante);
     _setIdPersonaRepresentante(arguments.idPersonaRepresentante);
-    _setPartnerName(arguments.nombreChatPartner ?? "");
+    _setPartnerName(arguments.comunicacion.nombreChatPartner ?? "Comunicación");
 
     // Recargar datos del chat
     await loadChatMessages();

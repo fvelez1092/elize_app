@@ -166,7 +166,8 @@ class PersonalComunicationProvider extends GetConnect {
     required String token,
   }) async {
     try {
-      final url = '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor';
+      final url =
+          '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor';
       _logger.w("La url que se envía: $url");
       final response = await get(
         url,
@@ -343,7 +344,8 @@ class PersonalComunicationProvider extends GetConnect {
         headers: {"x-access-token": token},
       );
 
-      logger.i('🔍 [PersonalComunicationProvider] response.body: ${response.body}');
+      logger.i(
+          '🔍 [PersonalComunicationProvider] response.body: ${response.body}');
 
       return response.body;
     } catch (e) {

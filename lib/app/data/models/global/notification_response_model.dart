@@ -24,7 +24,6 @@ class NotificationResponseModel {
     this.idEmisor,
     this.idRol,
     this.idPersonaValidacion,
-    this.nombreChatPartner,
     required this.idAccessType,
     required this.comunicacionBidireccional,
     required this.datos,
@@ -39,7 +38,6 @@ class NotificationResponseModel {
   int? idRol;
   int? idEmisor;
   int idAccessType;
-  String? nombreChatPartner;
   bool comunicacionBidireccional;
   dynamic datos;
 
@@ -48,28 +46,33 @@ class NotificationResponseModel {
         ok: json["ok"],
         tab: tapValues.map[json["tab"]]!,
         // FIX: Conversión segura de String a int
-        idpersonaEstudiante: NotificationResponseModel._parseToInt(json["idPersonaEstudiante"]) 
-                          ?? NotificationResponseModel._parseToInt(json["idpersona_estudiante"]),
-        idpersonaRepresentante: NotificationResponseModel._parseToInt(json["idpersona_representante"]) 
-                          ?? NotificationResponseModel._parseToInt(json["idPersonaRepresentante"]),
+        idpersonaEstudiante: NotificationResponseModel._parseToInt(
+                json["idPersonaEstudiante"]) ??
+            NotificationResponseModel._parseToInt(json["idpersona_estudiante"]),
+        idpersonaRepresentante: NotificationResponseModel._parseToInt(
+                json["idpersona_representante"]) ??
+            NotificationResponseModel._parseToInt(
+                json["idPersonaRepresentante"]),
         idpersona: NotificationResponseModel._parseToInt(json["idpersona"]),
         idEmisor: NotificationResponseModel._parseToInt(json["idEmisor"]),
-        idPersonaValidacion: NotificationResponseModel._parseToInt(json["idPersonaValidacion"]),
+        idPersonaValidacion:
+            NotificationResponseModel._parseToInt(json["idPersonaValidacion"]),
         idRol: NotificationResponseModel._parseToInt(json["idrol"]),
-        idAccessType: NotificationResponseModel._parseToInt(json["idTipoAcceso"]) ?? 0, // Requerido, usar 0 como default
+        idAccessType:
+            NotificationResponseModel._parseToInt(json["idTipoAcceso"]) ??
+                0, // Requerido, usar 0 como default
         comunicacionBidireccional: json["comunicacionBidireccional"] ?? false,
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
             ? json["idPersonaEstudiante"] != null
                 ? PersonalComunication.fromJson(json["datos"])
                 : Comunication.fromJson(json["datos"]) // Aquí hice un cambio
             : Datos.fromJson(json["datos"]),
-        nombreChatPartner: json["nombreChatPartner"] ?? "",
       );
 
   /// Convierte de forma segura un valor dinámico a int
-  /// 
+  ///
   /// [value] El valor a convertir (puede ser String, int, o null)
-  /// 
+  ///
   /// Returns: int? - El valor convertido o null si no se puede convertir
   static int? _parseToInt(dynamic value) {
     if (value == null) return null;
@@ -89,7 +92,7 @@ class NotificationResponseModel {
   //     };
 
   /// Método toString personalizado para mostrar todos los campos de manera legible
-  /// 
+  ///
   /// Permite hacer print("$notificationResponse") y ver toda la información
   @override
   String toString() {
@@ -108,7 +111,6 @@ class NotificationResponseModel {
 ║ 🚪 ID Access Type: $idAccessType
 ║ 💬 Comunicación Bidireccional: ${comunicacionBidireccional ? 'SÍ' : 'NO'}
 ║ 📊 Tipo de Datos: ${datos.runtimeType}
-║ 💬 Nombre del Chat Partner: $nombreChatPartner ?? "N/A"
 ╠══════════════════════════════════════════════════════════════════════════════
 ║ 📄 DATOS CONTENIDOS:
 ╚══════════════════════════════════════════════════════════════════════════════
@@ -121,7 +123,7 @@ ${_formatDatos()}
     if (datos == null) {
       return '   ❌ No hay datos disponibles';
     }
-    
+
     // Si es PersonalComunication
     if (datos is PersonalComunication) {
       final personal = datos as PersonalComunication;
@@ -134,7 +136,7 @@ ${_formatDatos()}
    • Total Respuestas: ${personal.respuestas?.length ?? 0}
    • Fecha Creación: ${personal.fechaCreacion?.toString() ?? 'N/A'}''';
     }
-    
+
     // Si es Comunication (representantes)
     if (datos is Comunication) {
       final comunication = datos as Comunication;
@@ -149,12 +151,12 @@ ${_formatDatos()}
    • Total Respuestas: ${comunication.respuestas?.length ?? 0}
    • Fecha Comunicación: ${comunication.fechaComunicacion?.toString() ?? 'N/A'}''';
     }
-    
+
     // Si es Datos (otros tipos)
     if (datos is Datos) {
       return datos.toString();
     }
-    
+
     // Fallback para otros tipos
     return '''   ❓ TIPO DESCONOCIDO: ${datos.runtimeType}
    • Contenido: ${datos.toString()}''';
@@ -221,7 +223,7 @@ class Datos {
 }
 
 /// Enum para los tipos de notificaciones
-/// 
+///
 /// Puede ser:
 /// - colecturia: Ver colecturia
 /// - comunicacion: Ver comunicacion

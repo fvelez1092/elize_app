@@ -17,16 +17,15 @@ import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ContainerDetailComunicationWidget extends StatelessWidget {
-  ContainerDetailComunicationWidget(
-      {
-      // super.key,
-      super.key,
-      // required this.comunication,
-      required this.loading});
+  ContainerDetailComunicationWidget({
+    super.key,
+    required this.loading,
+    required this.controller, // Recibir controller como parámetro
+  });
 
-  // final PersonalComunication comunication;
   final RxBool loading;
-  final PersonalComunicationDetailController pc = Get.find();
+  final PersonalComunicationDetailController
+      controller; // Controller pasado como parámetro
 
   final TextStyle style = TextStyle(
       fontSize: Get.height < 750 ? 12 : 14,
@@ -44,11 +43,19 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
     //         : activity.detalleEntrega.fechaEntrega,
     //     activity.detalleEntrega.fechaActual);
     // var now = DateTime.now();
-    // var tiempo = pc.getComunication.fechaCreacion != null
-    //     ? getTiempo(pc.getComunication.fechaCreacion!, now)
+    // var tiempo = controller.getComunication.fechaCreacion != null
+    //     ? getTiempo(controller.getComunication.fechaCreacion!, now)
     //     : {"time": 0, "strTime": "", "type": MyTime.days};
 
-    final esEnviado = pc.getComunication.categoria?.toLowerCase() == "enviados";
+    var esEnviado =
+        controller.getComunication.categoria?.toLowerCase() == "enviados";
+
+    //var variosReceptores = controller.getComunication.totalReceptores != 1;
+
+    bool mostrarTotalVistos = controller.getComunication.totalVistos != null &&
+        controller.getComunication.totalVistos != 0 &&
+        !controller.getComunication.isRecibido;
+
     return InteractiveViewer(
       boundaryMargin: const EdgeInsets.all(5.0),
       minScale: 0.5,
@@ -65,22 +72,31 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(pc.getComunication.tipoComunicacion ?? "Tipo de comunicación",
+            Text(
+                controller.getComunication.tipoComunicacion ??
+                    "Tipo de comunicación",
                 style: style2),
             SizedBox(height: Get.height < 750 ? 7 : 10),
-            TagComunicationWidget(
-              com: pc.getComunication,
-              showPrioComplete: true,
-            ),
-            // if (pc.getComunication.fechaCreacion != null) ...[
+            Obx(() => Skeletonizer(
+                  enabled: loading.value,
+                  child: TagComunicationWidget(
+                    com: controller.getComunication,
+                    showPrioComplete: true,
+                  ),
+                )),
+            //TagComunicationWidget(
+            //  com: controller.getComunication,
+            //  showPrioComplete: true,
+            //),
+            // if (controller.getComunication.fechaCreacion != null) ...[
             //   Text("Fecha de creación:", style: style2),
             //   SizedBox(height: Get.height < 750 ? 3 : 5),
             //   Text(
-            //       "${mapDays[pc.getComunication.fechaCreacion!.weekday]!} ${pc.getComunication.fechaCreacion!.day} de ${mapMonths[pc.getComunication.fechaCreacion!.month]} del ${pc.getComunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaCreacion!)}",
+            //       "${mapDays[controller.getComunication.fechaCreacion!.weekday]!} ${controller.getComunication.fechaCreacion!.day} de ${mapMonths[controller.getComunication.fechaCreacion!.month]} del ${controller.getComunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.getComunication.fechaCreacion!)}",
             //       style: style),
             //   SizedBox(height: Get.height < 750 ? 7 : 10)
             // ],
-            if ((pc.getComunication.programado ?? false)) ...[
+            if ((controller.getComunication.programado ?? false)) ...[
               SizedBox(height: Get.height < 750 ? 7 : 10),
               Text("Fecha de programación:", style: style2),
               SizedBox(height: Get.height < 750 ? 3 : 5),
@@ -88,9 +104,9 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                 () => Skeletonizer(
                   enabled: loading.value,
                   child: Text(
-                      pc.getComunication.fechaProgramacion == null
+                      controller.getComunication.fechaProgramacion == null
                           ? "Sin fecha de programación"
-                          : "${mapDays[pc.getComunication.fechaProgramacion!.weekday]!} ${pc.getComunication.fechaProgramacion!.day} de ${mapMonths[pc.getComunication.fechaProgramacion!.month]} del ${pc.getComunication.fechaProgramacion!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaProgramacion!)}",
+                          : "${mapDays[controller.getComunication.fechaProgramacion!.weekday]!} ${controller.getComunication.fechaProgramacion!.day} de ${mapMonths[controller.getComunication.fechaProgramacion!.month]} del ${controller.getComunication.fechaProgramacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.getComunication.fechaProgramacion!)}",
                       style: style),
                 ),
               ),
@@ -99,8 +115,8 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             //     title: "Fecha de programación:",
             //     value: loading.value
             //         ? ""
-            //         : "${mapDays[pc.getComunication.fechaActualizacionEncabezado!.weekday]!} ${pc.getComunication.fechaActualizacionEncabezado!.day} de ${mapMonths[pc.getComunication.fechaActualizacionEncabezado!.month]} del ${pc.getComunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaActualizacionEncabezado!)}"),
-            // ...itemValue(title: "Forma de envío:", value: pc.getComunication.forma?.name ?? "sin forma"),
+            //         : "${mapDays[controller.getComunication.fechaActualizacionEncabezado!.weekday]!} ${controller.getComunication.fechaActualizacionEncabezado!.day} de ${mapMonths[controller.getComunication.fechaActualizacionEncabezado!.month]} del ${controller.getComunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(controller.getComunication.fechaActualizacionEncabezado!)}"),
+            // ...itemValue(title: "Forma de envío:", value: controller.getComunication.forma?.name ?? "sin forma"),
             // cursos
             // SizedBox(height: Get.height < 750 ? 7 : 10),
             // Text("Cursos", style: style2),
@@ -112,89 +128,98 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             SizedBox(height: Get.height < 750 ? 7 : 10),
 
             Text("Personas:", style: style2),
-            // if (pc.getComunication.totalReceptores == 1)
-            if (pc.getComunication.totalReceptores == 1)
+            // if (controller.getComunication.totalReceptores == 1)
+            if (controller.getComunication.totalReceptores == 1)
               SizedBox(height: Get.height < 750 ? 3 : 5),
 
             Obx(
               () => Skeletonizer(
                 enabled: loading.value,
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start, // nuevo
                   children: [
-                    Text(
-                        pc.getComunication.nombreReceptor ??
-                            "Receptor desconocido",
-                        style: style),
-                    //const SizedBox(width: 5),
-                    if (pc.getComunication.totalVistos != null &&
-                        pc.getComunication.totalVistos != 0 &&
-                        !pc.getComunication.isRecibido)
-                      Row(
-                        children: [
-                          if (pc.getComunication.totalReceptores != 1) ...[
-                            Text(
-                              pc.getComunication.totalVistos?.toString() ?? "5",
-                              style: style2.copyWith(
-                                  color:
-                                      Get.theme.colorScheme.onPrimaryContainer),
-                            ),
-                            const SizedBox(width: 2),
-                          ],
-                          SvgPicture.asset(
-                            "assets/svgs/icons/check.svg",
-                            fit: BoxFit.contain,
-                            height: 10,
-                            width: 10,
-                            // color: Get.theme.colorScheme.primary,
-                            // color: ColorsApp.red,
+                    // Contiene el nombre del receptor
+                    Row(children: [
+                      Wrap(spacing: 8, runSpacing: 4, children: [
+                        // Espacio limitado para el nombre
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: Get.width * 0.7, // Limitar el ancho
                           ),
-                        ],
-                      ),
-                    // Mostrar estadísticas siempre (tanto para individuales como grupales)
-                    const SizedBox(width: 5),
-                    // Botón para ver estadísticas detalladas
-                    esEnviado
-                        ? SizedBox(
-                            width: 150,
-                            height: 35,
-                            child: TextButton(
-                              style: ButtonStyle(
-                                  backgroundColor: WidgetStateProperty.all(
-                                      Get.theme.colorScheme.onPrimaryContainer),
-                                  foregroundColor: WidgetStateProperty.all(
-                                      Get.theme.colorScheme.surface)),
-                              onPressed: () => modalBottomViewStudents(context,
-                                  students: pc.getComunication
-                                          .comunicacionesDetalle ??
-                                      [],
-                                  info: InfoPeopleComunicationWidget(
-                                      read: pc.getComunication.totalVistos ?? 0,
-                                      movil: pc.getComunication.totalMovil ?? 0,
-                                      web: pc.getComunication.totalWeb ?? 0,
-                                      dontRead:
-                                          pc.getComunication.totalNoVistos ??
-                                              0)),
-                              child: Text(pc.getComunication.totalReceptores ==
-                                      1
-                                  ? "ver estado"
-                                  : pc.getComunication.isPersonal == null
-                                      ? Get.find<PersonalComunicationController>()
-                                              .isPersonal
-                                          ? "ver personal"
-                                          : "ver estudiantes"
-                                      : pc.getComunication.isPersonal!
-                                          ? "ver personal"
-                                          : "ver estudiantes"),
+                          child: Text(
+                              controller.getComunication.nombreReceptor ??
+                                  "Receptor desconocido",
+                              style: style,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2),
+                        ),
+                      ]),
+                      // Mostrar las estadísticas de la comunicación
+                      if (mostrarTotalVistos) ...[
+                        const SizedBox(width: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          // Conjunto de número de vistos + el símbolo de doble check
+                          children: [
+                            if (controller.getComunication.totalReceptores !=
+                                1) ...[
+                              Text(
+                                controller.getComunication.totalVistos
+                                        ?.toString() ??
+                                    "5",
+                                style: style2.copyWith(
+                                    color: Get
+                                        .theme.colorScheme.onPrimaryContainer),
+                              ),
+                              const SizedBox(width: 2),
+                            ],
+                            SvgPicture.asset(
+                              "assets/svgs/icons/check.svg",
+                              fit: BoxFit.contain,
+                              height: 10,
+                              width: 10,
                             ),
-                          )
-                        : const SizedBox.shrink(),
+                            SizedBox(width: 4),
+                            if (controller.getComunication.totalReceptores !=
+                                1) ...[
+                              const SizedBox(width: 12),
+                              // Botón para ver estadísticas detalladas
+                              esEnviado
+                                  ? SizedBox(
+                                      width: 150,
+                                      height: 35,
+                                      child: getButtonViewStudents(context),
+                                    )
+                                  : const SizedBox.shrink(),
+                            ],
+                          ],
+                        ),
+                      ],
+                    ]),
+                    if (mostrarTotalVistos &&
+                        controller.getComunication.totalReceptores == 1) ...[
+                      const SizedBox(width: 12),
+                      // Botón para ver estadísticas detalladas
+                      esEnviado
+                          ? Column(children: [
+                              SizedBox(
+                                height: 8,
+                              ),
+                              SizedBox(
+                                width: 150,
+                                height: 35,
+                                child: getButtonViewStudents(context),
+                              )
+                            ])
+                          : const SizedBox.shrink(),
+                    ],
                   ],
                 ),
               ),
             ),
             ...itemValue(
                 title: "Asunto:",
-                value: pc.getComunication.asunto ?? "sin asunto"),
+                value: controller.getComunication.asunto ?? "sin asunto"),
 
             SizedBox(height: Get.height < 750 ? 7 : 10),
             Text("Detalle:", style: style2),
@@ -204,24 +229,24 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
                   enabled: loading.value,
                   child: SelectionArea(
                     child: HtmlWidget(
-                      pc.getComunication.detalle ?? "sin detalle",
+                      controller.getComunication.detalle ?? "sin detalle",
                       textStyle: style,
                     ),
                   )),
             ),
             // archjivos
             // ...itemValue(title: "Archivos:", value: "Archivo de la comunicación"),
-            if ((pc.getComunication.archivos ?? false)) ...[
+            if ((controller.getComunication.archivos ?? false)) ...[
               SizedBox(height: Get.height < 750 ? 7 : 10),
               Text("Archivos:", style: style2),
               SizedBox(height: Get.height < 750 ? 3 : 5),
               Obx(
                 () => Skeletonizer(
                   enabled: loading.value,
-                  child: pc.getComunication.archivosDetalle == null
+                  child: controller.getComunication.archivosDetalle == null
                       ? Text("sin archivos", style: style)
                       : Wrap(
-                          children: pc.getComunication.archivosDetalle!
+                          children: controller.getComunication.archivosDetalle!
                               .map(
                                 (element) => FileHtmlWidget(
                                   name: element.nombre,
@@ -241,18 +266,18 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             ...itemValue(
                 title: "Creado:",
                 value:
-                    "${mapDays[pc.getComunication.fechaCreacion!.weekday]!} ${pc.getComunication.fechaCreacion!.day} de ${mapMonths[pc.getComunication.fechaCreacion!.month]} del ${pc.getComunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaCreacion!)}"),
+                    "${mapDays[controller.getComunication.fechaCreacion!.weekday]!} ${controller.getComunication.fechaCreacion!.day} de ${mapMonths[controller.getComunication.fechaCreacion!.month]} del ${controller.getComunication.fechaCreacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.getComunication.fechaCreacion!)}"),
 
-            if (pc.comunication.fechaCaducidad != null) ...[
+            if (controller.comunication.fechaCaducidad != null) ...[
               const SizedBox(height: 10),
               Text(
                 formatDate(
-                  initialText:
-                      _getCloseMessageText(pc.comunication.fechaCaducidad!),
-                  date: pc.comunication.fechaCaducidad!,
+                  initialText: _getCloseMessageText(
+                      controller.comunication.fechaCaducidad!),
+                  date: controller.comunication.fechaCaducidad!,
                 ),
                 style: TextStyle(
-                    color: _isDatePast(pc.comunication.fechaCaducidad!)
+                    color: _isDatePast(controller.comunication.fechaCaducidad!)
                         ? ColorsApp.success
                         : Get.theme.colorScheme.primaryContainer,
                     fontStyle: FontStyle.italic),
@@ -260,7 +285,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             ]
 
             // modificacion
-            // Obx(() => !loading.value && pc.getComunication.fechaActualizacionEncabezado != null
+            // Obx(() => !loading.value && controller.getComunication.fechaActualizacionEncabezado != null
             //     ? Column(
             //         crossAxisAlignment: CrossAxisAlignment.start,
             //         children: [
@@ -268,7 +293,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             //           Text("Modificado:", style: style2),
             //           SizedBox(height: Get.height < 750 ? 3 : 5),
             //           SelectableText(
-            //               "${mapDays[pc.getComunication.fechaActualizacionEncabezado!.weekday]!} ${pc.getComunication.fechaActualizacionEncabezado!.day} de ${mapMonths[pc.getComunication.fechaActualizacionEncabezado!.month]} del ${pc.getComunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(pc.getComunication.fechaActualizacionEncabezado!)}",
+            //               "${mapDays[controller.getComunication.fechaActualizacionEncabezado!.weekday]!} ${controller.getComunication.fechaActualizacionEncabezado!.day} de ${mapMonths[controller.getComunication.fechaActualizacionEncabezado!.month]} del ${controller.getComunication.fechaActualizacionEncabezado!.year}, ${DateFormat("HH:mm:ss ").format(controller.getComunication.fechaActualizacionEncabezado!)}",
             //               style: style),
             //         ],
             //       )
@@ -279,6 +304,32 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  TextButton getButtonViewStudents(BuildContext context) {
+    return TextButton(
+      style: ButtonStyle(
+          backgroundColor:
+              WidgetStateProperty.all(Get.theme.colorScheme.onPrimaryContainer),
+          foregroundColor:
+              WidgetStateProperty.all(Get.theme.colorScheme.surface)),
+      onPressed: () => modalBottomViewStudents(context,
+          students: controller.getComunication.comunicacionesDetalle ?? [],
+          info: InfoPeopleComunicationWidget(
+              read: controller.getComunication.totalVistos ?? 0,
+              movil: controller.getComunication.totalMovil ?? 0,
+              web: controller.getComunication.totalWeb ?? 0,
+              dontRead: controller.getComunication.totalNoVistos ?? 0)),
+      child: Text(controller.getComunication.totalReceptores == 1
+          ? "ver estado"
+          : controller.getComunication.isPersonal == null
+              ? Get.find<PersonalComunicationController>().isPersonal
+                  ? "ver personal"
+                  : "ver estudiantes"
+              : controller.getComunication.isPersonal!
+                  ? "ver personal"
+                  : "ver estudiantes"),
     );
   }
 

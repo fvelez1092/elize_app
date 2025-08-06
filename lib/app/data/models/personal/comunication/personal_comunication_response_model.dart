@@ -103,6 +103,7 @@ class PersonalComunication {
   int? vieneDePersonal;
   DateTime? fechaCreacion;
   DateTime? fechaActualizacionEncabezado;
+  String? nombreChatPartner;
   // String? creadoEncabezado;
   // String? modificadoEncabezado;
   bool? estadoEncabezado;
@@ -132,7 +133,7 @@ class PersonalComunication {
 
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
-  
+
   // Campo visto a nivel principal (como en representante)
   bool? visto;
 
@@ -248,6 +249,7 @@ class PersonalComunication {
       // this.forma,
       this.prioridad,
       this.emisor,
+      this.nombreChatPartner,
       // this.rol,
       // this.cuandoComunicar,
       this.fechaProgramacion,
@@ -257,8 +259,7 @@ class PersonalComunication {
       this.enviarRespuesta,
       this.vieneDePersonal,
       this.fechaCaducidad,
-      this.visto
-      });
+      this.visto});
 
   PersonalComunication copyWith({
     PersonalComunication? communication,
@@ -281,6 +282,7 @@ class PersonalComunication {
       favorito: communication?.favorito ?? favorito,
       importante: communication?.importante ?? importante,
       fechaCreacion: communication?.fechaCreacion ?? fechaCreacion,
+      nombreChatPartner: communication?.nombreChatPartner ?? nombreChatPartner,
       fechaActualizacionEncabezado:
           communication?.fechaActualizacionEncabezado ??
               fechaActualizacionEncabezado,
@@ -307,9 +309,9 @@ class PersonalComunication {
   }
 
   static int getNumberFromString(dynamic value) {
-    if(value is String) {
+    if (value is String) {
       return int.parse(value);
-    } else if(value is int) {
+    } else if (value is int) {
       return value;
     } else {
       return 0;
@@ -317,9 +319,9 @@ class PersonalComunication {
   }
 
   static String getStringFromDynamic(dynamic value) {
-    if(value is String) {
+    if (value is String) {
       return value;
-    } else if(value is int) {
+    } else if (value is int) {
       return value.toString();
     } else {
       return "";
@@ -327,9 +329,9 @@ class PersonalComunication {
   }
 
   static bool getBooleanFromString(dynamic value) {
-    if(value is String) {
+    if (value is String) {
       return value == "1";
-    } else if(value is int && value == 1 || value == 0) {
+    } else if (value is int && value == 1 || value == 0) {
       return value == 1;
     } else {
       return false;
@@ -345,44 +347,44 @@ class PersonalComunication {
   }
 
   //factory PersonalComunication.fromComunication(Comunication comunication) {
-    //return PersonalComunication(
-      //idcategoria: comunication.categoria ?? 0,
-      //idEncabezado: comunication.id ?? 0,
-      //tipoComunicacion: comunication.tipo ?? "",
-      //idforma: comunication. ?? idforma,
-      //idprioridad: comunication.idprioridad ?? 0,
-      //idemisor: comunication.idEmisor ?? 0,
-      //emisor: comunication.emisor ?? "",
-      //asunto: comunication.asunto ?? "",
-      //detalle: comunication.detalle ?? "",
-      //archivos: comunication.archivos,
-      //archivosDetalle: communication?.archivosDetalle ?? archivosDetalle,
-      //fechaCreacion: comunication.fechaComunicacion ?? DateTime.now(),
-      //fechaActualizacionEncabezado: comunication.fe ?? DateTime.now(),
-      // estadoEncabezado: comunication.estadoEncabezado ?? true,
-      //comunicacionesDetalle: [ComunicacionesDetalle(
-      //    receptor: comunication.nombreReceptor,
-      //    fotoMatricula: null,
-      //    idreceptor2: comunication.idPersonaValidacion, // Esto quizá cause probelmas. Tener en cuenta
-      //    receptor2: comunication.nombreReceptor,
-      //     cursoParalelo: comunication.,
-      //     visto: comunication.visto,
-      //    fechaVisto: null,
-      //  )],
-      //nombreReceptor: comunication.nombreReceptor ?? "",
-      // totalReceptores: comunication.totalReceptores ?? 0,
-      // totalVistos: comunication.totalVistos ?? 0,
-      // totalNoVistos: communication?.totalNoVistos ?? totalNoVistos,
-      // totalMovil: communication?.totalMovil ?? totalMovil,
-      // totalWeb: communication?.totalWeb ?? totalWeb,
-      // categoria: communication?.categoria ?? categoria,
-      // prioridad: communication?.prioridad ?? prioridad,
-      // fechaProgramacion: communication?.fechaProgramacion ?? fechaProgramacion,
-      // respuesta: communication?.respuesta ?? respuesta,
-      // respuestas: communication?.respuestas ?? respuestas,
-      // enviarRespuesta: communication?.enviarRespuesta ?? enviarRespuesta,
-      // fechaCaducidad: communication?.fechaCaducidad ?? fechaCaducidad,
-    //);
+  //return PersonalComunication(
+  //idcategoria: comunication.categoria ?? 0,
+  //idEncabezado: comunication.id ?? 0,
+  //tipoComunicacion: comunication.tipo ?? "",
+  //idforma: comunication. ?? idforma,
+  //idprioridad: comunication.idprioridad ?? 0,
+  //idemisor: comunication.idEmisor ?? 0,
+  //emisor: comunication.emisor ?? "",
+  //asunto: comunication.asunto ?? "",
+  //detalle: comunication.detalle ?? "",
+  //archivos: comunication.archivos,
+  //archivosDetalle: communication?.archivosDetalle ?? archivosDetalle,
+  //fechaCreacion: comunication.fechaComunicacion ?? DateTime.now(),
+  //fechaActualizacionEncabezado: comunication.fe ?? DateTime.now(),
+  // estadoEncabezado: comunication.estadoEncabezado ?? true,
+  //comunicacionesDetalle: [ComunicacionesDetalle(
+  //    receptor: comunication.nombreReceptor,
+  //    fotoMatricula: null,
+  //    idreceptor2: comunication.idPersonaValidacion, // Esto quizá cause probelmas. Tener en cuenta
+  //    receptor2: comunication.nombreReceptor,
+  //     cursoParalelo: comunication.,
+  //     visto: comunication.visto,
+  //    fechaVisto: null,
+  //  )],
+  //nombreReceptor: comunication.nombreReceptor ?? "",
+  // totalReceptores: comunication.totalReceptores ?? 0,
+  // totalVistos: comunication.totalVistos ?? 0,
+  // totalNoVistos: communication?.totalNoVistos ?? totalNoVistos,
+  // totalMovil: communication?.totalMovil ?? totalMovil,
+  // totalWeb: communication?.totalWeb ?? totalWeb,
+  // categoria: communication?.categoria ?? categoria,
+  // prioridad: communication?.prioridad ?? prioridad,
+  // fechaProgramacion: communication?.fechaProgramacion ?? fechaProgramacion,
+  // respuesta: communication?.respuesta ?? respuesta,
+  // respuestas: communication?.respuestas ?? respuestas,
+  // enviarRespuesta: communication?.enviarRespuesta ?? enviarRespuesta,
+  // fechaCaducidad: communication?.fechaCaducidad ?? fechaCaducidad,
+  //);
   //}
 
   factory PersonalComunication.fromJson(Map<String, dynamic> json) {
@@ -390,7 +392,8 @@ class PersonalComunication {
       return PersonalComunication(
         idEncabezado: json["idEncabezado"] ?? json["idencabezado"],
         idcategoria: json["idCategoria"] ?? json["idcategoria"],
-        tipoComunicacion: PersonalComunication.getStringFromDynamic(json["tipoComunicacion"] ?? json["tipo_comunicacion"]),
+        tipoComunicacion: PersonalComunication.getStringFromDynamic(
+            json["tipoComunicacion"] ?? json["tipo_comunicacion"]),
         idforma: json["idForma"] ?? json["idforma"],
         idprioridad: json["idPrioridad"] ?? json["idprioridad"],
         // idcuandoComunicar: json["idcuando_comunicar"],
@@ -407,7 +410,8 @@ class PersonalComunication {
         programado: json["programado"],
         papelera: json["papelera"],
         favorito: json["favorito"],
-        importante: PersonalComunication.getBooleanFromString(json["importante"]),
+        importante:
+            PersonalComunication.getBooleanFromString(json["importante"]),
         fechaCreacion: json["fechaCreacionEncabezado"] == null
             ? null
             : DateTime.tryParse(json["fechaCreacionEncabezado"]),
@@ -420,7 +424,8 @@ class PersonalComunication {
             ? []
             : List<ComunicacionesDetalle>.from(json["comunicaciones_detalle"]!
                 .map((x) => ComunicacionesDetalle.fromJson(x))),
-        nombreReceptor: PersonalComunication.getStringFromDynamic(json["nombreReceptor"]),
+        nombreReceptor:
+            PersonalComunication.getStringFromDynamic(json["nombreReceptor"]),
         receptor: PersonalComunication.getStringFromDynamic(json["receptor"]),
         totalReceptores: json["totalReceptores"],
         totalVistos: json["totalVistos"],
@@ -433,6 +438,8 @@ class PersonalComunication {
         // forma: formaValues.map[json["forma"]]!,
         prioridad: PersonalComunication.getStringFromDynamic(json["prioridad"]),
         emisor: PersonalComunication.getStringFromDynamic(json["emisor"]),
+        nombreChatPartner: PersonalComunication.getStringFromDynamic(
+            json["nombreChatPartner"]),
         // rol: json["rol"],
         // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,,
         fechaProgramacion: json["fechaProgramacion"] != null
@@ -448,7 +455,8 @@ class PersonalComunication {
         fechaCaducidad: json["fechaCaducidad"] != null
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
-        vieneDePersonal: PersonalComunication.getNumberFromString(json["vieneDePersonal"]),
+        vieneDePersonal:
+            PersonalComunication.getNumberFromString(json["vieneDePersonal"]),
         visto: json["visto"],
       );
     } catch (e, stackTrace) {
@@ -551,7 +559,8 @@ class ComunicacionesDetalle {
         // idcurso: json["idcurso"],
         // idcursoparalelo: json["idcursoparalelo"],
         // curso: json["curso"],
-        cursoParalelo: PersonalComunication.getStringFromDynamic(json["cursoParalelo"]),
+        cursoParalelo:
+            PersonalComunication.getStringFromDynamic(json["cursoParalelo"]),
         // paralelo: json["paralelo"],
         // seccion: json["seccion"],
         // especialidad: json["especialidad"],
@@ -562,7 +571,8 @@ class ComunicacionesDetalle {
         fechaVisto: json["fechaVisto"] == null
             ? null
             : DateTime.tryParse(json["fechaVisto"]),
-        vistoPlataforma: PersonalComunication.getStringFromDynamic(json["vistoPlataforma"]),
+        vistoPlataforma:
+            PersonalComunication.getStringFromDynamic(json["vistoPlataforma"]),
         // favoritoDetalle: json["favorito_detalle"],
         // importanteDetalle: json["importante_detalle"],
         // papeleraDetalle: json["papelera_detalle"],
@@ -619,7 +629,8 @@ class FotoMatricula {
 
   factory FotoMatricula.fromJson(Map<String, dynamic> json) => FotoMatricula(
         nombre: PersonalComunication.getStringFromDynamic(json["nombre"]),
-        nuevoNombre: PersonalComunication.getStringFromDynamic(json["nuevo_nombre"]),
+        nuevoNombre:
+            PersonalComunication.getStringFromDynamic(json["nuevo_nombre"]),
         thumbnail: PersonalComunication.getStringFromDynamic(json["thumbnail"]),
         path: PersonalComunication.getStringFromDynamic(json["path"]),
       );

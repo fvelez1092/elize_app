@@ -86,6 +86,7 @@ class Comunication {
     // Campos de destinatarios (pueden llegar como null)
     this.nombreReceptor,
     this.comunicacionesDetalle,
+    this.nombreChatPartner,
 
     // Campo de categoría (conservado)
     this.categoria,
@@ -161,6 +162,9 @@ class Comunication {
 
   /// Lista detallada de destinatarios con estado de visto
   final List<RepresentativeComunicacionDetalle>? comunicacionesDetalle;
+
+  /// Nombre del interlocutor en chats (si aplica)
+  final String? nombreChatPartner;
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // CAMPO DE CATEGORÍA (CONSERVADO)
@@ -338,6 +342,7 @@ class Comunication {
       enviarRespuesta: enviarRespuesta,
       nombreReceptor: nombreReceptor,
       comunicacionesDetalle: comunicacionesDetalle,
+      nombreChatPartner: nombreChatPartner,
       categoria: categoria,
       idPersonaValidacion: idPersonaValidacion,
     );
@@ -364,6 +369,7 @@ class Comunication {
         'puedeResponder: $puedeResponder, '
         'categoria (backend): $categoria, '
         'categoriaCalculada: "$categoriaCalculada", '
+        'nombreChatPartner: "$nombreChatPartner", '
         'nombreReceptor: "$nombreReceptor"'
         ')';
   }
@@ -408,6 +414,7 @@ class Comunication {
       prioridadComunicacion: json["prioridad_comunicacion"] != null
           ? prioridadComunicacionValues.map[json["prioridad_comunicacion"]]
           : null,
+      nombreChatPartner: json["nombreChatPartner"],
       // idprioridad se calcula desde prioridad_comunicacion ya que no viene del backend
       idprioridad: _calcularIdPrioridad(json["prioridad_comunicacion"]),
       visto: json["visto"],

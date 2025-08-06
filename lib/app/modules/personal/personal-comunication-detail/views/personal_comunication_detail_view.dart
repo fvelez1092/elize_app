@@ -13,24 +13,25 @@ class PersonalComunicationDetailView
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Get.theme.colorScheme.inverseSurface,
-      floatingActionButton: (controller.comunication.respuesta ?? false)
-          ? FloatingActionButton(
-              onPressed: () =>
-                  Get.toNamed(Routes.personalIndividualChats, arguments: {
-                'source': 'communication_detail',
-                'comunicacion': controller.comunication,
-                'comunicacion_id': controller.comunication.idEncabezado,
-              }),
-              backgroundColor: Get.theme.colorScheme.primary,
-              child: Icon(
-                Icons.chat_outlined,
-                color: Get.theme.colorScheme.surface,
-              ),
-            )
-          : null,
+      floatingActionButton: GetBuilder<PersonalComunicationDetailController>(
+        builder: (controller) => (controller.comunication.respuesta ?? false)
+            ? FloatingActionButton(
+                onPressed: () =>
+                    Get.toNamed(Routes.personalIndividualChats, arguments: {
+                  'source': 'communication_detail',
+                  'comunicacion': controller.comunication,
+                  'comunicacion_id': controller.comunication.idEncabezado,
+                }),
+                backgroundColor: Get.theme.colorScheme.primary,
+                child: Icon(
+                  Icons.chat_outlined,
+                  color: Get.theme.colorScheme.surface,
+                ),
+              )
+            : const SizedBox.shrink(),
+      ),
       body: SafeArea(
         child: Column(children: [
           MyAppBarWidget(
@@ -49,7 +50,12 @@ class PersonalComunicationDetailView
 
   BodyWidget containerMain() {
     return BodyWidget(children: [
-      ContainerDetailComunicationWidget(loading: controller.isLoading),
+      GetBuilder<PersonalComunicationDetailController>(
+        builder: (controller) => ContainerDetailComunicationWidget(
+          loading: controller.isLoading,
+          controller: controller,
+        ),
+      ),
     ]);
   }
 }

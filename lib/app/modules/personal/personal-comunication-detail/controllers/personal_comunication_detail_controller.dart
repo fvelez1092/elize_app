@@ -35,6 +35,65 @@ class PersonalComunicationDetailController extends GetxController {
     super.onInit();
   }
 
+  /// Actualiza la comunicación del detalle actual con una nueva comunicación
+  ///
+  /// Permite reutilizar el controlador existente sin crear uno nuevo,
+  /// evitando conflictos de navegación y mejorando la experiencia del usuario.
+  ///
+  /// [newComunication] - La nueva comunicación a cargar
+  /// [newIsPersonal] - Si la nueva comunicación es del tipo personal
+  Future<void> updateComunication(
+    PersonalComunication newComunication, {
+    bool? newIsPersonal,
+  }) async {
+    try {
+      _logger.i('''
+      🔄 [DETAIL UPDATE] Actualizando comunicación:
+       • Anterior ID: ${comunication.idEncabezado}
+       • Nueva ID: ${newComunication.idEncabezado}
+       • Anterior Personal: $isPersonal
+       • Nueva Personal: ${newIsPersonal ?? isPersonal}
+       • Nueva categoría: ${newComunication.categoria}
+      ''');
+
+      // Limpiar estado actual
+      isLoading.value = true;
+
+      // Actualizar con la nueva comunicación
+      comunication = newComunication;
+      if (newIsPersonal != null) {
+        isPersonal = newIsPersonal;
+      }
+
+      // Recargar datos del detalle desde el servidor
+      await getDetail();
+
+      // Actualizar UI
+      update();
+
+      _logger.i('✅ [DETAIL UPDATE] Comunicación actualizada exitosamente');
+    } catch (e, s) {
+      _logger.e('''
+      ❌ [DETAIL UPDATE] Error actualizando comunicación:
+       • Error: $e
+       • Stack: $s
+      ''');
+
+      // En caso de error, mostrar mensaje al usuario
+      showSnackBar('Error al actualizar la comunicación',
+          type: TypeSnackBar.error);
+      saveError(
+        action: "update",
+        error: e.toString(),
+        stackTrace: s.toString(),
+        proceso: "updateComunication personal detail",
+        token: dashboardController.modules.token,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> getDetail({Function? callback}) async {
     try {
       if (callback == null) {

@@ -11,14 +11,10 @@ import 'package:logger/logger.dart';
 
 Logger _logger = Logger();
 
-
-
 class ComunicationCardWidget extends StatelessWidget {
   const ComunicationCardWidget({super.key, required this.com});
   // final Comunication comunication;
   final PersonalComunication? com;
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +25,7 @@ Receptor: ${com?.nombreReceptor}
 Categoria: ${com?.categoria} id: ${com?.idcategoria}
 Asunto: ${com?.asunto}
 Visto: ${com?.visto}
-    ''');
+''');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -78,7 +74,7 @@ Visto: ${com?.visto}
             Text(
                 com == null
                     ? "Grupal (15)"
-                    :(com?.categoria == 'Recibidos'
+                    : (com?.categoria == 'Recibidos'
                         ? (com?.emisor ?? 'Emisor desconocido')
                         : (com?.nombreReceptor ?? 'Receptor desconocido')),
                 style: TextStyle(
@@ -183,7 +179,9 @@ Visto: ${com?.visto}
                         //  comunication.prioridadComunicacion == PrioridadComunicacion.urgente
                         //     ? Get.theme.colorScheme.onError
                         //     :
-                        com?.idprioridad == 2 ? ColorsApp.warning : ColorsApp.danger,
+                        com?.idprioridad == 2
+                            ? ColorsApp.warning
+                            : ColorsApp.danger,
                     size: Get.height < 700
                         ? 14
                         : Get.height < 750

@@ -1,3 +1,4 @@
+import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/dark_theme.dart';
@@ -13,13 +14,20 @@ class TagComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String? categoria = com?.categoria?.toLowerCase();
+    final int? idemisor = com?.idemisor;
+    final idPersonal = GlobalMemory.to.institution.idpersona;
+
+    // Es recibido sí la categoría es "recibidos" o
+    // si el emisor es diferente al usuario actual
+    final bool esRecibido = categoria == "recibidos" ||
+        ((idemisor != null && idemisor != 0) && idemisor != idPersonal);
+
     return Wrap(
       spacing: 5,
       runSpacing: 5,
       children: [
-        if (com?.categoria?.toLowerCase() == "recibidos" &&
-            com?.visto != null &&
-            com?.visto != true)
+        if (esRecibido && com?.visto == false) ...[
           Container(
             decoration: BoxDecoration(
               borderRadius:
@@ -38,7 +46,8 @@ class TagComunicationWidget extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   color: Get.theme.colorScheme.onPrimaryContainer),
             ),
-          ),
+          )
+        ],
         if (!(com?.programado == true || com?.borrador == true))
           Container(
             decoration: BoxDecoration(

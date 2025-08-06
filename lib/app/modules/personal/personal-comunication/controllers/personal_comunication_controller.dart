@@ -345,8 +345,6 @@ class PersonalComunicationController extends GetxController {
         comunicationsRepre.clear();
       } else {
         page++;
-        // poner el scroll un poquito mas abajo
-        // esperar 0.5 segundos
         await 0.1.delay();
         scrollController1.animateTo(scrollController1.position.pixels + 200,
             duration: const Duration(milliseconds: 500), curve: Curves.ease);
@@ -366,6 +364,7 @@ class PersonalComunicationController extends GetxController {
         search: searchController.text,
         token: dashboardController.modules.token,
       );
+
       if (response.ok ?? false) {
         if (response.datos!.isNotEmpty) {
           if (page == 1) {

@@ -3,7 +3,7 @@ import 'package:elize/app/data/models/representative/comunication/representative
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
-import 'package:elize/app/data/models/representative/notification_response_model.dart';
+import 'package:elize/app/data/models/global/notification_response_model.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
@@ -95,7 +95,6 @@ class DashboardController extends GetxController {
           idpersona: notification.idpersona,
           idRol: notification.idRol,
           gotoChat: notification.comunicacionBidireccional,
-          nombreChatPartner: notification.nombreChatPartner ?? "",
         );
 
         // remove notification
@@ -134,7 +133,6 @@ class DashboardController extends GetxController {
     required int? idpersona,
     required int? idRol,
     required int idAccessType,
-    required String? nombreChatPartner,
     bool gotoChat = false,
   }) async {
     GlobalMemory memoriaGlobal = GlobalMemory.to;
@@ -161,7 +159,6 @@ class DashboardController extends GetxController {
         idAccessType: idAccessType,
         idPersonaEstudiante: idPersonaEstudiante,
         idPersonaRepresentante: idPersonaRepresentante,
-        nombreChatPartner: nombreChatPartner,
       );
     }
     // 🎓 ES ESTUDIANTE?
@@ -203,7 +200,6 @@ class DashboardController extends GetxController {
             chatController.comunication.id == (c as Comunication).id;
 
         if (mismoChat) {
-          // es el mismo chat abierto
           logger.i('[DASHBOARD] Chat ya abierto para la misma comunicación');
           return;
         } else {
@@ -215,16 +211,16 @@ class DashboardController extends GetxController {
             logger.w('[DASHBOARD] Fallback: cerrando chat para abrir nuevo');
             Get.back();
           }
-          await Future.delayed(const Duration(milliseconds: 500));
         }
       }
 
       Get.find<ComunicationsController>()
           .onTapComunication(comunication: c, goTochat: gotoChat);
     } else {
-      final comuAbierta = Get.isRegistered<ComunicationDetailController>();
+      final hayComunicacionAbierta =
+          Get.isRegistered<ComunicationDetailController>();
 
-      if (comuAbierta) {
+      if (hayComunicacionAbierta) {
         final detailController = Get.find<ComunicationDetailController>();
         final mismaComunicacion = detailController.comunication.id == c.id;
 
@@ -251,13 +247,12 @@ class DashboardController extends GetxController {
     required int idAccessType,
     required int? idPersonaEstudiante,
     required int? idPersonaRepresentante,
-    required String? nombreChatPartner,
   }) async {
     if (c is! PersonalComunication) {
       logger.e(
           '❌ [DASHBOARD] Tipo de comunicación incorrecto para detalle de comunicación');
       showSnackBar(
-          "Aún no está habilitado el cambio de usuario a representante.. ¡Espéralo!",
+          "Aún no está habilitado el cambio de usuario a representante",
           type: TypeSnackBar.info);
       return;
     }
@@ -282,12 +277,6 @@ class DashboardController extends GetxController {
 
     // ES UN CHAT?
     if (gotoChat) {
-      // Solo puede estar entre las comunicaciones del representante.
-      index = pcc.comunicationsRepre.indexWhere((comunication) =>
-          comunication.idEncabezado == updatedComunication.idEncabezado);
-      // Busca entre las comunicaciones y lo actualiza con el índice
-      updatedComunication = pcc.comunicationsRepre[index];
-
       // ESTÁ ABIERTO EL CHAT? (controlador activo)
       if (Get.isRegistered<PersonalComunicationChatController>()) {
         final chatController = Get.find<PersonalComunicationChatController>();
@@ -318,7 +307,6 @@ class DashboardController extends GetxController {
           comunicacion: c,
           idPersonaEstudiante: idPersonaEstudiante ?? 0,
           idPersonaRepresentante: idPersonaRepresentante ?? 0,
-          nombreChatPartner: nombreChatPartner ?? "",
         ));
         return;
       }
@@ -344,10 +332,7 @@ class DashboardController extends GetxController {
       final vistaDeChatsIndividualesAbierta =
           Get.isRegistered<IndividualChatsController>();
 
-      final hayComunicacionAbierta =
-          controladorDeDetalleAbierto && !vistaDeChatsIndividualesAbierta;
-
-      if (hayComunicacionAbierta) {
+      if (controladorDeDetalleAbierto) {
         final detailController =
             Get.find<PersonalComunicationDetailController>();
         final mismaComunicacion =
@@ -355,38 +340,44 @@ class DashboardController extends GetxController {
 
         // Si es la misma comunicación
         if (mismaComunicacion) {
-          logger.i('[DASHBOARD] Comunicación ya abierta. No hacer nada.');
           return;
         } else {
-          // 🔄 ACTUALIZAR DETALLE EN LUGAR DE CERRAR + REABRIR
-          logger.i('[DASHBOARD] Actualizando detalle con nueva comunicación');
+          // 📱 DETECTAR CONTEXTO Y ACTUAR EN CONSECUENCIA
+          if (vistaDeChatsIndividualesAbierta) {
+            // Usuario está en Chats Individuales - navegar fresh
 
-          try {
-            // Usar la comunicación de la notificación directamente
-            await detailController.updateComunication(
-              c, // Usar siempre la comunicación de la notificación
-              newIsPersonal: vieneDePersonal,
-            );
+            SchedulerBinding.instance.addPostFrameCallback((_) async {
+              if (Get.isRegistered<PersonalComunicationDetailController>()) {
+                await Get.delete<PersonalComunicationDetailController>();
+              }
+            });
 
-            logger.i('✅ [DASHBOARD] Detalle actualizado exitosamente');
-            return; // ✅ Actualización exitosa - no navegar
-          } catch (e) {
-            logger.e('❌ [DASHBOARD] Error actualizando detalle: $e');
+            SchedulerBinding.instance.addPostFrameCallback((_) {
+              Get.offNamed(Routes.personalComunicationDetail, arguments: {
+                "comunication": updatedComunication,
+                "isPersonal": vieneDePersonal,
+              });
+            });
 
-            // Fallback: usar navegación tradicional si falla la actualización
-            logger.w('[DASHBOARD] Fallback: cerrando detalle para abrir nuevo');
-            Get.back();
-            await Future.delayed(const Duration(milliseconds: 500));
+            return;
+          } else {
+            // Usuario está en Detalle - actualizar in-situ
+            try {
+              await detailController.updateComunication(c,
+                  newIsPersonal: vieneDePersonal);
+              return;
+            } catch (e) {
+              Get.back();
+            }
           }
         }
       }
 
-// La navegación normal continúa solo si no se pudo actualizar
+      // La navegación normal continúa solo si no se pudo actualizar
       SchedulerBinding.instance.addPostFrameCallback((_) {
         // Navegar al detalle de comunicación
         Get.toNamed(Routes.personalComunicationDetail, arguments: {
-          "comunication":
-              c, // ✅ Usar siempre la comunicación de la notificación
+          "comunication": c,
           "isPersonal": vieneDePersonal,
         });
       });
@@ -397,7 +388,7 @@ class DashboardController extends GetxController {
   void _handleStudentNotification({
     required dynamic c,
     required bool gotoChat,
-  }) {
+  }) async {
     // 💬 ES UN CHAT? (bidireccional?)
     if (gotoChat) {
       // 🚫 NO HACER NADA (estudiantes no pueden abrir chats)
@@ -408,7 +399,7 @@ class DashboardController extends GetxController {
       return;
     }
 
-    // 🚀 EJECUTAR onTapComunication con variables necesarias
+    //  EJECUTAR onTapComunication con variables necesarias
     Get.find<ComunicationsController>()
         .onTapComunication(comunication: c, goTochat: gotoChat);
   }
@@ -458,7 +449,7 @@ class DashboardController extends GetxController {
 
             final comunicationsController = Get.find<ComunicationsController>();
 
-            // 📋 ACTUALIZAR LA LISTA DE COMUNICACIONES
+            // ACTUALIZAR LA LISTA DE COMUNICACIONES
             await comunicationsController.fetchComunications();
 
             SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -519,18 +510,11 @@ class DashboardController extends GetxController {
       return;
     }
 
-    // if (esEnviada) {
-    //   nombreChatPartner = comunicacion.receptor ?? "Comunicación";
-    // } else {
-    //   nombreChatPartner = comunicacion.emisor ?? "Comunicación";
-    // }
-
     // Crear datos para el chat
     final chatData = ComunicationChatData(
       comunicacion: comunicacion,
       idPersonaEstudiante: idPersonaEstudiante,
       idPersonaRepresentante: idPersonaRepresentante,
-      nombreChatPartner: nombreChatPartner,
     );
 
     logger.i(

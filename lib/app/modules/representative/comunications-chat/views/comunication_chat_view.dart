@@ -15,6 +15,13 @@ class ComunicationChatView extends GetView<ComunicationChatController> {
   const ComunicationChatView({super.key});
 
   String getNombreDelChat(ComunicationChatController controller) {
+    String? nombreChat = controller.comunication.nombreChatPartner;
+    if (nombreChat != null && nombreChat != "") {
+      // Si está el nombre, mostrarlo
+      return nombreChat;
+    }
+
+    // Si no está el nombreChatPartner
     if (controller.comunication.isEnviado) {
       return controller.comunication.nombreReceptor ?? "Comunicación";
     } else {
