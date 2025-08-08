@@ -192,4 +192,27 @@ class ComunicationDetailController extends GetxController {
 
     return canRespond;
   }
+
+  /// Actualiza el contenido del detalle de la comunicación a partir
+  /// de una nueva, sin reemplazar la vista.
+  ///
+  ///  [newComunication] Comunicación nueva para actualizar la vista
+  Future<void> updateComunication(Comunication newComunication) async {
+    try {
+      // establece el status de cargando
+      isLoading.value = true;
+      // reemplaza la comunicación actual por la nueva
+      comunication = newComunication;
+      // realiza nuevamente la petición
+      await getDetail();
+      // actualiza la vista
+      update();
+    } catch (e, s) {
+      logger.e('Error actualizando comunicación: $e');
+      logger.e('StackTrace: $s');
+    } finally {
+      // se retira el status de cargando
+      isLoading.value = false;
+    }
+  }
 }

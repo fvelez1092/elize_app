@@ -9,7 +9,6 @@ import 'package:logger/logger.dart';
 
 final _logger = Logger();
 
-
 // ═══════════════════════════════════════════════════════════════════════════════
 // DATA INITIALIZATION HELPER - Gestión de datos iniciales y módulos
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -199,10 +198,6 @@ class DataInitializationHelper {
       await OneSignal.login(token);
 
       GlobalMemory.to.box.write("token", token);
-
-      _logger.i('''Configurando token y notificaciones (${token.length}): 
-      $token''');
-
     } catch (e) {
       _logger.e('Error configurando notificaciones: $e');
     }
@@ -252,7 +247,7 @@ class DataInitializationHelper {
         GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
       }
     } catch (e) {
-      print('Error configurando datos de representante: $e');
+      _logger.e('Error configurando datos de representante: $e');
     }
   }
 
@@ -266,7 +261,7 @@ class DataInitializationHelper {
       GlobalMemory.to.saveRolSelected(index: roleIndex);
       GlobalMemory.to.savePeriodSelected(periodIndex);
     } catch (e) {
-      print('Error configurando datos de personal: $e');
+      _logger.e('Error configurando datos de personal: $e');
     }
   }
 
@@ -338,7 +333,7 @@ class DataInitializationHelper {
         isFirstAccess: false,
       );
     } catch (e) {
-      print('Error refrescando datos silenciosamente: $e');
+      _logger.e('Error refrescando datos silenciosamente: $e');
       return null;
     }
   }

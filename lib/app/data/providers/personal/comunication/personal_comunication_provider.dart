@@ -344,9 +344,6 @@ class PersonalComunicationProvider extends GetConnect {
         headers: {"x-access-token": token},
       );
 
-      logger.i(
-          '🔍 [PersonalComunicationProvider] response.body: ${response.body}');
-
       return response.body;
     } catch (e) {
       _logger.e('❌ Error obteniendo chats individuales: $e');

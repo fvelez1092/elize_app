@@ -91,16 +91,19 @@ class QualificationView extends GetView<QualificationController> {
               SizedBox(
                 height: Get.height < 750 ? 7 : 10,
               ),
-              Obx(
-                () => TotalWidget(
-                  textMessage1: "Comportamiento",
-                  textTotal: controller.notes?.comportamiento.description,
-                  // total: controller.comportamiento.value,
-                  total: controller.notes?.comportamiento.promedio,
-                  isLoading:
-                      controller.isLoading.value || controller.isLoadingN.value,
+              if (controller.notes?.comportamiento.promedio != null) ...[
+                Obx(
+                  () => TotalWidget(
+                    textMessage1: "Comportamiento",
+                    textTotal: controller.notes?.comportamiento.description,
+                    // total: controller.comportamiento.value,
+                    total: controller.notes?.comportamiento.promedio,
+                    isLoading: controller.isLoading.value ||
+                        controller.isLoadingN.value,
+                  ),
                 ),
-              ),
+              ],
+
               SizedBox(
                 // color: Colors.red,
                 height: Get.height < 750 ? 17 : 20,

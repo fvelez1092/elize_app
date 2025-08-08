@@ -47,15 +47,6 @@ class PersonalComunicationDetailController extends GetxController {
     bool? newIsPersonal,
   }) async {
     try {
-      _logger.i('''
-      🔄 [DETAIL UPDATE] Actualizando comunicación:
-       • Anterior ID: ${comunication.idEncabezado}
-       • Nueva ID: ${newComunication.idEncabezado}
-       • Anterior Personal: $isPersonal
-       • Nueva Personal: ${newIsPersonal ?? isPersonal}
-       • Nueva categoría: ${newComunication.categoria}
-      ''');
-
       // Limpiar estado actual
       isLoading.value = true;
 
