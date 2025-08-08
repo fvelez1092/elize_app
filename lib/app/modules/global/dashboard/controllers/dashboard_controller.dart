@@ -8,7 +8,6 @@ import 'package:elize/app/helpers/safe_controller_access.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
 import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
-import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:logger/logger.dart';
 import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/personal/individual-chats-list/controllers/individual_chats_controller.dart';
