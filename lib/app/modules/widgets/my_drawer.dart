@@ -1,8 +1,9 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
-import 'package:elize/app/modules/utils/modules.dart';
-import 'package:elize/app/modules/utils/modules_personal.dart';
+import 'package:elize/app/modules/utils/modules/modules_representative.dart';
+import 'package:elize/app/modules/utils/modules/modules_personal.dart';
+import 'package:elize/app/modules/utils/modules/modules_student.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -17,9 +18,13 @@ class MyDrawer extends StatelessWidget {
   final DashboardController dc = Get.find();
   final heightAnimatedContainer = false.obs;
 
+  final isPersonal = GlobalMemory.to.isPersonal;
+  final isStudent = GlobalMemory.to.isStudent;
+
   @override
   Widget build(BuildContext context) {
     heightAnimatedContainer.value = false;
+
     return SafeArea(
       child: Drawer(
         width: Get.width * 0.73,
@@ -254,9 +259,11 @@ class MyDrawer extends StatelessWidget {
                         .toList()
                         .indexOf(e) ==
                     dc.selectedIndex.value,
-                icondata: (GlobalMemory.to.isPersonal
+                icondata: (isPersonal
                         ? myIconsModulesPersonal[e.icono]
-                        : myIconsModules[e.icono]) ??
+                        : isStudent
+                            ? myIconsModulesStudent[e.icono]
+                            : myIconsModulesRepresentative[e.icono]) ??
                     Icons.help_outline,
                 text: e.modulo,
               )),
@@ -350,37 +357,37 @@ class MyDrawer extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(50),
-              child: Obx(
-                () {
-                  // Verificar si hay foto de perfil válida
-                  final fotoPerfil = dashboardController.modules.fotoPerfil;
-                  final bool hasFoto = fotoPerfil?.path != null && fotoPerfil!.path.isNotEmpty;
-                  
-                  return ConnectionSubscriptionController.to.status.value ==
-                              ConnecctionStatus.online && hasFoto
-                      ? Image.network(
-                          "$filesUrl/${fotoPerfil.path}",
-                          width: 30,
-                          height: 30,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            // Si falla al cargar la imagen, mostrar logo de Elize
-                            return Image.asset(
-                              "assets/images/icon-elize-sinfondo.png",
-                              width: 30,
-                              height: 30,
-                              fit: BoxFit.contain,
-                            );
-                          },
-                        )
-                      : Image.asset(
-                          "assets/images/icon-elize-sinfondo.png",
-                          width: 30,
-                          height: 30,
-                          fit: BoxFit.contain,
-                        );
-                }
-              ),
+              child: Obx(() {
+                // Verificar si hay foto de perfil válida
+                final fotoPerfil = dashboardController.modules.fotoPerfil;
+                final bool hasFoto =
+                    fotoPerfil?.path != null && fotoPerfil!.path.isNotEmpty;
+
+                return ConnectionSubscriptionController.to.status.value ==
+                            ConnecctionStatus.online &&
+                        hasFoto
+                    ? Image.network(
+                        "$filesUrl/${fotoPerfil.path}",
+                        width: 30,
+                        height: 30,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          // Si falla al cargar la imagen, mostrar logo de Elize
+                          return Image.asset(
+                            "assets/images/icon-elize-sinfondo.png",
+                            width: 30,
+                            height: 30,
+                            fit: BoxFit.contain,
+                          );
+                        },
+                      )
+                    : Image.asset(
+                        "assets/images/icon-elize-sinfondo.png",
+                        width: 30,
+                        height: 30,
+                        fit: BoxFit.contain,
+                      );
+              }),
             ),
             const SizedBox(width: 5),
             Expanded(

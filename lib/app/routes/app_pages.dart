@@ -127,6 +127,13 @@ import '../modules/representative/school-supplies/views/school_supplies_view.dar
 import '../modules/representative/task/bindings/task_binding.dart';
 import '../modules/representative/task/views/task_view.dart';
 
+// nuevas rutas del estudiante
+import '../modules/student/comunications/bindings/comunications_binding.dart';
+import '../modules/student/comunications/views/student_comunications_view.dart';
+
+import '../modules/student/comunications-detail/bindings/comunication_detail_binding.dart';
+import '../modules/student/comunications-detail/views/student_comunication_detail_view.dart';
+
 part 'app_routes.dart';
 
 class AppPages {
@@ -445,5 +452,15 @@ class AppPages {
       page: () => const ActiveChatsView(),
       binding: ActiveChatsBinding(),
     ),
+    GetPage(
+      name: _Paths.studentComunications,
+      page: () => const StudentComunicationsView(),
+      binding: StudentComunicationsBinding(),
+    ),
+    GetPage(
+      name: _Paths.studentComunicationDetail,
+      page: () => const StudentComunicationDetailView(),
+      binding: StudentComunicationDetailBinding(),
+    )
   ];
 }

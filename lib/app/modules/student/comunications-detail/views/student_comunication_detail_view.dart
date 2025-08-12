@@ -17,9 +17,9 @@ import 'package:intl/intl.dart';
 
 import '../controllers/student_comunication_detail_controller.dart';
 
-class ComunicationDetailView
+class StudentComunicationDetailView
     extends GetView<StudentComunicationDetailController> {
-  const ComunicationDetailView({super.key});
+  const StudentComunicationDetailView({super.key});
 
   // void _loadHistory() async {
   //   final history = controller.comunication.respuestas!.map((m) => ChatMessage(
@@ -50,8 +50,7 @@ class ComunicationDetailView
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         backgroundColor: Get.theme.colorScheme.inverseSurface,
-        floatingActionButton:
-            (controller.comunication.respuesta ?? false) &&
+        floatingActionButton: (controller.comunication.respuesta ?? false) &&
                 (controller.comunication.enviarRespuesta ?? false)
             ? FloatingActionButton(
                 onPressed: () => Get.toNamed(
@@ -243,8 +242,7 @@ class ComunicationDetailView
         ),
 
         Obx(
-          () =>
-              !controller.isLoading.value &&
+          () => !controller.isLoading.value &&
                   controller.comunication.emisor != null
               ? Text(
                   controller.comunication.emisor ?? '',
@@ -433,8 +431,7 @@ class ComunicationDetailView
       ),
       child: Text(
         text,
-        style:
-            style ??
+        style: style ??
             const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,

@@ -1,13 +1,14 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/modules/utils/modules/modules_student.dart';
 import 'package:elize/app/modules/widgets/chat_widgets/chat_speed_dial_widget.dart';
 import 'package:elize/app/data/models/modules_response_model.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/global/dashboard/widgets/speed_dial_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
-import 'package:elize/app/modules/utils/modules.dart';
-import 'package:elize/app/modules/utils/modules_personal.dart';
+import 'package:elize/app/modules/utils/modules/modules_representative.dart';
+import 'package:elize/app/modules/utils/modules/modules_personal.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_drawer.dart';
 import 'package:flutter/material.dart';
@@ -50,6 +51,9 @@ class DashboardView extends StatelessWidget {
   // bool get showCreateComunicationRepresentative =>
   @override
   Widget build(BuildContext context) {
+    final isPersonal = GlobalMemory.to.isPersonal;
+    final isStudent = GlobalMemory.to.isStudent;
+
     return UpgradeAlert(
       dialogStyle: Platform.isIOS
           ? UpgradeDialogStyle.cupertino
@@ -101,7 +105,7 @@ class DashboardView extends StatelessWidget {
                             .map((e) => GlobalMemory.to.isPersonal
                                 ? myModulesPersonal[e.icono] ??
                                     const Center(child: Text('no hay widget'))
-                                : myModules[e.icono] ??
+                                : myModulesRepresentative[e.icono] ??
                                     const Center(child: Text('no hay widget')))
                             .toList()
                             .cast<Widget>(),
@@ -118,9 +122,12 @@ class DashboardView extends StatelessWidget {
                   .map(
                     (e) => BottomNavigationBarItem(
                       icon: Icon(
-                        GlobalMemory.to.isPersonal
+                        isPersonal
                             ? myIconsModulesPersonal[e.icono] ?? Icons.error
-                            : myIconsModules[e.icono] ?? Icons.error,
+                            : isStudent
+                                ? myIconsModulesStudent[e.icono] ?? Icons.error
+                                : myIconsModulesRepresentative[e.icono] ??
+                                    Icons.error,
                         size: Get.height < 700
                             ? 22
                             : Get.height < 750
@@ -131,9 +138,13 @@ class DashboardView extends StatelessWidget {
                       label: e.modulo,
                       backgroundColor: Get.theme.colorScheme.surface,
                       activeIcon: Icon(
-                          GlobalMemory.to.isPersonal
+                          isPersonal
                               ? myIconsModulesPersonal[e.icono] ?? Icons.error
-                              : myIconsModules[e.icono] ?? Icons.error,
+                              : isStudent
+                                  ? myIconsModulesStudent[e.icono] ??
+                                      Icons.error
+                                  : myIconsModulesRepresentative[e.icono] ??
+                                      Icons.error,
                           size: Get.height < 700
                               ? 22
                               : Get.height < 750
@@ -185,7 +196,8 @@ class DashboardView extends StatelessWidget {
                   () => isCommunicationRepresentative &&
                           moduleSelected.modulosDetalle!.first.actividades.first
                               .privilegios.first.registrar &&
-                          !GlobalMemory.to.isStudent // ✅ NUEVA CONDICIÓN: Los estudiantes no pueden ver el botón flotante
+                          !GlobalMemory.to
+                              .isStudent // ✅ NUEVA CONDICIÓN: Los estudiantes no pueden ver el botón flotante
                       ? ChatSpeedDialWidget(
                           isPersonal: false,
                         )

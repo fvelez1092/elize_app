@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 // import '../controllers/comunication_detail_controller.dart';
 
-class ComunicationDetailBinding extends Bindings {
+class StudentComunicationDetailBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<StudentComunicationDetailController>(
