@@ -35,8 +35,11 @@ class ComunicationProvider extends GetConnect {
   @override
   void onInit() {
     // Configurar URL base específica para representantes
-    // Este provider SIEMPRE debe usar el endpoint de representantes
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationRepresentanteUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl +
+        (GlobalMemory.to.isStudent
+            ? studentComunicationUrl
+            : comunicationRepresentanteUrl);
+    // httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationRepresentanteUrl;
     httpClient.timeout = Duration(seconds: ApiConfig.timeout);
     super.onInit();
   }
@@ -61,10 +64,7 @@ class ComunicationProvider extends GetConnect {
       String url =
           '/no-leidas?idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante';
 
-      final response = await get(
-        url,
-        headers: {"x-access-token": token},
-      );
+      final response = await get(url, headers: {"x-access-token": token});
 
       var parsedResponse = ComunicationResponse.fromJson(response.body);
       return parsedResponse;
@@ -137,6 +137,36 @@ class ComunicationProvider extends GetConnect {
     }
   }
 
+  /// Obtiene lista de comunicaciones con filtros y paginación
+  ///
+  /// [idPersonaEstudiante] ID del estudiante representado
+  /// [idPersonaRepresentante] ID del representante
+  /// [page] Número de página para paginación
+  /// [search] Término de búsqueda (opcional)
+  /// [tipo] Filtro por tipo de comunicación (opcional)
+  /// [token] Token de autenticación
+  ///
+  /// Returns: Lista paginada de comunicaciones con debug info
+  Future<ComunicationResponse> getStudentComunications({
+    required int idPersonaEstudiante,
+    required int idPersonaRepresentante,
+    required int tipo,
+    required int page,
+    String search = '',
+    required String token,
+  }) async {
+    ////print(body);
+    final response = await get(
+      '/todas?&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&pagina=$page&dato=$search&tipo=$tipo',
+
+      headers: {"x-access-token": token},
+      // query: body
+    );
+    // //print(response.body);
+
+    return response.body;
+  }
+
   /// Obtiene el detalle completo de una comunicación específica
   ///
   /// [idPeriodo] ID del período académico
@@ -163,10 +193,7 @@ class ComunicationProvider extends GetConnect {
     if (idPersonaValidacion != null) {
       url += '&idPersonaValidacion=$idPersonaValidacion';
     }
-    final response = await get(
-      url,
-      headers: {"x-access-token": token},
-    );
+    final response = await get(url, headers: {"x-access-token": token});
     _logger.w("$url  y token: $token");
     try {
       var parsedResponse = ComunicationResponse.fromJson(response.body);
@@ -208,7 +235,7 @@ class ComunicationProvider extends GetConnect {
       "idcomunicacion": idcomunicacion,
       "idemisor": idEmisor,
       "idperiodo": idPeriodo,
-      "comentario": comentario
+      "comentario": comentario,
     };
 
     final response = await post(
@@ -252,7 +279,7 @@ class ComunicationProvider extends GetConnect {
       "personas": personas,
       "asunto": asunto,
       "detalle": detalle,
-      "idperiodo": idPEriodo
+      "idperiodo": idPEriodo,
     });
 
     // Procesar archivos adjuntos

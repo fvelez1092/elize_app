@@ -14,6 +14,7 @@ import 'package:elize/app/data/providers/representative/note_provider.dart';
 import 'package:elize/app/data/providers/representative/partial_provider.dart';
 import 'package:elize/app/data/providers/representative/task_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
+import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
@@ -24,6 +25,7 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/representative/qualification/controllers/qualification_controller.dart';
 import 'package:elize/app/modules/representative/room-class/controllers/room_class_controller.dart';
 import 'package:elize/app/modules/representative/task/controllers/task_controller.dart';
+import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
 import 'package:get/get.dart';
 
 import 'package:logger/logger.dart';
@@ -69,6 +71,8 @@ class DashboardBinding extends Bindings {
       try {
         Get.put<ComunicationProvider>(ComunicationProvider());
 
+        Get.put<StudentComunicationProvider>(StudentComunicationProvider());
+
         Get.put<RepresentativeFilterComunicationProvider>(
             RepresentativeFilterComunicationProvider());
 
@@ -85,17 +89,17 @@ class DashboardBinding extends Bindings {
         Get.put<QualificationController>(QualificationController(
             pp: Get.put(PartialProvider()), np: Get.put(NoteProvider())));
 
+        Get.lazyPut<StudentComunicationsController>(
+          () => StudentComunicationsController(
+            scp: Get.find<StudentComunicationProvider>(),
+          ),
+        );
+
         Get.lazyPut<ComunicationsController>(
           () => ComunicationsController(
               comunicationProvider: Get.find(),
               filterComunicationProvider: Get.find()),
         );
-
-        // Get.lazyPut<ComunicationChatController>(
-        //   () => ComunicationChatController(
-        //       ccp: Get.put<ComunicationChatProvider>(
-        //           ComunicationChatProvider())),
-        // );
 
         Get.lazyPut<CalendarController>(
             () => CalendarController(cp: Get.put(CalendarProvider())));
