@@ -196,8 +196,6 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
         idpersona: GlobalMemory.to.institution.idpersona,
         idpersonaEstudiante: GlobalMemory
             .to.accessType.periodosEstudiante![0].idPersonaEstudiante,
-        // indexRol: GlobalMemory.to.isPersonal ? GlobalMemory.to.rolSelectedIndex : null,
-        // indexPeriod: GlobalMemory.to.accessType.periodosEstudiante![0]
         idtipoAcceso: GlobalMemory.to.accessType.idtipoAcceso,
         tipoAcceso: GlobalMemory.to.accessType.tipoAcceso,
         // plataforma: "MÓVIL",
@@ -207,9 +205,6 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
       await EasyLoading.dismiss();
     }
     if (response.ok) {
-      // await GlobalMemory.to.saveModulesFromRepresentative(
-      //     modules: response,
-      //     id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
       if (response.recuperacion) {
         return Get.offAndToNamed(Routes.confirmPassword);
       }

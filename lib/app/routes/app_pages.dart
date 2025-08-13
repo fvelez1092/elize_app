@@ -131,6 +131,9 @@ import '../modules/representative/task/views/task_view.dart';
 import '../modules/student/comunications/bindings/comunications_binding.dart';
 import '../modules/student/comunications/views/student_comunications_view.dart';
 
+import '../modules/student/home-student/bindings/student_home_binding.dart';
+import '../modules/student/home-student/views/student_home_view.dart';
+
 import '../modules/student/comunications-detail/bindings/comunication_detail_binding.dart';
 import '../modules/student/comunications-detail/views/student_comunication_detail_view.dart';
 
@@ -456,6 +459,11 @@ class AppPages {
       name: _Paths.studentComunications,
       page: () => const StudentComunicationsView(),
       binding: StudentComunicationsBinding(),
+    ),
+    GetPage(
+      name: _Paths.studentHome,
+      page: () => const StudentHomeView(),
+      binding: StudentHomeBinding(),
     ),
     GetPage(
       name: _Paths.studentComunicationDetail,

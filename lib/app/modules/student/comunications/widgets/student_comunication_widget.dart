@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class ComunicationWidget extends StatelessWidget {
-  const ComunicationWidget({super.key, required this.comunication});
+class StudentComunicationWidget extends StatelessWidget {
+  const StudentComunicationWidget({super.key, required this.comunication});
 
   final StudentComunication comunication;
 
@@ -34,8 +34,8 @@ class ComunicationWidget extends StatelessWidget {
               fontSize: Get.height < 700
                   ? 11
                   : Get.height < 750
-                  ? 12
-                  : 14,
+                      ? 12
+                      : 14,
               fontWeight: FontWeight.w600,
             ),
             // textAlign: TextAlign.start,
@@ -44,8 +44,8 @@ class ComunicationWidget extends StatelessWidget {
             height: Get.height < 700
                 ? 4
                 : Get.height < 750
-                ? 5
-                : 7,
+                    ? 5
+                    : 7,
           ),
           Text(
             comunication.asunto!,
@@ -54,8 +54,8 @@ class ComunicationWidget extends StatelessWidget {
               fontSize: Get.height < 700
                   ? 9
                   : Get.height < 750
-                  ? 10
-                  : 12,
+                      ? 10
+                      : 12,
               fontWeight: FontWeight.w400,
             ),
             maxLines: 2,
@@ -65,8 +65,8 @@ class ComunicationWidget extends StatelessWidget {
             height: Get.height < 700
                 ? 4
                 : Get.height < 750
-                ? 5
-                : 7,
+                    ? 5
+                    : 7,
           ),
           Row(
             children: [
@@ -84,8 +84,8 @@ class ComunicationWidget extends StatelessWidget {
                       size: Get.height < 700
                           ? 13
                           : Get.height < 750
-                          ? 15
-                          : 18,
+                              ? 15
+                              : 18,
                     ),
                   if ((comunication.archivos is bool &&
                           comunication.archivos) ||
@@ -100,8 +100,8 @@ class ComunicationWidget extends StatelessWidget {
                         size: Get.height < 700
                             ? 13
                             : Get.height < 750
-                            ? 15
-                            : 18,
+                                ? 15
+                                : 18,
                         // bold
                         // fontWeight: FontWeight.bold,
                       ),
@@ -114,16 +114,15 @@ class ComunicationWidget extends StatelessWidget {
                               PrioridadComunicacion.urgente
                           ? Icons.error
                           : Icons.warning,
-                      color:
-                          comunication.prioridadComunicacion ==
+                      color: comunication.prioridadComunicacion ==
                               PrioridadComunicacion.urgente
                           ? Get.theme.colorScheme.onError
                           : ColorsApp.warning,
                       size: Get.height < 700
                           ? 13
                           : Get.height < 750
-                          ? 15
-                          : 18,
+                              ? 15
+                              : 18,
                     ),
                 ],
               ),
@@ -145,8 +144,8 @@ class ComunicationWidget extends StatelessWidget {
         fontSize: Get.height < 700
             ? 9
             : Get.height < 750
-            ? 10
-            : 12,
+                ? 10
+                : 12,
         fontWeight: FontWeight.w400,
       ),
     );

@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,7 +8,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 // import 'package:skeletons/skeletons.dart';
 
 class ResourceCardWidget extends StatelessWidget {
-  const ResourceCardWidget({super.key, required this.resoure, required this.isLoading, this.selected = false});
+  const ResourceCardWidget(
+      {super.key,
+      required this.resoure,
+      required this.isLoading,
+      this.selected = false});
   final PersonalResource? resoure;
   final RxBool isLoading;
   final bool selected;
@@ -89,7 +93,8 @@ class ResourceCardWidget extends StatelessWidget {
                       width: Get.width,
                       height: Get.height < 750 ? 12 : 14,
                       decoration: BoxDecoration(
-                          color: Get.theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(10)),
+                          color: Get.theme.colorScheme.inverseSurface,
+                          borderRadius: BorderRadius.circular(10)),
                     )),
               ],
               if (resoure?.fechaCreacion != null) ...[

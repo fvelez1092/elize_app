@@ -112,9 +112,8 @@ class StudentComunicationsController extends GetxController {
         }
 
         // Verificar si el controlador está cargando
-        while (Get.find<StudentComunicationDetailController>()
-            .isLoading
-            .value) {
+        while (
+            Get.find<StudentComunicationDetailController>().isLoading.value) {
           await Future.delayed(const Duration(milliseconds: 200));
         }
       }
@@ -125,6 +124,15 @@ class StudentComunicationsController extends GetxController {
         noMoreData = false;
       }
       isLoading.value = true;
+      // var response = await scp.getComunications(
+      // idPersonaEstudiante:
+      // dashboardController.representativeSelected!.idpersonaEstudiante,
+      // idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
+      // tipo: 1,
+      // page: page,
+      // search: searchController.text,
+      // token: dashboardController.modules.token,
+      // );
       var response = await scp.getComunications(
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
@@ -206,9 +214,8 @@ class StudentComunicationsController extends GetxController {
         }
 
         // Verificar si el controlador está cargando
-        while (Get.find<StudentComunicationDetailController>()
-            .isLoading
-            .value) {
+        while (
+            Get.find<StudentComunicationDetailController>().isLoading.value) {
           await Future.delayed(const Duration(milliseconds: 200));
         }
       }
@@ -324,7 +331,7 @@ class StudentComunicationsController extends GetxController {
     if (goTochat) {
       // Mandar aviso de que el estudiante no puede abrir chats
       showSnackBar(
-        "El esta versión, el estudiante no puede abrir chats",
+        "En esta versión el estudiante no puede abrir chats :(",
         type: TypeSnackBar.warning,
       );
     } else {
@@ -332,7 +339,7 @@ class StudentComunicationsController extends GetxController {
         Get.back();
         await 1.delay();
       }
-      Get.toNamed(Routes.comunicationDetail, arguments: comunication);
+      Get.toNamed(Routes.studentComunicationDetail, arguments: comunication);
     }
     GlobalMemory.to.dataNotification = null;
   }

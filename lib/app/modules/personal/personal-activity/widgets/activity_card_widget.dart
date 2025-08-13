@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -10,7 +10,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 // import 'package:skeletons/skeletons.dart';
 
 class ActivityCardWidget extends StatelessWidget {
-  const ActivityCardWidget({super.key, required this.activity, required this.isLoading, this.selected = false});
+  const ActivityCardWidget(
+      {super.key,
+      required this.activity,
+      required this.isLoading,
+      this.selected = false});
   final Activity? activity;
   final RxBool isLoading;
   final bool selected;
@@ -47,7 +51,8 @@ class ActivityCardWidget extends StatelessWidget {
                               // CONVERT '#696554' TO COLOR
                               Color(
                             int.parse(
-                                  activity?.color?.replaceAll('#', '') ?? '696554',
+                                  activity?.color?.replaceAll('#', '') ??
+                                      '696554',
                                   radix: 16,
                                 ) +
                                 0xFF000000,
@@ -203,7 +208,9 @@ class ActivityCardWidget extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(Icons.timer_outlined,
-                          color: activity!.programado ?? false ? Get.theme.colorScheme.onSecondary : ColorsApp.success,
+                          color: activity!.programado ?? false
+                              ? Get.theme.colorScheme.onSecondary
+                              : ColorsApp.success,
                           size: Get.height < 750 ? 12 : 14),
                       SizedBox(
                         width: Get.height < 750 ? 3 : 5,
@@ -225,10 +232,14 @@ class ActivityCardWidget extends StatelessWidget {
                   ),
                 ),
               if (activity?.estudiantes != null)
-                if ((activity!.totalArchivos != null && int.parse(activity!.totalArchivos!) > 0) ||
-                    (activity!.totalEntregas != null && int.parse(activity!.totalEntregas!) > 0) ||
-                    (activity!.totalComentarios != null && int.parse(activity!.totalComentarios!) > 0) ||
-                    (activity!.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0))
+                if ((activity!.totalArchivos != null &&
+                        int.parse(activity!.totalArchivos!) > 0) ||
+                    (activity!.totalEntregas != null &&
+                        int.parse(activity!.totalEntregas!) > 0) ||
+                    (activity!.totalComentarios != null &&
+                        int.parse(activity!.totalComentarios!) > 0) ||
+                    (activity!.totalCorrecciones != null &&
+                        int.parse(activity!.totalCorrecciones!) > 0))
                   SizedBox(
                     height: Get.height < 750 ? 7 : 10,
                   ),
@@ -236,7 +247,8 @@ class ActivityCardWidget extends StatelessWidget {
                 Row(
                   children: [
                     // icon de doble check
-                    if (activity?.totalEntregas != null && int.parse(activity!.totalEntregas!) > 0) ...[
+                    if (activity?.totalEntregas != null &&
+                        int.parse(activity!.totalEntregas!) > 0) ...[
                       Icon(
                         Icons.check,
                         color: Get.theme.colorScheme.onPrimary,
@@ -257,7 +269,8 @@ class ActivityCardWidget extends StatelessWidget {
                         width: Get.height < 750 ? 10 : 15,
                       ),
                     ],
-                    if (activity?.totalArchivos != null && int.parse(activity!.totalArchivos!) > 0) ...[
+                    if (activity?.totalArchivos != null &&
+                        int.parse(activity!.totalArchivos!) > 0) ...[
                       Icon(
                         Icons.attach_file,
                         color: Get.theme.colorScheme.onPrimary,
@@ -278,7 +291,8 @@ class ActivityCardWidget extends StatelessWidget {
                         width: Get.height < 750 ? 10 : 15,
                       ),
                     ],
-                    if (activity?.totalComentarios != null && int.parse(activity!.totalComentarios!) > 0) ...[
+                    if (activity?.totalComentarios != null &&
+                        int.parse(activity!.totalComentarios!) > 0) ...[
                       Icon(
                         Icons.comment_outlined,
                         color: Get.theme.colorScheme.onPrimary,
@@ -298,13 +312,17 @@ class ActivityCardWidget extends StatelessWidget {
                         width: Get.height < 750 ? 10 : 15,
                       ),
                     ],
-                    if (activity?.totalCorrecciones != null && int.parse(activity!.totalCorrecciones!) > 0)
+                    if (activity?.totalCorrecciones != null &&
+                        int.parse(activity!.totalCorrecciones!) > 0)
                       ContainerTag(
                         color: Get.theme.colorScheme.inverseSurface,
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         child: Text(
                           "${activity?.totalCorrecciones ?? 0} ${activity?.totalCorrecciones == "1" ? "corrección" : "correcciones"}",
-                          style: TextStyle(color: ColorsApp.warning, fontSize: Get.height < 750 ? 10 : 12),
+                          style: TextStyle(
+                              color: ColorsApp.warning,
+                              fontSize: Get.height < 750 ? 10 : 12),
                         ),
                       ),
                   ],
@@ -335,7 +353,9 @@ class ActivityCardWidget extends StatelessWidget {
                     fontWeight: FontWeight.normal,
                     // italics
                     fontStyle: FontStyle.normal,
-                    color: activity!.isActive ? ColorsApp.success : Get.theme.colorScheme.onSecondary,
+                    color: activity!.isActive
+                        ? ColorsApp.success
+                        : Get.theme.colorScheme.onSecondary,
                   ),
                 ),
               if (!(activity?.estado ?? true)) ...[
@@ -344,11 +364,13 @@ class ActivityCardWidget extends StatelessWidget {
                 ),
                 ContainerTag(
                   color: Get.theme.colorScheme.inverseSurface,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   child: Text(
                     "Inactiva",
-                    style:
-                        TextStyle(color: Get.theme.colorScheme.primaryContainer, fontSize: Get.height < 750 ? 10 : 12),
+                    style: TextStyle(
+                        color: Get.theme.colorScheme.primaryContainer,
+                        fontSize: Get.height < 750 ? 10 : 12),
                   ),
                 ),
               ]

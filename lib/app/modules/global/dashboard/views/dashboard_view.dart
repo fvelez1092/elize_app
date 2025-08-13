@@ -70,12 +70,7 @@ class DashboardView extends StatelessWidget {
           body: SafeArea(
             child: Column(
               children: [
-                // simulate safeArea
-                // SizedBox(
-                //   height: MediaQuery.of(context).padding.top,
-                //   // color: Get.theme.colorScheme.surface,
-                // ),
-                GlobalMemory.to.isPersonal
+                isPersonal
                     ? Obx(
                         () => MyAppBarWidget(
                           showChangeRepresentative: true,
@@ -94,7 +89,6 @@ class DashboardView extends StatelessWidget {
                     : MyAppBarWidget(
                         showChangeRepresentative: !GlobalMemory.to.isStudent,
                       ),
-                //  SizedBox(height: Get.height < 750 ? 7 : 10),
                 Expanded(
                   child: Obx(
                     //for repaint page of item bottom navigation bar selected
@@ -102,11 +96,16 @@ class DashboardView extends StatelessWidget {
                       index: controller.selectedIndex.value,
                       children: [
                         ...controller.modulesMain // call all my modules
-                            .map((e) => GlobalMemory.to.isPersonal
+                            .map((e) => isPersonal
                                 ? myModulesPersonal[e.icono] ??
                                     const Center(child: Text('no hay widget'))
-                                : myModulesRepresentative[e.icono] ??
-                                    const Center(child: Text('no hay widget')))
+                                : isStudent
+                                    ? myModulesStudent[e.icono] ??
+                                        const Center(
+                                            child: Text('no hay widget'))
+                                    : myModulesRepresentative[e.icono] ??
+                                        const Center(
+                                            child: Text('no hay widget')))
                             .toList()
                             .cast<Widget>(),
                       ],

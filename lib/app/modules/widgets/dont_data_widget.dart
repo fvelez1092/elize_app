@@ -24,8 +24,13 @@ class DontDataWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final svgSize = width ?? (Get.height < 750 ? 70 : 80);
+
     return Container(
-      height: height ?? (Get.height < 750 ? 140 : 155),
+      width: double.infinity,
+      constraints: BoxConstraints(
+        minHeight: height ?? (Get.height < 750 ? 140 : 155),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius),
@@ -34,16 +39,17 @@ class DontDataWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // pint svg asset
-          Expanded(
-            child: Center(
-              child: SvgPicture.asset(
-                svgDir,
-                fit: BoxFit.contain,
-                // color: Get.theme.colorScheme.primary,
-                // color: ColorsApp.red,
-              ),
+          // SVG con tamaño fijo para evitar overflow
+          SizedBox(
+            height: svgSize,
+            width: svgSize,
+            child: SvgPicture.asset(
+              svgDir,
+              fit: BoxFit.contain,
+              // color: Get.theme.colorScheme.primary,
+              // color: ColorsApp.red,
             ),
           ),
           SizedBox(
@@ -58,10 +64,10 @@ class DontDataWidget extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          SizedBox(
-            height: Get.height < 750 ? 5 : 7,
-          ),
-          if (textSubtitle != null)
+          if (textSubtitle != null) ...[
+            SizedBox(
+              height: Get.height < 750 ? 5 : 7,
+            ),
             Text(
               textSubtitle!,
               style: TextStyle(
@@ -70,7 +76,10 @@ class DontDataWidget extends StatelessWidget {
                 color: Get.theme.colorScheme.primaryContainer,
               ),
               textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
+          ],
         ],
       ),
     );

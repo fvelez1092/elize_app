@@ -1,11 +1,17 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class InfoSubjectWidget extends StatelessWidget {
-  const InfoSubjectWidget({super.key, this.title, this.subject, this.teacher, this.cursoParalelo, this.partial});
+  const InfoSubjectWidget(
+      {super.key,
+      this.title,
+      this.subject,
+      this.teacher,
+      this.cursoParalelo,
+      this.partial});
 
   final String? title;
   final String? subject;
@@ -94,7 +100,8 @@ class InfoSubjectWidget extends StatelessWidget {
               children: [
                 ContainerTag(
                   color: Get.theme.colorScheme.onSecondaryContainer,
-                  padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
                   child: Text(
                     "${partial!.modalidadDetalle!} - ${partial!.nombre!}",
                     style: TextStyle(
@@ -114,7 +121,8 @@ class InfoSubjectWidget extends StatelessWidget {
                 if (partial!.enCurso ?? false)
                   ContainerTag(
                     color: Get.theme.colorScheme.onPrimaryContainer,
-                    padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 7),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 17, vertical: 7),
                     child: Text(
                       "En curso",
                       style: TextStyle(

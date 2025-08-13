@@ -2,7 +2,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/personal_comunication_card_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/item_splash_widget.dart';
@@ -35,76 +35,75 @@ class ListComunicationPersonal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Obx(() => ListView.builder(
-      controller: sc,
-      key: PageStorageKey<String>(isPerso ? 'key1' : 'key2'),
-      physics: const AlwaysScrollableScrollPhysics(),
-      itemCount: notDatta
-          ? 1
-          : comunications.isEmpty
-              ? 5
-              :
-              // si estoy en la segunda pagina quiero pintar normal los items y pintar 5 extras cargando
-              loading
-                  ? comunications.length + 5
-                  : comunications.length,
-      itemBuilder: (BuildContext context, int index) {
-        var imLoading = index < comunications.length ? false : true;
-        var haveCom = comunications.isEmpty || index >= comunications.length
-            ? null
-            : comunications[index];
+          controller: sc,
+          key: PageStorageKey<String>(isPerso ? 'key1' : 'key2'),
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemCount: notDatta
+              ? 1
+              : comunications.isEmpty
+                  ? 5
+                  :
+                  // si estoy en la segunda pagina quiero pintar normal los items y pintar 5 extras cargando
+                  loading
+                      ? comunications.length + 5
+                      : comunications.length,
+          itemBuilder: (BuildContext context, int index) {
+            var imLoading = index < comunications.length ? false : true;
+            var haveCom = comunications.isEmpty || index >= comunications.length
+                ? null
+                : comunications[index];
 
-        return notDatta
-            ? const DontDataWidget(
-                svgDir: "assets/svgs/si-comunication.svg",
-                textTitle: "Sin comunicaciones",
-                textSubtitle:
-                    "Aún no tienes comunicaciones enviadas o por leer.",
-              )
-            : Container(
-                margin: EdgeInsets.only(bottom: GlobalMemory.to.padding.left),
-                child: wratWithDate(
-                  date: haveCom?.fechaCreacion,
-                  child: Skeletonizer(
-                    enabled:
-                        // if existe el indice en el array
-                        imLoading,
-                    child: haveCom != null && haveCom.idEncabezado == null
-                        ? Text("No hay más comunicaciones",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                color: Get.theme.colorScheme.onPrimary,
-                                fontSize: Get.height < 750 ? 13 : 15,
-                                fontWeight: FontWeight.w700))
-                        : ItemSplashWidget(
-                            onTap: () {
-
-                              
-                              _logger.w("isPerso: $isPerso");
-                              Get.toNamed(Routes.personalComunicationDetail,
-                                  arguments: {
-                                    "comunication": haveCom!,
-                                    "isPersonal": isPerso
-                                  });
-                            },
-                            decoration: BoxDecoration(
-                              color: Colors.transparent,
-                              borderRadius: BorderRadius.circular(borderRadius),
-                            ),
-                            child: CardGenericWidget(
-                              isExpanded: true,
-                              child: ComunicationCardWidget(com: haveCom),
-                            ),
-                          ),
-                  ),
-                  previewDate: index == 0 || index >= comunications.length
-                      ? null
-                      : comunications[index - 1].fechaCreacion,
-                ),
-              );
-      },
-    ));
+            return notDatta
+                ? const DontDataWidget(
+                    svgDir: "assets/svgs/si-comunication.svg",
+                    textTitle: "Sin comunicaciones",
+                    textSubtitle:
+                        "Aún no tienes comunicaciones enviadas o por leer.",
+                  )
+                : Container(
+                    margin:
+                        EdgeInsets.only(bottom: GlobalMemory.to.padding.left),
+                    child: wratWithDate(
+                      date: haveCom?.fechaCreacion,
+                      child: Skeletonizer(
+                        enabled:
+                            // if existe el indice en el array
+                            imLoading,
+                        child: haveCom != null && haveCom.idEncabezado == null
+                            ? Text("No hay más comunicaciones",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: Get.theme.colorScheme.onPrimary,
+                                    fontSize: Get.height < 750 ? 13 : 15,
+                                    fontWeight: FontWeight.w700))
+                            : ItemSplashWidget(
+                                onTap: () {
+                                  _logger.w("isPerso: $isPerso");
+                                  Get.toNamed(Routes.personalComunicationDetail,
+                                      arguments: {
+                                        "comunication": haveCom!,
+                                        "isPersonal": isPerso
+                                      });
+                                },
+                                decoration: BoxDecoration(
+                                  color: Colors.transparent,
+                                  borderRadius:
+                                      BorderRadius.circular(borderRadius),
+                                ),
+                                child: CardGenericWidget(
+                                  isExpanded: true,
+                                  child: ComunicationCardWidget(com: haveCom),
+                                ),
+                              ),
+                      ),
+                      previewDate: index == 0 || index >= comunications.length
+                          ? null
+                          : comunications[index - 1].fechaCreacion,
+                    ),
+                  );
+          },
+        ));
   }
 
   Widget wratWithDate(

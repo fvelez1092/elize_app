@@ -3,8 +3,8 @@ import 'package:elize/app/modules/personal/home-personal/widgets/activity_pendin
 import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/row_see_more_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/row_see_more_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
@@ -54,9 +54,15 @@ class HomePersonalView extends GetView<HomePersonalController> {
               isExpanded: true,
               child: Obx(
                 () => SendComunicationWidget(
-                    percent: controller.data?.comunicaciones.representanttes?.porcentaje ?? 0.0,
-                    totalRead: controller.data?.comunicaciones.representanttes?.leidas ?? 0,
-                    totalSend: controller.data?.comunicaciones.representanttes?.enviadas ?? 0,
+                    percent: controller
+                            .data?.comunicaciones.representanttes?.porcentaje ??
+                        0.0,
+                    totalRead: controller
+                            .data?.comunicaciones.representanttes?.leidas ??
+                        0,
+                    totalSend: controller
+                            .data?.comunicaciones.representanttes?.enviadas ??
+                        0,
                     loading: controller.isLoading.value,
                     text: "Representantes"),
               ),
@@ -70,9 +76,13 @@ class HomePersonalView extends GetView<HomePersonalController> {
               isExpanded: true,
               child: Obx(
                 () => SendComunicationWidget(
-                    percent: controller.data?.comunicaciones.personal?.porcentaje ?? 0.0,
-                    totalRead: controller.data?.comunicaciones.personal?.leidas ?? 0,
-                    totalSend: controller.data?.comunicaciones.personal?.enviadas ?? 0,
+                    percent:
+                        controller.data?.comunicaciones.personal?.porcentaje ??
+                            0.0,
+                    totalRead:
+                        controller.data?.comunicaciones.personal?.leidas ?? 0,
+                    totalSend:
+                        controller.data?.comunicaciones.personal?.enviadas ?? 0,
                     loading: controller.isLoading.value,
                     text: "Personal"),
               ),
@@ -109,7 +119,8 @@ class HomePersonalView extends GetView<HomePersonalController> {
         height: 160,
         width: double.infinity,
         child: Obx(
-          () => (controller.data?.aula.actividades.isEmpty ?? true) && !controller.isLoading.value
+          () => (controller.data?.aula.actividades.isEmpty ?? true) &&
+                  !controller.isLoading.value
               ? DontDataWidget(
                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                   textTitle: "Sin actividades pendientes",
@@ -119,7 +130,9 @@ class HomePersonalView extends GetView<HomePersonalController> {
                 )
               : ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: controller.isLoading.value ? 5 : controller.data!.aula.actividades.length,
+                  itemCount: controller.isLoading.value
+                      ? 5
+                      : controller.data!.aula.actividades.length,
                   itemBuilder: (context, index) {
                     return Container(
                       margin: const EdgeInsets.only(right: 15),
@@ -131,12 +144,16 @@ class HomePersonalView extends GetView<HomePersonalController> {
                             splashColor: Colors.transparent,
                             onTap: () {
                               if (controller.isLoading.value) return;
-                              modalBottomActions(context, controller.data!.aula.actividades[index]);
+                              modalBottomActions(context,
+                                  controller.data!.aula.actividades[index]);
                             },
                             child: CardGenericWidget(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 14),
                               child: ActivityPendingWidget(
-                                activity: controller.isLoading.value ? null : controller.data!.aula.actividades[index],
+                                activity: controller.isLoading.value
+                                    ? null
+                                    : controller.data!.aula.actividades[index],
                                 loading: controller.isLoading.value,
                               ),
                             ),

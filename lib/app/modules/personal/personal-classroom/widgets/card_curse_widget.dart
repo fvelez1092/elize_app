@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/routes/app_pages.dart';
@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CardCurseWidget extends StatelessWidget {
-  const CardCurseWidget({super.key, required this.curse, required this.subjects});
+  const CardCurseWidget(
+      {super.key, required this.curse, required this.subjects});
 
   final CursoParalelo curse;
   final List<Clase> subjects;
@@ -25,14 +26,17 @@ class CardCurseWidget extends StatelessWidget {
               if ((subjects[0].notasAsentadas ?? false)) {
                 return;
               }
-              Get.toNamed(Routes.personalSubjectDashboard, arguments: subjects[0]);
+              Get.toNamed(Routes.personalSubjectDashboard,
+                  arguments: subjects[0]);
             } else {
               modalBottomSubjects(context, subjects);
             }
           },
           child: CardGenericWidget(
             isExpanded: true,
-            padding: EdgeInsets.symmetric(horizontal: Get.height < 750 ? 15 : 18, vertical: Get.height < 750 ? 12 : 15),
+            padding: EdgeInsets.symmetric(
+                horizontal: Get.height < 750 ? 15 : 18,
+                vertical: Get.height < 750 ? 12 : 15),
             // decoration: BoxDecoration(
             //   color: Colors.white,
             //   borderRadius: BorderRadius.circular(10),
@@ -71,14 +75,18 @@ class CardCurseWidget extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                           color: Get.theme.colorScheme.onSecondary),
                     ),
-                    if (subjects.length == 1 && (subjects.first.notasAsentadas ?? false))
+                    if (subjects.length == 1 &&
+                        (subjects.first.notasAsentadas ?? false))
                       ContainerTag(
                         // color: Colors.amber,
                         borderRadius: BorderRadius.circular(10),
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 7, vertical: 3),
                         child: Text(
                           "Finalizado",
-                          style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer),
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: Get.theme.colorScheme.onPrimaryContainer),
                         ),
                       )
                   ],

@@ -230,29 +230,31 @@ class StudentComunicationDetailView
             // letterSpacing: 1,
           ),
         ),
-        SizedBox(height: Get.height < 750 ? 5 : 7),
-        Text(
-          "REMITENTE: ",
-          style: TextStyle(
-            fontSize: Get.height < 750 ? 11 : 13,
-            color: Get.theme.colorScheme.primaryContainer,
-            fontWeight: FontWeight.bold,
-            // letterSpacing: 1,
-          ),
-        ),
 
         Obx(
           () => !controller.isLoading.value &&
                   controller.comunication.emisor != null
-              ? Text(
-                  controller.comunication.emisor ?? '',
-                  style: TextStyle(
-                    fontSize: Get.height < 750 ? 11 : 13,
-                    // letterSpacing: 1,
-                    color: ColorsApp.titleDrawer,
-                    // fontWeight: FontWeight.w600,
+              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  SizedBox(height: Get.height < 750 ? 5 : 7),
+                  Text(
+                    "REMITENTE: ",
+                    style: TextStyle(
+                      fontSize: Get.height < 750 ? 11 : 13,
+                      color: Get.theme.colorScheme.primaryContainer,
+                      fontWeight: FontWeight.bold,
+                      // letterSpacing: 1,
+                    ),
                   ),
-                )
+                  Text(
+                    controller.comunication.emisor ?? '',
+                    style: TextStyle(
+                      fontSize: Get.height < 750 ? 11 : 13,
+                      // letterSpacing: 1,
+                      color: ColorsApp.titleDrawer,
+                      // fontWeight: FontWeight.w600,
+                    ),
+                  )
+                ])
               : const SizedBox.shrink(),
         ),
         SizedBox(height: Get.height < 750 ? 5 : 7),

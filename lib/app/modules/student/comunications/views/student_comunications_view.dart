@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/select_tab_widget.dart';
 import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
-import 'package:elize/app/modules/student/comunications/widgets/list_comunications_widget.dart';
+import 'package:elize/app/modules/student/comunications/widgets/student_list_comunications_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -23,9 +23,7 @@ class StudentComunicationsView extends GetView<StudentComunicationsController> {
             child: Obx(
               () => controller.isActive.value == 0
                   ? ListComunicationsWidget(
-                      // ignore: invalid_use_of_protected_member
                       list: controller.comunicationsDontRead.value,
-                      // list: const [],
                       isLoading: controller.isLoading,
                       onRefresh: controller.fetchActiveTask,
                       onSearchChanged: controller.onSearchChanged,

@@ -1,4 +1,4 @@
-import 'package:elize/app/modules/representative/home/widgets/events_widget.dart';
+import 'package:elize/app/modules/representative/calendar/widgets/events_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 // import 'package:elize/app/modules/widgets/refresh_widget.dart';

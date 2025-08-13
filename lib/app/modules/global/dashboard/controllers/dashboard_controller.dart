@@ -8,6 +8,7 @@ import 'package:elize/app/helpers/safe_controller_access.dart';
 import 'package:elize/app/modules/personal/personal-comunication-detail/controllers/personal_comunication_detail_controller.dart';
 import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
+import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
 import 'package:logger/logger.dart';
 import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/personal/individual-chats-list/controllers/individual_chats_controller.dart';
@@ -213,7 +214,7 @@ class DashboardController extends GetxController {
         }
 
         // EJECUTAR onTapComunication con variables necesarias
-        Get.find<ComunicationsController>()
+        Get.find<StudentComunicationsController>()
             .onTapComunication(comunication: c, goTochat: gotoChat);
       }
     }

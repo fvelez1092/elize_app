@@ -64,6 +64,7 @@ abstract class Routes {
   static const activeChats = _Paths.activeChats;
   static const studentComunications = _Paths.studentComunications;
   static const studentComunicationDetail = _Paths.studentComunicationDetail;
+  static const studentHome = _Paths.studentHome;
 }
 
 abstract class _Paths {
@@ -127,4 +128,5 @@ abstract class _Paths {
   static const activeChats = '/active-chats';
   static const studentComunicationDetail = '/student-comunication-detail';
   static const studentComunications = '/student-comunications';
+  static const studentHome = '/student-home';
 }

@@ -3,7 +3,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
 import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
-import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -55,31 +55,31 @@ class StudentComunicationDetailController extends GetxController {
         token: dashboardController.modules.token,
         idcomunicacion: comunication.id!,
       );
+
       if (detail.ok) {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         files = detail.datos![0].archivos;
         comunication.idEmisor = detail.datos![0].idEmisor;
 
-        var comunicationToRemove = Get.find<HomeController>()
+        var comunicationToRemove = Get.find<StudentHomeController>()
             .dontReadComunications
             .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationToRemove != null) {
-          Get.find<HomeController>().dontReadComunications.remove(
-            comunicationToRemove,
-          );
+          Get.find<StudentHomeController>().dontReadComunications.remove(
+                comunicationToRemove,
+              );
         }
 
         var comunicationComunicationToRemove =
-            Get.find<StudentComunicationsController>().comunicationsDontRead
+            Get.find<StudentComunicationsController>()
+                .comunicationsDontRead
                 .firstWhereOrNull((element) => element.id == comunication.id);
         if (comunicationComunicationToRemove != null) {
-          Get.find<StudentComunicationsController>().comunicationsDontRead
+          Get.find<StudentComunicationsController>()
+              .comunicationsDontRead
               .remove(comunicationComunicationToRemove);
         }
-        // });
-
-        // Get.find<ComunicationsController>().coonicationsDontRead.refresh();
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: detail.observacion);

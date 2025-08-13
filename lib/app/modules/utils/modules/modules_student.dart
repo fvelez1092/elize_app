@@ -1,17 +1,17 @@
 import 'package:elize/app/modules/representative/calendar/views/calendar_view.dart';
 import 'package:elize/app/modules/representative/class-schedule/views/class_schedule_view.dart';
 import 'package:elize/app/modules/representative/collecting/views/collecting_view.dart';
-import 'package:elize/app/modules/representative/home/views/home_view.dart';
 import 'package:elize/app/modules/representative/institutional-repository/views/institutional_repository_view.dart';
 import 'package:elize/app/modules/representative/justification/views/justification_view.dart';
 import 'package:elize/app/modules/representative/qualification/views/qualification_view.dart';
 import 'package:elize/app/modules/representative/room-class/views/room_class_view.dart';
 import 'package:elize/app/modules/representative/task/views/task_view.dart';
 import 'package:elize/app/modules/student/comunications/views/student_comunications_view.dart';
+import 'package:elize/app/modules/student/home-student/views/student_home_view.dart';
 import 'package:flutter/material.dart';
 
 final Map<String, Widget> myModulesStudent = {
-  "home": const HomeView(),
+  "home": const StudentHomeView(),
   "school": const RoomClassView(),
   "emoji_events": const QualificationView(),
   "local_post_office": const StudentComunicationsView(),

@@ -85,10 +85,9 @@ class StudentComunicationProvider extends GetConnect {
     ////print(body);
     final response = await get(
       '/todas?&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&pagina=$page&tipo=$tipo&dato=$search',
-
       headers: {"x-access-token": token},
     );
-    return response.body;
+    return StudentComunicationResponse.fromJson(response.body);
   }
 
   /// Obtiene el detalle completo de una comunicación específica

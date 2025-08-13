@@ -2,7 +2,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/card_made_pay_widget.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/card_pay_widget.dart';
 import 'package:elize/app/modules/representative/collecting/widgets/select_tab_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';

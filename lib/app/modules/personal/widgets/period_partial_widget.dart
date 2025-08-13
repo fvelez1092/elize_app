@@ -1,17 +1,17 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
-import 'package:elize/app/modules/representative/home/widgets/card_generic_widget.dart';
+import 'package:elize/app/modules/widgets/card_generic_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PeriodPartialWidget extends StatelessWidget {
-  const PeriodPartialWidget({super.key, required this.selectedPartial, required this.isLoading});
+  const PeriodPartialWidget(
+      {super.key, required this.selectedPartial, required this.isLoading});
   final RxString selectedPartial;
   final RxBool isLoading;
   @override
   Widget build(BuildContext context) => CardGenericWidget(
         isExpanded: true,
-        
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
