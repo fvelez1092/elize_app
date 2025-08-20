@@ -2,7 +2,7 @@ import 'package:elize/app/data/models/personal/partial_curse_response_model.dart
     as personal_partial_curse;
 import 'package:get/get.dart';
 
-import '../data/models/modules_response_model.dart';
+import '../data/models/global/modules_response_model.dart';
 import '../data/models/personal/activity_response_model.dart';
 import '../data/models/representative/activitie_response_model.dart';
 import '../data/models/representative/class_room_response_model.dart';

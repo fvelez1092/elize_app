@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/global/modules_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_filter_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';

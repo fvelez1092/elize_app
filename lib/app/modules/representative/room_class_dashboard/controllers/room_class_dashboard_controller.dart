@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/representative/class_room_response_model.dart';
-import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/global/modules_response_model.dart';
 import 'package:get/get.dart';
 
 class DashboardRoomClassController extends GetxController {

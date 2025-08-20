@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
-import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/global/modules_response_model.dart';
 import 'package:get/get.dart';
 
 class ModulesProvider extends GetConnect {

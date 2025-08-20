@@ -58,7 +58,7 @@ android {
         applicationId = "com.elize.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
-        minSdk = 21
+        minSdk = flutter.minSdkVersion
         // targetSdkVersion flutter.targetSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

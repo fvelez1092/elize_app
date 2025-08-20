@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/providers/representative/user_provider.dart';
+import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';

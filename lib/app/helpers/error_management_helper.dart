@@ -1,10 +1,13 @@
-import 'package:elize/app/data/providers/representative/user_provider.dart';
+import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:logger/logger.dart';
 import 'package:get/get.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ERROR MANAGEMENT HELPER - Gestión de errores y logging
 // ═══════════════════════════════════════════════════════════════════════════════
+
+Logger _logger = Logger();
 
 /// Niveles de logging disponibles
 enum LogLevel {
@@ -264,10 +267,10 @@ class ErrorManagementHelper {
     final timestamp = DateTime.now().toIso8601String();
     final levelName = logLevelNames[level] ?? 'UNKNOWN';
 
-    print('[$timestamp] [$levelName] $message');
+    _logger.e('[$timestamp] [$levelName] $message');
 
     if (details != null && details.isNotEmpty) {
-      print('  Details: $details');
+      _logger.e('  Details: $details');
     }
   }
 

@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:elize/app/data/models/modules_response_model.dart' show Logo;
+import 'package:elize/app/data/models/global/modules_response_model.dart' show Logo;
 
 LoginResponse loginResponseFromJson(String str) => LoginResponse.fromJson(json.decode(str));
 

@@ -8,7 +8,7 @@ const double sizeIcons360w = 23;
 
 const borderRadius = 10.0;
 
-const dontNetwork = '¡¡No tienes conexión a internet!!';
+const String dontsNetwork = '¡¡No tienes conexión a internet!!';
 const String unexpectedError =
     'Ocurrió un error inesperado. Por favor contáctate con el administrador de la aplicación.';
 const String dontCandoIt = 'Accion denegada, no tienes permisos para realizar esta acción.';

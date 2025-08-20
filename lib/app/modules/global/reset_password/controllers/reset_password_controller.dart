@@ -1,4 +1,4 @@
-import 'package:elize/app/data/providers/representative/user_provider.dart';
+import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
