@@ -1,99 +1,107 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/global/justifications_response_model.dart';
+import 'package:elize/app/data/models/global/justification_lista_models.dart';
 import 'package:elize/app/helper.dart';
-import 'package:elize/app/data/models/representative/justification_response_model.dart';
 import 'package:get/get.dart';
-import 'package:mime/mime.dart';
+import 'dart:convert';
 
 class JustificationProvider extends GetConnect {
   @override
   void onInit() {
-    httpClient.defaultDecoder = (map) {
-      // if (map['ok'] == true) {
-      return JustificationResponseModel.fromJson(map);
-      // }
-
-      // return User.fromJson(map);
-    };
     httpClient.baseUrl = GlobalMemory.to.apiUrl + justification;
-    // timeout
     httpClient.timeout = const Duration(seconds: timeout);
   }
-
-  Future<JustificationResponseModel> getJustifications(
-      {required int idPersonaEstudiante,
-      required int idmatricula,
-      required String token}) async {
-    ////print(body);
+  
+  /// Obtiene las justificaciones de un estudiante
+  Future<JustificationsResponseModel> getJustifications({
+    required int idPeriodo,
+    required int idCursoParalelo,
+    required int idParcial,
+    required int idMatricula,
+    required int idPersonaEstudiante,
+    required String token
+  }) async {
+    
     final response = await get(
-      '?idpersona_estudiante=$idPersonaEstudiante&idmatricula=$idmatricula',
+      '?idperiodo=$idPeriodo&idcursoparalelo=$idCursoParalelo&idparcial=$idParcial&idmatricula=$idMatricula&idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },
-      // query: body
     );
-    // //print(response.body);
 
-    return response.body;
+    if (response.body == null) {
+      throw Exception("No se recibió respuesta del servidor");
+    }
+
+    return JustificationsResponseModel.fromJson(response.body);
   }
 
-  Future<JustificationResponseModel> registerJustification({
-    required int idcursoparalelo,
-    required int idparcial,
-    required int idperiodo,
-    required int idmatricula,
-    required int idpersonaRepresentante,
-    required int idtipojustificacion,
-    required List<Map> clases,
-    required List<String> fecha,
-    required List<File> archivos,
-    required String descripcion,
-    required int idpersona,
-    required int idusuario,
-    required int idinstitucion,
+  /// Obtiene los parciales existentes de un periodo
+  Future<ParcialesResponseModel> getParciales({
+    required int idCursoParalelo,
+    required int idMatricula,
+    required int idPeriodo,
     required int idPersonaEstudiante,
     required String token,
   }) async {
-    List<MultipartFile> multipartImageList = <MultipartFile>[];
-    if (archivos.isNotEmpty) {
-      for (var i = 0; i < archivos.length; i++) {
-        multipartImageList.add(
-          MultipartFile(
-            archivos[i],
-            filename: archivos[i].path,
-            contentType: lookupMimeType(archivos[i].path)!,
-          ), //mapa que te devuelve el mimetype corresponddiente
-        );
-      }
-    }
-
-    FormData form = FormData({
-      "idcursoparalelo": idcursoparalelo,
-      "idparcial": idparcial,
-      "idperiodo": idperiodo,
-      "idmatricula": idmatricula,
-      "idpersona_representante": idpersonaRepresentante,
-      "idtipojustificacion": idtipojustificacion,
-      "clases": jsonEncode(clases),
-      "fecha": jsonEncode(fecha),
-      "descripcion": descripcion,
-      "idpersona": idpersona,
-      // "idusuario": idusuario,
-      "idinstitucion": idinstitucion,
-    });
-    for (var element in multipartImageList) {
-      form.files.add(MapEntry("archivos", element));
-    }
-
-    var response = await post(
-      "/actualizar?idpersona_estudiante=$idPersonaEstudiante",
-      form,
+    final response = await get(
+      '/parciales?idperiodo=$idPeriodo&idcursoparalelo=$idCursoParalelo&idmatricula=$idMatricula&idpersona_estudiante=$idPersonaEstudiante',
       headers: {
         "x-access-token": token,
       },
     );
-    return response.body;
+
+    if (response.body == null) {
+      throw Exception("No se recibió respuesta del servidor");
+    }
+
+    return ParcialesResponseModel.fromJson(response.body);
+  }
+
+  /// Registra una justificación para un estudiante
+  /// 
+  /// [lista] Campo complejo que contiene estructura de justificaciones por fecha/clase
+  /// basado en la lógica JavaScript del frontend
+  Future<JustificationsResponseModel> registerJustification({
+    required int idPersonaEstudiante,
+    required int idcursoparalelo,
+    required int idparcial,
+    required int idmatricula,
+    required int idperiodo,
+    required int idtipojustificacion,
+    required String descripcion,
+    required int idinstitucion,
+    required String token,
+    required List<JustificationListaItem> lista,
+  }) async {
+
+    // Convertir lista a JSON string como en el frontend
+    String listaJson = jsonEncode(lista.map((item) => item.toJson()).toList());
+
+    var body = {
+      "idpersona_estudiante": idPersonaEstudiante,
+      "idcursoparalelo": idcursoparalelo,
+      "idparcial": idparcial,
+      "idmatricula": idmatricula,
+      "idperiodo": idperiodo,
+      "idtipojustificacion": idtipojustificacion,
+      "descripcion": descripcion,
+      "idinstitucion": idinstitucion,
+      "lista": listaJson,
+    };
+
+    final response = await post(
+      "/actualizar",
+      body,
+      headers: {
+        "x-access-token": token,
+      },
+    );
+    
+    if (response.body == null) {
+      throw Exception("No se recibió respuesta del servidor");
+    }
+
+    return JustificationsResponseModel.fromJson(response.body);
   }
 }

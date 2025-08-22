@@ -3,7 +3,9 @@ import 'package:elize/app/modules/widgets/box_select_files_widget.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
-import 'package:elize/app/modules/widgets/pick_date_widget.dart';
+import 'package:elize/app/modules/representative/justification-register/widgets/parcial_selector_widget.dart';
+import 'package:elize/app/modules/representative/justification-register/widgets/clase_selector_widget.dart';
+import 'package:elize/app/modules/representative/justification-register/widgets/validated_date_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -44,6 +46,18 @@ class JustificationRegisterView
                 child: BodyWidget(
                   children: [
                     ContainerSectionWidget(children: [
+                      // Selector de Parcial (deshabilitado si viene pre-seleccionado)
+                      Obx(() => ParcialSelectorWidget(
+                        parciales: controller.partials,
+                        selectedParcial: controller.selectedPartial.value,
+                        onChanged: controller.onParcialChanged,
+                        isLoading: controller.isLoadingPartials.value,
+                        enabled: !controller.isLoading.value && !controller.isParcialPreselected.value,
+                      )),
+                      
+                      SizedBox(height: Get.height < 750 ? 15 : 20),
+                      
+                      // Tipo de justificación
                       Text(
                         "Tipo de justificación",
                         style: stileTextBasic,
@@ -54,59 +68,30 @@ class JustificationRegisterView
                         selected: controller.tipoJustificacionSelected,
                         type: Map,
                       ),
-                      SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Align(
-                        alignment: Alignment.center,
-                        child: Obx(() => controller
-                                    .tipoJustificacionSelected.value ==
-                                "1"
-                            ? ElevatedButton(
-                                onPressed: () => showRoomClass(context),
-                                style: ButtonStyle(
-                                  backgroundColor: WidgetStateProperty.all(
-                                    Get.theme.colorScheme.onInverseSurface,
-                                  ),
-                                  // sin elevacion
-                                  shape: WidgetStateProperty.all(
-                                    RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      "seleccionar clases",
-                                      style: TextStyle(
-                                          color: Get.theme.colorScheme
-                                              .onPrimaryContainer,
-                                          fontSize: Get.height < 750 ? 14 : 16,
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                    Icon(
-                                      Icons.add,
-                                      color: Get
-                                          .theme.colorScheme.onPrimaryContainer,
-                                    )
-                                  ],
-                                ),
-                              )
-                            : const SizedBox.shrink()),
-                      ),
-                      SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Obx(() =>
-                          controller.tipoJustificacionSelected.value == "1"
-                              ? printClases()
-                              : const SizedBox.shrink()),
-                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      
+                      SizedBox(height: Get.height < 750 ? 15 : 20),
+                      
+                      // Selector de Clase (solo para tipo 2 = índice "1")
+                      Obx(() => controller.tipoJustificacionSelected.value == "1"
+                        ? Column(
+                            children: [
+                              ClaseSelectorWidget(
+                                clases: controller.clasesInfo,
+                                selectedClase: controller.selectedClase.value,
+                                onChanged: controller.onClaseChanged,
+                                isLoading: controller.isLoadingClases.value,
+                                enabled: !controller.isLoading.value && controller.selectedPartial.value != null,
+                              ),
+                              SizedBox(height: Get.height < 750 ? 15 : 20),
+                            ],
+                          )
+                        : const SizedBox.shrink()),
+                      // Descripción
                       Text("Descripción", style: stileTextBasic),
                       SizedBox(height: Get.height < 750 ? 3 : 5),
                       TextFormField(
                         controller: controller.descriptionController,
-                        // focusNode: focusNode,
                         maxLines: 5,
-
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -118,8 +103,10 @@ class JustificationRegisterView
                           fillColor: Get.theme.colorScheme.onInverseSurface,
                         ),
                       ),
-                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      
+                      SizedBox(height: Get.height < 750 ? 15 : 20),
 
+                      // Selector de fechas validado
                       Row(
                         children: [
                           Text(
@@ -136,54 +123,99 @@ class JustificationRegisterView
                               )),
                         ],
                       ),
+                      
                       SizedBox(height: Get.height < 750 ? 7 : 10),
-                      Obx(() => Text(
-                          !controller.moreDyas.value
-                              ? "Fecha"
-                              : "fecha de inicio",
-                          style: stileTextBasic)),
-                      SizedBox(height: Get.height < 750 ? 3 : 5),
-                      Obx(
-                        () => controller.dateTextfinal.value != "dffd"
-                            ? PickDateWidget(
-                                dateText: controller.dateTextInitial,
-                                changeDate: (DateTime? value) {
-                                  controller.dateInitial =
-                                      value ?? controller.dateInitial;
-                                },
-                                currentDate: controller.dateInitial
-                                    ?.subtract(const Duration(days: 1)),
-                                maxDate: controller.dateEnd
-                                    ?.subtract(const Duration(days: 1)),
-                              )
-                            : const SizedBox.shrink(),
-                      ),
+                      
+                      // Fecha inicial validada
+                      Obx(() => ValidatedDatePickerWidget(
+                        label: !controller.moreDyas.value ? "Fecha" : "Fecha de inicio",
+                        selectedDate: controller.dateTextInitial.value,
+                        onTap: () => controller.selectInitialDate(context),
+                        enabled: !controller.isLoading.value && 
+                                controller.selectedPartial.value != null &&
+                                (controller.tipoJustificacionSelected.value != "1" || 
+                                 controller.selectedClase.value != null),
+                        firstDate: controller.minDate,
+                        lastDate: controller.maxDate,
+                        validateDate: controller.isInvalidDate,
+                      )),
+                      
                       SizedBox(height: Get.height < 750 ? 7 : 10),
 
+                      // Fecha final validada (solo si está habilitado el rango)
                       Obx(() => controller.moreDyas.value
-                          ? Text("fecha de fin", style: stileTextBasic)
+                          ? Column(
+                              children: [
+                                ValidatedDatePickerWidget(
+                                  label: "Fecha de fin",
+                                  selectedDate: controller.dateTextfinal.value,
+                                  onTap: () => controller.selectFinalDate(context),
+                                  enabled: !controller.isLoading.value && 
+                                          controller.dateInitialIsSelected.value &&
+                                          controller.selectedPartial.value != null &&
+                                          (controller.tipoJustificacionSelected.value != "1" || 
+                                           controller.selectedClase.value != null),
+                                  firstDate: controller.dateInitial,
+                                  lastDate: controller.maxDate,
+                                  validateDate: controller.isInvalidDate,
+                                ),
+                                SizedBox(height: Get.height < 750 ? 7 : 10),
+                              ],
+                            )
                           : const SizedBox.shrink()),
-
-                      Obx(() => controller.moreDyas.value
-                          ? SizedBox(height: Get.height < 750 ? 3 : 5)
-                          : const SizedBox.shrink()),
-                      Obx(
-                        () => controller.moreDyas.value &&
-                                controller.dateTextInitial.value != "dffd"
-                            ? PickDateWidget(
-                                dateText: controller.dateTextfinal,
-                                changeDate: (DateTime? value) {
-                                  controller.dateEnd =
-                                      value ?? controller.dateEnd;
-                                },
-                                currentDate: controller.dateInitial
-                                    ?.add(const Duration(days: 1)),
-                                minDate: controller.dateInitial
-                                    ?.add(const Duration(days: 1)),
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                      SizedBox(height: Get.height < 750 ? 7 : 10),
+                      
+                      // Información sobre fechas válidas
+                      Obx(() {
+                        final tipoJustificacion = controller.getTipoJustificacionId(controller.tipoJustificacionSelected.value);
+                        String infoText = "";
+                        
+                        if (controller.selectedPartial.value != null) {
+                          if (tipoJustificacion == 1) {
+                            infoText = "Solo días laborables dentro del parcial seleccionado";
+                          } else if (tipoJustificacion == 2 && controller.selectedClase.value != null) {
+                            infoText = "Solo días que coinciden con el horario de la materia seleccionada";
+                          } else if (tipoJustificacion == 2) {
+                            infoText = "Selecciona una materia para habilitar las fechas";
+                          }
+                        } else {
+                          infoText = "Selecciona un parcial para habilitar las fechas";
+                        }
+                        
+                        return infoText.isNotEmpty
+                          ? Padding(
+                              padding: const EdgeInsets.only(bottom: 15),
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Get.theme.colorScheme.primary.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.info_outline,
+                                      size: 16,
+                                      color: Get.theme.colorScheme.primary,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        infoText,
+                                        style: TextStyle(
+                                          fontSize: Get.height < 750 ? 11 : 12,
+                                          color: Get.theme.colorScheme.primary,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          : const SizedBox.shrink();
+                      }),
                       Text(
                         "Evidencias",
                         style: stileTextBasic,

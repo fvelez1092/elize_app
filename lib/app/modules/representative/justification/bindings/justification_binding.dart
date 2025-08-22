@@ -7,7 +7,9 @@ class JustificationBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<JustificationController>(
-      () => JustificationController(jp: Get.put(JustificationProvider())),
+      () => JustificationController(
+        jp: Get.put(JustificationProvider())
+      ),
     );
   }
 }

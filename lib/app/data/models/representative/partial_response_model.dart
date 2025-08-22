@@ -31,28 +31,14 @@ class PartialResponseModel {
         datos: json["datos"] == null ? null : Partials.fromJson(json["datos"]),
         verNotas: json["ver_notas"] ?? false,
       );
-
-  // Map<String, dynamic> toJson() => {
-  //       "ok": ok,
-  //       "observacion": observacion,
-  //       "datos": datos.toJson(),
-  //       "ver_notas": verNotas,
-  //     };
 }
 
 class Partials {
+  Map<String, List<Partial>> sectiones;
+
   Partials({
-    // required this.primeroQuimestre,
-    // required this.segundoQuimestre,
-    // required this.notasFinales,
     required this.sectiones,
   });
-
-  // List<Partial> primeroQuimestre;
-  // List<Partial> segundoQuimestre;
-  // List<Partial> notasFinales;
-
-  Map<String, List<Partial>> sectiones;
 
   factory Partials.fromJson(Map<String, dynamic> json) {
     Map<String, List<Partial>> sectiones = {};
@@ -64,16 +50,6 @@ class Partials {
       sectiones: sectiones,
     );
   }
-
-  // Map<String, dynamic> toJson() => {
-  //       // "primero_quimestre":
-  //       //     List<dynamic>.from(primeroQuimestre.map((x) => x.toJson())),
-  //       // "segundo_quimestre":
-  //       //     List<dynamic>.from(segundoQuimestre.map((x) => x.toJson())),
-  //       // "notas_finales":
-  //       //     List<dynamic>.from(notasFinales.map((x) => x.toJson())),
-  //       "sectiones": sectiones,
-  //     };
 }
 
 List<Partial> partislfromJson(List<dynamic> json) {

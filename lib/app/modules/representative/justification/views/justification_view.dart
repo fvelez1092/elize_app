@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/modules/representative/justification/widgets/card_justification_widget.dart';
+import 'package:elize/app/modules/representative/justification-register/widgets/parcial_selector_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/justification_controller.dart';
+import '../widgets/card_justification_widget.dart';
 
 class JustificationView extends GetView<JustificationController> {
   const JustificationView({super.key});
@@ -37,48 +38,51 @@ class JustificationView extends GetView<JustificationController> {
             ],
           ),
         ),
-        floatingActionButton: InkWell(
-          onTap: () {
-            Get.toNamed(Routes.justificationRegister);
-          },
+        floatingActionButton: Obx(() => InkWell(
+          onTap: controller.isLoading.value || controller.isLoadingPartials.value
+            ? null
+            : () {
+                Get.toNamed(Routes.justificationRegister, arguments: {
+                  'clasesInfo': controller.clasesInfo.toList(),
+                  'parciales': controller.partials.toList(),
+                  'selectedPartial': controller.selectedPartialForWidget,
+                });
+              },
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(borderRadius),
-              color: Get.theme.colorScheme.primary,
-
-              // boxShadow: [
-              //   BoxShadow(
-              //     color: Colors.black.withOpacity(0.2),
-              //     spreadRadius: 1,
-              //     blurRadius: 5,
-              //     offset: const Offset(0, 3), // changes position of shadow
-              //   ),
-              // ],
+              color: controller.isLoading.value 
+                ? Colors.grey[400]  // FIX: Color gris cuando está deshabilitado
+                : Get.theme.colorScheme.primary,
             ),
             height: Get.height < 750 ? 45 : 50,
             width: Get.height < 750 ? 50 : 55,
             margin: const EdgeInsets.only(bottom: 15, right: 10),
             child: Icon(
               Icons.edit_outlined,
-              color: Get.theme.colorScheme.surface,
+              color: controller.isLoading.value 
+                ? Colors.grey[600]  // FIX: Ícono gris cuando está deshabilitado
+                : Get.theme.colorScheme.surface,
               size: Get.height < 750 ? 25 : 28,
             ),
           ),
-        ));
+        )));
   }
 
   Column myList() {
     return Column(
       children: [
-        // SearchWidget(
-        //   controller: controller.searchController2,
-        //   onSearchChanged: controller.onSearchChanged2,
-        //   clearSearch: controller.clearSearch2,
-        //   isSearching: controller.isLoading,
-        // ),
-        // SizedBox(
-        //   height: Get.height < 750 ? 7 : 10,
-        // ),
+        // Selector de parciales
+        Container(
+          margin: const EdgeInsets.only(bottom: 15),
+          child: Obx(() => ParcialSelectorWidget(
+                parciales: controller.partials,
+                selectedParcial: controller.selectedPartialForWidget,
+                onChanged: controller.onPartialChangedFromWidget,
+                isLoading: controller.isLoadingPartials.value,
+                enabled: !controller.isLoading.value,
+              )),
+        ),
         Expanded(
           child:
               controller.justifications.isEmpty && !controller.isLoading.value
@@ -89,8 +93,6 @@ class JustificationView extends GetView<JustificationController> {
                         textTitle: "Sin justificaciones",
                         textSubtitle:
                             "¡Al parecer aún no has enviado justificaciones!",
-                        // height: Get.height < 750 ? 70 : 80,
-                        // width: Get.height < 750 ? 70 : 80,
                       ),
                     )
                   : ListView.builder(
@@ -101,10 +103,10 @@ class JustificationView extends GetView<JustificationController> {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           child: CardJustificationWidget(
-                            justification: controller.isLoading.value
+                            justificacion: controller.isLoading.value
                                 ? null
                                 : controller.justifications[index],
-                            loafing: controller.isLoading.value,
+                            loading: controller.isLoading.value,
                           ),
                           onTap: () {
                             if (controller.isLoading.value) return;
