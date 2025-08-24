@@ -1,4 +1,7 @@
 
+import 'dart:convert';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+
 // Útil si la API a veces envía enteros como string.
 int _parseInt(dynamic value, {required String fieldName}) {
   if (value is int) return value;
@@ -7,6 +10,30 @@ int _parseInt(dynamic value, {required String fieldName}) {
     if (v != null) return v;
   }
   throw FormatException('Valor inválido para $fieldName: $value');
+}
+
+// Parsea archivos que pueden venir como string JSON o lista
+List<MyFiles> _parseArchivos(dynamic archivosData) {
+  if (archivosData == null) return [];
+  
+  try {
+    // Si viene como string JSON, parsearlo primero
+    if (archivosData is String) {
+      if (archivosData.isEmpty) return [];
+      final List<dynamic> archivosJson = jsonDecode(archivosData);
+      return archivosJson.map((x) => MyFiles.fromJson(x)).toList();
+    }
+    
+    // Si viene como lista directa
+    if (archivosData is List) {
+      return archivosData.map((x) => MyFiles.fromJson(x)).toList();
+    }
+    
+    return [];
+  } catch (e) {
+    // En caso de error en el parsing, devolver lista vacía
+    return [];
+  }
 }
 
 class JustificationsResponseModel {
@@ -55,13 +82,13 @@ class Justification {
   final List<Clase> clases;
   final Estudiante estudiante;
   final DateTime fechaJustificacion;
-  final int id;  // FIX: cambiado de bool a int para coincidir con servidor
+  final int id;  // cambiado de bool a int para coincidir con servidor
   final int idCursoParalelo;
   final int idParcial;
   final int num;
   final String parcial;
-  final String? urlStorage;  // FIX: hacer opcional ya que puede no estar presente
-  final bool? estado;  // FIX: agregar campo estado del servidor
+  final String? urlStorage;  // hacer opcional ya que puede no estar presente
+  final bool? estado;  // agregar campo estado del servidor
 
   Justification({
     this.acciones,
@@ -142,7 +169,10 @@ class Clase {
   final String? observaciones;  // puede ser null según servidor
   final int tipoJustificacion;  // cambiado de String a int
   final String tipoUsuario;
-  final int? idclases; 
+  final int? idclases;
+  final List<MyFiles>? archivos;
+
+  //"archivos" -> "[{"nombre":"IMG-20250823-WA0007.jpg","path":"assets/justificaciones/10/75/568/IMG-20250823-WA0007.2025-08-23T23:19:10.259Z987.jp…"
 
   Clase({
     required this.auditor,
@@ -165,29 +195,31 @@ class Clase {
     required this.tipoJustificacion,
     required this.tipoUsuario,
     this.idclases,
+    this.archivos,
   });
 
   factory Clase.fromJson(Map<String, dynamic> json) => Clase(
         auditor: json["auditor"] ?? '',
         clase: json["clase"] ?? '',
         colorEstadoJustificacion: json["colorEstadoJustificacion"] ?? '',
-        creado: json["creado"],  // FIX: usar función de parseo personalizada
+        creado: json["creado"],  // usar función de parseo personalizada
         descripcion: json["descripcion"] ?? '',
         estado: json["estado"] ?? false,
         estadoJustificacion: json["estadoJustificacion"] ?? '',
-        horas: List<Hora>.from(json["horas"]?.map((x) => Hora.fromJson(x)) ?? []),  // FIX: parsear lista de horas
+        horas: List<Hora>.from(json["horas"]?.map((x) => Hora.fromJson(x)) ?? []),  // parsear lista de horas
         idAuditor: _parseInt(json["idAuditor"], fieldName: 'idAuditor'),
         idEstadoJustificacion: _parseInt(json["idEstadoJustificacion"], fieldName: 'idEstadoJustificacion'),
         idRepresentante: json["idRepresentante"],
-        idRegistroJustificacionIndividual: _parseInt(json["idregistrojustificacionindividual"], fieldName: 'idregistrojustificacionindividual'),  // FIX: usar nombre correcto del campo
+        idRegistroJustificacionIndividual: _parseInt(json["idregistrojustificacionindividual"], fieldName: 'idregistrojustificacionindividual'),  // usar nombre correcto del campo
         migrable: json["migrable"] ?? false,
         modificado: json["modificado"],
         motivoNoMigracion: json["motivoNoMigracion"],
         nombreClase: json["nombreClase"] ?? '',
         observaciones: json["observaciones"],
-        tipoJustificacion: _parseInt(json["tipoJustificacion"], fieldName: 'tipoJustificacion'),  // FIX: parsear como int
+        tipoJustificacion: _parseInt(json["tipoJustificacion"], fieldName: 'tipoJustificacion'),  // parsear como int
         tipoUsuario: json["tipoUsuario"] ?? '',
-        idclases: json["idclases"],  // FIX: agregar campo del servidor
+        idclases: _parseInt(json["idclases"], fieldName: "idclases"),
+        archivos: _parseArchivos(json["archivos"]),  // Usar función helper para parsear archivos
       );
 }
 
@@ -258,8 +290,8 @@ class Hora {
 class Estudiante {
   final String cursoParalelo;
   final String estudiante;
-  final dynamic foto;  // FIX: cambiar de String a dynamic para manejar objeto complejo
-  final dynamic idMatricula;  // FIX: puede ser int o String según el servidor
+  final dynamic foto;  // cambiar de String a dynamic para manejar objeto complejo
+  final dynamic idMatricula;  // puede ser int o String según el servidor
 
   Estudiante({
     required this.cursoParalelo,
@@ -272,8 +304,8 @@ class Estudiante {
     return Estudiante(
       cursoParalelo: json['cursoParalelo'] as String,
       estudiante: json['estudiante'] as String,
-      foto: json['foto'],  // FIX: puede ser objeto complejo o string
-      idMatricula: json['idMatricula'],  // FIX: puede ser int o string
+      foto: json['foto'],  // puede ser objeto complejo o string
+      idMatricula: json['idMatricula'],  // puede ser int o string
     );
   }
 

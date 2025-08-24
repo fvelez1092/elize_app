@@ -39,7 +39,7 @@ class JustificationListaItem {
   factory JustificationListaItem.fromJson(Map<String, dynamic> json) {
     return JustificationListaItem(
       fecha: json['fecha'] as String,
-      idEstadoJustificacion: json['idEstadoJustificacion'] as int? ?? 1, // FIX: Default 0 si null
+      idEstadoJustificacion: json['idEstadoJustificacion'] as int? ?? 1, // Default 0 si null
       justificaciones: (json['justificaciones'] as List<dynamic>?)
           ?.map((j) => JustificationClase.fromJson(j as Map<String, dynamic>))
           .toList() ?? [],
@@ -81,7 +81,7 @@ class JustificationClase {
 /// Crea una instancia desde un Map
   factory JustificationClase.fromJson(Map<String, dynamic> json) {
     return JustificationClase(
-      idClase: json['idClase'] is String ? int.parse(json['idClase']) : json['idClase'] as int, // FIX: Manejar String/int
+      idClase: json['idClase'] is String ? int.parse(json['idClase']) : json['idClase'] as int, // Manejar String/int
       horas: (json['horas'] as List<dynamic>?)
           ?.map((h) => JustificationHora.fromJson(h as Map<String, dynamic>))
           .toList() ?? [],
@@ -150,7 +150,7 @@ class JustificationHora {
       dia: json['dia'] as String,
       idDia: json['idDia'] as String,
       idHora: json['idHora'] as String,
-      idEstadoJustificacion: json['idEstadoJustificacion'] as int? ?? 1, // FIX: Default 1 si null
+      idEstadoJustificacion: json['idEstadoJustificacion'] as int? ?? 1, // Default 1 si null
       observacion: json['observacion'] as String? ?? '',
       estadoJustificacionNombre: json['estadoJustificacionNombre'] as String? ?? 'Pendiente',
       hora: json['hora'] as String,
@@ -208,7 +208,7 @@ class JustificationListaBuilder {
 
           if (horas.isNotEmpty) {
             justificacionesNuevas.add(JustificationClase(
-              idClase: clase.id, // FIX: Sin .toString() para mantener como int
+              idClase: clase.id, // Sin .toString() para mantener como int
               horas: horas,
             ));
           }
@@ -234,7 +234,7 @@ class JustificationListaBuilder {
 
             if (horas.isNotEmpty) {
               justificacionesNuevas.add(JustificationClase(
-                idClase: claseEspecifica.id, // FIX: Sin .toString() para mantener como int
+                idClase: claseEspecifica.id, // Sin .toString() para mantener como int
                 horas: horas,
               ));
             }

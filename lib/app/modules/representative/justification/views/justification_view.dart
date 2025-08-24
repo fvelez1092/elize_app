@@ -52,7 +52,7 @@ class JustificationView extends GetView<JustificationController> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(borderRadius),
               color: controller.isLoading.value 
-                ? Colors.grey[400]  // FIX: Color gris cuando está deshabilitado
+                ? Colors.grey[400]  // Color gris cuando está deshabilitado
                 : Get.theme.colorScheme.primary,
             ),
             height: Get.height < 750 ? 45 : 50,
@@ -61,7 +61,7 @@ class JustificationView extends GetView<JustificationController> {
             child: Icon(
               Icons.edit_outlined,
               color: controller.isLoading.value 
-                ? Colors.grey[600]  // FIX: Ícono gris cuando está deshabilitado
+                ? Colors.grey[600]  // Ícono gris cuando está deshabilitado
                 : Get.theme.colorScheme.surface,
               size: Get.height < 750 ? 25 : 28,
             ),
@@ -101,17 +101,21 @@ class JustificationView extends GetView<JustificationController> {
                           ? 5
                           : controller.justifications.length,
                       itemBuilder: (context, index) {
+                        final justification = controller.isLoading.value 
+                            ? null 
+                            : controller.justifications[index];
+                            
                         return GestureDetector(
                           child: CardJustificationWidget(
-                            justificacion: controller.isLoading.value
-                                ? null
-                                : controller.justifications[index],
+                            justificacion: justification,
                             loading: controller.isLoading.value,
+                            isExpanded: false,
+                            index: index, // Agregar índice para numeración
                           ),
                           onTap: () {
-                            if (controller.isLoading.value) return;
-                            Get.toNamed(Routes.justificationDetail,
-                                arguments: controller.justifications[index]);
+                            if (controller.isLoading.value || justification == null) return;
+                            // Mostrar modal con detalles
+                            controller.showJustificationDetails(justification);
                           },
                         );
                       },

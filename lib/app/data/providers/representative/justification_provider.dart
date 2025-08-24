@@ -4,8 +4,14 @@ import 'package:elize/app/data/models/global/justification_lista_models.dart';
 import 'package:elize/app/helper.dart';
 import 'package:get/get.dart';
 import 'dart:convert';
+import 'dart:io';
+import 'package:logger/logger.dart';
+
+import 'package:mime/mime.dart';
 
 class JustificationProvider extends GetConnect {
+  final Logger logger = Logger();
+  
   @override
   void onInit() {
     httpClient.baseUrl = GlobalMemory.to.apiUrl + justification;
@@ -58,10 +64,12 @@ class JustificationProvider extends GetConnect {
     return ParcialesResponseModel.fromJson(response.body);
   }
 
-  /// Registra una justificación para un estudiante
+  /// Registra una justificación para un estudiante con archivos adjuntos opcionales
   /// 
   /// [lista] Campo complejo que contiene estructura de justificaciones por fecha/clase
-  /// basado en la lógica JavaScript del frontend
+  /// [files] Lista opcional de archivos para adjuntar a la justificación
+  /// 
+  /// Returns [JustificationsResponseModel] con el resultado de la creación
   Future<JustificationsResponseModel> registerJustification({
     required int idPersonaEstudiante,
     required int idcursoparalelo,
@@ -73,13 +81,11 @@ class JustificationProvider extends GetConnect {
     required int idinstitucion,
     required String token,
     required List<JustificationListaItem> lista,
+    List<File>? files, // Agregar parámetro opcional para archivos
   }) async {
 
-    // Convertir lista a JSON string como en el frontend
-    String listaJson = jsonEncode(lista.map((item) => item.toJson()).toList());
-
-    var body = {
-      "idpersona_estudiante": idPersonaEstudiante,
+    // Crear FormData correctamente con GetX
+    final data = {
       "idcursoparalelo": idcursoparalelo,
       "idparcial": idparcial,
       "idmatricula": idmatricula,
@@ -87,14 +93,46 @@ class JustificationProvider extends GetConnect {
       "idtipojustificacion": idtipojustificacion,
       "descripcion": descripcion,
       "idinstitucion": idinstitucion,
-      "lista": listaJson,
+      "lista": lista.map((item) => item.toJson()).toList(),
     };
 
+    FormData form = FormData({});
+
+    for (var key in data.keys.toList()) {
+      var value = data[key];
+      if (value is String) {
+        // Si es String, agregar directamente
+        form.fields.add(MapEntry(key, value));
+      } else {
+        // Si no es String (int, List, etc.), convertir a JSON
+        form.fields.add(MapEntry(key, jsonEncode(value)));
+      }
+    }
+
+    // Procesar archivos adjuntos
+    List<MultipartFile> multipartImageList = <MultipartFile>[];
+    if (files != null && files.isNotEmpty) {
+      for (var i = 0; i < files.length; i++) {
+        multipartImageList.add(
+          MultipartFile(
+            files[i],
+            filename: files[i].path,
+            contentType: lookupMimeType(files[i].path)!,
+          ),
+        );
+      }
+    }
+
+    // Archivos adjuntos
+    for (int i = 0; i < multipartImageList.length; i++) {
+      form.files.add(MapEntry("archivos", multipartImageList[i])); // Cambio: files[] en lugar de archivos[]
+    }
+
     final response = await post(
-      "/actualizar",
-      body,
+      "/actualizar?idpersona_estudiante=$idPersonaEstudiante",
+      form,
       headers: {
-        "x-access-token": token,
+        "x-access-token": token
       },
     );
     

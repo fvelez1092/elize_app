@@ -1,5 +1,7 @@
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
+import 'package:elize/app/helper.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -8,12 +10,16 @@ class CardJustificationWidget extends StatelessWidget {
   final Justification? justificacion;
   final bool loading;
   final VoidCallback? onTap;
+  final bool isExpanded;
+  final int? index; // Agregar índice para numeración
 
   const CardJustificationWidget({
     super.key,
     required this.justificacion,
     this.loading = true,
     this.onTap,
+    this.isExpanded = false,
+    this.index,
   });
 
   @override
@@ -44,9 +50,17 @@ class CardJustificationWidget extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Column(children: [
+
                   // Foto del estudiante
                   _buildStudentPhoto(),
+                  
+                  const SizedBox(height: 16),
 
+                  // Badge con número de justificación
+                  _buildNumberBadge(),
+
+                  ]),
                   const SizedBox(width: 12),
 
                   // Información del estudiante y justificación
@@ -126,30 +140,75 @@ class CardJustificationWidget extends StatelessWidget {
                         ),
 
                         const SizedBox(height: 4),
-                        // Etiqueta de horas pendientes
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color:
-                                loading ? Colors.grey[200] : Colors.orange[100],
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            loading
-                                ? '1 hora pendiente'
-                                : _getPendingHoursText(),
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w500,
-                              color: loading
-                                  ? Colors.grey[500]
-                                  : Colors.orange[700],
+                        
+                        // Fila con etiqueta de horas pendientes e indicador de archivos
+                        Row(
+                          children: [
+                            // Etiqueta de horas pendientes
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color:
+                                    loading ? Colors.grey[200] : Colors.orange[100],
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                loading
+                                    ? '1 hora pendiente'
+                                    : _getPendingHoursText(),
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w500,
+                                  color: loading
+                                      ? Colors.grey[500]
+                                      : Colors.orange[700],
+                                ),
+                              ),
                             ),
-                          ),
+                            
+                            const SizedBox(width: 6),
+                            
+                            // Indicador de archivos adjuntos
+                            if (!loading && _hasAttachments())
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: Colors.blue[100],
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.attach_file,
+                                      size: 10,
+                                      color: Colors.blue[700],
+                                    ),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      'Archivos',
+                                      style: TextStyle(
+                                        fontSize: 9,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.blue[700],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
                         ),
                       ],
                     ),
+                  ),
+                  
+                  // Icono de expansión
+                  Icon(
+                    isExpanded ? Icons.expand_less : Icons.expand_more,
+                    color: Colors.grey[600],
+                    size: 24,
                   ),
                 ],
               ),
@@ -160,7 +219,46 @@ class CardJustificationWidget extends StatelessWidget {
     );
   }
 
-  /// Construye la foto del estudiante con fallback
+  /// Construye el badge con el número de justificación
+  /// 
+  /// [index] número de justificación para mostrar
+  /// Resultado: Container circular con número
+  Widget _buildNumberBadge() {
+    if (loading) {
+      return Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: Colors.grey[400],
+          borderRadius: BorderRadius.circular(12),
+        ),
+      );
+    }
+
+    return Container(
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        color: Get.theme.primaryColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white, width: 1.5),
+      ),
+      child: Center(
+        child: Text(
+          '${(index ?? 0) + 1}',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Construye la foto del estudiante
+  /// 
+  /// Resultado: Container con foto o icono de placeholder
   Widget _buildStudentPhoto() {
     if (loading) {
       return Container(
@@ -173,14 +271,20 @@ class CardJustificationWidget extends StatelessWidget {
       );
     }
 
-    // Verificar si la foto es un objeto complejo o una string
+    // Construir URL completa para la foto del estudiante
     final foto = justificacion?.estudiante.foto;
     String? photoUrl;
 
     if (foto is Map<String, dynamic>) {
-      photoUrl = foto['path'] ?? foto['thumbnail'];
-    } else if (foto is String) {
-      photoUrl = foto;
+      // Obtener el thumbnail del objeto foto
+      final thumbnail = foto['thumbnail'];
+      if (thumbnail != null && thumbnail.toString().isNotEmpty) {
+        // Construir URL completa: filesUrl + "/" + thumbnail
+        photoUrl = '$filesUrl/$thumbnail';
+      }
+    } else if (foto is String && foto.isNotEmpty) {
+      // Si es string directo, asumir que ya incluye el path completo
+      photoUrl = foto.startsWith('http') ? foto : '$filesUrl/$foto';
     }
 
     return Container(
@@ -269,5 +373,13 @@ class CardJustificationWidget extends StatelessWidget {
     final date = justificacion!.fechaJustificacion;
     final formatter = DateFormat('dd MMM yyyy', 'es');
     return formatter.format(date).replaceAll('.', '');
+  }
+
+  /// Verifica si la justificación tiene archivos adjuntos
+  /// 
+  /// Resultado: true si tiene urlStorage válido, false en caso contrario
+  bool _hasAttachments() {
+    final urlStorage = justificacion?.urlStorage;
+    return urlStorage != null && urlStorage.isNotEmpty;
   }
 }

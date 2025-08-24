@@ -1,7 +1,6 @@
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 /// Widget para seleccionar parciales con skeleton loading
 class ParcialSelectorWidget extends StatelessWidget {
@@ -33,9 +32,7 @@ class ParcialSelectorWidget extends StatelessWidget {
       children: [
         Text("Parcial", style: style),
         SizedBox(height: Get.height < 750 ? 3 : 5),
-        Skeletonizer(
-          enabled: isLoading,
-          child: Container(
+        Container(
             height: Get.height < 750 ? 48 : 50,
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -74,21 +71,29 @@ class ParcialSelectorWidget extends StatelessWidget {
                       isExpanded: true,
                       onChanged: enabled && parciales.isNotEmpty ? onChanged : null,
                       items: parciales.map((ParcialInfo parcial) {
+                        // Determinar si el parcial debe estar deshabilitado
+                        final isDisabled = parcial.estadoParcial == "PENDIENTE" || 
+                                         parcial.estadoParcial == "FINALIZADO";
+                        
                         return DropdownMenuItem<ParcialInfo>(
                           value: parcial,
+                          enabled: !isDisabled, // Deshabilitar según validación
                           child: Row(
                             children: [
                               Expanded(
                                 child: Text(
-                                  parcial.nombre,
+                                  // Formato personalizado modalidadDetalle - nombre
+                                  "${parcial.modalidadDetalle} - ${parcial.nombre}",
                                   style: TextStyle(
                                     fontSize: Get.height < 750 ? 13 : 15,
-                                    color: Get.theme.colorScheme.onSurface,
+                                    color: isDisabled 
+                                        ? Get.theme.colorScheme.onSurface.withOpacity(0.4)
+                                        : Get.theme.colorScheme.onSurface,
                                   ),
                                 ),
                               ),
-                              // FIX: Verificar ambas condiciones para mostrar "Actual"
-                              if (parcial.enCurso && parcial.estadoParcial == "ABIERTO")
+                              // Mostrar "En Curso" si enCurso es true
+                              if (parcial.enCurso)
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
@@ -96,7 +101,7 @@ class ParcialSelectorWidget extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    "Actual",
+                                    "En Curso",
                                     style: TextStyle(
                                       fontSize: 10,
                                       color: Get.theme.colorScheme.onPrimary,
@@ -111,7 +116,7 @@ class ParcialSelectorWidget extends StatelessWidget {
                     ),
                   ),
           ),
-        ),
+        
         if (selectedParcial != null)
           Padding(
             padding: const EdgeInsets.only(top: 5),

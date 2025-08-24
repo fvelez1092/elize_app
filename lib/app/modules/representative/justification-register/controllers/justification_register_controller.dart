@@ -150,28 +150,37 @@ class JustificationRegisterController extends GetxController {
           await justificationController.fetchPartials();
         }
 
-        partials.value = justificationController.partials;
+        // Elimina los parciales de evaluación y supletorios
+        partials.value = justificationController.partials.where(
+          (parcial) => !parcial.evaluacion && !parcial.supletorio).toList();
 
-        //  Seleccionar parcial actual con ambas condiciones
-        ParcialInfo? parcialActual;
+        // Auto-seleccionar parcial según validaciones
+        ParcialInfo? parcialAutoSeleccionado;
+        
+        // Buscar parcial con enCurso = true (debe ser auto-seleccionado)
         try {
-          parcialActual = partials.firstWhere((parcial) =>
-              parcial.enCurso && parcial.estadoParcial == "ABIERTO");
+          parcialAutoSeleccionado = partials.firstWhere((parcial) => parcial.enCurso);
+          _logger.i('Parcial auto-seleccionado por enCurso: ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
         } catch (e) {
-          // No hay parcial actual, seleccionar el primero si existe
-          parcialActual = partials.isNotEmpty ? partials.first : null;
+          // Si no hay parcial en curso, seleccionar el primero habilitado
+          try {
+            parcialAutoSeleccionado = partials.firstWhere((parcial) => 
+              parcial.estadoParcial != "PENDIENTE" && 
+              parcial.estadoParcial != "FINALIZADO"
+            );
+            _logger.i('Parcial seleccionado (primero habilitado): ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
+          } catch (e2) {
+            // Si no hay parciales habilitados, seleccionar el primero de la lista
+            parcialAutoSeleccionado = partials.isNotEmpty ? partials.first : null;
+            if (parcialAutoSeleccionado != null) {
+              _logger.w('Parcial seleccionado (primero disponible): ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
+            }
+          }
         }
 
-        if (parcialActual != null) {
-          selectedPartial.value = parcialActual;
+        if (parcialAutoSeleccionado != null) {
+          selectedPartial.value = parcialAutoSeleccionado;
           updateDateLimits();
-          _logger.i('''
-PARCIAL SELECCIONADO:
- • Nombre: ${parcialActual.nombre}
- • En curso: ${parcialActual.enCurso}
- • Estado: ${parcialActual.estadoParcial}
- • Es actual: ${parcialActual.enCurso && parcialActual.estadoParcial == "ABIERTO"}
-          ''');
         }
       } else {
         _logger.w(
@@ -399,8 +408,7 @@ BUSCANDO FECHA VÁLIDA:
     // Verificar si es institución especial que permite sábados
     final idInstitucion = GlobalMemory.to.institution.idinstitucion;
 
-    _logger.i(
-        '🏢 VERIFICANDO INSTITUCIÓN: idInstitucion = $idInstitucion (${idInstitucion.runtimeType})');
+    _logger.i('🏢 VERIFICANDO INSTITUCIÓN: idInstitucion = $idInstitucion (${idInstitucion.runtimeType})');
 
     // TODO: Verificar con backend cuál es el ID numérico correcto para la institución especial
     // Por ahora, deshabilitamos la lógica especial para evitar problemas de tipo
@@ -773,6 +781,7 @@ BUSCANDO FECHA VÁLIDA:
         idPersonaEstudiante: idPersonaEstudiante,
         token: dashboardController.modules.token,
         lista: lista, //  Campo lista añadido con estructura compleja
+        files: files.isNotEmpty ? files.toList() : null, // Enviar archivos adjuntos
       );
 
       if (response.ok) {
@@ -805,3 +814,4 @@ BUSCANDO FECHA VÁLIDA:
     }
   }
 }
+
