@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:intl/intl.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 class CardJustificationWidget extends StatelessWidget {
   final Justification? justificacion;
@@ -218,44 +217,6 @@ class CardJustificationWidget extends StatelessWidget {
       ),
     );
   }
-
-  /// Construye el badge con el número de justificación
-  /// 
-  /// [index] número de justificación para mostrar
-  /// Resultado: Container circular con número
-  Widget _buildNumberBadge() {
-    if (loading) {
-      return Container(
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          color: Colors.grey[400],
-          borderRadius: BorderRadius.circular(12),
-        ),
-      );
-    }
-
-    return Container(
-      width: 24,
-      height: 24,
-      decoration: BoxDecoration(
-        color: Get.theme.primaryColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white, width: 1.5),
-      ),
-      child: Center(
-        child: Text(
-          '${(index ?? 0) + 1}',
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
-
   /// Construye la foto del estudiante
   /// 
   /// Resultado: Container con foto o icono de placeholder
@@ -287,6 +248,9 @@ class CardJustificationWidget extends StatelessWidget {
       photoUrl = foto.startsWith('http') ? foto : '$filesUrl/$foto';
     }
 
+    // FIX: Usar la misma lógica que CardRepresentateWidget para mostrar alias cuando no hay foto
+    final fullName = justificacion?.estudiante.estudiante ?? 'Sin nombre';
+    
     return Container(
       width: 40,
       height: 40,
@@ -297,22 +261,47 @@ class CardJustificationWidget extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: photoUrl != null && photoUrl.isNotEmpty
-            ? CachedNetworkImage(
-                imageUrl: photoUrl,
+            ? Image.network(
+                photoUrl,
                 fit: BoxFit.cover,
-                placeholder: (context, url) => Container(
-                  color: Colors.grey[200],
-                  child: Icon(Icons.person, color: Colors.grey[400], size: 20),
-                ),
-                errorWidget: (context, url, error) => Container(
-                  color: Colors.grey[200],
-                  child: Icon(Icons.person, color: Colors.grey[400], size: 20),
-                ),
+                errorBuilder: (context, error, stackTrace) {
+                  // Si falla al cargar la imagen, mostrar inicial del nombre
+                  return _buildInitialAvatar(fullName);
+                },
               )
-            : Container(
-                color: Colors.grey[200],
-                child: Icon(Icons.person, color: Colors.grey[400], size: 20),
-              ),
+            : _buildInitialAvatar(fullName),
+      ),
+    );
+  }
+  
+  /// Construye un avatar con la inicial del nombre
+  /// 
+  /// [fullName] nombre completo del estudiante
+  /// Resultado: Container con la primera letra del nombre
+  Widget _buildInitialAvatar(String fullName) {
+    // Extraer primera letra del nombre (o primera letra de cada palabra)
+    String initial = '';
+    if (fullName.isNotEmpty) {
+      final words = fullName.trim().split(' ');
+      if (words.isNotEmpty) {
+        initial = words.first[0].toUpperCase();
+
+      }
+    }
+    
+    if (initial.isEmpty) initial = '?';
+    
+    return Container(
+      color: Get.theme.colorScheme.primary.withOpacity(0.1),
+      child: Center(
+        child: Text(
+          initial,
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Get.theme.colorScheme.primary,
+          ),
+        ),
       ),
     );
   }
