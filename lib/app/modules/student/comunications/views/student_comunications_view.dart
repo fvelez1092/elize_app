@@ -23,7 +23,7 @@ class StudentComunicationsView extends GetView<StudentComunicationsController> {
             child: Obx(
               () => controller.isActive.value == 0
                   ? ListComunicationsWidget(
-                      list: controller.comunicationsDontRead.value,
+                      list: controller.comunicationsDontRead,
                       isLoading: controller.isLoading,
                       onRefresh: controller.fetchActiveTask,
                       onSearchChanged: controller.onSearchChanged,
@@ -36,8 +36,7 @@ class StudentComunicationsView extends GetView<StudentComunicationsController> {
                       urlSvgDontData: 'assets/svgs/si-comunication.svg',
                     )
                   : ListComunicationsWidget(
-                      // ignore: invalid_use_of_protected_member
-                      list: controller.comunicationsRead.value,
+                      list: controller.comunicationsRead,
                       isLoading: controller.isLoading2,
                       onRefresh: controller.fetchFinishTask,
                       onSearchChanged: controller.onSearchChanged2,
