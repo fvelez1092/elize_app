@@ -104,7 +104,7 @@ class ParcialSelectorWidget extends StatelessWidget {
                                     "En Curso",
                                     style: TextStyle(
                                       fontSize: 10,
-                                      color: Get.theme.colorScheme.onPrimary,
+                                        color: Colors.white,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
