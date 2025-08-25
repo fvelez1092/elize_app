@@ -401,6 +401,9 @@ BUSCANDO FECHA VÁLIDA:
   }
 
   /// Verifica si los fines de semana están bloqueados
+  /// 
+  /// [date] fecha a verificar
+  /// Resultado: true si debe bloquearse (fin de semana no permitido)
   bool isWeekendBlocked(DateTime date) {
     // Obtener día de semana (1=Lun, 7=Dom)
     final weekday = date.weekday;
@@ -408,14 +411,16 @@ BUSCANDO FECHA VÁLIDA:
     // Verificar si es institución especial que permite sábados
     final idInstitucion = GlobalMemory.to.institution.idinstitucion;
 
-    _logger.i('🏢 VERIFICANDO INSTITUCIÓN: idInstitucion = $idInstitucion (${idInstitucion.runtimeType})');
+    // REGLA: Si la institución es ID 40, permitir fines de semana
+    if (idInstitucion == 40) {
+      _logger.i('✅ Institución 40: Fines de semana HABILITADOS');
+      return false; // No bloquear fines de semana para institución 40
+    }
 
-    // TODO: Verificar con backend cuál es el ID numérico correcto para la institución especial
-    // Por ahora, deshabilitamos la lógica especial para evitar problemas de tipo
-
-    // Simplificar lógica - siempre bloquear sábado y domingo por ahora
-    // Bloquear sábado y domingo (weekday == 6 || weekday == 7)
-    return weekday == 6 || weekday == 7;
+    // Para todas las demás instituciones, bloquear fines de semana
+    final isWeekend = weekday == 6 || weekday == 7;
+    
+    return isWeekend;
   }
 
   /// Verifica si un día tiene clases para la materia seleccionada
