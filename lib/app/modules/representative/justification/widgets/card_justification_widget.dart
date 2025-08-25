@@ -55,10 +55,10 @@ class CardJustificationWidget extends StatelessWidget {
                   // Foto del estudiante
                   _buildStudentPhoto(),
                   
-                  const SizedBox(height: 16),
+                  // const SizedBox(height: 16),
 
                   // Badge con número de justificación
-                  _buildNumberBadge(),
+                  // _buildNumberBadge(),
 
                   ]),
                   const SizedBox(width: 12),

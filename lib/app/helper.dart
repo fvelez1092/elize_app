@@ -18,10 +18,10 @@ export 'package:elize/app/helpers/format_helper.dart';
 export 'package:elize/app/helpers/data_initialization_helper.dart';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/modules_response_model.dart';
+import 'package:elize/app/data/models/global/modules_response_model.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/providers/modules_provider.dart';
-import 'package:elize/app/data/providers/representative/user_provider.dart';
+import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;

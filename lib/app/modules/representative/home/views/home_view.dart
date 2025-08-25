@@ -86,7 +86,7 @@ class HomeView extends GetView<HomeController> {
               svgDir: 'assets/svgs/ballot-paper 1.svg',
               textTitle: "No hay actividades",
               textSubtitle:
-                  "¡Genial!, no tienes actividades pendientes por hacer",
+                  "¡Genial!, no tienes actividades por hacer",
               height: Get.height < 750 ? 70 : 80,
               width: Get.height < 750 ? 70 : 80,
             );
