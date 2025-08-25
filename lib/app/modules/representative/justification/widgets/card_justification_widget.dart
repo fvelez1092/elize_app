@@ -292,15 +292,14 @@ class CardJustificationWidget extends StatelessWidget {
     if (initial.isEmpty) initial = '?';
     
     return Container(
-      color: Get.theme.colorScheme.primary.withOpacity(0.1),
+      color: Get.theme.colorScheme.surface,
       child: Center(
         child: Text(
           initial,
           style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Get.theme.colorScheme.primary,
-          ),
+            fontSize: 20,
+            color: Get.theme.colorScheme.secondaryContainer,
+            fontWeight: FontWeight.w900),
         ),
       ),
     );
