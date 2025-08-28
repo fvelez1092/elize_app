@@ -543,7 +543,6 @@ void _handlePersonalRegularCommunication(
   }
 }
 
-
 void _handleStudentNotification(OSNotificationWillDisplayEvent event) {
     var map = _decryptNotificationData(
     event.notification.additionalData!["abc"],

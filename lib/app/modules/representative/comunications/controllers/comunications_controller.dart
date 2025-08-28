@@ -20,7 +20,7 @@ import 'package:logger/logger.dart';
 
 final _logger = Logger();
 
-class ComunicationsController extends GetxController { 
+class ComunicationsController extends GetxController {
   late ScrollController scrollController;
 
   ComunicationProvider comunicationProvider;

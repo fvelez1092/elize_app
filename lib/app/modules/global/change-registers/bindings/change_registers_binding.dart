@@ -1,4 +1,4 @@
-import 'package:elize/app/data/providers/representative/version_provider.dart';
+import 'package:elize/app/data/providers/global/version_provider.dart';
 import 'package:get/get.dart';
 
 import '../controllers/change_registers_controller.dart';

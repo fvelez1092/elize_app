@@ -3,7 +3,7 @@ import 'package:elize/app/helpers/authentication_helper.dart';
 import 'package:elize/app/helpers/error_management_helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/perfil_response_model.dart';
-import 'package:elize/app/data/providers/representative/perfil_provider.dart';
+import 'package:elize/app/data/providers/global/perfil_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';

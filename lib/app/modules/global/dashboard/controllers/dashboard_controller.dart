@@ -214,7 +214,7 @@ class DashboardController extends GetxController {
         }
 
         // EJECUTAR onTapComunication con variables necesarias
-        Get.find<StudentComunicationsController>()
+        Get.find<ComunicationsController>()
             .onTapComunication(comunication: c, goTochat: gotoChat);
       }
     }
