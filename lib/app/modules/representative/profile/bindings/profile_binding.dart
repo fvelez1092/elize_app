@@ -1,4 +1,4 @@
-import 'package:elize/app/data/providers/representative/perfil_provider.dart';
+import 'package:elize/app/data/providers/global/perfil_provider.dart';
 import 'package:get/get.dart';
 
 import '../controllers/profile_controller.dart';
