@@ -1,18 +1,16 @@
-// To parse this JSON data, do
-//
-//     final comunicationDontReadResponse = comunicationDontReadResponseFromJson(jsonString);
-
-import 'dart:convert';
-
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
-import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
-
-ComunicationResponse comunicationDontReadResponseFromJson(String str) =>
-    ComunicationResponse.fromJson(json.decode(str));
+import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
 
 class ComunicationResponse {
+  bool ok;
+  bool? exit;
+  dynamic observacion;
+  List<Comunication>? datos;
+  bool verNotas;
+  bool? showButtonCreateComunication;
+
   ComunicationResponse({
     required this.ok,
     required this.exit,
@@ -22,12 +20,6 @@ class ComunicationResponse {
     required this.showButtonCreateComunication,
   });
 
-  bool ok;
-  bool? exit;
-  dynamic observacion;
-  List<Comunication>? datos;
-  bool verNotas;
-  bool? showButtonCreateComunication;
 
   factory ComunicationResponse.fromJson(Map<String, dynamic> json) {
     return ComunicationResponse(
@@ -43,44 +35,57 @@ class ComunicationResponse {
     );
   }
 
-  @override
-  String toString() {
-    return 'ComunicationResponse(ok: $ok, exit: $exit, observacion: $observacion, '
-        'datos: ${datos?.length ?? 0}, verNotas: $verNotas, showButtonCreateComunication: $showButtonCreateComunication)';
-  }
 }
 
 /// Modelo simplificado para comunicaciones del módulo representante
 ///
 /// Representa una comunicación bidireccional entre personal educativo
 /// y representantes, con campos esenciales para la funcionalidad core.
-class Comunication {
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // CONSTRUCTOR
-  // ═══════════════════════════════════════════════════════════════════════════════
+class Comunication{
+  final int? id;
+  final int? idEmisor;
+  final String? asunto;
+  final String? emisor;
+  final String? tipo;
+  final String? detalle;
+  final DateTime? fechaComunicacion;
+  final DateTime? fechaCaducidad;
+  final PrioridadComunicacion? prioridadComunicacion;
+  final int? idprioridad;
+  final bool? visto;
+  final int? idPersonaValidacion;
+  final dynamic archivos;
+  final bool? respuesta;
+  final List<Respuesta>? respuestas;
+  final bool? enviarRespuesta;
+  final int? mensajesSinLeer;
+  final String? nombreReceptor;
+  final List<RepresentativeComunicacionDetalle>? comunicacionesDetalle;
+  final String? nombreChatPartner;
+  final int? categoria;
 
-  Comunication({
+  Comunication ({
     // Campos básicos de identificación
     this.id,
     this.idEmisor,
     this.asunto,
     this.emisor,
-    this.tipo,
     this.detalle,
     this.fechaComunicacion,
     this.fechaCaducidad,
+    this.tipo,
 
     // Prioridad y estado
-    this.prioridadComunicacion,
-    this.idprioridad,
     this.visto,
+    this.idprioridad,
+    this.prioridadComunicacion,
     this.idPersonaValidacion,
 
     // Archivos y respuestas
     this.archivos,
     this.respuesta,
-    this.respuestas,
     this.enviarRespuesta,
+    this.respuestas,
     this.mensajesSinLeer,
 
     // Campos de destinatarios (pueden llegar como null)
@@ -92,101 +97,7 @@ class Comunication {
     this.categoria,
   });
 
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // CAMPOS BÁSICOS DE IDENTIFICACIÓN
-  // ═══════════════════════════════════════════════════════════════════════════════
-
-  /// ID único de la comunicación
-  final int? id;
-
-  /// ID del emisor (personal educativo o representante)
-  final int? idEmisor;
-
-  /// Asunto de la comunicación
-  final String? asunto;
-
-  /// Nombre del emisor
-  final String? emisor;
-
-  /// Tipo de comunicación (general, disciplinario, etc.)
-  final String? tipo;
-
-  /// Contenido detallado de la comunicación (puede incluir HTML)
-  final String? detalle;
-
-  /// Fecha y hora de creación de la comunicación
-  final DateTime? fechaComunicacion;
-
-  /// Fecha límite para responder (opcional)
-  final DateTime? fechaCaducidad;
-
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // PRIORIDAD Y ESTADO
-  // ═══════════════════════════════════════════════════════════════════════════════
-
-  /// Prioridad de la comunicación (normal, preocupante, urgente)
-  final PrioridadComunicacion? prioridadComunicacion;
-
-  /// ID numérico de prioridad (1=normal, 2=preocupante, 3=urgente)
-  final int? idprioridad;
-
-  /// Indica si el representante ya vio esta comunicación
-  final bool? visto;
-
-  final int? idPersonaValidacion;
-
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // ARCHIVOS Y RESPUESTAS
-  // ═══════════════════════════════════════════════════════════════════════════════
-  /// Archivos adjuntos (puede ser bool o List<MyFiles>)
-  final dynamic archivos;
-
-  /// Indica si se puede responder a esta comunicación
-  final bool? respuesta;
-
-  /// Lista de respuestas existentes en el hilo de conversación
-  final List<Respuesta>? respuestas;
-
-  /// Indica si se puede enviar respuesta (campo de control)
-  final bool? enviarRespuesta;
-
-  /// Indica el número de mensajes sin leer en la comunicación
-  final int? mensajesSinLeer;
-
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // INFORMACIÓN DE DESTINATARIOS
-  // ═══════════════════════════════════════════════════════════════════════════════
-
-  /// Nombre del receptor principal (para comunicaciones individuales)
-  final String? nombreReceptor;
-
-  /// Lista detallada de destinatarios con estado de visto
-  final List<RepresentativeComunicacionDetalle>? comunicacionesDetalle;
-
-  /// Nombre del interlocutor en chats (si aplica)
-  final String? nombreChatPartner;
-
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // CAMPO DE CATEGORÍA (CONSERVADO)
-  // ═══════════════════════════════════════════════════════════════════════════════
-
-  /// ID de categoría (ID y su significado otorgados por el backend)
-  final int? categoria;
-
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // GETTERS Y MÉTODOS ÚTILES
-  // ═══════════════════════════════════════════════════════════════════════════════
-
   /// Determina si esta comunicación fue enviada por el representante actual
-  ///
-  /// SOLUCIÓN DINÁMICA: Usa métodos estáticos del controlador para determinar
-  /// qué ID de categoría corresponde a "Enviados" según los filtros del backend.
-  /// Esto evita hardcodear valores que pueden cambiar.
-  ///
-  /// Estrategia de detección (en orden de prioridad):
-  /// 1. Usar clasificación dinámica basada en filtros del backend
-  /// 2. Comparar idEmisor con el ID del representante actual
-  /// 3. Fallback: usar lógica heurística basada en capacidad de respuesta
   bool get isEnviado {
     // Prioridad 1: Usar clasificación dinámica basada en filtros del backend
     if (categoria != null) {
@@ -216,7 +127,6 @@ class Comunication {
   bool get isRecibido => !isEnviado;
 
   /// Obtiene la categoría calculada basada en el ID de categoría del backend
-  /// Usa los nombres dinámicos desde el backend en lugar de hardcodear "Enviado"/"Recibido"
   String get categoriaCalculada {
     // Intentar obtener el nombre desde el backend primero
     try {
@@ -293,28 +203,6 @@ class Comunication {
     }
   }
 
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // MÉTODOS DE UTILIDAD
-  // ═══════════════════════════════════════════════════════════════════════════════
-
-  /// Convierte la comunicación a Map para debugging o logging
-  Map<String, dynamic> toDebugMap() {
-    return {
-      'id': id,
-      'asunto': asunto,
-      'emisor': emisor,
-      'tipo': tipo,
-      'fechaComunicacion': fechaComunicacion?.toIso8601String(),
-      'visto': visto,
-      'isEnviado': isEnviado,
-      'isRecibido': isRecibido,
-      'prioridad': prioridadTexto,
-      'tieneArchivos': tieneArchivos,
-      'puedeResponder': puedeResponder,
-      'idPersonaValidacion': idPersonaValidacion,
-    };
-  }
-
   /// Crea una copia de la comunicación con campos modificados
   Comunication copyWith({
     bool? visto,
@@ -349,32 +237,6 @@ class Comunication {
   }
 
   @override
-  String toString() {
-    return 'Comunication('
-        'id: $id, '
-        'idEmisor: $idEmisor, '
-        'asunto: "$asunto", '
-        'emisor: "$emisor", '
-        'tipo: "$tipo", '
-        'detalle: "${detalle?.replaceAll('\n', ' ')}", '
-        'fechaComunicacion: $fechaComunicacion, '
-        'fechaCaducidad: $fechaCaducidad, '
-        'prioridadTexto: "$prioridadTexto", '
-        'idprioridad: $idprioridad, '
-        'visto: $visto, '
-        'idPersonaValidacion: $idPersonaValidacion, '
-        'tieneArchivos: $tieneArchivos, '
-        'totalRespuestas: $totalRespuestas, '
-        'respuesta: $respuesta, '
-        'puedeResponder: $puedeResponder, '
-        'categoria (backend): $categoria, '
-        'categoriaCalculada: "$categoriaCalculada", '
-        'nombreChatPartner: "$nombreChatPartner", '
-        'nombreReceptor: "$nombreReceptor"'
-        ')';
-  }
-
-  @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Comunication && other.id == id;
@@ -382,11 +244,7 @@ class Comunication {
 
   @override
   int get hashCode => id.hashCode;
-
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // SERIALIZACIÓN
-  // ═══════════════════════════════════════════════════════════════════════════════
-
+  
   /// Crea una instancia de Comunication desde un Map JSON
   factory Comunication.fromJson(Map<String, dynamic> json) {
     return Comunication(
@@ -444,7 +302,7 @@ class Comunication {
     );
   }
 
-  /// Calcula el ID de prioridad numérico basado en el string del backend
+  /// Calcula el ID de prioridad numérica basado en el string del backend
   static int? _calcularIdPrioridad(String? prioridadString) {
     if (prioridadString == null) return 1; // Por defecto normal
 
@@ -568,29 +426,3 @@ class RepresentativeComunicacionDetalle {
         vistoPlataforma: json["vistoPlataforma"],
       );
 }
-
-enum PrioridadComunicacion {
-  normal,
-  preocupante,
-  urgente,
-}
-
-final prioridadComunicacionValues = EnumValues({
-  "NORMAL": PrioridadComunicacion.normal,
-  "PREOCUPANTE": PrioridadComunicacion.preocupante,
-  "URGENTE": PrioridadComunicacion.urgente,
-  // Variaciones comunes del backend
-  "Normal": PrioridadComunicacion.normal,
-  "Preocupante": PrioridadComunicacion.preocupante,
-  "Urgente": PrioridadComunicacion.urgente,
-  "normal": PrioridadComunicacion.normal,
-  "preocupante": PrioridadComunicacion.preocupante,
-  "urgente": PrioridadComunicacion.urgente,
-});
-
-// enum TipoComunicacion { comunicacionGeneral, calendarioDeActividades }
-
-// final tipoComunicacionValues = EnumValues({
-//   "Comunicación general": TipoComunicacion.comunicacionGeneral,
-//   "Calendario de actividades": TipoComunicacion.calendarioDeActividades
-// });

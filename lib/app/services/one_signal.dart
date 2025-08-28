@@ -4,6 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/data/models/global/notification_response_model.dart';
+import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/modules/active-chats/controllers/active_chats_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
@@ -13,7 +14,10 @@ import 'package:elize/app/modules/personal/personal-comunication-chat/controller
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
+import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
+import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
+import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:encrypt/encrypt.dart' as aes;
 import 'package:flutter/foundation.dart' show kReleaseMode, kDebugMode;
@@ -29,10 +33,8 @@ Future<void> inicializeOneSignal(String apiKey) async {
       OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
     }
 
-    // ✅ FIX: Inicializar OneSignal ANTES de configurar listeners
     OneSignal.initialize(apiKey);
 
-    // ✅ FIX: Esperar un momento para que se complete la inicialización
     await Future.delayed(Duration(milliseconds: 500));
 
     // Ahora configurar los listeners
@@ -46,7 +48,6 @@ Future<void> inicializeOneSignal(String apiKey) async {
       OneSignal.User.pushSubscription.optIn();
     }
 
-    logger.i('✅ OneSignal inicializado correctamente');
   } catch (e, s) {
     logger.e('''
       ❌ ERROR INICIALIZANDO ONESIGNAL:
@@ -108,23 +109,6 @@ void _setupNotificationClickListener() {
         if (Get.isRegistered<DashboardController>()) {
           if (GlobalMemory.to.dataNotification!.tab == Tab.comunicacion) {
             bool isChat = notification.comunicacionBidireccional;
-            bool isPersonalAccount = GlobalMemory.to.isPersonal;
-
-            logger.i('''
-                🚀 [NAVEGACIÓN A ${isChat ? "CHAT" : "COMUNICACION"}] → ${isChat ? "Chat bidireccional" : "Comunicación regular"} 
-                Flujo: DashboardController.goToComunicationFromNotification() → gotoChat: ${isChat ? "true" : "false"}
-                📱 Estado: Dashboard registrado y funcionando
-                👤 Tipo usuario: ${isPersonalAccount ? "Personal" : "Representante"} 
-                👤 Tipo de Comunicación: ${notification.datos is PersonalComunication ? "Personal" : "Representante"}
-
-                Los datos de la notificación son: 
-                idAccessType: ${notification.idAccessType},
-                idRepresentante: ${notification.idpersonaRepresentante},
-                idPersonaEstudiante: ${notification.idpersonaEstudiante},
-                idpersona: ${notification.idpersona},
-                idRol: ${notification.idRol},
-                gotoChat: $isChat,
-              ''');
 
             Get.find<DashboardController>().goToComunicationFromNotification(
               c: notification.datos,
@@ -136,12 +120,7 @@ void _setupNotificationClickListener() {
               idRol: notification.idRol,
               gotoChat: isChat,
             );
-          } else {
-            logger.w('''
-            ⚠️ [NAVEGACIÓN] Tab no es comunicación: ${notification.tab}
-            🚫 No se procesará la navegación
-            ''');
-          }
+          } 
         }
       } catch (e, s) {
         logger.e('''
@@ -196,6 +175,8 @@ void _setupForegroundNotificationListener() {
         _handleRepresentativeNotification(event);
       } else if (Get.isRegistered<HomePersonalController>()) {
         _handlePersonalNotification(event);
+      } else if(Get.isRegistered<StudentHomeController>()) {
+        _handleStudentNotification(event);
       }
     } catch (e, s) {
       if (kDebugMode) {
@@ -559,6 +540,50 @@ void _handlePersonalRegularCommunication(
         🎯 Flujo: ActiveChatsController.refreshActiveChats()
       ''');
     activeChatsController.refreshActiveChats();
+  }
+}
+
+
+void _handleStudentNotification(OSNotificationWillDisplayEvent event) {
+    var map = _decryptNotificationData(
+    event.notification.additionalData!["abc"],
+    event.notification.additionalData!["iv"],
+    GlobalMemory.to.institution.idinstitucion,
+  );
+
+  var notification =
+      NotificationResponseModel.fromJson(map["notificacion_encriptada"]);
+
+    // Solo procesar notificaciones del personal aquí
+  if (notification.comunicacionBidireccional) {
+      showSnackBar(
+        "En esta versión el estudiante no puede abrir chats",
+        type: TypeSnackBar.warning,
+      );
+    logger.i("El estudiante no puede manejar mensajes de chat");
+  } else {
+    _handleStudentRegularCommunication(notification);
+  }
+}
+
+void _handleStudentRegularCommunication(NotificationResponseModel notification) {
+  var hc = Get.find<StudentHomeController>();
+  var cc = Get.find<StudentComunicationsController>();
+
+  if (notification.tab == Tab.comunicacion) {
+
+    if (Get.isRegistered<StudentHomeController>()) {
+      hc.addComunication(notification.datos as StudentComunication);
+    }
+
+    if (Get.isRegistered<StudentComunicationsController>()) {
+      cc.fetchComunications(isFirst: true);
+    }
+    
+  } else {
+    logger.w('''
+⚠️ [COMUNICACIÓN REGULAR] Tab no procesado: ${notification.tab}
+    ''');
   }
 }
 

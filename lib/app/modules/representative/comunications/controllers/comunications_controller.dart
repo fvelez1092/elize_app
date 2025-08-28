@@ -20,7 +20,7 @@ import 'package:logger/logger.dart';
 
 final _logger = Logger();
 
-class ComunicationsController extends GetxController {
+class ComunicationsController extends GetxController { 
   late ScrollController scrollController;
 
   ComunicationProvider comunicationProvider;
@@ -232,18 +232,31 @@ class ComunicationsController extends GetxController {
     super.onClose();
   }
 
+  /// Añade una nueva comunicación al inicio de la lista
+  ///
+  /// [comunication] La comunicación a añadir
+  ///
+  /// Típicamente usado para agregar comunicaciones recibidas en tiempo real
+  /// mediante notificaciones push. La comunicación se inserta al inicio
+  /// para mantener el orden cronológico.
+  void addComunication(Comunication comunication) {
+    // only push home because is rigth now
+    allComunications.insert(0, comunication);
+  }
+
+
   /// Reemplaza el anti-pattern de polling con delays por un enfoque
   /// sincronizado con el ciclo de frames del widget.
   Future<void> _esperarNotificaciones() async {
     final completer = Completer<void>();
 
-    void _checkController() {
+    void checkController() {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         try {
           // Verificar si el controller está registrado
           if (!Get.isRegistered<ComunicationDetailController>()) {
             // Si no está registrado, esperar al siguiente frame
-            _checkController();
+            checkController();
             return;
           }
 
@@ -251,7 +264,7 @@ class ComunicationsController extends GetxController {
           final controller = Get.find<ComunicationDetailController>();
           if (controller.isLoading.value) {
             // Si está cargando, esperar al siguiente frame
-            _checkController();
+            checkController();
             return;
           }
 
@@ -268,7 +281,7 @@ class ComunicationsController extends GetxController {
     }
 
     // Iniciar la verificación
-    _checkController();
+    checkController();
 
     // Retornar el future que se completará cuando el controller esté listo
     return completer.future;
@@ -489,18 +502,6 @@ class ComunicationsController extends GetxController {
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
     fetchComunications(isFirst: true);
-  }
-
-  /// Añade una nueva comunicación al inicio de la lista
-  ///
-  /// [comunication] La comunicación a añadir
-  ///
-  /// Típicamente usado para agregar comunicaciones recibidas en tiempo real
-  /// mediante notificaciones push. La comunicación se inserta al inicio
-  /// para mantener el orden cronológico.
-  void addComunication(Comunication comunication) {
-    // only push home because is rigth now
-    allComunications.insert(0, comunication);
   }
 
   void onTapComunication(

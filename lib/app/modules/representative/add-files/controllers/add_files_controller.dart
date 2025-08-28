@@ -8,6 +8,7 @@ import 'package:elize/app/modules/representative/class-activities/controllers/cl
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/representative/room-class-task/controllers/room_class_task_controller.dart';
 import 'package:elize/app/modules/representative/task/controllers/task_controller.dart';
+import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
@@ -155,15 +156,20 @@ class AddFilesController extends GetxController {
 
           Get.find<TaskController>().fetchFinishTask(isFirst: true);
           Get.find<TaskController>().fetchActiveTask(isFirst: true);
-          // Get.find<HomeController>().fetchTotales();
+          if(GlobalMemory.to.isStudent) {
+            Get.find<StudentHomeController>().fetchActivitiesPending();
+          }else {
           Get.find<HomeController>().fetchActivitiesPending();
-        } else {
-          // i here from home
+          }
 
+        } else {
           await Get.find<TaskController>().fetchFinishTask(isFirst: true);
           await Get.find<TaskController>().fetchActiveTask(isFirst: true);
-          // Get.find<HomeController>().fetchTotales();
-          await Get.find<HomeController>().fetchActivitiesPending();
+          if(GlobalMemory.to.isStudent) {
+            Get.find<StudentHomeController>().fetchActivitiesPending();
+          }else {
+            Get.find<HomeController>().fetchActivitiesPending();
+          }
         }
         Get.back();
         Get.back();

@@ -25,7 +25,7 @@ class StudentComunicationsView extends GetView<StudentComunicationsController> {
                   ? ListComunicationsWidget(
                       list: controller.comunicationsDontRead,
                       isLoading: controller.isLoading,
-                      onRefresh: controller.fetchActiveTask,
+                      onRefresh: controller.fetchComunications,
                       onSearchChanged: controller.onSearchChanged,
                       clearSearch: controller.clearSearch,
                       searchcontroller: controller.searchController,

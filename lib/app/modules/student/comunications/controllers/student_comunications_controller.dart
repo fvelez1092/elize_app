@@ -44,7 +44,6 @@ class StudentComunicationsController extends GetxController {
 
   @override
   void onInit() {
-    // classRoom = Get.arguments as ClassRoom;
     scrollController = ScrollController();
     scrollController2 = ScrollController();
     scrollController.addListener(() async {
@@ -53,7 +52,7 @@ class StudentComunicationsController extends GetxController {
         if (isLoading.value || noMoreData) {
           return;
         }
-        await fetchActiveTask();
+        await fetchComunications();
       }
     });
     scrollController2.addListener(() async {
@@ -72,18 +71,15 @@ class StudentComunicationsController extends GetxController {
   void onReady() {
     super.onReady();
 
-    fetchActiveTask(isFirst: true);
+    fetchComunications(isFirst: true);
     fetchFinishTask(isFirst: true);
   }
 
-  @override
-  void onClose() {
-    // scrollController.dispose();
-    // scrollController2.dispose();
-    super.onClose();
+  void addComunication(StudentComunication comunication) {
+    comunicationsDontRead.insert(0, comunication);
   }
 
-  Future<void> fetchActiveTask({
+  Future<void> fetchComunications({
     bool isFirst = false,
     bool search = false,
   }) async {
@@ -97,17 +93,10 @@ class StudentComunicationsController extends GetxController {
         );
         return;
       }
+
       if (GlobalMemory.to.dataNotification != null) {
-        // esperar a que se monte
-        // while (!Get.isRegistered<ComunicationDetailController>()) {
-        //   await Future.delayed(const Duration(milliseconds: 200));
-        //   // si estoy cargando aguantarme hasta que termine de cargar
-        //   while (Get.find<ComunicationDetailController>().isLoading.value) {
-        //     await Future.delayed(const Duration(milliseconds: 200));
-        //   }
-        // }
+
         while (!Get.isRegistered<StudentComunicationDetailController>()) {
-          // Si estoy cargando, aguantarme hasta que termine de cargar
           await Future.delayed(const Duration(milliseconds: 200));
         }
 
@@ -117,22 +106,13 @@ class StudentComunicationsController extends GetxController {
           await Future.delayed(const Duration(milliseconds: 200));
         }
       }
-      // }
 
       if (isFirst) {
         page = 1;
         noMoreData = false;
       }
       isLoading.value = true;
-      // var response = await scp.getComunications(
-      // idPersonaEstudiante:
-      // dashboardController.representativeSelected!.idpersonaEstudiante,
-      // idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-      // tipo: 1,
-      // page: page,
-      // search: searchController.text,
-      // token: dashboardController.modules.token,
-      // );
+
       var response = await scp.getComunications(
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
@@ -142,6 +122,7 @@ class StudentComunicationsController extends GetxController {
         search: searchController.text,
         token: dashboardController.modules.token,
       );
+      
       if (response.ok) {
         if (response.datos!.isNotEmpty) {
           if (page == 1) {
@@ -282,7 +263,7 @@ class StudentComunicationsController extends GetxController {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 1000), () {
       // Hacer la petición de búsqueda aquí
-      fetchActiveTask(isFirst: true, search: true);
+      fetchComunications(isFirst: true, search: true);
     });
   }
 
@@ -299,7 +280,7 @@ class StudentComunicationsController extends GetxController {
 
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
-    fetchActiveTask(isFirst: true);
+    fetchComunications(isFirst: true);
   }
 
   void clearSearch2() {
@@ -308,10 +289,6 @@ class StudentComunicationsController extends GetxController {
     // clear focus and close keyboard
     Get.focusScope!.unfocus();
     fetchFinishTask(isFirst: true);
-  }
-
-  void addComunication(StudentComunication comunication) {
-    comunicationsDontRead.insert(0, comunication);
   }
 
   void onTapComunication({
@@ -331,7 +308,7 @@ class StudentComunicationsController extends GetxController {
     if (goTochat) {
       // Mandar aviso de que el estudiante no puede abrir chats
       showSnackBar(
-        "En esta versión el estudiante no puede abrir chats :(",
+        "En esta versión el estudiante no puede abrir chats",
         type: TypeSnackBar.warning,
       );
     } else {

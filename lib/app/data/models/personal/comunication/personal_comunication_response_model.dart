@@ -1,23 +1,10 @@
-// To parse this JSON data, do
-//
-//     final filterComunicationResponseModel = filterComunicationResponseModelFromJson(jsonString);
-
-import 'dart:convert';
-
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
-import 'package:elize/app/modules/utils/utils.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:logger/logger.dart';
 
 final _logger = Logger();
-
-PersonalComunicationResponseModel filterComunicationResponseModelFromJson(
-        String str) =>
-    PersonalComunicationResponseModel.fromJson(json.decode(str));
-
-// String filterComunicationResponseModelToJson(PersonalComunicationResponseModel data) => json.encode(data.toJson());
 
 class PersonalComunicationResponseModel {
   bool? ok;
@@ -63,13 +50,6 @@ class PersonalComunicationResponseModel {
       );
     }
   }
-
-  // Map<String, dynamic> toJson() => {
-  //       "ok": ok,
-  //       "observacion": observacion,
-  //       "datos": datos == null ? [] : List<dynamic>.from(datos!.map((x) => x.toJson())),
-  //       "ver_notas": verNotas,
-  //     };
 }
 
 class PersonalComunication {
@@ -346,47 +326,6 @@ class PersonalComunication {
     );
   }
 
-  //factory PersonalComunication.fromComunication(Comunication comunication) {
-  //return PersonalComunication(
-  //idcategoria: comunication.categoria ?? 0,
-  //idEncabezado: comunication.id ?? 0,
-  //tipoComunicacion: comunication.tipo ?? "",
-  //idforma: comunication. ?? idforma,
-  //idprioridad: comunication.idprioridad ?? 0,
-  //idemisor: comunication.idEmisor ?? 0,
-  //emisor: comunication.emisor ?? "",
-  //asunto: comunication.asunto ?? "",
-  //detalle: comunication.detalle ?? "",
-  //archivos: comunication.archivos,
-  //archivosDetalle: communication?.archivosDetalle ?? archivosDetalle,
-  //fechaCreacion: comunication.fechaComunicacion ?? DateTime.now(),
-  //fechaActualizacionEncabezado: comunication.fe ?? DateTime.now(),
-  // estadoEncabezado: comunication.estadoEncabezado ?? true,
-  //comunicacionesDetalle: [ComunicacionesDetalle(
-  //    receptor: comunication.nombreReceptor,
-  //    fotoMatricula: null,
-  //    idreceptor2: comunication.idPersonaValidacion, // Esto quizá cause probelmas. Tener en cuenta
-  //    receptor2: comunication.nombreReceptor,
-  //     cursoParalelo: comunication.,
-  //     visto: comunication.visto,
-  //    fechaVisto: null,
-  //  )],
-  //nombreReceptor: comunication.nombreReceptor ?? "",
-  // totalReceptores: comunication.totalReceptores ?? 0,
-  // totalVistos: comunication.totalVistos ?? 0,
-  // totalNoVistos: communication?.totalNoVistos ?? totalNoVistos,
-  // totalMovil: communication?.totalMovil ?? totalMovil,
-  // totalWeb: communication?.totalWeb ?? totalWeb,
-  // categoria: communication?.categoria ?? categoria,
-  // prioridad: communication?.prioridad ?? prioridad,
-  // fechaProgramacion: communication?.fechaProgramacion ?? fechaProgramacion,
-  // respuesta: communication?.respuesta ?? respuesta,
-  // respuestas: communication?.respuestas ?? respuestas,
-  // enviarRespuesta: communication?.enviarRespuesta ?? enviarRespuesta,
-  // fechaCaducidad: communication?.fechaCaducidad ?? fechaCaducidad,
-  //);
-  //}
-
   factory PersonalComunication.fromJson(Map<String, dynamic> json) {
     try {
       return PersonalComunication(
@@ -584,34 +523,6 @@ class ComunicacionesDetalle {
         // modificadoDetalle: json["modificado_detalle"],
         // estadoDetalle: json["estado_detalle"],
       );
-
-  // Map<String, dynamic> toJson() => {
-  //       "tipo_comunicacion": tipoComunicacion,
-  //       "idreceptor": idreceptor,
-  //       "receptor": receptor,
-  //       "foto_matricula": fotoMatricula?.toJson(),
-  //       "idreceptor2": idreceptor2,
-  //       "receptor2": receptor2,
-  //       "idcurso": idcurso,
-  //       "idcursoparalelo": idcursoparalelo,
-  //       "curso": curso,
-  //       "paralelo": paralelo,
-  //       "seccion": seccion,
-  //       "especialidad": especialidad,
-  //       "estado_matricula": estadoMatricula,
-  //       "estado_estudiante": estadoEstudiante,
-  //       "agenda_virtual": agendaVirtual,
-  //       "visto": visto,
-  //       "fecha_visto": fechaVisto?.toIso8601String(),
-  //       "favorito_detalle": favoritoDetalle,
-  //       "importante_detalle": importanteDetalle,
-  //       "papelera_detalle": papeleraDetalle,
-  //       "fecha_creacion_detalle": fechaCreacionDetalle?.toIso8601String(),
-  //       "fecha_actualizacion_detalle": fechaActualizacionDetalle?.toIso8601String(),
-  //       "creado_detalle": creadoDetalle,
-  //       "modificado_detalle": modificadoDetalle,
-  //       "estado_detalle": estadoDetalle,
-  //     };
 }
 
 class FotoMatricula {
@@ -645,17 +556,7 @@ class FotoMatricula {
 
 enum Forma { grupal, individual }
 
-final formaValues =
-    EnumValues({"GRUPAL": Forma.grupal, "INDIVIDUAL": Forma.individual});
-
-// class EnumValues<T> {
-//   Map<String, T> map;
-//   late Map<T, String> reverseMap;
-
-//   EnumValues(this.map);
-
-//   Map<T, String> get reverse {
-//     reverseMap = map.map((k, v) => MapEntry(v, k));
-//     return reverseMap;
-//   }
-// }
+final formaValues = {
+  "GRUPAL": Forma.grupal,
+  "INDIVIDUAL": Forma.individual
+};

@@ -1,3 +1,4 @@
+import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';

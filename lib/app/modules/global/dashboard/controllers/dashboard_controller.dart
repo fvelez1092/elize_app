@@ -100,7 +100,7 @@ class DashboardController extends GetxController {
   /// Abre una comunicación desde una notificación - REFACTORIZADA
   ///
   /// [tab] El tab de la notificación (comunicacion o chat)
-  /// [idRepresentante] El id del representante (antes era idRepresentative)
+  /// [idPersonaRepresentante] El id del representante (antes era idRepresentative)
   /// [idPersonaEstudiante] El id del estudiante
   /// [idpersona] El id de la persona
   /// [idRol] El id del rol
@@ -368,7 +368,7 @@ class DashboardController extends GetxController {
     }
 
     //  EJECUTAR onTapComunication con variables necesarias
-    Get.find<ComunicationsController>()
+    Get.find<StudentComunicationsController>()
         .onTapComunication(comunication: c, goTochat: gotoChat);
   }
 

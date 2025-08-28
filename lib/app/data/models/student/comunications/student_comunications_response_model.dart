@@ -1,14 +1,5 @@
-// To parse this JSON data, do
-//
-//     final comunicationDontReadResponse = comunicationDontReadResponseFromJson(jsonString);
-
-import 'dart:convert';
-
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/modules/utils/utils.dart';
-
-StudentComunicationResponse comunicationDontReadResponseFromJson(String str) =>
-    StudentComunicationResponse.fromJson(json.decode(str));
+import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
 
 class StudentComunicationResponse {
   bool ok;
@@ -159,11 +150,3 @@ class DetalleComunicacion {
     "archivos": archivos,
   };
 }
-
-enum PrioridadComunicacion { normal, preocupante, urgente }
-
-final prioridadComunicacionValues = EnumValues({
-  "NORMAL": PrioridadComunicacion.normal,
-  "PREOCUPANTE": PrioridadComunicacion.preocupante,
-  "URGENTE": PrioridadComunicacion.urgente,
-});

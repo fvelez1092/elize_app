@@ -4,15 +4,21 @@
 
 import 'dart:convert';
 
+import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>
     NotificationResponseModel.fromJson(json.decode(str));
 
 // String notificationResponseModelToJson(NotificationResponseModel data) => json.encode(data.toJson());
+
+final isPersonal = GlobalMemory.to.isPersonal;
+final isStudent =  GlobalMemory.to.isStudent;
 
 class NotificationResponseModel {
   NotificationResponseModel({
@@ -63,9 +69,11 @@ class NotificationResponseModel {
                 0, // Requerido, usar 0 como default
         comunicacionBidireccional: json["comunicacionBidireccional"] ?? false,
         datos: tapValues.map[json["tab"]]! == Tab.comunicacion
-            ? json["idPersonaEstudiante"] != null
+            ? isPersonal
                 ? PersonalComunication.fromJson(json["datos"])
-                : Comunication.fromJson(json["datos"]) // Aquí hice un cambio
+                : isStudent
+                    ? StudentComunication.fromJson(json["datos"])
+                    : Comunication.fromJson(json["datos"])
             : Datos.fromJson(json["datos"]),
       );
 
@@ -90,77 +98,6 @@ class NotificationResponseModel {
   //       "id_tipo_acceso": idAccessType,
   //       "datos": datos.toJson(),
   //     };
-
-  /// Método toString personalizado para mostrar todos los campos de manera legible
-  ///
-  /// Permite hacer print("$notificationResponse") y ver toda la información
-  @override
-  String toString() {
-    return '''
-╔══════════════════════════════════════════════════════════════════════════════
-║ 🔔 NOTIFICATION RESPONSE MODEL
-╠══════════════════════════════════════════════════════════════════════════════
-║ ✅ OK: $ok
-║ 📋 TAB: ${tab.toString().split('.').last} (${tab.toString()})
-║ 👤 ID Persona Estudiante: ${idpersonaEstudiante ?? 'N/A'}
-║ 🏠 ID Representante: ${idpersonaRepresentante ?? 'N/A'}
-║ 👥 ID Persona: ${idpersona ?? 'N/A'}
-║ 🔑 ID Rol: ${idRol ?? 'N/A'}
-║ 🔑 ID Persona Validación: ${idPersonaValidacion ?? 'N/A'}
-║ 📧 ID Emisor: ${idEmisor ?? 'N/A'}
-║ 🚪 ID Access Type: $idAccessType
-║ 💬 Comunicación Bidireccional: ${comunicacionBidireccional ? 'SÍ' : 'NO'}
-║ 📊 Tipo de Datos: ${datos.runtimeType}
-╠══════════════════════════════════════════════════════════════════════════════
-║ 📄 DATOS CONTENIDOS:
-╚══════════════════════════════════════════════════════════════════════════════
-${_formatDatos()}
-''';
-  }
-
-  /// Formatea los datos contenidos según su tipo
-  String _formatDatos() {
-    if (datos == null) {
-      return '   ❌ No hay datos disponibles';
-    }
-
-    // Si es PersonalComunication
-    if (datos is PersonalComunication) {
-      final personal = datos as PersonalComunication;
-      return '''   💼 COMUNICACIÓN PERSONAL:
-   • ID Encabezado: ${personal.idEncabezado ?? 'N/A'}
-   • Asunto: "${personal.asunto ?? 'Sin asunto'}"
-   • Emisor: ${personal.emisor ?? 'N/A'}
-   • Tipo: ${personal.tipoComunicacion ?? 'N/A'}
-   • ¿Es Personal?: ${personal.isPersonal == true ? 'SÍ' : 'NO'}
-   • Total Respuestas: ${personal.respuestas?.length ?? 0}
-   • Fecha Creación: ${personal.fechaCreacion?.toString() ?? 'N/A'}''';
-    }
-
-    // Si es Comunication (representantes)
-    if (datos is Comunication) {
-      final comunication = datos as Comunication;
-      return '''   🏢 COMUNICACIÓN REPRESENTANTE:
-   • ID: ${comunication.id ?? 'N/A'}
-   • Asunto: "${comunication.asunto ?? 'Sin asunto'}"
-   • Emisor: ${comunication.emisor ?? 'N/A'}
-   • ID Emisor: ${comunication.idEmisor ?? 'N/A'}
-   • ID Persona Validación: ${comunication.idPersonaValidacion ?? 'N/A'}
-   • Tipo: ${comunication.tipo ?? 'N/A'}
-   • ¿Visto?: ${comunication.visto == true ? 'SÍ' : 'NO'}
-   • Total Respuestas: ${comunication.respuestas?.length ?? 0}
-   • Fecha Comunicación: ${comunication.fechaComunicacion?.toString() ?? 'N/A'}''';
-    }
-
-    // Si es Datos (otros tipos)
-    if (datos is Datos) {
-      return datos.toString();
-    }
-
-    // Fallback para otros tipos
-    return '''   ❓ TIPO DESCONOCIDO: ${datos.runtimeType}
-   • Contenido: ${datos.toString()}''';
-  }
 }
 
 class Datos {
@@ -177,7 +114,6 @@ class Datos {
   });
 
   int id;
-
   String asunto;
   String contenido;
   String tipoComunicacion;
