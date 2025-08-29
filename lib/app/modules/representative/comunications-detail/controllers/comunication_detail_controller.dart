@@ -87,34 +87,8 @@ class ComunicationDetailController extends GetxController {
           idPersonaValidacion: comunication.idPersonaValidacion);
 
       if (detail.ok) {
-        // Crear una nueva instancia actualizada con los datos del detalle
-        comunication = comunication.copyWith(
-            // No actualizamos estos campos aquí ya que vienen del backend original
-            // y podrían sobrescribir datos más recientes
-            );
 
-        // Los archivos se manejan por separado
-        files = detail.datos![0].archivos;
-
-        // Comentado: Ya no necesitamos actualizar respuestas aquí
-        // comunication.respuestas = detail.datos![0].respuestas;
-        // comunication.respuesta = detail.datos![0].respuesta;
-
-        // if (comunication.respuestas?.isNotEmpty ?? false) {
-        //   controllerExpantioTile.collapse();
-        // }
-
-        // for (var r in comunication.respuestas) {
-        //   responses.insert(0, r);
-        // }
-        // responses.refresh();
-        // llamar al callback
-        // callback();
-        // callback();
-
-        //  hacer esto luego de 5 seg
-
-        // Future.delayed(const Duration(seconds: 3), () {
+        // Se actualizan las listas de comunicaciones sin leer del home
         var comunicationToRemove = Get.find<HomeController>()
             .dontReadComunications
             .firstWhereOrNull((element) => element.id == comunication.id);
@@ -123,15 +97,15 @@ class ComunicationDetailController extends GetxController {
               .dontReadComunications
               .remove(comunicationToRemove);
         }
-
-        var comunicationComunicationToUpdate =
+        // Busca la comunicación existente para actualizarla como vista
+        var comunicationToUpdate =
             Get.find<ComunicationsController>()
                 .allComunications
                 .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationComunicationToUpdate != null) {
-          // Crear una nueva instancia marcada como vista usando copyWith
+        if (comunicationToUpdate != null) {
+          // Marca como vista la comunicación
           var updatedComunication =
-              comunicationComunicationToUpdate.copyWith(visto: true);
+              comunicationToUpdate.copyWith(visto: true);
 
           // Encontrar el índice del elemento original
           int index = Get.find<ComunicationsController>()
@@ -171,7 +145,6 @@ class ComunicationDetailController extends GetxController {
           token: dashboardController.modules.token);
     } finally {
       isLoading.value = false;
-      // await EasyLoading.dismiss();
     }
   }
 

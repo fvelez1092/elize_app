@@ -306,17 +306,12 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         // ],
 
         Text(
+          // La fecha de la comunicación
           "${mapDays[controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.fechaComunicacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.comunication.fechaComunicacion!)}",
           style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
-              // letterSpacing: 1,
-              // fontWeight: FontWeight.w600,
               color: ColorsApp.titleDrawer),
         ),
-        // Divider(
-        //   color: Get.theme.colorScheme.onSurface,
-        //   thickness: 1,
-        // ),
         SizedBox(
           height: Get.height < 750 ? 7 : 10,
         ),
@@ -333,6 +328,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         SizedBox(
           height: Get.height < 750 ? 5 : 7,
         ),
+        // Aquí va la parte del asunto y detalle
         subContainer(),
       ],
     );
@@ -364,14 +360,23 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           SizedBox(
             height: Get.height < 750 ? 3 : 5,
           ),
-          Text(
-            controller.comunication.asunto!,
-            style: TextStyle(
-              fontSize: Get.height < 750 ? 12 : 14,
-              // letterSpacing: 1,
-              color: ColorsApp.titleDrawer,
-              // fontWeight: FontWeight.w600,
-            ),
+          Obx(
+            () => controller.isLoading.value
+                ? Skeletonizer(
+                    enabled: true,
+                    child: Container(
+                      height: 16,
+                      width: Get.width * 0.6,
+                      color: Colors.grey,
+                    ),
+                  )
+                : Text(controller.comunication.asunto!,
+                    style: TextStyle(
+                      fontSize: Get.height < 750 ? 12 : 14,
+                      // letterSpacing: 1,
+                      color: ColorsApp.titleDrawer,
+                      // fontWeight: FontWeight.w600,
+                    )),
           ),
           SizedBox(
             height: Get.height < 750 ? 12 : 15,
