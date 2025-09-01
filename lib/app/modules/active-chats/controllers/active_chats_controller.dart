@@ -6,11 +6,12 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
+
+final logger = getLogger('ActiveChatsController');
 
 class ActiveChatsController extends GetxController {
   // Logger para debugging
-  final Logger _logger = Logger();
 
   /// Lista reactiva de comunicaciones que califican como chats activos
   /// Funciona tanto para representantes/estudiantes como para docentes
@@ -93,7 +94,7 @@ class ActiveChatsController extends GetxController {
       // Las actualizaciones se manejan explícitamente mediante llamadas a refreshActiveChats()
       // cuando sea necesario desde otros controladores
     } else {
-      _logger.w('PersonalComunicationController no está registrado');
+      logger.w('PersonalComunicationController no está registrado');
     }
   }
 
@@ -296,11 +297,11 @@ class ActiveChatsController extends GetxController {
           'comunicacion': comunicacion,
         });
       } else {
-        _logger.e(
+        logger.e(
             '''❌ Tipo de comunicación no reconocido para openChat: ${comunicacion.runtimeType}''');
       }
     } catch (e, stackTrace) {
-      _logger.e('''❌ Error al abrir chat: $e
+      logger.e('''❌ Error al abrir chat: $e
       Stack trace: $stackTrace''');
     }
   }

@@ -6,10 +6,10 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:get/get.dart';
 
-final _logger = Logger();
+final logger = getLogger('PersonalComunicationDetailController');
 
 class PersonalComunicationDetailController extends GetxController {
   final isLoading = true.obs;
@@ -62,9 +62,9 @@ class PersonalComunicationDetailController extends GetxController {
       // Actualizar UI
       update();
 
-      _logger.i('✅ [DETAIL UPDATE] Comunicación actualizada exitosamente');
+      logger.i('✅ [DETAIL UPDATE] Comunicación actualizada exitosamente');
     } catch (e, s) {
-      _logger.e('''
+      logger.e('''
       ❌ [DETAIL UPDATE] Error actualizando comunicación:
        • Error: $e
        • Stack: $s
@@ -116,8 +116,8 @@ class PersonalComunicationDetailController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        _logger.e(e);
-        _logger.e(s);
+        logger.e(e);
+        logger.e(s);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(

@@ -9,9 +9,9 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-var logger = Logger();
+final logger = getLogger('StudentComunicationDetailController');
 
 class StudentComunicationDetailController extends GetxController {
   late StudentComunication comunication;

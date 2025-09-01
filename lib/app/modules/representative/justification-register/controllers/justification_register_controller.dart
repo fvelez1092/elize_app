@@ -17,9 +17,9 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-Logger _logger = Logger();
+final logger = getLogger('JustificationRegisterController');
 
 class JustificationRegisterController extends GetxController {
   JustificationProvider jp;
@@ -160,7 +160,6 @@ class JustificationRegisterController extends GetxController {
         // Buscar parcial con enCurso = true (debe ser auto-seleccionado)
         try {
           parcialAutoSeleccionado = partials.firstWhere((parcial) => parcial.enCurso);
-          _logger.i('Parcial auto-seleccionado por enCurso: ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
         } catch (e) {
           // Si no hay parcial en curso, seleccionar el primero habilitado
           try {
@@ -168,12 +167,11 @@ class JustificationRegisterController extends GetxController {
               parcial.estadoParcial != "PENDIENTE" && 
               parcial.estadoParcial != "FINALIZADO"
             );
-            _logger.i('Parcial seleccionado (primero habilitado): ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
           } catch (e2) {
             // Si no hay parciales habilitados, seleccionar el primero de la lista
             parcialAutoSeleccionado = partials.isNotEmpty ? partials.first : null;
             if (parcialAutoSeleccionado != null) {
-              _logger.w('Parcial seleccionado (primero disponible): ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
+              logger.w('Parcial seleccionado (primero disponible): ${parcialAutoSeleccionado.modalidadDetalle} - ${parcialAutoSeleccionado.nombre}');
             }
           }
         }
@@ -183,12 +181,12 @@ class JustificationRegisterController extends GetxController {
           updateDateLimits();
         }
       } else {
-        _logger.w(
+        logger.w(
             'JustificationController no registrado, cargando parciales independientemente');
         // Fallback: cargar parciales independientemente si es necesario
       }
     } catch (e, st) {
-      _logger.e('''
+      logger.e('''
       ERROR en loadPartials:
       Mensaje: $e
       Stack: $st
@@ -224,20 +222,15 @@ class JustificationRegisterController extends GetxController {
         // Usar clases ya cargadas si están disponibles
         if (justificationController.clasesInfo.isNotEmpty) {
           clasesInfo.value = justificationController.clasesInfo.toList();
-          _logger.i('''
-CLASES REUTILIZADAS DEL CONTROLLER:
- • Total clases: ${clasesInfo.length}
- • Parcial: ${selectedPartial.value!.nombre}
-          ''');
           return;
         }
       }
 
       //  Como último recurso, hacer llamada al servidor (solo si es necesario)
-      _logger.w('Cargando clases desde servidor como último recurso...');
+      logger.w('Cargando clases desde servidor como último recurso...');
       await _loadClasesFromServer();
     } catch (e, st) {
-      _logger.e('''
+      logger.e('''
 ERROR en loadClases:
 Mensaje: $e
 Stack: $st
@@ -269,11 +262,6 @@ Stack: $st
 
     if (response.ok && response.clasesInfo != null) {
       clasesInfo.value = response.clasesInfo!;
-      _logger.i('''
-CLASES CARGADAS DESDE SERVIDOR:
- • Parcial: ${selectedPartial.value!.nombre}
- • Total clases: ${clasesInfo.length}
-      ''');
     }
   }
 
@@ -305,15 +293,6 @@ CLASES CARGADAS DESDE SERVIDOR:
 
     DateTime current = startDate;
     final searchLimit = maxDate ?? DateTime.now().add(Duration(days: 365));
-
-    _logger.i('''
-BUSCANDO FECHA VÁLIDA:
- • Fecha inicio búsqueda: ${DateFormat('yyyy-MM-dd EEEE').format(current)}
- • Límite búsqueda: ${DateFormat('yyyy-MM-dd').format(searchLimit)}
- • Min date: ${minDate != null ? DateFormat('yyyy-MM-dd').format(minDate!) : 'null'}
- • Max date: ${maxDate != null ? DateFormat('yyyy-MM-dd').format(maxDate!) : 'null'}
- • Tipo justificación: $tipoJustificacion
-    ''');
     
     // Buscar hasta 100 días hacia adelante para evitar loops infinitos
     for (int i = 0; i < 100; i++) {
@@ -325,7 +304,7 @@ BUSCANDO FECHA VÁLIDA:
       current = current.add(Duration(days: 1));
     }
 
-    _logger.e(" ❌ findFirstValidDate: No se encontró fecha válida en 100 días");
+    logger.e(" ❌ findFirstValidDate: No se encontró fecha válida en 100 días");
 
     return null; // No se encontró fecha válida
   }
@@ -356,7 +335,7 @@ BUSCANDO FECHA VÁLIDA:
       return true;
     }
     if (maxDateOnly != null && dateOnly.isAfter(maxDateOnly)) {
-      _logger.e('''
+      logger.e('''
 ❌ FECHA DESPUÉS DE MAXDATE:
  • Fecha validada: ${DateFormat('yyyy-MM-dd HH:mm:ss').format(date)}
  • Fecha normalizada: ${DateFormat('yyyy-MM-dd').format(dateOnly)}
@@ -374,14 +353,12 @@ BUSCANDO FECHA VÁLIDA:
 
     // Si no se ha seleccionado tipo válido, bloquear todas las fechas
     if (tipoJustificacion == 0) {
-      _logger.i('  Tipo 0 - Sin tipo seleccionado, bloqueando fecha');
       return true;
     }
 
     if (tipoJustificacion == 1) {
       // Tipo 1: "Por día" - bloquear fines de semana
       bool isBlocked = isWeekendBlocked(date);
-      _logger.i('  Tipo 1 - Weekend blocked: $isBlocked');
       return isBlocked;
     } else if (tipoJustificacion == 2) {
       // Tipo 2: "Por materia" - solo días con horario de clase
@@ -390,7 +367,7 @@ BUSCANDO FECHA VÁLIDA:
       return isNotClassDay;
     }
 
-    _logger.e(
+    logger.e(
         '  Tipo desconocido ($tipoJustificacion) - Bloqueando por seguridad');
     return true; // Bloquear tipos desconocidos por seguridad
   }
@@ -413,7 +390,6 @@ BUSCANDO FECHA VÁLIDA:
 
     // REGLA: Si la institución es ID 40, permitir fines de semana
     if (idInstitucion == 40) {
-      _logger.i('✅ Institución 40: Fines de semana HABILITADOS');
       return false; // No bloquear fines de semana para institución 40
     }
 
@@ -426,7 +402,7 @@ BUSCANDO FECHA VÁLIDA:
   /// Verifica si un día tiene clases para la materia seleccionada
   bool isClassDay(DateTime date) {
     if (selectedClase.value == null) {
-      _logger.e('❌ isClassDay: No hay clase seleccionada');
+      logger.e('❌ isClassDay: No hay clase seleccionada');
       return false;
     }
 

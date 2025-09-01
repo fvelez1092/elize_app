@@ -9,10 +9,10 @@ import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
-Logger _logger = Logger();
+import 'package:elize/app/helpers/format_helper.dart';
+final logger = getLogger('ListComunicationPersonal');
 
 class ListComunicationPersonal extends StatelessWidget {
   final RxList<PersonalComunication> comunications;
@@ -79,7 +79,7 @@ class ListComunicationPersonal extends StatelessWidget {
                                     fontWeight: FontWeight.w700))
                             : ItemSplashWidget(
                                 onTap: () {
-                                  _logger.w("isPerso: $isPerso");
+                                  logger.w("isPerso: $isPerso");
                                   Get.toNamed(Routes.personalComunicationDetail,
                                       arguments: {
                                         "comunication": haveCom!,
@@ -113,7 +113,7 @@ class ListComunicationPersonal extends StatelessWidget {
       paintNewDate = true;
     }
     var now = DateTime.now();
-    var tiempo = getTiempo(date ?? now, now);
+    var tiempo = FormatHelper.calculateTimeDistance(date ?? now, now);
     if (paintNewDate) {
       previewDate = date;
       return Column(

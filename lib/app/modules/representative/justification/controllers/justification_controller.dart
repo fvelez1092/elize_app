@@ -12,10 +12,10 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:intl/intl.dart';
 
-Logger _logger = Logger();
+final logger = getLogger('JustificationController');
 
 class JustificationController extends GetxController {
   JustificationProvider jp;
@@ -114,7 +114,7 @@ class JustificationController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        _logger.e('''Error al cargar justificaciones: $e
+        logger.e('''Error al cargar justificaciones: $e
         StackTrace: $s''');
       }
 
@@ -186,7 +186,7 @@ class JustificationController extends GetxController {
         await fetchJustifications(isFirst: true);
       }
     } catch (e, s) {
-      _logger.e('''
+      logger.e('''
       ERROR en fetchPartials:
       Mensaje: $e
       Stack: $s
@@ -219,7 +219,7 @@ class JustificationController extends GetxController {
         await fetchJustifications();
       }
     } catch (e, st) {
-      _logger.e('''
+      logger.e('''
       ERROR en onChangePartial:
       Mensaje: $e
       Stack: $st
@@ -236,7 +236,7 @@ class JustificationController extends GetxController {
       final currentState = expandedJustifications[justificationId] ?? false;
       expandedJustifications[justificationId] = !currentState;
     } catch (e, st) {
-      _logger.e('''
+      logger.e('''
 ERROR en toggleJustificationExpansion:
 Mensaje: $e
 Stack: $st
@@ -270,7 +270,7 @@ Stack: $st
         ),
       );
     } catch (e, st) {
-      _logger.e('''
+      logger.e('''
 ERROR en showJustificationDetails:
 Mensaje: $e
 Stack: $st

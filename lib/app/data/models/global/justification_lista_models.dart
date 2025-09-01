@@ -1,7 +1,7 @@
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-Logger _logger = Logger();
+final logger = getLogger('JustificationListaModels');
 
 /// Modelos para la estructura compleja del campo "lista" en justificaciones
 /// 
@@ -139,7 +139,7 @@ class JustificationHora {
     try {
       return int.parse(value);
     } catch (e) {
-      _logger.w('⚠️ Error parseando $fieldName: "$value", usando 0 como fallback. Error: $e');
+      logger.w('⚠️ Error parseando $fieldName: "$value", usando 0 como fallback. Error: $e');
       return 0;
     }
   }
@@ -240,12 +240,12 @@ class JustificationListaBuilder {
             }
           }
         } else {
-          _logger.i('❌ No hay clase seleccionada para tipo 2');
+          logger.i('❌ No hay clase seleccionada para tipo 2');
         }
       }
 
       // Solo agregar si hay justificaciones válidas para esta fecha
-      _logger.i('📊 Justificaciones encontradas para $fecha: ${justificacionesNuevas.length}');
+      logger.i('📊 Justificaciones encontradas para $fecha: ${justificacionesNuevas.length}');
       if (justificacionesNuevas.isNotEmpty) {
         registro.add(JustificationListaItem(
           fecha: fecha,
@@ -256,7 +256,7 @@ class JustificationListaBuilder {
           estadoJustificacionNombre: 'Pendiente',
         ));
       } else {
-        _logger.i('❌ Fecha $fecha omitida (sin clases válidas)');
+        logger.i('❌ Fecha $fecha omitida (sin clases válidas)');
       }
     }
 

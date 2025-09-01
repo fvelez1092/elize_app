@@ -15,7 +15,6 @@ export 'package:elize/app/helpers/authentication_helper.dart';
 export 'package:elize/app/helpers/error_management_helper.dart';
 export 'package:elize/app/helpers/api_constants.dart';
 export 'package:elize/app/helpers/format_helper.dart';
-export 'package:elize/app/helpers/data_initialization_helper.dart';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/modules_response_model.dart';
@@ -25,17 +24,13 @@ import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-// import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-// import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
-import 'package:logger/logger.dart';
-// ignore: depend_on_referenced_packages
-// import 'package:path_provider/path_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-Logger logger = Logger();
+final logger = getLogger('Helper');
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // CONFIGURACIÓN DE API Y URLS

@@ -23,9 +23,9 @@ import 'package:encrypt/encrypt.dart' as aes;
 import 'package:flutter/foundation.dart' show kReleaseMode, kDebugMode;
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final logger = Logger();
+final logger = getLogger('OneSignalService');
 
 Future<void> inicializeOneSignal(String apiKey) async {
   try {

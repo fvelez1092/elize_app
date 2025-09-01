@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-Logger _logger = Logger();
+final logger = getLogger('ListComunicationPersonal');
 
 class ComunicationCardWidget extends StatelessWidget {
   const ComunicationCardWidget({super.key, required this.com});
@@ -18,7 +18,7 @@ class ComunicationCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    _logger.w('''
+    logger.w('''
 id: ${com?.idEncabezado}
 Emisor: ${com?.emisor}
 Receptor: ${com?.nombreReceptor}

@@ -15,10 +15,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
+
+  final logger = getLogger('CreateComunicationController');
 
 class CreateComunicationController extends GetxController {
-  final logger = Logger();
   final isLoading = false.obs;
   final isLoadingReceptors = false.obs;
   final formKey = GlobalKey<FormState>();

@@ -7,10 +7,10 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:mime/mime.dart';
 
-final _logger = Logger();
+final logger = getLogger('ComunicationProvider');
 
 /// Provider para gestionar las comunicaciones del módulo Representante
 ///
@@ -194,13 +194,13 @@ class ComunicationProvider extends GetConnect {
       url += '&idPersonaValidacion=$idPersonaValidacion';
     }
     final response = await get(url, headers: {"x-access-token": token});
-    _logger.w("$url  y token: $token");
+    logger.w("$url  y token: $token");
     try {
       var parsedResponse = ComunicationResponse.fromJson(response.body);
 
       return parsedResponse;
     } catch (e) {
-      _logger.e("Error parsing response: $e, con el valor ${response.body}");
+      logger.e("Error parsing response: $e, con el valor ${response.body}");
       return _createErrorResponse("Error parsing response: $e");
     }
   }
@@ -315,7 +315,7 @@ class ComunicationProvider extends GetConnect {
     try {
       return ComunicationResponse.fromJson(response.body);
     } catch (e) {
-      _logger.e('❌ ERROR PARSING RESPONSE: $e');
+      logger.e('❌ ERROR PARSING RESPONSE: $e');
       return _createErrorResponse("Error parsing response: $e");
     }
   }

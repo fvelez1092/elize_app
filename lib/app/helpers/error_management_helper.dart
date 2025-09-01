@@ -1,13 +1,13 @@
 import 'package:elize/app/data/providers/global/user_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:logger/logger.dart';
 import 'package:get/get.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ERROR MANAGEMENT HELPER - Gestión de errores y logging
 // ═══════════════════════════════════════════════════════════════════════════════
 
-Logger _logger = Logger();
+final logger = getLogger('ErrorManagementHelper');
 
 /// Niveles de logging disponibles
 enum LogLevel {
@@ -229,7 +229,7 @@ class ErrorManagementHelper {
 
     // TODO: Aquí se puede integrar con logger packages como:
     // - logger
-    // - dio_logger
+    // - diologger
     // - firebase_crashlytics
     // - sentry_flutter
 
@@ -267,10 +267,10 @@ class ErrorManagementHelper {
     final timestamp = DateTime.now().toIso8601String();
     final levelName = logLevelNames[level] ?? 'UNKNOWN';
 
-    _logger.e('[$timestamp] [$levelName] $message');
+    logger.e('[$timestamp] [$levelName] $message');
 
     if (details != null && details.isNotEmpty) {
-      _logger.e('  Details: $details');
+      logger.e('  Details: $details');
     }
   }
 

@@ -5,9 +5,9 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final _logger = Logger();
+final logger = getLogger('DataInitializationHelper');
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // DATA INITIALIZATION HELPER - Gestión de datos iniciales y módulos
@@ -199,7 +199,7 @@ class DataInitializationHelper {
 
       GlobalMemory.to.box.write("token", token);
     } catch (e) {
-      _logger.e('Error configurando notificaciones: $e');
+      logger.e('Error configurando notificaciones: $e');
     }
   }
 
@@ -247,7 +247,7 @@ class DataInitializationHelper {
         GlobalMemory.to.saveInstitutions(GlobalMemory.to.institutions!);
       }
     } catch (e) {
-      _logger.e('Error configurando datos de representante: $e');
+      logger.e('Error configurando datos de representante: $e');
     }
   }
 
@@ -261,7 +261,7 @@ class DataInitializationHelper {
       GlobalMemory.to.saveRolSelected(index: roleIndex);
       GlobalMemory.to.savePeriodSelected(periodIndex);
     } catch (e) {
-      _logger.e('Error configurando datos de personal: $e');
+      logger.e('Error configurando datos de personal: $e');
     }
   }
 
@@ -333,7 +333,7 @@ class DataInitializationHelper {
         isFirstAccess: false,
       );
     } catch (e) {
-      _logger.e('Error refrescando datos silenciosamente: $e');
+      logger.e('Error refrescando datos silenciosamente: $e');
       return null;
     }
   }

@@ -5,12 +5,12 @@ import 'package:elize/app/helper.dart';
 import 'package:get/get.dart';
 import 'dart:convert';
 import 'dart:io';
-import 'package:logger/logger.dart';
-
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:mime/mime.dart';
 
+  final logger = getLogger('JustificationProvider');
+
 class JustificationProvider extends GetConnect {
-  final Logger logger = Logger();
   
   @override
   void onInit() {

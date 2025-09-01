@@ -1,11 +1,13 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:fl_html_editor/fl_html_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
 
 import '../controllers/html_editor_controller.dart';
+
+  final logger = getLogger('HtmlEditorView');
 
 class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
   const MyHtmlEditorView({super.key});
@@ -15,7 +17,6 @@ class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
 
   @override
   Widget build(BuildContext context) {
-    Logger _logger = Logger();
     return SafeArea(
       child: Scaffold(
           backgroundColor: Get.theme.colorScheme.inverseSurface,
@@ -44,7 +45,7 @@ class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
                   height: 300,
                   toolbarSettings: ToolbarSettings(),
                   onChanged: (content) {
-                    _logger.i('Content changed: $content');
+                    logger.i('Content changed: $content');
                   },
                 ),
               ],

@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:elize/app/routes/app_pages.dart';
 
 // Logger para debug y seguimiento
-final Logger _logger = Logger(
+final Logger logger = Logger(
   printer: PrettyPrinter(
     methodCount: 2,
     errorMethodCount: 8,
@@ -56,7 +56,7 @@ class IndividualChatsController extends GetxController {
   void onInit() {
     super.onInit();
     _dashboardController = Get.find<DashboardController>();
-    _logger.i('🚀 IndividualChatsController initialized');
+    logger.i('🚀 IndividualChatsController initialized');
     _processArguments();
   }
 
@@ -94,7 +94,7 @@ class IndividualChatsController extends GetxController {
                 'Debug Error: No se ha especificado una comunicación válida',
                 type: TypeSnackBar.error,
               );
-              _logger.e('❌ Error: Comunicación no válida (ID 0)');
+              logger.e('❌ Error: Comunicación no válida (ID 0)');
               return;
             }
             loadIndividualChats(comunicacionId: idComunicacion);
@@ -128,7 +128,7 @@ class IndividualChatsController extends GetxController {
         if (arguments.containsKey('comunicacion_id')) {
           accessFlow.value = 'communication_detail';
           currentComunicacionId.value = arguments['comunicacion_id'];
-          _logger.i(
+          logger.i(
               '📋 Access flow: Legacy communication detail -> Chats individuales');
           loadIndividualChats(comunicacionId: arguments['comunicacion_id']);
           return;
@@ -140,7 +140,7 @@ class IndividualChatsController extends GetxController {
       throw Exception(
           'Se requiere una comunicación específica para acceder a los chats individuales');
     } catch (e, stackTrace) {
-      _logger.e('❌ Error processing arguments: $e');
+      logger.e('❌ Error processing arguments: $e');
       _logError('_processArguments', e, stackTrace);
       accessFlow.value = 'active_chats';
       // ERROR: No se puede acceder sin una comunicación específica
@@ -180,7 +180,7 @@ class IndividualChatsController extends GetxController {
         }
       } else {
         // Para active-chats y communication_detail: NO enviar idPersonaEstudiante (mostrar todos)
-        _logger.i(
+        logger.i(
             '📋 [${accessFlow.value.toUpperCase()}] Mostrando todos los estudiantes (sin filtro)');
       }
 
@@ -197,18 +197,18 @@ class IndividualChatsController extends GetxController {
       if (chatResponse.ok != true) {
         final exception =
             '❌ Error obteniendo chats individuales: ${chatResponse.observacion}';
-        _logger.e(exception);
+        logger.e(exception);
         throw Exception(exception);
       }
 
       mensajeAdicional.value = chatResponse.mensajeAdicional ?? '';
       chats.value = chatResponse.datos ?? [];
 
-      _logger.w(''' Datos asignados correctamente:
+      logger.w(''' Datos asignados correctamente:
          • Mensaje adicional final: "${mensajeAdicional.value}
          • Total chats cargados: ${chats.length}''');
     } catch (e, stackTrace) {
-      _logger.e('❌ Error loading individual chats: $e');
+      logger.e('❌ Error loading individual chats: $e');
       _logError('loadIndividualChats', e, stackTrace);
       showSnackBar(
         'Error al cargar los chats individuales',
@@ -223,7 +223,7 @@ class IndividualChatsController extends GetxController {
   Future<void> _loadDirectChat(int chatId, String? nombreChatPartner) async {
     try {
       isLoading.value = true;
-      _logger.i('💬 Loading direct chat: $chatId');
+      logger.i('💬 Loading direct chat: $chatId');
 
       // Obtener idPersonaEstudiante de los argumentos para notificaciones
       final arguments = Get.arguments as Map<String, dynamic>;
@@ -233,7 +233,7 @@ class IndividualChatsController extends GetxController {
       // Nc
 
       if (idPersonaEstudiante == 0 || comunicacionId == 0) {
-        _logger
+        logger
             .e('❌ Datos insuficientes para abrir el chat desde notificación');
         throw Exception(
             'Datos insuficientes para abrir el chat desde notificación');
@@ -257,9 +257,9 @@ class IndividualChatsController extends GetxController {
             idPersonaRepresentante: idPersonaRepresentante,
           ));
 
-      _logger.i(' Direct chat loaded successfully');
+      logger.i(' Direct chat loaded successfully');
     } catch (e, stackTrace) {
-      _logger.e('❌ Error loading direct chat: $e');
+      logger.e('❌ Error loading direct chat: $e');
       _logError('_loadDirectChat', e, stackTrace);
       showSnackBar(
         'Error al acceder al chat desde notificación',
@@ -272,7 +272,7 @@ class IndividualChatsController extends GetxController {
 
   /// Refresca la lista de chats
   Future<void> refreshChats() async {
-    _logger.i('🔄 Refreshing chats...');
+    logger.i('🔄 Refreshing chats...');
     // Usar el ID actual si está disponible, si no usar 0 para obtener todos
     final comunicacionId =
         currentComunicacionId.value > 0 ? currentComunicacionId.value : 0;
@@ -308,11 +308,11 @@ class IndividualChatsController extends GetxController {
           );
         }
       } else {
-        _logger.e('❌ PersonalComunicationController no está registrado');
+        logger.e('❌ PersonalComunicationController no está registrado');
         throw Exception('No se puede cargar la comunicación');
       }
     } catch (e, stackTrace) {
-      _logger.e('❌ Error cargando comunicación base: $e');
+      logger.e('❌ Error cargando comunicación base: $e');
       _logError('_loadComunicacionBaseFromId', e, stackTrace);
       rethrow;
     }
@@ -323,8 +323,8 @@ class IndividualChatsController extends GetxController {
   /// Registra errores para debugging y análisis
   void _logError(String action, dynamic error, StackTrace stackTrace) {
     if (kDebugMode) {
-      _logger.e('Error in $action: $error');
-      _logger.e('StackTrace: $stackTrace');
+      logger.e('Error in $action: $error');
+      logger.e('StackTrace: $stackTrace');
     }
 
     // TODO: Integrar con sistema de logging existente
@@ -357,7 +357,7 @@ class IndividualChatsController extends GetxController {
   String getNombreRepresentante(IndividualChatItem chat) {
     String? nombres = chat.representante?.nombres;
     if (nombres == null) {
-      _logger.e(
+      logger.e(
           '❌ Nombres del representante: $nombres / Vista Chats individuales');
       return 'Sin representante';
     }
@@ -367,7 +367,7 @@ class IndividualChatsController extends GetxController {
   String getNombreEstudiante(IndividualChatItem chat) {
     String? nombres = chat.estudiante?.nombres;
     if (nombres == null) {
-      _logger
+      logger
           .e('❌ Nombres del estudiante: $nombres / Vista Chats individuales');
       return 'Sin estudiante';
     }
@@ -377,7 +377,7 @@ class IndividualChatsController extends GetxController {
   String getCursoParalelo(IndividualChatItem chat) {
     String? curso = chat.estudiante?.curso;
     if (curso == null) {
-      _logger.e('❌ Curso del estudiante: $curso / Vista Chats individuales');
+      logger.e('❌ Curso del estudiante: $curso / Vista Chats individuales');
       return 'Sin curso';
     }
     return curso;
@@ -386,7 +386,7 @@ class IndividualChatsController extends GetxController {
   String getUltimoMensaje(IndividualChatItem chat) {
     String? ultimoMensaje = chat.ultimoMensaje?.comentario;
     if (ultimoMensaje == null) {
-      _logger.e('❌ Último mensaje: $ultimoMensaje');
+      logger.e('❌ Último mensaje: $ultimoMensaje');
     }
     return chat.ultimoMensaje?.comentario ?? 'Sin mensajes';
   }
@@ -394,7 +394,7 @@ class IndividualChatsController extends GetxController {
   DateTime? getFechaUltimoMensaje(IndividualChatItem chat) {
     DateTime? fecha = chat.ultimoMensaje?.fechaCreacion;
     if (fecha == null) {
-      _logger
+      logger
           .e('❌ Fecha del último mensaje: $fecha / Vista Chats individuales');
       return null;
     }
@@ -414,7 +414,7 @@ class IndividualChatsController extends GetxController {
     try {
       // VALIDACIÓN: Verificar que tenemos todos los datos necesarios
       if (comunicacionBase.value == null) {
-        _logger.e(
+        logger.e(
             '❌ comunicacionBase.value es null - no se puede navegar al chat');
         showSnackBar(
           'Error: Información de comunicación no disponible',
@@ -424,7 +424,7 @@ class IndividualChatsController extends GetxController {
       }
 
       if (chat.estudiante?.idPersonaEstudiante == null) {
-        _logger.e('❌ ID del estudiante es null - no se puede navegar al chat');
+        logger.e('❌ ID del estudiante es null - no se puede navegar al chat');
         showSnackBar(
           'Error: Información del estudiante no disponible',
           type: TypeSnackBar.error,
@@ -433,7 +433,7 @@ class IndividualChatsController extends GetxController {
       }
 
       if (chat.representante?.idPersonaRepresentante == null) {
-        _logger
+        logger
             .e('❌ ID del representante es null - no se puede navegar al chat');
         showSnackBar(
           'Error: Información del representante no disponible',
@@ -458,7 +458,7 @@ class IndividualChatsController extends GetxController {
             nombreChatPartner: nombreChatPartner,
           ));
     } catch (e, stackTrace) {
-      _logger.e('❌ Error navegando a chat individual: $e');
+      logger.e('❌ Error navegando a chat individual: $e');
       _logError('navigateToIndividualChat', e, stackTrace);
       showSnackBar(
         'Error al abrir el chat individual',
@@ -469,7 +469,7 @@ class IndividualChatsController extends GetxController {
 
   @override
   void onClose() {
-    _logger.i('🔚 IndividualChatsController disposed');
+    logger.i('🔚 IndividualChatsController disposed');
     super.onClose();
   }
 }

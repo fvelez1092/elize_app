@@ -11,9 +11,9 @@ import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-Logger _logger = Logger();
+final logger = getLogger('ComunicationChatController');
 
 /// Controlador simplificado para chat de comunicaciones de representantes
 ///
@@ -65,7 +65,7 @@ class ComunicationChatController extends GetxController {
           }
         } catch (e) {
           // ScrollController destruido, ignorar
-          _logger
+          logger
               .w('ScrollController destruido en handleInputHeightChanged: $e');
         }
       });
@@ -85,21 +85,21 @@ class ComunicationChatController extends GetxController {
             );
           } catch (e) {
             // ScrollController destruido durante el delay, ignorar
-            _logger
+            logger
                 .w('ScrollController destruido en _scrollToBottom delayed: $e');
           }
         });
       }
     } catch (e) {
       // ScrollController destruido, ignorar
-      _logger.w('ScrollController destruido en _scrollToBottom: $e');
+      logger.w('ScrollController destruido en _scrollToBottom: $e');
     }
   }
 
   /// FIX: Historial simplificado - solo conversión directa de respuestas a widgets
   /// Eliminada toda lógica de nombres anteriores, separadores y manejo complejo
   void loadHistory() async {
-    _logger.i('''
+    logger.i('''
     🔄 [ComunicationChatController] Cargando historial simplificado:
      • Total respuestas: ${respuestas.length}
     ''');
@@ -144,7 +144,7 @@ class ComunicationChatController extends GetxController {
           idPersonaValidacion: comunication.idPersonaValidacion,
           idcomunicacion: comunication.id!);
 
-      _logger.w(
+      logger.w(
           "El idPersonaValidacion: ${comunication.idPersonaValidacion} pero al obtener el chat completo!");
 
       if (detail.ok) {
@@ -168,7 +168,7 @@ class ComunicationChatController extends GetxController {
         }
       }
     } catch (e, s) {
-      _logger.e('''
+      logger.e('''
       ❌ [ComunicationChatController] Error en getDetail:
        • Error: $e
        • Stack: $s
@@ -193,7 +193,7 @@ class ComunicationChatController extends GetxController {
   /// [newComunication] - La nueva comunicación a cargar
   Future<void> updateComunication(Comunication newComunication) async {
     try {
-      _logger.i('''
+      logger.i('''
       🔄 [CHAT UPDATE] Actualizando comunicación:
        • Anterior ID: ${comunication.id}
        • Nueva ID: ${newComunication.id}
@@ -217,9 +217,9 @@ class ComunicationChatController extends GetxController {
       // Recargar datos del chat
       await getDetail();
 
-      _logger.i('✅ [CHAT UPDATE] Comunicación actualizada exitosamente');
+      logger.i('✅ [CHAT UPDATE] Comunicación actualizada exitosamente');
     } catch (e, s) {
-      _logger.e('''
+      logger.e('''
       ❌ [CHAT UPDATE] Error actualizando comunicación:
        • Error: $e
        • Stack: $s
@@ -286,7 +286,7 @@ class ComunicationChatController extends GetxController {
         return false;
       }
 
-      _logger.w("El idemisor es: ${comunication.idEmisor}");
+      logger.w("El idemisor es: ${comunication.idEmisor}");
 
       var response = await ccp.sendResponseComunication(
           idPeriodo: dashboardController.representativeSelected!.idperiodo,
@@ -299,7 +299,7 @@ class ComunicationChatController extends GetxController {
           idPersonaValidacion: comunication.idPersonaValidacion,
           comentario: text);
 
-      _logger.w(
+      logger.w(
           "El idPersonaValidacion: ${comunication.idPersonaValidacion} | en sendComunication del representante.");
 
       if (response.ok) {
@@ -313,7 +313,7 @@ class ComunicationChatController extends GetxController {
         return false;
       }
     } catch (e, s) {
-      _logger.e('''
+      logger.e('''
       ❌ [ComunicationChatController] Error enviando mensaje:
        • Error: $e
        • Stack: $s
@@ -374,7 +374,7 @@ class ComunicationChatController extends GetxController {
         comunication = updatedComunication;
         comunicationsController.allComunications.refresh();
 
-        _logger.i('''
+        logger.i('''
         🔥 [CHAT SYNC] Comunicación actualizada:
          📧 ID: ${comunication.id}
          💬 Total respuestas: ${comunication.respuestas?.length ?? 0}
@@ -388,7 +388,7 @@ class ComunicationChatController extends GetxController {
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        _logger.e('❌ [CHAT REFRESH] Sin conexión a internet');
+        logger.e('❌ [CHAT REFRESH] Sin conexión a internet');
         return;
       }
 
@@ -412,10 +412,10 @@ class ComunicationChatController extends GetxController {
         respuestas = detail.datos;
         loadHistory();
       } else {
-        _logger.e('❌ [CHAT REFRESH] Error: ${detail.observacion}');
+        logger.e('❌ [CHAT REFRESH] Error: ${detail.observacion}');
       }
     } catch (e) {
-      _logger.e('❌ [CHAT REFRESH] Excepción: $e');
+      logger.e('❌ [CHAT REFRESH] Excepción: $e');
     }
   }
 

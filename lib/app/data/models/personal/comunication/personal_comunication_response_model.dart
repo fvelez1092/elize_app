@@ -2,9 +2,9 @@ import 'package:elize/app/data/models/personal/comunication/individual_chat_resp
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/data/global_memory.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final _logger = Logger();
+final logger = getLogger('PersonalComunicationResponseModel');
 
 class PersonalComunicationResponseModel {
   bool? ok;
@@ -36,7 +36,7 @@ class PersonalComunicationResponseModel {
       );
     } catch (e, stackTrace) {
       // Imprimir error de parsing para debugging
-      _logger.e('''❌ Error al parsear PersonalComunicationResponseModel: $e
+      logger.e('''❌ Error al parsear PersonalComunicationResponseModel: $e
       📍 StackTrace: $stackTrace
       📄 JSON recibido: $json''');
 
@@ -400,7 +400,7 @@ class PersonalComunication {
       );
     } catch (e, stackTrace) {
       // Log detallado del error de parsing
-      _logger.w('''❌ Error al parsear PersonalComunication: $e
+      logger.w('''❌ Error al parsear PersonalComunication: $e
       📍 StackTrace: $stackTrace
       📄 JSON individual: $json''');
 

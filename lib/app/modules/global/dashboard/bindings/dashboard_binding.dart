@@ -29,11 +29,11 @@ import 'package:elize/app/modules/student/comunications/controllers/student_comu
 import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
 import 'package:get/get.dart';
 
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
 import '../controllers/dashboard_controller.dart';
 
-final _logger = Logger();
+final logger = getLogger('DashboardBinding');
 
 class DashboardBinding extends Bindings {
   @override
@@ -125,7 +125,7 @@ class DashboardBinding extends Bindings {
           fenix: true,
         );
       } catch (e) {
-        _logger.e('Error al registrar providers: $e');
+        logger.e('Error al registrar providers: $e');
       }
     }
   }

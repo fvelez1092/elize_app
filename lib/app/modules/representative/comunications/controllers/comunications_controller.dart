@@ -16,9 +16,9 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final _logger = Logger();
+final logger = getLogger('ComunicationsController');
 
 class ComunicationsController extends GetxController {
   late ScrollController scrollController;
@@ -205,7 +205,7 @@ class ComunicationsController extends GetxController {
         }
       } catch (e) {
         // ScrollController destruido o error en listener, ignorar
-        _logger.w('Error en listener de ScrollController: $e');
+        logger.w('Error en listener de ScrollController: $e');
       }
     });
 
@@ -335,7 +335,7 @@ class ComunicationsController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        _logger.e(e);
+        logger.e(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
@@ -379,7 +379,7 @@ class ComunicationsController extends GetxController {
         }
       } catch (e) {
         // ScrollController ya fue destruido, ignorar el error
-        _logger.w(
+        logger.w(
             'ScrollController ya destruido durante fetchOnchangeFilters: $e');
       }
 
@@ -387,7 +387,7 @@ class ComunicationsController extends GetxController {
       await fetchComunications(isFirst: true);
     } catch (e) {
       if (kDebugMode) {
-        _logger.e(e);
+        logger.e(e);
       }
       showSnackBar('Error aplicando filtros', type: TypeSnackBar.error);
     }
@@ -446,7 +446,7 @@ class ComunicationsController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        _logger.e(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
@@ -642,11 +642,11 @@ class ComunicationsController extends GetxController {
   /// Específicamente para chats activos que no deben verse afectados por filtros
   Future<List<Comunication>> fetchAllComunicationsForActiveChats() async {
     try {
-      _logger.i('🌐 FETCHING COMUNICACIONES PARA ACTIVE CHATS...');
+      logger.i('🌐 FETCHING COMUNICACIONES PARA ACTIVE CHATS...');
 
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
-        _logger.i('❌ Sin conexión a internet');
+        logger.i('❌ Sin conexión a internet');
         return [];
       }
 
@@ -665,7 +665,7 @@ class ComunicationsController extends GetxController {
         token: dashboardController.modules.token,
       );
 
-      _logger.i('''📡 RESPUESTA DEL ENDPOINT:
+      logger.i('''📡 RESPUESTA DEL ENDPOINT:
          • ok: ${response.ok}
          • Total comunicaciones recibidas: ${response.datos?.length ?? 0}''');
 
@@ -674,10 +674,10 @@ class ComunicationsController extends GetxController {
 
         // 🐛 DEBUG: Mostrar detalles de las primeras 3 comunicaciones
         if (datos != null && datos.isNotEmpty) {
-          _logger.i('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
+          logger.i('   📋 MUESTRA DE COMUNICACIONES (primeras 3):');
           for (int i = 0; i < datos.length && i < 3; i++) {
             final comm = datos[i];
-            _logger.i('''    📧 Comunicación $i:
+            logger.i('''    📧 Comunicación $i:
                      • ID: ${comm.id}
                      • Asunto: "${comm.asunto}
                      • puedeResponder (calculado): ${comm.puedeResponder}
@@ -696,11 +696,11 @@ class ComunicationsController extends GetxController {
 
         return response.datos ?? [];
       } else {
-        _logger.e('❌ Error en la respuesta: ${response.observacion}');
+        logger.e('❌ Error en la respuesta: ${response.observacion}');
         return [];
       }
     } catch (e) {
-      _logger.i('❌ EXCEPCIÓN obteniendo comunicaciones para chats activos: $e');
+      logger.i('❌ EXCEPCIÓN obteniendo comunicaciones para chats activos: $e');
       return [];
     }
   }

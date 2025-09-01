@@ -13,9 +13,9 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final _logger = Logger();
+final logger = getLogger('HomeController');
 
 class HomeController extends GetxController {
   // ModulesProvider modulesProvider;
@@ -56,7 +56,7 @@ class HomeController extends GetxController {
       // Solo refrescar si estamos en el módulo home (índice 0) y no es personal
       if (dashboardController.selectedIndex.value == 0 &&
           !GlobalMemory.to.isPersonal) {
-        _logger.d(
+        logger.d(
           'Detectado cambio en dashboard (índice: ${dashboardController.selectedIndex.value}), refrescando datos del home',
         );
         // Pequeño delay para asegurar que el dashboard esté completamente inicializado
@@ -77,7 +77,7 @@ class HomeController extends GetxController {
       return;
     }
 
-    _logger.d('Refrescando datos del home para representante');
+    logger.d('Refrescando datos del home para representante');
 
     // Ejecutar todas las cargas en paralelo para mejor rendimiento
     await Future.wait([
@@ -86,7 +86,7 @@ class HomeController extends GetxController {
       fetchDontReadComunications(),
     ]);
 
-    _logger.d(
+    logger.d(
       'Refresh completado - Actividades: ${pendingActivity.length}, Comunicaciones: ${comunicationsToShowInHome.length}',
     );
   }
@@ -152,7 +152,7 @@ class HomeController extends GetxController {
         // Aquí iría la lógica de procesamiento de la notificación
         // (El código que estaba después del while loop)
       } catch (e) {
-        _logger.e('❌ Error esperando controller con SchedulerBinding: $e');
+        logger.e('❌ Error esperando controller con SchedulerBinding: $e');
         showSnackBar(
           "Error al procesar notificación pendiente",
           type: TypeSnackBar.warning,
@@ -185,7 +185,7 @@ class HomeController extends GetxController {
 
       loadingADrComunications.value = true;
 
-      _logger.i(
+      logger.i(
         "idPeriodo: ${dashboardController.representativeSelected!.idperiodo}",
       );
 
@@ -260,7 +260,7 @@ class HomeController extends GetxController {
   Future<void> fetchActivitiesPending() async {
     // Verificar que tenemos datos válidos del representado seleccionado
     if (dashboardController.representativeSelected == null) {
-      _logger.w(
+      logger.w(
         'No hay representativo seleccionado para cargar actividades pendientes',
       );
       loadingActivities.value = false;
@@ -269,7 +269,7 @@ class HomeController extends GetxController {
 
     loadingActivities.value = true;
     try {
-      _logger.d(
+      logger.d(
         'Cargando actividades pendientes para estudiante: ${dashboardController.representativeSelected!.idpersonaEstudiante}',
       );
 
@@ -283,7 +283,7 @@ class HomeController extends GetxController {
       );
       if (response.ok == true) {
         pendingActivity.value = response.datos ?? [];
-        _logger.d(
+        logger.d(
           'Actividades pendientes cargadas: ${pendingActivity.length} actividades',
         );
       } else {

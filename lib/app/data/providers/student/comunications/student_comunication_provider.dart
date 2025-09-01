@@ -2,9 +2,9 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final _logger = Logger();
+final logger = getLogger('StudentComunicationProvider');
 
 /// Provider para gestionar las comunicaciones del módulo Estudiante
 ///
@@ -112,13 +112,13 @@ class StudentComunicationProvider extends GetConnect {
     String url =
         '/ver-detalle-comunicacion?idperiodo=$idPeriodo&idpersona_estudiante=$idPersonaEstudiante&idpersona_representante=$idPersonaRepresentante&idcomunicacion=$idcomunicacion';
     final response = await get(url, headers: {"x-access-token": token});
-    _logger.w("$url  y token: $token");
+    logger.w("$url  y token: $token");
     try {
       var parsedResponse = StudentComunicationResponse.fromJson(response.body);
 
       return parsedResponse;
     } catch (e) {
-      _logger.e("Error parsing response: $e, con el valor ${response.body}");
+      logger.e("Error parsing response: $e, con el valor ${response.body}");
       return _createErrorResponse("Error parsing response: $e");
     }
   }

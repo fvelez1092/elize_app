@@ -9,7 +9,7 @@ import 'package:elize/app/modules/personal/personal-comunication-detail/controll
 import 'package:elize/app/modules/representative/comunications-chat/controllers/comunication_chat_controller.dart';
 import 'package:elize/app/modules/representative/comunications-detail/controllers/comunication_detail_controller.dart';
 import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/personal/personal-comunication-chat/controllers/personal_comunication_chat_controller.dart';
 import 'package:elize/app/modules/personal/individual-chats-list/controllers/individual_chats_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
@@ -24,7 +24,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
-Logger logger = Logger();
+final logger = getLogger('DashboardController');
 
 class DashboardController extends GetxController {
   final selectedIndex = 0.obs;

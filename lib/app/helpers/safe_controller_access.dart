@@ -2,9 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-final _logger = Logger();
+final logger = getLogger('SafeControllerAccess');
 
 /// Helper para acceso seguro a controllers GetX
 ///
@@ -46,7 +46,7 @@ class SafeControllerAccess {
           final controller = Get.find<T>();
           return controller;
         } catch (e) {
-          _logger.e('''
+          logger.e('''
             ❌ [SAFE ACCESS] Error obteniendo controller registrado:
             🎯 Tipo: ${T.toString()}
             📍 Contexto: ${context ?? 'No especificado'}
@@ -60,7 +60,7 @@ class SafeControllerAccess {
       await _waitOneFrame();
     }
 
-    _logger.w('''
+    logger.w('''
       ⚠️ [SAFE ACCESS] Controller no encontrado después de máximos intentos:
       🎯 Tipo: ${T.toString()}
       🔄 Intentos: $retries/$maxRetries
@@ -98,7 +98,7 @@ class SafeControllerAccess {
       if (onError != null) {
         onError(error);
       } else if (fallbackMessage != null) {
-        _logger.i('📝 [SAFE EXECUTE] Mensaje fallback: $fallbackMessage');
+        logger.i('📝 [SAFE EXECUTE] Mensaje fallback: $fallbackMessage');
       }
 
       return false;
@@ -110,7 +110,7 @@ class SafeControllerAccess {
       return true;
     } catch (e) {
       final error = 'Error ejecutando acción en ${T.toString()}: $e';
-      _logger.e('💥 [SAFE EXECUTE] $error');
+      logger.e('💥 [SAFE EXECUTE] $error');
 
       if (onError != null) {
         onError(error);
@@ -152,7 +152,7 @@ class SafeControllerAccess {
             .map((type) => type.toString())
             .toList();
 
-        _logger.w('''
+        logger.w('''
           ⏰ [WAIT CONTROLLERS] Timeout esperando controllers:
           📋 Faltantes: ${missing.join(', ')}
           🕐 Tiempo: ${maxWaitSeconds}s
@@ -164,7 +164,7 @@ class SafeControllerAccess {
       await _waitOneFrame();
     }
 
-    _logger.i('''
+    logger.i('''
       ✅ [WAIT CONTROLLERS] Todos los controllers registrados:
       📋 Controllers: ${controllers.map((c) => c.toString()).join(', ')}
     ''');
@@ -193,7 +193,7 @@ class SafeControllerAccess {
     // tendríamos que usar reflexión o mapear tipos conocidos
     // Por ahora, devolvemos true para evitar errores de compilación
 
-    _logger.d('🔍 [TYPE CHECK] Verificando tipo: $controllerType');
+    logger.d('🔍 [TYPE CHECK] Verificando tipo: $controllerType');
 
     // TODO: Implementar verificación real por tipo si es necesario
     // Esto requeriría reflexión o un mapa de tipos conocidos
@@ -232,20 +232,20 @@ mixin DependentControllerMixin on GetxController {
       if (allReady) {
         try {
           await onDependenciesReady();
-          _logger.i('''
+          logger.i('''
             [DEPENDENT CONTROLLER] Inicialización completada:
             Controller: $runtimeType
             Dependencias: ${dependencies.map((d) => d.toString()).join(', ')}
           ''');
         } catch (e) {
-          _logger.e('''
+          logger.e('''
             [DEPENDENT CONTROLLER] Error en inicialización:
             Controller: $runtimeType
             Error: $e
           ''');
         }
       } else {
-        _logger.w('''
+        logger.w('''
           [DEPENDENT CONTROLLER] No se pudieron cargar todas las dependencias:
           Controller: $runtimeType
           Dependencias requeridas: ${dependencies.map((d) => d.toString()).join(', ')}
@@ -287,7 +287,7 @@ mixin SafeControllerMixin {
     try {
       return builder(controller);
     } catch (e) {
-      _logger.e('Error construyendo widget con controller ${T.toString()}: $e');
+      logger.e('Error construyendo widget con controller ${T.toString()}: $e');
       return error ?? const SizedBox.shrink();
     }
   }

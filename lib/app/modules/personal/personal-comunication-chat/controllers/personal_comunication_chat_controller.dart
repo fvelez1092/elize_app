@@ -11,9 +11,9 @@ import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
-Logger logger = Logger();
+final logger = getLogger('PersonalComunicationChatController');
 
 /// Controlador simplificado para chat de comunicaciones personales
 ///
