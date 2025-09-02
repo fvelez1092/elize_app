@@ -167,11 +167,6 @@ class InfoDetailWidget extends StatelessWidget {
                 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.primaryContainer);
-    // var tiempo = getTiempo(
-    //     controller.activitie.detalleEntrega.habilitarPlazoExtendido
-    //         ? controller.activitie.detalleEntrega.fechaDeberExtendido!
-    //         : controller.activitie.detalleEntrega.fechaEntrega,
-    //     controller.activitie.detalleEntrega.fechaActual);
     var mytime = controller.activitie.detalleEntrega.habilitarPlazoExtendido
         ? controller.activitie.detalleEntrega.fechaDeberExtendido!
         : controller.activitie.detalleEntrega.fechaEntrega;

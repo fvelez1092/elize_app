@@ -15,7 +15,7 @@ class ClassActivityDetailController extends GetxController {
   @override
   void onInit() {
     activitie = Get.arguments;
-    tiempo = getTiempo(
+    tiempo = FormatHelper.calculateTimeDistance(
         activitie.detalleEntrega.habilitarPlazoExtendido
             ? activitie.detalleEntrega.fechaDeberExtendido!
             : activitie.detalleEntrega.fechaEntrega,

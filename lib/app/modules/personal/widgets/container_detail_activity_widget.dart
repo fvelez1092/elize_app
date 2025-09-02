@@ -5,6 +5,7 @@ import 'package:elize/app/modules/widgets/container_tag_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:elize/app/helpers/format_helper.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -22,13 +23,8 @@ class ContainerDetailActivityWidget extends StatelessWidget {
         fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.primaryContainer);
-    // var tiempo = getTiempo(
-    //     activity.detalleEntrega.habilitarPlazoExtendido
-    //         ? activity.detalleEntrega.fechaDeberExtendido!
-    //         : activity.detalleEntrega.fechaEntrega,
-    //     activity.detalleEntrega.fechaActual);
     var tiempo = activity.entregar
-        ? getTiempo(
+        ? FormatHelper.calculateTimeDistance(
             activity.fechaActualizacion != null
                 ? activity.fechaEntrega!
                 : activity.fechaEntrega!,

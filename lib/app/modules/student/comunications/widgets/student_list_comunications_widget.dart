@@ -102,7 +102,7 @@ class ListComunicationsWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   var now = DateTime.now();
                   bool paint = true;
-                  var tiempo = getTiempo(
+                  var tiempo = FormatHelper.calculateTimeDistance(
                     list[index].fechaComunicacion ?? now,
                     now,
                   );

@@ -9,7 +9,6 @@ import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/modal_botton_personal.dart';
 import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
-// ignore: depend_on_referenced_packages
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
@@ -37,20 +36,9 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
       color: Get.theme.colorScheme.primaryContainer);
   @override
   Widget build(BuildContext context) {
-    // var tiempo = getTiempo(
-    //     activity.detalleEntrega.habilitarPlazoExtendido
-    //         ? activity.detalleEntrega.fechaDeberExtendido!
-    //         : activity.detalleEntrega.fechaEntrega,
-    //     activity.detalleEntrega.fechaActual);
-    // var now = DateTime.now();
-    // var tiempo = controller.getComunication.fechaCreacion != null
-    //     ? getTiempo(controller.getComunication.fechaCreacion!, now)
-    //     : {"time": 0, "strTime": "", "type": MyTime.days};
 
     var esEnviado =
         controller.getComunication.categoria?.toLowerCase() == "enviados";
-
-    //var variosReceptores = controller.getComunication.totalReceptores != 1;
 
     bool mostrarTotalVistos = controller.getComunication.totalVistos != null &&
         controller.getComunication.totalVistos != 0 &&

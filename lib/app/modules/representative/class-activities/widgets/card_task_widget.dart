@@ -6,7 +6,7 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-
+import 'package:elize/app/helpers/format_helper.dart';
 // time values
 
 class CardTaskWidget extends StatelessWidget {
@@ -22,7 +22,7 @@ class CardTaskWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var tiempo = getTiempo(
+    var tiempo = FormatHelper.calculateTimeDistance(
         activitie.detalleEntrega.habilitarPlazoExtendido
             ? activitie.detalleEntrega.fechaDeberExtendido!
             : activitie.detalleEntrega.fechaEntrega,

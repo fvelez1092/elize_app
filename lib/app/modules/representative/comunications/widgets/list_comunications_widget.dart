@@ -105,7 +105,7 @@ class ListComunicationsWidget extends StatelessWidget {
 
                         var now = DateTime.now();
                         bool paint = true;
-                        var tiempo = getTiempo(
+                        var tiempo = FormatHelper.calculateTimeDistance(
                             displayItem.fechaComunicacion ?? now, now);
 
                         // Solo calcular datePaint para elementos reales

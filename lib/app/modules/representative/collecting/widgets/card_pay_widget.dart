@@ -49,7 +49,7 @@ class CardPayWidget extends StatelessWidget {
 
   Row headInfo() {
     var finish = producto.fechaFin.isBefore(DateTime.now());
-    var tiempo = getTiempo(producto.fechaFin, DateTime.now());
+    var tiempo = FormatHelper.calculateTimeDistance(producto.fechaFin, DateTime.now());
     return Row(
       children: [
         Expanded(

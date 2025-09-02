@@ -17,11 +17,6 @@ class ContainerDetailResourceWidget extends StatelessWidget {
         fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.w700,
         color: Get.theme.colorScheme.primaryContainer);
-    // var tiempo = getTiempo(
-    //     activity.detalleEntrega.habilitarPlazoExtendido
-    //         ? activity.detalleEntrega.fechaDeberExtendido!
-    //         : activity.detalleEntrega.fechaEntrega,
-    //     activity.detalleEntrega.fechaActual);
 
     return Container(
       width: double.infinity,
