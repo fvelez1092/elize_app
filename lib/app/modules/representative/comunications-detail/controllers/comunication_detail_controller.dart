@@ -15,7 +15,7 @@ var logger = Logger();
 
 class ComunicationDetailController extends GetxController {
   late Comunication comunication;
-  List<dynamic> files = [];
+  final files = <dynamic>[].obs;
   late ComunicationProvider rComunicationProvider;
   final isLoading = true.obs;
 
@@ -131,7 +131,9 @@ class ComunicationDetailController extends GetxController {
 
         // Se añaden los archivos al controlador
         if (comunication.archivos) {
-          files = detail.datos![0].archivos;
+          files.value = detail.datos![0].archivos;
+        } else {
+          files.value = [];
         }
 
         // Get.find<ComunicationsController>().comunicationsDontRead.refresh();
