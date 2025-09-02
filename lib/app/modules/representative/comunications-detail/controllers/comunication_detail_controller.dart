@@ -15,7 +15,7 @@ final logger = getLogger('ComunicationDetailController');
 
 class ComunicationDetailController extends GetxController {
   late Comunication comunication;
-  List<dynamic> files = [];
+  final files = <dynamic>[].obs;
   late ComunicationProvider rComunicationProvider;
   final isLoading = true.obs;
 
@@ -92,36 +92,48 @@ class ComunicationDetailController extends GetxController {
         var comunicationToRemove = Get.find<HomeController>()
             .dontReadComunications
             .firstWhereOrNull((element) => element.id == comunication.id);
+
+        // Se elimina la comunicación de la lísta de no leídos
         if (comunicationToRemove != null) {
           Get.find<HomeController>()
               .dontReadComunications
               .remove(comunicationToRemove);
         }
+
+        final controller = Get.find<ComunicationsController>();
+
         // Busca la comunicación existente para actualizarla como vista
         var comunicationToUpdate =
-            Get.find<ComunicationsController>()
-                .allComunications
-                .firstWhereOrNull((element) => element.id == comunication.id);
+            controller.allComunications.
+            firstWhereOrNull((element) => element.id == comunication.id);
+
         if (comunicationToUpdate != null) {
           // Marca como vista la comunicación
           var updatedComunication =
               comunicationToUpdate.copyWith(visto: true);
 
           // Encontrar el índice del elemento original
-          int index = Get.find<ComunicationsController>()
+          int index = controller
               .allComunications
               .indexWhere((element) => element.id == comunication.id);
 
           if (index != -1) {
             // Reemplazar el elemento original con el actualizado
-            Get.find<ComunicationsController>().allComunications[index] =
+            controller.allComunications[index] =
                 updatedComunication;
             // Refrescar la lista para actualizar la UI
-            Get.find<ComunicationsController>().allComunications.refresh();
+            controller.allComunications.refresh();
 
             // Actualizar también nuestra instancia local
             comunication = updatedComunication;
           }
+        }
+
+        // Se añaden los archivos al controlador
+        if (comunication.archivos) {
+          files.value = detail.datos![0].archivos;
+        } else {
+          files.value = [];
         }
 
         // Get.find<ComunicationsController>().comunicationsDontRead.refresh();

@@ -80,6 +80,12 @@ class StudentComunicationDetailController extends GetxController {
               .comunicationsDontRead
               .remove(comunicationComunicationToRemove);
         }
+
+        // Se añaden los archivos al controlador
+        if (comunication.archivos) {
+          files = detail.datos![0].archivos;
+        }
+
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: detail.observacion);
