@@ -132,7 +132,7 @@ class ListComunicationsWidget extends StatelessWidget {
                                               DateTime.now().month
                                       ? "Hoy"
                                       // : '${item.comunicado2!.day}'
-                                      : "${tiempo["strTime"].split(" ")[1].toString().capitalize} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                                      : "${tiempo["timeText"].split(" ")[1].toString().capitalize} ${tiempo["amount"]} ${FormatHelper.timeUnitLabels[tiempo["unit"]]!.substring(0, FormatHelper.timeUnitLabels[tiempo["unit"]]!.length - ((tiempo["amount"]) == 1 ? tiempo["unit"] == TimeUnit.months ? 2 : 1 : 0))}", 
                                   style: TextStyle(
                                     color: Get.theme.colorScheme.primary,
                                     fontSize: Get.height < 700
