@@ -1,8 +1,8 @@
 // import 'dart:isolate';
 // import 'dart:ui';
 
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/helpers/format_helper.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
 

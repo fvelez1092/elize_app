@@ -1,4 +1,3 @@
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/container_section_widget.dart';
@@ -293,7 +292,7 @@ class CardTaskWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     // "$strTime ${timeActivitie}  $tipoTiempo",
-                    "${tiempo["strTime2"]} ${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
+                    "${tiempo["specificText"]} ${mytime.day} de ${mapMonths[mytime.month]} del ${mytime.year}, ${DateFormat('HH:mm ').format(mytime)} ",
 
                     style: TextStyle(
                         fontSize: Get.height < 700

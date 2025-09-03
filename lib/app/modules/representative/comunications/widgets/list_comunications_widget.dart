@@ -1,5 +1,5 @@
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/helpers/format_helper.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/representative/comunications/widgets/comunication_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -110,7 +110,7 @@ class ListComunicationsWidget extends StatelessWidget {
 
                         // Solo calcular datePaint para elementos reales
                         if (!isSkeletonItem) {
-                          if (isSameDay(
+                          if (FormatHelper.isSameDay(
                               datePaint, displayItem.fechaComunicacion!)) {
                             paint = false;
                           } else {

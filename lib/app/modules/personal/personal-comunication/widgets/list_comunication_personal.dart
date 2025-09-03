@@ -1,5 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/modules/personal/personal-comunication/widgets/personal_comunication_card_widget.dart';
 import 'package:elize/app/modules/widgets/card_generic_widget.dart';
@@ -12,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:elize/app/helpers/format_helper.dart';
+
 final logger = getLogger('ListComunicationPersonal');
 
 class ListComunicationPersonal extends StatelessWidget {
@@ -109,7 +109,7 @@ class ListComunicationPersonal extends StatelessWidget {
   Widget wratWithDate(
       {required DateTime? date, required Widget child, DateTime? previewDate}) {
     var paintNewDate = false;
-    if (date != null && !isSameDay(previewDate, date)) {
+    if (date != null && !FormatHelper.isSameDay(previewDate, date)) {
       paintNewDate = true;
     }
     var now = DateTime.now();
@@ -123,7 +123,7 @@ class ListComunicationPersonal extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "${tiempo["strTime"].split(" ")[1].toString().capitalize} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                "${tiempo["timeText"].split(" ")[1].toString().capitalize} ${tiempo["amount"]} ${FormatHelper.timeUnitLabels[tiempo["unit"]]!.substring(0, FormatHelper.timeUnitLabels[tiempo["unit"]]!.length - ((tiempo["amount"]) == 1 ? tiempo["unit"] == TimeUnit.months ? 2 : 1 : 0))}",
                 style: TextStyle(
                     color: Get.theme.colorScheme.primary,
                     fontSize: Get.height < 700

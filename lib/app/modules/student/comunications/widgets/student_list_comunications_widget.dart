@@ -1,5 +1,5 @@
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
+import 'package:elize/app/helpers/format_helper.dart';
 
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
@@ -107,7 +107,7 @@ class ListComunicationsWidget extends StatelessWidget {
                     now,
                   );
                   // datePaint = list[index].fechaComunicacion;
-                  if (isSameDay(
+                  if (FormatHelper.isSameDay(
                     datePaint,
                     list[index].fechaComunicacion!,
                   )) {

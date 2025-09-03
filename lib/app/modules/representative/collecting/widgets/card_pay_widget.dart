@@ -1,5 +1,5 @@
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/collecting_response_model.dart';
+import 'package:elize/app/helpers/format_helper.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -104,7 +104,7 @@ class CardPayWidget extends StatelessWidget {
                 //         fontWeight: FontWeight.w400)),
                 Text(
                     // "Con retraso de  ${time["time"]} ${timeValues[time["type"]]}",
-                    "Con retraso de ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                    "Con retraso de ${tiempo["amount"]} ${FormatHelper.timeUnitLabels[tiempo["unit"]]!.substring(0, FormatHelper.timeUnitLabels[tiempo["unit"]]!.length - ((tiempo["amount"]) == 1 ? tiempo["unit"] == TimeUnit.months ? 2 : 1 : 0))}",
                     style: TextStyle(
                         fontSize: Get.height < 700
                             ? 7

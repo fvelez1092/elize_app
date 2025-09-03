@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /// Enumeración para diferentes unidades de tiempo
+/// 
+/// Antes era "MyTime"
 enum TimeUnit {
   months,
   weeks,
@@ -82,6 +84,8 @@ class FormatHelper {
   // ═══════════════════════════════════════════════════════════════════════════════
 
   /// Mapeo de unidades de tiempo a sus representaciones en español
+  /// 
+  /// Antes era "timeValues"
   static const Map<TimeUnit, String> timeUnitLabels = {
     TimeUnit.months: 'meses',
     TimeUnit.weeks: 'semanas',

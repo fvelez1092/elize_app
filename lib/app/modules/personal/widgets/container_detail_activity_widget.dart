@@ -1,4 +1,3 @@
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/activity_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
@@ -29,7 +28,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
                 ? activity.fechaEntrega!
                 : activity.fechaEntrega!,
             activity.fechaActual!)
-        : {"time": 0, "strTime": "", "type": MyTime.days};
+        : {"time": 0, "strTime": "", "type": TimeUnit.days};
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -137,7 +136,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
             if (activity.entregar) ...[
               SizedBox(height: Get.height < 750 ? 3 : 5),
               Text(
-                  "${tiempo["strTime"]} ${tiempo["time"]} ${timeValues[tiempo["type"]]!.substring(0, timeValues[tiempo["type"]]!.length - ((tiempo["time"]) == 1 ? tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                  "${tiempo["timeText"]} ${tiempo["amount"]} ${FormatHelper.timeUnitLabels[tiempo["unit"]]!.substring(0, FormatHelper.timeUnitLabels[tiempo["unit"]]!.length - ((tiempo["amount"]) == 1 ? tiempo["unit"] == TimeUnit.months ? 2 : 1 : 0))}",
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 10 : 12,
                       fontWeight: FontWeight.normal,

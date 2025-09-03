@@ -1,4 +1,4 @@
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/format_helper.dart';
 import 'package:elize/app/modules/representative/class-activity-detail/controllers/class_activity_detail_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -223,7 +223,7 @@ class InfoDetailWidget extends StatelessWidget {
               SizedBox(height: Get.height < 750 ? 3 : 5),
             if (controller.activitie.detalleEntrega.entregar)
               Text(
-                  "${controller.tiempo["strTime"]} ${controller.tiempo["time"]} ${timeValues[controller.tiempo["type"]]!.substring(0, timeValues[controller.tiempo["type"]]!.length - ((controller.tiempo["time"]) == 1 ? controller.tiempo["type"] == MyTime.months ? 2 : 1 : 0))}",
+                  "${controller.tiempo["timeText"]} ${controller.tiempo["amount"]} ${FormatHelper.timeUnitLabels[controller.tiempo["unit"]]!.substring(0, FormatHelper.timeUnitLabels[controller.tiempo["unit"]]!.length - ((controller.tiempo["amount"]) == 1 ? controller.tiempo["unit"] == TimeUnit.months ? 2 : 1 : 0))}",
                   style: TextStyle(
                       fontSize: Get.height < 700
                           ? 8
