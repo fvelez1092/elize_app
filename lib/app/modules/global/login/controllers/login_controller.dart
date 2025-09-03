@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
+//import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -51,24 +52,25 @@ class LoginController extends GetxController {
       isLoading.value = true;
 
       var getConnection = GetConnect();
-      getConnection.baseUrl = apiUrlTest + userUrl;
-      getConnection.timeout = const Duration(seconds: timeout);
-
+      getConnection.baseUrl = UrlBuilder.buildTestUrl(RepresentativeEndpoints.user);
+      getConnection.timeout = const Duration(seconds: ApiConfig.timeout);
+      // Se consultan los usuarios test
       var usuariosTest = await getConnection.get('/usuarios-test/');
       if (usuariosTest.isOk && usuariosTest.body != null) {
-        // usuariosTest.body is a list of users
-        // si el usuario existe en la lista de usuarios test
         List users = usuariosTest.body;
+        // Se busca el usuario en la lista de usuarios test
         var user = users.firstWhere(
             (element) => element['usuario'] == emailLController.text,
             orElse: () => null);
 
-        if (user != null) {
-          GlobalMemory.to.box.write("isTest", true);
-          GlobalMemory.to.apiUrl = apiUrlTest;
+        // Se verifica si se encontró el usuario en la lista
+        var seEncontroUsuario = user != null;
+        GlobalMemory.to.box.write("isTest", seEncontroUsuario);
+
+        if (seEncontroUsuario) {
+          GlobalMemory.to.apiUrl = ApiConfig.testUrl;
         } else {
-          GlobalMemory.to.box.write("isTest", false);
-          GlobalMemory.to.apiUrl = apiUrl;
+          GlobalMemory.to.apiUrl = ApiConfig.productionUrl;
         }
       }
 

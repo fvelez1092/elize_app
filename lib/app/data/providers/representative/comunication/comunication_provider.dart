@@ -7,6 +7,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:get/get.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:mime/mime.dart';
 

@@ -1,8 +1,10 @@
+//import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:get/get.dart';
 import 'package:elize/app/helpers/logger_profile.dart';
+import 'package:elize/app/helpers/api_constants.dart';
+import 'package:elize/app/helpers/error_management_helper.dart';
 
 final logger = getLogger('StudentComunicationProvider');
 
@@ -25,7 +27,9 @@ class StudentComunicationProvider extends GetConnect {
 
   @override
   void onInit() {
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + studentComunicationUrl;
+    //httpClient.baseUrl = GlobalMemory.to.apiUrl + studentComunicationUrl;
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + StudentEndpoints.communication;
+    //httpClient.baseUrl = UrlBuilder.buildProductionUrl(StudentEndpoints.communication);
     httpClient.timeout = Duration(seconds: ApiConfig.timeout);
     super.onInit();
   }
@@ -115,7 +119,6 @@ class StudentComunicationProvider extends GetConnect {
     logger.w("$url  y token: $token");
     try {
       var parsedResponse = StudentComunicationResponse.fromJson(response.body);
-
       return parsedResponse;
     } catch (e) {
       logger.e("Error parsing response: $e, con el valor ${response.body}");

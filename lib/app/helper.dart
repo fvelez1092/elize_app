@@ -13,7 +13,6 @@
 // Reexportaciones de los nuevos helpers
 export 'package:elize/app/helpers/authentication_helper.dart';
 export 'package:elize/app/helpers/error_management_helper.dart';
-export 'package:elize/app/helpers/api_constants.dart';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/modules_response_model.dart';
