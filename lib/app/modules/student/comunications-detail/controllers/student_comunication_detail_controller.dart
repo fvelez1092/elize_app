@@ -82,7 +82,7 @@ class StudentComunicationDetailController extends GetxController {
         }
 
         // Se añaden los archivos al controlador
-        if (comunication.archivos) {
+        if (comunication.archivos is List) {
           files = detail.datos![0].archivos;
         }
 
@@ -95,7 +95,8 @@ class StudentComunicationDetailController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(s);
+        logger.e(e);
+        logger.e(s);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {
