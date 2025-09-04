@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
@@ -15,7 +16,7 @@ var logger = Logger();
 
 class StudentComunicationDetailController extends GetxController {
   late StudentComunication comunication;
-  List files = [];
+  List<MyFiles> files = [];
   late StudentComunicationProvider scp;
   final isLoading = true.obs;
 
@@ -28,13 +29,7 @@ class StudentComunicationDetailController extends GetxController {
     super.onInit();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
   Future<void> getDetail() async {
-    // await GlobalMemory.to.removeNotification();
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -51,7 +46,6 @@ class StudentComunicationDetailController extends GetxController {
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        // idemisor: comunication.idEmisor!,
         token: dashboardController.modules.token,
         idcomunicacion: comunication.id!,
       );
@@ -59,8 +53,8 @@ class StudentComunicationDetailController extends GetxController {
       if (detail.ok) {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
-        files = detail.datos![0].archivos;
         comunication.idEmisor = detail.datos![0].idEmisor;
+        files = comunication.archivos ?? [];
 
         var comunicationToRemove = Get.find<StudentHomeController>()
             .dontReadComunications
@@ -82,8 +76,8 @@ class StudentComunicationDetailController extends GetxController {
         }
 
         // Se añaden los archivos al controlador
-        if (comunication.archivos is List) {
-          files = detail.datos![0].archivos;
+        if (comunication.tieneArchivos ?? false) {
+          files = comunication.archivos ?? [];
         }
 
       } else {

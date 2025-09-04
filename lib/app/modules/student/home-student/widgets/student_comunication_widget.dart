@@ -66,9 +66,7 @@ class StudentNewComunicationWidget extends StatelessWidget {
 
                 Row(
                   children: [
-                    if (comunication!.archivos is bool
-                        ? comunication!.archivos
-                        : comunication!.archivos.isNotEmpty)
+                    if (comunication!.tieneArchivos ?? false)...[
 
                       // rotate 90 degree
                       Transform.rotate(
@@ -81,8 +79,9 @@ class StudentNewComunicationWidget extends StatelessWidget {
                           // fontWeight: FontWeight.bold,
                         ),
                       ),
+                    ],
                     if (comunication!.prioridadComunicacion !=
-                        PrioridadComunicacion.normal)
+                        PrioridadComunicacion.normal)...[
                       // const SizedBox(width: 5),
                       Icon(
                         comunication!.prioridadComunicacion ==
@@ -95,6 +94,7 @@ class StudentNewComunicationWidget extends StatelessWidget {
                             : ColorsApp.warning,
                         size: 15,
                       )
+                    ],
                   ],
                 ),
                 SizedBox(

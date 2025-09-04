@@ -43,11 +43,12 @@ class StudentComunication {
     this.fechaComunicacion,
     this.prioridadComunicacion,
     this.visto,
-    this.archivos,
     this.respuesta,
     this.idEmisor,
     this.enviarRespuesta,
     this.fechaCaducidad,
+    this.tieneArchivos,
+    this.archivos,
   });
 
   int? id;
@@ -59,7 +60,10 @@ class StudentComunication {
   DateTime? fechaComunicacion;
   PrioridadComunicacion? prioridadComunicacion;
   bool? visto;
-  dynamic archivos;
+  List<MyFiles>? archivos;
+  bool? tieneArchivos;
+
+
   bool? respuesta;
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
@@ -83,10 +87,9 @@ class StudentComunication {
             ? prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!
             : null,
         visto: json["visto"] ?? false,
+        tieneArchivos: json["tiene_archivos"] ?? false,
         archivos: json["archivos"] == null
-            ? null
-            : json["archivos"] is bool
-            ? json["archivos"]
+            ? []
             : List<MyFiles>.from(
                 json["archivos"].map((x) => MyFiles.fromJson(x)),
               ),
@@ -98,55 +101,57 @@ class StudentComunication {
       );
 }
 
-class DetalleComunicacion {
-  DetalleComunicacion({
-    required this.id,
-    required this.emisor,
-    required this.asunto,
-    required this.tipoComunicacion,
-    required this.detalle,
-    required this.comunicado,
-    required this.fechaComunicacion,
-    required this.prioridadComunicacion,
-    required this.visto,
-    required this.archivos,
-  });
+// class DetalleComunicacion {
+//   DetalleComunicacion({
+//     required this.id,
+//     required this.emisor,
+//     required this.asunto,
+//     required this.tipoComunicacion,
+//     required this.detalle,
+//     required this.comunicado,
+//     required this.fechaComunicacion,
+//     required this.prioridadComunicacion,
+//     required this.visto,
+//     required this.archivos,
+//   });
 
-  int id;
-  String emisor;
-  String asunto;
-  String tipoComunicacion;
-  String detalle;
-  String comunicado;
-  DateTime fechaComunicacion;
-  String prioridadComunicacion;
-  bool visto;
-  String archivos;
+//   int id;
+//   String emisor;
+//   String asunto;
+//   String tipoComunicacion;
+//   String detalle;
+//   String comunicado;
+//   DateTime fechaComunicacion;
+//   String prioridadComunicacion;
+//   bool visto;
+//   List<MyFiles> archivos;
 
-  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
-      DetalleComunicacion(
-        id: json["id"],
-        emisor: json["emisor"],
-        asunto: json["asunto"],
-        tipoComunicacion: json["tipo_comunicacion"],
-        detalle: json["detalle"],
-        comunicado: json["comunicado"],
-        fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
-        prioridadComunicacion: json["prioridad_comunicacion"],
-        visto: json["visto"],
-        archivos: json["archivos"],
-      );
+//   factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
+//       DetalleComunicacion(
+//         id: json["id"],
+//         emisor: json["emisor"],
+//         asunto: json["asunto"],
+//         tipoComunicacion: json["tipo_comunicacion"],
+//         detalle: json["detalle"],
+//         comunicado: json["comunicado"],
+//         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
+//         prioridadComunicacion: json["prioridad_comunicacion"],
+//         visto: json["visto"],
+//         archivos: List<MyFiles>.from(
+//           json["archivos"].map((x) => MyFiles.fromJson(x)),
+//         )
+//       );
 
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "emisor": emisor,
-    "asunto": asunto,
-    "tipo_comunicacion": tipoComunicacion,
-    "detalle": detalle,
-    "comunicado": comunicado,
-    "fecha_comunicacion": fechaComunicacion.toIso8601String(),
-    "prioridad_comunicacion": prioridadComunicacion,
-    "visto": visto,
-    "archivos": archivos,
-  };
-}
+//   Map<String, dynamic> toJson() => {
+//     "id": id,
+//     "emisor": emisor,
+//     "asunto": asunto,
+//     "tipo_comunicacion": tipoComunicacion,
+//     "detalle": detalle,
+//     "comunicado": comunicado,
+//     "fecha_comunicacion": fechaComunicacion.toIso8601String(),
+//     "prioridad_comunicacion": prioridadComunicacion,
+//     "visto": visto,
+//     "archivos": archivos,
+//   };
+// }
