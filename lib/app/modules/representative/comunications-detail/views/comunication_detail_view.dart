@@ -423,14 +423,14 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                         children: controller.files
                             .map(
                               (element) => FileHtmlWidget(
-                                name: element["nombre"],
-                                urlFile: element["path"],
+                                name: element.nombre,
+                                urlFile: element.path,
                                 margin: const EdgeInsets.only(bottom: 10),
                                 isDark: true,
                               ),
                             )
                             .toList(),
-                      )
+                      ),
                     ],
                   )
                 : const SizedBox.shrink(),

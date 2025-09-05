@@ -51,29 +51,30 @@ class StudentComunicationDetailController extends GetxController {
       );
 
       if (detail.ok) {
-        comunication.emisor = detail.datos![0].emisor;
-        comunication.detalle = detail.datos![0].detalle;
-        comunication.idEmisor = detail.datos![0].idEmisor;
-        files = detail.datos![0].archivos ?? [];
 
-        var comunicationToRemove = Get.find<StudentHomeController>()
-            .dontReadComunications
-            .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationToRemove != null) {
-          Get.find<StudentHomeController>().dontReadComunications.remove(
-                comunicationToRemove,
-              );
-        }
+        // Extraer una sola vez el detalle{}
+         final datos = detail.datos;
+        final detalleComunicacion = datos!.first;
 
-        var comunicationComunicationToRemove =
-            Get.find<StudentComunicationsController>()
-                .comunicationsDontRead
-                .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationComunicationToRemove != null) {
-          Get.find<StudentComunicationsController>()
-              .comunicationsDontRead
-              .remove(comunicationComunicationToRemove);
-        }
+        // Actualizar `comunication`
+        comunication
+          ..emisor = detalleComunicacion.emisor
+          ..detalle = detalleComunicacion.detalle
+          ..idEmisor = detalleComunicacion.idEmisor;
+
+        // Archivos
+        // Si `files` es RxList, usa .value; si no, ver nota.
+        files = detalleComunicacion.archivos ?? const [];
+
+        // Evitar `firstWhereOrNull` + `remove` (dos pasadas); usa removeWhere (una pasada)
+        final studentHome = Get.find<StudentHomeController>();
+        final studentComms = Get.find<StudentComunicationsController>();
+
+        studentHome.dontReadComunications
+            .removeWhere((e) => e.id == comunication.id);
+
+        studentComms.comunicationsDontRead
+            .removeWhere((e) => e.id == comunication.id);
 
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {

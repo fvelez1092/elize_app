@@ -235,17 +235,17 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             ),
             // archjivos
             // ...itemValue(title: "Archivos:", value: "Archivo de la comunicación"),
-            if ((controller.getComunication.archivos ?? false)) ...[
+            if ((controller.getComunication.tieneArchivos ?? false)) ...[
               SizedBox(height: Get.height < 750 ? 7 : 10),
               Text("Archivos:", style: style2),
               SizedBox(height: Get.height < 750 ? 3 : 5),
               Obx(
                 () => Skeletonizer(
                   enabled: loading.value,
-                  child: controller.getComunication.archivosDetalle == null
+                  child: controller.getComunication.archivos == null
                       ? Text("sin archivos", style: style)
                       : Wrap(
-                          children: controller.getComunication.archivosDetalle!
+                          children: controller.getComunication.archivos!
                               .map(
                                 (element) => FileHtmlWidget(
                                   name: element.nombre,

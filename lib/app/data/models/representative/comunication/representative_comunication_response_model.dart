@@ -269,7 +269,7 @@ class Comunication{
           : null,
       nombreChatPartner: json["nombreChatPartner"],
       // idprioridad se calcula desde prioridad_comunicacion ya que no viene del backend
-      idprioridad: _calcularIdPrioridad(json["prioridad_comunicacion"]),
+      idprioridad: _calcularIdPrioridad(json["prioridad_comunicacion"]), // TODO: Mover la lógica de la prioridad a un método en ComunicationsController
       visto: json["visto"],
       tieneArchivos: json["tieneArchivos"],
       archivos: json["archivos"] != null

@@ -72,8 +72,8 @@ class PersonalComunication {
   // DateTime? fechaComunicacion;
   // String? fechaComunicado;
   // List<MyFiles>? archivos;
-  bool? archivos;
-  List<MyFiles>? archivosDetalle;
+  bool? tieneArchivos;
+  List<MyFiles>? archivos;
   // bool? filtros;
   // String? filtrosEmail;
   bool? borrador;
@@ -177,12 +177,6 @@ class PersonalComunication {
   /// Indica si esta comunicación tiene respuestas
   bool get tieneRespuestas => totalRespuestas > 0;
 
-  /// Indica si la comunicación tiene archivos adjuntos
-  bool get tieneArchivos {
-    // Verificar tanto el campo booleano como la lista de archivos detallados
-    return (archivos == true) || (archivosDetalle?.isNotEmpty == true);
-  }
-
   // ═══════════════════════════════════════════════════════════════════════════════
 
   PersonalComunication(
@@ -202,8 +196,8 @@ class PersonalComunication {
       // this.importanteEncabezado,
       // this.fechaComunicacion,
       // this.fechaComunicado,
+      this.tieneArchivos,
       this.archivos,
-      this.archivosDetalle,
       // this.filtros,
       // this.filtrosEmail,
       this.borrador,
@@ -256,7 +250,7 @@ class PersonalComunication {
       asunto: communication?.asunto ?? asunto,
       detalle: communication?.detalle ?? detalle,
       archivos: communication?.archivos ?? archivos,
-      archivosDetalle: communication?.archivosDetalle ?? archivosDetalle,
+      tieneArchivos: communication?.tieneArchivos ?? tieneArchivos,
       borrador: communication?.borrador ?? borrador,
       programado: communication?.programado ?? programado,
       papelera: communication?.papelera ?? papelera,
@@ -340,12 +334,12 @@ class PersonalComunication {
         idemisor: json["idemisor"],
         // idrol: json["idrol"],
         asunto: PersonalComunication.getStringFromDynamic(json["asunto"]),
-        archivosDetalle: json["archivosDetalle"] == null
+        archivos: json["archivosDetalle"] == null
             ? null
             : List<MyFiles>.from(
                 json["archivosDetalle"].map((x) => MyFiles.fromJson(x))),
         detalle: PersonalComunication.getStringFromDynamic(json["detalle"]),
-        archivos: json["archivos"],
+        tieneArchivos: json["archivos"],
         borrador: json["borrador"],
         programado: json["programado"],
         papelera: json["papelera"],

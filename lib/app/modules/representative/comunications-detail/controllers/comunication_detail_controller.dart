@@ -88,55 +88,27 @@ class ComunicationDetailController extends GetxController {
 
       if (detail.ok) {
 
-        // Se actualizan las listas de comunicaciones sin leer del home
-        var comunicationToRemove = Get.find<HomeController>()
-            .dontReadComunications
-            .firstWhereOrNull((element) => element.id == comunication.id);
+        // Inyecciones locales para no repetir Get.find(...)
+        final homeController = Get.find<HomeController>();
+        final comunicationsController = Get.find<ComunicationsController>();
 
-        // Se elimina la comunicación de la lísta de no leídos
-        if (comunicationToRemove != null) {
-          Get.find<HomeController>()
-              .dontReadComunications
-              .remove(comunicationToRemove);
-        }
+        // Quitar de "no leídos" en una sola pasada
+        homeController.dontReadComunications.removeWhere((comu) => comu.id == comunication.id);
 
-        final controller = Get.find<ComunicationsController>();
-
-        // Busca la comunicación existente para actualizarla como vista
-        var comunicationToBeUpdated =
-            controller.allComunications.
-            firstWhereOrNull((element) => element.id == comunication.id);
-
-        if (comunicationToBeUpdated != null) {
-          // Marca como vista la comunicación
-          var updatedComunication =
-              comunicationToBeUpdated.copyWith(visto: true);
-
-          // Encontrar el índice del elemento original
-          int index = controller
-              .allComunications
-              .indexWhere((element) => element.id == comunication.id);
-
-          if (index != -1) {
-            // Reemplazar el elemento original con el actualizado
-            controller.allComunications[index] =
-                updatedComunication;
-            // Refrescar la lista para actualizar la UI
-            controller.allComunications.refresh();
-
-            // Actualizar también nuestra instancia local
-            comunication = updatedComunication;
+        // Marcar como visto en la lista principal (una sola búsqueda)
+        final idx = comunicationsController.allComunications.indexWhere((comu) => comu.id == comunication.id);
+        if (idx != -1) {
+          final current = comunicationsController.allComunications[idx];
+          if (current.visto != true) {
+            comunicationsController.allComunications[idx] = current.copyWith(visto: true);
+            // En RxList normalmente no hace falta refresh() al asignar por índice.
+            // Si tu UI no reacciona, mantén el refresh():
+            // comms.allComunications.refresh();
           }
         }
+        
+        files.value = detail.datos![0].archivos ?? <dynamic>[];
 
-        // Se añaden los archivos al controlador
-        if (comunication.tieneArchivos == true) {
-          files.value = detail.datos![0].archivos ?? [];
-        } else {
-          files.value = [];
-        }
-
-        // Get.find<ComunicationsController>().comunicationsDontRead.refresh();
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: detail.observacion);

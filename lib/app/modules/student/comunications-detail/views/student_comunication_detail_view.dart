@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 // import 'package:flutter_html/flutter_html.dart';
 
@@ -21,7 +22,6 @@ class StudentComunicationDetailView
 
   @override
   Widget build(BuildContext context) {
-
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -81,32 +81,36 @@ class StudentComunicationDetailView
             // letterSpacing: 1,
           ),
         ),
-
+        SizedBox(height: Get.height < 750 ? 5 : 7),
+        Text(
+          "REMITENTE: ",
+          style: TextStyle(
+            fontSize: Get.height < 750 ? 11 : 13,
+            color: Get.theme.colorScheme.primaryContainer,
+            fontWeight: FontWeight.bold,
+            // letterSpacing: 1,
+          ),
+        ),
+        SizedBox(height: Get.height < 750 ? 5 : 7),
         Obx(
-          () => !controller.isLoading.value &&
-                  controller.comunication.emisor != null
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  SizedBox(height: Get.height < 750 ? 5 : 7),
-                  Text(
-                    "REMITENTE: ",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 11 : 13,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.bold,
-                      // letterSpacing: 1,
-                    ),
+          () => controller.isLoading.value
+              ? Skeletonizer(
+                  enabled: true,
+                  child: Container(
+                    height: Get.height < 750 ? 11 : 13,
+                    width: Get.width * 0.6,
+                    color: Colors.grey,
                   ),
-                  Text(
-                    controller.comunication.emisor ?? '',
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 11 : 13,
-                      // letterSpacing: 1,
-                      color: ColorsApp.titleDrawer,
-                      // fontWeight: FontWeight.w600,
-                    ),
-                  )
-                ])
-              : const SizedBox.shrink(),
+                )
+              : controller.comunication.emisor != null
+                  ? Text(
+                      controller.comunication.emisor ?? '',
+                      style: TextStyle(
+                        fontSize: Get.height < 750 ? 11 : 13,
+                        color: ColorsApp.titleDrawer,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
         ),
         SizedBox(height: Get.height < 750 ? 5 : 7),
 

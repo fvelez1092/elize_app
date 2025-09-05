@@ -185,20 +185,17 @@ class StudentHomeController extends GetxController {
 
       loadingADrComunications.value = true;
 
-      _logger.i(
-        "idPeriodo: ${dashboardController.representativeSelected!.idperiodo}",
-      );
-
       // get comunications to show in home
       var comunicationsToShowInHomeResponse = await scp.getComunications(
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
         token: dashboardController.modules.token,
-        tipo: 1,
+        tipo: 3,
         search: '',
         page: 1,
       );
+
       if (comunicationsToShowInHomeResponse.ok) {
         comunicationsToShowInHome.value =
             comunicationsToShowInHomeResponse.datos!;
@@ -209,32 +206,6 @@ class StudentHomeController extends GetxController {
         } else {
           showSnackBar(
             comunicationsToShowInHomeResponse.observacion,
-            type: TypeSnackBar.warning,
-          );
-        }
-      }
-
-      // get comunications to show in home
-      var dontReadComunicationsResponse = await scp.getDontReadComunication(
-        idPersonaEstudiante:
-            dashboardController.representativeSelected!.idpersonaEstudiante,
-        idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        token: dashboardController.modules.token,
-      );
-      if (dontReadComunicationsResponse.ok) {
-        dontReadComunications.value = dontReadComunicationsResponse.datos!;
-
-        // sort by date desc
-        dontReadComunications.sort(
-          (a, b) => b.fechaComunicacion!.compareTo(a.fechaComunicacion!),
-        );
-      } else {
-        if (dontReadComunicationsResponse.exit == true &&
-            GlobalMemory.to.isLogout == false) {
-          logout(text: dontReadComunicationsResponse.observacion);
-        } else {
-          showSnackBar(
-            dontReadComunicationsResponse.observacion,
             type: TypeSnackBar.warning,
           );
         }

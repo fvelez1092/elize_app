@@ -168,7 +168,7 @@ class PersonalComunicationProvider extends GetConnect {
     try {
       final url =
           '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor';
-      _logger.w("La url que se envía: $url");
+
       final response = await get(
         url,
         headers: {"x-access-token": token},
