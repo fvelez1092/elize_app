@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 
 class ResourseResponse {
   ResourseResponse({

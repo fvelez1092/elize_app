@@ -126,10 +126,7 @@ class ComunicationWidget extends StatelessWidget {
                       );
                     }(),
                   ],
-                  if ((comunication.archivos is bool &&
-                          comunication.archivos) ||
-                      (comunication.archivos is List &&
-                          comunication.archivos.isNotEmpty))
+                  if (comunication.tieneArchivos ?? false) ...[
 
                     // rotate 90 degree
                     Transform.rotate(
@@ -146,6 +143,7 @@ class ComunicationWidget extends StatelessWidget {
                         // fontWeight: FontWeight.bold,
                       ),
                     ),
+                  ],
                   // Prioridad usando los nuevos campos del modelo
                   if (_shouldShowPriorityIcon())
                     Icon(

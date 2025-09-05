@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
@@ -54,7 +54,7 @@ class StudentComunicationDetailController extends GetxController {
         comunication.emisor = detail.datos![0].emisor;
         comunication.detalle = detail.datos![0].detalle;
         comunication.idEmisor = detail.datos![0].idEmisor;
-        files = comunication.archivos ?? [];
+        files = detail.datos![0].archivos ?? [];
 
         var comunicationToRemove = Get.find<StudentHomeController>()
             .dontReadComunications
@@ -73,11 +73,6 @@ class StudentComunicationDetailController extends GetxController {
           Get.find<StudentComunicationsController>()
               .comunicationsDontRead
               .remove(comunicationComunicationToRemove);
-        }
-
-        // Se añaden los archivos al controlador
-        if (comunication.tieneArchivos ?? false) {
-          files = comunication.archivos ?? [];
         }
 
       } else {

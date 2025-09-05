@@ -1,4 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
@@ -54,7 +55,8 @@ class Comunication{
   final int? idprioridad;
   final bool? visto;
   final int? idPersonaValidacion;
-  final dynamic archivos;
+  final List<MyFiles>? archivos;
+  final bool? tieneArchivos;
   final bool? respuesta;
   final List<Respuesta>? respuestas;
   final bool? enviarRespuesta;
@@ -83,6 +85,7 @@ class Comunication{
 
     // Archivos y respuestas
     this.archivos,
+    this.tieneArchivos,
     this.respuesta,
     this.enviarRespuesta,
     this.respuestas,
@@ -172,14 +175,6 @@ class Comunication{
   /// Indica si esta comunicación tiene respuestas
   bool get tieneRespuestas => totalRespuestas > 0;
 
-  /// Indica si tiene archivos adjuntos
-  bool get tieneArchivos {
-    if (archivos == null) return false;
-    if (archivos is bool) return archivos as bool;
-    if (archivos is List) return (archivos as List).isNotEmpty;
-    return false;
-  }
-
   /// Indica si se puede responder a esta comunicación
   /// SIMPLIFICADO: Solo usar el campo 'respuesta' que siempre está presente
   bool get puedeResponder => respuesta == true;
@@ -224,7 +219,7 @@ class Comunication{
       prioridadComunicacion: prioridadComunicacion,
       idprioridad: idprioridad,
       visto: visto ?? this.visto,
-      archivos: archivos,
+      tieneArchivos: tieneArchivos,
       respuesta: respuesta,
       respuestas: respuestas ?? this.respuestas,
       enviarRespuesta: enviarRespuesta,
@@ -276,10 +271,14 @@ class Comunication{
       // idprioridad se calcula desde prioridad_comunicacion ya que no viene del backend
       idprioridad: _calcularIdPrioridad(json["prioridad_comunicacion"]),
       visto: json["visto"],
+      tieneArchivos: json["tieneArchivos"],
+      archivos: json["archivos"] != null
+          ? List<MyFiles>.from(
+              json["archivos"].map((x) => MyFiles.fromJson(x)))
+          : null,
       idPersonaValidacion: json["idPersonaValidacion"],
 
-      // Archivos y respuestas
-      archivos: json["archivos"],
+      // Respuestas
       respuesta: json["respuesta"],
       respuestas: json["respuestas"] != null
           ? List<Respuesta>.from(
@@ -317,89 +316,64 @@ class Comunication{
         return 1; // Por defecto normal
     }
   }
-
-  /// Convierte la comunicación a Map JSON (para debugging principalmente)
-  Map<String, dynamic> toJson() {
-    return {
-      "id": id,
-      "idEmisor": idEmisor,
-      "asunto": asunto,
-      "emisor": emisor,
-      "tipo_comunicacion": tipo,
-      "detalle": detalle,
-      "fecha_comunicacion": fechaComunicacion?.toIso8601String(),
-      "fechaCaducidad": fechaCaducidad?.toIso8601String(),
-      "prioridad_comunicacion": prioridadComunicacion != null
-          ? prioridadComunicacionValues.reverse[prioridadComunicacion]
-          : null,
-      "idprioridad": idprioridad,
-      "visto": visto,
-      "archivos": archivos,
-      "respuesta": respuesta,
-      "respuestas": respuestas?.map((x) => x.toString()).toList(),
-      "enviarRespuesta": enviarRespuesta,
-      "nombreReceptor": nombreReceptor,
-      "categoria": categoria,
-    };
-  }
 }
 
-class DetalleComunicacion {
-  DetalleComunicacion(
-      {required this.id,
-      required this.emisor,
-      required this.asunto,
-      required this.tipo,
-      required this.detalle,
-      required this.comunicado,
-      required this.fechaComunicacion,
-      required this.prioridadComunicacion,
-      required this.visto,
-      required this.archivos,
-      required this.idPersonaValidacion});
+// class DetalleComunicacion {
+//   DetalleComunicacion(
+//       {required this.id,
+//       required this.emisor,
+//       required this.asunto,
+//       required this.tipo,
+//       required this.detalle,
+//       required this.comunicado,
+//       required this.fechaComunicacion,
+//       required this.prioridadComunicacion,
+//       required this.visto,
+//       required this.archivos,
+//       required this.idPersonaValidacion});
 
-  int id;
-  String emisor;
-  String asunto;
-  String tipo;
-  String detalle;
-  String comunicado;
-  DateTime fechaComunicacion;
-  String prioridadComunicacion;
-  bool visto;
-  String archivos;
-  int idPersonaValidacion;
+//   int id;
+//   String emisor;
+//   String asunto;
+//   String tipo;
+//   String detalle;
+//   String comunicado;
+//   DateTime fechaComunicacion;
+//   String prioridadComunicacion;
+//   bool visto;
+//   List<MyFiles> archivos;
+//   int idPersonaValidacion;
 
-  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
-      DetalleComunicacion(
-        id: json["id"],
-        emisor: json["emisor"],
-        asunto: json["asunto"],
-        tipo: json["tipo_comunicacion"],
-        detalle: json["detalle"],
-        comunicado: json["comunicado"],
-        fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
-        prioridadComunicacion: json["prioridad_comunicacion"],
-        visto: json["visto"],
-        archivos: json["archivos"],
-        idPersonaValidacion: json["idPersonaValidacion"] ??
-            json["id_persona_validacion"], // Backend usa 'idPersonaValidacion'
-      );
+//   factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
+//       DetalleComunicacion(
+//         id: json["id"],
+//         emisor: json["emisor"],
+//         asunto: json["asunto"],
+//         tipo: json["tipo_comunicacion"],
+//         detalle: json["detalle"],
+//         comunicado: json["comunicado"],
+//         fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
+//         prioridadComunicacion: json["prioridad_comunicacion"],
+//         visto: json["visto"],
+//         archivos: json["archivos"],
+//         idPersonaValidacion: json["idPersonaValidacion"] ??
+//             json["id_persona_validacion"], // Backend usa 'idPersonaValidacion'
+// );
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "emisor": emisor,
-        "asunto": asunto,
-        "tipo": tipo,
-        "detalle": detalle,
-        "comunicado": comunicado,
-        "fecha_comunicacion": fechaComunicacion.toIso8601String(),
-        "prioridad_comunicacion": prioridadComunicacion,
-        "visto": visto,
-        "archivos": archivos,
-        "idPersonaValidacion": idPersonaValidacion,
-      };
-}
+//   Map<String, dynamic> toJson() => {
+//         "id": id,
+//         "emisor": emisor,
+//         "asunto": asunto,
+//         "tipo": tipo,
+//         "detalle": detalle,
+//         "comunicado": comunicado,
+//         "fecha_comunicacion": fechaComunicacion.toIso8601String(),
+//         "prioridad_comunicacion": prioridadComunicacion,
+//         "visto": visto,
+//         "archivos": archivos,
+//         "idPersonaValidacion": idPersonaValidacion,
+//       };
+// }
 
 /// Detalle simplificado de destinatarios para comunicaciones del representante
 class RepresentativeComunicacionDetalle {

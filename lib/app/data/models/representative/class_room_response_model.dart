@@ -3,8 +3,7 @@
 //     final classRoomResponse = classRoomResponseFromJson(jsonString);
 
 import 'dart:convert';
-
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 
 ClassRoomResponse classRoomResponseFromJson(String str) => ClassRoomResponse.fromJson(json.decode(str));
 

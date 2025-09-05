@@ -15,7 +15,7 @@
 /// 3. Arquitectura escalable para representantes y estudiantes
 
 import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // INTERFACES BASE - COMPARTIDAS ENTRE REPRESENTANTE Y ESTUDIANTE

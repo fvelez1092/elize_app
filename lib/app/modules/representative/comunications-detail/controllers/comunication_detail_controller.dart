@@ -103,14 +103,14 @@ class ComunicationDetailController extends GetxController {
         final controller = Get.find<ComunicationsController>();
 
         // Busca la comunicación existente para actualizarla como vista
-        var comunicationToUpdate =
+        var comunicationToBeUpdated =
             controller.allComunications.
             firstWhereOrNull((element) => element.id == comunication.id);
 
-        if (comunicationToUpdate != null) {
+        if (comunicationToBeUpdated != null) {
           // Marca como vista la comunicación
           var updatedComunication =
-              comunicationToUpdate.copyWith(visto: true);
+              comunicationToBeUpdated.copyWith(visto: true);
 
           // Encontrar el índice del elemento original
           int index = controller
@@ -130,8 +130,8 @@ class ComunicationDetailController extends GetxController {
         }
 
         // Se añaden los archivos al controlador
-        if (comunication.archivos) {
-          files.value = detail.datos![0].archivos;
+        if (comunication.tieneArchivos == true) {
+          files.value = detail.datos![0].archivos ?? [];
         } else {
           files.value = [];
         }

@@ -98,7 +98,6 @@ class ListComunicationsWidget extends StatelessWidget {
                                 fechaComunicacion: DateTime.now(),
                                 tipo: "Comunicado",
                                 emisor: "Emisor de prueba",
-                                archivos: [],
                                 visto: false,
                               )
                             : list[index];

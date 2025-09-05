@@ -1,8 +1,9 @@
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_respuestas_response_model.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:logger/logger.dart';
+
 
 final _logger = Logger();
 

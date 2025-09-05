@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/helper.dart';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/modules/representative/class-activity-detail/widgets/shade_container_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
