@@ -261,6 +261,8 @@ class PersonalComunicationController extends GetxController {
     }
   }
 
+
+
   /// Añade una nueva comunicación a la lista en tiempo real
   ///
   /// [com] La comunicación a añadir
@@ -270,16 +272,6 @@ class PersonalComunicationController extends GetxController {
   /// la UI sin necesidad de recargar desde el servidor
   void addComunication(PersonalComunication com) {
     try {
-      _logger.i('''
-        📨 [ADD COMUNICATION] Procesando nueva comunicación:
-        📧 ID: ${com.idEncabezado}
-        🔍 isPersonal: ${com.isPersonal}
-        👤 Contexto controlador: PersonalComunicationController
-        📂 Asunto: "${com.asunto ?? "Sin asunto"}"
-        🎯 Estrategia: Agregar según contexto y filtros
-        Nuevo?: ${com.isRecibido ? "Sí" : "No"}
-      ''');
-
       bool agregadoAPersonal = false;
       bool agregadoARepresentante = false;
 
@@ -480,39 +472,6 @@ class PersonalComunicationController extends GetxController {
         token: dashboardController.modules.token,
       );
       if (response.ok ?? false) {
-        // 🐛 DEBUG: Respuesta del API para PERSONAL
-        _logger.w('''
-📥 RESPUESTA COMUNICACIONES PERSONAL:
- • Status: ${(response.ok ?? false) ? "✅ OK" : "❌ ERROR"}
- • Total comunicaciones recibidas: ${response.datos?.length ?? 0}
- • Observación: ${response.observacion ?? "Sin observación"}
- • Página actual: $pagePerso
-        ''');
-
-        if (response.datos?.isNotEmpty == true) {
-          // Debug de las primeras 3 comunicaciones para verificar clasificación
-          for (int i = 0; i < response.datos!.length && i < 3; i++) {
-            final comm = response.datos![i];
-            _logger.d('🔸 Comunicación $i:');
-            _logger.d('   • idEncabezado: ${comm.idEncabezado}');
-            _logger.d('   • idcategoria: ${comm.idcategoria}');
-            _logger.d('   • idemisor: ${comm.idemisor}');
-            _logger.d('   • isPersonal: ${comm.isPersonal}');
-            _logger.d('   • asunto: "${comm.asunto}"');
-            _logger.d('   • visto: ${comm.visto}');
-            _logger.d('   • tipoComunicacion: "${comm.tipoComunicacion}"');
-            _logger.d('   • categoria (backend): "${comm.categoria}"');
-            _logger
-                .d('     - categoriaCalculada: "${comm.categoriaCalculada}"');
-            _logger.d('     - isEnviado: ${comm.isEnviado}');
-            _logger.d('     - isRecibido: ${comm.isRecibido}');
-            _logger.d(
-                '     - ✅ USA campo categoria backend: ${comm.categoria != null}');
-            _logger.d(
-                '     - Fallback idemisor: ${comm.idemisor} vs ${GlobalMemory.to.institution.idpersona}');
-          }
-        }
-
         if (response.datos!.isNotEmpty) {
           if (pagePerso == 1) {
             comunicationsPerso.clear();
@@ -532,7 +491,7 @@ class PersonalComunicationController extends GetxController {
           noMoreDataPerso = true;
         }
       } else {
-        _logger.w('''
+        _logger.e('''
 ❌ RESPUESTA FALLIDA COMUNICACIONES PERSONAL:
  • Status: ❌ ERROR
  • Exit: ${response.exit}
