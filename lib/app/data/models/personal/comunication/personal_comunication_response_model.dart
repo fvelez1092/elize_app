@@ -176,16 +176,6 @@ class PersonalComunication {
     }
   }
 
-  static String getStringFromDynamic(dynamic value) {
-    if (value is String) {
-      return value;
-    } else if (value is int) {
-      return value.toString();
-    } else {
-      return "";
-    }
-  }
-
   static bool getBooleanFromString(dynamic value) {
     if (value is String) {
       return value == "1";
@@ -211,7 +201,7 @@ class PersonalComunication {
           ? null
           : List<MyFiles>.from(
               json["archivosDetalle"].map((x) => MyFiles.fromJson(x))),
-      detalle: PersonalComunication.getStringFromDynamic(json["detalle"]),
+      detalle: json["detalle"] ?? "",
       tieneArchivos: json["archivos"],
       borrador: json["borrador"],
       programado: json["programado"],
@@ -230,21 +220,20 @@ class PersonalComunication {
           ? []
           : List<ComunicacionesDetalle>.from(json["comunicaciones_detalle"]!
               .map((x) => ComunicacionesDetalle.fromJson(x))),
-      nombreReceptor:json["nombreReceptor"],
-      receptor: PersonalComunication.getStringFromDynamic(json["receptor"]),
+      nombreReceptor: json["nombreReceptor"],
+      receptor: json["receptor"] ?? "",
       totalReceptores: json["totalReceptores"],
       totalVistos: json["totalVistos"],
       totalNoVistos: json["totalNoVistos"],
       totalMovil: json["totalMovil"],
       totalWeb: json["totalWeb"],
-      categoria: PersonalComunication.getStringFromDynamic(json["categoria"]),
+      categoria: json["categoria"] ?? "",
       // idclasificacion: json["idclasificacion"],
       // clasificacion: json["clasificacion"],
       // forma: formaValues.map[json["forma"]]!,
-      prioridad: PersonalComunication.getStringFromDynamic(json["prioridad"]),
+      prioridad: json["prioridad"] ?? "",
       emisor: json["emisor"],
-      nombreChatPartner:
-          PersonalComunication.getStringFromDynamic(json["nombreChatPartner"]),
+      nombreChatPartner: json["nombreChatPartner"] ?? "",
       // rol: json["rol"],
       // cuandoComunicar: cuandoComunicarValues.map[json["cuando_comunicar"]]!,,
       fechaProgramacion: json["fechaProgramacion"] != null
@@ -290,20 +279,18 @@ class ComunicacionesDetalle {
 
   factory ComunicacionesDetalle.fromJson(Map<String, dynamic> json) =>
       ComunicacionesDetalle(
-        receptor: PersonalComunication.getStringFromDynamic(json["receptor"]),
+        receptor: json["receptor"] ?? "",
         fotoMatricula: json["fotoMatricula"] == null
             ? null
             : FotoMatricula.fromJson(json["fotoMatricula"]),
         idreceptor2: json["idreceptor2"], // Campo requerido por backend
-        receptor2: PersonalComunication.getStringFromDynamic(json["receptor2"]),
-        cursoParalelo:
-            PersonalComunication.getStringFromDynamic(json["cursoParalelo"]),
+        receptor2: json["receptor2"] ?? "",
+        cursoParalelo: json["cursoParalelo"] ?? "",
         visto: json["visto"],
         fechaVisto: json["fechaVisto"] == null
             ? null
             : DateTime.tryParse(json["fechaVisto"]),
-        vistoPlataforma:
-            PersonalComunication.getStringFromDynamic(json["vistoPlataforma"]),
+        vistoPlataforma: json["vistoPlataforma"] ?? "",
       );
 }
 
@@ -321,11 +308,10 @@ class FotoMatricula {
   });
 
   factory FotoMatricula.fromJson(Map<String, dynamic> json) => FotoMatricula(
-        nombre: PersonalComunication.getStringFromDynamic(json["nombre"]),
-        nuevoNombre:
-            PersonalComunication.getStringFromDynamic(json["nuevo_nombre"]),
-        thumbnail: PersonalComunication.getStringFromDynamic(json["thumbnail"]),
-        path: PersonalComunication.getStringFromDynamic(json["path"]),
+        nombre: json["nombre"] ?? "",
+        nuevoNombre: json["nuevo_nombre"] ?? "",
+        thumbnail: json["thumbnail"] ?? "",
+        path: json["path"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
