@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/helper.dart';
-import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
+import 'package:elize/app/data/models/student/comunication/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
 import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
 import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';

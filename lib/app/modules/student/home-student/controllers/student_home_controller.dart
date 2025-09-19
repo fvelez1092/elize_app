@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
-import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
+import 'package:elize/app/data/models/student/comunication/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/representative/activitie_pending_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';

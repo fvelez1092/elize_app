@@ -9,7 +9,7 @@ import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
-import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
+import 'package:elize/app/data/models/student/comunication/student_comunications_response_model.dart';
 import 'package:elize/app/modules/utils/utils.dart';
 
 NotificationResponseModel notificationResponseModelFromJson(String str) =>

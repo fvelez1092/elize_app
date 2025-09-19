@@ -62,8 +62,6 @@ class StudentComunication {
   bool? visto;
   List<MyFiles>? archivos;
   bool? tieneArchivos;
-
-
   bool? respuesta;
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
@@ -94,5 +92,5 @@ class StudentComunication {
         fechaCaducidad: json["fechaCaducidad"] != null
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
-      );
+  );
 }
