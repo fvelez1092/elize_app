@@ -86,14 +86,9 @@ class PersonalComunicationChatView
   /// Construye la estructura principal del chat
   /// Utiliza un Scaffold con Column que contiene AppBar, Lista de mensajes e Input
   Column base() {
-    // controller.comunication.isEnviado?
-    //               controller.comunication.receptor ?? "Comunicación"
-    //               : controller.comunication.emisor.isNotNullOrEmpty
-    //                   ? controller.comunication.emisor!
-    //                   : controller.partnerName.value,
-
+    
     String getNombreDelChat(PersonalComunicationChatController controller) {
-      if (controller.comunication.isEnviado) {
+      if (controller.comunication.categoria!.toLowerCase().contains('enviado')) {
         if (controller.partnerName.value.isNotNullOrEmpty) {
           return controller.partnerName.value;
         }

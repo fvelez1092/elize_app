@@ -1,6 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/helper.dart';
-import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
+import 'package:elize/app/data/models/student/comunication/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
 import 'package:elize/app/modules/student/comunications/controllers/student_comunications_controller.dart';
 import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
@@ -15,7 +16,7 @@ var logger = Logger();
 
 class StudentComunicationDetailController extends GetxController {
   late StudentComunication comunication;
-  List files = [];
+  List<MyFiles> files = [];
   late StudentComunicationProvider scp;
   final isLoading = true.obs;
 
@@ -28,13 +29,7 @@ class StudentComunicationDetailController extends GetxController {
     super.onInit();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
   Future<void> getDetail() async {
-    // await GlobalMemory.to.removeNotification();
     try {
       final conecction = ConnectionSubscriptionController.to.status.value;
       if (conecction == ConnecctionStatus.offline) {
@@ -51,40 +46,35 @@ class StudentComunicationDetailController extends GetxController {
         idPersonaEstudiante:
             dashboardController.representativeSelected!.idpersonaEstudiante,
         idPersonaRepresentante: GlobalMemory.to.institution.idpersona,
-        // idemisor: comunication.idEmisor!,
         token: dashboardController.modules.token,
         idcomunicacion: comunication.id!,
       );
 
       if (detail.ok) {
-        comunication.emisor = detail.datos![0].emisor;
-        comunication.detalle = detail.datos![0].detalle;
-        files = detail.datos![0].archivos;
-        comunication.idEmisor = detail.datos![0].idEmisor;
 
-        var comunicationToRemove = Get.find<StudentHomeController>()
-            .dontReadComunications
-            .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationToRemove != null) {
-          Get.find<StudentHomeController>().dontReadComunications.remove(
-                comunicationToRemove,
-              );
-        }
+        // Extraer una sola vez el detalle{}
+         final datos = detail.datos;
+        final detalleComunicacion = datos!.first;
 
-        var comunicationComunicationToRemove =
-            Get.find<StudentComunicationsController>()
-                .comunicationsDontRead
-                .firstWhereOrNull((element) => element.id == comunication.id);
-        if (comunicationComunicationToRemove != null) {
-          Get.find<StudentComunicationsController>()
-              .comunicationsDontRead
-              .remove(comunicationComunicationToRemove);
-        }
+        // Actualizar `comunication`
+        comunication
+          ..emisor = detalleComunicacion.emisor
+          ..detalle = detalleComunicacion.detalle
+          ..idEmisor = detalleComunicacion.idEmisor;
 
-        // Se añaden los archivos al controlador
-        if (comunication.archivos) {
-          files = detail.datos![0].archivos;
-        }
+        // Archivos
+        // Si `files` es RxList, usa .value; si no, ver nota.
+        files = detalleComunicacion.archivos ?? const [];
+
+        // Evitar `firstWhereOrNull` + `remove` (dos pasadas); usa removeWhere (una pasada)
+        final studentHome = Get.find<StudentHomeController>();
+        final studentComms = Get.find<StudentComunicationsController>();
+
+        studentHome.dontReadComunications
+            .removeWhere((e) => e.id == comunication.id);
+
+        studentComms.comunicationsDontRead
+            .removeWhere((e) => e.id == comunication.id);
 
       } else {
         if (detail.exit == true && GlobalMemory.to.isLogout == false) {
@@ -95,7 +85,8 @@ class StudentComunicationDetailController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(s);
+        logger.e(e);
+        logger.e(s);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
     } finally {

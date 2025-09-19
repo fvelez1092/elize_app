@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
-import 'package:elize/app/data/models/student/comunications/student_comunications_response_model.dart';
+import 'package:elize/app/data/models/student/comunication/student_comunications_response_model.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -74,25 +74,17 @@ class StudentComunicationWidget extends StatelessWidget {
               Expanded(child: _buildDate()),
               Row(
                 children: [
-                  if (comunication.respuesta ?? false)
-                    // const SizedBox(width: 5),
+                  if (comunication.respuesta ?? false)...[
                     Icon(
                       Icons.chat_outlined,
-                      // color: comunication.prioridadComunicacion ==
-                      //         PrioridadComunicacion.urgente
-                      //     ? Get.theme.colorScheme.onError
-                      //     : ColorsApp.warning,
                       size: Get.height < 700
                           ? 13
                           : Get.height < 750
                               ? 15
                               : 18,
                     ),
-                  if ((comunication.archivos is bool &&
-                          comunication.archivos) ||
-                      (comunication.archivos is List &&
-                          comunication.archivos.isNotEmpty))
-                    // rotate 90 degree
+                    ],
+                  if (comunication.tieneArchivos ?? false)...[
                     Transform.rotate(
                       angle: 215 * 3.14 / 180,
                       child: Icon(
@@ -103,13 +95,10 @@ class StudentComunicationWidget extends StatelessWidget {
                             : Get.height < 750
                                 ? 15
                                 : 18,
-                        // bold
-                        // fontWeight: FontWeight.bold,
                       ),
-                    ),
-                  if (comunication.prioridadComunicacion !=
-                      PrioridadComunicacion.normal)
-                    // const SizedBox(width: 5),
+                    )
+                    ],
+                  if (comunication.prioridadComunicacion != PrioridadComunicacion.normal) ...[
                     Icon(
                       comunication.prioridadComunicacion ==
                               PrioridadComunicacion.urgente
@@ -124,7 +113,8 @@ class StudentComunicationWidget extends StatelessWidget {
                           : Get.height < 750
                               ? 15
                               : 18,
-                    ),
+                    )
+                  ],
                 ],
               ),
             ],

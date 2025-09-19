@@ -66,9 +66,7 @@ class NewComunicationWidget extends StatelessWidget {
 
                 Row(
                   children: [
-                    if (comunication!.archivos is bool
-                        ? comunication!.archivos
-                        : comunication!.archivos.isNotEmpty)
+                    if (comunication!.tieneArchivos == true)...[
 
                       // rotate 90 degree
                       Transform.rotate(
@@ -81,6 +79,7 @@ class NewComunicationWidget extends StatelessWidget {
                           // fontWeight: FontWeight.bold,
                         ),
                       ),
+                    ],
                     if (comunication!.prioridadComunicacion !=
                         PrioridadComunicacion.normal)
                       // const SizedBox(width: 5),

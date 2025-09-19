@@ -1,6 +1,6 @@
 
 import 'dart:convert';
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 
 // Útil si la API a veces envía enteros como string.
 int _parseInt(dynamic value, {required String fieldName}) {

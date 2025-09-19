@@ -1,8 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_filter_comunication_response_model.dart';
-import 'package:elize/app/helpers/error_management_helper.dart';
-import 'package:elize/app/helpers/api_constants.dart';
+// import 'package:elize/app/helpers/error_management_helper.dart';
+// import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
+
+import '../../../../helper.dart';
 
 /// Provider para gestionar los filtros de comunicaciones del módulo Representante
 ///

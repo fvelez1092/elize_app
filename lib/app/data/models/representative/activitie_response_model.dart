@@ -1,3 +1,5 @@
+import 'package:elize/app/data/models/global/my_files.dart';
+
 class ActivitieResponse {
   bool ok;
   bool? exit;
@@ -241,49 +243,4 @@ class DetalleMesaTrabajo {
 List<MyFiles> filesFromJson(Map<String, dynamic> json) =>
     List<MyFiles>.from(json.values.map((x) => MyFiles.fromJson(x)));
 
-class MyFiles {
-  MyFiles({
-    required this.nombre,
-    required this.nuevoNombre,
-    required this.path,
-    this.correccion,
-    this.comentario,
-    required this.size,
-  });
 
-  String nombre;
-  String nuevoNombre;
-  String path;
-  int? correccion;
-  String? comentario;
-  bool eliminado = false;
-  int size;
-
-  factory MyFiles.fromJson(Map<String, dynamic> json) => MyFiles(
-        nombre: MyFiles.getStringFromDynamic(json["nombre"]),
-        nuevoNombre: MyFiles.getStringFromDynamic(json["nuevo_nombre"]),
-        path: MyFiles.getStringFromDynamic(json["path"]),
-        correccion: json["correccion"],
-        comentario: MyFiles.getStringFromDynamic(json["comentario"]),
-        size: json["size"] ?? json["tamano"] ?? 0,
-      );
-
-  static String getStringFromDynamic(dynamic value) {
-    if (value == null) return "";
-    if (value is String) {
-      return value;
-    } else if (value is int) {
-      return value.toString();
-    } else {
-      return "";
-    }
-  }
-// IMPORTANTE PARA QUE HAGA EL POST
-  Map<String, dynamic> toJson() => {
-        "nombre": nombre,
-        "nuevo_nombre": nuevoNombre,
-        "path": path,
-        "eliminado": eliminado,
-        "size": size,
-      };
-}

@@ -3,8 +3,7 @@
 //     final institutionalRepositoryResponseModel = institutionalRepositoryResponseModelFromJson(jsonString);
 
 import 'dart:convert';
-
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 
 InstitutionalRepositoryResponseModel institutionalRepositoryResponseModelFromJson(String str) =>
     InstitutionalRepositoryResponseModel.fromJson(json.decode(str));

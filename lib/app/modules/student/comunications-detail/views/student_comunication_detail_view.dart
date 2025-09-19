@@ -9,9 +9,8 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
-import 'package:skeletonizer/skeletonizer.dart';
-// ignore: depend_on_referenced_packages
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 // import 'package:flutter_html/flutter_html.dart';
 
@@ -21,26 +20,8 @@ class StudentComunicationDetailView
     extends GetView<StudentComunicationDetailController> {
   const StudentComunicationDetailView({super.key});
 
-  // void _loadHistory() async {
-  //   final history = controller.comunication.respuestas!.map((m) => ChatMessage(
-  //       fn: controller.fn,
-  //       idMessage: m.id!,
-  //       nombre: m.nombres ?? "desconocido",
-  //       isMyMessage: m.respuestaDocente == true ? false : true,
-  //       text: m.comentario ?? "no se encontro el mensaje",
-  //       animationController: AnimationController(vsync: this, duration: const Duration(milliseconds: 300))..forward()));
-  //   // setState(() {
-  //   // messagesWidget.insertAll(0, history);
-  //   for (var element in history) {
-  //     controller.messagesWidget.insert(0, element);
-  //   }
-  //   // });
-  // }
-
   @override
   Widget build(BuildContext context) {
-    // final controller =
-    //     Get.put<ComunicationDetailController>(ComunicationDetailController());
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -72,148 +53,18 @@ class StudentComunicationDetailView
                 text: "Comunicación",
                 showChangeRepresentative: false,
               ),
-              // const SizedBox(height: 10),
-              // !(controller.comunication.respuesta ?? false)
-              // ?
               Expanded(child: containerMain()),
-              // : Container(
-              //     margin: EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
-              //     // height: Get.height - 180,
-              //     child: ExpansionTile(
-              //         // maintainState: false,
-              //         initiallyExpanded: true,
-              //         // controller: controller.controllerExpantioTile,
-              //         title: Text(
-              //             'tipo: ${controller.comunication.tipoComunicacion} asunto : ${controller.comunication.asunto!}'),
-              //         children: [
-              //           Container(
-              //               constraints:
-              //                   BoxConstraints(maxHeight: Get.height < 730 ? Get.height / 4 : Get.height / 3),
-              //               child: SingleChildScrollView(child: widgetDetail()))
-              //         ]),
-              //   ),
-              // Expanded(
-              //   child: Obx(
-              //     () => !controller.isLoading.value && controller.messagesWidget.isNotEmpty
-              //         ? ListView.builder(
-              //             physics: const BouncingScrollPhysics(),
-              //             itemCount: controller.messagesWidget.length,
-              //             reverse: true,
-              //             itemBuilder: (_, i) => controller.messagesWidget[i],
-              //           )
-              //         : const SizedBox.shrink(),
-              //   ),
-              // ),
-
-              // controller.comunication.respuesta!
-              //     ? InputBoxChatWidget(
-              //         onTap: () {
-              //           controller.controllerExpantioTile.collapse();
-              //         },
-              //         focusNode: controller.fn,
-              //         handleSubmitted: (value) async {
-              //           controller.fn.unfocus();
-              //           controller.messagesWidget.insert(
-              //               0,
-              //               ChatMessage(
-              //                   fn: controller.fn,
-              //                   idMessage: 0,
-              //                   nombre: dashboardController.modules.nombresUsuario,
-              //                   isMyMessage: true,
-              //                   text: value,
-              //                   animationController:
-              //                       AnimationController(vsync: this, duration: const Duration(milliseconds: 300))
-              //                         ..forward()));
-              //           var valid = await controller.sendComunication(value);
-              //           if (!valid) {
-              //             controller.messagesWidget.removeAt(0);
-              //             // messagesWidget.refresh();
-              //           }
-              //         })
-              //     : const SizedBox.shrink()
             ],
           ),
         ),
-        // floatingActionButton: Obx(
-        //   () => !controller.showTextArea.value &&
-        //           controller.comunication.respuesta
-        //       ? FloatingActionButton(
-        //           onPressed: () async {
-        //             controller.showTextArea.value = true;
-        //             await 0.1.delay();
-        //             scrollcontroller.animateTo(
-        //                 scrollcontroller.position.maxScrollExtent,
-        //                 duration: const Duration(milliseconds: 200),
-        //                 curve: Curves.ease);
-        //           },
-        //           child: Icon(
-        //             Icons.edit_outlined,
-        //             color: Get.theme.primaryColor,
-        //           ),
-        //         )
-        //       : const SizedBox.shrink(),
-        // ),
       ),
     );
   }
 
   BodyWidget containerMain() {
     return BodyWidget(
-      // sc: scrollcontroller,
-      // reverse: true,
       children: [
         widgetDetail(),
-
-        // Obx(() => controller.showTextArea.value
-        //     ? Column(
-        //         // mainAxisSize: MainAxisSize.max,
-        //         // mainAxisAlignment: MainAxisAlignment.start,
-        //         crossAxisAlignment: CrossAxisAlignment.start,
-        //         children: [
-        //           const SizedBox(
-        //             height: 10,
-        //           ),
-        //           Text(
-        //             "Escribe tu respuesta:",
-        //             style: TextStyle(
-        //               fontSize: Get.height < 750 ? 12 : 14,
-        //               // letterSpacing: 1,
-        //               color: Get.theme.colorScheme.primaryContainer,
-        //               fontWeight: FontWeight.w700,
-        //             ),
-        //           ),
-        //           const SizedBox(
-        //             height: 10,
-        //           ),
-
-        //           const SizedBox(
-        //             height: 10,
-        //           ),
-        //           Row(
-        //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //             // mainAxisSize: MainAxisSize.max,
-        //             children: [
-        //               MyButtonWidget(
-        //                 onPressed: () {
-        //                   controller.textResponseController.clear();
-        //                   controller.showTextArea.value = false;
-        //                 },
-        //                 text: "cancelar",
-        //                 width: Get.width / 3,
-        //               ),
-        //               MyButtonWidget(
-        //                 onPressed: controller.sentComunication,
-        //                 text: "enviar",
-        //                 width: Get.width / 3,
-        //               ),
-        //             ],
-        //           ),
-        //           const SizedBox(
-        //             height: 20,
-        //           ),
-        //         ],
-        //       )
-        //     : const SizedBox.shrink())
       ],
     );
   }
@@ -230,32 +81,36 @@ class StudentComunicationDetailView
             // letterSpacing: 1,
           ),
         ),
-
+        SizedBox(height: Get.height < 750 ? 5 : 7),
+        Text(
+          "REMITENTE: ",
+          style: TextStyle(
+            fontSize: Get.height < 750 ? 11 : 13,
+            color: Get.theme.colorScheme.primaryContainer,
+            fontWeight: FontWeight.bold,
+            // letterSpacing: 1,
+          ),
+        ),
+        SizedBox(height: Get.height < 750 ? 5 : 7),
         Obx(
-          () => !controller.isLoading.value &&
-                  controller.comunication.emisor != null
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  SizedBox(height: Get.height < 750 ? 5 : 7),
-                  Text(
-                    "REMITENTE: ",
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 11 : 13,
-                      color: Get.theme.colorScheme.primaryContainer,
-                      fontWeight: FontWeight.bold,
-                      // letterSpacing: 1,
-                    ),
+          () => controller.isLoading.value
+              ? Skeletonizer(
+                  enabled: true,
+                  child: Container(
+                    height: Get.height < 750 ? 11 : 13,
+                    width: Get.width * 0.6,
+                    color: Colors.grey,
                   ),
-                  Text(
-                    controller.comunication.emisor ?? '',
-                    style: TextStyle(
-                      fontSize: Get.height < 750 ? 11 : 13,
-                      // letterSpacing: 1,
-                      color: ColorsApp.titleDrawer,
-                      // fontWeight: FontWeight.w600,
-                    ),
-                  )
-                ])
-              : const SizedBox.shrink(),
+                )
+              : controller.comunication.emisor != null
+                  ? Text(
+                      controller.comunication.emisor ?? '',
+                      style: TextStyle(
+                        fontSize: Get.height < 750 ? 11 : 13,
+                        color: ColorsApp.titleDrawer,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
         ),
         SizedBox(height: Get.height < 750 ? 5 : 7),
 

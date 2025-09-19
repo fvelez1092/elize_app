@@ -3,8 +3,7 @@
 //     final justificationResponseModel = justificationResponseModelFromJson(jsonString);
 
 import 'dart:convert';
-
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 
 JustificationResponseModel justificationResponseModelFromJson(String str) =>
     JustificationResponseModel.fromJson(json.decode(str));
