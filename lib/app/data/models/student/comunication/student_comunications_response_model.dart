@@ -1,4 +1,4 @@
-import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/models/global/enum_prioridad_comunicacion.dart';
 
 class StudentComunicationResponse {
@@ -43,11 +43,12 @@ class StudentComunication {
     this.fechaComunicacion,
     this.prioridadComunicacion,
     this.visto,
-    this.archivos,
     this.respuesta,
     this.idEmisor,
     this.enviarRespuesta,
     this.fechaCaducidad,
+    this.tieneArchivos,
+    this.archivos,
   });
 
   int? id;
@@ -59,18 +60,15 @@ class StudentComunication {
   DateTime? fechaComunicacion;
   PrioridadComunicacion? prioridadComunicacion;
   bool? visto;
-  dynamic archivos;
+  List<MyFiles>? archivos;
+  bool? tieneArchivos;
   bool? respuesta;
   bool? enviarRespuesta;
   DateTime? fechaCaducidad;
 
   factory StudentComunication.fromJson(Map<String, dynamic> json) =>
       StudentComunication(
-        id: json["id"] == null
-            ? null
-            : json["id"] is int
-            ? json["id"]
-            : int.parse(json["id"]),
+        id: json["id"],
         idEmisor: json["idemisor"],
         asunto: json["asunto"],
         emisor: json["emisor"],
@@ -83,10 +81,9 @@ class StudentComunication {
             ? prioridadComunicacionValues.map[json["prioridad_comunicacion"]]!
             : null,
         visto: json["visto"] ?? false,
+        tieneArchivos: (json["tiene_archivos"] as bool?) ?? false,
         archivos: json["archivos"] == null
-            ? null
-            : json["archivos"] is bool
-            ? json["archivos"]
+            ? []
             : List<MyFiles>.from(
                 json["archivos"].map((x) => MyFiles.fromJson(x)),
               ),
@@ -95,58 +92,5 @@ class StudentComunication {
         fechaCaducidad: json["fechaCaducidad"] != null
             ? DateTime.tryParse(json["fechaCaducidad"])
             : null,
-      );
-}
-
-class DetalleComunicacion {
-  DetalleComunicacion({
-    required this.id,
-    required this.emisor,
-    required this.asunto,
-    required this.tipoComunicacion,
-    required this.detalle,
-    required this.comunicado,
-    required this.fechaComunicacion,
-    required this.prioridadComunicacion,
-    required this.visto,
-    required this.archivos,
-  });
-
-  int id;
-  String emisor;
-  String asunto;
-  String tipoComunicacion;
-  String detalle;
-  String comunicado;
-  DateTime fechaComunicacion;
-  String prioridadComunicacion;
-  bool visto;
-  String archivos;
-
-  factory DetalleComunicacion.fromJson(Map<String, dynamic> json) =>
-      DetalleComunicacion(
-        id: json["id"],
-        emisor: json["emisor"],
-        asunto: json["asunto"],
-        tipoComunicacion: json["tipo_comunicacion"],
-        detalle: json["detalle"],
-        comunicado: json["comunicado"],
-        fechaComunicacion: DateTime.parse(json["fecha_comunicacion"]),
-        prioridadComunicacion: json["prioridad_comunicacion"],
-        visto: json["visto"],
-        archivos: json["archivos"],
-      );
-
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "emisor": emisor,
-    "asunto": asunto,
-    "tipo_comunicacion": tipoComunicacion,
-    "detalle": detalle,
-    "comunicado": comunicado,
-    "fecha_comunicacion": fechaComunicacion.toIso8601String(),
-    "prioridad_comunicacion": prioridadComunicacion,
-    "visto": visto,
-    "archivos": archivos,
-  };
+  );
 }

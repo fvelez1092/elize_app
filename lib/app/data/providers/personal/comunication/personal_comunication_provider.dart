@@ -68,25 +68,9 @@ class PersonalComunicationProvider extends GetConnect {
       }
     };
 
-    // Configurar URL base y timeout
-    _configureBaseUrl();
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
     httpClient.timeout = const Duration(seconds: timeout);
-  }
-
-  /// Configura la URL base del cliente HTTP
-  void _configureBaseUrl() {
-    final apiUrl = GlobalMemory.to.apiUrl;
-    if (apiUrl.isEmpty) {
-      // Usar URL por defecto como fallback
-      httpClient.baseUrl = 'https://api.elize.com.ec$comunicationPersonalUrl';
-    } else {
-      httpClient.baseUrl = apiUrl + comunicationPersonalUrl;
-    }
-  }
-
-  /// Reconfigura la URL base del cliente HTTP (útil si apiUrl cambia dinámicamente)
-  void reconfigureBaseUrl() {
-    _configureBaseUrl();
+    super.onInit();
   }
 
   /// Obtiene la lista de comunicaciones con filtros aplicados
@@ -168,7 +152,7 @@ class PersonalComunicationProvider extends GetConnect {
     try {
       final url =
           '/detalle?idEncabezado=$idEncabezado&isPersonal=$isPersonal&idCategoria=$idCategoria&idemisor=$idemisor';
-      _logger.w("La url que se envía: $url");
+
       final response = await get(
         url,
         headers: {"x-access-token": token},

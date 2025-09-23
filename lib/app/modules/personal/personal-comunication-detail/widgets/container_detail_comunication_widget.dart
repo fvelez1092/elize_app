@@ -36,13 +36,11 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
       color: Get.theme.colorScheme.primaryContainer);
   @override
   Widget build(BuildContext context) {
-
     var esEnviado =
         controller.getComunication.categoria?.toLowerCase() == "enviados";
+    var totalVistos = controller.getComunication.totalVistos ?? 0;
 
-    bool mostrarTotalVistos = controller.getComunication.totalVistos != null &&
-        controller.getComunication.totalVistos != 0 &&
-        !controller.getComunication.isRecibido;
+    bool mostrarTotalVistos = totalVistos != 0 && esEnviado;
 
     return InteractiveViewer(
       boundaryMargin: const EdgeInsets.all(5.0),
@@ -214,27 +212,45 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
             SizedBox(height: Get.height < 750 ? 3 : 5),
             Obx(
               () => Skeletonizer(
-                  enabled: loading.value,
-                  child: SelectionArea(
-                    child: HtmlWidget(
-                      controller.getComunication.detalle ?? "sin detalle",
-                      textStyle: style,
-                    ),
-                  )),
+                enabled: loading.value,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: Get.height < 750 ? 16 : 18, // Altura mínima igual a una línea de texto
+                  ),
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: loading.value
+                        ? Text(
+                            "Cargando detalle de la comunicación...", // Texto para que el skeleton sea visible
+                            style: style,
+                          )
+                        : (controller.getComunication.detalle == null ||
+                                controller.getComunication.detalle!.trim().isEmpty)
+                            ? SizedBox(
+                                height: Get.height < 750 ? 16 : 18, // Espacio mínimo si no hay detalle
+                              )
+                            : SelectionArea(
+                                child: HtmlWidget(
+                                  controller.getComunication.detalle!,
+                                  textStyle: style,
+                                ),
+                              ),
+                  ),
+                ),
+              ),
             ),
-            // archjivos
-            // ...itemValue(title: "Archivos:", value: "Archivo de la comunicación"),
-            if ((controller.getComunication.archivos ?? false)) ...[
+                
+            if ((controller.getComunication.tieneArchivos ?? false)) ...[
               SizedBox(height: Get.height < 750 ? 7 : 10),
               Text("Archivos:", style: style2),
               SizedBox(height: Get.height < 750 ? 3 : 5),
               Obx(
                 () => Skeletonizer(
                   enabled: loading.value,
-                  child: controller.getComunication.archivosDetalle == null
+                  child: controller.getComunication.archivos == null
                       ? Text("sin archivos", style: style)
                       : Wrap(
-                          children: controller.getComunication.archivosDetalle!
+                          children: controller.getComunication.archivos!
                               .map(
                                 (element) => FileHtmlWidget(
                                   name: element.nombre,

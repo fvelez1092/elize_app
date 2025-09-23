@@ -154,7 +154,7 @@ Visto: ${com?.visto}
                 //     (comunication.archivos is List && comunication.archivos.isNotEmpty))
 
                 // rotate 90 degree
-                if (com?.archivos ?? false)
+                if (com?.tieneArchivos ?? false)
                   Transform.rotate(
                     angle: 215 * 3.14 / 180,
                     child: Icon(
