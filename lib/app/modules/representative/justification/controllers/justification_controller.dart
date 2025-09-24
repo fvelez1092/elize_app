@@ -4,6 +4,7 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/providers/representative/justification_provider.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
@@ -725,7 +726,7 @@ Stack: $st
 
     // Si no empieza con http, agregar la base URL
     if (!fileUrl.startsWith('http')) {
-      fileUrl = '$filesUrl/$fileUrl';
+      fileUrl = '${ApiConfig.filesUrl}/$fileUrl';
     }
 
     return Column(

@@ -55,7 +55,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
           //                 fit: BoxFit.cover,
           //               )
           //             : Image.network(
-          //                 "$filesUrl/${student!.image!.path}",
+          //                 "${ApiConfig.filesUrl}/${student!.image!.path}",
           //                 fit: BoxFit.cover,
           //               ),
           //       )

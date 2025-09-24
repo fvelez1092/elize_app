@@ -1,4 +1,4 @@
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
@@ -71,7 +71,7 @@ void pickCameraImage(
 }
 
 Future<void> launchUrlU(String url) async {
-  var uri = Uri.parse('$filesUrl/$url');
+  var uri = Uri.parse('${ApiConfig.filesUrl}/$url');
   if (!await launchUrl(
     uri,
     browserConfiguration: const BrowserConfiguration(showTitle: true),

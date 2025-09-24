@@ -1,4 +1,4 @@
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -40,7 +40,7 @@ class MyStudentInfoWidget extends StatelessWidget {
                           fadeInCurve: Curves.easeIn,
                           placeholder: "assets/images/icon-elize-sinfondo.png",
                           fit: BoxFit.cover,
-                          image: "$filesUrl/$rutaFoto",
+                          image: "${ApiConfig.filesUrl}/$rutaFoto",
                           height: Get.height < 750 ? 50 : 54,
                           width: Get.height < 750 ? 50 : 54,
                           imageErrorBuilder: (context, error, stackTrace) {

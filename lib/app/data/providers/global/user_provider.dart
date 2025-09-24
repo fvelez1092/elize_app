@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 import 'package:password_hash_plus/password_hash_plus.dart';
 
@@ -35,7 +35,7 @@ class UserProvider extends GetConnect {
         );
       }
     };
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<LoginResponse> login({required email, required password}) async {
@@ -46,7 +46,7 @@ class UserProvider extends GetConnect {
     };
     ////print(body);
     final response =
-        await post('${GlobalMemory.to.apiUrl + userUrl}/acceder', body);
+        await post('${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user}/acceder', body);
     // //print(response.body);
 
     return response.body;
@@ -58,9 +58,9 @@ class UserProvider extends GetConnect {
     required String serie,
     required String token,
   }) async {
-    // await post('${GlobalMemory.to.apiUrl + userUrl + (GlobalMemory.to.isPersonal ? "/personal" :GlobalMemory.to.isStudent ? "/estudiante" : "")}/salir', {
+    // await post('${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user + (GlobalMemory.to.isPersonal ? "/personal" :GlobalMemory.to.isStudent ? "/estudiante" : "")}/salir', {
     await post(
-        '${GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? studentUserUrl : userUrl)}/salir',
+        '${GlobalMemory.to.apiUrl + (GlobalMemory.to.isStudent ? StudentEndpoints.user : RepresentativeEndpoints.user)}/salir',
         {
           'idinstitucion': idinstitucion,
           'idpersona': idpersona,
@@ -78,7 +78,7 @@ class UserProvider extends GetConnect {
     required String messageError,
     required String token,
   }) async {
-    post('${GlobalMemory.to.apiUrl + userUrl}/errores', {
+    post('${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user}/errores', {
       'proceso': proceso,
       'action': action,
       'message_error': messageError,
@@ -93,7 +93,7 @@ class UserProvider extends GetConnect {
     };
     ////print(body);
     final response = await post(
-        '${GlobalMemory.to.apiUrl + userUrl}/recuperar-contrasena', body);
+        '${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user}/recuperar-contrasena', body);
     // //print(response.body);
 
     return response.body;
@@ -116,7 +116,7 @@ class UserProvider extends GetConnect {
     };
     ////print(body);
     final response = await post(
-        '${GlobalMemory.to.apiUrl + userUrl}/cambiar_contrasena', body);
+        '${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user}/cambiar_contrasena', body);
     // //print(response.body);
 
     return response.body;
@@ -132,7 +132,7 @@ class UserProvider extends GetConnect {
       required bool isPersonal,
       required bool isStudent}) async {
     var response = await post(
-      '${GlobalMemory.to.apiUrl + (isPersonal ? personalUserUrl : isStudent ? studentUserUrl : ("$userUrl/representante"))}/sugerencias',
+      '${GlobalMemory.to.apiUrl + (isPersonal ? PersonalEndpoints.user : isStudent ? StudentEndpoints.user : ("$RepresentativeEndpoints.user/representante"))}/sugerencias',
       {
         'sugerencia': sugerencia,
         'idpersona': idpersona,
@@ -150,7 +150,7 @@ class UserProvider extends GetConnect {
 
   Future<Map> getData({required String token}) async {
     final response =
-        await get('${GlobalMemory.to.apiUrl + userUrl}/datos', headers: {
+        await get('${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user}/datos', headers: {
       'authorization': 'bearer $token',
     });
     return response.body;

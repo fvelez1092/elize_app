@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/version_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class VersionProvider extends GetConnect {
@@ -15,7 +15,7 @@ class VersionProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<VerionResponseModel> getVersions({
@@ -26,7 +26,7 @@ class VersionProvider extends GetConnect {
     required String token,
   }) async {
     var response = await get(
-      '${(isPersonal ? personalUserUrl : isStudent ? studentUserUrl : ("$userUrl/representante"))}/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
+      '${(isPersonal ? PersonalEndpoints.user : isStudent ? StudentEndpoints.user : (RepresentativeEndpoints.user))}/mostrar-versiones?idpersona_estudiante=$idpersonaEstudiante&idrol=$idrol',
       headers: {
         "x-access-token": token,
       },

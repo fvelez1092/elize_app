@@ -2,10 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-// import 'package:elize/app/helpers/error_management_helper.dart';
-// import 'package:elize/app/helpers/api_constants.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
+import 'package:elize/app/helpers/error_management_helper.dart';
 import 'package:get/get.dart';
 import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/helpers/logger_profile.dart';
@@ -36,10 +34,7 @@ class ComunicationProvider extends GetConnect {
   @override
   void onInit() {
     // Configurar URL base específica para representantes
-    httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent
-            ? studentComunicationUrl
-            : comunicationRepresentanteUrl);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + RepresentativeEndpoints.communication;
     // httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationRepresentanteUrl;
     httpClient.timeout = Duration(seconds: ApiConfig.timeout);
     super.onInit();

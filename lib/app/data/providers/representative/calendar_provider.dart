@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/calendar_model_response.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class CalendarProvider extends GetConnect {
@@ -14,8 +14,8 @@ class CalendarProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentCalendarUrl : calendarUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+        (GlobalMemory.to.isStudent ? StudentEndpoints.calendar : RepresentativeEndpoints.calendar);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<CalendarResponseModel> getEvents(

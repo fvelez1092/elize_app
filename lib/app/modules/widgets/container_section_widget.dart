@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -47,7 +47,7 @@ class ContainerSectionWidget extends StatelessWidget {
             ? DecorationImage(
                 colorFilter: ColorFilter.mode(
                     Colors.black.withOpacity(0.9), BlendMode.dstATop),
-                image: NetworkImage("$filesUrl/${file?.path}"),
+                image: NetworkImage("${ApiConfig.filesUrl}/${file?.path}"),
                 fit: BoxFit.cover,
               )
             : null,

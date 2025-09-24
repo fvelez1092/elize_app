@@ -1,23 +1,22 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_pending_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class ActivitiePendingProvider extends GetConnect {
   @override
   void onInit() {
-    httpClient.defaultDecoder = (map) {
-      // if (map['ok'] == true) {
-      return ActivitiePendingResponseModel.fromJson(map);
-      // }
 
-      // return User.fromJson(map);
+    httpClient.defaultDecoder = (map) {
+      return ActivitiePendingResponseModel.fromJson(map);
     };
+
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
         (GlobalMemory.to.isStudent
-            ? studentActivitiePendingUrl
-            : activitiePendingUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+            ? StudentEndpoints.pendingActivities
+            : RepresentativeEndpoints.pendingActivities);
+            
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<ActivitiePendingResponseModel> getActivitiesPending(

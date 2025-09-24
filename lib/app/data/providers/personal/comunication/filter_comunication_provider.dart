@@ -1,8 +1,8 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/filter_comunication_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 
 /// Provider para gestionar filtros de comunicaciones del personal
 ///
@@ -12,17 +12,8 @@ import 'package:logger/logger.dart';
 /// Los filtros incluyen categorías, tipos, prioridades y otros
 /// criterios de búsqueda específicos de la institución.
 class FilterComunicationProvider extends GetConnect {
-  // Logger para debug
-  final Logger _logger = Logger(
-    printer: PrettyPrinter(
-      methodCount: 0,
-      errorMethodCount: 3,
-      lineLength: 80,
-      colors: true,
-      printEmojis: true,
-      printTime: true,
-    ),
-  );
+
+  final _logger = getLogger('FilterComunicationProvider');
 
   /// Configuración inicial del cliente HTTP
   @override
@@ -34,7 +25,7 @@ class FilterComunicationProvider extends GetConnect {
 
     // Configurar URL base y timeout
     _configureBaseUrl();
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   /// Configura la URL base del cliente HTTP
@@ -42,9 +33,9 @@ class FilterComunicationProvider extends GetConnect {
     final apiUrl = GlobalMemory.to.apiUrl;
     if (apiUrl.isEmpty) {
       // Usar URL por defecto como fallback
-      httpClient.baseUrl = 'https://api.elize.com.ec$comunicationPersonalUrl';
+      httpClient.baseUrl = 'https://api.elize.com.ec${PersonalEndpoints.communication}';
     } else {
-      httpClient.baseUrl = apiUrl + comunicationPersonalUrl;
+      httpClient.baseUrl = apiUrl + PersonalEndpoints.communication;
     }
   }
 

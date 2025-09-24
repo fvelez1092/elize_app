@@ -11,8 +11,6 @@
 // Las siguientes exportaciones mantienen compatibilidad temporal con el código existente.
 
 // Reexportaciones de los nuevos helpers
-export 'package:elize/app/helpers/authentication_helper.dart';
-export 'package:elize/app/helpers/error_management_helper.dart';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/modules_response_model.dart';
@@ -30,101 +28,101 @@ import 'package:elize/app/helpers/logger_profile.dart';
 
 final logger = getLogger('Helper');
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// CONFIGURACIÓN DE API Y URLS
-// ═══════════════════════════════════════════════════════════════════════════════
+// // ═══════════════════════════════════════════════════════════════════════════════
+// // CONFIGURACIÓN DE API Y URLS
+// // ═══════════════════════════════════════════════════════════════════════════════
 
-/// URLs base para las APIs del sistema
-///
-/// Configuración de endpoints para diferentes ambientes:
-/// - Test: Para desarrollo y pruebas
-/// - Producción: Para el ambiente live
-const String apiUrlTest = 'https://test.api.elize.com.ec';
-// const String apiUrlTest = 'http://192.168.100.214:3100';
-const String apiUrl = 'https://api.elize.com.ec';
-// const String apiUrl = 'http://192.168.100.214:3100';
+// /// URLs base para las APIs del sistema
+// ///
+// /// Configuración de endpoints para diferentes ambientes:
+// /// - Test: Para desarrollo y pruebas
+// /// - Producción: Para el ambiente live
+// const String apiUrlTest = 'https://test.api.elize.com.ec';
+// // const String apiUrlTest = 'http://192.168.100.214:3100';
+// const String apiUrl = 'https://api.elize.com.ec';
+// // const String apiUrl = 'http://192.168.100.214:3100';
 
-/// URL base para archivos y recursos estáticos
-const String filesUrl = 'https://storage.googleapis.com/elize-app';
+// /// URL base para archivos y recursos estáticos
+// const String filesUrl = 'https://storage.googleapis.com/elize-app';
 
-/// Configuración de timeouts y límites
-const int timeout = 60; // Timeout en segundos para requests HTTP
-int maxWeight = 30 * 1024 * 1024; // Peso máximo de archivos: 30MB
+// /// Configuración de timeouts y límites
+// const int timeout = 60; // Timeout en segundos para requests HTTP
+// int maxWeight = 30 * 1024 * 1024; // Peso máximo de archivos: 30MB
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ENDPOINTS - MÓDULO REPRESENTANTE
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /// Endpoints relacionados con funcionalidades para representantes de estudiantes
-const String userUrl = '/usuarios';
-const String comunicationUrl = '/comunicaciones';
-const String classRoomUrl = '/aula';
-const String classRoomResumeUrl = '/aula/resumen-clase';
-const String taskUrl = '/aula/mostrar-tareas';
-const String activitieUrl = '/aula/mostrar-actividades';
-const String refreshActivitieUrl = '/aula/actualizar-actividad';
-const String activitiePendingUrl = '/aula/mostrar-actividades-pendientes';
-const String resourseUrl = '/aula/mostrar-recursos';
-const String partialUrl = '/calificaciones/ver-parciales';
-const String noteUrl = '/calificaciones/ver-notas';
-const String calendarUrl = '/calendario/ver-eventos';
-const String collectingUrl = '/billetera';
-const String justification = '/justificaciones';
-const String institutionalRepositoryUrl = '/representante/repositorio';
-const String schoolSuppliesUrl = '/comunicaciones/mis-utiles-escolares';
-const String classSheduleUrl = '/horarios/resumen';
-const String comunicationChatUrl = '/comunicaciones/respuestas';
-const String comunicationReceptorsPersonalUrl = '/comunicaciones/personal';
+// const String userUrl = '/usuarios';
+// const String comunicationUrl = '/comunicaciones';
+// const String classRoomUrl = '/aula';
+// const String classRoomResumeUrl = '/aula/resumen-clase';
+// const String taskUrl = '/aula/mostrar-tareas';
+// const String activitieUrl = '/aula/mostrar-actividades';
+// const String refreshActivitieUrl = '/aula/actualizar-actividad';
+// const String activitiePendingUrl = '/aula/mostrar-actividades-pendientes';
+// const String resourseUrl = '/aula/mostrar-recursos';
+// const String partialUrl = '/calificaciones/ver-parciales';
+// const String noteUrl = '/calificaciones/ver-notas';
+// const String calendarUrl = '/calendario/ver-eventos';
+// const String collectingUrl = '/billetera';
+// const String justification = '/justificaciones';
+// const String institutionalRepositoryUrl = '/representante/repositorio';
+// const String schoolSuppliesUrl = '/comunicaciones/mis-utiles-escolares';
+// const String classSheduleUrl = '/horarios/resumen';
+// const String comunicationChatUrl = '/comunicaciones/respuestas';
+// const String comunicationReceptorsPersonalUrl = '/comunicaciones/personal';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ENDPOINTS - MÓDULO ESTUDIANTE
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /// Endpoints específicos para funcionalidades de estudiantes
-const String studentUserUrl = '/usuarios/estudiante';
-const String studentComunicationUrl = '/estudiante/comunicaciones';
-const String studentClassRoomUrl = '/estudiante/aula';
-const String studentClassRoomResumeUrl = '/estudiante/aula/resumen-clase';
-const String studentTaskUrl = '/estudiante/aula/mostrar-tareas';
-const String studentActivitieUrl = '/estudiante/aula/mostrar-actividades';
-const String studentRefreshActivitieUrl =
-    '/estudiante/aula/actualizar-actividad';
-const String studentActivitiePendingUrl =
-    '/estudiante/aula/mostrar-actividades-pendientes';
-const String studentResourseUrl = '/estudiante/aula/mostrar-recursos';
-const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
-const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
-const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
-const String studentInstitutionalRepositoryUrl = '/estudiante/repositorio';
-const String studentSchoolSuppliesUrl =
-    '/estudiante/comunicaciones/mis-utiles-escolares';
-const String studentClassSheduleUrl = '/estudiante/horarios/resumen';
+// const String studentUserUrl = '/usuarios/estudiante';
+// const String studentComunicationUrl = '/estudiante/comunicaciones';
+// const String studentClassRoomUrl = '/estudiante/aula';
+// const String studentClassRoomResumeUrl = '/estudiante/aula/resumen-clase';
+// const String studentTaskUrl = '/estudiante/aula/mostrar-tareas';
+// const String studentActivitieUrl = '/estudiante/aula/mostrar-actividades';
+// const String studentRefreshActivitieUrl =
+//     '/estudiante/aula/actualizar-actividad';
+// const String studentActivitiePendingUrl =
+//     '/estudiante/aula/mostrar-actividades-pendientes';
+// const String studentResourseUrl = '/estudiante/aula/mostrar-recursos';
+// const String studentPartialUrl = '/estudiante/calificaciones/ver-parciales';
+// const String studentNoteUrl = '/estudiante/calificaciones/ver-notas';
+// const String studentCalendarUrl = '/estudiante/calendario/ver-eventos';
+// const String studentInstitutionalRepositoryUrl = '/estudiante/repositorio';
+// const String studentSchoolSuppliesUrl =
+//     '/estudiante/comunicaciones/mis-utiles-escolares';
+// const String studentClassSheduleUrl = '/estudiante/horarios/resumen';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ENDPOINTS - MÓDULO PERSONAL
 // ═══════════════════════════════════════════════════════════════════════════════
 
-/// Endpoints para funcionalidades del personal educativo (profesores, administrativos)
-const String personalUserUrl = '/usuarios/personal';
-const String homePersonalUrl = '/personal/principal';
-const String partialCursePersonalUrl = '/personal/varios';
-// const String activePartialPersonalUrl = '/personal/parcial-activo';
+// /// Endpoints para funcionalidades del personal educativo (profesores, administrativos)
+// const String personalUserUrl = '/usuarios/personal';
+// const String homePersonalUrl = '/personal/principal';
+// const String partialCursePersonalUrl = '/personal/varios';
+// // const String activePartialPersonalUrl = '/personal/parcial-activo';
 
-/// Endpoints para gestión del aula por parte del personal
-const String subjectPersonalUrl = '/personal/aula/resumen';
-const String activityPersonalUrl = '/personal/aula/actividades';
-const String studentPickPersonalUrl = '/personal/aula/actividades/estudiantes';
-const String qualificationsPersonalUrl = '/personal/aula/calificaciones';
-const String resourcePersonalUrl = '/personal/aula/recursos';
-const String initialAttendancePersonalUrl = '/personal/aula/asistencias';
-const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
+// /// Endpoints para gestión del aula por parte del personal
+// const String subjectPersonalUrl = '/personal/aula/resumen';
+// const String activityPersonalUrl = '/personal/aula/actividades';
+// const String studentPickPersonalUrl = '/personal/aula/actividades/estudiantes';
+// const String qualificationsPersonalUrl = '/personal/aula/calificaciones';
+// const String resourcePersonalUrl = '/personal/aula/recursos';
+// const String initialAttendancePersonalUrl = '/personal/aula/asistencias';
+// const String dailyAttendancePersonalUrl = '/personal/aula/asistencias/diarias';
 
-/// Endpoints para comunicación del personal
-const String comunicationPersonalUrl = '/personal/comunicacion';
-const String comunicationChatPersonalUrl = '/personal/comunicacion/respuestas';
-const String comunicationRepresentanteUrl = '/comunicaciones';
-const String comunicationChatRepresentanteUrl =
-    '/personal/comunicacion/respuestas';
+// /// Endpoints para comunicación del personal
+// const String comunicationPersonalUrl = '/personal/comunicacion';
+// const String comunicationChatPersonalUrl = '/personal/comunicacion/respuestas';
+// const String comunicationRepresentanteUrl = '/comunicaciones';
+// const String comunicationChatRepresentanteUrl =
+//     '/personal/comunicacion/respuestas';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // UTILIDADES NUMÉRICAS Y DE FORMATO

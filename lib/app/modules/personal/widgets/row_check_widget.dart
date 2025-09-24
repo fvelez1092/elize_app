@@ -1,4 +1,4 @@
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -107,7 +107,7 @@ class RowCheckWidget extends StatelessWidget {
                                         fit: BoxFit.cover,
                                         image:
                                             // Image.network(
-                                            "$filesUrl/${urlImage!}",
+                                          "${ApiConfig.filesUrl}/${urlImage!}",
                                         // height: Get.height < 750 ? 50 : 54,
                                         // width: Get.height < 750 ? 50 : 54,
                                         imageErrorBuilder: (_, e, a) =>

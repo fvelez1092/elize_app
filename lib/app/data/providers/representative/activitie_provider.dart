@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class ActivitieProvider extends GetConnect {
@@ -16,8 +16,8 @@ class ActivitieProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentActivitieUrl : activitieUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+        (GlobalMemory.to.isStudent ? StudentEndpoints.activities : RepresentativeEndpoints.activities);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<ActivitieResponse> getActivitiesClass(

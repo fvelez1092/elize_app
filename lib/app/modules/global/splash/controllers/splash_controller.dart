@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
@@ -39,9 +40,9 @@ class SplashController extends GetxController {
 
     bool isTest = GlobalMemory.to.box.read("isTest") ?? false;
     if (isTest) {
-      GlobalMemory.to.apiUrl = apiUrlTest;
+      GlobalMemory.to.apiUrl = ApiConfig.testUrl;
     } else {
-      GlobalMemory.to.apiUrl = apiUrl;
+      GlobalMemory.to.apiUrl = ApiConfig.productionUrl;
     }
     // si tengo un representante seleccionado
 

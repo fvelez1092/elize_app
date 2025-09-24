@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/note_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class NoteProvider extends GetConnect {
@@ -16,8 +16,8 @@ class NoteProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentNoteUrl : noteUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+        (GlobalMemory.to.isStudent ? StudentEndpoints.notes : RepresentativeEndpoints.notes);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<NoteResponseModel> getNotes(

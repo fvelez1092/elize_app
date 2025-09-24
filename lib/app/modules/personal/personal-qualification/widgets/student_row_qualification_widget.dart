@@ -1,5 +1,5 @@
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/personal/personal-qualification/controllers/personal_qualification_controller.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/alerts_personal.dart';
@@ -86,7 +86,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                             fit: BoxFit.cover,
                           )
                         : Image.network(
-                            "$filesUrl/${student!.image!.path}",
+                            "${ApiConfig.filesUrl}/${student!.image!.path}",
                             fit: BoxFit.cover,
                           ),
                   )

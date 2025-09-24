@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/resource_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class ResourseProvider extends GetConnect {
@@ -12,8 +12,8 @@ class ResourseProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
-        (GlobalMemory.to.isStudent ? studentResourseUrl : resourseUrl);
-    httpClient.timeout = const Duration(seconds: timeout);
+        (GlobalMemory.to.isStudent ? StudentEndpoints.resources : RepresentativeEndpoints.resources);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<ResourseResponse> getResourses(

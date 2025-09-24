@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/representative/class-activity-detail/widgets/shade_container_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/themes/light_theme.dart';
@@ -57,7 +57,7 @@ class SubjectCardWidget extends StatelessWidget {
                 // transparencia
                 colorFilter: ColorFilter.mode(
                     Colors.black.withOpacity(0.9), BlendMode.dstATop),
-                image: CachedNetworkImageProvider("$filesUrl/${file?.path}"),
+                image: CachedNetworkImageProvider("${ApiConfig.filesUrl}/${file?.path}"),
                 fit: BoxFit.cover,
               )
             : null,

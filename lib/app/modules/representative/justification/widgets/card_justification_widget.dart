@@ -1,5 +1,5 @@
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -241,11 +241,11 @@ class CardJustificationWidget extends StatelessWidget {
       final thumbnail = foto['thumbnail'];
       if (thumbnail != null && thumbnail.toString().isNotEmpty) {
         // Construir URL completa: filesUrl + "/" + thumbnail
-        photoUrl = '$filesUrl/$thumbnail';
+        photoUrl = '${ApiConfig.filesUrl}/$thumbnail';
       }
     } else if (foto is String && foto.isNotEmpty) {
       // Si es string directo, asumir que ya incluye el path completo
-      photoUrl = foto.startsWith('http') ? foto : '$filesUrl/$foto';
+      photoUrl = foto.startsWith('http') ? foto : '${ApiConfig.filesUrl}/$foto';
     }
 
     // FIX: Usar la misma lógica que CardRepresentateWidget para mostrar alias cuando no hay foto

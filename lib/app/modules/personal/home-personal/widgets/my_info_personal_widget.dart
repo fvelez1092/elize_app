@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/personal/widgets/period_partial_widget.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -41,7 +41,7 @@ class MyInfoPersonalWidget extends StatelessWidget {
                             ConnecctionStatus.online &&
                         dashboardController.modules.fotoPerfil != null
                     ? Image.network(
-                        "$filesUrl/${dashboardController.modules.fotoPerfil!.path}",
+                        "${ApiConfig.filesUrl}/${dashboardController.modules.fotoPerfil!.path}",
                         fit: BoxFit.contain,
                       )
                     : Image.asset(

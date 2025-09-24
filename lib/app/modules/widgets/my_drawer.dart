@@ -1,5 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/global/dashboard/controllers/dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules/modules_representative.dart';
 import 'package:elize/app/modules/utils/modules/modules_personal.dart';
@@ -12,6 +13,7 @@ import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+
 class MyDrawer extends StatelessWidget {
   MyDrawer({super.key});
 
@@ -20,6 +22,8 @@ class MyDrawer extends StatelessWidget {
 
   final isPersonal = GlobalMemory.to.isPersonal;
   final isStudent = GlobalMemory.to.isStudent;
+
+  final filesUrl = ApiConfig.filesUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +56,8 @@ class MyDrawer extends StatelessWidget {
                                   null)
                       ? Image.network(
                           GlobalMemory.to.isPersonal
-                              ? "$filesUrl/${dashboardController.modules.logoPeriodo!.path}"
-                              : "$filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
+                              ? "filesUrl/${dashboardController.modules.logoPeriodo!.path}"
+                              : "filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
                           width: double.infinity,
                           height: Get.height * 0.08,
                           fit: BoxFit.contain,
@@ -367,7 +371,7 @@ class MyDrawer extends StatelessWidget {
                             ConnecctionStatus.online &&
                         hasFoto
                     ? Image.network(
-                        "$filesUrl/${fotoPerfil.path}",
+                        "filesUrl/${fotoPerfil.path}",
                         width: 30,
                         height: 30,
                         fit: BoxFit.cover,

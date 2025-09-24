@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/attendance/initial_attendance_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class InitialAttendanceProvider extends GetConnect {
@@ -13,8 +13,8 @@ class InitialAttendanceProvider extends GetConnect {
 
       return InitialAttendanceResponseModel.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + initialAttendancePersonalUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + PersonalEndpoints.initialAttendance;
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<InitialAttendanceResponseModel> getData({

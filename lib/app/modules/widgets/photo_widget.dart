@@ -1,4 +1,4 @@
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/data/global_memory.dart';
@@ -23,7 +23,7 @@ class PhotoWidget extends StatelessWidget {
     ? urlPhoto1
     : fotoDefault;
 
-    final fotoUrl = "$filesUrl/$fotoElegida";
+    final fotoUrl = "${ApiConfig.filesUrl}/$fotoElegida";
     
     return ClipRRect(
       borderRadius: BorderRadius.circular(100),

@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/global/modules_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class ModulesProvider extends GetConnect {
@@ -14,7 +14,7 @@ class ModulesProvider extends GetConnect {
       // return User.fromJson(map);
     };
     // httpClient.baseUrl = GlobalMemory.to.apiUrl + userUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<ModulesResponse> getModules({
@@ -43,7 +43,7 @@ class ModulesProvider extends GetConnect {
     };
 
     final response =
-        await post('${GlobalMemory.to.apiUrl + userUrl}/iniciar_modulos', body);
+        await post('${GlobalMemory.to.apiUrl + RepresentativeEndpoints.user}/iniciar_modulos', body);
 
     return response.body;
   }

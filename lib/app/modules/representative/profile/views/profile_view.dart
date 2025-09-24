@@ -1,5 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/representative/profile/widgets/form_profile_widget.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/body_widget.dart';
@@ -16,6 +16,8 @@ class ProfileView extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    
+
     return Scaffold(
         backgroundColor: Get.theme.colorScheme.inverseSurface,
         body: SafeArea(
@@ -45,7 +47,7 @@ class ProfileView extends GetView<ProfileController> {
                               return ConnectionSubscriptionController.to.status.value ==
                                           ConnecctionStatus.online && hasFoto
                                   ? Image.network(
-                                      "$filesUrl/${fotoPerfil.path}",
+                                      "${ApiConfig.filesUrl}/${fotoPerfil.path}",
                                       width: Get.height < 750 ? 70 : 75,
                                       height: Get.height < 750 ? 70 : 75,
                                       fit: BoxFit.cover,

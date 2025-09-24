@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 
@@ -15,8 +15,8 @@ class PersonalResourceProvider extends GetConnect {
       return PersonalResourceResponseModel.fromJson(map);
     };
 
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + resourcePersonalUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + PersonalEndpoints.resources;
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<PersonalResourceResponseModel> getData({

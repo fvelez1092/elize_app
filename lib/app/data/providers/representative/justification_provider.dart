@@ -1,7 +1,7 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
 import 'package:elize/app/data/models/global/justification_lista_models.dart';
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -14,8 +14,8 @@ class JustificationProvider extends GetConnect {
   
   @override
   void onInit() {
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + justification;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + RepresentativeEndpoints.justifications;
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
   
   /// Obtiene las justificaciones de un estudiante

@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/room_class_resume_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class RoomClassResumeProvider extends GetConnect {
@@ -15,10 +15,10 @@ class RoomClassResumeProvider extends GetConnect {
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl +
         (GlobalMemory.to.isStudent
-            ? studentClassRoomResumeUrl
-            : classRoomResumeUrl);
+            ? StudentEndpoints.classRoomResume
+            : RepresentativeEndpoints.classRoomResume);
     // timeout
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<ClassRoomResumeResponseModel> getResume(

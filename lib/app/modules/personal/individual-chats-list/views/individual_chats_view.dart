@@ -1,11 +1,10 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../helper.dart';
 import '../controllers/individual_chats_controller.dart';
 
 /// Vista para mostrar la lista de chats individuales de una comunicación específica
@@ -155,7 +154,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                   ),
                   child: pathFoto != ""
                       ? Image.network(
-                          "$filesUrl/$pathFoto",
+                          "${ApiConfig.filesUrl}/$pathFoto",
                           fit: BoxFit.contain,
                         )
                       : Icon(

@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/perfil_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class PerfilProvider extends GetConnect {
@@ -14,7 +14,7 @@ class PerfilProvider extends GetConnect {
       // return User.fromJson(map);
     };
     httpClient.baseUrl = GlobalMemory.to.apiUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<PerfilResponseModel> getPerfil({
@@ -23,7 +23,7 @@ class PerfilProvider extends GetConnect {
     required String token,
   }) async {
     var response = await get(
-      '${GlobalMemory.to.isStudent ? studentUserUrl : GlobalMemory.to.isPersonal ? personalUserUrl : userUrl}/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
+      '${GlobalMemory.to.isStudent ? StudentEndpoints.user : GlobalMemory.to.isPersonal ? PersonalEndpoints.user : RepresentativeEndpoints.user}/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
       headers: {
         "x-access-token": token,
       },
@@ -38,7 +38,7 @@ class PerfilProvider extends GetConnect {
     required int idpersonaEstudiante,
   }) async {
     var response = await post(
-      '${GlobalMemory.to.isPersonal ? personalUserUrl : userUrl}/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
+      '${GlobalMemory.to.isPersonal ? PersonalEndpoints.user : RepresentativeEndpoints.user}/perfil?idpersona_estudiante=$idpersonaEstudiante&idpersona=$idpersona',
       perfil.toJson(),
       headers: {
         "x-access-token": token,

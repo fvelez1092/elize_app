@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 /// Provider para gestionar receptores de comunicaciones del personal
@@ -22,7 +22,7 @@ class ComunicationReceptorsProvider extends GetConnect {
 
     // Configurar URL base y timeout
     httpClient.baseUrl = GlobalMemory.to.apiUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   /// Obtiene la lista de receptores disponibles para comunicaciones
@@ -43,7 +43,7 @@ class ComunicationReceptorsProvider extends GetConnect {
   }) async {
     try {
       final response = await get(
-        '$comunicationPersonalUrl/receptores?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal',
+        '${PersonalEndpoints.communication}/receptores?idperiodo=$idperiodo&idpersona=$idpersona&idinstitucion=$idinstitucion&isPersonal=$isPersonal',
         headers: {
           "x-access-token": token,
         },
@@ -73,7 +73,7 @@ class ComunicationReceptorsProvider extends GetConnect {
   }) async {
     try {
       final response = await get(
-        '$comunicationReceptorsPersonalUrl?idperiodo=$idperiodo&idinstitucion=$idinstitucion&idpersona_representante=$idPersonaRepresentante&idpersona_estudiante=$idPersonaEstudiante',
+        '${RepresentativeEndpoints.communicationReceptorsPersonal}?idperiodo=$idperiodo&idinstitucion=$idinstitucion&idpersona_representante=$idPersonaRepresentante&idpersona_estudiante=$idPersonaEstudiante',
         headers: {
           "x-access-token": token,
         },

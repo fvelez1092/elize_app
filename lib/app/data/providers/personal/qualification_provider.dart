@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/qualification_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class QualificationProvider extends GetConnect {
@@ -13,8 +13,8 @@ class QualificationProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + qualificationsPersonalUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + PersonalEndpoints.qualifications;
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<QualificationResponseModel> getData(

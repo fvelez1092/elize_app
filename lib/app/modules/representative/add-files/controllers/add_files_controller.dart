@@ -5,6 +5,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/activitie_response_model.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/providers/representative/refres_activitie_provider.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/representative/class-activities/controllers/class_activities_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/representative/room-class-task/controllers/room_class_task_controller.dart';
@@ -23,6 +24,8 @@ class AddFilesController extends GetxController {
   bool isFile = false;
   RxList filesOldView = <MyFiles>[].obs;
   var filesOld = <MyFiles>[];
+  
+  final maxFileSize = ApiConfig.maxFileSize;
 
   late Activitie activitie;
   RxList<File> files = <File>[].obs;
@@ -70,7 +73,7 @@ class AddFilesController extends GetxController {
       // Si el peso total de los archivos no supera el peso máximo permitido,
       // List<String> fileDontAdd = [];
       for (final file in listFiles) {
-        // if (file.lengthSync() > maxWeight) {
+        // if (file.lengthSync() > maxFileSize) {
         // Si el peso de un archivo supera el peso máximo permitido,
         // muestra un mensaje de error
         // fileDontAdd.add(file.path);
@@ -83,25 +86,25 @@ class AddFilesController extends GetxController {
       //   showModal(
       //       "Error",
       //       "Algunos archivos no se pudieron agregar porque superan el peso "
-      //           "máximo permitido de ${maxWeight / 1024 ~/ 1024} MB.");
+      //           "máximo permitido de ${maxFileSize / 1024 ~/ 1024} MB.");
       // }
       // }
-      if (totalWeight > maxWeight) {
+      if (totalWeight > maxFileSize) {
         // Si el peso total de los archivos supera el peso máximo permitido,
         // muestra un mensaje de error
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
     }
     if (imageCamera != null) {
       files.add(File(imageCamera.path));
       totalWeight += File(imageCamera.path).lengthSync();
-      if ((totalWeight + totalWeight) > maxWeight) {
+      if ((totalWeight + totalWeight) > maxFileSize) {
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
     }
@@ -114,10 +117,10 @@ class AddFilesController extends GetxController {
           showModal("Error", "Debes agregar al menos un archivo.");
           return;
         }
-        if (maxWeight < totalWeight) {
+        if (maxFileSize < totalWeight) {
           showModal(
               "Error",
-              "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+              "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                   "Elimina algunos archivos por favor.");
           return;
         }

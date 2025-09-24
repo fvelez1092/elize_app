@@ -1,4 +1,4 @@
-import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
@@ -64,7 +64,7 @@ class CardRepresentateWidget extends StatelessWidget {
                                             .to.status.value ==
                                         ConnecctionStatus.online
                                     ? Image.network(
-                                        "$filesUrl/$urlImage",
+                                        "${ApiConfig.filesUrl}/$urlImage",
                                         fit: BoxFit.cover,
                                         height: 44,
                                         width: 44,

@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/personal/comunication/chat_individual_response_model.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/individual_chat_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 import 'package:mime/mime.dart';
 import 'package:logger/logger.dart';
@@ -68,8 +68,8 @@ class PersonalComunicationProvider extends GetConnect {
       }
     };
 
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + comunicationPersonalUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + PersonalEndpoints.communication;
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
     super.onInit();
   }
 

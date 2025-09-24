@@ -171,7 +171,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
   //     if (status.isGranted) {
   //       final externalDir = await getExternalStorageDirectory();
   //       await FlutterDownloader.enqueue(
-  //         url: '$filesUrl/$urlDown',
+  //         url: '${ApiConfig.filesUrl}/$urlDown',
   //         savedDir: externalDir!.path,
   //         fileName: name,
   //         showNotification: true,

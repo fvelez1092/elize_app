@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:flutter/material.dart';
@@ -46,13 +46,13 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                               ConnecctionStatus.online &&
                           student.fotoMatricula?.thumbnail != null
                       // ? Image.network(
-                      //     "$filesUrl/${student.fotoMatricula!.thumbnail}",
+                      //     "${ApiConfig.filesUrl}/${student.fotoMatricula!.thumbnail}",
                       //     fit: BoxFit.cover,
                       //     errorBuilder: (_, e, a) => const SizedBox.shrink(),
                       //   )
                       ? CachedNetworkImage(
                           imageUrl:
-                              "$filesUrl/${student.fotoMatricula!.thumbnail}",
+                              "${ApiConfig.filesUrl}/${student.fotoMatricula!.thumbnail}",
                           fit: BoxFit.cover,
                           errorWidget: (_, e, a) => const SizedBox.shrink(),
                         )
@@ -63,7 +63,7 @@ class ItemStudentComunicationWidget extends StatelessWidget {
                       //     fit: BoxFit.cover,
                       //     image:
                       //         // Image.network(
-                      //         "$filesUrl/${student.fotoMatricula!.thumbnail}",
+                      //         "${ApiConfig.filesUrl}/${student.fotoMatricula!.thumbnail}",
                       //     // height: Get.height < 750 ? 50 : 54,
                       //     // width: Get.height < 750 ? 50 : 54,
                       //     imageErrorBuilder: (_, e, a) => Image.asset(

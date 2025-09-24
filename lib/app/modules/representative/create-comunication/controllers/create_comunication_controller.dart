@@ -5,6 +5,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/global/receptors_comunication_response_model.dart';
 import 'package:elize/app/data/providers/personal/comunication/comunication_receptors_provider.dart';
 import 'package:elize/app/data/providers/representative/comunication/comunication_provider.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
@@ -27,7 +28,7 @@ class CreateComunicationController extends GetxController {
   TextEditingController asuntoController = TextEditingController();
   final descripcionResource = "".obs;
   // TextEditingController detalleController = TextEditingController();
-
+  final maxFileSize = ApiConfig.maxFileSize;
   RxList<File> files = <File>[].obs;
   int totalWeight = 0;
 
@@ -59,10 +60,10 @@ class CreateComunicationController extends GetxController {
         return;
       }
 
-      if (maxWeight < totalWeight) {
+      if (maxFileSize < totalWeight) {
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
         return;
       }
@@ -234,22 +235,22 @@ class CreateComunicationController extends GetxController {
         totalWeight += file.lengthSync();
       }
 
-      // if ((totalWeight + totalWeightOld) > maxWeight) {
-      if ((totalWeight) > maxWeight) {
+      // if ((totalWeight + totalWeightOld) > maxFileSize) {
+      if ((totalWeight) > maxFileSize) {
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
     }
     if (imageCamera != null) {
       files.add(File(imageCamera.path));
       totalWeight += File(imageCamera.path).lengthSync();
-      // if ((totalWeight + totalWeightOld) > maxWeight) {
-      if ((totalWeight) > maxWeight) {
+      // if ((totalWeight + totalWeightOld) > maxFileSize) {
+      if ((totalWeight) > maxFileSize) {
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
     }

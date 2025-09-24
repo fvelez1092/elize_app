@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/partial_curse_response_model.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:get/get.dart';
 
 class PartialCurseProvider extends GetConnect {
@@ -14,8 +14,8 @@ class PartialCurseProvider extends GetConnect {
 
       // return User.fromJson(map);
     };
-    httpClient.baseUrl = GlobalMemory.to.apiUrl + partialCursePersonalUrl;
-    httpClient.timeout = const Duration(seconds: timeout);
+    httpClient.baseUrl = GlobalMemory.to.apiUrl + PersonalEndpoints.partialCourse;
+    httpClient.timeout = const Duration(seconds: ApiConfig.timeout);
   }
 
   Future<PartialCurseResponseModel> getData(

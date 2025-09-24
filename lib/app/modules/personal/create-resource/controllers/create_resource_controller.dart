@@ -5,6 +5,7 @@ import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/personal/personal_resource_response_model.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/providers/personal/resource_personal_provider.dart';
+import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-resource/controllers/personal_resource_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -41,6 +42,8 @@ class CreateResourceController extends GetxController {
   List modalityPartial = [
     {"id": "0", "name": "Seleccione una modalidad - parcial"},
   ];
+
+  final maxFileSize = ApiConfig.maxFileSize;
 
   late HomePersonalController controller;
 
@@ -89,10 +92,10 @@ class CreateResourceController extends GetxController {
 
   Future<void> createResource() async {
     try {
-      if ((totalWeight + totalWeightOld) > maxWeight) {
+      if ((totalWeight + totalWeightOld) > maxFileSize) {
         return showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
       Get.focusScope!.unfocus();
@@ -195,20 +198,20 @@ class CreateResourceController extends GetxController {
         totalWeight += file.lengthSync();
       }
 
-      if ((totalWeight + totalWeightOld) > maxWeight) {
+      if ((totalWeight + totalWeightOld) > maxFileSize) {
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
     }
     if (imageCamera != null) {
       files.add(File(imageCamera.path));
       totalWeight += File(imageCamera.path).lengthSync();
-      if ((totalWeight + totalWeightOld) > maxWeight) {
+      if ((totalWeight + totalWeightOld) > maxFileSize) {
         showModal(
             "Error",
-            "has superado el peso máximo permitido de ${maxWeight / 1024 / 1024} MB. "
+            "has superado el peso máximo permitido de ${maxFileSize / 1024 / 1024} MB. "
                 "Elimina algunos archivos por favor.");
       }
     }
