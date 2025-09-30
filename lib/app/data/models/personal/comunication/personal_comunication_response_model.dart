@@ -202,7 +202,7 @@ class PersonalComunication {
           : List<MyFiles>.from(
               json["archivosDetalle"].map((x) => MyFiles.fromJson(x))),
       detalle: json["detalle"] ?? "",
-      tieneArchivos: json["archivos"],
+      tieneArchivos: json["tieneArchivos"],
       borrador: json["borrador"],
       programado: json["programado"],
       papelera: json["papelera"],
