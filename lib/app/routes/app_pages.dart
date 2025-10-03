@@ -98,6 +98,14 @@ import '../modules/representative/institutional-repository/bindings/institutiona
 import '../modules/representative/institutional-repository/views/institutional_repository_view.dart';
 import '../modules/representative/justification-detail/bindings/justification_detail_binding.dart';
 import '../modules/representative/justification-detail/views/justification_detail_view.dart';
+import '../modules/representative/pasarela/base-pasarela/bindings/pasarela_binding.dart';
+import '../modules/representative/pasarela/base-pasarela/views/pasarela_view.dart';
+import '../modules/representative/pasarela/info-customer/bindings/info_customer_binding.dart';
+import '../modules/representative/pasarela/info-customer/views/info_customer_view.dart';
+import '../modules/representative/pasarela/shoes-detail/bindings/shoes_detail_binding.dart';
+import '../modules/representative/pasarela/shoes-detail/views/shoes_detail_view.dart';
+import '../modules/representative/pasarela/tokenize/bindings/tokenize_binding.dart';
+import '../modules/representative/pasarela/tokenize/views/tokenize_view.dart';
 import '../modules/representative/justification-register/bindings/justification_register_binding.dart';
 import '../modules/representative/justification-register/views/justification_register_view.dart';
 import '../modules/representative/justification/bindings/justification_binding.dart';
@@ -469,6 +477,27 @@ class AppPages {
       name: _Paths.studentComunicationDetail,
       page: () => const StudentComunicationDetailView(),
       binding: StudentComunicationDetailBinding(),
-    )
+    ),
+    // Pasarela routes
+    GetPage(
+      name: _Paths.pasarela,
+      page: () => const PasarelaView(),
+      binding: PasarelaBinding(),
+    ),
+    GetPage(
+      name: _Paths.infoCustomer,
+      page: () => const InfoCustomerView(),
+      binding: InfoCustomerBinding(),
+    ),
+    GetPage(
+      name: _Paths.shoesDetail,
+      page: () => const ShoesDetailView(),
+      binding: ShoesDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.tokenize,
+      page: () => const TokenizeView(),
+      binding: TokenizeBinding(),
+    ),
   ];
 }
