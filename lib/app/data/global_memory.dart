@@ -31,6 +31,9 @@ class GlobalMemory {
 
   /// Instancia de GetStorage para persistencia local
   GetStorage box = GetStorage();
+  
+  /// Instancia de GetStorage para tarjetas tokenizadas (módulo pasarela)
+  GetStorage boxTarjetas = GetStorage("tarjetas");
 
   /// Singleton pattern - Acceso global a la instancia
   static GlobalMemory get to => Get.find();

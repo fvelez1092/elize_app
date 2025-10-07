@@ -39,6 +39,7 @@ dependencies:
   flutter:
     sdk: flutter
   # flutter_downloader: ^1.10.2
+  flutter_credit_card: ^4.1.0
   flutter_easyloading: ^3.0.5
   flutter_localization: ^0.3.2
   # flutter_quill: ^8.1.1
@@ -62,6 +63,7 @@ dependencies:
   path_provider: ^2.1.5
   pdf: ^3.11.3
   # quill_html_editor: ^2.2.8
+  simple_animations: ^5.2.0
   skeletonizer: ^2.0.1
   # skeletons: 0.0.3
   table_calendar: ^3.0.9
