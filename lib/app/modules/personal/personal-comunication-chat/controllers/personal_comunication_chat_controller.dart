@@ -306,7 +306,7 @@ class PersonalComunicationChatController extends GetxController {
        • Stack: $s
       ''');
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
@@ -370,7 +370,7 @@ class PersonalComunicationChatController extends GetxController {
        • Stack: $s
       ''');
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
@@ -446,7 +446,7 @@ class PersonalComunicationChatController extends GetxController {
        • Stack: $s
       ''');
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(

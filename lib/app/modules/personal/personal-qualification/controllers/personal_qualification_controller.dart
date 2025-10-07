@@ -160,7 +160,7 @@ class PersonalQualificationController extends GetxController {
         showSnackBar(response.observacion!, type: TypeSnackBar.error);
       }
     } catch (e, s) {
-      if (kDebugMode) print(e);
+      if (kDebugMode) logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",

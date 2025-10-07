@@ -46,7 +46,7 @@ class RoomClassHomeController extends GetxController {
       }
       isLoading.value = false;
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       saveError(
           action: "get",
           error: e.toString(),

@@ -1,11 +1,13 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/providers/global/user_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('SuggestionsMailboxController');
 
 class SuggestionsMailboxController extends GetxController {
   UserProvider up;
@@ -47,9 +49,7 @@ class SuggestionsMailboxController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "post",

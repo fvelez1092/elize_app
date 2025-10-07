@@ -115,7 +115,7 @@ class HomeController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       saveError(
         action: "get",
@@ -243,7 +243,7 @@ class HomeController extends GetxController {
       // limit 5
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
@@ -295,7 +295,7 @@ class HomeController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(

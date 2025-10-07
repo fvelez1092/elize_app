@@ -4,14 +4,16 @@ import 'package:elize/app/data/models/personal/attendance/daily_attendance_respo
 import 'package:elize/app/data/models/personal/attendance/initial_attendance_response_model.dart';
 import 'package:elize/app/data/providers/personal/attendance/daily_attendance_provider.dart';
 import 'package:elize/app/data/providers/personal/attendance/initial_attendance_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-subject-dashboard/controllers/personal_subject_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('PersonalAttendanceController');
 
 class PersonalAttendanceController extends GetxController {
   OverlayEntry? overlayEntry;
@@ -192,7 +194,7 @@ class PersonalAttendanceController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) print(e);
+      logger.e(e);
       // await 1.delay();
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
@@ -256,7 +258,7 @@ class PersonalAttendanceController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) print(e);
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -320,7 +322,7 @@ class PersonalAttendanceController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) print(e);
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "post",
@@ -406,7 +408,7 @@ class PersonalAttendanceController extends GetxController {
         return false;
       }
     } catch (e, s) {
-      if (kDebugMode) print(e);
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: deleteA ? "delete" : "put",
@@ -422,17 +424,11 @@ class PersonalAttendanceController extends GetxController {
 
   void changeDay(DateTime newDate) {
     // tengo que ver el dia de la semana de esa fecha
-    if (kDebugMode) {
-      print(newDate.weekday);
-    }
 
     horas.value = days
         .firstWhere((element) => element.numeroDia == newDate.weekday)
         .horasToJson();
     horasSelected.value = "0";
-    if (kDebugMode) {
-      print(horasSelected.value);
-    }
   }
 
   void reseteoStudentAttendanceSelected() {

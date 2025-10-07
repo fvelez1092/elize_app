@@ -126,7 +126,7 @@ class QualificationController extends GetxController {
     } catch (e, s) {
       if (kDebugMode) {
         // "type 'Null' is not a subtype of type 'FutureOr<PartialResponseModel>'"
-        print(e);
+        logger.e(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
@@ -196,7 +196,7 @@ class QualificationController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       // si en los modulos tengo el modulo de qualificacion
       if (dashboardController.modulesMain

@@ -156,7 +156,7 @@ class PayRegisterController extends GetxController {
       }
       // ignore: empty_catches
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       saveError(
           action: "get",
           error: e.toString(),
@@ -185,7 +185,7 @@ class PayRegisterController extends GetxController {
       }
       // ignore: empty_catches
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       saveError(
           action: "get",
           error: e.toString(),

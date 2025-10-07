@@ -188,7 +188,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
   //   } catch (e) {
   //     if (kDebugMode) {
   //       print("Error al descargar el archivo");
-  //       print(e);
+  //       logger.e(e);
   //     }
   //   }
   // }

@@ -4,13 +4,15 @@ import 'package:elize/app/helpers/error_management_helper.dart';
 import 'package:elize/app/data/models/representative/login_response_model.dart';
 import 'package:elize/app/data/models/representative/perfil_response_model.dart';
 import 'package:elize/app/data/providers/global/perfil_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('ProfileController');
 
 class ProfileController extends GetxController {
   Perfil? profile;
@@ -76,9 +78,7 @@ class ProfileController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+        logger.e(e);
       await EasyLoading.dismiss();
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);

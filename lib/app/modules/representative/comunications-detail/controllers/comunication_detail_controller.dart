@@ -7,7 +7,6 @@ import 'package:elize/app/modules/representative/home/controllers/home_controlle
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:elize/app/helpers/logger_profile.dart';
 
@@ -117,9 +116,7 @@ class ComunicationDetailController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(s);
-      }
+      logger.e(s);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",

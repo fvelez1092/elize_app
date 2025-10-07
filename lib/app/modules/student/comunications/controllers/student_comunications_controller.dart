@@ -4,14 +4,16 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/student/comunication/student_comunications_response_model.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/modules/student/comunications-detail/controllers/student_comunication_detail_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('StudentComunicationsController');
 
 class StudentComunicationsController extends GetxController {
   StudentComunicationProvider scp;
@@ -147,9 +149,7 @@ class StudentComunicationsController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+        logger.e(e);
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }
@@ -241,12 +241,10 @@ class StudentComunicationsController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
-      if (!isFirst) {
-        showSnackBar(unexpectedError, type: TypeSnackBar.error);
-      }
+        logger.e(e);
+        if (!isFirst) {
+          showSnackBar(unexpectedError, type: TypeSnackBar.error);
+        }
       saveError(
         action: "get",
         error: e.toString(),

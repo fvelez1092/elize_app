@@ -102,7 +102,7 @@ class PersonalActivityController extends GetxController {
         }
       }
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -148,7 +148,7 @@ class PersonalActivityController extends GetxController {
         }
       }
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       // showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(

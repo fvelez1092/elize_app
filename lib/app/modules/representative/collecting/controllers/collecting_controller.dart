@@ -73,7 +73,7 @@ class CollectingController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
       saveError(
@@ -104,7 +104,7 @@ class CollectingController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
       saveError(
@@ -134,7 +134,7 @@ class CollectingController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar("Error al recuperar cartera vencida",
           type: TypeSnackBar.warning);
@@ -171,7 +171,7 @@ class CollectingController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);

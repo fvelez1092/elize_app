@@ -2,11 +2,13 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/version_response_model.dart';
 import 'package:elize/app/data/providers/global/version_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('ChangeRegistersController');
 
 class ChangeRegistersController extends GetxController {
   VersionProvider vp;
@@ -51,9 +53,7 @@ class ChangeRegistersController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",

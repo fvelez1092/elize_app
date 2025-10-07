@@ -144,7 +144,7 @@ class CreateResourceController extends GetxController {
       // }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(

@@ -2,12 +2,13 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/data/models/representative/calendar_model_response.dart';
 import 'package:elize/app/data/providers/representative/calendar_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-// import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+final logger = getLogger('CalendarController');
 
 class CalendarController extends GetxController {
   // refres controlller
@@ -53,9 +54,7 @@ class CalendarController extends GetxController {
       }
       // events = [];
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       if (!isFirst) {
         showSnackBar(unexpectedError, type: TypeSnackBar.error);
       }

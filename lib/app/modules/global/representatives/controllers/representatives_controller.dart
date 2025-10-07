@@ -1,10 +1,12 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('RepresentativesController');
 
 class RepresentativesController extends GetxController {
   void onTapCard(
@@ -63,9 +65,7 @@ class RepresentativesController extends GetxController {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       logout();
       showSnackBar("Error al cargar los módulos", type: TypeSnackBar.error);
     }

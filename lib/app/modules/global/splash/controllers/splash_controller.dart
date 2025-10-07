@@ -3,14 +3,16 @@ import 'dart:async';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/helper.dart';
 import 'package:elize/app/helpers/api_constants.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
 import 'package:elize/app/services/one_signal.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+
+final logger = getLogger('SplashController');
 
 class SplashController extends GetxController {
   final loading = true.obs;
@@ -112,9 +114,7 @@ class SplashController extends GetxController {
 
         // Get.offAllNamed(Routes.dashboard, arguments: response);
       } catch (e) {
-        if (kDebugMode) {
-          print(e);
-        }
+        logger.e(e);
         loading.value = false;
         logout(
           showLoading: false,
@@ -221,9 +221,7 @@ Future<void> getModulesStudent({bool showLoading = false}) async {
       }
     }
   } catch (e) {
-    if (kDebugMode) {
-      print(e);
-    }
+    logger.e(e);
     if (showLoading) {
       await EasyLoading.dismiss();
     }

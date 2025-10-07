@@ -11,7 +11,6 @@ import 'package:elize/app/modules/representative/room-class/controllers/room_cla
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -322,8 +321,7 @@ Stack: $st
 
     // Verificar si está fuera del rango del parcial (solo fechas, sin horas)
     if (minDateOnly != null && dateOnly.isBefore(minDateOnly)) {
-      if (kDebugMode) {
-        print('''
+        logger.e('''
 ❌ FECHA ANTES DE MINDATE:
  • Fecha validada: ${DateFormat('yyyy-MM-dd HH:mm:ss').format(date)}
  • Fecha normalizada: ${DateFormat('yyyy-MM-dd').format(dateOnly)}
@@ -331,7 +329,7 @@ Stack: $st
  • minDate normalizada: ${DateFormat('yyyy-MM-dd').format(minDateOnly)}
  • Diferencia en días: ${minDateOnly.difference(dateOnly).inDays}
         ''');
-      }
+      
       return true;
     }
     if (maxDateOnly != null && dateOnly.isAfter(maxDateOnly)) {
@@ -363,7 +361,6 @@ Stack: $st
     } else if (tipoJustificacion == 2) {
       // Tipo 2: "Por materia" - solo días con horario de clase
       bool isNotClassDay = !isClassDay(date);
-      if (kDebugMode) print('  Tipo 2 - Not class day: $isNotClassDay');
       return isNotClassDay;
     }
 
@@ -413,13 +410,7 @@ Stack: $st
 
     // Buscar si hay horarios para este día de la semana
     for (final horario in clase.horarios) {
-      if (kDebugMode) {
-        print(
-            '      📝 Horario: ${horario.dia} (numeroDia: ${horario.numeroDia}) ${horario.horaInicio}-${horario.horaFin}');
-      }
-
       if (horario.numeroDia == numeroDiaBackend) {
-        if (kDebugMode) print('    ✅ isClassDay: SÍ hay clase este día');
         return true;
       }
     }
@@ -526,8 +517,7 @@ Stack: $st
       lastDate: maxDate!,
       selectableDayPredicate: (DateTime date) {
         bool isValid = !isInvalidDate(date);
-        if (kDebugMode &&
-            validInitialDate != null &&
+        if (validInitialDate != null &&
             date.year == validInitialDate.year &&
             date.month == validInitialDate.month &&
             date.day == validInitialDate.day) {}
@@ -778,9 +768,7 @@ Stack: $st
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+        logger.e(e);
       showSnackBar("Error al registrar la justificación",
           type: TypeSnackBar.error);
       saveError(

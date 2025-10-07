@@ -19,7 +19,7 @@ class ApiConfig {
   // static const String testUrl = 'http://192.168.100.214:3100';
 
   /// URL base para ambiente de producción
-  static const String productionUrl = 'https://api.elize.com.ec';
+  static const String productionUrl = 'https://classics-tunes-attribute-contributions.trycloudflare.com';
   // static const String productionUrl = 'http://192.168.100.214:3100';
 
   /// URL base para archivos y recursos estáticos

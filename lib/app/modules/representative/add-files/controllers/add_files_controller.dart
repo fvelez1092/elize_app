@@ -6,6 +6,7 @@ import 'package:elize/app/data/models/representative/activitie_response_model.da
 import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/providers/representative/refres_activitie_provider.dart';
 import 'package:elize/app/helpers/api_constants.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/representative/class-activities/controllers/class_activities_controller.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/representative/room-class-task/controllers/room_class_task_controller.dart';
@@ -15,10 +16,11 @@ import 'package:elize/app/modules/student/home-student/controllers/student_home_
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+
+final logger = getLogger('AddFilesController');
 
 class AddFilesController extends GetxController {
   bool isFile = false;
@@ -185,7 +187,7 @@ class AddFilesController extends GetxController {
         showSnackBar(response.observacion, type: TypeSnackBar.error);
       }
     } catch (e, s) {
-      if (kDebugMode) print(e);
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.warning);
       saveError(
           action: "post",

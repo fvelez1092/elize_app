@@ -1,9 +1,12 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/providers/global/user_provider.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+
+
+final logger = getLogger('Helper');
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // AUTHENTICATION HELPER - Gestión de autenticación y sesión
@@ -96,9 +99,7 @@ class AuthenticationHelper {
 
       await GlobalMemory.to.logout();
 
-      if (kDebugMode) {
-        print('Error durante logout: $e');
-      }
+      logger.e('Error durante logout: $e');
 
       // Mostrar mensaje de error o el mensaje personalizado
       showSnackBar(
@@ -122,9 +123,8 @@ class AuthenticationHelper {
       );
     } catch (e) {
       // Si falla el logout del servidor, continuar con la limpieza local
-      if (kDebugMode) {
-        print('Error en logout del servidor: $e');
-      }
+        logger.e('Error en logout del servidor: $e');
+      
       // No relanzamos la excepción para permitir limpieza local
     }
   }
@@ -142,9 +142,7 @@ class AuthenticationHelper {
     try {
       return GlobalMemory.to.box.read("token");
     } catch (e) {
-      if (kDebugMode) {
-        print('Error al obtener token: $e');
-      }
+        logger.e('Error al obtener token: $e');
       return null;
     }
   }
@@ -162,9 +160,7 @@ class AuthenticationHelper {
       await GlobalMemory.to.box.write("token", token);
       return true;
     } catch (e) {
-      if (kDebugMode) {
-        print('Error al guardar token: $e');
-      }
+        logger.e('Error al guardar token: $e');
       return false;
     }
   }
@@ -186,9 +182,7 @@ class AuthenticationHelper {
     try {
       await GlobalMemory.to.box.remove("token");
     } catch (e) {
-      if (kDebugMode) {
-        print('Error al limpiar token: $e');
-      }
+        logger.e('Error al limpiar token: $e');
     }
   }
 
@@ -222,9 +216,7 @@ class AuthenticationHelper {
       final institution = GlobalMemory.to.institution;
       return institution.idpersona > 0 && institution.idinstitucion > 0;
     } catch (e) {
-      if (kDebugMode) {
-        print('Error al validar datos de institución: $e');
-      }
+        logger.e('Error al validar datos de institución: $e');
       return false;
     }
   }

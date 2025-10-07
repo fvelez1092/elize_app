@@ -19,7 +19,6 @@ import 'package:elize/app/modules/utils/const_personal.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 
@@ -587,9 +586,7 @@ class DashboardController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       saveError(
           action: "get",
           error: e.toString(),

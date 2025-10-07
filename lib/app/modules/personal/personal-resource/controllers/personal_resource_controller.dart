@@ -92,7 +92,7 @@ class PersonalResourceController extends GetxController {
         }
       }
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -137,7 +137,7 @@ class PersonalResourceController extends GetxController {
         }
       }
     } catch (e, s) {
-      // print(e);
+      // logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "delete",

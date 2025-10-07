@@ -1,8 +1,11 @@
 import 'package:elize/app/helpers/api_constants.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+final logger = getLogger('Utils');
+
 
 void pickFilesManager(
     {bool multiple = false,
@@ -43,9 +46,7 @@ void pickFilesGalery(
       // ],
     );
   } catch (e) {
-    if (kDebugMode) {
-      print(e);
-    }
+    logger.e(e);
   }
 
   if (result != null) {
@@ -61,9 +62,7 @@ void pickCameraImage(
     final ImagePicker picker = ImagePicker();
     photo = await picker.pickImage(source: ImageSource.camera);
   } catch (e) {
-    if (kDebugMode) {
-      print(e);
-    }
+      logger.e(e);
   }
   if (photo != null) {
     action(imageCamera: photo);

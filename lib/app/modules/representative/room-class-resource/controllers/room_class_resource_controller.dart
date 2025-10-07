@@ -107,7 +107,7 @@ class RoomClassResourceController extends GetxController {
       }
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
+        logger.e(e);
       }
       // if (!isFirst) {
       showSnackBar(unexpectedError, type: TypeSnackBar.error);

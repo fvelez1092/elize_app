@@ -8,18 +8,20 @@ import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/data/providers/personal/activity_provider.dart';
 import 'package:elize/app/data/providers/personal/student_pick_personal_provider.dart';
 import 'package:elize/app/helpers/api_constants.dart';
+import 'package:elize/app/helpers/logger_profile.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-activity/controllers/personal_activity_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+
+final logger = getLogger('CreateActivityController');
 
 class CreateActivityController extends GetxController {
   ActivityProvider ap;
@@ -229,9 +231,7 @@ class CreateActivityController extends GetxController {
         }
       }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
@@ -389,9 +389,7 @@ class CreateActivityController extends GetxController {
       }
       // }
     } catch (e, s) {
-      if (kDebugMode) {
-        print(e);
-      }
+      logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: edit?.id != null ? "put" : "post",

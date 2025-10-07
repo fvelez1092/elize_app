@@ -50,7 +50,7 @@ class PersonalSubjectDashboardController extends GetxController {
         }
       }
     } catch (e, s) {
-      // //print(e);
+      // //logger.e(e);
       showSnackBar(unexpectedError, type: TypeSnackBar.error);
       saveError(
           action: "get",
