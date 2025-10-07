@@ -19,7 +19,6 @@ import 'package:elize/app/data/providers/modules_provider.dart';
 import 'package:elize/app/data/providers/global/user_provider.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/alerts.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -237,9 +236,7 @@ Future<void> saveError({
       token: token,
     );
   } catch (e) {
-    if (kDebugMode) {
-      print(e);
-    }
+      logger.e(e);
   }
 }
 
