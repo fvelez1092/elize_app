@@ -42,12 +42,12 @@ class ClaseSelectorWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: enabled 
                 ? Get.theme.colorScheme.surface
-                : Get.theme.colorScheme.surface.withOpacity(0.5),
+                : Get.theme.colorScheme.surface. withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: enabled
-                  ? Get.theme.colorScheme.outline.withOpacity(0.3)
-                  : Get.theme.colorScheme.outline.withOpacity(0.1),
+                  ? Get.theme.colorScheme.outline. withValues(alpha: 0.3)
+                  : Get.theme.colorScheme.outline. withValues(alpha: 0.1),
               ),
             ),
             child: isLoading
@@ -55,7 +55,7 @@ class ClaseSelectorWidget extends StatelessWidget {
                     height: 20,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: Get.theme.colorScheme.onSurface.withOpacity(0.1),
+                      color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   )
@@ -68,7 +68,7 @@ class ClaseSelectorWidget extends StatelessWidget {
                             : "Seleccionar materia",
                         style: TextStyle(
                           fontSize: Get.height < 750 ? 13 : 15,
-                          color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                          color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
                         ),
                       ),
                       isExpanded: true,

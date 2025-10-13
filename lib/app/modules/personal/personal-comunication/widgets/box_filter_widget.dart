@@ -14,7 +14,7 @@ class BoxFilterWidget extends StatelessWidget {
       onTap: () => onTap?.call(),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: !isSelect ? Get.theme.colorScheme.surface : Get.theme.colorScheme.primary.withOpacity(0.4),
+        color: !isSelect ? Get.theme.colorScheme.surface : Get.theme.colorScheme.primary. withValues(alpha: 0.4),
       ),
       child: Container(
         // width: double.infinity,

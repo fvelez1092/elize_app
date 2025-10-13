@@ -130,7 +130,7 @@ class ChatRecipientSelectionView
         child: Container(
           height: 60,
           decoration: BoxDecoration(
-            color: Get.theme.colorScheme.surface.withOpacity(0.5),
+            color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(12),
           ),
         ),
@@ -239,7 +239,7 @@ class ChatRecipientSelectionView
         border: Border.all(
           color: user.selected.value
               ? Get.theme.colorScheme.primary
-              : Get.theme.colorScheme.outline.withOpacity(0.2),
+              : Get.theme.colorScheme.outline. withValues(alpha: 0.2),
           width: user.selected.value ? 2 : 1,
         ),
       ),
@@ -266,7 +266,7 @@ class ChatRecipientSelectionView
             else
               CircleAvatar(
                 radius: 20,
-                backgroundColor: Get.theme.colorScheme.primary.withOpacity(0.1),
+                backgroundColor: Get.theme.colorScheme.primary. withValues(alpha: 0.1),
                 child: Icon(
                   Icons.person,
                   color: Get.theme.colorScheme.primary,

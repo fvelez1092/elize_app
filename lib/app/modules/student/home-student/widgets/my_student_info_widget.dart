@@ -116,7 +116,7 @@ class MyStudentInfoWidget extends StatelessWidget {
   Container dropDownPeriod() {
     return Container(
         decoration: BoxDecoration(
-          color: Get.theme.colorScheme.surface.withOpacity(0.5),
+          color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(25),
         ),
         height: Get.height < 750 ? 40 : 45,
@@ -231,9 +231,9 @@ class MyStudentInfoWidget extends StatelessWidget {
         Container(
           // width: double.infinity,
           padding: EdgeInsets.all(Get.height < 750 ? 7 : 12),
-          // color: Get.theme.colorScheme.surface.withOpacity(0.5),
+          // color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
           decoration: BoxDecoration(
-            color: Get.theme.colorScheme.surface.withOpacity(0.5),
+            color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(25),
           ),
           child: Icon(

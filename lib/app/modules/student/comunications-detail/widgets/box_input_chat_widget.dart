@@ -46,7 +46,7 @@ class InputBoxChatWidget extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(1), // antes 1
-                color: Colors.grey.withOpacity(0.3),
+                color: Colors.grey. withValues(alpha: 0.3),
               ),
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -65,7 +65,7 @@ class InputBoxChatWidget extends StatelessWidget {
         // Input de chat
         Container(
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.primaryContainer.withOpacity(0.2),
+        color: Get.theme.colorScheme.primaryContainer. withValues(alpha: 0.2),
         borderRadius: BorderRadius.all(Radius.circular(25)),
       ),
       constraints: const BoxConstraints(

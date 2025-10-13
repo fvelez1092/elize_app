@@ -145,7 +145,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
         borderRadius: BorderRadius.circular(5),
         child: ItemSplashWidget(
           decoration: BoxDecoration(
-            color: Get.theme.colorScheme.primary.withOpacity(0.07),
+            color: Get.theme.colorScheme.primary. withValues(alpha: 0.07),
             borderRadius: BorderRadius.circular(5),
             // elevacion
           ),
@@ -157,7 +157,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Get.theme.colorScheme.primary.withOpacity(0.07),
+              color: Get.theme.colorScheme.primary. withValues(alpha: 0.07),
               borderRadius: BorderRadius.circular(5),
               // elevacion
             ),
@@ -169,7 +169,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
                   textStyle: controller.descripcionResource.value.isEmpty
                       ? TextStyle(
                           color:
-                              Get.theme.colorScheme.onPrimary.withOpacity(0.8),
+                              Get.theme.colorScheme.onPrimary. withValues(alpha: 0.8),
                           fontWeight: FontWeight.normal,
                           fontSize: Get.height < 750 ? 11 : 12,
                         )

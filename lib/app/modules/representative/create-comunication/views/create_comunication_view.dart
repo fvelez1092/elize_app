@@ -166,7 +166,7 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                             //           time: controller.timeEndRespone,
                             //         ),
                             //         decoration: BoxDecoration(
-                            //           color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                            //           color: Get.theme.colorScheme.primary. withValues(alpha: 0.07),
                             //           borderRadius: BorderRadius.circular(5),
 
                             //           // elevacion
@@ -222,7 +222,7 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                               child: ItemSplashWidget(
                                 decoration: BoxDecoration(
                                   color: Get.theme.colorScheme.primary
-                                      .withOpacity(0.07),
+                                      . withValues(alpha: 0.07),
                                   borderRadius: BorderRadius.circular(5),
                                   // elevacion
                                 ),
@@ -237,7 +237,7 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                                   width: double.infinity,
                                   decoration: BoxDecoration(
                                     color: Get.theme.colorScheme.primary
-                                        .withOpacity(0.07),
+                                        . withValues(alpha: 0.07),
                                     borderRadius: BorderRadius.circular(5),
                                     // elevacion
                                   ),
@@ -256,7 +256,7 @@ class CreateComunicationView extends GetView<CreateComunicationController> {
                                             ? TextStyle(
                                                 color: Get
                                                     .theme.colorScheme.onPrimary
-                                                    .withOpacity(0.8),
+                                                    . withValues(alpha: 0.8),
                                                 fontWeight: FontWeight.normal,
                                                 fontSize:
                                                     Get.height < 750 ? 11 : 12,

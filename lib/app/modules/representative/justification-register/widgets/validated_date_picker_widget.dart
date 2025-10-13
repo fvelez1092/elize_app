@@ -45,12 +45,12 @@ class ValidatedDatePickerWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: enabled 
                 ? Get.theme.colorScheme.surface
-                : Get.theme.colorScheme.surface.withOpacity(0.5),
+                : Get.theme.colorScheme.surface. withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: enabled
-                  ? Get.theme.colorScheme.outline.withOpacity(0.3)
-                  : Get.theme.colorScheme.outline.withOpacity(0.1),
+                  ? Get.theme.colorScheme.outline. withValues(alpha: 0.3)
+                  : Get.theme.colorScheme.outline. withValues(alpha: 0.1),
               ),
             ),
             child: Row(
@@ -62,7 +62,7 @@ class ValidatedDatePickerWidget extends StatelessWidget {
                     fontSize: Get.height < 750 ? 13 : 15,
                     fontWeight: FontWeight.w400,
                     color: selectedDate.isEmpty 
-                      ? Get.theme.colorScheme.onSurface.withOpacity(0.6)
+                      ? Get.theme.colorScheme.onSurface. withValues(alpha: 0.6)
                       : Get.theme.colorScheme.onSurface,
                   ),
                 ),
@@ -71,7 +71,7 @@ class ValidatedDatePickerWidget extends StatelessWidget {
                   size: Get.height < 750 ? 18 : 20,
                   color: enabled
                     ? Get.theme.colorScheme.primary
-                    : Get.theme.colorScheme.onSurface.withOpacity(0.4),
+                    : Get.theme.colorScheme.onSurface. withValues(alpha: 0.4),
                 ),
               ],
             ),

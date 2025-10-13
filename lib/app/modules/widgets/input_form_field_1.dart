@@ -63,7 +63,7 @@ class InputWidget extends StatelessWidget {
         // padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
         // height: 45,
         decoration: BoxDecoration(
-          color: color ?? Get.theme.colorScheme.primary.withOpacity(0.07),
+          color: color ?? Get.theme.colorScheme.primary. withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(5),
         ),
         child: oscureText.value ? Obx(() => inputText(height)) : inputText(height));

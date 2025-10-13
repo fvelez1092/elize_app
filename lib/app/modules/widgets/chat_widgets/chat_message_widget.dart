@@ -62,7 +62,7 @@ class ChatMessage extends StatelessWidget {
           Expanded(
             child: Container(
               height: 1,
-              color: Get.theme.colorScheme.onSurface.withOpacity(0.3),
+              color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.3),
             ),
           ),
           Container(
@@ -73,12 +73,12 @@ class ChatMessage extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: isDateSeparator
-                  ? Get.theme.colorScheme.primary.withOpacity(0.1)
-                  : Get.theme.colorScheme.onSurface.withOpacity(0.05),
+                  ? Get.theme.colorScheme.primary. withValues(alpha: 0.1)
+                  : Get.theme.colorScheme.onSurface. withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(isDateSeparator ? 12 : 8),
               border: isDateSeparator
                   ? Border.all(
-                      color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                      color: Get.theme.colorScheme.primary. withValues(alpha: 0.3),
                       width: 1,
                     )
                   : null,
@@ -88,7 +88,7 @@ class ChatMessage extends StatelessWidget {
               style: TextStyle(
                 color: isDateSeparator
                     ? Get.theme.colorScheme.primary
-                    : Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                    : Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
                 fontSize: isDateSeparator ? 13 : 11,
                 fontWeight: isDateSeparator ? FontWeight.w600 : FontWeight.w500,
               ),
@@ -97,7 +97,7 @@ class ChatMessage extends StatelessWidget {
           Expanded(
             child: Container(
               height: 1,
-              color: Get.theme.colorScheme.onSurface.withOpacity(0.3),
+              color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.3),
             ),
           ),
         ],

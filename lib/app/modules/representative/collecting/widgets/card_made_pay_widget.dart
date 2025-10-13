@@ -58,7 +58,7 @@ class CardMadePayWidget extends StatelessWidget {
                         ? 14
                         : 17,
                 fontWeight: FontWeight.w800,
-                color: Get.theme.colorScheme.primaryContainer.withOpacity(0.5)),
+                color: Get.theme.colorScheme.primaryContainer. withValues(alpha: 0.5)),
           ),
           if (complete > 0 || abonado > 0)
             Text(productos,

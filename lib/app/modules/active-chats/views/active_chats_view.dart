@@ -118,10 +118,10 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
   //     return Container(
   //       padding: const EdgeInsets.all(16),
   //       decoration: BoxDecoration(
-  //         color: Get.theme.colorScheme.primaryContainer.withOpacity(0.1),
+  //         color: Get.theme.colorScheme.primaryContainer. withValues(alpha: 0.1),
   //         borderRadius: BorderRadius.circular(12),
   //         border: Border.all(
-  //           color: Get.theme.colorScheme.outline.withOpacity(0.1),
+  //           color: Get.theme.colorScheme.outline. withValues(alpha: 0.1),
   //         ),
   //       ),
   //       child: Row(
@@ -188,7 +188,7 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
   //        label,
   //        style: TextStyle(
   //          fontSize: 11,
-  //          color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+  //          color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
   //        ),
   //      ),
   //    ],

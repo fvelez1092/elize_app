@@ -53,7 +53,7 @@ class PartialsDropdownWidget extends StatelessWidget {
         height: 50,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Get.theme.colorScheme.surface.withOpacity(0.1),
+          color: Get.theme.colorScheme.surface. withValues(alpha: 0.1),
         ),
         padding: const EdgeInsets.all(10),
         child: Row(
@@ -85,9 +85,9 @@ class PartialsDropdownWidget extends StatelessWidget {
       height: 50,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: Get.theme.colorScheme.surface.withOpacity(0.3),
+        color: Get.theme.colorScheme.surface. withValues(alpha: 0.3),
         border: Border.all(
-          color: Get.theme.colorScheme.outline.withOpacity(0.5),
+          color: Get.theme.colorScheme.outline. withValues(alpha: 0.5),
           width: 1,
         ),
       ),
@@ -98,7 +98,7 @@ class PartialsDropdownWidget extends StatelessWidget {
             child: Text(
               hasError ? "Error al cargar parciales" : "Seleccionar un parcial",
               style: TextStyle(
-                color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
                 fontSize: Get.height < 750 ? 12 : 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -106,7 +106,7 @@ class PartialsDropdownWidget extends StatelessWidget {
           ),
           Icon(
             Icons.arrow_drop_down_rounded,
-            color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+            color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
             size: 35,
           ),
         ],

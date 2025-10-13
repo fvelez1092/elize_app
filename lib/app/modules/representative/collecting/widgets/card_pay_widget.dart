@@ -157,7 +157,7 @@ class CardPayWidget extends StatelessWidget {
           color: Get.theme.colorScheme.onInverseSurface,
           // boxShadow: [
           //   BoxShadow(
-          //     color: Colors.grey.withOpacity(0.5),
+          //     color: Colors.grey. withValues(alpha: 0.5),
           //     spreadRadius: 1,
           //     blurRadius: 7,
           //     offset: const Offset(0, 3), // changes position of shadow
@@ -292,7 +292,7 @@ class CardPayWidget extends StatelessWidget {
                           fontWeight: FontWeight.normal,
                           color: !selected.value
                               ? Get.theme.colorScheme.primaryContainer
-                                  .withOpacity(0.2)
+                                  . withValues(alpha: 0.2)
                               : Get.theme.colorScheme.primaryContainer),
                     ),
                   ),

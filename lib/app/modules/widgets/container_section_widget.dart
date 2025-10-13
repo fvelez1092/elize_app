@@ -39,14 +39,14 @@ class ContainerSectionWidget extends StatelessWidget {
                 end: Alignment.center,
                 colors: [
                   Get.theme.colorScheme.onPrimary,
-                  Get.theme.colorScheme.surface.withOpacity(0.4),
+                  Get.theme.colorScheme.surface. withValues(alpha: 0.4),
                 ],
               )
             : null,
         image: file != null
             ? DecorationImage(
                 colorFilter: ColorFilter.mode(
-                    Colors.black.withOpacity(0.9), BlendMode.dstATop),
+                    Colors.black. withValues(alpha: 0.9), BlendMode.dstATop),
                 image: NetworkImage("${ApiConfig.filesUrl}/${file?.path}"),
                 fit: BoxFit.cover,
               )

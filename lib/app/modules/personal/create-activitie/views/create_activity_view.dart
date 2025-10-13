@@ -123,7 +123,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                   top: GlobalMemory.to.padding.left,
                                 ),
                                 decoration: BoxDecoration(
-                                  // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                                  // color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(5),
 
                                   // elevacion
@@ -423,7 +423,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                   ),
                   child: Ink(
                     // decoration: BoxDecoration(
-                    //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                    //   color: Get.theme.colorScheme.primary. withValues(alpha: 0.3),
                     //   borderRadius: BorderRadius.circular(5),
                     //   // elevacion
                     // ),
@@ -432,7 +432,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 15, vertical: 12),
                       decoration: BoxDecoration(
-                        color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                        color: Get.theme.colorScheme.primary. withValues(alpha: 0.07),
                         borderRadius: BorderRadius.circular(5),
 
                         // elevacion
@@ -541,7 +541,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
               child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.primary.withOpacity(0.07),
+                  color: Get.theme.colorScheme.primary. withValues(alpha: 0.07),
                   borderRadius: BorderRadius.circular(5),
                   // elevacion
                 ),
@@ -553,7 +553,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                       textStyle: controller.instructions.value.isEmpty
                           ? TextStyle(
                               color: Get.theme.colorScheme.onPrimary
-                                  .withOpacity(0.8),
+                                  . withValues(alpha: 0.8),
                               fontWeight: FontWeight.normal,
                               fontSize: Get.height < 750 ? 11 : 12,
                             )

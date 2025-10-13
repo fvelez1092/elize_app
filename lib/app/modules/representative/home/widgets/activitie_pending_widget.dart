@@ -148,7 +148,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                                             ? 10
                                             : 12,
                                     fontWeight: FontWeight.w600,
-                                    color: Get.theme.colorScheme.primary.withOpacity(0.8)),
+                                    color: Get.theme.colorScheme.primary. withValues(alpha: 0.8)),
                               ),
                             )
                           ],

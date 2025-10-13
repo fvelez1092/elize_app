@@ -134,7 +134,7 @@ class PersonalCreateComunicationView
               //             // top: GlobalMemory.to.padding.left,
               //           ),
               //           decoration: BoxDecoration(
-              //             // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+              //             // color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.1),
               //             borderRadius: BorderRadius.circular(5),
 
               //             // elevacion
@@ -192,7 +192,7 @@ class PersonalCreateComunicationView
               //             // top: GlobalMemory.to.padding.left,
               //           ),
               //           decoration: BoxDecoration(
-              //             // color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+              //             // color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.1),
               //             borderRadius: BorderRadius.circular(5),
 
               //             // elevacion
@@ -350,7 +350,7 @@ class PersonalCreateComunicationView
                                       padding: const EdgeInsets.all(4),
                                       decoration: BoxDecoration(
                                         color: Get.theme.colorScheme.primary
-                                            .withOpacity(0.2),
+                                            . withValues(alpha: 0.2),
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -389,7 +389,7 @@ class PersonalCreateComunicationView
                                     ),
                                     decoration: BoxDecoration(
                                       color: Get.theme.colorScheme.primary
-                                          .withOpacity(0.07),
+                                          . withValues(alpha: 0.07),
                                       borderRadius: BorderRadius.circular(5),
 
                                       // elevacion
@@ -434,7 +434,7 @@ class PersonalCreateComunicationView
                               child: ItemSplashWidget(
                                 decoration: BoxDecoration(
                                   color: Get.theme.colorScheme.primary
-                                      .withOpacity(0.07),
+                                      . withValues(alpha: 0.07),
                                   borderRadius: BorderRadius.circular(5),
                                   // elevacion
                                 ),
@@ -449,7 +449,7 @@ class PersonalCreateComunicationView
                                   width: double.infinity,
                                   decoration: BoxDecoration(
                                     color: Get.theme.colorScheme.primary
-                                        .withOpacity(0.07),
+                                        . withValues(alpha: 0.07),
                                     borderRadius: BorderRadius.circular(5),
                                     // elevacion
                                   ),
@@ -468,7 +468,7 @@ class PersonalCreateComunicationView
                                             ? TextStyle(
                                                 color: Get
                                                     .theme.colorScheme.onPrimary
-                                                    .withOpacity(0.8),
+                                                    . withValues(alpha: 0.8),
                                                 fontWeight: FontWeight.normal,
                                                 fontSize:
                                                     Get.height < 750 ? 11 : 12,

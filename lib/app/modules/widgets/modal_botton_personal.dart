@@ -445,7 +445,7 @@ modalBottomViewStudents(
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: Get.theme.colorScheme.outline
-                                    .withOpacity(0.2),
+                                    . withValues(alpha: 0.2),
                                 width: 1,
                               ),
                             ),
@@ -475,7 +475,7 @@ modalBottomViewStudents(
                                     fontSize: 14,
                                     color: Get
                                         .theme.colorScheme.onSecondaryContainer
-                                        .withOpacity(0.8),
+                                        . withValues(alpha: 0.8),
                                   ),
                                 ),
                                 const SizedBox(height: 12),
@@ -487,7 +487,7 @@ modalBottomViewStudents(
                                     fontStyle: FontStyle.italic,
                                     color: Get
                                         .theme.colorScheme.onSecondaryContainer
-                                        .withOpacity(0.7),
+                                        . withValues(alpha: 0.7),
                                   ),
                                 ),
                               ],

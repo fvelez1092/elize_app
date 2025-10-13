@@ -45,7 +45,7 @@ class SubjectCardWidget extends StatelessWidget {
                 end: Alignment.center,
                 colors: [
                   Get.theme.colorScheme.onPrimary,
-                  Get.theme.colorScheme.surface.withOpacity(0.4),
+                  Get.theme.colorScheme.surface. withValues(alpha: 0.4),
                 ],
               )
             : null,
@@ -53,10 +53,10 @@ class SubjectCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         image: file != null
             ? DecorationImage(
-                // colorFilter: ColorFilter.mode(Colors.black.withOpacity(0.5), BlendMode.darken),
+                // colorFilter: ColorFilter.mode(Colors.black. withValues(alpha: 0.5), BlendMode.darken),
                 // transparencia
                 colorFilter: ColorFilter.mode(
-                    Colors.black.withOpacity(0.9), BlendMode.dstATop),
+                    Colors.black. withValues(alpha: 0.9), BlendMode.dstATop),
                 image: CachedNetworkImageProvider("${ApiConfig.filesUrl}/${file?.path}"),
                 fit: BoxFit.cover,
               )
@@ -114,7 +114,7 @@ class SubjectCardWidget extends StatelessWidget {
                           : 12,
                   fontWeight: FontWeight.normal,
                   color: file != null
-                      ? Get.theme.colorScheme.surface.withOpacity(0.7)
+                      ? Get.theme.colorScheme.surface. withValues(alpha: 0.7)
                       : Get.theme.colorScheme.onSecondary),
             ),
           ],
@@ -185,7 +185,7 @@ class SubjectCardWidget extends StatelessWidget {
                     style: TextStyle(
                         fontSize: Get.height < 750 ? 10 : 12,
                         fontWeight: FontWeight.w700,
-                        color: Get.theme.colorScheme.primary.withOpacity(0.8)),
+                        color: Get.theme.colorScheme.primary. withValues(alpha: 0.8)),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 5)),
             ],

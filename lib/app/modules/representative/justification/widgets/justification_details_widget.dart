@@ -24,7 +24,7 @@ class JustificationDetailsWidget extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey. withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, 2),
@@ -46,7 +46,7 @@ class JustificationDetailsWidget extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
               decoration: BoxDecoration(
-                color: Get.theme.primaryColor.withOpacity(0.1),
+                color: Get.theme.primaryColor. withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -129,7 +129,7 @@ class JustificationDetailsWidget extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.grey.withOpacity(0.2),
+          color: Colors.grey. withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -225,7 +225,7 @@ class JustificationDetailsWidget extends StatelessWidget {
         color: Colors.grey[50],
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Colors.grey.withOpacity(0.3),
+          color: Colors.grey. withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -236,7 +236,7 @@ class JustificationDetailsWidget extends StatelessWidget {
             width: 70,
             padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
             decoration: BoxDecoration(
-              color: Get.theme.primaryColor.withOpacity(0.1),
+              color: Get.theme.primaryColor. withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(

@@ -247,7 +247,7 @@ class CardTaskWidget extends StatelessWidget {
                                     : 12,
                             fontWeight: FontWeight.w600,
                             color:
-                                Get.theme.colorScheme.primary.withOpacity(0.8)),
+                                Get.theme.colorScheme.primary. withValues(alpha: 0.8)),
                       ),
                     )
                   ],

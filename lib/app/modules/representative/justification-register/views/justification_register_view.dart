@@ -187,10 +187,10 @@ class JustificationRegisterView
                               child: Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: Get.theme.colorScheme.primary.withOpacity(0.1),
+                                  color: Get.theme.colorScheme.primary. withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                                    color: Get.theme.colorScheme.primary. withValues(alpha: 0.3),
                                   ),
                                 ),
                                 child: Row(

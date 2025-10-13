@@ -195,7 +195,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                               time: timeDeberExtendido),
                           child: Ink(
                             // decoration: BoxDecoration(
-                            //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                            //   color: Get.theme.colorScheme.primary. withValues(alpha: 0.3),
                             //   borderRadius: BorderRadius.circular(5),
                             //   // elevacion
                             // ),
@@ -203,7 +203,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                               width: double.infinity,
                               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
                               decoration: BoxDecoration(
-                                color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                                color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(5),
 
                                 // elevacion
@@ -475,7 +475,7 @@ modalHabilitarAllStudents(
                             time: timeDeberExtendido),
                         child: Ink(
                           // decoration: BoxDecoration(
-                          //   color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                          //   color: Get.theme.colorScheme.primary. withValues(alpha: 0.3),
                           //   borderRadius: BorderRadius.circular(5),
                           //   // elevacion
                           // ),
@@ -483,7 +483,7 @@ modalHabilitarAllStudents(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
                             decoration: BoxDecoration(
-                              color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.1),
+                              color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(5),
 
                               // elevacion

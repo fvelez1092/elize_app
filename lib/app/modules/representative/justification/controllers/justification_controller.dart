@@ -322,7 +322,7 @@ Stack: $st
                       padding: const EdgeInsets.symmetric(
                           vertical: 12, horizontal: 16),
                       decoration: BoxDecoration(
-                        color: Get.theme.primaryColor.withOpacity(0.1),
+                        color: Get.theme.primaryColor. withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -389,7 +389,7 @@ Stack: $st
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.grey.withOpacity(0.2),
+          color: Colors.grey. withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -499,12 +499,12 @@ Stack: $st
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.grey.withOpacity(0.2),
+          color: Colors.grey. withValues(alpha: 0.2),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey. withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, 2),
@@ -627,7 +627,7 @@ Stack: $st
         color: Colors.grey[50],
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Colors.grey.withOpacity(0.3),
+          color: Colors.grey. withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -638,7 +638,7 @@ Stack: $st
             width: 70,
             padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
             decoration: BoxDecoration(
-              color: Get.theme.primaryColor.withOpacity(0.1),
+              color: Get.theme.primaryColor. withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -739,7 +739,7 @@ Stack: $st
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           decoration: BoxDecoration(
-            color: Colors.blue.withOpacity(0.1),
+            color: Colors.blue. withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(

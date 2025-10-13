@@ -44,7 +44,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                 color: Get.theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: Get.theme.colorScheme.primary.withOpacity(0.2),
+                  color: Get.theme.colorScheme.primary. withValues(alpha: 0.2),
                   width: 1,
                 ),
               ),
@@ -128,7 +128,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Get.theme.colorScheme.shadow.withOpacity(0.05),
+            color: Get.theme.colorScheme.shadow. withValues(alpha: 0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -149,7 +149,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.primary.withOpacity(0.1),
+                    color: Get.theme.colorScheme.primary. withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: pathFoto != ""
@@ -190,7 +190,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                         chat.representante?.nombres ?? "Sin nombre",
                         style: TextStyle(
                           color:
-                              Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                              Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
                           fontSize: 12,
                         ),
                         maxLines: 1,
@@ -204,7 +204,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                         chat.estudiante?.curso ?? "Sin curso",
                         style: TextStyle(
                           color:
-                              Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                              Get.theme.colorScheme.onSurface. withValues(alpha: 0.6),
                           fontSize: 12,
                         ),
                         maxLines: 1,
@@ -220,7 +220,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                       //      : chat.ultimoMensaje?.comentario ?? "",
                       //  style: TextStyle(
                       //    color:
-                      //        Get.theme.colorScheme.onSurface.withOpacity(0.8),
+                      //        Get.theme.colorScheme.onSurface. withValues(alpha: 0.8),
                       //    fontSize: 13,
                       //  ),
                       //  maxLines: 2,
@@ -233,7 +233,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                       //       : "Sin fecha",
                       //   style: TextStyle(
                       //     color:
-                      //         Get.theme.colorScheme.onSurface.withOpacity(0.5),
+                      //         Get.theme.colorScheme.onSurface. withValues(alpha: 0.5),
                       //     fontSize: 11,
                       //   ),
                       // ),
@@ -266,7 +266,7 @@ class IndividualChatsView extends GetView<IndividualChatsController> {
                     // Icono de chat
                     Icon(
                       Icons.chat_bubble_outline,
-                      color: Get.theme.colorScheme.primary.withOpacity(0.6),
+                      color: Get.theme.colorScheme.primary. withValues(alpha: 0.6),
                       size: 18,
                     ),
                   ],

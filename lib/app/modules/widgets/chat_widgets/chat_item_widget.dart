@@ -48,13 +48,13 @@ class ChatItemWidget extends StatelessWidget {
                   width: 1.5,
                 )
               : Border.all(
-                  color: Get.theme.colorScheme.outline.withOpacity(0.2),
+                  color: Get.theme.colorScheme.outline. withValues(alpha: 0.2),
                   width: 1,
                 ),
           // Sombra sutil
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black. withValues(alpha: 0.05),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -84,7 +84,7 @@ class ChatItemWidget extends StatelessWidget {
       width: Get.height < 700 ? 48 : 52,
       height: Get.height < 700 ? 48 : 52,
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.primary.withOpacity(0.1),
+        color: Get.theme.colorScheme.primary. withValues(alpha: 0.1),
         shape: BoxShape.circle,
         // ✅ Borde del avatar controlable - solo cuando showUnreadBorder es true
         border: (chat.isUnread && showUnreadBorder)
@@ -93,7 +93,7 @@ class ChatItemWidget extends StatelessWidget {
                 width: 2,
               )
             : Border.all(
-                color: Get.theme.colorScheme.outline.withOpacity(0.3),
+                color: Get.theme.colorScheme.outline. withValues(alpha: 0.3),
                 width: 1,
               ),
       ),

@@ -44,7 +44,7 @@ class AddFilesWidget extends StatelessWidget {
               child: Text(text,
                   style: TextStyle(
                       fontSize: Get.height < 750 ? 12 : 14,
-                      color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8))),
+                      color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.8))),
             ),
             wrap: onlyOne),
         !onlyOne
@@ -93,7 +93,7 @@ class AddFilesWidget extends StatelessWidget {
                   Text(
                     file.path.split("/").last,
                     // "asdasd",
-                    style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8)),
+                    style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.8)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -153,7 +153,7 @@ class AddFilesWidget extends StatelessWidget {
                   Text(
                     file.nombre,
                     // "asdasd",
-                    style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer.withOpacity(0.8)),
+                    style: TextStyle(fontSize: 12, color: Get.theme.colorScheme.onPrimaryContainer. withValues(alpha: 0.8)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

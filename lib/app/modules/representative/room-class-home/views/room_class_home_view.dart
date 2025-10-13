@@ -68,7 +68,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                   Text(
                     dashboardController.classRoom.descripcionClase ?? "descripcion olarga",
                     style: styleSubTitle2.copyWith(
-                      color: Get.theme.colorScheme.surface.withOpacity(0.7),
+                      color: Get.theme.colorScheme.surface. withValues(alpha: 0.7),
                     ),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
@@ -283,7 +283,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
                               value: controller.isLoading.value && controller.resume == null
                                   ? "10"
                                   : controller.resume!.actividades.correcciones.toString(),
-                              style: styleTitle2.copyWith(color: Get.theme.colorScheme.primary.withOpacity(0.8)),
+                              style: styleTitle2.copyWith(color: Get.theme.colorScheme.primary. withValues(alpha: 0.8)),
                             ),
                           ],
                         ),

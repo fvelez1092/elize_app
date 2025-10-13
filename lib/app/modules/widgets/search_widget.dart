@@ -45,7 +45,7 @@ class SearchWidget extends StatelessWidget {
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
                       valueColor: AlwaysStoppedAnimation<Color>(
-                        Get.theme.colorScheme.primary.withOpacity(0.7),
+                        Get.theme.colorScheme.primary. withValues(alpha: 0.7),
                       ),
                     ),
                   )

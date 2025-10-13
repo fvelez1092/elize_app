@@ -30,12 +30,12 @@ class ActiveChatItemWidget extends StatelessWidget {
         color: Get.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Get.theme.colorScheme.outline.withOpacity(0.1),
+          color: Get.theme.colorScheme.outline. withValues(alpha: 0.1),
           width: 1
         ),
         boxShadow: [
           BoxShadow(
-            color: Get.theme.colorScheme.shadow.withOpacity(0.05),
+            color: Get.theme.colorScheme.shadow. withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -104,7 +104,7 @@ class ActiveChatItemWidget extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Get.theme.colorScheme.onSurface
-                                    .withOpacity(0.8),
+                                    . withValues(alpha: 0.8),
                                 fontStyle: _tieneRespuestas()
                                     ? FontStyle.normal
                                     : FontStyle.italic,
@@ -221,9 +221,9 @@ class ActiveChatItemWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color. withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color. withValues(alpha: 0.3)),
       ),
       child: Text(
         tiempoRestante,
@@ -245,7 +245,7 @@ class ActiveChatItemWidget extends StatelessWidget {
             DateFormat('dd/MM').format(_getFechaComunicacion()!),
             style: TextStyle(
               fontSize: 11,
-              color: Get.theme.colorScheme.onSurface.withOpacity(0.5),
+              color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.5),
             ),
           ),
 
@@ -260,7 +260,7 @@ class ActiveChatItemWidget extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: ColorsApp.success.withOpacity(0.1),
+                  color: ColorsApp.success. withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -280,7 +280,7 @@ class ActiveChatItemWidget extends StatelessWidget {
               Icon(
                 Icons.attach_file,
                 size: 14,
-                color: Get.theme.colorScheme.onSurface.withOpacity(0.5),
+                color: Get.theme.colorScheme.onSurface. withValues(alpha: 0.5),
               ),
 
             // Indicador de prioridad
