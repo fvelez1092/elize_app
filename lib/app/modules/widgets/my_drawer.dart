@@ -20,8 +20,8 @@ class MyDrawer extends StatelessWidget {
   final DashboardController dc = Get.find();
   final heightAnimatedContainer = false.obs;
 
-  final isPersonal = GlobalMemory.to.isPersonal;
-  final isStudent = GlobalMemory.to.isStudent;
+  bool get isPersonal=> GlobalMemory.to.isPersonal;
+  bool get isStudent => GlobalMemory.to.isStudent;
 
   final filesUrl = ApiConfig.filesUrl;
 

@@ -17,8 +17,8 @@ NotificationResponseModel notificationResponseModelFromJson(String str) =>
 
 // String notificationResponseModelToJson(NotificationResponseModel data) => json.encode(data.toJson());
 
-final isPersonal = GlobalMemory.to.isPersonal;
-final isStudent =  GlobalMemory.to.isStudent;
+bool get isPersonal => GlobalMemory.to.isPersonal;
+bool get isStudent => GlobalMemory.to.isStudent;
 
 class NotificationResponseModel {
   NotificationResponseModel({

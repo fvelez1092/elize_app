@@ -46,14 +46,13 @@ class DashboardView extends StatelessWidget {
   }
 
   bool get isPrincipal => moduleSelected.modulo.toLowerCase() == "principal";
+  bool get isPersonal => GlobalMemory.to.isPersonal;
+  bool get isStudent => GlobalMemory.to.isStudent;
 
   // muestra o nmo el boton de crear comunicacion
   // bool get showCreateComunicationRepresentative =>
   @override
   Widget build(BuildContext context) {
-    final isPersonal = GlobalMemory.to.isPersonal;
-    final isStudent = GlobalMemory.to.isStudent;
-
     return UpgradeAlert(
       dialogStyle: Platform.isIOS
           ? UpgradeDialogStyle.cupertino

@@ -9,7 +9,7 @@ class PhotoWidget extends StatelessWidget {
   PhotoWidget({super.key, this.urlPhoto1, this.height, this.width});
   final String? urlPhoto1;
   final String? fotoDePerfil = dashboardController.modules.fotoPerfil?.path ?? "";
-  final bool isPersonal = GlobalMemory.to.isPersonal;
+  bool get isPersonal => GlobalMemory.to.isPersonal;
   final String? fotoDeEstudiante = dashboardController.representativeSelected?.rutaFoto ?? "";
   final double? height;
   final double? width;
