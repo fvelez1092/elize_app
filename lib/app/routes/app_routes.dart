@@ -65,11 +65,6 @@ abstract class Routes {
   static const studentComunications = _Paths.studentComunications;
   static const studentComunicationDetail = _Paths.studentComunicationDetail;
   static const studentHome = _Paths.studentHome;
-  // Pasarela routes
-  static const PASARELA = _Paths.pasarela;
-  static const INFO_CUSTOMER = _Paths.infoCustomer;
-  static const SHOES_DETAIL = _Paths.shoesDetail;
-  static const TOKENIZE = _Paths.tokenize;
 }
 
 abstract class _Paths {
@@ -134,9 +129,4 @@ abstract class _Paths {
   static const studentComunicationDetail = '/student-comunication-detail';
   static const studentComunications = '/student-comunications';
   static const studentHome = '/student-home';
-  // Pasarela paths
-  static const pasarela = '/pasarela';
-  static const infoCustomer = '/info-customer';
-  static const shoesDetail = '/shoes-detail';
-  static const tokenize = '/tokenize';
 }
