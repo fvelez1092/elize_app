@@ -16,6 +16,7 @@ class CalendarView extends GetView<CalendarController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     DateTime mfocusedDay = DateTime.now();
     return RefreshIndicator(
       // controller: controller.refreshController,

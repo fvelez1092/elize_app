@@ -16,6 +16,7 @@ class AddFilesView extends GetView<AddFilesController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -23,7 +24,7 @@ class AddFilesView extends GetView<AddFilesController> {
         !controller.isLoading.value ? Get.back() : null;
       },
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Column(
             children: [
@@ -77,12 +78,12 @@ class AddFilesView extends GetView<AddFilesController> {
           action: controller.pickFilesAction,
           multiple: true,
         ),
-        child: const Row(
+        child: Row(
           children: [
             Text("Agrega archivos", style: TextStyle(fontSize: 16)),
             Icon(
               Icons.add,
-              color: Colors.black,
+              color: Get.theme.colorScheme.onSurface,
               size: 28,
             ),
           ],
@@ -101,7 +102,7 @@ class AddFilesView extends GetView<AddFilesController> {
                 ],
               ),
             )
-          : const Text("No hay archivos")),
+          : Text("No hay archivos")),
     ];
   }
 
@@ -116,13 +117,13 @@ class AddFilesView extends GetView<AddFilesController> {
               children: [
                 Text(
                   file.path.split("/").last,
-                  style: const TextStyle(fontSize: 16),
+                  style: TextStyle(fontSize: 16),
                 ),
                 Text(
                   // "${controller.files[index].lengthSync() / 1024 / 1024} MB",
                   // rount 4 decimales
                   "${(file.lengthSync() / 1024 / 1024).toStringAsFixed(4)} MB",
-                  style: const TextStyle(fontSize: 12),
+                  style: TextStyle(fontSize: 12),
                 ),
               ],
             ),
@@ -196,7 +197,7 @@ class AddFilesView extends GetView<AddFilesController> {
 
   List<Widget> _addComent() {
     return [
-      const Text("Agrega un comentario", style: TextStyle(fontSize: 16)),
+      Text("Agrega un comentario", style: TextStyle(fontSize: 16)),
       const SizedBox(height: 15),
       TextField(
         controller: controller.comentController,

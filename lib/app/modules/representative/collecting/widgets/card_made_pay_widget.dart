@@ -12,6 +12,7 @@ class CardMadePayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     double total = 0;
     int complete = 0;
     int abonado = 0;
@@ -62,9 +63,9 @@ class CardMadePayWidget extends StatelessWidget {
           ),
           if (complete > 0 || abonado > 0)
             Text(productos,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 14,
-                    color: ColorsApp.titleDrawer,
+                    color: Get.theme.colorScheme.onSurface,
                     fontWeight: FontWeight.w400)),
           const SizedBox(
             height: 5,

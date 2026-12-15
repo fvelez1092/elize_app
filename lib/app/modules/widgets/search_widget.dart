@@ -18,6 +18,7 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return SizedBox(
       height: Get.height < 750 ? 42 : 45,
       child: TextFormField(

@@ -1,9 +1,9 @@
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
 
-class InputWidget extends StatelessWidget {
-  final RxBool oscureText = false.obs;
+class InputWidget extends StatefulWidget {
+  final bool showVisibilityLabel;
   final Icon? prefixicon;
   final Icon? suffixicon;
   final Icon? suffixiconalter;
@@ -30,6 +30,7 @@ class InputWidget extends StatelessWidget {
   InputWidget({
     super.key,
     this.prefixicon,
+    this.showVisibilityLabel = false,
     this.oscure = false,
     this.suffixicon,
     this.suffixiconalter,
@@ -51,83 +52,109 @@ class InputWidget extends StatelessWidget {
     this.maxLines = 1,
     this.textAlign,
     this.color,
-  }) {
-    oscureText.value = oscure;
+  });
+
+  @override
+  State<InputWidget> createState() => _InputWidgetState();
+}
+
+class _InputWidgetState extends State<InputWidget> {
+  final focus = FocusNode();
+  late bool obscured;
+  @override
+  void initState() {
+    super.initState();
+    obscured = widget.oscure;
+    focus.addListener(_focusChanged);
+  }
+
+  void _focusChanged() => setState(() {});
+  @override
+  void dispose() {
+    focus.removeListener(_focusChanged);
+    focus.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    final theme = Theme.of(context);
+    final accent = theme.colorScheme.primary;
     return Container(
-        // margin: const EdgeInsets.symmetric(vertical: 5),
-        // padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-        // height: 45,
-        decoration: BoxDecoration(
-          color: color ?? Get.theme.colorScheme.primary. withValues(alpha: 0.07),
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: oscureText.value ? Obx(() => inputText(height)) : inputText(height));
-  }
-
-  Widget inputText(double height) => TextFormField(
-        onFieldSubmitted: (value) {
-          //print(controller.isLoading.value);
-          if (onSubmitted != null) onSubmitted!();
+      decoration: BoxDecoration(
+        color: widget.color ?? context.elize.glass,
+        border: Border.all(
+            color: focus.hasFocus ? accent : context.elize.edge,
+            width: focus.hasFocus ? 1.5 : 1),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: TextFormField(
+        focusNode: focus,
+        onFieldSubmitted: (_) => widget.onSubmitted?.call(),
+        onTap: () {
+          if (widget.selectAllOnTap) {
+            widget.controller.selection = TextSelection(
+                baseOffset: 0, extentOffset: widget.controller.text.length);
+          } else {
+            widget.onTap?.call();
+          }
         },
-        onTap: () => selectAllOnTap
-            ? controller.selection = TextSelection(baseOffset: 0, extentOffset: controller.value.text.length)
-            : onTap != null
-                ? onTap!()
-                : null,
-        textInputAction: next
+        textInputAction: widget.next
             ? TextInputAction.next
-            : newLine
-                ? TextInputAction.none
-                : null,
-        // textInputAction: TextInputAction.none,
-        inputFormatters: inputsFormaters,
-        onChanged: onChangeF,
-        maxLines: maxLines,
-        enabled: isenable,
-        validator: (value) => validator != null ? validator!(value) : null,
-        obscureText: oscureText.value,
-        controller: controller,
-        textAlign: textAlign ?? TextAlign.start,
-        keyboardType: typeKeyboard,
+            : widget.newLine
+                ? TextInputAction.newline
+                : TextInputAction.done,
+        inputFormatters: widget.inputsFormaters,
+        onChanged: widget.onChangeF,
+        maxLines: widget.oscure ? 1 : widget.maxLines,
+        enabled: widget.isenable,
+        validator: (value) => widget.validator?.call(value),
+        obscureText: obscured,
+        controller: widget.controller,
+        textAlign: widget.textAlign ?? TextAlign.start,
+        keyboardType: widget.typeKeyboard,
+        style: theme.textTheme.bodyMedium!.copyWith(
+            fontSize: widget.sizeText ?? 14,
+            color: theme.colorScheme.onSurface),
         decoration: InputDecoration(
-          // fillColor: Get.theme.colorScheme.onInverseSurface,
-          // filled: true,
-          hintText: hintText,
+          filled: false,
+          hintText: widget.hintText,
           hintStyle: TextStyle(
-            color: Get.theme.colorScheme.onSurface,
-            fontSize: Get.height < 700
-                ? 12
-                : Get.height < 750
-                    ? 13
-                    : 14,
-            height: 1.5,
-          ),
-          prefixIcon: prefixicon,
+              color: theme.colorScheme.onSecondary,
+              fontSize: widget.sizeText ?? 14),
+          prefixIcon: widget.prefixicon,
+          prefixIconColor:
+              focus.hasFocus ? accent : theme.colorScheme.onSecondary,
           border: InputBorder.none,
-
-          suffixIcon: oscure
-              ? Obx(
-                  () => IconButton(
-                    onPressed: () => oscureText.value = !oscureText.value,
-                    color: Colors.black45,
-                    iconSize: 21,
-                    icon: oscureText.value ? suffixicon! : suffixiconalter!,
-                  ),
-                )
-              : onTapIcon != null
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          focusedErrorBorder: InputBorder.none,
+          suffixIcon: widget.oscure
+              ? widget.showVisibilityLabel
+                  ? TextButton(
+                      onPressed: () => setState(() => obscured = !obscured),
+                      child: Text(obscured ? 'Mostrar' : 'Ocultar'))
+                  : IconButton(
+                      tooltip: obscured
+                          ? 'Mostrar contraseña'
+                          : 'Ocultar contraseña',
+                      onPressed: () => setState(() => obscured = !obscured),
+                      icon: obscured
+                          ? widget.suffixicon ??
+                              const Icon(Icons.visibility_off_outlined)
+                          : widget.suffixiconalter ??
+                              const Icon(Icons.visibility_outlined))
+              : widget.onTapIcon != null
                   ? IconButton(
-                      onPressed: () => onTapIcon!(),
-                      color: Colors.black45,
-                      iconSize: 21,
-                      icon: suffixicon!,
-                    )
+                      onPressed: () => widget.onTapIcon!(),
+                      icon: widget.suffixicon ?? const Icon(Icons.search))
                   : null,
-          contentPadding: const EdgeInsets.all(14),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         ),
-      );
+      ),
+    );
+  }
 }

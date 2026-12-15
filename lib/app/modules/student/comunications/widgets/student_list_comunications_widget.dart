@@ -39,6 +39,7 @@ class ListComunicationsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     DateTime? datePaint;
     return RefreshIndicator(
       onRefresh: () async {
@@ -206,6 +207,7 @@ class _SkeletonComunicationItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

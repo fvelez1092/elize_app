@@ -23,6 +23,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return SafeArea(
       child: PopScope(
         canPop: false,
@@ -31,7 +32,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
           !controller.isLoading.value ? Get.back() : null;
         },
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
+          backgroundColor: Colors.transparent,
           body: Column(
             children: [
               MyAppBarWidget(
@@ -66,7 +67,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                     itemBuilder: (context) => [
                       PopupMenuItem(
                           value: 1,
-                          child: const Text("Programar actividad"),
+                          child: Text("Programar actividad"),
                           onTap: () async => {
                                 await 0.3.delay(),
                                 // si tengo un foco de teclado cerrarlo
@@ -131,7 +132,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                                 child: Text(
                                   "Actividad programada para el ${mapDays[controller.dateProgramatedSelected!.weekday]!.toLowerCase()} ${controller.dateProgramatedSelected!.day} de ${mapMonths[controller.dateProgramatedSelected!.month]} del ${controller.dateProgramatedSelected!.year} a las ${DateFormat("HH:mm:ss").format(DateTime(controller.dateProgramatedSelected!.year, controller.dateProgramatedSelected!.month, controller.dateProgramatedSelected!.day, controller.timeProgramatedSelected!.hour, controller.timeProgramatedSelected!.minute))}",
                                   style: TextStyle(
-                                    color: ColorsApp.black,
+                                    color: Get.theme.colorScheme.onSurface,
                                     fontWeight: FontWeight.normal,
                                     fontSize: Get.height < 750 ? 11 : 12,
                                   ),
@@ -257,7 +258,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                   Obx(() => Text(
                         "${controller.studentsPick.where((element) => element.selected.value == true).length} estudiantes seleccionados",
                         style: TextStyle(
-                          color: ColorsApp.black,
+                          color: Get.theme.colorScheme.onSurface,
                           fontWeight: FontWeight.normal,
                           fontSize: Get.height < 750 ? 11 : 12,
                         ),
@@ -273,7 +274,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                     child: Obx(
                       () => controller.studenPickLoading.value
                           ? const CircularProgressIndicator()
-                          : const Text("Agregar",
+                          : Text("Agregar",
                               style: TextStyle(
                                   // color: Get.theme.colorScheme.onPrimaryContainer,
                                   )),
@@ -358,7 +359,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
     return Text(
       text,
       style: TextStyle(
-        color: ColorsApp.black,
+        color: Get.theme.colorScheme.onSurface,
         fontWeight: FontWeight.normal,
         fontSize: Get.height < 750 ? 11 : 12,
       ),
@@ -442,7 +443,7 @@ class CreateActivityView extends GetView<CreateActivityController> {
                             ? "Seleccionar fecha de entrega"
                             : controller.fechaActivitie.value,
                         style: TextStyle(
-                          color: ColorsApp.black,
+                          color: Get.theme.colorScheme.onSurface,
                           fontWeight: FontWeight.normal,
                           fontSize: Get.height < 750 ? 11 : 12,
                         ),

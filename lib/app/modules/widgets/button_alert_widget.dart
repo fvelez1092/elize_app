@@ -7,6 +7,7 @@ class ButtonAlertWidget extends StatelessWidget {
   final VoidCallback onPressed;
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return ElevatedButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(

@@ -19,7 +19,7 @@ class MyHtmlEditorView extends GetView<MyHtmlEditorController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
+          backgroundColor: Colors.transparent,
           body: Padding(
             padding: GlobalMemory.to.padding,
             child: Column(

@@ -1,3 +1,4 @@
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/data/models/global/my_files.dart';
 import 'package:elize/app/helpers/api_constants.dart';
@@ -23,6 +24,7 @@ class ContainerSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
       width: double.infinity,
       margin: margin,
@@ -31,7 +33,9 @@ class ContainerSectionWidget extends StatelessWidget {
               horizontal: GlobalMemory.to.padding.left,
               vertical: GlobalMemory.to.padding.left),
       decoration: BoxDecoration(
-        color: Get.theme.colorScheme.surface,
+        color: context.elize.glass,
+        border: Border.all(color: context.elize.edge),
+        boxShadow: context.elize.decoration().boxShadow,
         borderRadius: BorderRadius.circular(15),
         gradient: file != null
             ? LinearGradient(

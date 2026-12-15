@@ -19,7 +19,7 @@ class ProfileView extends GetView<ProfileController> {
     
 
     return Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Column(
             children: [

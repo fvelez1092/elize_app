@@ -2,3 +2,7 @@ representante :
     1300034988 123456
 docente:
     1300017926 1300017926
+
+•⁠  ⁠Rol Administrativo: 1313732420 / contraseña: demo2025
+•⁠  ⁠Rol Docente: 1313142016 / contraseña: demo2025
+•⁠  ⁠Rol Estudiante: 1350960752 / contraseña: demo2025

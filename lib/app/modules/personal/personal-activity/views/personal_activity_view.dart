@@ -17,6 +17,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -24,7 +25,7 @@ class PersonalActivitieView extends GetView<PersonalActivityController> {
         !controller.isLoading.value ? Get.back() : null;
       },
       child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
+          backgroundColor: Colors.transparent,
           body: SafeArea(
             child: RefreshIndicator(
               onRefresh: () async {

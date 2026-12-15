@@ -1,5 +1,4 @@
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,10 +10,11 @@ class InputFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return TextFormField(
       enabled: !GlobalMemory.to.isStudent,
       textInputAction: label == "Dirección:" ? null : TextInputAction.next,
-      style: TextStyle(fontSize: Get.height < 750 ? 14 : 16, color: ColorsApp.titleDrawer),
+      style: TextStyle(fontSize: Get.height < 750 ? 14 : 16, color: Theme.of(context).colorScheme.onSurface),
       decoration: InputDecoration(
         label: Text(
           label,
@@ -25,7 +25,7 @@ class InputFormWidget extends StatelessWidget {
           textAlign: TextAlign.left,
         ),
         // border: InputBorder.none,
-        contentPadding: const EdgeInsets.all(0),
+        contentPadding: const EdgeInsets.all(16),
       ),
       maxLines: label == "Dirección:" ? 3 : 1,
 

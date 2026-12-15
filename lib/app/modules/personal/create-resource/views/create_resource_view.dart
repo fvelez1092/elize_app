@@ -7,7 +7,6 @@ import 'package:elize/app/modules/widgets/item_splash_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
 import 'package:elize/app/modules/widgets/my_dropdown_filled_widget.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
@@ -19,6 +18,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -26,7 +26,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
         !controller.isLoading.value ? Get.back() : null;
       },
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
@@ -95,7 +95,7 @@ class CreateResourceView extends GetView<CreateResourceController> {
     return Text(
       text,
       style: TextStyle(
-        color: ColorsApp.black,
+        color: Get.theme.colorScheme.onSurface,
         fontWeight: FontWeight.normal,
         fontSize: Get.height < 750 ? 11 : 12,
       ),

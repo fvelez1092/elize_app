@@ -32,10 +32,10 @@ class ActivitiePendingResponseModel {
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
-        datos: json["ok"] == true
+        datos: json["ok"] == true && json["datos"] is List
             ? List<Activitie>.from(
                 json["datos"].map((x) => Activitie.fromJson(x)))
-            : null,
+            : <Activitie>[],
         verNotas: json["ver_notas"]??false,
       );
 

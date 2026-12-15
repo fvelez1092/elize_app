@@ -1,6 +1,5 @@
 import 'package:elize/app/data/models/global/justifications_response_model.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -27,6 +26,7 @@ class PartialsDropdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // Si está cargando, mostrar skeleton
     if (isLoading) {
       return _buildSkeletonDropdown();
@@ -162,13 +162,15 @@ class PartialsDropdownWidget extends StatelessWidget {
           .map((partial) => DropdownMenuItem<String>(
                 value: partial.id.toString(),
                 child: ContainerTag(
-                  color: const Color(0xFFEBECF0),
+                  color: Get.isDarkMode
+                      ? Get.theme.colorScheme.surfaceContainerHigh
+                      : const Color(0xFFEBECF0),
                   tag: selectedValue == partial.id.toString(),
                   child: Text(
                     nombreDeParcial(partial),
                     overflow: TextOverflow.visible,
                     style: TextStyle(
-                      color: ColorsApp.textAppBarSection,
+                      color: Get.theme.colorScheme.onSurface,
                       fontSize: Get.height < 700
                           ? 10
                           : Get.height < 750

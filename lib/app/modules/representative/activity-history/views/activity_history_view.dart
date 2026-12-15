@@ -10,12 +10,13 @@ class ActivityHistoryView extends GetView<ActivityHistoryController> {
   const ActivityHistoryView({super.key});
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     TextStyle style = const TextStyle(fontSize: 12);
     style = MediaQuery.of(context).size.width > 375
         ? const TextStyle(fontSize: 14)
         : const TextStyle(fontSize: 12);
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           children: [

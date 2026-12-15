@@ -14,6 +14,7 @@ class TagComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     final String? categoria = com?.categoria?.toLowerCase();
     final int? idemisor = com?.idemisor;
     final idPersonal = GlobalMemory.to.institution.idpersona;

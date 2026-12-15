@@ -20,6 +20,7 @@ class TaskView extends GetView<TaskController> {
         children: [
           SelectTabWidget(
             isFirstActivate: controller.isActive,
+            glassStyle: true,
             items: const [
               "Por hacer",
               "Finalizadas",
@@ -49,7 +50,8 @@ class TaskView extends GetView<TaskController> {
                       searchcontroller: controller.searchController2,
                       scrollController: controller.scrollController2,
                       titledontData: "Sin tareas finalizadas",
-                      subtitleDontData: "¡Genial!, por el momento no tienes tareas finalizadas",
+                      subtitleDontData:
+                          "¡Genial!, por el momento no tienes tareas finalizadas",
                       urlSvgDontData: 'assets/svgs/check 1.svg',
                     ),
             ),
@@ -106,9 +108,13 @@ class TaskView extends GetView<TaskController> {
                     controller: scrollController,
                     // shrinkWrap: true,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: isLoading.value && list.isNotEmpty ? list.length + 1 : list.length,
+                    itemCount: isLoading.value && list.isNotEmpty
+                        ? list.length + 1
+                        : list.length,
                     itemBuilder: (context, index) {
-                      if (isLoading.value && index == list.length && list.isNotEmpty) {
+                      if (isLoading.value &&
+                          index == list.length &&
+                          list.isNotEmpty) {
                         return const Center(
                           child: CircularProgressIndicator(),
                         );
@@ -116,7 +122,8 @@ class TaskView extends GetView<TaskController> {
                       return CardTaskWidget(
                         activitie: list[index],
                         onTap: () {
-                          Get.toNamed(Routes.classActivityDetail, arguments: list[index]);
+                          Get.toNamed(Routes.classActivityDetail,
+                              arguments: list[index]);
                         },
                       );
                     },

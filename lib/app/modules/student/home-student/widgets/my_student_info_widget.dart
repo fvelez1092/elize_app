@@ -1,3 +1,4 @@
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/student/home-student/controllers/student_home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
@@ -17,6 +18,7 @@ class MyStudentInfoWidget extends StatelessWidget {
   final RxBool loadingTotal;
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Column(children: [
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -93,7 +95,7 @@ class MyStudentInfoWidget extends StatelessWidget {
       ),
       Container(
         decoration: BoxDecoration(
-          color: Get.theme.colorScheme.primary,
+          color: Get.isDarkMode ? Get.theme.extension<ElizeSurfaces>()!.smoked : ElizePalette.cream,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
@@ -116,7 +118,9 @@ class MyStudentInfoWidget extends StatelessWidget {
   Container dropDownPeriod() {
     return Container(
         decoration: BoxDecoration(
-          color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
+          color: Get.isDarkMode
+              ? Get.theme.colorScheme.surfaceContainerHigh
+              : const Color(0xFFEFECD9),
           borderRadius: BorderRadius.circular(25),
         ),
         height: Get.height < 750 ? 40 : 45,
@@ -144,7 +148,7 @@ class MyStudentInfoWidget extends StatelessWidget {
           // e,
           dashboardController.representativeSelected?.periodo ?? "2024---",
           style: TextStyle(
-            color: Get.theme.colorScheme.surface,
+            color: Get.isDarkMode ? Colors.white : ElizePalette.ink,
             fontWeight: FontWeight.w500,
             fontSize: Get.height < 750 ? 12 : 14,
           ),
@@ -185,7 +189,7 @@ class MyStudentInfoWidget extends StatelessWidget {
           // width: 10,
           height: Get.height < 750 ? 30 : 35,
           child: VerticalDivider(
-            color: Get.theme.colorScheme.surface,
+            color: Get.isDarkMode ? Colors.white : ElizePalette.ink,
             width: 5,
             thickness: 1,
           ),
@@ -231,15 +235,17 @@ class MyStudentInfoWidget extends StatelessWidget {
         Container(
           // width: double.infinity,
           padding: EdgeInsets.all(Get.height < 750 ? 7 : 12),
-          // color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
+          // color: Get.isDarkMode ? Colors.white.withValues(alpha: .12) : const Color(0xFFEFECD9),
           decoration: BoxDecoration(
-            color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
+            color: Get.isDarkMode
+                ? Get.theme.colorScheme.surfaceContainerHigh
+                : const Color(0xFFEFECD9),
             borderRadius: BorderRadius.circular(25),
           ),
           child: Icon(
             // icon papel
             icon,
-            color: Get.theme.colorScheme.surface,
+            color: Get.isDarkMode ? Colors.white : ElizePalette.ink,
             size: Get.height < 750 ? 20 : 25,
           ),
         ),
@@ -269,7 +275,7 @@ class MyStudentInfoWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: TextStyle(
-                    color: Get.theme.colorScheme.surface,
+                    color: Get.isDarkMode ? Colors.white : ElizePalette.ink,
                     fontWeight: FontWeight.w500,
                     fontSize: Get.height < 750 ? 12 : 15,
                   ),
@@ -292,7 +298,7 @@ class MyStudentInfoWidget extends StatelessWidget {
                 child: Text(
                   value,
                   style: TextStyle(
-                    color: Get.theme.colorScheme.surface,
+                    color: Get.isDarkMode ? Colors.white : ElizePalette.ink,
                     fontWeight: value == "tareas" || value == "deuda"
                         ? FontWeight.normal
                         : FontWeight.w700,

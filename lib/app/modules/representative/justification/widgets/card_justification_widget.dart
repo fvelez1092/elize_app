@@ -23,6 +23,7 @@ class CardJustificationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Skeletonizer(
       enabled: loading,
       child: Container(

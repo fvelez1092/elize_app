@@ -1,7 +1,7 @@
 import 'package:elize/app/data/models/global/modules_response_model.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/widgets/elize_surface.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
@@ -11,6 +11,9 @@ class SpeedDialPersonalWidget extends StatelessWidget {
   final List<ModulosDetalle> modulosDetalle;
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     HomePersonalController hpc = Get.find<HomePersonalController>();
     return SpeedDial(
       // animatedIcon: AnimatedIcons.menu_close,
@@ -20,15 +23,15 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       closeManually: false,
       spacing: 10,
       curve: Curves.bounceIn,
-      overlayColor: Colors.white,
+      overlayColor: Colors.black,
 
-      overlayOpacity: 0.92,
+      overlayOpacity: 0.32,
       onOpen: () {}, //print('OPENING DIAL'),
       onClose: () {}, //print('DIAL CLOSED'),
       tooltip: 'Actividades',
       heroTag: 'speed-dial-hero-tag',
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Colors.white,
+      foregroundColor: scheme.onPrimary,
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       childrenButtonSize: const Size(43, 53),
@@ -44,62 +47,70 @@ class SpeedDialPersonalWidget extends StatelessWidget {
       children: modulosDetalle
           .map((e) =>
               // este tiene una propiedad que es una lista por cada item quiero un speedDialChild
-              e.actividades.where((element) => element.privilegios.first.visualizar).map((e) => SpeedDialChild(
-                    // borde rectangular redondeado con padding
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    elevation: 0,
-                    // foregroundColor: Colors.transparent,
+              e.actividades
+                  .where((element) => element.privilegios.first.visualizar)
+                  .map((e) => SpeedDialChild(
+                        // borde rectangular redondeado con padding
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        elevation: 0,
+                        // foregroundColor: Colors.transparent,
 
-                    label: e.actividad,
-                    child: Icon(
-                      //iconDataSpeedPersonal(hexaintFromString("0xe038")),
-                      e.id == 90 || e.id == 109
-                          ? Icons.note_alt_outlined
-                          : e.id == 97
-                              ? Icons.fact_check_outlined
-                              : Icons.add,
-                      size: 25,
-                      color: ColorsApp.black,
-                    ),
-                    backgroundColor: ColorsApp.speelchildColor,
-
-                    // label: e.actividad,
-                    labelWidget: Container(
-                      // width: Get.width - 80,
-                      margin: const EdgeInsets.only(right: 10),
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-
-                      // clipBehavior: Clip.antiAlias,
-                      child: Text(
-                        e.actividad,
-                        style: TextStyle(
-                          color: Get.theme.colorScheme.onPrimary,
-                          fontSize: Get.height < 750 ? 13 : 15,
-                          fontWeight: FontWeight.w700,
+                        label: e.actividad,
+                        child: Icon(
+                          //iconDataSpeedPersonal(hexaintFromString("0xe038")),
+                          e.id == 90 || e.id == 109
+                              ? Icons.note_alt_outlined
+                              : e.id == 97
+                                  ? Icons.fact_check_outlined
+                                  : Icons.add,
+                          size: 25,
+                          color: Get.theme.colorScheme.onSurface,
                         ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    // onLongPress: null,
-                    // labelBackgroundColor: Colors.transparent,
-                    visible: true,
-                    onTap: e.privilegios.first.registrar
-                        ? () {
-                            if (hpc.dataPartial == null) return;
-                            if (e.id == 90) {
-                              Get.toNamed(Routes.personalCreateActivitie);
-                            } else if (e.id == 109) {
-                              Get.toNamed(Routes.personalCreateResource);
-                            }
-                            // idclase = 3053
-                            // idparcial = 258
-                            // idcursoparalelo = 472
-                            else if (e.id == 97) {
-                              Get.toNamed(Routes.perosnalAttendace);
-                            }
-                          }
-                        : null,
-                  )))
+                        backgroundColor: dark
+                            ? scheme.surfaceContainerHigh
+                            : const Color(0xFFFFF5E9),
+
+                        // label: e.actividad,
+                        labelWidget: Container(
+                          margin: const EdgeInsets.only(right: 10),
+                          child: ElizeGlass(
+                            blur: true,
+                            highContrast: true,
+                            radius: 12,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 8),
+                            child: Text(
+                              e.actividad,
+                              style: TextStyle(
+                                color: scheme.onSurface,
+                                fontSize: Get.height < 750 ? 13 : 15,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        // onLongPress: null,
+                        // labelBackgroundColor: Colors.transparent,
+                        visible: true,
+                        onTap: e.privilegios.first.registrar
+                            ? () {
+                                if (hpc.dataPartial == null) return;
+                                if (e.id == 90) {
+                                  Get.toNamed(Routes.personalCreateActivitie);
+                                } else if (e.id == 109) {
+                                  Get.toNamed(Routes.personalCreateResource);
+                                }
+                                // idclase = 3053
+                                // idparcial = 258
+                                // idcursoparalelo = 472
+                                else if (e.id == 97) {
+                                  Get.toNamed(Routes.perosnalAttendace);
+                                }
+                              }
+                            : null,
+                      )))
           .expand((element) => element)
           .toList(),
 

@@ -11,6 +11,7 @@ class ContainerDetailResourceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     TextStyle style = TextStyle(
         fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.normal, color: Get.theme.colorScheme.onSecondary);
     TextStyle style2 = TextStyle(
@@ -51,7 +52,7 @@ class ContainerDetailResourceWidget extends StatelessWidget {
                   ...resource.archivos!.map((e) => FileHtmlWidget(
                         name: e.nombre,
                         urlFile: e.path,
-                        isDark: false,
+                        isDark: Get.isDarkMode,
                       ))
                 ],
               ),

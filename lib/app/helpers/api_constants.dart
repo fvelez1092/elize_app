@@ -16,6 +16,8 @@ library;
 class ApiConfig {
   /// URL base para ambiente de testing
   static const String testUrl = 'https://test.api.elize.com.ec';
+  // static const String testUrl =
+  //     'https://commonly-mesh-charter-download.trycloudflare.com';
   // static const String testUrl = 'http://192.168.100.214:3100';
 
   /// URL base para ambiente de producción
@@ -42,7 +44,8 @@ class RepresentativeEndpoints {
   /// Comunicaciones
   static const String communication = '/comunicaciones';
   static const String communicationChat = '/comunicaciones/respuestas';
-  static const String communicationReceptorsPersonal = '/comunicaciones/personal';
+  static const String communicationReceptorsPersonal =
+      '/comunicaciones/personal';
   static const String schoolSupplies = '/comunicaciones/mis-utiles-escolares';
 
   /// Aula virtual
@@ -51,12 +54,14 @@ class RepresentativeEndpoints {
   static const String tasks = '/aula/mostrar-tareas';
   static const String activities = '/aula/mostrar-actividades';
   static const String refreshActivities = '/aula/actualizar-actividad';
-  static const String pendingActivities = '/aula/mostrar-actividades-pendientes';
+  static const String pendingActivities =
+      '/aula/mostrar-actividades-pendientes';
   static const String resources = '/aula/mostrar-recursos';
 
   /// Calificaciones
   static const String partials = '/calificaciones/ver-parciales';
   static const String notes = '/calificaciones/ver-notas';
+  static const String previewNotes = '/calificaciones/ver-promedios-preview';
 
   /// Otros módulos
   static const String calendar = '/calendario/ver-eventos';
@@ -77,15 +82,18 @@ class StudentEndpoints {
 
   /// Comunicaciones
   static const String communication = '/estudiante/comunicaciones';
-  static const String schoolSupplies = '/estudiante/comunicaciones/mis-utiles-escolares';
+  static const String schoolSupplies =
+      '/estudiante/comunicaciones/mis-utiles-escolares';
 
   /// Aula virtual
   static const String classRoom = '/estudiante/aula';
   static const String classRoomResume = '/estudiante/aula/resumen-clase';
   static const String tasks = '/estudiante/aula/mostrar-tareas';
   static const String activities = '/estudiante/aula/mostrar-actividades';
-  static const String refreshActivities = '/estudiante/aula/actualizar-actividad';
-  static const String pendingActivities = '/estudiante/aula/mostrar-actividades-pendientes';
+  static const String refreshActivities =
+      '/estudiante/aula/actualizar-actividad';
+  static const String pendingActivities =
+      '/estudiante/aula/mostrar-actividades-pendientes';
   static const String resources = '/estudiante/aula/mostrar-recursos';
 
   /// Calificaciones
@@ -124,7 +132,8 @@ class PersonalEndpoints {
   static const String communication = '/personal/comunicacion';
   static const String communicationChat = '/personal/comunicacion/respuestas';
   static const String communicationRepresentative = '/comunicaciones';
-  static const String communicationChatRepresentative = '/personal/comunicacion/respuestas';
+  static const String communicationChatRepresentative =
+      '/personal/comunicacion/respuestas';
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════

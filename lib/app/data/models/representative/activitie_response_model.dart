@@ -93,29 +93,25 @@ class DetalleActividad {
 
   factory DetalleActividad.fromJson(Map<String, dynamic> json) =>
       DetalleActividad(
-        idactividad: json["idactividad"],
+        idactividad: _intFromJson(json["idactividad"]),
         nombre: MyFiles.getStringFromDynamic(json["nombre"]),
-        idclase: json["idclase"],
+        idclase: _intFromJson(json["idclase"]),
         clase: MyFiles.getStringFromDynamic(json["clase"]),
         docente: MyFiles.getStringFromDynamic(json["docente"]),
         cursoParalelo: MyFiles.getStringFromDynamic(json["curso_paralelo"]),
         parametroCalificacion: MyFiles.getStringFromDynamic(json["parametro_calificacion"]),
         color: MyFiles.getStringFromDynamic(json["color"]),
         alias: MyFiles.getStringFromDynamic(json["alias"]),
-        idparcial: json["idparcial"],
+        idparcial: _intFromJson(json["idparcial"]),
         parcial: MyFiles.getStringFromDynamic(json["parcial"]),
-        comentarios: json["comentarios"],
-        archivos: json["archivos"],
+        comentarios: json["comentarios"] == true,
+        archivos: json["archivos"] == true,
         instrucciones: MyFiles.getStringFromDynamic(json["instrucciones"]),
-        instruccionesArchivo: json["instrucciones_archivo"] == null ||
-                json["instrucciones_archivo"] == ""
-            ? null
-            : List<MyFiles>.from(
-                json["instrucciones_archivo"].map((x) => MyFiles.fromJson(x)),
-              ),
+        instruccionesArchivo:
+            MyFiles.listFromJson(json["instrucciones_archivo"]),
         observacion: MyFiles.getStringFromDynamic(json["observacion"]),
         fechaCreacion: json["fecha_creacion"] != null
-            ? DateTime.parse(json["fecha_creacion"])
+            ? DateTime.tryParse(json["fecha_creacion"].toString())
             : null,
       );
 }
@@ -137,9 +133,9 @@ class DetalleCalificacion {
 
   factory DetalleCalificacion.fromJson(Map<String, dynamic> json) =>
       DetalleCalificacion(
-        calificable: json["calificable"],
-        calificado: json["calificado"],
-        mostrarCalificacion: json["mostrar_calificacion"],
+        calificable: json["calificable"] == true,
+        calificado: json["calificado"] == true,
+        mostrarCalificacion: json["mostrar_calificacion"] == true,
         calificacion: json["calificacion"],
         modoCalificacion: MyFiles.getStringFromDynamic(json["modo_calificacion"]),
       );
@@ -169,19 +165,19 @@ class DetalleEntrega {
   });
 
   factory DetalleEntrega.fromJson(Map<String, dynamic> json) => DetalleEntrega(
-        entregar: json["entregar"],
-        entregado: json["entregado"],
-        calificar: json["calificar"],
-        fechaEntrega: DateTime.parse(json["fecha_entrega"]),
-        fechaSubir: json["fecha_subir"],
+        entregar: json["entregar"] == true,
+        entregado: json["entregado"] == true,
+        calificar: json["calificar"] == true,
+        fechaEntrega: DateTime.tryParse(json["fecha_entrega"]?.toString() ?? "") ?? DateTime.now(),
+        fechaSubir: json["fecha_subir"] == true,
         fechaActual: json["fecha_actual"] == null
             ? DateTime.now()
             : DateTime.parse(json["fecha_actual"]),
         fechaDeberExtendido: json["fecha_deber_extendido"] != null
-            ? DateTime.parse(json["fecha_deber_extendido"])
+            ? DateTime.tryParse(json["fecha_deber_extendido"].toString())
             : null,
-        habilitarDeber: json["habilitar_deber"],
-        habilitarPlazoExtendido: json["habilitar_plazo_extendido"],
+        habilitarDeber: json["habilitar_deber"] == true,
+        habilitarPlazoExtendido: json["habilitar_plazo_extendido"] == true,
       );
 
   
@@ -223,22 +219,26 @@ class DetalleMesaTrabajo {
         fechaDeberCalificado: json["fecha_deber_calificado"],
         fechaDeberModificado: json["fecha_deber_modificado"],
         fechaComentarioSubida: json["fecha_comentario_subida"],
-        fechaComentarioSubidaModificacion: List<String>.from(
-            json["fecha_comentario_subida_modificacion"].map((x) => x)),
+        fechaComentarioSubidaModificacion:
+            _stringListFromJson(json["fecha_comentario_subida_modificacion"]),
         fechaArchivoSubida: json["fecha_archivo_subida"],
-        fechaArchivoSubidaModificacion: List<String>.from(
-            json["fecha_archivo_subida_modificacion"].map((x) => x)),
-        comentarioEntregado: json["comentario_entregado"],
-        archivoEntregado: json["archivo_entregado"],
+        fechaArchivoSubidaModificacion:
+            _stringListFromJson(json["fecha_archivo_subida_modificacion"]),
+        comentarioEntregado: json["comentario_entregado"] == true,
+        archivoEntregado: json["archivo_entregado"] == true,
         correccion: json["correccion"],
         fechaArchivoCorreccion: json["fecha_archivo_correccion"],
         comentario: MyFiles.getStringFromDynamic(json["comentario"]),
-        archivo: json["archivo"] != null && json["archivo"].isNotEmpty
-            ? List<MyFiles>.from(
-                json["archivo"].map((x) => MyFiles.fromJson(x)))
-            : [],
+        archivo: MyFiles.listFromJson(json["archivo"]),
       );
 }
+
+List<String> _stringListFromJson(dynamic value) => value is List
+    ? value.map((item) => item.toString()).toList()
+    : <String>[];
+
+int _intFromJson(dynamic value) =>
+    value is int ? value : int.tryParse(value?.toString() ?? '') ?? 0;
 
 List<MyFiles> filesFromJson(Map<String, dynamic> json) =>
     List<MyFiles>.from(json.values.map((x) => MyFiles.fromJson(x)));

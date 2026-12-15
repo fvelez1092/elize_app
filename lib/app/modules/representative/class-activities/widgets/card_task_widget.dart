@@ -21,6 +21,7 @@ class CardTaskWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var tiempo = FormatHelper.calculateTimeDistance(
         activitie.detalleEntrega.habilitarPlazoExtendido
             ? activitie.detalleEntrega.fechaDeberExtendido!
@@ -204,7 +205,7 @@ class CardTaskWidget extends StatelessWidget {
                                     .detalleMesaTrabajo.archivo.isNotEmpty)
                                   Icon(
                                     Icons.attach_file,
-                                    color: ColorsApp.black,
+                                    color: Get.theme.colorScheme.onSurface,
                                     size: Get.height < 700 ? 12 : 14,
                                   ),
                                 if (activitie.detalleMesaTrabajo.comentario
@@ -218,7 +219,7 @@ class CardTaskWidget extends StatelessWidget {
                                     false)
                                   Icon(
                                     Icons.comment_outlined,
-                                    color: ColorsApp.black,
+                                    color: Get.theme.colorScheme.onSurface,
                                     size: Get.height < 700 ? 12 : 14,
                                   ),
                               ],

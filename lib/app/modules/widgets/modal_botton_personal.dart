@@ -121,7 +121,7 @@ modalBottomPartials(
 //                   children: [
 //                     Text(
 //                       title,
-//                       style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xff494949)),
+//                       style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xff494949)),
 //                     ),
 //                     IconButton(
 //                       onPressed: () {
@@ -1002,7 +1002,7 @@ List<Widget> topModal(
                   ),
                   child: Icon(
                     Icons.close,
-                    color: Colors.black,
+                    color: Get.theme.colorScheme.onSurface,
                     // menos ancho
                     size: Get.height < 750 ? 15 : 18,
                   ),

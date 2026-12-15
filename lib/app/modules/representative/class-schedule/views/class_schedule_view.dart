@@ -56,10 +56,11 @@ class ClassScheduleView extends GetView<ClassScheduleController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // final List<CalendarEventData> events = ;
 
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           children: [

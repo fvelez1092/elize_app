@@ -608,7 +608,7 @@ Stack: $st
                   //urlFile: urlStorage != null ? "$urlStorage${archivo.path}" : archivo.path,
                   urlFile: archivo.path, // Solo usar path, FileHtmlWidget construye la URL completa
                   margin: const EdgeInsets.all(0),
-                  isDark: false,
+                  isDark: Get.isDarkMode,
                 ),
               )),
             ],
@@ -624,7 +624,7 @@ Stack: $st
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        color: Get.theme.colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: Colors.grey. withValues(alpha: 0.3),

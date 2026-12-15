@@ -15,6 +15,7 @@ class InfoDetailWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return BodyWidget(children: [
       SizedBox(
           height: Get.height < 700
@@ -275,7 +276,7 @@ class InfoDetailWidget extends StatelessWidget {
                   child: FileHtmlWidget(
                     name: file.nombre,
                     urlFile: file.path,
-                    isDark: false,
+                    isDark: Get.isDarkMode,
                   ),
                 ),
               )

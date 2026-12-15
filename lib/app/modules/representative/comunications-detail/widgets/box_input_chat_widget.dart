@@ -37,6 +37,7 @@ class InputBoxChatWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Column(
       children: [
         // Barra de progreso de caracteres
@@ -82,7 +83,7 @@ class InputBoxChatWidget extends StatelessWidget {
               onTap: isDisabled ? null : (onTap as void Function()?),
               cursorHeight: 20,
               style: TextStyle(
-                color: isDisabled ? Colors.grey : Colors.black87, 
+                color: isDisabled ? Colors.grey : Get.theme.colorScheme.onSurface, 
                 fontSize: 14
               ),
               controller: textController,

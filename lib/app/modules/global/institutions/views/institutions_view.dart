@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/profile_selection_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,96 +11,32 @@ class InstitutionsView extends GetView<InstitutionsController> {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.surface,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 10),
-              GestureDetector(
-                onTap: () async {
-                  // if (GlobalMemory.to.institutions!.length > 1) {
-                  //   Get.offAllNamed(Routes.institutions);
-                  // } else {
-                  await GlobalMemory.to.logout();
-                  // }
-                },
-                child: Container(
-                  // padding: const EdgeInsets.all(7),
-                  width: Get.height < 750 ? 38 : 42,
-                  height: Get.height < 750 ? 38 : 42,
-                  decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.inverseSurface,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: const Icon(
-                    Icons.arrow_back,
-                    size: 22,
-                  ),
-                ),
+    final institutions = GlobalMemory.to.institutions ?? [];
+    return Obx(() => ProfileSelectionScaffold(
+          title: '¿En qué institución desea ingresar?',
+          subtitle:
+              'Tiene ${institutions.length} instituciones disponibles en esta cuenta.',
+          canContinue: controller.selectedIndex.value >= 0,
+          onContinue: controller.continueSelection,
+          onExit: () => GlobalMemory.to.logout(),
+          helperText: 'Podrás cambiar de institución al cerrar sesión.',
+          options: List.generate(institutions.length, (index) {
+            final institution = institutions[index];
+            return GestureDetector(
+              onTap: () => controller.selectCard(index),
+              child: CardRepresentateWidget(
+                names: institution.institucion,
+                course: institution.slogan ?? institution.nombresUsuario,
+                urlImage: institution.ultimoLogoCorto?.thumbnail,
+                alias: institution.institucion.isEmpty
+                    ? 'I'
+                    : institution.institucion[0].toUpperCase(),
+                isInitial: true,
+                profileSelection: true,
+                isSelected: controller.selectedIndex.value == index,
               ),
-              Container(
-                // color: Colors.red.shade100,
-                height: height * 0.05,
-              ),
-              Center(child: LogoWidget(height: height * 0.12)),
-              SizedBox(
-                height: height * 0.05,
-              ),
-              Text(
-                'Instituciones',
-                style: TextStyle(
-                  fontSize: height < 800 ? 18 : 20,
-                  color: Get.theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.start,
-              ),
-              SizedBox(
-                height: height * 0.005,
-              ),
-              Text(
-                'Selecciona una institución para continuar',
-                style: TextStyle(
-                  fontSize: height < 800 ? 12 : 14,
-                  color: Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.normal,
-                ),
-                textAlign: TextAlign.start,
-              ),
-              SizedBox(
-                height: height * 0.02,
-              ),
-              if (GlobalMemory.to.institutions!.isNotEmpty)
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: GlobalMemory.to.institutions!.length,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () {
-                          controller.onTapCard(index);
-                        },
-                        child: CardRepresentateWidget(
-                          names: GlobalMemory.to.institutions![index].institucion,
-                          course: GlobalMemory.to.institutions![index].slogan,
-                          urlImage: GlobalMemory.to.institutions![index].ultimoLogoCorto?.thumbnail,
-                        ),
-                      );
-                    },
-                  ),
-                )
-              else
-                const Center(
-                  child: Text('No hay representantes'),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
+            );
+          }),
+        ));
   }
 }

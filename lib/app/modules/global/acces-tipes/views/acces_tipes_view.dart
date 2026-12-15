@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/profile_selection_scaffold.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,98 +12,43 @@ class AccesTipesView extends GetView<AccesTipesController> {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.surface,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 10),
-              GestureDetector(
-                onTap: () async {
-                  if (GlobalMemory.to.institutions!.length > 1) {
-                    Get.offAllNamed(Routes.institutions);
-                  } else {
-                    await GlobalMemory.to.logout();
-                    // Get.offAllNamed(Routes.login);
-                  }
-                },
-                child: Container(
-                  // padding: const EdgeInsets.all(7),
-                  width: Get.height < 750 ? 38 : 42,
-                  height: Get.height < 750 ? 38 : 42,
-                  decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.inverseSurface,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: const Icon(
-                    Icons.arrow_back,
-                    size: 22,
-                  ),
-                ),
+    final global = GlobalMemory.to;
+    final institutions = global.institutions ?? [];
+    final accessTypes = global.institution.tiposAccesos;
+
+    return Obx(() => ProfileSelectionScaffold(
+          title: '¿Con qué perfil desea ingresar?',
+          subtitle:
+              'Selecciona uno de los perfiles disponibles en ${global.institution.institucion}.',
+          canContinue: controller.selectedIndex.value >= 0,
+          onContinue: controller.continueSelection,
+          onExit: () async {
+            if (institutions.length > 1) {
+              Get.offAllNamed(Routes.institutions);
+            } else {
+              await global.logout();
+            }
+          },
+          helperText:
+              'Puede cambiar de perfil en cualquier momento desde su avatar.',
+          options: List.generate(accessTypes.length, (index) {
+            final accessType = accessTypes[index];
+            final institution = global.institution;
+            return GestureDetector(
+              onTap: () => controller.selectCard(index),
+              child: CardRepresentateWidget(
+                names: accessType.tipoAcceso,
+                course: institution.institucion,
+                urlImage: institution.ultimoLogoCorto?.thumbnail,
+                alias: accessType.tipoAcceso.isEmpty
+                    ? 'P'
+                    : accessType.tipoAcceso[0].toUpperCase(),
+                isInitial: true,
+                profileSelection: true,
+                isSelected: controller.selectedIndex.value == index,
               ),
-              Container(
-                // color: Colors.red.shade100,
-                height: height * 0.05,
-              ),
-              Center(child: LogoWidget(height: height * 0.12)),
-              SizedBox(
-                height: height * 0.05,
-              ),
-              Text(
-                'Tipos de accesos',
-                style: TextStyle(
-                  fontSize: height < 800 ? 18 : 20,
-                  color: Get.theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.start,
-              ),
-              SizedBox(
-                height: height * 0.005,
-              ),
-              Text(
-                'Selecciona el tipo de acceso con el que deseas trabajar',
-                style: TextStyle(
-                  fontSize: height < 800 ? 12 : 14,
-                  color: Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.normal,
-                ),
-                textAlign: TextAlign.start,
-              ),
-              SizedBox(
-                height: height * 0.02,
-              ),
-              if (GlobalMemory.to.institution.tiposAccesos.isNotEmpty)
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: GlobalMemory.to.institution.tiposAccesos.length,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () {
-                          controller.onTapCard(index, GlobalMemory.to.institution.tiposAccesos[index].idtipoAcceso);
-                        },
-                        child: CardRepresentateWidget(
-                          names: GlobalMemory.to.institution.tiposAccesos[index].tipoAcceso,
-                          course: GlobalMemory.to.institution.nombresUsuario,
-                          urlImage: GlobalMemory.to.institution.ultimoLogoCorto?.thumbnail,
-                        ),
-                      );
-                    },
-                  ),
-                )
-              else
-                const Center(
-                  child:
-                      Text('No tiene permisos para acceder. Por favor comunícate con soporte técnico de la empresa.'),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
+            );
+          }),
+        ));
   }
 }

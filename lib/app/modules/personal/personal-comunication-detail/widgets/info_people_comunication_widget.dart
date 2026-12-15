@@ -11,6 +11,7 @@ class InfoPeopleComunicationWidget extends StatelessWidget {
   final int dontRead;
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -47,10 +48,10 @@ class InfoPeopleComunicationWidget extends StatelessWidget {
                           : 14),
             ),
             const SizedBox(height: 5),
-            const SizedBox(
+            SizedBox(
               height: 25,
               child: VerticalDivider(
-                color: Colors.black,
+                color: Get.theme.colorScheme.onSurface,
                 thickness: 1,
               ),
             ),

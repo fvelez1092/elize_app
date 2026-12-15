@@ -7,138 +7,48 @@ import 'package:get/get.dart';
 
 class CardFormWidget extends StatelessWidget {
   CardFormWidget({super.key});
-
   final controller = Get.find<LoginController>();
-  final oscureText = true.obs;
-
   @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    return Container(
-      // padding: const EdgeInsets.symmetric(
-      //   horizontal: 30,
-      //   vertical: 20,
-      // ),
-      // margin: EdgeInsets.symmetric(horizontal: width * 0.08),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(25),
-        color: Get.theme.colorScheme.surface,
-        // boxShadow: [
-        //   BoxShadow(
-        //     color: Colors.black. withValues(alpha: 0.1),
-        //     spreadRadius: 5,
-        //     blurRadius: 7,
-        //     offset: const Offset(0, 3), // changes position of shadow
-        //   ),
-        // ],
-      ),
-      child: Form(
+  Widget build(BuildContext context) => Form(
         key: controller.formKey,
-        child: Column(
-          // mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // SizedBox(
-            //   height: height * 0.03,
-            // ),
-            const LabelFormWidget(
-              labelText: "Usuario",
-              isRequired: true,
-            ),
-            SizedBox(
-              height: height * 0.015,
-            ),
-            InputWidget(
-              onTap: () async => await controller.scroll(),
-              border: true,
-              hintText: "Cédula / Pasaporte",
-              // prefixicon: Icon(
-              //   Icons.person,
-              //   color: Get.theme.colorScheme.onPrimary,
-              // ),
-              validator: (value) {
-                //expression regular valiadate email
-                // if (!value!.isEmpty &&
-                //     (value.length >= 10 && value.length <= 13)) {
-                //   return null;
-                // } else {
-                //   return "Ingrese una cedula";
-                // }
-                // if (value.isEmpty) {
-                //   return "Ingrese una cedula";
-                // }
-              },
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const LabelFormWidget(labelText: 'Cédula o pasaporte'),
+          const SizedBox(height: 8),
+          InputWidget(
+              hintText: 'Cédula / Pasaporte',
+              prefixicon: const Icon(Icons.badge_outlined, size: 19),
               controller: controller.emailLController,
-              typeKeyboard: TextInputType.number,
-            ),
-
-            SizedBox(
-              height: height * 0.03,
-            ),
-
-            const LabelFormWidget(
-              labelText: "Contraseña",
-              isRequired: true,
-            ),
-            SizedBox(
-              height: height * 0.015,
-            ),
-            InputWidget(
-              hintText: "Contraseña",
+              typeKeyboard: TextInputType.number),
+          const SizedBox(height: 18),
+          const LabelFormWidget(labelText: 'Contraseña'),
+          const SizedBox(height: 8),
+          InputWidget(
+              hintText: 'Contraseña',
               controller: controller.passwordLController,
+              prefixicon: const Icon(Icons.lock_outline_rounded, size: 19),
               oscure: true,
-              onSubmitted: controller.login,
-              suffixicon: const Icon(Icons.visibility_off),
-              suffixiconalter: const Icon(Icons.visibility),
-              onTapIcon: () => oscureText.value = !oscureText.value,
-            ),
-            SizedBox(
-              height: height * 0.02,
-            ),
-            Container(
+              showVisibilityLabel: true,
+              next: false,
+              onSubmitted: () {
+                if (!controller.isLoading.value) controller.login();
+              }),
+          const SizedBox(height: 10),
+          Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.zero,
-                  alignment: Alignment.centerRight,
-                ),
-                onPressed: () {
-                  controller.gotoResetPassword();
-                },
-                child: Text(
-                  "¿Olvidaste tu contraseña?",
-                  style: TextStyle(
-                    fontSize: height < 800 ? 12 : 14,
-                    fontWeight: FontWeight.w800,
-
-                    color: Get.theme.colorScheme.onPrimary,
-                    // letterSpacing: 1.8,
-                  ),
-                  // textAlign: TextAlign.end,
-                ),
-              ),
-            ),
-            SizedBox(
-              height: height * 0.02,
-            ),
-            MyButtonWidget(
-                height: height * 0.07,
-                onPressed: () {
-                  //validate form
-                  if (!controller.isLoading.value) {
-                    if (controller.formKey.currentState!.validate()) {
-                      controller.login();
-                    }
-                  }
-                },
-                text: "Iniciar sesión",
-                isLoading: controller.isLoading),
-            // SizedBox(
-            //   height: height * 0.03,
-            // ),
-          ],
-        ),
-      ),
-    );
-  }
+                  onPressed: controller.gotoResetPassword,
+                  child: const Text('¿Olvidó su contraseña?'))),
+          const SizedBox(height: 18),
+          MyButtonWidget(
+              height: 54,
+              text: 'Ingresar',
+              isLoading: controller.isLoading,
+              onPressed: () {
+                if (!controller.isLoading.value &&
+                    controller.formKey.currentState!.validate()) {
+                  controller.login();
+                }
+              }),
+        ]),
+      );
 }

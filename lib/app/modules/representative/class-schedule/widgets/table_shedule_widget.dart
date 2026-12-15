@@ -79,6 +79,7 @@ class TableSheduleWidget extends StatelessWidget {
   // ];
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     ScrollController horizontalBodyController = ScrollController();
     // obtener el dia de la semana
     var dayOfWeek = DateTime.now().weekday;

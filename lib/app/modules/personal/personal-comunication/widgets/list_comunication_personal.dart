@@ -35,6 +35,7 @@ class ListComunicationPersonal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Obx(() => ListView.builder(
           controller: sc,
           key: PageStorageKey<String>(isPerso ? 'key1' : 'key2'),

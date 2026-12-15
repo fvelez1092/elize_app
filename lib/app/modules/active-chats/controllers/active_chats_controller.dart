@@ -1,7 +1,8 @@
 import 'package:elize/app/data/models/representative/comunication/representative_comunication_response_model.dart';
 import 'package:elize/app/data/models/personal/comunication/personal_comunication_response_model.dart';
-import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
+import 'package:elize/app/modules/representative/comunications/controllers/comunications_controller.dart';
+
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -27,16 +28,16 @@ class ActiveChatsController extends GetxController {
 
   // Controllers de comunicaciones - usar getters dinámicos para evitar referencias obsoletas
   // Eliminar campos de referencia directa para prevenir punteros a controladores eliminados
-  
+
   // Getter dinámico que siempre obtiene la instancia actual del PersonalComunicationController
   // Esto previene el problema de referenciar controladores obsoletos después de cambios de contexto
-  PersonalComunicationController? get personalComunicationController {	
+  PersonalComunicationController? get personalComunicationController {
     if (Get.isRegistered<PersonalComunicationController>()) {
       return Get.find<PersonalComunicationController>();
     }
     return null;
   }
-  
+
   // Getter dinámico que siempre obtiene la instancia actual del ComunicationsController
   // Esto previene el problema de referenciar controladores obsoletos después de cambios de estudiante
   ComunicationsController? get comunicationsController {
@@ -70,10 +71,10 @@ class ActiveChatsController extends GetxController {
   void _setupRepresentativeUser() {
     // No asignar referencia directa para prevenir punteros a controladores obsoletos
     // El getter dinámico comunicationsController siempre devolverá la instancia actual
-    
+
     // Ejecutar actualización inicial
     _updateActiveChats();
-    
+
     // Nota: Se eliminó el listener automático para evitar referencias obsoletas
     // Las actualizaciones ahora se manejan explícitamente cuando sea necesario
     // mediante llamadas a refreshActiveChats() desde otros controladores
@@ -84,9 +85,8 @@ class ActiveChatsController extends GetxController {
   void _setupPersonalUser() {
     // No asignar referencia directa para prevenir punteros a controladores obsoletos
     // El getter dinámico personalComunicationController siempre devolverá la instancia actual
-    
-    if (Get.isRegistered<PersonalComunicationController>()) {
 
+    if (Get.isRegistered<PersonalComunicationController>()) {
       // Ejecutar actualización inicial
       _updateActiveChats();
 
@@ -116,8 +116,8 @@ class ActiveChatsController extends GetxController {
         // Usar getter dinámico para obtener siempre la instancia actual del controlador
         final currentController = comunicationsController;
         if (currentController != null) {
-          final comunications = await currentController
-              .fetchAllComunicationsForActiveChats();
+          final comunications =
+              await currentController.fetchAllComunicationsForActiveChats();
           allComunicationsForChats.value = comunications;
         }
       }
@@ -146,8 +146,8 @@ class ActiveChatsController extends GetxController {
         // Usar getter dinámico para obtener siempre la instancia actual del controlador
         final currentController = comunicationsController;
         if (currentController != null) {
-          final comunications = await currentController
-              .fetchAllComunicationsForActiveChats();
+          final comunications =
+              await currentController.fetchAllComunicationsForActiveChats();
           allComunicationsForChats.value = comunications;
         }
       }

@@ -15,6 +15,7 @@ class CardPayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     controller.text = producto.estado == "PENDIENTE"
         ? producto.deudaReal.toString()
         : producto.deudaRestante.toString();
@@ -77,7 +78,7 @@ class CardPayWidget extends StatelessWidget {
                                   : Get.height < 750
                                       ? 12
                                       : 14,
-                              color: ColorsApp.titleDrawer,
+                              color: Get.theme.colorScheme.onSurface,
                               fontWeight: FontWeight.w600))
                       : Text(
                           "${DateFormat('dd MMM').format(producto.fechaInicio).toLowerCase()} al ${DateFormat('dd MMM').format(producto.fechaFin).toLowerCase()}",
@@ -87,7 +88,7 @@ class CardPayWidget extends StatelessWidget {
                                   : Get.height < 750
                                       ? 12
                                       : 14,
-                              color: ColorsApp.titleDrawer,
+                              color: Get.theme.colorScheme.onSurface,
                               fontWeight: FontWeight.normal)),
                   const SizedBox(width: 5),
                   if (producto.aplicaDescuento &&

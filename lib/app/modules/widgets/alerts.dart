@@ -3,7 +3,6 @@ import 'package:elize/app/data/models/representative/class_schedule_response_mod
 import 'package:elize/app/modules/widgets/button_alert_cancel_widget.dart';
 import 'package:elize/app/modules/widgets/button_alert_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
@@ -87,6 +86,18 @@ void showModalEvent(Event event) {
 }
 
 void showSnackBar(String message, {required TypeSnackBar type}) {
+  final theme = Get.theme;
+  final scheme = theme.colorScheme;
+  final actionColor = switch (type) {
+    TypeSnackBar.error => scheme.error,
+    TypeSnackBar.success => theme.brightness == Brightness.dark
+        ? const Color(0xFF9BD6A6)
+        : const Color(0xFF28643A),
+    TypeSnackBar.warning => theme.brightness == Brightness.dark
+        ? const Color(0xFFFFBE82)
+        : const Color(0xFF7A4D00),
+    TypeSnackBar.info => scheme.primary,
+  };
   // si tengo un snackbar abierto lo cierro
   if (ScaffoldMessenger.of(Get.context!).mounted) {
     ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
@@ -100,38 +111,28 @@ void showSnackBar(String message, {required TypeSnackBar type}) {
             Expanded(
                 child: Text(
               message,
-              style: const TextStyle(fontSize: 14),
-            )),
-            if (type != TypeSnackBar.info)
-              const SizedBox(
-                width: 10,
+              style: TextStyle(
+                fontSize: 14,
+                color: scheme.onSecondaryContainer,
               ),
-            if (type != TypeSnackBar.info)
-              GestureDetector(
-                onTap: () {
-                  ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-                },
-                child: Text(
-                  "Entendido",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: type == TypeSnackBar.error
-                        ? ColorsApp.danger
-                        : type == TypeSnackBar.success
-                            ? ColorsApp.success
-                            : type == TypeSnackBar.warning
-                                ? ColorsApp.warning
-                                : ColorsApp.info,
-                  ),
-                ),
-              )
+            )),
           ],
         ),
       ),
-      backgroundColor: Get.theme.colorScheme.secondaryContainer,
+      action: type == TypeSnackBar.info
+          ? null
+          : SnackBarAction(
+              label: 'Entendido',
+              textColor: actionColor,
+              onPressed: () {},
+            ),
+      backgroundColor: scheme.secondaryContainer,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
+        side: type == TypeSnackBar.error
+            ? BorderSide(color: scheme.error, width: 1.4)
+            : BorderSide.none,
       ),
       margin: const EdgeInsets.all(10),
       duration: const Duration(seconds: 3),

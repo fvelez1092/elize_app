@@ -70,10 +70,11 @@ class PersonalComunicationChatView
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return SafeArea(
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: Get.theme.colorScheme.surface,
+        backgroundColor: Colors.transparent,
         body: Padding(
           padding:
               EdgeInsets.symmetric(horizontal: GlobalMemory.to.padding.left),
@@ -105,7 +106,6 @@ class PersonalComunicationChatView
           onPressedBack: () => Get.back(),
           text: getNombreDelChat(controller),
           showChangeRepresentative: false,
-          color: Get.theme.colorScheme.surface,
           actions: [
             ItemSplashWidget(
               decoration: BoxDecoration(

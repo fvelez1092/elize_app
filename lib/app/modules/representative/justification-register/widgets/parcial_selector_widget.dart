@@ -21,6 +21,7 @@ class ParcialSelectorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     final style = TextStyle(
       fontSize: Get.height < 750 ? 13 : 15,
       fontWeight: FontWeight.w400,

@@ -1,6 +1,4 @@
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class LabelFormWidget extends StatelessWidget {
   const LabelFormWidget(
@@ -16,22 +14,17 @@ class LabelFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Row(
       children: [
-        Text(
-          labelText,
-          style: TextStyle(
-              fontSize: height < 700
-                  ? 10
-                  : height < 800
-                      ? 12
-                      : 14,
-              // height: 1.5,
-              fontWeight: fontWeight ?? FontWeight.w700,
-              color: color ?? Get.theme.colorScheme.onPrimary),
-          textAlign: TextAlign.start,
-        ),
+        Flexible(
+            child: Text(labelText.toUpperCase(),
+                style: TextStyle(
+                    fontSize: 11,
+                    letterSpacing: 1.1,
+                    fontWeight: fontWeight ?? FontWeight.w700,
+                    color:
+                        color ?? Theme.of(context).colorScheme.onSecondary))),
         if (isRequired) ...[
           const SizedBox(
             width: 5,
@@ -39,11 +32,11 @@ class LabelFormWidget extends StatelessWidget {
           Text(
             "*",
             style: TextStyle(
-                fontSize: height < 800 ? 12 : 14,
+                fontSize: 12,
                 // height: 1.5,
 
                 fontWeight: FontWeight.w700,
-                color: ColorsApp.success),
+                color: Theme.of(context).colorScheme.error),
             textAlign: TextAlign.start,
           ),
         ]

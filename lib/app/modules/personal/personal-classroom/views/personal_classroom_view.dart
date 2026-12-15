@@ -3,7 +3,6 @@ import 'package:elize/app/data/models/personal/partial_curse_response_model.dart
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
 import 'package:elize/app/modules/personal/personal-classroom/widgets/card_curse_widget.dart';
 import 'package:elize/app/modules/personal/personal-classroom/widgets/skeleton_widget.dart';
-import 'package:elize/app/modules/personal/widgets/period_partial_widget.dart';
 import 'package:elize/app/modules/widgets/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,15 +17,13 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var homeController = Get.find<HomePersonalController>();
     return Padding(
       padding: GlobalMemory.to.padding,
       child: Column(
         children: [
-          PeriodPartialWidget(
-              selectedPartial: controller.partialSelectedText,
-              isLoading: Get.find<HomePersonalController>().isLoadingDP),
-          SizedBox(height: GlobalMemory.to.padding.right),
+          SizedBox(height: Get.height < 750 ? 12 : 16),
           SearchWidget(
             controller: searchController,
             onSearchChanged: onSearchChanged,
@@ -34,6 +31,7 @@ class PersonalClassRoomView extends GetView<PersonalClassRoomController> {
             isSearching: controller.isLoading,
             isOffline: true,
           ),
+          SizedBox(height: Get.height < 750 ? 10 : 14),
           // SizedBox(height: Get.height < 750 ? 4 : 5),
           Expanded(
             child: SingleChildScrollView(

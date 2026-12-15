@@ -1,6 +1,5 @@
 import 'package:elize/app/data/models/representative/partial_response_model.dart';
 import 'package:elize/app/modules/widgets/container_tag_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,6 +13,7 @@ class DropDownButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return DropdownButtonFormField(
       decoration: const InputDecoration(
         // no border with radius
@@ -86,7 +86,9 @@ class DropDownButtonWidget extends StatelessWidget {
                         : true,
                 // alignment: Alignment.center,
                 child: ContainerTag(
-                  color: const Color(0xFFEBECF0),
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? Get.theme.colorScheme.surfaceContainerHigh
+                      : const Color(0xFFEBECF0),
                   tag: itemSelected == (e is Map ? e['id'] : e.id.toString()),
                   child: Text(
                     e is Map ? e['name'] : e.nombre,
@@ -94,7 +96,7 @@ class DropDownButtonWidget extends StatelessWidget {
                     style: TextStyle(
                       color: e is Partial && e.id < 0 && e.id > -100
                           ? Get.theme.colorScheme.primary
-                          : ColorsApp.textAppBarSection,
+                          : Get.theme.colorScheme.onSurface,
                       fontSize: Get.height < 700
                           ? 10
                           : Get.height < 750

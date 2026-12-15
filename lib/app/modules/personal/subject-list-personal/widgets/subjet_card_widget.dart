@@ -8,6 +8,7 @@ class SubjetCarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 10),

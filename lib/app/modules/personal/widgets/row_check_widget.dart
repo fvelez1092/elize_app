@@ -28,6 +28,7 @@ class RowCheckWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Material(
       color: Colors.transparent,
       child: InkWell(

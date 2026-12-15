@@ -1,5 +1,4 @@
 import 'package:elize/app/modules/utils/my_const.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -22,6 +21,7 @@ class ShadeContainerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
         // width: 10,
         // height: 10,
@@ -33,7 +33,7 @@ class ShadeContainerWidget extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: style ?? const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ColorsApp.titleDrawer),
+          style: style ?? TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Get.theme.colorScheme.onSurface),
         ));
   }
 }

@@ -27,10 +27,10 @@ class TotalHomeResponseModel {
         ok: json["ok"],
         exit: json["exit"],
         observacion: json["observacion"],
-        datos: json["datos"] != null
+        datos: json["datos"] is List
             ? List<TotalHome>.from(
                 json["datos"].map((x) => TotalHome.fromJson(x)))
-            : null,
+            : <TotalHome>[],
         verNotas: json["ver_notas"] ?? false,
       );
 }

@@ -14,6 +14,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     TextStyle style = TextStyle(
         fontSize: Get.height < 750 ? 12 : 14,
         fontWeight: FontWeight.normal,
@@ -95,7 +96,7 @@ class ContainerDetailActivityWidget extends StatelessWidget {
                 FileHtmlWidget(
                   name: activity.instruccionesArchivo!.nombre,
                   urlFile: activity.instruccionesArchivo!.path,
-                  isDark: false,
+                  isDark: Get.isDarkMode,
                 )
               ],
             ],

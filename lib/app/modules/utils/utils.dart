@@ -10,7 +10,7 @@ final logger = getLogger('Utils');
 void pickFilesManager(
     {bool multiple = false,
     bool allDocuments = false,
-    required void Function({FilePickerResult? result, XFile? imageCamera})
+    required void Function({List<PlatformFile>? result, XFile? imageCamera})
         action,
     required bool galery}) async {
   if (galery) {
@@ -24,38 +24,26 @@ void pickFilesManager(
 void pickFilesGalery(
     {bool multiple = false,
     bool allDocuments = false,
-    required void Function({FilePickerResult? result, XFile? imageCamera})
+    required void Function({List<PlatformFile>? result, XFile? imageCamera})
         action}) async {
-  FilePickerResult? result;
+  List<PlatformFile> result = [];
   try {
-    result = await FilePicker.platform.pickFiles(
+    final picked = await FilePicker.platform.pickFiles(
       allowMultiple: multiple,
-      // custom media mas docs
-
       type: allDocuments ? FileType.any : FileType.media,
-      // allowedExtensions: [
-      //   "png",
-      //   "doc",
-      //   "docx",
-      //   "jpg",
-      //   "jpeg",
-      //   "xlsx",
-      //   "xls",
-      //   "ppt",
-      //   "pptx"
-      // ],
     );
+    result = picked?.files ?? [];
   } catch (e) {
     logger.e(e);
   }
 
-  if (result != null) {
+  if (result.isNotEmpty) {
     action(result: result);
   }
 }
 
 void pickCameraImage(
-    {required void Function({FilePickerResult? result, XFile? imageCamera})
+    {required void Function({List<PlatformFile>? result, XFile? imageCamera})
         action}) async {
   XFile? photo;
   try {

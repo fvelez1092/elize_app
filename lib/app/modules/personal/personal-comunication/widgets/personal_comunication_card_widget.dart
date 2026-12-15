@@ -18,7 +18,9 @@ class ComunicationCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    logger.w('''
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
+    if (com != null) {
+      logger.d('''
 id: ${com?.idEncabezado}
 Emisor: ${com?.emisor}
 Receptor: ${com?.nombreReceptor}
@@ -26,6 +28,7 @@ Categoria: ${com?.categoria} id: ${com?.idcategoria}
 Asunto: ${com?.asunto}
 Visto: ${com?.visto}
 ''');
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -159,7 +162,7 @@ Visto: ${com?.visto}
                     angle: 215 * 3.14 / 180,
                     child: Icon(
                       Icons.attach_file,
-                      color: ColorsApp.black,
+                      color: Get.theme.colorScheme.onSurface,
                       size: Get.height < 700
                           ? 14
                           : Get.height < 750

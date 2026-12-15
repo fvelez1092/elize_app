@@ -22,6 +22,7 @@ class StudentComunicationDetailView
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -30,7 +31,7 @@ class StudentComunicationDetailView
       },
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         floatingActionButton: (controller.comunication.respuesta ?? false) &&
                 (controller.comunication.enviarRespuesta ?? false)
             ? FloatingActionButton(
@@ -107,7 +108,7 @@ class StudentComunicationDetailView
                       controller.comunication.emisor ?? '',
                       style: TextStyle(
                         fontSize: Get.height < 750 ? 11 : 13,
-                        color: ColorsApp.titleDrawer,
+                        color: Get.theme.colorScheme.onSurface,
                       ),
                     )
                   : const SizedBox.shrink(),
@@ -121,7 +122,7 @@ class StudentComunicationDetailView
             fontSize: Get.height < 750 ? 12 : 14,
             // letterSpacing: 1,
             // fontWeight: FontWeight.w600,
-            color: ColorsApp.titleDrawer,
+            color: Get.theme.colorScheme.onSurface,
           ),
         ),
         // Divider(
@@ -131,7 +132,7 @@ class StudentComunicationDetailView
         SizedBox(height: Get.height < 750 ? 7 : 10),
         Container(
           decoration: BoxDecoration(
-            border: Border.all(color: ColorsApp.titleDrawer, width: 0.6),
+            border: Border.all(color: Get.theme.colorScheme.onSurface, width: 0.6),
           ),
         ),
         Container(
@@ -174,7 +175,7 @@ class StudentComunicationDetailView
             style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
-              color: ColorsApp.titleDrawer,
+              color: Get.theme.colorScheme.onSurface,
               // fontWeight: FontWeight.w600,
             ),
           ),
@@ -289,10 +290,10 @@ class StudentComunicationDetailView
       child: Text(
         text,
         style: style ??
-            const TextStyle(
+            TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: ColorsApp.titleDrawer,
+              color: Get.theme.colorScheme.onSurface,
             ),
       ),
     );

@@ -22,6 +22,7 @@ class ComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // ✅ Determinar si la comunicación necesita borde naranja (solo si está habilitado)
     bool shouldShowOrangeBorder = showUnreadBorder && _shouldShowOrangeBorder();
 
@@ -127,13 +128,12 @@ class ComunicationWidget extends StatelessWidget {
                     }(),
                   ],
                   if (comunication.tieneArchivos ?? false) ...[
-
                     // rotate 90 degree
                     Transform.rotate(
                       angle: 215 * 3.14 / 180,
                       child: Icon(
                         Icons.attach_file,
-                        color: ColorsApp.black,
+                        color: Get.theme.colorScheme.onSurface,
                         size: Get.height < 700
                             ? 13
                             : Get.height < 750
@@ -193,7 +193,11 @@ class ComunicationWidget extends StatelessWidget {
     return Row(
       children: [
         // Información del emisor (para recibidas) o receptor (para enviadas)
-        Text(_getSenderOrReceiverText(),
+        Expanded(
+          child: Text(
+            _getSenderOrReceiverText(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
                 fontSize: Get.height < 700
                     ? 10
@@ -201,7 +205,9 @@ class ComunicationWidget extends StatelessWidget {
                         ? 11
                         : 12,
                 fontWeight: FontWeight.w400,
-                color: Get.theme.colorScheme.onSecondary)),
+                color: Get.theme.colorScheme.onSecondary),
+          ),
+        ),
       ],
     );
   }
@@ -216,14 +222,14 @@ class ComunicationWidget extends StatelessWidget {
     String categoria = (categoriaEnPlural.endsWith('s') && categoriaEnPlural.length > 1)
         ? categoriaEnPlural.substring(0, categoriaEnPlural.length - 1)
         : categoriaEnPlural;
-    
+
     if (comunication.isRecibido) {
       // Es recibida - mostrar emisor con categoría dinámica
       return "$categoria de ${comunication.emisor ?? 'Desconocido'}";
     } else if (comunication.isEnviado) {
       // Es enviada - determinar receptor
       String? receptor = _getReceptorName();
-      
+
       if (receptor != null && receptor.isNotEmpty) {
         return "$categoria a $receptor";
       } else {
@@ -242,7 +248,7 @@ class ComunicationWidget extends StatelessWidget {
     if (comunication.nombreReceptor != null && comunication.nombreReceptor!.trim().isNotEmpty) {
       return comunication.nombreReceptor;
     }
-    
+
     // Prioridad 2: usar el primer receptor de comunicacionesDetalle
     if (comunication.comunicacionesDetalle != null && 
         comunication.comunicacionesDetalle!.isNotEmpty) {
@@ -251,7 +257,7 @@ class ComunicationWidget extends StatelessWidget {
         return detalle.receptor;
       }
     }
-    
+
     // Sin receptor específico
     return null;
   }

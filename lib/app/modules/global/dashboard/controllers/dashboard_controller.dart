@@ -27,6 +27,7 @@ final logger = getLogger('DashboardController');
 
 class DashboardController extends GetxController {
   final selectedIndex = 0.obs;
+  final assistantSelected = false.obs;
   late ModulesResponse modules;
   late List<Module> modulesMain;
   final periodSelected = "0".obs;
@@ -501,6 +502,7 @@ class DashboardController extends GetxController {
   // }
 
   void onItemTappedDrawer(Module m) {
+    assistantSelected.value = false;
     // print(m.id);
     if (GlobalMemory.to.isPersonal) {
       if (m.id == idClassroom) {
@@ -511,6 +513,10 @@ class DashboardController extends GetxController {
     idModuleSelected.value = m.id;
     selectedIndex.value =
         modulesMain.indexWhere((element) => element.id == m.id);
+  }
+
+  void onAssistantSelected() {
+    assistantSelected.value = true;
   }
 
   void onTapCardChangeRepresentativeRole(

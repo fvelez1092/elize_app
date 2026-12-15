@@ -60,9 +60,13 @@ class AddFilesController extends GetxController {
     super.onInit();
   }
 
-  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
+  void pickFilesAction({List<PlatformFile>? result, XFile? imageCamera}) async {
     if (result != null) {
-      var listFiles = result.paths.map((path) => File(path!)).toList();
+      var listFiles = result
+          .map((pickedFile) => pickedFile.path)
+          .whereType<String>()
+          .map(File.new)
+          .toList();
       // if (files.length + listFiles.length > maxFiles) {
       //   // Si se ha superado el número máximo de archivos permitidos,
       //   // muestra un mensaje de error

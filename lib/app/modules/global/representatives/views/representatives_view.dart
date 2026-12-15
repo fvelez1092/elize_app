@@ -1,6 +1,6 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/card_representate_widget.dart';
-import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/profile_selection_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,134 +11,76 @@ class RepresentativesView extends GetView<RepresentativesController> {
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.surface,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // SizedBox(
-              //   height:
-              //       // pading de la barra de notificaciones
-              //       MediaQuery.of(context).padding.top,
-              // ),
+    final global = GlobalMemory.to;
+    final isPersonal = global.isPersonal;
+    final roles = isPersonal ? global.periodSelected.roles : const [];
+    final representatives =
+        isPersonal ? const [] : (global.representatives ?? []);
+    final profileCount = isPersonal ? roles.length : representatives.length;
 
-              const SizedBox(
-                height: 10,
-              ),
-              GestureDetector(
-                onTap: () async {
-                  var global = GlobalMemory.to;
-                  if (!global.isPersonal &&
-                          (global.institution.tiposAccesos.length > 1 || global.institutions!.length > 1) ||
-                      global.isPersonal &&
-                          (global.accessType.datosPersonal!.length > 1 ||
-                              global.institution.tiposAccesos.length > 1 ||
-                              global.institutions!.length > 1)) {
-                    Get.back();
-                  } else {
-                    await GlobalMemory.to.logout();
-                  }
-                },
-                child: Container(
-                  // padding: const EdgeInsets.all(7),
-                  width: Get.height < 750 ? 38 : 42,
-                  height: Get.height < 750 ? 38 : 42,
-                  decoration: BoxDecoration(
-                    color: Get.theme.colorScheme.inverseSurface,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: const Icon(
-                    Icons.arrow_back,
-                    size: 22,
-                  ),
-                ),
-              ),
-              Container(
-                // color: Colors.red.shade100,
-                height: height * 0.05,
-              ),
-              Center(child: LogoWidget(height: height * 0.12)),
-              SizedBox(
-                height: height * 0.05,
-              ),
-              Text(
-                !GlobalMemory.to.isPersonal ? 'Mis representados' : 'Mis roles',
-                style: TextStyle(
-                  fontSize: height < 800 ? 18 : 20,
-                  color: Get.theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.start,
-              ),
-              SizedBox(
-                height: height * 0.005,
-              ),
-              Text(
-                'Selecciona un ${!GlobalMemory.to.isPersonal ? "estudiante" : "rol"} para continuar',
-                style: TextStyle(
-                  fontSize: height < 800 ? 12 : 14,
-                  color: Get.theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.normal,
-                ),
-                textAlign: TextAlign.start,
-              ),
-              SizedBox(
-                height: height * 0.02,
-              ),
-              if (!GlobalMemory.to.isPersonal)
-                if (GlobalMemory.to.accessType.representatives!.isNotEmpty)
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: GlobalMemory.to.accessType.representatives!.length,
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            controller.onTapCard(index);
-                          },
-                          child: CardRepresentateWidget(
-                            names: GlobalMemory.to.accessType.representatives![index].estudiante,
-                            course: GlobalMemory.to.accessType.representatives![index].curso,
-                            urlImage: GlobalMemory.to.accessType.representatives![index].foto?.thumbnail,
-                            alias: GlobalMemory.to.accessType.representatives![index].estudiante[0],
-                            isInitial: true,
-                          ),
-                        );
-                      },
-                    ),
-                  )
-                else
-                  const Center(
-                    child: Text('No hay representantes'),
-                  ),
-              if (GlobalMemory.to.isPersonal)
-                if (GlobalMemory.to.accessType.datosPersonal!.isNotEmpty)
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: GlobalMemory.to.periodSelected.roles.length,
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            controller.onTapCard(index);
-                          },
-                          child: CardRepresentateWidget(
-                            names: GlobalMemory.to.periodSelected.roles[index].rol,
-                          ),
-                        );
-                      },
-                    ),
-                  )
-                else
-                  const Center(
-                    child: Text('No hay roles'),
-                  ),
-            ],
+    return Obx(() => ProfileSelectionScaffold(
+          title: isPersonal
+              ? '¿Con qué perfil desea ingresar?'
+              : '¿A quién desea representar?',
+          subtitle: isPersonal
+              ? 'Tiene ${roles.length} perfiles disponibles en ${global.institution.institucion}.'
+              : 'Tiene ${representatives.length} perfiles activos en esta institución.',
+          canContinue: controller.selectedIndex.value >= 0 && profileCount > 0,
+          onContinue: () => controller.continueSelection(
+            rememberProfile: controller.rememberProfile.value,
           ),
-        ),
-      ),
-    );
+          onExit: () async {
+            final canGoBack = isPersonal
+                ? (global.accessType.datosPersonal?.length ?? 0) > 1 ||
+                    (global.institution.tiposAccesos.length > 1) ||
+                    (global.institutions?.length ?? 0) > 1
+                : global.institution.tiposAccesos.length > 1 ||
+                    (global.institutions?.length ?? 0) > 1;
+            if (canGoBack) {
+              Get.back();
+            } else {
+              await global.logout();
+            }
+          },
+          rememberProfile: controller.rememberProfile.value,
+          onRememberProfileChanged: (value) =>
+              controller.rememberProfile.value = value,
+          helperText:
+              'Puede cambiar de perfil en cualquier momento desde su avatar, sin volver a iniciar sesión.',
+          options: isPersonal
+              ? List.generate(roles.length, (index) {
+                  final role = roles[index];
+                  return GestureDetector(
+                    onTap: () => controller.selectCard(index),
+                    child: CardRepresentateWidget(
+                      names: role.rol,
+                      course:
+                          '${global.institution.institucion} · ${global.periodSelected.periodo}',
+                      alias: role.rol.isEmpty ? 'P' : role.rol[0].toUpperCase(),
+                      isInitial: true,
+                      profileSelection: true,
+                      isSelected: controller.selectedIndex.value == index,
+                    ),
+                  );
+                })
+              : List.generate(representatives.length, (index) {
+                  final representative = representatives[index];
+                  return GestureDetector(
+                    onTap: () => controller.selectCard(index),
+                    child: CardRepresentateWidget(
+                      names: representative.estudiante,
+                      course:
+                          '${representative.curso ?? ''} · ${representative.periodo}',
+                      urlImage: representative.foto?.thumbnail,
+                      alias: representative.estudiante.isEmpty
+                          ? 'E'
+                          : representative.estudiante[0].toUpperCase(),
+                      isInitial: true,
+                      profileSelection: true,
+                      isSelected: controller.selectedIndex.value == index,
+                    ),
+                  );
+                }),
+        ));
   }
 }

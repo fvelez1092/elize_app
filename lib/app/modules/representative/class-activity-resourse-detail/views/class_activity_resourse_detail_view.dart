@@ -16,8 +16,9 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +142,7 @@ class ClassActivityResourseDetailView extends GetView<ClassActivityResourseDetai
                       children: controller.resourse.archivos!
                           .map(
                             (element) => FileHtmlWidget(
-                                isDark: false,
+                                isDark: Get.isDarkMode,
                                 margin: const EdgeInsets.symmetric(vertical: 5),
                                 name: element.nombre,
                                 urlFile: element.path),

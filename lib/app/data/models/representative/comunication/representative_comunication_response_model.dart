@@ -272,10 +272,9 @@ class Comunication{
       idprioridad: _calcularIdPrioridad(json["prioridad_comunicacion"]), // TODO: Mover la lógica de la prioridad a un método en ComunicationsController
       visto: json["visto"],
       tieneArchivos: json["tieneArchivos"],
-      archivos: json["archivos"] != null
-          ? List<MyFiles>.from(
-              json["archivos"].map((x) => MyFiles.fromJson(x)))
-          : null,
+      archivos: json["archivos"] == null
+          ? null
+          : MyFiles.listFromJson(json["archivos"]),
       idPersonaValidacion: json["idPersonaValidacion"],
 
       // Respuestas

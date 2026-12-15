@@ -4,6 +4,14 @@ import 'package:elize/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class PeriodController extends GetxController {
+  final selectedIndex = (-1).obs;
+
+  void selectCard(int index) => selectedIndex.value = index;
+
+  void continueSelection() {
+    if (selectedIndex.value >= 0) onTapCard(selectedIndex.value);
+  }
+
   void onTapCard(
     int index,
   ) async {

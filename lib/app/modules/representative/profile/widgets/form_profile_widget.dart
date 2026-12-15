@@ -2,7 +2,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/representative/profile/controllers/profile_controller.dart';
 import 'package:elize/app/modules/representative/profile/widgets/text_field_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -23,12 +22,12 @@ class FormProfileWidget extends StatelessWidget {
           //   style: TextStyle(fontSize: 14, color: ColorsApp.black),
           //   textAlign: TextAlign.left,
           // ),
-          const Text("Cédula: ",
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ColorsApp.titleDrawer),
+          Text("Cédula: ",
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
               textAlign: TextAlign.start),
           const SizedBox(height: 5),
           Text(controller.profile?.cedula ?? "",
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ColorsApp.titleDrawer),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
               textAlign: TextAlign.start),
           const SizedBox(height: 10),
           InputFormWidget(controller: controller.namesController, label: "Nombre:"),

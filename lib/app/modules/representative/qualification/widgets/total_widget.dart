@@ -14,6 +14,7 @@ class TotalWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [

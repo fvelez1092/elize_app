@@ -16,6 +16,7 @@ class HeaderDataWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
       // color: Colors.amber.shade100,
       padding: GlobalMemory.to.padding,
@@ -25,7 +26,7 @@ class HeaderDataWidget extends StatelessWidget {
         children: [
           Column(
             children: [
-              const Text("Promedio"),
+              Text("Promedio"),
               SizedBox(
                 height: Get.height < 750 ? 5 : 7,
               ),
@@ -42,15 +43,15 @@ class HeaderDataWidget extends StatelessWidget {
           ),
           SizedBox(
             height: Get.height * 0.06,
-            child: const VerticalDivider(
-              color: Colors.black,
+            child: VerticalDivider(
+              color: Get.theme.colorScheme.onSurface,
               thickness: 0.7,
               width: 0.7,
             ),
           ),
           Column(
             children: [
-              const Text("Entregado"),
+              Text("Entregado"),
               SizedBox(
                 height: Get.height < 750 ? 5 : 7,
               ),
@@ -67,15 +68,15 @@ class HeaderDataWidget extends StatelessWidget {
           ),
           SizedBox(
             height: Get.height * 0.06,
-            child: const VerticalDivider(
-              color: Colors.black,
+            child: VerticalDivider(
+              color: Get.theme.colorScheme.onSurface,
               thickness: 0.7,
               width: 0.7,
             ),
           ),
           Column(
             children: [
-              const Text("Calificado"),
+              Text("Calificado"),
               SizedBox(
                 height: Get.height < 750 ? 5 : 7,
               ),

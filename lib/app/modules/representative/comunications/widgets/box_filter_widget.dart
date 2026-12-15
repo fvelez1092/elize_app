@@ -10,6 +10,7 @@ class BoxFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return ItemSplashWidget(
       onTap: () => onTap?.call(),
       decoration: BoxDecoration(

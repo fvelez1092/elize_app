@@ -10,6 +10,18 @@ import 'package:get/get.dart';
 final logger = getLogger('Helper');
 
 class AccesTipesController extends GetxController {
+  final selectedIndex = (-1).obs;
+
+  void selectCard(int index) => selectedIndex.value = index;
+
+  void continueSelection() {
+    final index = selectedIndex.value;
+    if (index >= 0) {
+      onTapCard(
+          index, GlobalMemory.to.institution.tiposAccesos[index].idtipoAcceso);
+    }
+  }
+
   void onTapCard(
     int index,
     int idAccessType,
@@ -96,9 +108,10 @@ class AccesTipesController extends GetxController {
         //     modules: response,
         //     id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
         if (response.recuperacion) {
-          return Get.offAndToNamed(Routes.confirmPassword);
+          await Get.offAndToNamed(Routes.confirmPassword);
+          return;
         }
-        return Get.offAllNamed(Routes.dashboard, arguments: response);
+        await Get.offAllNamed(Routes.dashboard, arguments: response);
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);

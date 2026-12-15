@@ -15,6 +15,7 @@ class InfoDeskWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var style = TextStyle(
         fontSize: Get.height < 700
             ? 12

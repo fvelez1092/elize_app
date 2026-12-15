@@ -2,7 +2,6 @@ import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/widgets/input_form_field_1.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:elize/app/modules/widgets/my_button_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,6 +19,7 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var height = MediaQuery.of(context).size.height;
     return Scaffold(
       body: SafeArea(
@@ -41,10 +41,10 @@ class ConfirmPasswordView extends GetView<ConfirmPasswordController> {
                           onPressed: () async {
                             await GlobalMemory.to.logout();
                           },
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_back_ios,
                             size: 20,
-                            color: ColorsApp.titleDrawer,
+                            color: Get.theme.colorScheme.onSurface,
                           ))),
                   SizedBox(
                     // color: Colors.red.shade100,

@@ -18,6 +18,7 @@ class PersonalQualificationView
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) async {
@@ -41,7 +42,7 @@ class PersonalQualificationView
         canPop ? Get.back() : null;
       },
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {

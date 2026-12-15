@@ -4,7 +4,33 @@
 
 import 'dart:convert';
 
-NoteResponseModel noteResponseModelFromJson(String str) => NoteResponseModel.fromJson(json.decode(str));
+NoteResponseModel noteResponseModelFromJson(String str) =>
+    NoteResponseModel.fromJson(json.decode(str));
+
+/// Keeps the preview endpoint payload intact because its `datos` shape differs
+/// from the detailed notes endpoint.
+class PreviewQualificationResponseModel {
+  const PreviewQualificationResponseModel({
+    required this.ok,
+    required this.observacion,
+    required this.datos,
+    required this.verNotas,
+  });
+
+  final bool ok;
+  final dynamic observacion;
+  final dynamic datos;
+  final bool verNotas;
+
+  factory PreviewQualificationResponseModel.fromJson(
+          Map<String, dynamic> json) =>
+      PreviewQualificationResponseModel(
+        ok: json['ok'] == true,
+        observacion: json['observacion'],
+        datos: json['datos'],
+        verNotas: json['ver_notas'] == true,
+      );
+}
 
 // String noteResponseModelToJson(NoteResponseModel data) => json.encode(data.toJson());
 
@@ -18,14 +44,18 @@ class NoteResponseModel {
 
   bool ok;
   dynamic observacion;
-  Notes datos;
+  Notes? datos;
   bool verNotas;
 
-  factory NoteResponseModel.fromJson(Map<String, dynamic> json) => NoteResponseModel(
-        ok: json["ok"],
+  factory NoteResponseModel.fromJson(Map<String, dynamic> json) =>
+      NoteResponseModel(
+        ok: json["ok"] == true,
         observacion: json["observacion"],
-        datos: Notes.fromJson(json["datos"]),
-        verNotas: json["ver_notas"],
+        datos:
+            json["datos"] is Map && (json["datos"] as Map).containsKey("clases")
+                ? Notes.fromJson(json["datos"])
+                : null,
+        verNotas: json["ver_notas"] == true,
       );
 
   // Map<String, dynamic> toJson() => {
@@ -103,7 +133,8 @@ class PromedioGeneral {
   String cualificacion;
   String description;
 
-  factory PromedioGeneral.fromJson(Map<String, dynamic> json) => PromedioGeneral(
+  factory PromedioGeneral.fromJson(Map<String, dynamic> json) =>
+      PromedioGeneral(
         promedio: json["promedio"] ?? '',
         cualificacion: json["cualificacion"] ?? '',
         description: json["descripcion"] ?? '',
@@ -136,7 +167,8 @@ class ClasesDetallado {
   List<String> cabecera;
   List notas;
 
-  factory ClasesDetallado.fromJson(Map<String, dynamic> json) => ClasesDetallado(
+  factory ClasesDetallado.fromJson(Map<String, dynamic> json) =>
+      ClasesDetallado(
         cabecera: List<String>.from(json["cabecera"].map((x) => x)),
         notas: json["notas"],
       );
@@ -256,7 +288,8 @@ class ProyectosDetallado {
   List<String> cabecera;
   List<dynamic> notas;
 
-  factory ProyectosDetallado.fromJson(Map<String, dynamic> json) => ProyectosDetallado(
+  factory ProyectosDetallado.fromJson(Map<String, dynamic> json) =>
+      ProyectosDetallado(
         cabecera: List<String>.from(json["cabecera"].map((x) => x)),
         notas: List<dynamic>.from(json["notas"].map((x) => x)),
       );
@@ -276,7 +309,8 @@ class ProyectosGrafico {
   List<dynamic> asignatura;
   List<dynamic> promedio;
 
-  factory ProyectosGrafico.fromJson(Map<String, dynamic> json) => ProyectosGrafico(
+  factory ProyectosGrafico.fromJson(Map<String, dynamic> json) =>
+      ProyectosGrafico(
         asignatura: List<dynamic>.from(json["asignatura"].map((x) => x)),
         promedio: List<dynamic>.from(json["promedio"].map((x) => x)),
       );
@@ -310,7 +344,8 @@ class Tutorias {
 class TutoriasGrafico {
   TutoriasGrafico();
 
-  factory TutoriasGrafico.fromJson(Map<String, dynamic> json) => TutoriasGrafico();
+  factory TutoriasGrafico.fromJson(Map<String, dynamic> json) =>
+      TutoriasGrafico();
 
   Map<String, dynamic> toJson() => {};
 }

@@ -101,11 +101,12 @@ class StudentHomeController extends GetxController {
       );
       loadingTotal.value = false;
       if (response.ok) {
-        totalDeuda.value = response.datos![0].dedua is int
-            ? response.datos![0].dedua.toDouble()
-            : response.datos![0].dedua;
-        // totalDeuda.value = 88;
-        totalTareas.value = response.datos![0].total;
+        final total = response.datos?.isNotEmpty == true
+            ? response.datos!.first
+            : null;
+        totalDeuda.value =
+            double.tryParse(total?.dedua?.toString() ?? '') ?? 0;
+        totalTareas.value = int.tryParse(total?.total.toString() ?? '') ?? 0;
       } else {
         if (response.exit == true && GlobalMemory.to.isLogout == false) {
           logout(text: response.observacion);
@@ -198,7 +199,7 @@ class StudentHomeController extends GetxController {
 
       if (comunicationsToShowInHomeResponse.ok) {
         comunicationsToShowInHome.value =
-            comunicationsToShowInHomeResponse.datos!;
+            comunicationsToShowInHomeResponse.datos ?? [];
       } else {
         if (comunicationsToShowInHomeResponse.exit == true &&
             GlobalMemory.to.isLogout == false) {

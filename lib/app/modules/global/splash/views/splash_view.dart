@@ -1,7 +1,8 @@
+import 'package:elize/app/modules/widgets/elize_surface.dart';
+import 'package:elize/app/modules/widgets/elize_access_pattern.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../controllers/splash_controller.dart';
 
 class SplashView extends GetView<SplashController> {
@@ -9,78 +10,49 @@ class SplashView extends GetView<SplashController> {
 
   @override
   Widget build(BuildContext context) {
+    if (Theme.of(context).brightness == Brightness.light) {
+      return ElizeLightPattern(
+          showThemeToggle: false,
+          panel: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Su comunidad, más cerca.',
+                  style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 12),
+              Text('Preparando su espacio institucional.',
+                  style: Theme.of(context).textTheme.bodyMedium),
+              const SizedBox(height: 24),
+              Obx(() => controller.loading.value
+                  ? const LinearProgressIndicator(semanticsLabel: 'Cargando')
+                  : const SizedBox(height: 4)),
+            ],
+          ));
+    }
     return Scaffold(
-      backgroundColor: Colors.grey.shade200,
-      body: Stack(children: [
-        SizedBox(
-          height: Get.height,
-          width: Get.width,
-          // color: Colors.red.shade100,
-          child: Image.asset('assets/images/portada.png', fit: BoxFit.cover),
-        ),
-        Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              LogoWidget(
-                height: Get.height * 0.1,
-              ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Obx(
-                    () => !controller.loading.value
-                        ? const SizedBox.shrink()
-                        : const CircularProgressIndicator(
-                            // valueColor: AlwaysStoppedAnimation<Color>(
-                            //   Get.theme.colorScheme.onPrimary,
-                            // ),
-                            strokeWidth: 2.5,
-                          ),
-                  ),
-                  const SizedBox(width: 20),
-                  Text(
-                    'Cargando...',
-                    style: TextStyle(
-                      color: Get.theme.colorScheme.onPrimary,
-                      fontSize: 16,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        Positioned(
-          bottom: 50,
-          right: 10,
-          left: 10,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Desarrollado por ',
-                style: TextStyle(
-                  color: Get.theme.colorScheme.onPrimary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(children: [
+            const Spacer(),
+            const ElizeGlass(
+                padding: EdgeInsets.all(32),
+                child: LogoWidget(height: 52, width: 230)),
+            const SizedBox(height: 32),
+            Text('Tu comunidad educativa, siempre conectada.',
                 textAlign: TextAlign.center,
-              ),
-              Text(
-                'Elize C.L.',
-                style: TextStyle(
-                  color: Get.theme.colorScheme.primary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        )
-      ]),
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 24),
+            Obx(() => controller.loading.value
+                ? Semantics(
+                    label: 'Cargando',
+                    child: LinearProgressIndicator(minHeight: 3))
+                : const SizedBox(height: 3)),
+            const Spacer(),
+            Text('Desarrollado por Elize C.L.',
+                style: Theme.of(context).textTheme.bodySmall),
+          ]),
+        ),
+      ),
     );
   }
 }

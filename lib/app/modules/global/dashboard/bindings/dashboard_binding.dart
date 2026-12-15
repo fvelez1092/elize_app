@@ -16,6 +16,8 @@ import 'package:elize/app/data/providers/representative/task_provider.dart';
 import 'package:elize/app/data/providers/representative/total_home_provider.dart';
 import 'package:elize/app/data/providers/student/comunications/student_comunication_provider.dart';
 import 'package:elize/app/modules/personal/home-personal/controllers/home_personal_controller.dart';
+import 'package:elize/app/modules/global/elize-assistant/controllers/elize_assistant_controller.dart';
+import 'package:elize/app/services/elize_assistant_service.dart';
 import 'package:elize/app/modules/personal/personal-classroom/controllers/personal_classroom_controller.dart';
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/modules/representative/calendar/controllers/calendar_controller.dart';
@@ -38,6 +40,15 @@ final logger = getLogger('DashboardBinding');
 class DashboardBinding extends Bindings {
   @override
   void dependencies() {
+    Get.lazyPut<ElizeAssistantService>(
+      () => ElizeAssistantService(),
+      fenix: true,
+    );
+    Get.lazyPut<ElizeAssistantController>(
+      () =>
+          ElizeAssistantController(service: Get.find<ElizeAssistantService>()),
+      fenix: true,
+    );
     Get.lazyPut<DashboardController>(
       () => DashboardController(),
     );

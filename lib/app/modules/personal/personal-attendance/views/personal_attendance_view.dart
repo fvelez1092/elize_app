@@ -22,6 +22,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) async {
@@ -48,7 +49,7 @@ class PersonalAttendanceView extends GetView<PersonalAttendanceController> {
       child: GestureDetector(
         onTap: controller.removeOverlay,
         child: Scaffold(
-          backgroundColor: Get.theme.colorScheme.inverseSurface,
+          backgroundColor: Colors.transparent,
           body: SafeArea(
             child: RefreshIndicator(
               onRefresh: () async {

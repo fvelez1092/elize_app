@@ -15,8 +15,9 @@ class JustificationView extends GetView<JustificationController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Column(
             children: [

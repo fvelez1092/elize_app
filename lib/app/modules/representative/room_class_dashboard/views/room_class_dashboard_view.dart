@@ -1,3 +1,4 @@
+import 'package:elize/app/modules/widgets/elize_navigation.dart';
 import 'package:elize/app/modules/representative/room_class_dashboard/controllers/room_class_dashboard_controller.dart';
 import 'package:elize/app/modules/utils/modules_room_class.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
@@ -10,8 +11,9 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: Column(
         children: [
           // simulate safeArea
@@ -41,7 +43,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
         ],
       ),
       bottomNavigationBar: Obx(
-        () => BottomNavigationBar(
+        () => ElizeFloatingNavigation(child: BottomNavigationBar(
           items: controller.modulos
               .map(
                 (e) => BottomNavigationBarItem(
@@ -90,7 +92,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           // fixedColor: Get.theme.colorScheme.primary,
           // selectedItemColor: Get.theme.colorScheme.primary,
           // unselectedItemColor: Get.theme.colorScheme.onPrimary,
-          backgroundColor: Get.theme.colorScheme.surface,
+          backgroundColor: Colors.transparent,
           unselectedLabelStyle: TextStyle(
             fontSize: Get.height < 750 ? 10.5 : 12.5,
             fontWeight: FontWeight.w800,
@@ -103,7 +105,7 @@ class DashboardRoomClassView extends GetView<DashboardRoomClassController> {
           showUnselectedLabels: true,
           type: BottomNavigationBarType.fixed,
           // useLegacyColorScheme: true,
-        ),
+        )),
       ),
 
       // drawer: MyDrawer(),

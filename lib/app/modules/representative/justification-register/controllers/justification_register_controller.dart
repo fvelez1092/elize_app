@@ -644,9 +644,12 @@ Stack: $st
     return selectedDates;
   }
 
-  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
+  void pickFilesAction({List<PlatformFile>? result, XFile? imageCamera}) async {
     if (result != null) {
-      files.addAll(result.paths.map((path) => File(path!)));
+      files.addAll(result
+          .map((pickedFile) => pickedFile.path)
+          .whereType<String>()
+          .map(File.new));
     }
     if (imageCamera != null) {
       files.add(File(imageCamera.path));

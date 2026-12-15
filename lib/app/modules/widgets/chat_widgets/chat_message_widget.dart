@@ -32,6 +32,7 @@ class ChatMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // Verificar si es un separador de fecha o hora
     if (_isSeparator()) {
       return _buildSeparator();

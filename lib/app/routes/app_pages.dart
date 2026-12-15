@@ -19,6 +19,7 @@ import '../modules/global/change-registers/bindings/change_registers_binding.dar
 import '../modules/global/change-registers/views/change_registers_view.dart';
 import '../modules/global/dashboard/bindings/dashboard_binding.dart';
 import '../modules/global/dashboard/views/dashboard_view.dart';
+import '../modules/global/elize-assistant/views/elize_assistant_view.dart';
 import '../modules/global/institutions/bindings/institutions_binding.dart';
 import '../modules/global/institutions/views/institutions_view.dart';
 import '../modules/global/login/bindings/login_binding.dart';
@@ -446,6 +447,10 @@ class AppPages {
       name: _Paths.studentComunicationDetail,
       page: () => const StudentComunicationDetailView(),
       binding: StudentComunicationDetailBinding(),
-    )
+    ),
+    GetPage(
+      name: _Paths.elizeAssistant,
+      page: () => const ElizeAssistantView(),
+    ),
   ];
 }

@@ -20,7 +20,7 @@ class AddFilesWidget extends StatelessWidget {
     this.onlyOne = false,
   });
 
-  final void Function({FilePickerResult? result, XFile? imageCamera}) pickFilesAction;
+  final void Function({List<PlatformFile>? result, XFile? imageCamera}) pickFilesAction;
   final RxList files;
   final RxList<MyFiles>? filesOld;
   final Function removeFile;
@@ -31,6 +31,7 @@ class AddFilesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -83,7 +84,9 @@ class AddFilesWidget extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: Get.isDarkMode
+                    ? Get.theme.colorScheme.surfaceContainerHigh
+                    : Colors.grey[200],
                 // border: Border.all(color: Colors.grey),
                 borderRadius: BorderRadius.circular(50),
               ),
@@ -143,7 +146,9 @@ class AddFilesWidget extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: Get.isDarkMode
+                    ? Get.theme.colorScheme.surfaceContainerHigh
+                    : Colors.grey[200],
                 // border: Border.all(color: Colors.grey),
                 borderRadius: BorderRadius.circular(50),
               ),

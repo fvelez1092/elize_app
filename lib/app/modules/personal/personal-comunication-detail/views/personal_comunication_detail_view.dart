@@ -13,8 +13,9 @@ class PersonalComunicationDetailView
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       floatingActionButton: GetBuilder<PersonalComunicationDetailController>(
         builder: (controller) => (controller.comunication.respuesta ?? false)
             ? FloatingActionButton(

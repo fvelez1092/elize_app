@@ -32,6 +32,7 @@ class MyDropDownFilledWidget extends StatelessWidget {
   final Function(String)? onChanged;
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Obx(
       () => Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),

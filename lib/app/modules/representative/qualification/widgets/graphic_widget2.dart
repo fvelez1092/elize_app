@@ -1,5 +1,6 @@
 import 'package:d_chart/d_chart.dart';
 import 'package:elize/app/data/models/representative/note_response_model.dart';
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -64,10 +65,13 @@ class GraphicWidget2 extends StatelessWidget {
       axisLineTick: 2,
       axisLinePointTick: 0,
       axisLinePointWidth: 0,
-      axisLineColor: Colors.black,
+      axisLineColor: Theme.of(context).colorScheme.outlineVariant,
       animate: true,
       measureLabelPaddingToAxisLine: 0,
-      barColor: (barData, index, id) => Colors.blue,
+      barColor: (barData, index, id) =>
+          Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xFFFFB56F)
+              : ElizePalette.orange,
       showBarValue: true,
       showDomainLine: false,
       showMeasureLine: false,

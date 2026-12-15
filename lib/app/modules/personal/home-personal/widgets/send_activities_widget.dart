@@ -32,6 +32,7 @@ class SendActivitiesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var textoStyle = TextStyle(
       fontSize: Get.height < 750 ? 12 : 14,
       color: Get.theme.colorScheme.onPrimary,

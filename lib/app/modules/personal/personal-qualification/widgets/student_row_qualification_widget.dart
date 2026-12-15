@@ -3,7 +3,6 @@ import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/personal/personal-qualification/controllers/personal_qualification_controller.dart';
 import 'package:elize/app/modules/personal/widgets/text_skeleton_animated_widget.dart';
 import 'package:elize/app/modules/widgets/alerts_personal.dart';
-import 'package:elize/app/themes/dark_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -36,6 +35,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
       // color: Colors.blue.shade100,
       // height: height,
@@ -167,9 +167,9 @@ class StudentRowQualificationWidget extends StatelessWidget {
                                   vertical: Get.height < 700
                                       ? 13
                                       : 12), // Ajusta este valor para centrar el cursor
-                              hintStyle: const TextStyle(
+                              hintStyle: TextStyle(
                                 fontSize: 12,
-                                color: ColorsApp.black,
+                                color: Get.theme.colorScheme.onSurface,
                               ),
                             ),
                             style: TextStyle(
@@ -178,7 +178,7 @@ class StudentRowQualificationWidget extends StatelessWidget {
                                   : Get.height < 750
                                       ? 13
                                       : 14,
-                              color: ColorsApp.black,
+                              color: Get.theme.colorScheme.onSurface,
                             ),
                             // strutStyle: const StrutStyle(
                             //   fontSize: 14,

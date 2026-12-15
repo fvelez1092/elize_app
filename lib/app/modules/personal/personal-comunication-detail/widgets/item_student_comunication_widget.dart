@@ -14,6 +14,7 @@ class ItemStudentComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var vistoPlataforma = '';
     var vp = student.vistoPlataforma;
     if (vp != null) {

@@ -1,6 +1,6 @@
 import 'package:elize/app/modules/personal/personal-comunication/controllers/personal_comunication_controller.dart';
 import 'package:elize/app/routes/app_pages.dart';
-import 'package:elize/app/themes/light_theme.dart';
+import 'package:elize/app/modules/widgets/elize_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:get/get.dart';
@@ -22,6 +22,9 @@ class ChatSpeedDialWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return SpeedDial(
       // Configuración de animación - igual que dashboard
       animatedIcon: AnimatedIcons.menu_close,
@@ -29,7 +32,7 @@ class ChatSpeedDialWidget extends StatelessWidget {
 
       // Configuración de apariencia - igual que dashboard
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Colors.white,
+      foregroundColor: scheme.onPrimary,
       elevation: 8.0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
 
@@ -42,8 +45,8 @@ class ChatSpeedDialWidget extends StatelessWidget {
       // Configuración de comportamiento - igual que dashboard
       closeManually: false,
       curve: Curves.bounceIn,
-      overlayColor: Colors.white,
-      overlayOpacity: 0.92,
+      overlayColor: Colors.black,
+      overlayOpacity: 0.32,
 
       // Configuración de eventos
       onOpen: () {},
@@ -58,24 +61,29 @@ class ChatSpeedDialWidget extends StatelessWidget {
           child: Icon(
             Icons.edit_outlined,
             size: 25,
-            color: ColorsApp.black,
+            color: Get.theme.colorScheme.onSurface,
           ),
-          backgroundColor: ColorsApp.speelchildColor,
+          backgroundColor:
+              dark ? scheme.surfaceContainerHigh : const Color(0xFFFFF5E9),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           elevation: 0,
           label: 'Crear Comunicación',
           labelWidget: Container(
             margin: const EdgeInsets.only(right: 10),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Text(
-              'Crear Comunicación',
-              style: TextStyle(
-                color: Get.theme.colorScheme.onPrimary,
-                fontSize: Get.height < 750 ? 13 : 15,
-                fontWeight: FontWeight.w700,
+            child: ElizeGlass(
+              blur: true,
+              highContrast: true,
+              radius: 12,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Text(
+                'Crear Comunicación',
+                style: TextStyle(
+                  color: scheme.onSurface,
+                  fontSize: Get.height < 750 ? 13 : 15,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-              textAlign: TextAlign.center,
             ),
           ),
           visible: true,

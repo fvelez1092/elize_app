@@ -8,6 +8,7 @@ class RowSeeMoreWidget extends StatelessWidget {
   final VoidCallback onPressed;
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       // mainAxisSize: MainAxisSize.min,

@@ -3,337 +3,182 @@ import 'package:elize/app/helpers/api_constants.dart';
 import 'package:elize/app/modules/representative/home/controllers/home_controller.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/enabled_widget.dart';
+import 'package:elize/app/modules/widgets/modal_botton.dart';
+import 'package:elize/app/modules/widgets/elize_surface.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-// import 'package:skeletons/skeletons.dart';
-// import encrypt
 
 class MyInfoWidget extends StatelessWidget {
-  const MyInfoWidget({
-    super.key,
-    required this.loadingTotal,
-  });
+  const MyInfoWidget({super.key, required this.loadingTotal});
 
   final RxBool loadingTotal;
+
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(50),
-            child: CircleAvatar(
-                backgroundColor: Colors.transparent,
-                radius: Get.height < 750 ? 25 : 27,
-                child: Obx(
-                  () {
-                    // Verificar si hay foto del representante seleccionado
-                    final rutaFoto = dashboardController.representativeSelected?.rutaFoto;
-                    final bool hasFoto = rutaFoto != null && rutaFoto.isNotEmpty;
-                    
-                    return ConnectionSubscriptionController.to.status.value ==
-                                ConnecctionStatus.online && hasFoto
-                        ? FadeInImage.assetNetwork(
-                            fadeInCurve: Curves.easeIn,
-                            placeholder: "assets/images/icon-elize-sinfondo.png",
-                            fit: BoxFit.cover,
-                            image: "${ApiConfig.filesUrl}/$rutaFoto",
-                            height: Get.height < 750 ? 50 : 54,
-                            width: Get.height < 750 ? 50 : 54,
-                            imageErrorBuilder: (context, error, stackTrace) {
-                              // Si falla al cargar la imagen, mostrar logo de Elize
-                              return Image.asset(
-                                "assets/images/icon-elize-sinfondo.png",
-                                fit: BoxFit.contain,
-                              );
-                            },
-                          )
-                        : Image.asset(
-                            "assets/images/icon-elize-sinfondo.png",
-                            fit: BoxFit.contain,
-                          );
-                  }
-                )),
-          ),
-          const SizedBox(
-            width: 10,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                    dashboardController.representativeSelected?.estudiante ??
-                        "Mi nombre de profe",
-                    style: TextStyle(
-                        fontSize: Get.height < 750 ? 12 : 15,
-                        color: Get.theme.colorScheme.onPrimary,
-                        fontWeight: FontWeight.w900)),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  // "${dashboardController.representativeSelected!.curso} - ${dashboardController.representativeSelected!.paralelo} [${dashboardController.representativeSelected!.seccion}]",
-                  dashboardController.representativeSelected?.cursoParalelo ??
-                      "Curso",
-                  style: TextStyle(
-                      fontSize: Get.height < 750 ? 11 : 14,
-                      color: Get.theme.colorScheme.onSurface,
-                      fontWeight: FontWeight.normal),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-      const SizedBox(
-        height: 10,
-      ),
-      Container(
-        decoration: BoxDecoration(
-          color: Get.theme.colorScheme.primary,
-          borderRadius: BorderRadius.circular(borderRadius),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            dropDownPeriod(),
-            // si en los modulos tengo el modulo con id 27
-            SizedBox(
-              height: Get.height < 750 ? 10 : 15,
-            ),
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = dark ? ElizePalette.cream : const Color(0xFF492818);
+    final edge = context.elize.edge;
+    final student = dashboardController.representativeSelected;
+    final controller = Get.find<HomeController>();
 
-            buttons(),
-          ],
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => modalBottomRepresentatives(
+          context,
+          representatives: dashboardController.modules.representados,
+          periodos: GlobalMemory.to.accessType.datosPersonal,
+        ),
+        child: ElizeGlass(
+          blur: true,
+          highContrast: true,
+          radius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          child: Row(children: [
+            _studentAvatar(dark),
+            const SizedBox(width: 12),
+            Container(width: 1, height: 40, color: edge),
+            const SizedBox(width: 12),
+            Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  Text(student?.estudiante ?? 'Estudiante',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          color: ink,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 3),
+                  Text(student?.cursoParalelo ?? 'Curso',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          color: ink.withValues(alpha: .82), fontSize: 13)),
+                ])),
+            Icon(Icons.chevron_right_rounded, color: ink, size: 26),
+          ]),
         ),
       ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(6, 8, 6, 10),
+        child: Text('Período lectivo ${student?.periodo ?? ''}',
+            style: TextStyle(color: ink, fontSize: 13)),
+      ),
+      Row(children: [
+        Expanded(
+            child: EnableWidget(
+          absorber: !dashboardController.modules.modulos
+              .any((module) => module.id == 27),
+          child: Obx(() => _summaryCard(
+                edge: edge,
+                ink: ink,
+                icon: Icons.account_balance_wallet_outlined,
+                title: 'Pagos',
+                value: controller.totalDeuda.value == 0
+                    ? 'Al día'
+                    : '\$${controller.totalDeuda.value.toStringAsFixed(2)} pendiente',
+                onTap: () => Get.toNamed(Routes.collecting),
+                loading: true,
+              )),
+        )),
+        const SizedBox(width: 10),
+        Expanded(
+            child: Obx(() => _summaryCard(
+                  edge: edge,
+                  ink: ink,
+                  icon: Icons.school_outlined,
+                  title: 'Tareas',
+                  value: controller.totalTareas.value == 0
+                      ? 'Sin pendientes'
+                      : '${controller.totalTareas.value} pendientes',
+                  onTap: () => dashboardController.onItemTappedDrawer(
+                      dashboardController.modules.modulos
+                          .firstWhere((m) => m.url == 'mis_tareas')),
+                  loading: false,
+                ))),
+      ]),
     ]);
   }
 
-  Container dropDownPeriod() {
-    return Container(
-        decoration: BoxDecoration(
-          color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
-          borderRadius: BorderRadius.circular(25),
-        ),
-        height: Get.height < 750 ? 40 : 45,
-        width: double.infinity,
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child:
-            //  DropdownButtonHideUnderline(
-            // child: DropdownButton(
-            //   isExpanded: true,
-            //   value: dashboardController.periodSelected.value,
-            //   onChanged: (value) {
-            //     dashboardController.periodSelected.value = value as String;
-            //   },
-            //   icon: Icon(
-            //     Icons.arrow_drop_down,
-            //     color: Get.theme.colorScheme.onPrimary,
-            //     size: 30,
-            //   ),
-            //   items: dashboardController.periodos.map((e) {
-            //     return DropdownMenuItem(
-            //       value: dashboardController.periodos.indexOf(e).toString(),
-            //       child:
-            Text(
-          // e,
-          dashboardController.representativeSelected?.periodo ?? "2024---",
-          style: TextStyle(
-            color: Get.theme.colorScheme.surface,
-            fontWeight: FontWeight.w500,
-            fontSize: Get.height < 750 ? 12 : 14,
-          ),
-        )
-        //         ),
-        //       );
-        //     }).toList(),
-        //   ),
-        // ),
-        );
-  }
-
-  Widget buttons() {
-    HomeController controller = Get.find();
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        !GlobalMemory.to.isStudent
-            ? Flexible(
-                flex: 2,
-                child: EnableWidget(
-                  absorber: !dashboardController.modules.modulos
-                      .any((element) => element.id == 27),
-                  child: GestureDetector(
-                    onTap: () => Get.toNamed(Routes.collecting),
-                    child: Container(
-                      color: Colors.transparent,
-                      child: Obx(
-                        () => subItem(
-                          icon: Icons.account_balance_wallet_outlined,
-                          text: controller.totalDeuda.value == 0
-                              ? "Sin"
-                              : "Deuda",
-                          value: controller.totalDeuda.value == 0
-                              ? "deuda"
-                              : "\$${controller.totalDeuda.value.toStringAsFixed(2)}",
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            : Flexible(
-                flex: 2,
-                child: GestureDetector(
-                  onTap: () => dashboardController.onItemTappedDrawer(
-                      dashboardController.modules.modulos
-                          .firstWhere((element) =>
-                              // url de tareas
-                              element.url == "mis_comunicaciones")),
-                  child: Container(
-                    color: Colors.transparent,
-                    child: Obx(
-                      () => subItem(
-                        icon: Icons.local_post_office_outlined,
-                        text: "Comunicaciones jeje para test",
-                        value:
-                            controller.dontReadComunications.length.toString(),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-        SizedBox(
-          // width: 10,
-          height: Get.height < 750 ? 30 : 35,
-          child: VerticalDivider(
-            color: Get.theme.colorScheme.surface,
-            width: 5,
-            thickness: 1,
-          ),
-        ),
-        Flexible(
-          flex: 2,
-          child: GestureDetector(
-            onTap: () {
-              // ir a tareas
-              dashboardController.onItemTappedDrawer(
-                  dashboardController.modules.modulos.firstWhere((element) =>
-                      // url de tareas
-                      element.url == "mis_tareas"));
-            },
-            child: Container(
-              margin: const EdgeInsets.only(left: 10),
-              color: Colors.transparent,
-              child: Obx(
-                () => subItem(
-                  icon: Icons.school_outlined,
-                  text: controller.totalTareas.value == 0 ? "Sin" : "Tareas",
-                  value: controller.totalTareas.value == 0
-                      ? "tareas"
-                      : controller.totalTareas.value.toString(),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+  Widget _studentAvatar(bool dark) {
+    final rutaFoto = dashboardController.representativeSelected?.rutaFoto;
+    final hasPhoto = rutaFoto != null &&
+        rutaFoto.isNotEmpty &&
+        ConnectionSubscriptionController.to.status.value ==
+            ConnecctionStatus.online;
+    return CircleAvatar(
+      radius: 22,
+      backgroundColor: dark ? const Color(0xFFFFC785) : const Color(0xFFFFD7AF),
+      foregroundImage:
+          hasPhoto ? NetworkImage('${ApiConfig.filesUrl}/$rutaFoto') : null,
+      onForegroundImageError: hasPhoto ? (_, __) {} : null,
+      child: Text(
+          _initials(dashboardController.representativeSelected?.estudiante),
+          style: const TextStyle(
+              color: Color(0xFF462714),
+              fontWeight: FontWeight.w700,
+              fontSize: 13)),
     );
   }
 
-  Widget subItem(
-      {required String text, required IconData icon, required String value}) {
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        // SizedBox(
-        //   width: 10,
-        // ),
-        Container(
-          // width: double.infinity,
-          padding: EdgeInsets.all(Get.height < 750 ? 7 : 12),
-          // color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
-          decoration: BoxDecoration(
-            color: Get.theme.colorScheme.surface. withValues(alpha: 0.5),
-            borderRadius: BorderRadius.circular(25),
-          ),
-          child: Icon(
-            // icon papel
-            icon,
-            color: Get.theme.colorScheme.surface,
-            size: Get.height < 750 ? 20 : 25,
-          ),
-        ),
-        const SizedBox(
-          width: 10,
-        ),
-        Expanded(
-          // color: Colors.red,
-          // width: 100,
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // loadingTotal.value
-              //     ? SkeletonLine(
-              //         style: SkeletonLineStyle(
-              //           width: 40,
-              //           height: Get.height < 750 ? 12 : 15,
-              //           borderRadius: BorderRadius.circular(5),
-              //         ),
-              //       )
-              //     :
-              Skeletonizer(
-                enabled: loadingTotal.value,
-                child: Text(
-                  text,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                  style: TextStyle(
-                    color: Get.theme.colorScheme.surface,
-                    fontWeight: FontWeight.w500,
-                    fontSize: Get.height < 750 ? 12 : 15,
-                  ),
-                ),
-              ),
-              const SizedBox(
-                height: 3,
-              ),
-              // loadingTotal.value
-              //     ? SkeletonLine(
-              //         style: SkeletonLineStyle(
-              //           width: 30,
-              //           height: Get.height < 750 ? 12 : 15,
-              //           borderRadius: BorderRadius.circular(5),
-              //         ),
-              //       )
-              //     :
-              Skeletonizer(
-                enabled: loadingTotal.value,
-                child: Text(
-                  value,
-                  style: TextStyle(
-                    color: Get.theme.colorScheme.surface,
-                    fontWeight: value == "tareas" || value == "deuda"
-                        ? FontWeight.normal
-                        : FontWeight.w700,
-                    fontSize: Get.height < 750 ? 12 : 14,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
+  String _initials(String? name) {
+    final parts = (name ?? 'E').trim().split(RegExp(r'\s+'));
+    return parts
+        .take(2)
+        .map((part) => part.isEmpty ? '' : part[0].toUpperCase())
+        .join();
   }
+
+  Widget _summaryCard({
+    required Color edge,
+    required Color ink,
+    required IconData icon,
+    required String title,
+    required String value,
+    required VoidCallback onTap,
+    required bool loading,
+  }) =>
+      ElizeGlass(
+        blur: true,
+        highContrast: true,
+        radius: 17,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(17),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+            child: Row(children: [
+              Icon(icon, color: ink, size: 24),
+              const SizedBox(width: 9),
+              Container(width: 1, height: 34, color: edge),
+              const SizedBox(width: 9),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text(title,
+                        style: TextStyle(
+                            color: ink,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14)),
+                    const SizedBox(height: 3),
+                    Skeletonizer(
+                        enabled: loading && loadingTotal.value,
+                        child: Text(value,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                color: ink.withValues(alpha: .85),
+                                fontSize: 12))),
+                  ])),
+            ]),
+          ),
+        ),
+      );
 }

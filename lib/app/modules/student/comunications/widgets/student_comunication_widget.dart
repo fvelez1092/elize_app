@@ -13,6 +13,7 @@ class StudentComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
       padding: const EdgeInsets.all(15),
       // height: 100,
@@ -89,7 +90,7 @@ class StudentComunicationWidget extends StatelessWidget {
                       angle: 215 * 3.14 / 180,
                       child: Icon(
                         Icons.attach_file,
-                        color: ColorsApp.black,
+                        color: Get.theme.colorScheme.onSurface,
                         size: Get.height < 700
                             ? 13
                             : Get.height < 750

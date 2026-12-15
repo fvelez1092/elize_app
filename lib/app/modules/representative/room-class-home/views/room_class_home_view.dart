@@ -17,6 +17,7 @@ class RoomClassHomeView extends GetView<RoomClassHomeController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     final DashboardRoomClassController dashboardController = Get.find();
     final styleTitle = TextStyle(
         fontSize: Get.height < 750 ? 12 : 14, fontWeight: FontWeight.w700, color: Get.theme.colorScheme.primary);

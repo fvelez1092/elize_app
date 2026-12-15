@@ -37,6 +37,7 @@ class ListComunicationsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     final controller = Get.find<ComunicationsController>();
     DateTime? datePaint;
     return RefreshIndicator(

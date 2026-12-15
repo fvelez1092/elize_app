@@ -22,8 +22,9 @@ class PersonalSubjectDashboardView
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: Column(
         children: [
           // simulate safeArea
@@ -105,7 +106,7 @@ class PersonalSubjectDashboardView
               child: Text(
                 "desconocido",
                 style: TextStyle(
-                    color: ColorsApp.black,
+                    color: Get.theme.colorScheme.onSurface,
                     fontSize: Get.height < 750 ? 10 : 14),
               ),
             ),
@@ -123,7 +124,7 @@ class PersonalSubjectDashboardView
               child: Text(
                 "desconocido",
                 style: TextStyle(
-                    color: ColorsApp.black,
+                    color: Get.theme.colorScheme.onSurface,
                     fontSize: Get.height < 750 ? 10 : 14),
               ),
             ),
@@ -141,7 +142,7 @@ class PersonalSubjectDashboardView
               child: Text(
                 "desconocido",
                 style: TextStyle(
-                    color: ColorsApp.black,
+                    color: Get.theme.colorScheme.onSurface,
                     fontSize: Get.height < 750 ? 10 : 14),
               ),
             ),
@@ -517,7 +518,7 @@ class PersonalSubjectDashboardView
             padding: EdgeInsets.symmetric(
                 horizontal: 20, vertical: Get.height < 700 ? 5 : 7),
             color:
-                e.id == 1 ? Get.theme.colorScheme.primary : ColorsApp.titles2,
+                e.id == 1 ? Get.theme.colorScheme.primary : Get.theme.colorScheme.onSecondary,
             onPressed: () {
               switch (e.id) {
                 case 2:
@@ -544,7 +545,7 @@ class PersonalSubjectDashboardView
               style: TextStyle(
                   color: e.id == 1
                       ? Get.theme.colorScheme.surface
-                      : ColorsApp.black,
+                      : Get.theme.colorScheme.onSurface,
                   fontSize: Get.height < 750 ? 14 : 16),
             ),
           );

@@ -36,6 +36,7 @@ class ContainerDetailComunicationWidget extends StatelessWidget {
       color: Get.theme.colorScheme.primaryContainer);
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var esEnviado =
         controller.getComunication.categoria?.toLowerCase() == "enviados";
     var totalVistos = controller.getComunication.totalVistos ?? 0;

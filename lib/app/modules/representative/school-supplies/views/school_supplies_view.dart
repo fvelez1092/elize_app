@@ -4,7 +4,6 @@ import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/dont_data_widget.dart';
 import 'package:elize/app/modules/widgets/file_html_widget.dart';
 import 'package:elize/app/modules/widgets/my_app_bar_widget.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
@@ -16,6 +15,7 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return PopScope(
       canPop: false,
       onPopInvoked: (value) {
@@ -23,7 +23,7 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
         !controller.isLoading.value ? Get.back() : null;
       },
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Column(children: [
             MyAppBarWidget(
@@ -112,7 +112,7 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
             style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
-              color: ColorsApp.titleDrawer,
+              color: Get.theme.colorScheme.onSurface,
               // fontWeight: FontWeight.w600,
             ),
           ),
@@ -145,7 +145,7 @@ class SchoolSuppliesView extends GetView<SchoolSuppliesController> {
                         name: util.archivo!.nombre!,
                         urlFile: util.archivo!.path!,
                         margin: const EdgeInsets.only(bottom: 10),
-                        isDark: false,
+                        isDark: Get.isDarkMode,
                       ),
                     ],
                   )

@@ -13,9 +13,10 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.surface,
+        backgroundColor: Colors.transparent,
         body: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: GlobalMemory.to.padding.left,
@@ -28,7 +29,6 @@ class ActiveChatsView extends GetView<ActiveChatsController> {
                 text: "Conversaciones Activas",
                 showChangeRepresentative: false,
                 withPadding: false,
-                color: Get.theme.colorScheme.surface,
                 actions: [
                   // Botón de actualizar
                   ItemSplashWidget(

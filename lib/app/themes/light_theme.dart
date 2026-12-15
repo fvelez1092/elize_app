@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'elize_theme.dart';
 
 class ColorsApp {
   static const blueStrong = Color(0xFF04165D);
@@ -22,7 +22,7 @@ class ColorsApp {
   static const titlesSecundary = Color(0xFF9C9898);
   static const titles2 = Color(0xFFCDCBCB);
   static const success = Color(0xFF1DD973);
-  static const orange = Color(0xFFFF7F00);
+  static const orange = Color(0xFFE97006);
 
   static const botonIcons = Color(0xff969696);
   static const titleDrawer = Color(0xff969696);
@@ -35,29 +35,4 @@ class ColorsApp {
   static const secundareElizer = Color(0xff263340);
 }
 
-// final gradiantColors = [ColorsApp.green, ColorsApp.yellow];
-// final gradiantColorsR = [ColorsApp.blue, ColorsApp.dark];
-
-final lightTheme = ThemeData(
-  textTheme: GoogleFonts.interTextTheme(),
-  fontFamily: GoogleFonts.inter().fontFamily,
-  colorScheme: const ColorScheme(
-    primary: ColorsApp.orange,
-    primaryContainer: ColorsApp.negroTitles,
-    secondary: ColorsApp.secundareElizer,
-    secondaryContainer: ColorsApp.backsnack,
-    surface: Color(0XFFFFFFFF),
-    error: ColorsApp.danger,
-    onPrimary: ColorsApp.titles, //letters
-    onSecondary: ColorsApp.titlesSecundary,
-    onSurface: Color(0xff5F6368),
-    inverseSurface: ColorsApp.background,
-    onInverseSurface: ColorsApp.lightGrey,
-    onPrimaryContainer: Color(0xff009df6),
-    onSecondaryContainer: Color(0xfff0f3fc),
-    // onInverseSurface: ColorsApp.success,
-    onError: ColorsApp.red,
-
-    brightness: Brightness.light,
-  ),
-);
+final lightTheme = buildElizeTheme(Brightness.light);

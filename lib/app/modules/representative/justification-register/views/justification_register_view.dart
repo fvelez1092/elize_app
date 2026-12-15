@@ -17,6 +17,7 @@ class JustificationRegisterView
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     final stileTextBasic = TextStyle(
         fontSize: Get.height < 750 ? 13 : 15,
         fontWeight: FontWeight.w400,
@@ -29,7 +30,7 @@ class JustificationRegisterView
         !controller.isLoading.value ? Get.back() : null;
       },
       child: Scaffold(
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

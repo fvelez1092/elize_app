@@ -102,12 +102,12 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
           // SizedBox(height: Get.height < 750 ? 7 : 10),
           if (student.comentario != null) SizedBox(height: Get.height < 750 ? 5 : 7),
           if (student.comentario != null)
-            const Text("Comentario:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+            Text("Comentario:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           if (student.comentario != null) SizedBox(height: Get.height < 750 ? 2 : 4),
-          if (student.comentario != null) Text(student.comentario ?? "", style: const TextStyle(fontSize: 13)),
+          if (student.comentario != null) Text(student.comentario ?? "", style: TextStyle(fontSize: 13)),
           if (student.archivos!.isNotEmpty) SizedBox(height: Get.height < 750 ? 5 : 7),
           if (student.archivos!.isNotEmpty)
-            const Text("Archivos:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+            Text("Archivos:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           SizedBox(height: Get.height < 750 ? 2 : 4),
           if (student.archivos!.isNotEmpty)
             SizedBox(
@@ -134,7 +134,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Comentario privado:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              Text("Comentario privado:", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               SizedBox(height: Get.height < 750 ? 2 : 4),
               InputWidget(
                 hintText: "Este comentario solo lo podrá ver el estudiante",
@@ -152,7 +152,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                         onChanged: (value) => habilitarDeber.value = value!,
                       ),
                     ),
-                    const Text("Habilitar plazo", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                    Text("Habilitar plazo", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ],
                 ),
               if (!activa)
@@ -211,7 +211,7 @@ modalFilesOrComent(context, {required Estudiante student, required bool activa})
                               child: Text(
                                 dateview.value.isEmpty ? "Seleccionar una fecha" : dateview.value,
                                 style: TextStyle(
-                                  color: ColorsApp.black,
+                                  color: Get.theme.colorScheme.onSurface,
                                   fontWeight: FontWeight.normal,
                                   fontSize: Get.height < 750 ? 11 : 12,
                                 ),
@@ -433,7 +433,7 @@ modalHabilitarAllStudents(
                     onChanged: (value) => habilitarDeber.value = value!,
                   ),
                 ),
-                const Text("Habilitar plazo", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                Text("Habilitar plazo", style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               ],
             ),
           if (!activa) ...[
@@ -491,7 +491,7 @@ modalHabilitarAllStudents(
                             child: Text(
                               dateview.value.isEmpty ? "Seleccionar una fecha" : dateview.value,
                               style: TextStyle(
-                                color: ColorsApp.black,
+                                color: Get.theme.colorScheme.onSurface,
                                 fontWeight: FontWeight.normal,
                                 fontSize: Get.height < 750 ? 11 : 12,
                               ),
@@ -559,7 +559,7 @@ void showModalRoles({required List<Rol> roles, required indexPeriod}) {
           Radius.circular(20),
         ),
       ),
-      title: const Text(
+      title: Text(
         "Roles",
         style: TextStyle(
           fontSize: 14,
@@ -596,7 +596,7 @@ void showModalRoles({required List<Rol> roles, required indexPeriod}) {
       //     onPressed: () {
       //       Get.back();
       //     },
-      //     child: const Text(
+      //     child: Text(
       //       "Cerrar",
       //       style: TextStyle(
       //         fontSize: 14,

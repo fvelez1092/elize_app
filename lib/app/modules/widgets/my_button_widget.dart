@@ -1,3 +1,4 @@
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,6 +25,7 @@ class MyButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // final width = MediaQuery.of(context).size.width;
     final heightS = MediaQuery.of(context).size.height;
     return SizedBox(
@@ -33,7 +35,7 @@ class MyButtonWidget extends StatelessWidget {
         // style: ElevatedButton.styleFrom(
         //   primary: Get.theme.colorScheme.primary,
         //   shape: RoundedRectangleBorder(
-        //     borderRadius: BorderRadius.circular(10),
+        //     borderRadius: BorderRadius.circular(14),
         //   ),
         // ),
         onPressed: onPressed as void Function()?,
@@ -44,7 +46,7 @@ class MyButtonWidget extends StatelessWidget {
           ),
           shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(14),
             ),
           ),
         ),
@@ -52,7 +54,7 @@ class MyButtonWidget extends StatelessWidget {
             ? Obx(
                 () => isLoading!.value
                     ? const CircularProgressIndicator(
-                        color: Colors.white,
+                        color: ElizePalette.onOrange,
                       )
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -65,7 +67,7 @@ class MyButtonWidget extends StatelessWidget {
                           Text(
                             text,
                             style: TextStyle(
-                                color: Get.theme.colorScheme.surface,
+                                color: ElizePalette.onOrange,
                                 fontSize: 16,
                                 fontFamily: Get.theme.textTheme.bodyLarge!.fontFamily,
                                 fontWeight: FontWeight.w600),
@@ -84,7 +86,7 @@ class MyButtonWidget extends StatelessWidget {
                   Text(
                     text,
                     style: TextStyle(
-                        color: Get.theme.colorScheme.surface,
+                        color: ElizePalette.onOrange,
                         fontSize: fontSize,
                         fontFamily: Get.theme.textTheme.bodyLarge!.fontFamily,
                         fontWeight: FontWeight.bold),

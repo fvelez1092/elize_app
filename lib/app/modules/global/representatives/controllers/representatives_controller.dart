@@ -9,6 +9,18 @@ import 'package:get/get.dart';
 final logger = getLogger('RepresentativesController');
 
 class RepresentativesController extends GetxController {
+  final selectedIndex = (-1).obs;
+  final rememberProfile = false.obs;
+
+  void selectCard(int index) => selectedIndex.value = index;
+
+  void continueSelection({bool rememberProfile = true}) {
+    if (selectedIndex.value >= 0) {
+      this.rememberProfile.value = rememberProfile;
+      onTapCard(selectedIndex.value);
+    }
+  }
+
   void onTapCard(
     int index,
   ) async {
@@ -53,8 +65,17 @@ class RepresentativesController extends GetxController {
         // await GlobalMemory.to.saveModulesFromRepresentative(
         //     modules: response,
         //     id: GlobalMemory.to.representatives[index].idpersonaEstudiante);
+        if (!rememberProfile.value) {
+          if (GlobalMemory.to.isPersonal) {
+            await GlobalMemory.to.box.remove('rolSelected');
+            await GlobalMemory.to.box.remove('periodSelected');
+          } else {
+            await GlobalMemory.to.box.remove('idRepresentante');
+          }
+        }
         if (response.recuperacion) {
-          return Get.offAndToNamed(Routes.confirmPassword);
+          await Get.offAndToNamed(Routes.confirmPassword);
+          return;
         }
         Get.offAllNamed(Routes.dashboard, arguments: response);
       } else {

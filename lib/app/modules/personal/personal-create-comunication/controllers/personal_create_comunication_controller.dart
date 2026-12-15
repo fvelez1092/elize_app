@@ -266,9 +266,13 @@ class PersonalCreateComunicationController extends GetxController {
 
   int totalWeight = 0;
 
-  void pickFilesAction({FilePickerResult? result, XFile? imageCamera}) async {
+  void pickFilesAction({List<PlatformFile>? result, XFile? imageCamera}) async {
     if (result != null) {
-      var listFiles = result.paths.map((path) => File(path!)).toList();
+      var listFiles = result
+          .map((pickedFile) => pickedFile.path)
+          .whereType<String>()
+          .map(File.new)
+          .toList();
       for (final file in listFiles) {
         files.add(file);
         totalWeight += file.lengthSync();

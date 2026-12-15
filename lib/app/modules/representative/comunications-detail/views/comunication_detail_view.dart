@@ -38,6 +38,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // final controller =
     //     Get.put<ComunicationDetailController>(ComunicationDetailController());
     return PopScope(
@@ -48,7 +49,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
       },
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: Get.theme.colorScheme.inverseSurface,
+        backgroundColor: Colors.transparent,
         floatingActionButton: Obx(() {
           // Todo se maneja en el controlador
           bool shouldShow = controller.shouldShowFloatingButton();
@@ -258,7 +259,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                   style: TextStyle(
                     fontSize: Get.height < 750 ? 11 : 13,
                     // letterSpacing: 1,
-                    color: ColorsApp.titleDrawer,
+                    color: Get.theme.colorScheme.onSurface,
                     // fontWeight: FontWeight.w600,
                   ),
                 )
@@ -268,7 +269,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                     'Cargando nombre...',
                     style: TextStyle(
                       fontSize: Get.height < 750 ? 11 : 13,
-                      color: ColorsApp.titleDrawer,
+                      color: Get.theme.colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -310,14 +311,14 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
           "${mapDays[controller.comunication.fechaComunicacion?.weekday]} ${controller.comunication.fechaComunicacion!.day} de ${mapMonths[controller.comunication.fechaComunicacion!.month]} del ${controller.comunication.fechaComunicacion!.year}, ${DateFormat("HH:mm:ss ").format(controller.comunication.fechaComunicacion!)}",
           style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
-              color: ColorsApp.titleDrawer),
+              color: Get.theme.colorScheme.onSurface),
         ),
         SizedBox(
           height: Get.height < 750 ? 7 : 10,
         ),
         Container(
           decoration: BoxDecoration(
-            border: Border.all(color: ColorsApp.titleDrawer, width: 0.6),
+            border: Border.all(color: Get.theme.colorScheme.onSurface, width: 0.6),
           ),
         ),
         Container(
@@ -374,7 +375,7 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
                     style: TextStyle(
                       fontSize: Get.height < 750 ? 12 : 14,
                       // letterSpacing: 1,
-                      color: ColorsApp.titleDrawer,
+                      color: Get.theme.colorScheme.onSurface,
                       // fontWeight: FontWeight.w600,
                     )),
           ),
@@ -511,10 +512,10 @@ class ComunicationDetailView extends GetView<ComunicationDetailController> {
         child: Text(
           text,
           style: style ??
-              const TextStyle(
+              TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: ColorsApp.titleDrawer),
+                  color: Get.theme.colorScheme.onSurface),
         ));
   }
 

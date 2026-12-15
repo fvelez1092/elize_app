@@ -13,7 +13,7 @@ class SubjectListPersonalView extends GetView<SubjectListPersonalController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           children: [

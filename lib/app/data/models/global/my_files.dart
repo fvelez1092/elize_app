@@ -26,6 +26,15 @@ class MyFiles {
         size: json["size"] ?? json["tamano"] ?? 0,
       );
 
+  /// The API may return `false` when a record has no attachments.
+  static List<MyFiles> listFromJson(dynamic value) {
+    if (value is! List) return <MyFiles>[];
+    return value
+        .whereType<Map>()
+        .map((item) => MyFiles.fromJson(Map<String, dynamic>.from(item)))
+        .toList();
+  }
+
   static String getStringFromDynamic(dynamic value) {
     if (value == null) return "";
     if (value is String) {

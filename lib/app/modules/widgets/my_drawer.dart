@@ -7,12 +7,12 @@ import 'package:elize/app/modules/utils/modules/modules_personal.dart';
 import 'package:elize/app/modules/utils/modules/modules_student.dart';
 import 'package:elize/app/modules/utils/my_const.dart';
 import 'package:elize/app/modules/widgets/logo_widget.dart';
+import 'package:elize/app/modules/widgets/elize_surface.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:elize/app/services/connecction_subscription_controller.dart';
-import 'package:elize/app/themes/light_theme.dart';
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 
 class MyDrawer extends StatelessWidget {
   MyDrawer({super.key});
@@ -20,156 +20,165 @@ class MyDrawer extends StatelessWidget {
   final DashboardController dc = Get.find();
   final heightAnimatedContainer = false.obs;
 
-  bool get isPersonal=> GlobalMemory.to.isPersonal;
+  bool get isPersonal => GlobalMemory.to.isPersonal;
   bool get isStudent => GlobalMemory.to.isStudent;
 
   final filesUrl = ApiConfig.filesUrl;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     heightAnimatedContainer.value = false;
 
     return SafeArea(
       child: Drawer(
         width: Get.width * 0.73,
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             topRight: Radius.circular(15),
             bottomRight: Radius.circular(15),
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const SizedBox(height: 15),
-            // if (!GlobalMemory.to.isPersonal)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Obx(() =>
-                  ConnectionSubscriptionController.to.status.value ==
-                              ConnecctionStatus.online &&
-                          (GlobalMemory.to.isPersonal
-                              ? dashboardController.modules.logoPeriodo != null
-                              : dashboardController
-                                      .representativeSelected!.logoPeriodo !=
-                                  null)
-                      ? Image.network(
-                          GlobalMemory.to.isPersonal
-                              ? "filesUrl/${dashboardController.modules.logoPeriodo!.path}"
-                              : "filesUrl/${dashboardController.representativeSelected!.logoPeriodo!.path}",
-                          width: double.infinity,
-                          height: Get.height * 0.08,
-                          fit: BoxFit.contain,
-                          alignment: Alignment.center,
-                          // cacheHeight: 20 ,
-                        )
-                      : const LogoWidget()),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding:
-                  EdgeInsets.symmetric(horizontal: Get.height < 750 ? 12 : 15),
-              child: Text(dashboardController.modules.institucion,
-                  // "unidad educativa san fransisco de sales de rocafuerte fiscomisional y misional salesiano, 2023",
-                  style: TextStyle(
-                      fontSize: Get.width > 350 ? 12 : 10,
-                      fontWeight: FontWeight.w600,
-                      color: Get.theme.colorScheme.onPrimary),
-                  textAlign: TextAlign.center),
-            ),
-            const SizedBox(height: 10),
-            const Divider(
-              height: 1,
-              thickness: 1,
-            ),
-
-            // if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) ...[
-            SizedBox(
-                height: Get.height < 700
-                    ? 3.5
-                    : Get.height < 750
-                        ? 5
-                        : 8),
-            // const SizedBox(height: 8),
-
-            // const SizedBox(height: 8),
-            // if (!GlobalMemory.to.isPersonal)
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: Get.height < 750 ? 12 : 15,
-              ),
-              child: GestureDetector(
-                onTap: () => Get.toNamed(Routes.profile),
-                child: reprentante(dashboardController.modules.nombresUsuario),
-              ),
-            ),
-            // if (!GlobalMemory.to.isPersonal)
-            SizedBox(
-                height: Get.height < 700
-                    ? 3.5
-                    : Get.height < 750
-                        ? 5
-                        : 8),
-            // if (!GlobalMemory.to.isPersonal)
-            const Divider(
-              height: 1,
-              thickness: 1,
-            ),
-            // ],
-
-            Expanded(
-              child: ListView(
-                children: <Widget>[
-                  SizedBox(
-                      height: Get.height < 700
-                          ? 3.5
-                          : Get.height < 750
-                              ? 5
-                              : 8),
-
-                  ..._rowOptionModules(),
-
-                  const Divider(),
-                  // SizedBox(height: Get.height < 750 ? 5 : 8),
-                  ..._rowOptionMore(),
-                  SizedBox(
-                      height: Get.height < 700
-                          ? 3.5
-                          : Get.height < 750
-                              ? 5
-                              : 8),
-                ],
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-              child: Row(
-                children: [
-                  Text(
-                    'Elize C.L ',
-                    style: TextStyle(
-                      color: Get.theme.colorScheme.primary,
-                      fontSize: Get.height < 700
-                          ? 10
-                          : Get.height < 750
-                              ? 12
-                              : 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  Container(
+        child: ElizeGlass(
+          blur: true,
+          highContrast: true,
+          radius: 22,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+                child: Column(children: [
+                  ElizeGlass(
+                    blur: true,
+                    highContrast: true,
+                    radius: 17,
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      color: Get.theme.colorScheme.inverseSurface,
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    child: SizedBox(
+                      height: 48,
+                      width: double.infinity,
+                      child: Obx(() {
+                        final logo = GlobalMemory.to.isPersonal
+                            ? dashboardController.modules.logoPeriodo
+                            : dashboardController
+                                .representativeSelected?.logoPeriodo;
+                        final connected =
+                            ConnectionSubscriptionController.to.status.value ==
+                                ConnecctionStatus.online;
+                        if (!connected || logo?.path == null) {
+                          return const LogoWidget(width: 112, height: 30);
+                        }
+                        return Image.network(
+                          '$filesUrl/${logo!.path}',
+                          width: double.infinity,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, __, ___) =>
+                              const LogoWidget(width: 112, height: 30),
+                        );
+                      }),
                     ),
-                    child: Text(
-                      'versión ${dashboardController.modules.version}',
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    dashboardController.modules.institucion,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontSize: Get.width > 350 ? 12 : 10,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ]),
+              ),
+              Divider(
+                height: 1,
+                thickness: .8,
+                indent: 18,
+                endIndent: 18,
+                color: context.elize.edge.withValues(alpha: .56),
+              ),
+
+              // if (!GlobalMemory.to.isPersonal && !GlobalMemory.to.isStudent) ...[
+              SizedBox(
+                  height: Get.height < 700
+                      ? 3.5
+                      : Get.height < 750
+                          ? 5
+                          : 8),
+              // const SizedBox(height: 8),
+
+              // const SizedBox(height: 8),
+              // if (!GlobalMemory.to.isPersonal)
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: Get.height < 750 ? 12 : 15,
+                ),
+                child: GestureDetector(
+                  onTap: () => Get.toNamed(Routes.profile),
+                  child:
+                      reprentante(dashboardController.modules.nombresUsuario),
+                ),
+              ),
+              // if (!GlobalMemory.to.isPersonal)
+              SizedBox(
+                  height: Get.height < 700
+                      ? 3.5
+                      : Get.height < 750
+                          ? 5
+                          : 8),
+              // if (!GlobalMemory.to.isPersonal)
+              Divider(
+                height: 1,
+                thickness: .8,
+                indent: 18,
+                endIndent: 18,
+                color: context.elize.edge.withValues(alpha: .56),
+              ),
+              // ],
+
+              Expanded(
+                child: ListView(
+                  children: <Widget>[
+                    SizedBox(
+                        height: Get.height < 700
+                            ? 3.5
+                            : Get.height < 750
+                                ? 5
+                                : 8),
+
+                    ..._rowOptionModules(),
+
+                    Divider(
+                      height: 16,
+                      indent: 26,
+                      endIndent: 26,
+                      color: context.elize.edge.withValues(alpha: .45),
+                    ),
+                    // SizedBox(height: Get.height < 750 ? 5 : 8),
+                    ..._rowOptionMore(),
+                    SizedBox(
+                        height: Get.height < 700
+                            ? 3.5
+                            : Get.height < 750
+                                ? 5
+                                : 8),
+                  ],
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+                child: Row(
+                  children: [
+                    Text(
+                      'Elize C.L ',
                       style: TextStyle(
-                        color: ColorsApp.success,
+                        color: Get.theme.colorScheme.primary,
                         fontSize: Get.height < 700
                             ? 10
                             : Get.height < 750
@@ -179,19 +188,51 @@ class MyDrawer extends StatelessWidget {
                       ),
                       textAlign: TextAlign.left,
                     ),
-                  ),
-                ],
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: Get.theme.colorScheme.secondaryContainer
+                            .withValues(alpha: .48),
+                        border: Border.all(
+                          color: theme
+                              .extension<ElizeSurfaces>()!
+                              .edge
+                              .withValues(alpha: .35),
+                        ),
+                      ),
+                      child: Text(
+                        'versión ${dashboardController.modules.version}',
+                        style: TextStyle(
+                          color: Get.theme.colorScheme.onSecondaryContainer,
+                          fontSize: Get.height < 700
+                              ? 10
+                              : Get.height < 750
+                                  ? 12
+                                  : 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        textAlign: TextAlign.left,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  List<Widget> _rowOptionModules() => dc.modules.modulos
-      .map(
-        (e) => InkWell(
+  List<Widget> _rowOptionModules() => dc.modules.modulos.map((e) {
+        final moduleIndex = dc.modules.modulos
+            .where((module) => module.menuMovil)
+            .toList()
+            .indexOf(e);
+        final selected = moduleIndex == dc.selectedIndex.value;
+        return InkWell(
           onTap: () {
             if (!e.menuMovil) {
               // 33 es id de justificaciones
@@ -225,13 +266,7 @@ class MyDrawer extends StatelessWidget {
             dc.onItemTappedDrawer(e);
           },
           splashColor: Colors.transparent,
-          highlightColor: dc.modules.modulos
-                      .where((e) => e.menuMovil)
-                      .toList()
-                      .indexOf(e) ==
-                  dc.selectedIndex.value
-              ? Colors.transparent
-              : null,
+          highlightColor: Colors.transparent,
           child: Container(
               margin: EdgeInsets.only(
                   top: Get.height < 700 ? 3.5 : 5,
@@ -239,30 +274,27 @@ class MyDrawer extends StatelessWidget {
                   right: 15,
                   left: 15),
               decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                    topRight: Radius.circular(20),
-                    bottomRight: Radius.circular(20)),
-                color: dc.modules.modulos
-                            .where((e) => e.menuMovil)
-                            .toList()
-                            .indexOf(e) ==
-                        dc.selectedIndex.value
-                    ? Get.theme.colorScheme.inverseSurface
-                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(15),
+                color: selected
+                    ? Get.theme.colorScheme.primary.withValues(alpha: .14)
+                    : Get.theme
+                        .extension<ElizeSurfaces>()!
+                        .glass
+                        .withValues(alpha: .15),
+                border: Border.all(
+                  color: selected
+                      ? Get.theme.colorScheme.primary.withValues(alpha: .42)
+                      : Get.theme
+                          .extension<ElizeSurfaces>()!
+                          .edge
+                          .withValues(alpha: .18),
+                ),
               ),
               padding: EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical:
-                      dc.modules.modulos.indexOf(e) == dc.selectedIndex.value
-                          ? 10
-                          : 6),
+                  horizontal: 12, vertical: selected ? 10 : 8),
               // margin: const EdgeInsets.symmetric(vertical: 3),
               child: _itemRow(
-                isSelected: dc.modules.modulos
-                        .where((e) => e.menuMovil)
-                        .toList()
-                        .indexOf(e) ==
-                    dc.selectedIndex.value,
+                isSelected: selected,
                 icondata: (isPersonal
                         ? myIconsModulesPersonal[e.icono]
                         : isStudent
@@ -271,12 +303,24 @@ class MyDrawer extends StatelessWidget {
                     Icons.help_outline,
                 text: e.modulo,
               )),
-        ),
-      )
-      .toList();
+        );
+      }).toList();
   // agregar uno mas al final
 
   List<Widget> _rowOptionMore() => [
+        InkWell(
+          onTap: () {
+            Get.back();
+            dc.onAssistantSelected();
+          },
+          splashColor: Colors.transparent,
+          child: _containerItem(
+            _itemRow(
+              icondata: Icons.auto_awesome_outlined,
+              text: 'Elize IA',
+            ),
+          ),
+        ),
         InkWell(
           onTap: () {
             Get.toNamed(Routes.suggestionMailbox);
@@ -309,7 +353,13 @@ class MyDrawer extends StatelessWidget {
             ),
           ),
         ),
-        const Divider(),
+        Divider(
+          height: 16,
+          indent: 26,
+          endIndent: 26,
+          color:
+              Get.theme.extension<ElizeSurfaces>()!.edge.withValues(alpha: .45),
+        ),
         InkWell(
             onTap: () async {
               logout();
@@ -318,11 +368,19 @@ class MyDrawer extends StatelessWidget {
               // color: Colors.blue,
               padding: EdgeInsets.symmetric(
                   horizontal: 28, vertical: Get.height < 700 ? 9 : 10),
+              margin: const EdgeInsets.symmetric(horizontal: 15),
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.error.withValues(alpha: .10),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: Get.theme.colorScheme.error.withValues(alpha: .2),
+                ),
+              ),
               child: Row(
                 children: [
                   Icon(
                     Icons.logout,
-                    color: ColorsApp.red,
+                    color: Get.theme.colorScheme.error,
                     size: Get.height < 700
                         ? 19
                         : Get.height < 750
@@ -339,7 +397,7 @@ class MyDrawer extends StatelessWidget {
                               : Get.height < 750
                                   ? 12
                                   : 14,
-                          color: ColorsApp.red,
+                          color: Get.theme.colorScheme.error,
                           fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -348,51 +406,43 @@ class MyDrawer extends StatelessWidget {
             )),
       ];
 
-  Container reprentante(String name) => Container(
-        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-        // margin: const EdgeInsets.symmetric(vertical: 3),
-        decoration: BoxDecoration(
-          color: Get.theme.colorScheme.inverseSurface,
-          borderRadius: BorderRadius.circular(20),
-        ),
+  Widget reprentante(String name) => ElizeGlass(
+        blur: true,
+        highContrast: true,
+        radius: 16,
+        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 12),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(50),
-              child: Obx(() {
-                // Verificar si hay foto de perfil válida
-                final fotoPerfil = dashboardController.modules.fotoPerfil;
-                final bool hasFoto =
-                    fotoPerfil?.path != null && fotoPerfil!.path.isNotEmpty;
+            Obx(() {
+              final photo = dashboardController.modules.fotoPerfil;
+              final hasPhoto = photo?.path.isNotEmpty ?? false;
+              final connected =
+                  ConnectionSubscriptionController.to.status.value ==
+                      ConnecctionStatus.online;
+              final initial = name.trim().isEmpty
+                  ? 'E'
+                  : name.trim().substring(0, 1).toUpperCase();
+              final fallback = CircleAvatar(
+                radius: 16,
+                backgroundColor: Get.theme.colorScheme.primary,
+                foregroundColor: Get.theme.colorScheme.onPrimary,
+                child: Text(initial,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+              );
 
-                return ConnectionSubscriptionController.to.status.value ==
-                            ConnecctionStatus.online &&
-                        hasFoto
-                    ? Image.network(
-                        "filesUrl/${fotoPerfil.path}",
-                        width: 30,
-                        height: 30,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          // Si falla al cargar la imagen, mostrar logo de Elize
-                          return Image.asset(
-                            "assets/images/icon-elize-sinfondo.png",
-                            width: 30,
-                            height: 30,
-                            fit: BoxFit.contain,
-                          );
-                        },
-                      )
-                    : Image.asset(
-                        "assets/images/icon-elize-sinfondo.png",
-                        width: 30,
-                        height: 30,
-                        fit: BoxFit.contain,
-                      );
-              }),
-            ),
+              if (!connected || !hasPhoto) return fallback;
+              return ClipOval(
+                child: Image.network(
+                  '$filesUrl/${photo!.path}',
+                  width: 32,
+                  height: 32,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => fallback,
+                ),
+              );
+            }),
             const SizedBox(width: 5),
             Expanded(
               child: Text(
@@ -422,6 +472,16 @@ class MyDrawer extends StatelessWidget {
             horizontal: 15, vertical: Get.height < 700 ? 3.5 : 5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
+          color: Get.theme
+              .extension<ElizeSurfaces>()!
+              .glass
+              .withValues(alpha: .18),
+          border: Border.all(
+            color: Get.theme
+                .extension<ElizeSurfaces>()!
+                .edge
+                .withValues(alpha: .2),
+          ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         // margin: const EdgeInsets.symmetric(vertical: 3),

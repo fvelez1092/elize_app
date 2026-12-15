@@ -15,6 +15,7 @@ class ActivitiePendingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Skeletonizer(
       enabled: loading,
       // skeleton: skeleton(),
@@ -110,7 +111,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                                         if (activity!.detalleMesaTrabajo.archivo.isNotEmpty)
                                           Icon(
                                             Icons.attach_file,
-                                            color: ColorsApp.black,
+                                            color: Get.theme.colorScheme.onSurface,
                                             size: Get.height < 700 ? 12 : 14,
                                           ),
                                         if (activity!.detalleMesaTrabajo.comentario?.isNotEmpty ?? false) ...[
@@ -119,7 +120,7 @@ class ActivitiePendingWidget extends StatelessWidget {
                                           ),
                                           Icon(
                                             Icons.comment_outlined,
-                                            color: ColorsApp.black,
+                                            color: Get.theme.colorScheme.onSurface,
                                             size: Get.height < 700 ? 12 : 14,
                                           ),
                                         ]

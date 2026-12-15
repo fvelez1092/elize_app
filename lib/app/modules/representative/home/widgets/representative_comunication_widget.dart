@@ -15,6 +15,7 @@ class NewComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     DateTime date = comunication?.fechaComunicacion! ?? DateTime.now();
 
     // ?? comunication.comunicado2!;
@@ -24,18 +25,14 @@ class NewComunicationWidget extends StatelessWidget {
           ? skeleton()
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 titleActivitie(),
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
+                const SizedBox(height: 4),
                 Text(
                   comunication!.asunto!,
                   maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                       fontSize: Get.height < 700
                           ? 9
@@ -45,24 +42,7 @@ class NewComunicationWidget extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                       color: Get.theme.colorScheme.primaryContainer),
                 ),
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
-
-                // Agregar etiquetas de leído/no leído
-                // RepresentativeTagComunicationWidget(com: comunication),
-
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
-
-                // if (comunication!.aulaVirtual.habilitarPlazoExtendido)
+                const SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -71,9 +51,9 @@ class NewComunicationWidget extends StatelessWidget {
                       // rotate 90 degree
                       Transform.rotate(
                         angle: 215 * 3.14 / 180,
-                        child: const Icon(
+                        child: Icon(
                           Icons.attach_file,
-                          color: ColorsApp.black,
+                          color: Get.theme.colorScheme.onSurface,
                           size: 15,
                           // bold
                           // fontWeight: FontWeight.bold,
@@ -96,25 +76,18 @@ class NewComunicationWidget extends StatelessWidget {
                       )
                   ],
                 ),
-                SizedBox(
-                    height: Get.height < 700
-                        ? 4
-                        : Get.height < 750
-                            ? 7
-                            : 10),
+                const SizedBox(height: 4),
                 Text(
                   "${mapDays[date.weekday]}, ${date.day} de ${mapMonths[date.month]} del ${date.year}, "
                   // format 24 hours
                   "${DateFormat('HH:mm').format(date)}",
                   style: TextStyle(
-                    fontSize: Get.height < 750
-                        ? 8
-                        : Get.height < 750
-                            ? 8
-                            : 10,
+                    fontSize: Get.height < 750 ? 8 : 10,
                     fontWeight: FontWeight.w500,
                     color: Get.theme.colorScheme.onSecondary,
                   ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 )
               ],
             ),
@@ -211,7 +184,7 @@ class NewComunicationWidget extends StatelessWidget {
       // textAlign: TextAlign.end,
       maxLines: 1,
       softWrap: false,
-      overflow: TextOverflow.clip,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

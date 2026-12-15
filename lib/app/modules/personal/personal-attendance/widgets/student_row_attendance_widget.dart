@@ -26,6 +26,7 @@ class StudentRowAttendanceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     // var colors = [ColorsApp.green, ColorsApp.blue];
     final keyW = GlobalKey();
     return Container(

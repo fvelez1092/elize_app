@@ -6,12 +6,13 @@ import 'package:image_picker/image_picker.dart';
 
 class BoxSelectFileWidget extends StatelessWidget {
   const BoxSelectFileWidget({super.key, required this.onTap, required this.title, this.multiple = false});
-  final void Function({FilePickerResult? result, XFile? imageCamera}) onTap;
+  final void Function({List<PlatformFile>? result, XFile? imageCamera}) onTap;
   final String title;
   final bool multiple;
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return GestureDetector(
       onTap: () => modalBottomPickFilesOptions(
         context,

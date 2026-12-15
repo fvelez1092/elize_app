@@ -65,6 +65,7 @@ abstract class Routes {
   static const studentComunications = _Paths.studentComunications;
   static const studentComunicationDetail = _Paths.studentComunicationDetail;
   static const studentHome = _Paths.studentHome;
+  static const elizeAssistant = _Paths.elizeAssistant;
 }
 
 abstract class _Paths {
@@ -129,4 +130,5 @@ abstract class _Paths {
   static const studentComunicationDetail = '/student-comunication-detail';
   static const studentComunications = '/student-comunications';
   static const studentHome = '/student-home';
+  static const elizeAssistant = '/elize-assistant';
 }

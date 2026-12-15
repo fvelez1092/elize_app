@@ -20,8 +20,9 @@ class CollectingView extends GetView<CollectingController> {
   CollectingView({super.key});
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           children: [
@@ -81,6 +82,7 @@ class CollectingView extends GetView<CollectingController> {
                   const SizedBox(height: 10),
                   SelectTabWidget(
                     isFirstActivate: indexTAb,
+                    glassStyle: true,
                     items: const ["Rubros pendientes", "Pagos realizados"],
                   ),
                   const SizedBox(height: 5),

@@ -1,5 +1,5 @@
+import 'theme_toggle_button.dart';
 import 'package:elize/app/data/global_memory.dart';
-import 'package:elize/app/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +12,7 @@ class AppBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     var height = MediaQuery.of(context).size.height;
     return Container(
       padding: GlobalMemory.to.padding,
@@ -58,10 +59,11 @@ class AppBarWidget extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 text ?? "",
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ColorsApp.textAppBarSection),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
               ),
             ),
           ),
+          const ThemeToggleButton(),
           // if (text != null)
           //   Text(
           //     text!,

@@ -12,6 +12,7 @@ class CardResourseWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return GestureDetector(
       onTap: () => onTap(),
       child: ContainerSectionWidget(margin: const EdgeInsets.only(bottom: 15), children: [

@@ -17,8 +17,9 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(children: [
           MyAppBarWidget(
@@ -141,7 +142,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
               style: TextStyle(
                 fontSize: Get.height < 750 ? 12 : 14,
                 // letterSpacing: 1,
-                color: ColorsApp.titleDrawer,
+                color: Get.theme.colorScheme.onSurface,
                 // fontWeight: FontWeight.w600,
               ),
             ),
@@ -171,7 +172,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                     .map(
                       (element) => ShadeContainerWidget(
                           text: element.asignatura,
-                          color: ColorsApp.titles2,
+                          color: Get.theme.colorScheme.onSecondary,
                           borderRadios: BorderRadius.circular(100),
                           style: TextStyle(
                             fontSize: Get.height < 750 ? 10 : 12,
@@ -202,7 +203,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
             style: TextStyle(
               fontSize: Get.height < 750 ? 12 : 14,
               // letterSpacing: 1,
-              color: ColorsApp.titleDrawer,
+              color: Get.theme.colorScheme.onSurface,
               // fontWeight: FontWeight.w600,
             ),
             // textAlign: TextAlign.justify,
@@ -231,7 +232,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
                           margin: EdgeInsets.only(
                             bottom: Get.height < 750 ? 7 : 10,
                           ),
-                          isDark: false,
+                          isDark: Get.isDarkMode,
                         )
                     // ShadeContainerWidget(
                     //     text: element.nombre,
@@ -269,7 +270,7 @@ class JustificationDetailView extends GetView<JustificationDetailController> {
               style: TextStyle(
                 fontSize: Get.height < 750 ? 12 : 14,
                 // letterSpacing: 1,
-                color: ColorsApp.titleDrawer,
+                color: Get.theme.colorScheme.onSurface,
                 // fontWeight: FontWeight.w600,
               ),
             ),

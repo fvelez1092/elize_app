@@ -1,6 +1,7 @@
 import 'package:elize/app/modules/representative/class-activity-detail/widgets/indo_detail_widget.dart';
 import 'package:elize/app/modules/representative/class-activity-detail/widgets/info_desk_widget.dart';
 import 'package:elize/app/modules/widgets/header_sub_section_widget.dart';
+import 'package:elize/app/modules/widgets/elize_surface.dart';
 import 'package:elize/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
@@ -19,8 +20,9 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.inverseSurface,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(children: [
           HeaderSubSectionWidget(
@@ -54,6 +56,10 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
   }
 
   Widget myFloatingActionButton({required bool files, required bool coment}) {
+    final scheme = Get.theme.colorScheme;
+    final dark = Get.theme.brightness == Brightness.dark;
+    final childBackground =
+        dark ? scheme.surfaceContainerHigh : const Color(0xFFFFF5E9);
     return SpeedDial(
       // animatedIcon: AnimatedIcons.menu_close,
       icon: Icons.add, // cambiar el icono de hamburguesa
@@ -62,32 +68,37 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
       closeManually: false,
       spacing: 15,
       curve: Curves.bounceIn,
-      overlayColor: Colors.white,
-      overlayOpacity: 0.53,
+      overlayColor: Colors.black,
+      overlayOpacity: 0.32,
       onOpen: () {}, //print('OPENING DIAL'),
       onClose: () {}, //print('DIAL CLOSED'),
       tooltip: 'Speed Dial',
       heroTag: 'speed-dial-hero-tag',
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Colors.white,
+      foregroundColor: scheme.onPrimary,
       elevation: 8.0,
       // childPadding: const EdgeInsets.all(0),
       // shape: const CircleBorder(),
       children: [
         if (coment)
           SpeedDialChild(
-            child: const Icon(Icons.comment, size: 20),
-            backgroundColor: Get.theme.colorScheme.onInverseSurface,
+            child: Icon(Icons.comment, size: 20, color: scheme.onSurface),
+            backgroundColor: childBackground,
             labelWidget: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               margin: const EdgeInsets.only(right: 15),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Get.theme.colorScheme.inverseSurface,
-              ),
-              child: const Text(
-                'Agregar comentario',
-                style: TextStyle(fontSize: 15.0),
+              child: ElizeGlass(
+                blur: true,
+                highContrast: true,
+                radius: 12,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Text(
+                  'Agregar comentario',
+                  style: TextStyle(
+                      fontSize: 15.0,
+                      color: scheme.onSurface,
+                      fontWeight: FontWeight.w600),
+                ),
               ),
             ),
             onTap: () => Get.toNamed(Routes.addFiles, arguments: {
@@ -99,19 +110,24 @@ class ClassActivityDetailView extends GetView<ClassActivityDetailController> {
           SpeedDialChild(
             child: Transform.rotate(
               angle: 90 * 3.1416 / 180,
-              child: const Icon(Icons.attach_file, size: 20),
+              child: Icon(Icons.attach_file, size: 20, color: scheme.onSurface),
             ),
-            backgroundColor: Get.theme.colorScheme.onInverseSurface,
+            backgroundColor: childBackground,
             labelWidget: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               margin: const EdgeInsets.only(right: 15),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Get.theme.colorScheme.inverseSurface,
-              ),
-              child: const Text(
-                'Actualizar archivos',
-                style: TextStyle(fontSize: 15.0),
+              child: ElizeGlass(
+                blur: true,
+                highContrast: true,
+                radius: 12,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Text(
+                  'Actualizar archivos',
+                  style: TextStyle(
+                      fontSize: 15.0,
+                      color: scheme.onSurface,
+                      fontWeight: FontWeight.w600),
+                ),
               ),
             ),
             // remove padding

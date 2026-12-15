@@ -15,6 +15,7 @@ class StudentNewComunicationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     DateTime date = comunication?.fechaComunicacion! ?? DateTime.now();
 
     // ?? comunication.comunicado2!;
@@ -71,9 +72,9 @@ class StudentNewComunicationWidget extends StatelessWidget {
                       // rotate 90 degree
                       Transform.rotate(
                         angle: 215 * 3.14 / 180,
-                        child: const Icon(
+                        child: Icon(
                           Icons.attach_file,
-                          color: ColorsApp.black,
+                          color: Get.theme.colorScheme.onSurface,
                           size: 15,
                           // bold
                           // fontWeight: FontWeight.bold,

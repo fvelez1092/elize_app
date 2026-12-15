@@ -1,5 +1,6 @@
 import java.util.Properties
 import java.io.FileInputStream
+import com.android.build.api.dsl.ApplicationExtension
 
 
 // Apply necessary plugins
@@ -31,22 +32,17 @@ if (keystorePropertiesFile.exists()) {
 // def flutterVersionName = localProperties.getProperty('flutter.versionName') ?: '1.0'
 
 
-android {
+extensions.configure<ApplicationExtension> {
     // compileSdkVersion flutter.compileSdkVersion
     namespace = "com.elize.app"
-    compileSdk = flutter.targetSdkVersion
-    ndkVersion = "27.0.12077973"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
         // sourceCompatibility = JavaVersion.VERSION_1_8
         // targetCompatibility = JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
-        // jvmTarget = "1.8"
     }
 
     // sourceSets {
@@ -66,18 +62,44 @@ android {
         multiDexEnabled = true
     }
 
-    signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
-            storePassword = keystoreProperties["storePassword"] as String
+    //signingConfigs {
+    //    create("release") {
+    //        keyAlias = keystoreProperties["keyAlias"] as String
+    //        keyPassword = keystoreProperties["keyPassword"] as String
+    //        storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+    //        storePassword = keystoreProperties["storePassword"] as String
+    //    }
+    //}
+    val releaseSigningKeys = listOf("storeFile", "keyAlias", "keyPassword", "storePassword")
+    val hasReleaseSigning = releaseSigningKeys.all { !keystoreProperties.getProperty(it).isNullOrBlank() }
+
+    if (keystorePropertiesFile.exists() && !hasReleaseSigning) {
+        throw GradleException("android/key.properties must define storeFile, keyAlias, keyPassword, and storePassword")
+    }
+
+    if (hasReleaseSigning) {
+        signingConfigs {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
         }
     }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
     }
 }
 

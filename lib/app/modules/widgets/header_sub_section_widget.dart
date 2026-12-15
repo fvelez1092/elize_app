@@ -30,6 +30,7 @@ class HeaderSubSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Subscribe legacy Get.theme consumers to theme updates.
     return Container(
       decoration: BoxDecoration(
         color: Get.theme.colorScheme.inverseSurface,
@@ -56,6 +57,7 @@ class HeaderSubSectionWidget extends StatelessWidget {
               padding: GlobalMemory.to.padding,
               child: SelectTabWidget(
                 isFirstActivate: isFirstActivate!,
+                glassStyle: true,
                 items: [
                   subTitle1!,
                   subTitle2!,

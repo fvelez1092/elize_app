@@ -1,6 +1,5 @@
 import 'package:elize/app/data/global_memory.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/activity_pending_widget.dart';
-import 'package:elize/app/modules/personal/home-personal/widgets/my_info_personal_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_activities_widget.dart';
 import 'package:elize/app/modules/personal/home-personal/widgets/send_comunications_widget.dart';
 import 'package:elize/app/modules/widgets/card_generic_widget.dart';
@@ -30,19 +29,7 @@ class HomePersonalView extends GetView<HomePersonalController> {
 
   List<Widget> homePersonal() {
     return [
-      Obx(
-        () => MyInfoPersonalWidget(
-          loadingTotal: controller.isLoading.value,
-          totalActivities: controller.data?.aula.actividadesActivas ?? 0,
-          // totalComunications: controller.data?.comunicaciones.enviadas ?? 0,
-          selectedPartial: controller.partialSelectedTexto,
-          loadingActivePartial: controller.isLoadingDP,
-          isHome: true,
-        ),
-      ),
-      SizedBox(
-        height: GlobalMemory.to.padding.right,
-      ),
+      SizedBox(height: Get.height < 750 ? 12 : 16),
       RowSeeMoreWidget(title: "Comunicaciones enviadas", onPressed: () {}),
       SizedBox(
         height: GlobalMemory.to.padding.right,
@@ -125,8 +112,8 @@ class HomePersonalView extends GetView<HomePersonalController> {
                   svgDir: 'assets/svgs/ballot-paper 1.svg',
                   textTitle: "Sin actividades pendientes",
                   textSubtitle: "¡Genial!, no tienes actividades por revisar",
-                  height: Get.height < 750 ? 70 : 80,
-                  width: Get.height < 750 ? 70 : 80,
+                  height: Get.height < 750 ? 60 : 68,
+                  width: Get.height < 750 ? 60 : 68,
                 )
               : ListView.builder(
                   scrollDirection: Axis.horizontal,

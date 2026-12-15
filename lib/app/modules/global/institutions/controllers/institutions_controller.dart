@@ -5,6 +5,14 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class InstitutionsController extends GetxController {
+  final selectedIndex = (-1).obs;
+
+  void selectCard(int index) => selectedIndex.value = index;
+
+  void continueSelection() {
+    if (selectedIndex.value >= 0) onTapCard(selectedIndex.value);
+  }
+
   void onTapCard(
     int index,
   ) async {
@@ -37,10 +45,14 @@ class InstitutionsController extends GetxController {
       if (GlobalMemory.to.institution.tiposAccesos[0].datosPersonal != null) {
         //   return showSnackBar("Tipo de acceso temporalmente deshabilitado", type: TypeSnackBar.warning);
         nextRoute = Routes.period;
-      } else if (GlobalMemory.to.institution.tiposAccesos[0].periodosEstudiante != null) {
-        if (GlobalMemory.to.institution.tiposAccesos[0].periodosEstudiante!.length == 1) {
+      } else if (GlobalMemory
+              .to.institution.tiposAccesos[0].periodosEstudiante !=
+          null) {
+        if (GlobalMemory
+                .to.institution.tiposAccesos[0].periodosEstudiante!.length ==
+            1) {
           await GlobalMemory.to.savePeriodStudentSelected(0);
-         
+
           await getModulesStudent(showLoading: true);
           await EasyLoading.dismiss();
           return;

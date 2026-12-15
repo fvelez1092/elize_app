@@ -82,11 +82,7 @@ class StudentComunication {
             : null,
         visto: json["visto"] ?? false,
         tieneArchivos: (json["tiene_archivos"] as bool?) ?? false,
-        archivos: json["archivos"] == null
-            ? []
-            : List<MyFiles>.from(
-                json["archivos"].map((x) => MyFiles.fromJson(x)),
-              ),
+        archivos: MyFiles.listFromJson(json["archivos"]),
         respuesta: json["respuesta"] ?? false,
         enviarRespuesta: json["enviarRespuesta"],
         fechaCaducidad: json["fechaCaducidad"] != null

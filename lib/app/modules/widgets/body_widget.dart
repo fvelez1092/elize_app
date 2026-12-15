@@ -1,6 +1,6 @@
+import 'package:elize/app/themes/elize_theme.dart';
 import 'package:elize/app/data/global_memory.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class BodyWidget extends StatelessWidget {
   const BodyWidget(
@@ -25,10 +25,7 @@ class BodyWidget extends StatelessWidget {
     return Container(
       // color: Colors.red,
       decoration: isContainer
-          ? BoxDecoration(
-              color: Get.theme.colorScheme.surface,
-              borderRadius: BorderRadius.circular(15),
-            )
+          ? context.elize.decoration()
           : null,
       margin: margin,
       // padding: isContainer
